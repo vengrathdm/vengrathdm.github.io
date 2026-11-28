@@ -15,7 +15,7 @@ const FILTER_GROUPS=[
  {label:"Status",tags:["Aktywna","Zamknięta","W przygotowaniu"]},
  {label:"Typ",tags:["Kampania","Narzędzie","Archiwum","MG","Makieta"]},
  {label:"Źródło",tags:["Homebrew","Third-Party","Wizards of the Coast"]},
- {label:"Świat",tags:["Forgotten Realms","Ravenloft","Planescape","Call of Cthulhu","Greyhawk","Thylea","Arcanum"]}
+ {label:"Świat",tags:["Antarriah","Irgaela","Irensberg","Drakkenheim","Unspecified","Forgotten Realms","Ravenloft","Planescape","Call of Cthulhu","Greyhawk","Thylea","Arcanum"]}
 ];
 function renderFilters(){
  filters.replaceChildren();
