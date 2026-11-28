@@ -129,6 +129,15 @@ dialog::backdrop{background:#030a22dd;backdrop-filter:blur(6px)}
 .cb{display:grid;grid-template-columns:150px 1fr 40px;gap:.8rem;align-items:center;margin:.55rem 0;font:700 .68rem var(--cin);letter-spacing:.15em;text-transform:uppercase;color:var(--iv)}
 .cb i{height:16px;border:2px solid var(--gold);position:relative;display:block}.cb i::after{content:"";position:absolute;inset:0;width:0;background:repeating-linear-gradient(90deg,var(--c) 0 10px,#0006 10px 11px);transition:2s .3s}.cb.in i::after{width:var(--w)}
 @media(max-width:850px){.pro,.stg,.cx{grid-template-columns:1fr}.en{grid-template-columns:70px 1fr}.en .cd,.en:nth-child(even) .cd{grid-column:2;grid-row:1;justify-self:stretch}.en .ro{grid-column:1;width:64px;height:64px;padding:4px}.ro svg{width:34px;height:34px}.sp{left:32px}.cb{grid-template-columns:1fr 40px}.cb i{grid-column:1/-1;order:3}}
+
+/* Draft Templates: exactly one campaign section is visible at a time. */
+section#intro:not(.dt-active),
+section#postaci:not(.dt-active),
+section#kronika:not(.dt-active),
+section#notatki:not(.dt-active),
+section#mapa:not(.dt-active),
+section#status:not(.dt-active){display:none!important}
+section.dt-active{display:revert}
 </style>
 </head>
 <body>
@@ -296,6 +305,48 @@ const hs=(i,j)=>((Math.imul(i,73856093)^Math.imul(j,19349663))>>>0)/4294967295;
  if(Math.random()<.7)A.push({i:Math.random()*W/T|0,j:Math.random()*H/T|0,l:1});
  for(let k=A.length-1;k>=0;k--){const s=A[k];s.l-=.02;if(s.l<=0){A.splice(k,1);continue}x.fillStyle=`rgba(255,236,170,${Math.sin(s.l*Math.PI)*.55})`;x.fillRect(s.i*T+1,s.j*T+1,T-2,T-2)}
  requestAnimationFrame(f)})(0);
+</script>
+<script>
+/* Draft Templates: exclusive section controller */
+(()=> {
+  const ids=["intro","postaci","kronika","notatki","mapa","status"];
+  const sections=ids.map(id=>document.getElementById(id)).filter(el=>el&&el.tagName.toLowerCase()==="section");
+  if(!sections.length)return;
+  function activate(id,writeHash=false){
+    const active=sections.find(el=>el.id===id);
+    if(!active)return;
+    sections.forEach(el=>{
+      const on=el===active;
+      el.classList.toggle("dt-active",on);
+      if(el.classList.contains("pane")||el.classList.contains("panel"))el.classList.toggle("on",on);
+      el.setAttribute("aria-hidden",String(!on));
+      el.inert=!on;
+    });
+    if(writeHash&&location.hash!=="#"+id)history.replaceState(null,"","#"+id);
+  }
+  document.addEventListener("click",event=>{
+    const control=event.target.closest('a[href^="#"],[data-go],[data-id],[data-t]');
+    if(!control)return;
+    const href=control.getAttribute("href");
+    const id=(href&&href.startsWith("#")?href.slice(1):null)||control.dataset.go||control.dataset.id||control.dataset.t;
+    if(!ids.includes(id))return;
+    if(control.tagName==="A")event.preventDefault();
+    requestAnimationFrame(()=>activate(id,true));
+  },true);
+  addEventListener("hashchange",()=>activate(location.hash.slice(1)));
+  const visibleDeck=[...document.querySelectorAll(".deck")].find(el=>!el.hidden&&ids.includes(el.id));
+  const activePane=sections.find(el=>(el.classList.contains("pane")||el.classList.contains("panel"))&&el.classList.contains("on"));
+  const initial=ids.includes(location.hash.slice(1))?location.hash.slice(1):(visibleDeck?.id||activePane?.id||"intro");
+  activate(initial);
+  const decks=[...document.querySelectorAll(".deck")];
+  if(decks.length){
+    const observer=new MutationObserver(()=>{
+      const visible=[...decks].find(el=>!el.hidden&&ids.includes(el.id));
+      if(visible)activate(visible.id);
+    });
+    decks.forEach(el=>observer.observe(el,{attributes:true,attributeFilter:["hidden"]}));
+  }
+})();
 </script>
 </body>
 </html>
