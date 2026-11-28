@@ -219,7 +219,16 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
     }
-  </style>
+  
+/* Draft Templates: exactly one campaign section is visible at a time. */
+section#intro:not(.dt-active),
+section#postaci:not(.dt-active),
+section#kronika:not(.dt-active),
+section#notatki:not(.dt-active),
+section#mapa:not(.dt-active),
+section#status:not(.dt-active){display:none!important}
+section.dt-active{display:revert}
+</style>
 </head>
 <body>
   <div class="curtain" id="curtain" aria-hidden="true"><div class="l"></div><div class="r"></div></div>
@@ -438,5 +447,47 @@
       else { requestAnimationFrame(() => curtain.classList.add("open")); setTimeout(() => curtain.remove(), 3000); }
     })();
   </script>
+<script>
+/* Draft Templates: exclusive section controller */
+(()=> {
+  const ids=["intro","postaci","kronika","notatki","mapa","status"];
+  const sections=ids.map(id=>document.getElementById(id)).filter(el=>el&&el.tagName.toLowerCase()==="section");
+  if(!sections.length)return;
+  function activate(id,writeHash=false){
+    const active=sections.find(el=>el.id===id);
+    if(!active)return;
+    sections.forEach(el=>{
+      const on=el===active;
+      el.classList.toggle("dt-active",on);
+      if(el.classList.contains("pane")||el.classList.contains("panel"))el.classList.toggle("on",on);
+      el.setAttribute("aria-hidden",String(!on));
+      el.inert=!on;
+    });
+    if(writeHash&&location.hash!=="#"+id)history.replaceState(null,"","#"+id);
+  }
+  document.addEventListener("click",event=>{
+    const control=event.target.closest('a[href^="#"],[data-go],[data-id],[data-t]');
+    if(!control)return;
+    const href=control.getAttribute("href");
+    const id=(href&&href.startsWith("#")?href.slice(1):null)||control.dataset.go||control.dataset.id||control.dataset.t;
+    if(!ids.includes(id))return;
+    if(control.tagName==="A")event.preventDefault();
+    requestAnimationFrame(()=>activate(id,true));
+  },true);
+  addEventListener("hashchange",()=>activate(location.hash.slice(1)));
+  const visibleDeck=[...document.querySelectorAll(".deck")].find(el=>!el.hidden&&ids.includes(el.id));
+  const activePane=sections.find(el=>(el.classList.contains("pane")||el.classList.contains("panel"))&&el.classList.contains("on"));
+  const initial=ids.includes(location.hash.slice(1))?location.hash.slice(1):(visibleDeck?.id||activePane?.id||"intro");
+  activate(initial);
+  const decks=[...document.querySelectorAll(".deck")];
+  if(decks.length){
+    const observer=new MutationObserver(()=>{
+      const visible=[...decks].find(el=>!el.hidden&&ids.includes(el.id));
+      if(visible)activate(visible.id);
+    });
+    decks.forEach(el=>observer.observe(el,{attributes:true,attributeFilter:["hidden"]}));
+  }
+})();
+</script>
 </body>
 </html>
