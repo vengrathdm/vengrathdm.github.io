@@ -125,6 +125,15 @@ dialog::backdrop{background:#7d234055;backdrop-filter:blur(8px)}
 .ms{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1rem}.ms button{width:54px;height:40px;border:0;background:none;cursor:pointer;opacity:.35;transition:.4s;padding:0}.ms button.on{opacity:1;filter:drop-shadow(0 0 8px var(--rose))}.ms svg{width:100%;height:100%}
 @media(max-width:800px){.it{grid-template-columns:62px 1fr}.it .card,.it:nth-child(even) .card{grid-column:2;text-align:left;grid-row:1}.it .sl2{grid-column:1}.mem>svg{left:31px}#dock a{width:46px}#dock a span{display:none}#dock{padding:8px 10px}.chand{width:240px;margin-left:-120px}}
 @media(prefers-reduced-motion:reduce){.cur,.val,.cur-t{display:none}*{animation:none!important}}
+
+/* Draft Templates: exactly one campaign section is visible at a time. */
+section#intro:not(.dt-active),
+section#postaci:not(.dt-active),
+section#kronika:not(.dt-active),
+section#notatki:not(.dt-active),
+section#mapa:not(.dt-active),
+section#status:not(.dt-active){display:none!important}
+section.dt-active{display:revert}
 </style>
 </head>
 <body>
@@ -237,6 +246,48 @@ P.forEach(p=>{p.y+=p.s;p.x+=Math.sin(t/1400+p.p)*.7+.3;p.r+=p.v;if(p.y>H+20||p.x
  x.save();x.translate(p.x,p.y);x.rotate(p.r);x.scale(1,Math.abs(Math.sin(t/900+p.p))*.6+.4);x.fillStyle=p.c;x.globalAlpha=.75;x.beginPath();x.moveTo(0,-p.z);x.bezierCurveTo(p.z,-p.z/2,p.z*.8,p.z,0,p.z);x.bezierCurveTo(-p.z*.8,p.z,-p.z,-p.z/2,0,-p.z);x.fill();x.restore()});
 for(let i=S.length-1;i>=0;i--){const s=S[i];s.x+=s.vx;s.y+=s.vy;s.l-=.025;if(s.l<=0){S.splice(i,1);continue}x.globalAlpha=s.l;x.fillStyle='#e8bf5a';x.save();x.translate(s.x,s.y);x.rotate(s.l*4);const r=4*s.l+1;x.beginPath();x.moveTo(0,-r*2);x.lineTo(r*.5,-r*.5);x.lineTo(r*2,0);x.lineTo(r*.5,r*.5);x.lineTo(0,r*2);x.lineTo(-r*.5,r*.5);x.lineTo(-r*2,0);x.lineTo(-r*.5,-r*.5);x.fill();x.restore()}
 requestAnimationFrame(f)})(0);
+</script>
+<script>
+/* Draft Templates: exclusive section controller */
+(()=> {
+  const ids=["intro","postaci","kronika","notatki","mapa","status"];
+  const sections=ids.map(id=>document.getElementById(id)).filter(el=>el&&el.tagName.toLowerCase()==="section");
+  if(!sections.length)return;
+  function activate(id,writeHash=false){
+    const active=sections.find(el=>el.id===id);
+    if(!active)return;
+    sections.forEach(el=>{
+      const on=el===active;
+      el.classList.toggle("dt-active",on);
+      if(el.classList.contains("pane")||el.classList.contains("panel"))el.classList.toggle("on",on);
+      el.setAttribute("aria-hidden",String(!on));
+      el.inert=!on;
+    });
+    if(writeHash&&location.hash!=="#"+id)history.replaceState(null,"","#"+id);
+  }
+  document.addEventListener("click",event=>{
+    const control=event.target.closest('a[href^="#"],[data-go],[data-id],[data-t]');
+    if(!control)return;
+    const href=control.getAttribute("href");
+    const id=(href&&href.startsWith("#")?href.slice(1):null)||control.dataset.go||control.dataset.id||control.dataset.t;
+    if(!ids.includes(id))return;
+    if(control.tagName==="A")event.preventDefault();
+    requestAnimationFrame(()=>activate(id,true));
+  },true);
+  addEventListener("hashchange",()=>activate(location.hash.slice(1)));
+  const visibleDeck=[...document.querySelectorAll(".deck")].find(el=>!el.hidden&&ids.includes(el.id));
+  const activePane=sections.find(el=>(el.classList.contains("pane")||el.classList.contains("panel"))&&el.classList.contains("on"));
+  const initial=ids.includes(location.hash.slice(1))?location.hash.slice(1):(visibleDeck?.id||activePane?.id||"intro");
+  activate(initial);
+  const decks=[...document.querySelectorAll(".deck")];
+  if(decks.length){
+    const observer=new MutationObserver(()=>{
+      const visible=[...decks].find(el=>!el.hidden&&ids.includes(el.id));
+      if(visible)activate(visible.id);
+    });
+    decks.forEach(el=>observer.observe(el,{attributes:true,attributeFilter:["hidden"]}));
+  }
+})();
 </script>
 </body>
 </html>
