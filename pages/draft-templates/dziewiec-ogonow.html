@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dziewięć Ogonów Zimowego Księżyca — Kampania</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Zen+Antique&display=swap" rel="stylesheet">
+<style>
+:root{--washi:#efe8d9;--washi2:#e4dbc6;--ink:#14110f;--ink2:#3b342d;--red:#c8321f;--gold:#b8923a;--indigo:#26334d;
+ --mincho:"Shippori Mincho","Zen Antique","Cormorant Garamond",serif;--body:"Cormorant Garamond","Shippori Mincho",Georgia,serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:21px/1.55 var(--body);overflow-x:hidden;background:var(--washi)}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55;mix-blend-mode:multiply;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
+#petals{position:fixed;inset:0;z-index:60;pointer-events:none}
+#dot{position:fixed;z-index:70;width:14px;height:14px;border-radius:50%;background:var(--red);mix-blend-mode:multiply;pointer-events:none;transform:translate(-50%,-50%);transition:width .25s,height .25s,opacity .3s}
+#dot.big{width:48px;height:48px;opacity:.55}
+@media(pointer:coarse){#dot{display:none}}
+/* rail */
+.rail{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:14px}
+.rail button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;flex-direction:row-reverse}
+.rail .seal{width:46px;height:46px;background:var(--red);color:var(--washi);display:grid;place-items:center;font:800 24px var(--mincho);
+ border-radius:3px;box-shadow:0 4px 12px rgba(100,20,10,.35),inset 0 0 0 2px rgba(255,255,255,.18),inset 0 0 12px rgba(0,0,0,.25);transition:.35s;transform:rotate(-3deg)}
+.rail button:nth-child(even) .seal{transform:rotate(2.5deg)}
+.rail .lab{font:700 13px var(--mincho);letter-spacing:.3em;writing-mode:vertical-rl;opacity:0;transform:translateX(10px);transition:.35s;color:var(--ink);background:rgba(239,232,217,.85);padding:6px 3px}
+.rail button:hover .lab,.rail button.on .lab{opacity:1;transform:none}
+.rail button:hover .seal{transform:scale(1.12) rotate(0)}
+.rail button:not(.on) .seal{background:var(--ink);color:var(--washi)}
+.rail button.on .seal{background:var(--red);box-shadow:0 0 0 4px var(--washi),0 0 0 6px var(--red),0 10px 22px rgba(200,50,31,.5)}
+.rail button:focus-visible .seal{outline:3px solid var(--indigo);outline-offset:3px}
+.brand{position:fixed;left:22px;top:18px;z-index:50;font:800 15px var(--mincho);letter-spacing:.4em;writing-mode:vertical-rl;color:var(--ink)}
+.brand i{display:block;width:1px;height:50px;background:var(--ink);margin:10px auto 0}
+.pane{display:none;position:relative;z-index:2;min-height:100vh}
+.pane.on{display:block;animation:wipe 1.1s cubic-bezier(.7,0,.2,1)}
+@keyframes wipe{from{clip-path:circle(0% at 92% 50%)}to{clip-path:circle(150% at 92% 50%)}}
+.rv{opacity:0;transform:translateY(40px);filter:blur(5px);transition:1.1s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none;filter:none}
+h1,h2,h3{font-family:var(--mincho);margin:0;font-weight:800}
+.eyebrow{font:700 13px var(--mincho);letter-spacing:.5em;color:var(--red)}
+/* hero */
+.hero{height:100vh;min-height:640px;position:relative;overflow:hidden;display:grid;align-items:center}
+.layer{position:absolute;inset:0}
+.photo{background:linear-gradient(180deg,#d9d0bb,#b9ae96);}
+.photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15) brightness(1.1);mix-blend-mode:multiply;opacity:.8;transform:scale(1.08)}
+.fade{background:linear-gradient(180deg,rgba(239,232,217,.9),transparent 30%,transparent 60%,var(--washi))}
+.sun{position:absolute;right:16%;top:16%;width:min(34vw,420px);aspect-ratio:1;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#e24a31,var(--red) 55%,#8f1f12);box-shadow:0 0 120px rgba(200,50,31,.45);animation:breathe 7s ease-in-out infinite;mix-blend-mode:multiply}
+@keyframes breathe{50%{transform:scale(1.045);box-shadow:0 0 170px rgba(200,50,31,.6)}}
+.mt{position:absolute;left:-5%;right:-5%;bottom:-2px;width:110%}
+.kanji{position:absolute;right:6%;bottom:-6%;font:800 min(48vw,640px)/1 var(--mincho);color:var(--ink);opacity:.06;pointer-events:none;user-select:none}
+.htext{position:relative;z-index:5;padding:0 8vw;max-width:880px}
+.htext h1{font-size:clamp(46px,9vw,130px);line-height:.95;letter-spacing:-.01em;text-shadow:0 2px 0 rgba(255,255,255,.4)}
+.htext h1 span{color:var(--red)}
+.htext h1 em{display:block;font:italic 400 .26em var(--body);letter-spacing:.3em;color:var(--ink2);margin-top:14px}
+.htext p{max-width:520px;font-size:23px;margin:22px 0}
+.btn{all:unset;cursor:pointer;display:inline-flex;gap:14px;align-items:center;font:800 14px var(--mincho);letter-spacing:.3em;padding:15px 30px;background:var(--ink);color:var(--washi);position:relative;overflow:hidden;transition:.4s}
+.btn::before{content:"";position:absolute;inset:0;background:var(--red);transform:translateX(-101%);transition:.5s cubic-bezier(.7,0,.2,1)}
+.btn:hover::before{transform:none}.btn span{position:relative}.btn:focus-visible{outline:3px solid var(--indigo);outline-offset:3px}
+.vtitle{position:absolute;right:calc(10% + 30px);top:10%;writing-mode:vertical-rl;font:800 clamp(18px,2.6vw,34px) var(--mincho);letter-spacing:.45em;z-index:5;color:var(--washi);mix-blend-mode:normal;text-shadow:0 0 12px rgba(0,0,0,.35)}
+.wrap{max-width:1100px;margin:0 auto;padding:60px 90px 100px 40px}
+.sec{display:grid;grid-template-columns:90px 1fr;gap:30px;margin:60px 0;align-items:start}
+.sec .v{writing-mode:vertical-rl;font:800 34px var(--mincho);letter-spacing:.3em;color:var(--red);border-right:2px solid var(--ink);padding-right:18px;justify-self:end}
+.sec h2{font-size:clamp(32px,5vw,56px);margin-bottom:10px}
+.sec p{max-width:680px}
+.sec p:first-of-type::first-letter{font:800 3.6em/.8 var(--mincho);float:left;color:var(--red);padding:8px 10px 0 0}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:40px 0;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink)}
+.cols div{padding:26px 24px;border-right:1px solid rgba(20,17,15,.3)}.cols div:last-child{border:0}
+.cols b{font:800 56px var(--mincho);color:var(--red);display:block;line-height:1}
+.cols h3{font-size:22px;margin:8px 0}.cols p{margin:0;font-size:19px}
+.haiku{margin:50px auto;max-width:520px;text-align:center;font:italic 26px/1.6 var(--body);padding:34px;position:relative}
+.haiku::before,.haiku::after{content:"";position:absolute;left:0;right:0;height:14px;background:repeating-linear-gradient(90deg,var(--ink) 0 18px,transparent 18px 26px)}
+.haiku::before{top:0}.haiku::after{bottom:0}.haiku small{display:block;font:700 12px var(--mincho);letter-spacing:.4em;color:var(--red);margin-top:10px}
+/* postaci */
+.phead{padding:60px 90px 0 120px}.phead h2{font-size:clamp(40px,7vw,90px)}
+.scroller{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:40px 110px 70px 120px;cursor:grab;scrollbar-width:thin;scrollbar-color:var(--red) transparent}
+.scroller.drag{cursor:grabbing;scroll-snap-type:none}
+.kake{all:unset;flex:0 0 280px;height:560px;position:relative;scroll-snap-align:start;cursor:pointer;background:var(--washi2);
+ box-shadow:0 30px 40px -18px rgba(20,17,15,.55);border-top:14px solid var(--ink);border-bottom:14px solid var(--ink);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.kake::before,.kake::after{content:"";position:absolute;top:-16px;width:12px;height:12px;background:var(--gold);border-radius:50%}.kake::before{left:-6px}.kake::after{right:-6px}
+.kake:hover{transform:translateY(-14px) rotate(-1deg)}.kake:focus-visible{outline:3px solid var(--indigo);outline-offset:6px}
+.kake .im{position:absolute;inset:14px 14px 150px;overflow:hidden;background:var(--c)}
+.kake .im img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.2);mix-blend-mode:multiply;transition:1s;transform:scale(1.1)}
+.kake:hover .im img{filter:grayscale(0) contrast(1.05);transform:scale(1.2)}
+.kake .im::after{content:attr(data-k);position:absolute;right:6px;bottom:-26px;font:800 150px/1 var(--mincho);color:var(--washi);opacity:.55}
+.kake .nm{position:absolute;right:20px;top:34px;writing-mode:vertical-rl;font:800 26px var(--mincho);letter-spacing:.2em;color:var(--washi);text-shadow:0 2px 8px rgba(0,0,0,.6);z-index:3}
+.kake .t{position:absolute;left:18px;right:18px;bottom:22px}.kake .r{font:700 12px var(--mincho);letter-spacing:.3em;color:var(--red)}
+.kake .t p{margin:6px 0 0;font-size:18px;line-height:1.35;color:var(--ink2)}
+.kake .hk{position:absolute;left:24px;top:30px;width:38px;height:38px;background:var(--red);color:var(--washi);display:grid;place-items:center;font:800 20px var(--mincho);z-index:3;transform:rotate(-4deg)}
+.drawer{position:fixed;inset:0;z-index:80;display:none;background:rgba(20,17,15,.7);backdrop-filter:blur(4px)}
+.drawer.on{display:block;animation:fi .4s}@keyframes fi{from{opacity:0}}
+.dpan{position:absolute;right:0;top:0;bottom:0;width:min(560px,100%);background:var(--washi);padding:56px 44px;overflow:auto;animation:sl .7s cubic-bezier(.2,.8,.2,1);border-left:12px solid var(--ink)}
+@keyframes sl{from{transform:translateX(100%)}}
+.dpan h2{font-size:48px}.dpan .big{font:800 220px/1 var(--mincho);color:var(--red);opacity:.1;position:absolute;right:10px;top:40px;pointer-events:none}
+.dpan .x{all:unset;cursor:pointer;position:absolute;top:14px;right:20px;font:800 32px var(--mincho)}.dpan .x:focus-visible{outline:3px solid var(--indigo)}
+.stat{margin:12px 0;font:700 13px var(--mincho);letter-spacing:.25em;display:flex;align-items:center;gap:12px}.stat span{width:90px}
+.brush{flex:1;height:10px;background:rgba(20,17,15,.12);position:relative}
+.brush i{position:absolute;inset:0 auto 0 0;background:var(--ink);width:0;transition:1.4s .3s cubic-bezier(.2,.8,.2,1);clip-path:polygon(0 20%,98% 0,100% 100%,0 85%)}
+/* kronika */
+.emaki{overflow-x:auto;overflow-y:hidden;padding:30px 120px 70px;scrollbar-width:thin;scrollbar-color:var(--red) transparent}
+.emaki-in{display:flex;position:relative;height:640px;padding-top:30px;gap:0;width:max-content}
+.emaki-in::before{content:"";position:absolute;left:0;right:0;top:318px;height:6px;background:var(--ink);clip-path:polygon(0 40%,10% 0,30% 70%,60% 10%,100% 60%,100% 100%,0 100%)}
+.ep{width:380px;position:relative;flex:none;padding:0 20px}
+.ep .pt{position:absolute;left:50%;top:306px;width:30px;height:30px;transform:translateX(-50%) rotate(45deg);background:var(--red);border:4px solid var(--washi);box-shadow:0 0 0 2px var(--ink);z-index:4}
+.ep .cd{background:var(--washi2);padding:0 0 20px;box-shadow:0 20px 30px -14px rgba(20,17,15,.45);position:absolute;left:20px;right:20px;transition:.5s}
+.ep:nth-child(odd) .cd{top:0}.ep:nth-child(even) .cd{bottom:0}
+.ep .cd:hover{transform:scale(1.03)}
+.ep .im{height:150px;background:var(--c);overflow:hidden;position:relative}.ep .im img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.2);mix-blend-mode:multiply}
+.ep .cd:hover img{filter:none}
+.ep .d{font:800 13px var(--mincho);letter-spacing:.3em;color:var(--red);padding:14px 18px 0}.ep h3{font-size:24px;padding:2px 18px}.ep p{margin:4px 0 0;padding:0 18px;font-size:18px;line-height:1.4}
+.hint{text-align:center;font:700 12px var(--mincho);letter-spacing:.5em;color:var(--ink2)}
+/* viewports */
+.vp{margin:30px 0;min-height:60vh;position:relative;display:grid;place-items:center;text-align:center;padding:50px;border:10px solid var(--ink);outline:2px solid var(--gold);outline-offset:-22px;
+ background:repeating-linear-gradient(90deg,transparent 0 119px,rgba(20,17,15,.18) 119px 121px),repeating-linear-gradient(0deg,transparent 0 119px,rgba(20,17,15,.18) 119px 121px),rgba(228,219,198,.6)}
+.vp .k{font:800 90px var(--mincho);color:var(--red)}.vp h3{font-size:30px}.vp code{background:var(--ink);color:var(--washi);padding:4px 12px;font:14px monospace}
+/* status */
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+.card{background:var(--washi2);padding:30px;position:relative;box-shadow:0 24px 30px -18px rgba(20,17,15,.5);border-top:6px solid var(--ink)}
+.moon{width:150px;height:150px;border-radius:50%;margin:0 auto 12px;background:#f7f1e0;box-shadow:inset -34px 0 0 0 #14110f,0 0 60px rgba(184,146,58,.55),0 0 0 6px var(--ink);position:relative;overflow:hidden}
+.card ul{list-style:none;margin:0;padding:0}.card li{padding:10px 0 10px 34px;border-bottom:1px dashed rgba(20,17,15,.3);position:relative}
+.card li::before{content:"";position:absolute;left:2px;top:17px;width:14px;height:14px;background:var(--c);transform:rotate(45deg)}
+.card li b{font:800 15px var(--mincho);letter-spacing:.1em}
+footer{position:relative;z-index:2;text-align:center;padding:30px;font:700 12px var(--mincho);letter-spacing:.5em;color:var(--ink2)}
+@media(max-width:860px){
+ .rail{right:0;left:0;top:auto;bottom:0;transform:none;flex-direction:row;justify-content:center;background:var(--washi);padding:8px;border-top:2px solid var(--ink);gap:8px}
+ .rail button{flex-direction:column;gap:2px}.rail .lab{writing-mode:horizontal-tb;opacity:1;transform:none;font-size:10px;letter-spacing:.1em;padding:0;background:none}.rail .seal{width:38px;height:38px;font-size:19px}
+ .brand{display:none}.wrap{padding:40px 20px 120px}.sec{grid-template-columns:1fr}.sec .v{writing-mode:horizontal-tb;border:0;justify-self:start;padding:0}
+ .cols,.sg{grid-template-columns:1fr}.cols div{border-right:0;border-bottom:1px solid rgba(20,17,15,.3)}
+ .phead{padding:40px 20px 0}.scroller{padding:30px 20px 120px}.emaki{padding:20px 20px 120px}.vtitle{display:none}.sun{right:-8%}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+</style>
+</head>
+<body>
+<canvas id="petals"></canvas><div id="dot"></div>
+<div class="brand">九尾 · 冬月<i></i></div>
+<nav class="rail" id="rail" aria-label="Sekcje kampanii"></nav>
+
+<!-- INTRO -->
+<section class="pane on" id="intro" aria-label="Intro">
+  <div class="hero">
+    <div class="layer photo"><img data-img="hero" alt="" loading="eager" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+    <div class="layer fade"></div><div class="sun"></div><div class="kanji">狐</div>
+    <svg class="mt" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 300V190C120 130 190 60 300 120s160 120 270 40S720 40 860 110s190 110 300 20 180-50 280-10v90z" fill="#14110f" opacity=".16"/><path d="M0 300V230C150 170 240 140 360 190s200 70 330 0 230-100 380-30 250 60 370 10v130z" fill="#14110f" opacity=".32"/><path d="M0 300V260C160 230 300 210 440 250s300 20 460-20 330-30 540 20v50z" fill="#14110f"/></svg>
+    <div class="vtitle">冬の月に九つの尾</div>
+    <div class="htext">
+      <div class="eyebrow">KAMPANIA · FANTASY YŌKAI</div>
+      <h1>Dziewięć <span>Ogonów</span><em>ZIMOWEGO KSIĘŻYCA</em></h1>
+      <p>Cesarstwo Akitsu śpi pod śniegiem, a nad szczytem Hōshi wschodzi księżyc, którego nikt nie pamięta. Lisica Tamamo zrzuciła osiem ogonów. Dziewiąty trzyma w zębach — i czeka na kogoś, kto zechce go odebrać.</p>
+      <button class="btn" data-go="postaci"><span>WEJDŹ NA ŚCIEŻKĘ</span><span>→</span></button>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="sec rv"><div class="v">序章</div><div><div class="eyebrow">WPROWADZENIE</div><h2>Cisza przed pierwszym śniegiem</h2>
+      <p>Przez trzy pokolenia cesarstwo żyło w uścisku paktu: duchy trzymały się lasów, ludzie dróg. Pakt pękł, gdy z Wielkiego Wodospadu zniknął kapłan strzegący pieczęci. Teraz wsie zamarzają w środku lata, a w świątyniach śpiewają głosy bez ust.</p>
+      <p>Poniżej znajdziecie ton kampanii, zasady przy stole i pierwsze ślady. To miejsce na wprowadzenie dla graczy.</p></div></div>
+    <div class="cols rv"><div><b>一</b><h3>Honor</h3><p>Dane słowo wiąże mechanicznie. Kto je łamie, traci Twarz.</p></div><div><b>二</b><h3>Duchy</h3><p>Każdy kami ma imię, cenę i jedno życzenie, którego nie wypowie.</p></div><div><b>三</b><h3>Zima</h3><p>Zimno jest zasobem. Ogrzewa się je rytuałem, ogniem albo cudzym życiem.</p></div></div>
+    <div class="haiku rv">„Dziewiąty ogon<br>zamiata ślad na śniegu —<br>księżyc liczy kroki.”<small>PIEŚŃ WĘDROWNEGO MNICHA</small></div>
+  </div>
+</section>
+
+<!-- POSTACI -->
+<section class="pane" id="postaci" aria-label="Postaci">
+  <div class="phead"><div class="eyebrow">BOHATEROWIE I DUCHY</div><h2>Postaci</h2><p>Przeciągnij galerię w bok. Wybierz zwój, by otworzyć kartę postaci.</p></div>
+  <div class="scroller" id="scroller"></div>
+</section>
+
+<!-- KRONIKA -->
+<section class="pane" id="kronika" aria-label="Kronika">
+  <div class="phead"><div class="eyebrow">EMAKI · ZWÓJ DZIEJÓW</div><h2>Kronika</h2></div>
+  <div class="emaki" id="emaki"><div class="emaki-in" id="ein"></div></div>
+  <div class="hint">← PRZEWIJAJ ZWÓJ →</div>
+</section>
+
+<!-- NOTATKI -->
+<section class="pane" id="notatki" aria-label="Notatki"><div class="wrap">
+  <div class="eyebrow">ZAPISKI DRUŻYNY</div><h2 style="font-size:clamp(40px,7vw,90px)">Notatki</h2>
+  <div class="vp" id="notes-viewport" data-viewport="notatki"><div><div class="k">帳</div><h3>Viewport Notatek</h3><p>Tutaj zostanie osadzony moduł notatek.</p><code>#notes-viewport</code></div></div>
+</div></section>
+
+<!-- MAPA -->
+<section class="pane" id="mapa" aria-label="Mapa"><div class="wrap">
+  <div class="eyebrow">CESARSTWO AKITSU</div><h2 style="font-size:clamp(40px,7vw,90px)">Mapa</h2>
+  <div class="vp" id="map-viewport" data-viewport="mapa"><div><div class="k">地</div><h3>Viewport Mapy</h3><p>Tutaj zostanie osadzona interaktywna mapa.</p><code>#map-viewport</code></div></div>
+</div></section>
+
+<!-- STATUS -->
+<section class="pane" id="status" aria-label="Status"><div class="wrap">
+  <div class="eyebrow">STAN KAMPANII</div><h2 style="font-size:clamp(40px,7vw,90px)">Status</h2>
+  <div class="sg" style="margin-top:30px">
+    <div class="card rv"><div class="moon"></div><div style="text-align:center;font:800 14px var(--mincho);letter-spacing:.3em">FAZA: PRZYBYWAJĄCY KSIĘŻYC</div>
+      <svg viewBox="0 0 360 180" id="tails" style="width:100%;margin-top:12px" aria-label="Dziewięć ogonów, sześć rozpalonych"></svg>
+      <div style="text-align:center;font:700 13px var(--mincho);letter-spacing:.3em">OGONY ODZYSKANE: <b id="tc">0</b> / 9</div></div>
+    <div><div class="card rv" id="party"></div><div class="card rv" style="margin-top:30px"><ul id="thr"></ul></div></div>
+  </div>
+</div></section>
+
+<div class="drawer" id="drawer"><div class="dpan" id="dpan"></div></div>
+<footer>九尾 · MOCKUP KAMPANII · 冬月</footer>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+/* ===== OBRAZY (hotlink) — podmień na własne / licencjonowane =====
+   Każdy wpis: id zdjęcia Unsplash. Jeśli obraz się nie załaduje, zostaje kolorowe tło + kanji. */
+const U=id=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1400&q=70`;
+const IMG={hero:'1493976040374-85c8e12f0c0e',fox:'1474511320723-9a56873867b5',temple:'1528360983277-13d401cdc186',
+ forest:'1448375240586-882707db888b',mist:'1470071459604-3b5ec3a7fe05',night:'1519681393784-d120267933ba',peaks:'1506905925346-21bda4d32df4',
+ lantern:'1545569341-9eb8b30979d9',aurora:'1531366936337-7c912a4589a7'};
+$$('img[data-img]').forEach(i=>i.src=U(IMG[i.dataset.img]));
+const im=(k,c)=>`<img src="${U(IMG[k])}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`;
+
+/* ===== nawigacja ===== */
+const S=[['intro','Intro','序'],['postaci','Postaci','人'],['kronika','Kronika','記'],['notatki','Notatki','帳'],['mapa','Mapa','地'],['status','Status','状']];
+S.forEach(([id,l,k])=>{const b=document.createElement('button');b.dataset.id=id;b.setAttribute('aria-label',l);b.innerHTML=`<span class="seal">${k}</span><span class="lab">${l.toUpperCase()}</span>`;b.onclick=()=>go(id);$('#rail').appendChild(b)});
+function go(id,push=true){
+  if(!S.some(s=>s[0]===id))id='intro';
+  $$('.pane').forEach(p=>p.classList.toggle('on',p.id===id));$$('.rail button').forEach(b=>b.classList.toggle('on',b.dataset.id===id));
+  if(push)history.replaceState(null,'','#'+id);scrollTo(0,0);
+  setTimeout(()=>{rv();if(id==='status')status()},40);
+}
+$$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));addEventListener('hashchange',()=>go(location.hash.slice(1),false));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+const rv=()=>$$('.pane.on .rv:not(.in)').forEach(e=>io.observe(e));
+
+/* ===== postaci ===== */
+const CH=[
+ {n:'月子',p:'Tsukiko',r:'MIKO · LISIA ŻONA',k:'狐',c:'#8f3a2a',i:'fox',b:'Kapłanka sprzymierzona z lisicą Tamamo. Jej cień ma o jeden ogon więcej niż ona sama.',s:{SIŁA:40,DUCH:96,SPRYT:80,HONOR:70}},
+ {n:'嵐',p:'Kaito Arashi',r:'RONIN · BEZPAŃSKI MIECZ',k:'刀',c:'#3b4a63',i:'peaks',b:'Dawny strażnik daimyō, który odmówił rozkazu spalenia wioski. Jego katana nie lubi słońca.',s:{SIŁA:94,DUCH:55,SPRYT:62,HONOR:88}},
+ {n:'朱音',p:'Akane',r:'SHINOBI · CIEŃ ZAPOMNIANYCH',k:'影',c:'#5a2a2a',i:'night',b:'Włamuje się do snów, nie do domów. Wciąż nie wie, kto zlecił jej pierwsze zadanie.',s:{SIŁA:52,DUCH:60,SPRYT:98,HONOR:34}},
+ {n:'豊',p:'Mistrz Hōshō',r:'MNICH · WARZYCIEL SAKE',k:'酒',c:'#6b5a2a',i:'temple',b:'Warzy napój, po którym duchy mówią prawdę. Mówi, że sam nigdy nie próbował.',s:{SIŁA:48,DUCH:90,SPRYT:72,HONOR:80}},
+ {n:'墨',p:'Sumi',r:'MALARZ · OŻYWIACZ TUSZU',k:'墨',c:'#222',i:'mist',b:'Co namaluje, to ożyje — na jeden dzień. Rysuje tylko to, czego się boi.',s:{SIŁA:30,DUCH:84,SPRYT:90,HONOR:60}},
+ {n:'玉藻',p:'Tamamo-no-Mae',r:'KITSUNE · DZIEWIĘCIOOGONIASTA',k:'尾',c:'#a02a1c',i:'lantern',b:'Najstarsza lisica świata. Zrzuciła osiem ogonów, by zapomnieć. Zapomniała tylko siebie.',s:{SIŁA:80,DUCH:100,SPRYT:99,HONOR:40}},
+ {n:'烏',p:'Karasu-tengu',r:'TENGU · STRAŻNIK GÓRY',k:'烏',c:'#1c2430',i:'forest',b:'Pilnuje ścieżki na szczyt Hōshi. Przepuszcza tylko tych, którzy zdołają go rozśmieszyć.',s:{SIŁA:85,DUCH:75,SPRYT:70,HONOR:90}},
+ {n:'守',p:'Lord Mori',r:'DAIMYŌ · PAN ZAMKU ZIMY',k:'城',c:'#4a3a56',i:'aurora',b:'Rządzi zamkiem z lodu i protokołu. Jego służba ani nie je, ani nie śpi.',s:{SIŁA:60,DUCH:50,SPRYT:85,HONOR:20}}];
+(function(){const sc=$('#scroller');
+ CH.forEach((c,i)=>{const b=document.createElement('button');b.className='kake';b.style.setProperty('--c',c.c);
+  b.innerHTML=`<div class="hk">${c.k}</div><div class="nm">${c.n}</div><div class="im" data-k="${c.k}">${im(c.i)}</div><div class="t"><div class="r">${c.r}</div><h3 style="font-size:26px">${c.p}</h3><p>${c.b.split('.')[0]}.</p></div>`;
+  b.onclick=()=>{if(moved>6)return;open(c)};sc.appendChild(b)});
+ let d=0,sx=0,sl=0,moved=0;
+ sc.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;d=1;moved=0;sx=e.clientX;sl=sc.scrollLeft});
+ addEventListener('pointermove',e=>{if(!d)return;moved=Math.abs(e.clientX-sx);if(moved>6)sc.classList.add('drag');sc.scrollLeft=sl-(e.clientX-sx)});
+ addEventListener('pointerup',()=>{d=0;sc.classList.remove('drag');setTimeout(()=>moved=0,50)});
+ sc.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){sc.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+})();
+function open(c){
+ $('#dpan').innerHTML=`<button class="x" aria-label="Zamknij">×</button><div class="big">${c.k}</div><div class="eyebrow">${c.r}</div><h2>${c.p}</h2><p>${c.b}</p>${Object.entries(c.s).map(([k,v])=>`<div class="stat"><span>${k}</span><div class="brush"><i data-w="${v}"></i></div><b>${v}</b></div>`).join('')}<p style="margin-top:28px;font-style:italic;color:var(--ink2)">Pełna karta, relacje i historia postaci pojawią się tutaj.</p>`;
+ $('#drawer').classList.add('on');$('.x').onclick=()=>$('#drawer').classList.remove('on');
+ requestAnimationFrame(()=>$$('.brush i').forEach(i=>i.style.width=i.dataset.w+'%'));
+}
+$('#drawer').onclick=e=>{if(e.target.id==='drawer')e.target.classList.remove('on')};
+addEventListener('keydown',e=>{if(e.key==='Escape')$('#drawer').classList.remove('on')});
+
+/* ===== kronika ===== */
+const EV=[['I · PIERWSZY ŚNIEG','Świątynia bez głosu','Drużyna schodzi do wioski, w której zamilkły wszystkie dzwony.','forest','#2d3a2f'],
+['II · NOC LATARNI','Festiwal umarłych','Duchy wracają na jedną noc. Jeden z nich prosi o miecz Kaita.','lantern','#6a2a1c'],
+['III · ŚNIEŻNA PRZEPRAWA','Most Tengu','Karasu wystawia próbę: każdy musi opowiedzieć dowcip o własnej śmierci.','peaks','#2c3548'],
+['IV · MROŹNY KSIĘŻYC','Sen Akane','Shinobi odkrywa, że zlecenie przyszło z jej własnej przyszłości.','night','#1d2234'],
+['V · ZAMEK ZIMY','Uczta Lorda Moriego','Pod stołem tańczą cienie. Sumi dorysowuje drzwi tam, gdzie ich nie było.','aurora','#33283d'],
+['VI · DZIEWIĄTY OGON','Lisica nad wodospadem','Tamamo składa propozycję: jeden ogon za jedno imię.','fox','#8f3a2a']];
+EV.forEach((e,i)=>$('#ein').insertAdjacentHTML('beforeend',`<div class="ep"><div class="pt"></div><div class="cd"><div class="im" style="--c:${e[4]}">${im(e[3])}</div><div class="d">${e[0]}</div><h3>${e[1]}</h3><p>${e[2]}</p></div></div>`));
+$('#emaki').addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.currentTarget.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+
+/* ===== status ===== */
+const PARTY=[['Tsukiko',.85],['Kaito',.55],['Akane',.9],['Hōshō',.7],['Sumi',.4]];
+const TH=[['Dziewiąty ogon','#c8321f','Aktywny'],['Zaginiony kapłan pieczęci','#26334d','Poszukiwany'],['Dług wobec tengu','#b8923a','Otwarty'],['Zamek Lorda Moriego','#4a3a56','Nieodkryty']];
+function status(){
+ if(!$('#party').children.length){
+  $('#party').innerHTML=`<h3 style="font-size:24px;margin-bottom:10px">Kondycja drużyny</h3>`+PARTY.map(([n,v])=>`<div class="stat"><span>${n.toUpperCase()}</span><div class="brush"><i data-w="${v*100}"></i></div><b>${v*100|0}</b></div>`).join('');
+  $('#thr').innerHTML=TH.map(t=>`<li style="--c:${t[1]}"><b>${t[0].toUpperCase()}</b><br><small>${t[2]}</small></li>`).join('');
+  let h='';for(let i=0;i<9;i++){const a=(i-4)*17*Math.PI/180,x=180+Math.sin(a)*0,ex=180+Math.sin(a)*150,ey=170-Math.cos(a)*140;
+   h+=`<path class="tl" d="M180 175 Q ${180+Math.sin(a)*90} ${170-Math.cos(a)*40} ${ex} ${ey}" fill="none" stroke="${i<6?'#c8321f':'rgba(20,17,15,.25)'}" stroke-width="${i<6?9:6}" stroke-linecap="round" style="${i<6?`filter:drop-shadow(0 0 5px rgba(200,50,31,.6))`:''};stroke-dasharray:300;stroke-dashoffset:300;transition:2s ${i*.15}s"/>`}
+  $('#tails').innerHTML=h;
+ }
+ setTimeout(()=>{$$('.pane.on .brush i').forEach(i=>i.style.width=i.dataset.w+'%');$$('.tl').forEach(t=>t.style.strokeDashoffset=0);let n=0;const t=setInterval(()=>{$('#tc').textContent=++n;if(n>=6)clearInterval(t)},180)},100);
+}
+
+/* ===== płatki sakury + kursor-tusz ===== */
+(function(){const c=$('#petals'),x=c.getContext('2d');let W,H;const P=[];
+ const rs=()=>{W=c.width=innerWidth;H=c.height=innerHeight};rs();addEventListener('resize',rs);
+ for(let i=0;i<46;i++)P.push({x:Math.random()*W,y:Math.random()*H,s:Math.random()*9+5,v:Math.random()*.9+.4,w:Math.random()*6,r:Math.random()*6,a:Math.random()*.4+.45});
+ (function f(){x.clearRect(0,0,W,H);P.forEach(p=>{p.y+=p.v;p.w+=.02;p.x+=Math.sin(p.w)*.8+.3;p.r+=.015;if(p.y>H+20){p.y=-20;p.x=Math.random()*W}
+  x.save();x.translate(p.x,p.y);x.rotate(p.r);x.scale(1,.6+Math.abs(Math.sin(p.r*2))*.4);x.globalAlpha=p.a;x.fillStyle='#e8a2a0';
+  x.beginPath();x.moveTo(0,-p.s);x.bezierCurveTo(p.s,-p.s,p.s,p.s*.6,0,p.s);x.bezierCurveTo(-p.s,p.s*.6,-p.s,-p.s,0,-p.s);x.fill();x.restore()});requestAnimationFrame(f)})();
+ const d=$('#dot');addEventListener('pointermove',e=>{d.style.left=e.clientX+'px';d.style.top=e.clientY+'px';d.classList.toggle('big',!!e.target.closest('button,a'))});
+ /* paralaksa hero */
+ const ph=$('.photo img'),sun=$('.sun');addEventListener('pointermove',e=>{const mx=e.clientX/innerWidth-.5,my=e.clientY/innerHeight-.5;ph.style.transform=`scale(1.08) translate(${mx*-22}px,${my*-14}px)`;sun.style.translate=`${mx*30}px ${my*20}px`});
+})();
+go(location.hash.slice(1)||'intro',false);
+</script>
+</body>
+</html>
