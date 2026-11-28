@@ -98,3 +98,51 @@
 .relationship-style-section .dialog-field-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 
 .local-save-note{margin:8px 0 0;color:#9a9078;font:italic 12px/1.45 Georgia,serif}
+
+
+/* Menaces of Irensberg UI skin — interface only; graph data styling remains independent. */
+:root{--display:'IM Fell English SC',Georgia,serif;--mono:'IM Fell English',Georgia,serif;--paper:#d8ceb0;--kraft:#d8ceb0;--kraft-dark:#a88a46;--amber:#b8b830;--soot:#0f1211;--panel:rgba(15,18,17,.96);--panel-line:rgba(168,138,70,.62);--muted:#9a9078}
+body{font-family:var(--mono);color:var(--paper)}
+.panel,.control-window,.dossier-window,.legend,.dialog,.context-menu{background:linear-gradient(155deg,rgba(25,29,23,.97),rgba(10,12,11,.97));border:1px solid rgba(168,138,70,.62);border-radius:3px;box-shadow:0 12px 34px rgba(0,0,0,.52),inset 0 0 0 1px rgba(216,206,176,.035);backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px)}
+.brand{font:13px var(--display);letter-spacing:.16em;color:#d8ceb0}.brand strong{color:#e6dcc0}.brand-divider{color:#a88a46}
+.canvas-tools{background:rgba(15,18,17,.94);border-color:rgba(168,138,70,.6)}
+.canvas-tools button,.icon-button{border:1px solid #8a795a;border-radius:2px;background:linear-gradient(145deg,#2b3024,#141812);color:#e6dcc0;font:18px var(--display)}
+.canvas-tools button:hover,.icon-button:hover{background:#7a2a24;border-color:#b86d5e;color:#fff0df}
+.tabs{background:rgba(10,12,11,.72);border-color:rgba(168,138,70,.35)}
+.tab{font:16px var(--display);letter-spacing:.12em;color:#9a9078;border-radius:2px}
+.tab:hover{background:rgba(122,42,36,.22);color:#e6dcc0}
+.tab.active{background:linear-gradient(145deg,#66502f,#3b2c1e);border-color:#a88a46;color:#f0e4cd}
+.panel-title h2,.dialog h2,.dossier-window-head h2{color:#e6dcc0;font:400 21px/1.2 var(--display);letter-spacing:.08em}
+.control-group h3,.entity-form-section>h3,.custom-fields-head h3,.relationship-style-section h3{color:#d8ceb0;font:400 16px/1.25 var(--display);letter-spacing:.08em}
+.eyebrow,.dossier-type{color:#b8b830;font:11px var(--display);letter-spacing:.14em}
+.check-row,.field-label,.dialog label,.entity-form-section label{color:#d8ceb0;font:14px/1.4 var(--mono)}
+.check-row input,.dialog input[type=checkbox],.dialog input[type=radio]{accent-color:#a88a46}
+.subtle-button,.primary-button,.danger-button,.file-trigger,.markdown-toolbar button,.dossier-actions button,.segmented button,.custom-field-row button{border:1px solid rgba(168,138,70,.72);border-radius:2px;background:linear-gradient(145deg,#252a20,#111510);color:#e6dcc0;font:13px/1.3 var(--display);letter-spacing:.045em;text-decoration:none}
+.subtle-button:hover,.file-trigger:hover,.markdown-toolbar button:hover,.dossier-actions button:hover,.segmented button:hover{background:#66502f;color:#fff0d4;border-color:#d0ad63}
+.primary-button{background:linear-gradient(145deg,#a88a46,#66502f);color:#100f0b;border-color:#d3b56c}
+.primary-button:hover{background:#d0ad63;color:#100f0b}
+.danger-button{background:linear-gradient(145deg,#7a2a24,#451b18);border-color:#b86d5e;color:#f4dfcf}
+.segmented{background:rgba(5,7,5,.55);border-color:rgba(168,138,70,.42)}
+.segmented button{border:0;background:transparent;color:#b8ad91}
+.segmented button[aria-pressed=true]{background:#66502f;color:#fff0d4}
+input:not([type=checkbox]):not([type=radio]):not([type=color]),select,textarea,.custom-field-row input,.custom-field-row select,#savedViews{border:1px solid rgba(168,138,70,.62);border-radius:2px;background:rgba(8,11,9,.92);color:#e6dcc0;font:14px/1.4 var(--mono);accent-color:#a88a46}
+input::placeholder,textarea::placeholder{color:#8e856e}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(184,184,48,.65);outline-offset:1px;border-color:#b8b830}
+.control-group,.panel-title,.dossier-window-head,.entity-form-section,.relationship-style-section{border-color:rgba(168,138,70,.28)}
+.dossier-name{color:#e6dcc0;font:400 27px/1.15 var(--display)}
+.dossier-fields dt,.label-control-title,.muted,.status-line,.search-results{color:#a69a7d}
+.dossier-fields dd,.dossier-content{color:#e0d5bb}
+.dossier-notes,.markdown-preview{background:rgba(0,0,0,.28);border-color:#a88a46;color:#e0d5bb}
+.dossier-notes a,.markdown-preview a{color:#d6b66e}
+.dossier-notes code,.markdown-preview code{background:rgba(122,42,36,.25);color:#e8c27b}
+.search-label,.search-label input{color:#d8ceb0}
+.search-label input{background:rgba(8,11,9,.92);border-color:rgba(168,138,70,.62)}
+.dialog,.context-menu{color:#d8ceb0}
+.dialog-head{border-color:rgba(168,138,70,.35)}
+.dialog-actions{border-color:rgba(168,138,70,.28)}
+.toast{background:#171a13;border:1px solid #a88a46;color:#e6dcc0;font:14px var(--mono)}
+.modal-shade{background:rgba(3,5,4,.78);backdrop-filter:blur(4px)}
+.legend-section{border-color:rgba(168,138,70,.25)}
+.local-save-note{color:#9a9078;font:italic 13px var(--mono)}
+@media(prefers-reduced-motion:reduce){.panel,.subtle-button,.primary-button,.danger-button,.file-trigger,.tab{transition:none}}
+
