@@ -94,6 +94,15 @@ dialog button{position:absolute;top:10px;right:14px;background:none;border:0;col
 .bars{max-width:1200px;margin:3rem auto 0}.bar{display:grid;grid-template-columns:200px 1fr 50px;gap:1rem;align-items:center;margin:.8rem 0;font:600 .7rem var(--b);letter-spacing:.25em;text-transform:uppercase;color:var(--mute)}
 .bar i{height:10px;border:1px solid var(--au3);position:relative;display:block}.bar i::after{content:"";position:absolute;inset:2px;width:0;background:var(--gold);transition:2s;transition-delay:.4s}.bar.in i::after{width:var(--w)}
 @media(max-width:800px){#fl{display:none}header{gap:.6rem}header a{letter-spacing:.15em;font-size:.6rem}.row{grid-template-columns:60px 1fr}.num{font-size:2rem}.bar{grid-template-columns:1fr 60px}.bar i{grid-column:1/-1;order:3}}
+
+/* Draft Templates: exactly one campaign section is visible at a time. */
+section#intro:not(.dt-active),
+section#postaci:not(.dt-active),
+section#kronika:not(.dt-active),
+section#notatki:not(.dt-active),
+section#mapa:not(.dt-active),
+section#status:not(.dt-active){display:none!important}
+section.dt-active{display:revert}
 </style>
 </head>
 <body>
@@ -176,6 +185,48 @@ document.querySelectorAll('.rv').forEach((e,i)=>{e.style.transitionDelay=(i%4)*.
 const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('#nav a,#fl a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+e.target.id))}),{threshold:.5});
 document.querySelectorAll('section').forEach(s=>so.observe(s));
 addEventListener('mousemove',e=>{document.body.style.setProperty('--mx',e.clientX+'px');document.body.style.setProperty('--my',e.clientY+'px')});
+</script>
+<script>
+/* Draft Templates: exclusive section controller */
+(()=> {
+  const ids=["intro","postaci","kronika","notatki","mapa","status"];
+  const sections=ids.map(id=>document.getElementById(id)).filter(el=>el&&el.tagName.toLowerCase()==="section");
+  if(!sections.length)return;
+  function activate(id,writeHash=false){
+    const active=sections.find(el=>el.id===id);
+    if(!active)return;
+    sections.forEach(el=>{
+      const on=el===active;
+      el.classList.toggle("dt-active",on);
+      if(el.classList.contains("pane")||el.classList.contains("panel"))el.classList.toggle("on",on);
+      el.setAttribute("aria-hidden",String(!on));
+      el.inert=!on;
+    });
+    if(writeHash&&location.hash!=="#"+id)history.replaceState(null,"","#"+id);
+  }
+  document.addEventListener("click",event=>{
+    const control=event.target.closest('a[href^="#"],[data-go],[data-id],[data-t]');
+    if(!control)return;
+    const href=control.getAttribute("href");
+    const id=(href&&href.startsWith("#")?href.slice(1):null)||control.dataset.go||control.dataset.id||control.dataset.t;
+    if(!ids.includes(id))return;
+    if(control.tagName==="A")event.preventDefault();
+    requestAnimationFrame(()=>activate(id,true));
+  },true);
+  addEventListener("hashchange",()=>activate(location.hash.slice(1)));
+  const visibleDeck=[...document.querySelectorAll(".deck")].find(el=>!el.hidden&&ids.includes(el.id));
+  const activePane=sections.find(el=>(el.classList.contains("pane")||el.classList.contains("panel"))&&el.classList.contains("on"));
+  const initial=ids.includes(location.hash.slice(1))?location.hash.slice(1):(visibleDeck?.id||activePane?.id||"intro");
+  activate(initial);
+  const decks=[...document.querySelectorAll(".deck")];
+  if(decks.length){
+    const observer=new MutationObserver(()=>{
+      const visible=[...decks].find(el=>!el.hidden&&ids.includes(el.id));
+      if(visible)activate(visible.id);
+    });
+    decks.forEach(el=>observer.observe(el,{attributes:true,attributeFilter:["hidden"]}));
+  }
+})();
 </script>
 </body>
 </html>
