@@ -439,6 +439,7 @@
 
       const $ = (s, r = document) => r.querySelector(s);
       const el = (t, h, c) => { const e = document.createElement(t); if (h) e.innerHTML = h; if (c) e.className = c; return e; };
+      const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
       const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
       const dead = new Set();
       const SVGNS = "http://www.w3.org/2000/svg";
