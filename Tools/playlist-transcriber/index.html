@@ -23,6 +23,7 @@
     .hint{margin:9px 0 0;color:#838b97;font-size:13px;line-height:1.35}.divider{height:1px;background:var(--line);margin:20px 0}.options{display:grid;grid-template-columns:1fr 1fr;gap:14px}.checks{display:flex;flex-wrap:wrap;gap:9px 18px;margin-top:8px}.check{display:flex;align-items:center;gap:8px;color:#c5cad3;font-size:15px}.check input{width:15px;height:15px;accent-color:#dfe3e9}
     .connection{padding:14px 15px;border:1px solid #aeb8c71f;border-radius:5px;background:#080a0e80}.connection-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.connection strong{font:13px Voltaire,sans-serif;letter-spacing:.1em}.status{font:9px "DM Mono",monospace;letter-spacing:.1em;color:#d0a4a4}.status.online{color:#9bc5aa}.connection p{margin:7px 0 0;color:#929aa6;font-size:13px;line-height:1.4}.hardware{margin-top:12px;display:flex;justify-content:space-between;color:#aeb5c0;font:10px "DM Mono",monospace}.hardware span:last-child{color:#e0e4eb}
     .side-stack{display:grid;gap:18px}.side-body{padding:17px 18px}.feature{display:flex;gap:11px;padding:10px 0;border-bottom:1px solid #dce1ea12}.feature:last-child{border:0}.feature-icon{width:28px;height:28px;display:grid;place-items:center;border:1px solid #dce1ea22;border-radius:4px;color:#d7dce5;font:12px "DM Mono",monospace;flex:0 0 auto}.feature b{display:block;font:14px Voltaire,sans-serif;letter-spacing:.06em}.feature small{display:block;margin-top:2px;color:#929aa6;font-size:13px}
+    .download-panel{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:0 0 18px;padding:17px 20px;border:1px solid #c9b17e55;border-radius:6px;background:linear-gradient(110deg,#c9b17e12,#17191e 70%)}.download-copy b{display:block;font:16px Voltaire,sans-serif;letter-spacing:.1em}.download-copy p{margin:5px 0 0;color:#9da5b1;font-size:13px;line-height:1.4}.download-panel .btn{display:inline-block;text-decoration:none;text-align:center}.download-meta{margin-top:5px;color:#7f8996;font:9px "DM Mono",monospace;letter-spacing:.06em}@media(max-width:560px){.download-panel{align-items:stretch;flex-direction:column}.download-panel .btn{width:100%}}
     .queue{margin-top:18px}.queue-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.queue-head h3{margin:0;font:15px Voltaire,sans-serif;letter-spacing:.12em}.queue-count{color:#9da5b1;font:10px "DM Mono",monospace}.empty{padding:23px;border:1px dashed #dce1ea24;border-radius:5px;color:#858d99;text-align:center;font-size:14px}
     .video-list{display:grid;gap:7px}.video{display:grid;grid-template-columns:18px 1fr auto;align-items:center;gap:10px;padding:10px;border:1px solid #dce1ea16;border-radius:4px;background:#080a0d66}.video input{width:15px;height:15px;accent-color:#dfe3e9}.video-title{font-size:15px;line-height:1.15}.video-meta{margin-top:3px;color:#87909c;font:9px "DM Mono",monospace}.video-duration{color:#aab1bc;font:10px "DM Mono",monospace}
     .progress-wrap{margin-top:17px;display:none}.progress-wrap.show{display:block}.progress-line{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px;color:#b8c0cb;font:10px "DM Mono",monospace}.track{height:6px;border-radius:10px;background:#ffffff13;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#9aa8bb,#e1e5eb);transition:width .3s}.log{max-height:160px;overflow:auto;margin-top:12px;padding:10px;background:#07090c;border:1px solid #dce1ea12;border-radius:4px;color:#9da6b2;font:10px/1.6 "DM Mono",monospace;white-space:pre-wrap;display:none}.log.show{display:block}
@@ -44,6 +45,15 @@
     <div class="eyebrow">LOKALNE STANOWISKO PRACY Z AUDIO</div>
     <h1>Transkrybent playlist</h1>
     <p>Pobieraj dźwięk z filmu lub playlisty YouTube, a następnie twórz transkrypcje lokalnie za pomocą WhisperX. Nagrania pozostają na Twoim komputerze.</p>
+  </section>
+
+  <section class="download-panel" aria-label="Pobierz instalator silnika lokalnego">
+    <div class="download-copy">
+      <b>INSTALATOR SILNIKA LOKALNEGO</b>
+      <p>Pobierz najnowszy instalator Vengrath Transkrybent Playlist dla systemu Windows.</p>
+      <div class="download-meta">WERSJA Z KOMPLETEM POPRAWEK · 29.11.2026</div>
+    </div>
+    <a class="btn" href="https://github.com/vengrathdm/vengrathdm.github.io/actions/runs/46312263914/artifacts/15330606730" target="_blank" rel="noopener">POBIERZ INSTALATOR</a>
   </section>
 
   <div class="layout">
