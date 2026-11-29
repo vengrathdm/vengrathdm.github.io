@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="pl">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090b0f">
-  <meta name="description" content="A local-first YouTube playlist downloader and transcription workspace powered by WhisperX.">
-  <title>Playlist Transcriber — Vengrath Tools</title>
+  <meta name="description" content="Lokalne narzędzie do pobierania playlist YouTube i transkrypcji nagrań za pomocą WhisperX.">
+  <title>Transkrybent playlist — Vengrath Tools</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fira+Sans+Extra+Condensed:wght@400;500;600;700&family=Voltaire&display=swap" rel="stylesheet">
@@ -36,97 +36,97 @@
 <header>
   <div class="shell top">
     <a class="brand" href="/"><span class="mark">V</span><span>VENGRATH <span style="color:#8f98a6">/ TOOLS</span></span></a>
-    <div class="top-right"><span class="dot" id="connectionDot"></span><span class="top-label" id="connectionLabel">LOCAL ENGINE NOT DETECTED</span></div>
+    <div class="top-right"><span class="dot" id="connectionDot"></span><span class="top-label" id="connectionLabel">NIE WYKRYTO SILNIKA LOKALNEGO</span></div>
   </div>
 </header>
 <main class="shell">
   <section class="hero">
-    <div class="eyebrow">LOCAL-FIRST AUDIO WORKSPACE</div>
-    <h1>Playlist Transcriber</h1>
-    <p>Download audio from a YouTube video or playlist, then create transcripts locally with WhisperX. Your recordings stay on your computer.</p>
+    <div class="eyebrow">LOKALNE STANOWISKO PRACY Z AUDIO</div>
+    <h1>Transkrybent playlist</h1>
+    <p>Pobieraj dźwięk z filmu lub playlisty YouTube, a następnie twórz transkrypcje lokalnie za pomocą WhisperX. Nagrania pozostają na Twoim komputerze.</p>
   </section>
 
   <div class="layout">
     <section class="panel">
-      <div class="panel-head"><h2>New transcription</h2><span class="step">01 / SOURCE</span></div>
+      <div class="panel-head"><h2>Nowa transkrypcja</h2><span class="step">01 / SOURCE</span></div>
       <div class="panel-body">
-        <label class="field-label" for="youtubeUrl">YouTube video or playlist URL</label>
+        <label class="field-label" for="youtubeUrl">Adres URL filmu lub playlisty YouTube</label>
         <div class="url-wrap">
           <input id="youtubeUrl" type="url" placeholder="https://www.youtube.com/playlist?list=…" autocomplete="url">
-          <button class="btn secondary" id="inspectBtn" type="button">LOAD CONTENT</button>
+          <button class="btn secondary" id="inspectBtn" type="button">WCZYTAJ ZAWARTOŚĆ</button>
         </div>
-        <p class="hint">Paste a public video or playlist link. You can choose which playlist entries to process after loading.</p>
+        <p class="hint">Wklej publiczny link do filmu lub playlisty. Po wczytaniu wybierzesz materiały do przetworzenia.</p>
 
         <div class="queue">
-          <div class="queue-head"><h3>Playlist contents</h3><span class="queue-count" id="queueCount">NOT LOADED</span></div>
-          <div class="empty" id="emptyState">Paste a YouTube link and select “Load content”.</div>
+          <div class="queue-head"><h3>Zawartość playlisty</h3><span class="queue-count" id="queueCount">NIE WCZYTANO</span></div>
+          <div class="empty" id="emptyState">Wklej link YouTube i wybierz „Wczytaj zawartość”.</div>
           <div class="video-list" id="videoList"></div>
         </div>
 
         <div class="divider"></div>
         <div class="options">
           <div>
-            <label class="field-label" for="language">Transcription language</label>
+            <label class="field-label" for="language">Język transkrypcji</label>
             <select id="language">
-              <option value="pl" selected>Polish</option><option value="en">English</option><option value="de">German</option><option value="fr">French</option><option value="es">Spanish</option><option value="uk">Ukrainian</option><option value="auto">Detect automatically</option>
+              <option value="pl" selected>Polski</option><option value="en">Angielski</option><option value="de">Niemiecki</option><option value="fr">Francuski</option><option value="es">Hiszpański</option><option value="uk">Ukraiński</option><option value="auto">Wykryj automatycznie</option>
             </select>
           </div>
           <div>
-            <label class="field-label" for="outputFolder">Save location</label>
-            <div class="url-wrap"><input id="outputFolder" type="text" placeholder="Choose on your computer" readonly><button class="btn ghost" id="folderBtn" type="button">BROWSE</button></div>
+            <label class="field-label" for="outputFolder">Miejsce zapisu</label>
+            <div class="url-wrap"><input id="outputFolder" type="text" placeholder="Wybierz folder na komputerze" readonly><button class="btn ghost" id="folderBtn" type="button">PRZEGLĄDAJ</button></div>
           </div>
         </div>
         <div style="margin-top:17px">
-          <label class="field-label">Output files</label>
+          <label class="field-label">Pliki wynikowe</label>
           <div class="checks">
-            <label class="check"><input type="checkbox" id="audioOutput" checked> MP3 audio</label>
-            <label class="check"><input type="checkbox" id="txtOutput" checked> TXT transcript</label>
-            <label class="check"><input type="checkbox" id="srtOutput" checked> SRT subtitles</label>
+            <label class="check"><input type="checkbox" id="audioOutput" checked> Audio MP3</label>
+            <label class="check"><input type="checkbox" id="txtOutput" checked> Transkrypcja TXT</label>
+            <label class="check"><input type="checkbox" id="srtOutput" checked> Napisy SRT</label>
           </div>
         </div>
 
         <div class="divider"></div>
         <div class="connection">
-          <div class="connection-top"><strong>LOCAL PROCESSING ENGINE</strong><span class="status" id="engineStatus">DISCONNECTED</span></div>
-          <p id="engineMessage">The companion app is not connected. Install and start YouTube Transcriber on this computer to enable downloads and transcription.</p>
-          <div class="hardware"><span>PROCESSING</span><span id="hardwareInfo">Waiting for local engine</span></div>
+          <div class="connection-top"><strong>LOKALNY SILNIK PRZETWARZANIA</strong><span class="status" id="engineStatus">NIEPOŁĄCZONO</span></div>
+          <p id="engineMessage">Aplikacja towarzysząca nie jest połączona. Zainstaluj i uruchom YouTube Wykonaj transkrypcjęr na tym komputerze, aby włączyć pobieranie i transkrypcję.</p>
+          <div class="hardware"><span>PRZETWARZANIE</span><span id="hardwareInfo">Oczekiwanie na silnik lokalny</span></div>
         </div>
 
         <div class="progress-wrap" id="progressWrap">
-          <div class="progress-line"><span id="progressLabel">Waiting…</span><span id="progressPercent">0%</span></div>
+          <div class="progress-line"><span id="progressLabel">Oczekiwanie…</span><span id="progressPercent">0%</span></div>
           <div class="track"><div class="fill" id="progressFill"></div></div>
           <div class="log" id="activityLog"></div>
         </div>
         <div class="actions">
-          <button class="btn" id="startBtn" type="button" disabled>START DOWNLOAD & TRANSCRIPTION</button>
-          <button class="btn danger" id="cancelBtn" type="button" hidden>CANCEL</button>
+          <button class="btn" id="startBtn" type="button" disabled>ROZPOCZNIJ POBIERANIE I TRANSKRYPCJĘ</button>
+          <button class="btn danger" id="cancelBtn" type="button" hidden>ANULUJ</button>
         </div>
-        <div class="notice"><b>Runs on your computer.</b> This website is only the interface. Audio downloading and WhisperX transcription are performed by the local companion application; files are not uploaded to Vengrath.</div>
+        <div class="notice"><b>Działa na Twoim komputerze.</b> Ta strona jest wyłącznie interfejsem. Pobieranie audio i transkrypcja WhisperX odbywają się w lokalnej aplikacji towarzyszącej; pliki nie są przesyłane do Vengrath.</div>
       </div>
     </section>
 
     <aside class="side-stack">
       <section class="panel">
-        <div class="panel-head"><h2>Workflow</h2><span class="step">02 / PROCESS</span></div>
+        <div class="panel-head"><h2>Przebieg pracy</h2><span class="step">02 / PROCESS</span></div>
         <div class="side-body">
-          <div class="feature"><span class="feature-icon">01</span><div><b>Load source</b><small>Inspect a video or playlist and select entries.</small></div></div>
-          <div class="feature"><span class="feature-icon">02</span><div><b>Download audio</b><small>Extract audio and save MP3 files locally.</small></div></div>
-          <div class="feature"><span class="feature-icon">03</span><div><b>Transcribe</b><small>WhisperX processes each recording in sequence.</small></div></div>
-          <div class="feature"><span class="feature-icon">04</span><div><b>Export</b><small>Save TXT transcripts and SRT subtitles.</small></div></div>
+          <div class="feature"><span class="feature-icon">01</span><div><b>Wczytaj źródło</b><small>Przeanalizuj film lub playlistę i wybierz materiały.</small></div></div>
+          <div class="feature"><span class="feature-icon">02</span><div><b>Pobierz audio</b><small>Wyodrębnij dźwięk i zapisz pliki MP3 lokalnie.</small></div></div>
+          <div class="feature"><span class="feature-icon">03</span><div><b>Wykonaj transkrypcję</b><small>WhisperX przetwarza kolejno każde nagranie.</small></div></div>
+          <div class="feature"><span class="feature-icon">04</span><div><b>Eksportuj</b><small>Save Transkrypcja TXTs and Napisy SRT.</small></div></div>
         </div>
       </section>
       <section class="panel">
-        <div class="panel-head"><h2>Designed for local use</h2></div>
+        <div class="panel-head"><h2>Do użytku lokalnego</h2></div>
         <div class="side-body">
-          <div class="feature"><span class="feature-icon">GPU</span><div><b>NVIDIA acceleration</b><small>Uses CUDA when supported by the local engine.</small></div></div>
-          <div class="feature"><span class="feature-icon">↻</span><div><b>Resume work</b><small>Completed files can be skipped when restarting a job.</small></div></div>
-          <div class="feature"><span class="feature-icon">TXT</span><div><b>Your files stay yours</b><small>Results are written to a folder on your device.</small></div></div>
+          <div class="feature"><span class="feature-icon">GPU</span><div><b>Akceleracja NVIDIA</b><small>Korzysta z CUDA, jeśli lokalny silnik obsługuje tę technologię.</small></div></div>
+          <div class="feature"><span class="feature-icon">↻</span><div><b>Wznów pracę</b><small>Przy ponownym uruchomieniu zadania ukończone pliki mogą zostać pominięte.</small></div></div>
+          <div class="feature"><span class="feature-icon">TXT</span><div><b>Twoje pliki pozostają u Ciebie</b><small>Wyniki są zapisywane w folderze na Twoim urządzeniu.</small></div></div>
         </div>
       </section>
     </aside>
   </div>
 </main>
-<footer class="shell"><span>VENGRATH TOOLS · PLAYLIST TRANSCRIBER</span><span>LOCAL PROCESSING · WHISPERX</span></footer>
+<footer class="shell"><span>VENGRATH TOOLS · TRANSKRYBENT PLAYLIST</span><span>LOCAL PRZETWARZANIE · WHISPERX</span></footer>
 <script>
 (() => {
   "use strict";
@@ -151,21 +151,21 @@
   function setConnected(info) {
     state.connected=true;
     $("connectionDot").classList.add("online");
-    $("connectionLabel").textContent="LOCAL ENGINE CONNECTED";
-    $("engineStatus").textContent="CONNECTED";
+    $("connectionLabel").textContent="POŁĄCZONO Z SILNIKIEM LOKALNYM";
+    $("engineStatus").textContent="POŁĄCZONO";
     $("engineStatus").classList.add("online");
-    $("engineMessage").textContent=info.message||"The local processing engine is ready.";
-    $("hardwareInfo").textContent=info.gpu?.name ? info.gpu.name : (info.gpu?.available===false?"CPU mode":"Engine ready");
+    $("engineMessage").textContent=info.message||"Lokalny silnik przetwarzania jest gotowy.";
+    $("hardwareInfo").textContent=info.gpu?.name ? info.gpu.name : (info.gpu?.available===false?"Tryb CPU":"Silnik gotowy");
     updateStart();
   }
   function setDisconnected() {
     state.connected=false;
     $("connectionDot").classList.remove("online");
-    $("connectionLabel").textContent="LOCAL ENGINE NOT DETECTED";
-    $("engineStatus").textContent="DISCONNECTED";
+    $("connectionLabel").textContent="NIE WYKRYTO SILNIKA LOKALNEGO";
+    $("engineStatus").textContent="NIEPOŁĄCZONO";
     $("engineStatus").classList.remove("online");
-    $("engineMessage").textContent="The companion app is not connected. Install and start YouTube Transcriber on this computer to enable downloads and transcription.";
-    $("hardwareInfo").textContent="Waiting for local engine";
+    $("engineMessage").textContent="Aplikacja towarzysząca nie jest połączona. Zainstaluj i uruchom YouTube Wykonaj transkrypcjęr na tym komputerze, aby włączyć pobieranie i transkrypcję.";
+    $("hardwareInfo").textContent="Oczekiwanie na silnik lokalny";
     updateStart();
   }
   async function checkEngine() {
@@ -176,14 +176,14 @@
     state.items=items||[];
     $("videoList").innerHTML="";
     $("emptyState").hidden=state.items.length>0;
-    $("emptyState").textContent=state.items.length?"":"No videos found.";
-    $("queueCount").textContent=state.items.length ? state.items.length+" ITEMS FOUND" : "NOT LOADED";
+    $("emptyState").textContent=state.items.length?"":"Nie znaleziono filmów.";
+    $("queueCount").textContent=state.items.length ? state.items.length+" ELEMENTÓW" : "NIE WCZYTANO";
     state.items.forEach((item,index)=>{
       const row=document.createElement("label"); row.className="video";
       const check=document.createElement("input"); check.type="checkbox"; check.checked=item.available!==false; check.dataset.index=index;
       check.addEventListener("change",updateStart);
       const info=document.createElement("span");
-      const title=document.createElement("span"); title.className="video-title"; title.textContent=item.title||("Video "+(index+1));
+      const title=document.createElement("span"); title.className="video-title"; title.textContent=item.title||("Film "+(index+1));
       const meta=document.createElement("span"); meta.className="video-meta"; meta.textContent=item.id||item.url||"";
       info.append(title,meta);
       const duration=document.createElement("span"); duration.className="video-duration"; duration.textContent=item.duration_string||"";
@@ -201,37 +201,37 @@
   $("inspectBtn").addEventListener("click",async()=>{
     const url=$("youtubeUrl").value.trim();
     if(!url){$("youtubeUrl").focus();return;}
-    if(!state.connected){log("Local companion app is not connected.");return;}
-    $("inspectBtn").disabled=true; $("inspectBtn").textContent="LOADING…";
+    if(!state.connected){log("Lokalna aplikacja towarzysząca nie jest połączona.");return;}
+    $("inspectBtn").disabled=true; $("inspectBtn").textContent="WCZYTYWANIE…";
     try {
       const data=await api("/inspect",{method:"POST",body:JSON.stringify({url})});
       renderItems(data.items||[]);
-      log("Loaded "+state.items.length+" playlist item(s).");
-    } catch(e) { log("Could not load source: "+e.message); alert("Could not load the YouTube link.\n\n"+e.message); }
-    finally {$("inspectBtn").disabled=false;$("inspectBtn").textContent="LOAD CONTENT";}
+      log("Wczytano "+state.items.length+" elementów playlisty.");
+    } catch(e) { log("Nie udało się wczytać źródła: "+e.message); alert("Nie udało się wczytać linku YouTube.\n\n"+e.message); }
+    finally {$("inspectBtn").disabled=false;$("inspectBtn").textContent="WCZYTAJ ZAWARTOŚĆ";}
   });
   $("folderBtn").addEventListener("click",async()=>{
-    if(!state.connected){log("Connect the local engine to choose a folder.");return;}
+    if(!state.connected){log("Aby wybrać folder, połącz się z lokalnym silnikiem.");return;}
     try { const data=await api("/select-folder",{method:"POST",body:"{}"}); if(data.path){state.selectedFolder=data.path;$("outputFolder").value=data.path;} }
-    catch(e){log("Folder selection failed: "+e.message);}
+    catch(e){log("Wybór folderu nie powiódł się: "+e.message);}
   });
   $("startBtn").addEventListener("click",async()=>{
     if(!state.connected||state.busy)return;
     const url=$("youtubeUrl").value.trim();
-    if(!url){alert("Paste a YouTube URL first.");return;}
+    if(!url){alert("Najpierw wklej adres URL YouTube.");return;}
     const outputs=[]; if($("audioOutput").checked)outputs.push("mp3"); if($("txtOutput").checked)outputs.push("txt"); if($("srtOutput").checked)outputs.push("srt");
-    if(!outputs.length){alert("Choose at least one output format.");return;}
+    if(!outputs.length){alert("Wybierz co najmniej jeden format wyjściowy.");return;}
     const payload={url,selected_ids:selectedItems().map(x=>x.id).filter(Boolean),language:$("language").value,outputs,download_audio:$("audioOutput").checked,output_dir:state.selectedFolder||null,skip_existing:true};
     try {
       const result=await api("/jobs",{method:"POST",body:JSON.stringify(payload)});
       state.jobId=result.job_id; state.busy=true; updateStart();
       $("cancelBtn").hidden=false; $("progressWrap").classList.add("show"); $("activityLog").textContent="";
-      log("Job started: "+state.jobId); pollJob();
-    } catch(e){log("Could not start job: "+e.message);alert("Could not start the job.\n\n"+e.message);}
+      log("Rozpoczęto zadanie: "+state.jobId); pollJob();
+    } catch(e){log("Nie udało się rozpocząć zadania: "+e.message);alert("Nie udało się rozpocząć zadania.\n\n"+e.message);}
   });
   $("cancelBtn").addEventListener("click",async()=>{
     if(!state.jobId)return;
-    try{await api("/jobs/"+encodeURIComponent(state.jobId)+"/cancel",{method:"POST",body:"{}"});log("Cancellation requested.");}catch(e){log("Cancel failed: "+e.message);}
+    try{await api("/jobs/"+encodeURIComponent(state.jobId)+"/cancel",{method:"POST",body:"{}"});log("Wysłano żądanie anulowania.");}catch(e){log("Anulowanie nie powiodło się: "+e.message);}
   });
   async function pollJob() {
     if(!state.jobId)return;
@@ -239,13 +239,13 @@
       const job=await api("/jobs/"+encodeURIComponent(state.jobId));
       const pct=Math.max(0,Math.min(100,Number(job.progress_percent)||0));
       $("progressFill").style.width=pct+"%"; $("progressPercent").textContent=Math.round(pct)+"%";
-      $("progressLabel").textContent=job.current_item||job.status||"Working…";
+      $("progressLabel").textContent=job.current_item||job.status||"Przetwarzanie…";
       if(job.message)log(job.message);
       if(["completed","failed","cancelled"].includes(job.status)){
-        log("Job "+job.status+"."); state.busy=false;state.jobId=null;$("cancelBtn").hidden=true;updateStart();
+        log("Zadanie "+job.status+"."); state.busy=false;state.jobId=null;$("cancelBtn").hidden=true;updateStart();
         $("progressLabel").textContent=job.status.toUpperCase();return;
       }
-    } catch(e){log("Connection lost while checking progress: "+e.message);state.busy=false;state.jobId=null;$("cancelBtn").hidden=true;updateStart();await checkEngine();return;}
+    } catch(e){log("Utracono połączenie podczas sprawdzania postępu: "+e.message);state.busy=false;state.jobId=null;$("cancelBtn").hidden=true;updateStart();await checkEngine();return;}
     state.pollTimer=setTimeout(pollJob,1600);
   }
   ["audioOutput","txtOutput","srtOutput"].forEach(id=>$(id).addEventListener("change",updateStart));
