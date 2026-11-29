@@ -210,3 +210,82 @@
     #read{bottom:14px;left:9px;font-size:11px;min-width:0}
     .leaflet-bottom.leaflet-right{bottom:8px;right:8px}
   }
+
+
+/* Blood Red Snow White — kampanijny system wizualny */
+:root{
+ --brsw-night:#080c1d;--brsw-indigo:#121a3a;--brsw-slate:#2b3862;
+ --brsw-moon:#f3e6c4;--brsw-bone:#ebe6f4;--brsw-crim:#c2102f;
+ --brsw-blood:#7a0c20;--brsw-leaf:#e3223f;
+}
+html,body{background:var(--brsw-night);color:var(--brsw-bone)}
+body{font:16px/1.5 "Newsreader",Georgia,serif}
+#map{background:var(--brsw-night)}
+.panel,#toolsWindow,.floating-panel,#pinDialog,#pinContextMenu,.region-dialog{
+ border:1px solid rgba(194,16,47,.58);border-radius:0;
+ background:rgba(10,14,34,.95);color:var(--brsw-bone);
+ box-shadow:0 12px 36px rgba(0,0,0,.48),inset 0 0 24px rgba(43,56,98,.12);
+ backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)
+}
+#head{background:transparent;border:0;box-shadow:none}
+.home-brand{font:900 1.25rem "Grenze Gotisch","Cormorant SC",serif;letter-spacing:.12em;color:var(--brsw-bone);text-shadow:0 2px 14px #000}
+.home-brand img{filter:drop-shadow(0 0 12px rgba(227,34,63,.35))}
+.home-brand:hover{color:var(--brsw-leaf)}
+#toolsWindow{background:rgba(10,14,34,.96)}
+#toolsWindow .floating-panel{background:transparent;border:0;border-top:1px solid rgba(235,230,244,.14);box-shadow:none}
+#toolbar{background:rgba(10,14,34,.9);border:1px solid rgba(194,16,47,.55);border-radius:0}
+.tool-button,.panel-close,.region-dialog-actions button,.pin-dialog-actions button{
+ border:1px solid rgba(194,16,47,.72);border-radius:0;
+ background:linear-gradient(120deg,#24152d,#3a1730);color:var(--brsw-bone);
+ font:700 12px/1.25 "Cormorant SC",serif;letter-spacing:.08em;text-transform:uppercase
+}
+.tool-button:hover,.tool-button[aria-expanded=true],.panel-close:hover,
+.region-dialog-actions button.primary,.pin-dialog-actions button.primary{
+ background:linear-gradient(120deg,var(--brsw-blood),var(--brsw-crim));border-color:var(--brsw-leaf);color:#fff
+}
+.panel-head,.floating-panel .panel-head{border-color:rgba(235,230,244,.16)}
+.panel-head strong,#pinDialog h2,.region-dialog h2{
+ color:var(--brsw-moon);font:900 1.3rem "Grenze Gotisch","Cormorant SC",serif;letter-spacing:.1em
+}
+#read{background:rgba(10,14,34,.92);border-color:rgba(194,16,47,.5);border-radius:0;color:var(--brsw-bone)}
+#read small{color:#b9b6d4}
+#presenterAddress{font:900 1.8rem "Grenze Gotisch","Cormorant SC",serif;color:var(--brsw-moon)}
+#presenterSub,.present-label,.layer-name-label{color:#b9b6d4}
+#presenterIntro,.present-empty{color:#b9b6d4}
+#editor label,#editor .editor-field-label,.region-dialog label,#pinDialog label{color:#d6d2e8}
+#editor select,#editor input:not([type=color]):not([type=file]),#pinDialog input:not([type=color]):not([type=radio]),#pinDialog textarea,.region-dialog input:not([type=color]):not([type=radio]),.region-dialog select,.region-dialog textarea{
+ background:rgba(8,12,29,.9);border-color:rgba(235,230,244,.28);border-radius:0;color:var(--brsw-bone);
+ font:14px/1.4 "Newsreader",Georgia,serif
+}
+#editor input::placeholder,#pinDialog input::placeholder,#pinDialog textarea::placeholder,.region-dialog input::placeholder,.region-dialog textarea::placeholder{color:#8586a5}
+#layersPanel label,.layer-name-label{color:var(--brsw-moon)}
+#layersPanel .layer-name-control,#layersPanel .pin-visibility-control,.brush-mode-control{
+ border-color:rgba(235,230,244,.22);border-radius:0;background:rgba(8,12,29,.8)
+}
+#layersPanel .layer-name-control button,#layersPanel .pin-visibility-control button,.brush-mode-control button{
+ color:#b9b6d4;border-radius:0;font-family:"Cormorant SC",serif
+}
+#layersPanel .layer-name-control button[aria-pressed=true],#layersPanel .pin-visibility-control button[aria-pressed=true],.brush-mode-control button[aria-pressed=true]{
+ background:linear-gradient(120deg,var(--brsw-blood),var(--brsw-crim));border-color:var(--brsw-leaf);color:#fff
+}
+.leaflet-popup.editorial-popup .leaflet-popup-content-wrapper{background:rgba(10,14,34,.97);color:var(--brsw-bone);border:1px solid rgba(194,16,47,.6);border-radius:0}
+.leaflet-popup.editorial-popup .leaflet-popup-tip{background:rgba(10,14,34,.97)}
+.popup-title{font:900 1.2rem "Grenze Gotisch","Cormorant SC",serif;color:var(--brsw-moon)}
+.popup-description{color:var(--brsw-bone)}
+.leaflet-tooltip.pin-name-tooltip{background:rgba(10,14,34,.96);border:1px solid rgba(227,34,63,.72);border-radius:0;color:var(--brsw-moon);font:700 12px/1.25 "Cormorant SC",serif}
+.leaflet-tooltip.pin-name-tooltip:before{border-top-color:rgba(10,14,34,.96)}
+.map-region-label span{background:linear-gradient(180deg,rgba(8,12,29,.94),rgba(18,26,58,.88));border-bottom:2px solid var(--brsw-crim);border-radius:0;color:var(--brsw-moon);font:900 23px/1.15 "Grenze Gotisch","Cormorant SC",serif;letter-spacing:.12em}
+.map-region-label-geographical span{background:rgba(18,26,58,.9);border-color:rgba(194,16,47,.7);color:var(--brsw-bone);font:italic 700 18px/1.15 "Newsreader",Georgia,serif}
+.region-dialog,.region-dialog p,.region-dialog label{color:var(--brsw-bone)}
+.region-dialog-sub,.delete-region-meta,.delete-region-description{color:#b9b6d4}
+.region-dialog input,.region-dialog select,.region-dialog textarea,#pinDialog input,#pinDialog textarea{background:rgba(8,12,29,.9);color:var(--brsw-bone)}
+.region-style-choice,.delete-region-option{border-radius:0;border-color:rgba(235,230,244,.2);background:rgba(18,26,58,.5)}
+.region-style-choice:has(input:checked),.delete-region-option.selected{border-color:var(--brsw-leaf);background:rgba(194,16,47,.2)}
+.region-dialog-actions button.danger,.pin-dialog-actions button.danger{background:#3a1022;border-color:var(--brsw-leaf);color:#fff}
+#pinContextMenu{background:rgba(10,14,34,.98)}
+#pinContextMenu button{color:var(--brsw-bone);border-radius:0}
+#pinContextMenu button:hover,#pinContextMenu button:focus{background:linear-gradient(120deg,var(--brsw-blood),var(--brsw-crim));color:#fff}
+.leaflet-control-zoom a{background:rgba(10,14,34,.92)!important;color:var(--brsw-bone)!important;border-color:rgba(194,16,47,.55)!important;border-radius:0!important}
+.leaflet-control-scale-line{background:rgba(10,14,34,.8);border-color:var(--brsw-moon);color:var(--brsw-bone)}
+:focus-visible{outline:2px solid var(--brsw-moon);outline-offset:2px}
+@media(max-width:600px){#toolsWindow,.floating-panel,#presenter.terrain-window{background:rgba(10,14,34,.97)}}
