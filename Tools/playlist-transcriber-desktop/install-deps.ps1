@@ -1,116 +1,244 @@
-$ErrorActionPreference="Stop"
-$Root=Split-Path -Parent $MyInvocation.MyCommand.Path
-$Python=Join-Path $Root "python\Scripts\python.exe"
-$Base=Join-Path $Root "python-base\python.exe"
-$Installer=Join-Path $Root "python-installer.exe"
-$Log=Join-Path $Root "desktop-install.log"
-$PythonInstallLog=Join-Path $Root "python-installer.log"
+$ErrorActionPreference = "Stop"
+$ProgressPreference = "SilentlyContinue"
+
+$Root = Split-Path -Parent $MyInvocation.MyCommand.Path
+$Venv = Join-Path $Root "python"
+$Python = Join-Path $Venv "Scripts\python.exe"
+$BasePython = Join-Path $Root "python-base\python.exe"
+$PythonInstaller = Join-Path $Root "python-installer.exe"
+$Log = Join-Path $Root "desktop-install.log"
+$PythonInstallLog = Join-Path $Root "python-installer.log"
+$FfmpegPathFile = Join-Path $Root "ffmpeg-path.txt"
+
 Start-Transcript -Path $Log -Append | Out-Null
-function Test-PythonCandidate([string]$Path) {
-  if(-not $Path -or -not(Test-Path -LiteralPath $Path -PathType Leaf)){return $false}
-  try {
-    $resolved=(Resolve-Path -LiteralPath $Path -ErrorAction Stop).Path
-    if($resolved -match '\\Microsoft\\WindowsApps\\'){return $false}
-    $v=& $resolved -c "import sys;print('%d.%d|%s'%(sys.version_info[0],sys.version_info[1],sys.executable))" 2>$null
-    if($LASTEXITCODE -ne 0 -or -not $v){return $false}
-    $parts=$v.Trim().Split('|')
-    if($parts.Count -lt 3){return $false}
-    $major=[int]$parts[0];$minor=[int]$parts[1]
-    if($major -ne 3 -or $minor -lt 10 -or $minor -gt 13){return $false}
-    if($parts[2] -match '\\Microsoft\\WindowsApps\\'){return $false}
-    return $true
-  } catch {return $false}
+
+function Write-Step([string]$Message) {
+    Write-Host ""
+    Write-Host ("[{0}] {1}" -f (Get-Date -Format "HH:mm:ss"), $Message) -ForegroundColor Cyan
+}
+function Write-Ok([string]$Message) {
+    Write-Host ("  OK  {0}" -f $Message) -ForegroundColor Green
+}
+function Write-Warn([string]$Message) {
+    Write-Host ("  INFO  {0}" -f $Message) -ForegroundColor Yellow
+}
+function Test-Python([string]$Path) {
+    if ([string]::IsNullOrWhiteSpace($Path) -or -not (Test-Path -LiteralPath $Path -PathType Leaf)) { return $false }
+    try {
+        $Resolved = (Resolve-Path -LiteralPath $Path -ErrorAction Stop).Path
+        if ($Resolved -match '\\Microsoft\\WindowsApps\\') { return $false }
+        $Info = & $Resolved -c "import sys; print('%d.%d|%s' % (sys.version_info[0], sys.version_info[1], sys.executable))" 2>$null
+        if ($LASTEXITCODE -ne 0 -or -not $Info) { return $false }
+        $Parts = $Info.Trim().Split('|')
+        if ($Parts.Count -lt 3) { return $false }
+        $Major = [int]$Parts[0]
+        $Minor = [int]$Parts[1]
+        if ($Major -ne 3 -or $Minor -lt 10 -or $Minor -gt 13) { return $false }
+        if ($Parts[2] -match '\\Microsoft\\WindowsApps\\') { return $false }
+        return $true
+    } catch { return $false }
 }
 function Find-Python {
-  $candidates=New-Object System.Collections.Generic.List[string]
-  $cmd=Get-Command python.exe -ErrorAction SilentlyContinue
-  if($cmd){$candidates.Add($cmd.Source)}
-  $py=Get-Command py.exe -ErrorAction SilentlyContinue
-  if($py){
-    $found=& $py.Source -0p 2>$null
-    foreach($line in $found){
-      if($line -match '([A-Za-z]:\\.*?python\.exe)\s*$'){$candidates.Add($Matches[1])}
-    }
-  }
-  $regRoots=@(
-    "HKCU:\Software\Python\PythonCore",
-    "HKLM:\Software\Python\PythonCore",
-    "HKLM:\Software\WOW6432Node\Python\PythonCore"
-  )
-  foreach($rk in $regRoots){
-    if(Test-Path $rk){
-      Get-ChildItem $rk -ErrorAction SilentlyContinue | ForEach-Object {
-        $ip=Join-Path $_.PSPath "InstallPath"
-        if(Test-Path $ip){
-          $v=(Get-ItemProperty $ip -ErrorAction SilentlyContinue).'(default)'
-          if($v){$candidates.Add((Join-Path $v "python.exe"))}
-          $exe=(Get-ItemProperty $ip -ErrorAction SilentlyContinue).ExecutablePath
-          if($exe){$candidates.Add($exe)}
+    $Candidates = New-Object System.Collections.Generic.List[string]
+    $Command = Get-Command python.exe -ErrorAction SilentlyContinue
+    if ($Command -and $Command.Source) { $Candidates.Add($Command.Source) }
+
+    $Launcher = Get-Command py.exe -ErrorAction SilentlyContinue
+    if ($Launcher -and $Launcher.Source) {
+        $LauncherOutput = & $Launcher.Source -0p 2>$null
+        foreach ($Line in $LauncherOutput) {
+            if ($Line -match '([A-Za-z]:\\.*?python\.exe)\s*$') { $Candidates.Add($Matches[1]) }
         }
-      }
     }
-  }
-  $common=@("$env:LOCALAPPDATA\Programs\Python","$env:ProgramFiles\Python","$env:ProgramFiles\Python311","$env:ProgramFiles\Python312","$env:ProgramFiles\Python313")
-  foreach($dir in $common){
-    if(Test-Path $dir){
-      Get-ChildItem $dir -Filter python.exe -File -Recurse -ErrorAction SilentlyContinue | ForEach-Object {$candidates.Add($_.FullName)}
+
+    $RegistryRoots = @(
+        "HKCU:\Software\Python\PythonCore",
+        "HKLM:\Software\Python\PythonCore",
+        "HKLM:\Software\WOW6432Node\Python\PythonCore"
+    )
+    foreach ($RegistryRoot in $RegistryRoots) {
+        if (Test-Path $RegistryRoot) {
+            Get-ChildItem $RegistryRoot -ErrorAction SilentlyContinue | ForEach-Object {
+                $InstallKey = Join-Path $_.PSPath "InstallPath"
+                if (Test-Path $InstallKey) {
+                    $Properties = Get-ItemProperty $InstallKey -ErrorAction SilentlyContinue
+                    $DefaultPath = $Properties.'(default)'
+                    if ($DefaultPath) { $Candidates.Add((Join-Path $DefaultPath "python.exe")) }
+                    if ($Properties.ExecutablePath) { $Candidates.Add($Properties.ExecutablePath) }
+                }
+            }
+        }
     }
-  }
-  foreach($candidate in ($candidates | Select-Object -Unique)){
-    if(Test-PythonCandidate $candidate){return $candidate}
-  }
-  return $null
+
+    $SearchRoots = @(
+        "$env:LOCALAPPDATA\Programs\Python",
+        "$env:ProgramFiles\Python",
+        "$env:ProgramFiles\Python311",
+        "$env:ProgramFiles\Python312",
+        "$env:ProgramFiles\Python313"
+    )
+    foreach ($SearchRoot in $SearchRoots) {
+        if (Test-Path $SearchRoot) {
+            Get-ChildItem $SearchRoot -Filter python.exe -File -Recurse -ErrorAction SilentlyContinue |
+                ForEach-Object { $Candidates.Add($_.FullName) }
+        }
+    }
+
+    foreach ($Candidate in ($Candidates | Select-Object -Unique)) {
+        if (Test-Python $Candidate) { return $Candidate }
+    }
+    return $null
 }
+function Test-Module([string]$ModuleName) {
+    & $Python -c "import $ModuleName" 2>$null
+    return ($LASTEXITCODE -eq 0)
+}
+function Find-Ffmpeg {
+    $Command = Get-Command ffmpeg.exe -ErrorAction SilentlyContinue
+    if (-not $Command) { $Command = Get-Command ffmpeg -ErrorAction SilentlyContinue }
+    if ($Command -and $Command.Source) { return (Split-Path -Parent $Command.Source) }
+
+    $Roots = @(
+        "$env:ProgramFiles\ffmpeg\bin",
+        "$env:ProgramFiles\FFmpeg\bin",
+        "$env:LOCALAPPDATA\Programs\ffmpeg\bin",
+        "$env:LOCALAPPDATA\Programs\FFmpeg\bin",
+        "C:\ffmpeg\bin",
+        "C:\tools\ffmpeg\bin",
+        "$env:ChocolateyInstall\bin"
+    )
+    foreach ($RootPath in $Roots) {
+        $Exe = Join-Path $RootPath "ffmpeg.exe"
+        if (Test-Path $Exe) {
+            try {
+                & $Exe -version 2>$null | Out-Null
+                if ($LASTEXITCODE -eq 0) { return $RootPath }
+            } catch {}
+        }
+    }
+    return $null
+}
+
 try {
-  if(-not(Test-Path $Python)){
-    $Found=Find-Python
-    if($Found){
-      $Base=$Found
-      Write-Host "Wykryto kompatybilny Python: $Base"
-    } elseif(-not(Test-Path $Base)){
-      if(-not(Test-Path $Installer)){throw "Brak instalatora Pythona: $Installer"}
-      $BaseDir=Split-Path $Base
-      New-Item -ItemType Directory -Force -Path $BaseDir | Out-Null
-      Write-Host "Nie znaleziono kompatybilnego Pythona. Instalowanie lokalnej kopii do: $BaseDir"
-      $InstallArgs=@("/quiet","InstallAllUsers=0","TargetDir=$BaseDir","PrependPath=0","Include_test=0","Include_launcher=0","Include_pip=1","/log","$PythonInstallLog")
-      $InstallProcess=Start-Process -FilePath $Installer -ArgumentList $InstallArgs -Wait -PassThru
-      $InstallExit=$InstallProcess.ExitCode
-      if($InstallExit -notin @(0,3010)){
-        $detail=""
-        if(Test-Path $PythonInstallLog){$detail=(Get-Content $PythonInstallLog -Tail 20) -join " "}
-        throw "Instalator Pythona zakończył się kodem $InstallExit. Szczegóły: $detail"
-      }
+    Write-Step "Kontrola istniejących instalacji. Nie zmieniamy globalnego Pythona ani systemowych bibliotek."
+    if (Test-Path $Python) {
+        Write-Warn "Znaleziono środowisko aplikacji: $Venv"
+        $VenvConfig = Join-Path $Venv "pyvenv.cfg"
+        $NeedsRebuild = $false
+        if (-not (Test-Path $VenvConfig)) { $NeedsRebuild = $true }
+        elseif ((Get-Content $VenvConfig -Raw) -notmatch '(?im)^include-system-site-packages\s*=\s*true\s*$') { $NeedsRebuild = $true }
+        if (-not (Test-Python $Python)) { $NeedsRebuild = $true }
+        if ($NeedsRebuild) {
+            Write-Warn "Dotychczasowe środowisko nie udostępnia bibliotek z istniejącego Pythona albo jest niekompletne. Zostanie odtworzone. Nie usuwamy żadnej globalnej instalacji."
+            if (Test-Path $Venv) { Remove-Item $Venv -Recurse -Force }
+        }
     }
-    if(-not(Test-Path $Base)){
-      $FoundPython=Get-ChildItem -Path (Split-Path $Base) -Filter python.exe -File -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
-      if($FoundPython){$Base=$FoundPython.FullName}
+
+    if (-not (Test-Path $Python)) {
+        Write-Step "Wyszukiwanie Pythona 3.10–3.13 w PATH, launcherze py, rejestrze Windows i typowych katalogach."
+        $Base = Find-Python
+        if ($Base) {
+            Write-Ok "Znaleziono działający interpreter: $Base"
+        } else {
+            Write-Warn "Nie znaleziono kompatybilnego interpretera. Zainstalowana zostanie prywatna kopia tylko dla tej aplikacji."
+            if (-not (Test-Path $PythonInstaller)) { throw "Brak dołączonego instalatora Pythona: $PythonInstaller" }
+            $BaseDir = Split-Path $BasePython
+            New-Item -ItemType Directory -Force -Path $BaseDir | Out-Null
+            Write-Step "Instalowanie Pythona 3.11 do katalogu aplikacji: $BaseDir"
+            Write-Host "To jest jedyny etap, który instaluje sam interpreter. Nie zmienia PATH ani globalnego Pythona."
+            $InstallArgs = @("/quiet", "InstallAllUsers=0", "TargetDir=$BaseDir", "PrependPath=0", "Include_test=0", "Include_launcher=0", "Include_pip=1", "/log", "$PythonInstallLog")
+            $InstallProcess = Start-Process -FilePath $PythonInstaller -ArgumentList $InstallArgs -Wait -PassThru
+            if ($InstallProcess.ExitCode -notin @(0, 3010)) {
+                throw "Instalator Pythona zakończył się kodem $($InstallProcess.ExitCode). Szczegóły: $PythonInstallLog"
+            }
+            $Base = $BasePython
+            if (-not (Test-Python $Base)) {
+                $Base = Get-ChildItem $BaseDir -Filter python.exe -File -Recurse -ErrorAction SilentlyContinue |
+                    Select-Object -First 1 -ExpandProperty FullName
+            }
+            if (-not (Test-Python $Base)) { throw "Instalator nie utworzył działającego Pythona. Zobacz: $PythonInstallLog" }
+            Write-Ok "Prywatny Python został zainstalowany i uruchamia się poprawnie."
+        }
+
+        Write-Step "Tworzenie odizolowanego środowiska aplikacji z dostępem do już zainstalowanych pakietów."
+        Write-Host "Opcja --system-site-packages pozwala użyć PyTorch/WhisperX/FFmpeg-related Python packages, jeśli są już w wykrytym Pythonie."
+        & $Base -m venv --system-site-packages $Venv
+        if ($LASTEXITCODE -ne 0 -or -not (Test-Path $Python)) { throw "Nie udało się utworzyć środowiska aplikacji (kod $LASTEXITCODE)." }
+        Write-Ok "Środowisko aplikacji gotowe: $Venv"
     }
-    if(-not(Test-PythonCandidate $Base)){
-      $Found=Find-Python
-      if($Found){$Base=$Found}
+
+    Write-Step "Sprawdzanie FFmpeg. Najpierw używana jest instalacja użytkownika."
+    $FfmpegDir = Find-Ffmpeg
+    $BundledFfmpeg = Join-Path $Root "tools\ffmpeg\bin"
+    if (Test-Path (Join-Path $BundledFfmpeg "ffmpeg.exe")) {
+        $FfmpegDir = $BundledFfmpeg
+        Write-Ok "Znaleziono FFmpeg dołączony do aplikacji."
+    } elseif ($FfmpegDir) {
+        Write-Ok "Znaleziono istniejący FFmpeg: $(Join-Path $FfmpegDir 'ffmpeg.exe')"
+    } else {
+        Write-Warn "Nie znaleziono FFmpeg w PATH ani typowych katalogach."
+        Write-Host "Pobieranie prywatnej kopii FFmpeg. Nie nadpisze to systemowej instalacji."
+        $Zip = Join-Path $env:TEMP "vengrath-ffmpeg.zip"
+        $TempDir = Join-Path $env:TEMP "vengrath-ffmpeg"
+        if (Test-Path $TempDir) { Remove-Item $TempDir -Recurse -Force }
+        Invoke-WebRequest -UseBasicParsing "https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip" -OutFile $Zip
+        Expand-Archive $Zip $TempDir -Force
+        New-Item -ItemType Directory -Force -Path $BundledFfmpeg | Out-Null
+        $Extracted = Get-ChildItem $TempDir -Directory | Select-Object -First 1
+        Copy-Item (Join-Path $Extracted.FullName "bin\*") $BundledFfmpeg -Recurse -Force
+        Remove-Item $Zip, $TempDir -Recurse -Force
+        $FfmpegDir = $BundledFfmpeg
+        Write-Ok "Prywatny FFmpeg został pobrany."
     }
-    if(-not(Test-PythonCandidate $Base)){throw "Nie znaleziono działającego Pythona 3.10–3.13. Log instalatora: $PythonInstallLog"}
-    Write-Host "Tworzenie odizolowanego środowiska aplikacji przy użyciu: $Base"
-    & "$Base" -m venv (Join-Path $Root "python")
-    if($LASTEXITCODE -ne 0 -or -not(Test-Path $Python)){throw "Nie udało się utworzyć środowiska Python (kod $LASTEXITCODE)."}
-  }
-  $Ffmpeg=Join-Path $Root "tools\ffmpeg\bin"
-  if(-not(Test-Path (Join-Path $Ffmpeg "ffmpeg.exe"))){
-    $zip=Join-Path $env:TEMP "vengrath-ffmpeg.zip";$tmp=Join-Path $env:TEMP "vengrath-ffmpeg"
-    Invoke-WebRequest "https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip" -OutFile $zip
-    Expand-Archive $zip $tmp -Force
-    New-Item -ItemType Directory -Force -Path $Ffmpeg | Out-Null
-    $dir=Get-ChildItem $tmp -Directory | Select-Object -First 1
-    Copy-Item "$($dir.FullName)\bin\*" $Ffmpeg -Recurse -Force
-    Remove-Item $zip,$tmp -Recurse -Force
-  }
-  & $Python -m pip install --upgrade pip setuptools wheel
-  if($LASTEXITCODE){throw "Aktualizacja pip nie powiodła się."}
-  & $Python -m pip install torch==2.8.0 torchvision==0.23.0 torchaudio==2.8.0 --extra-index-url https://download.pytorch.org/whl/cu128
-  if($LASTEXITCODE){throw "Instalacja PyTorch CUDA nie powiodła się."}
-  & $Python -m pip install PySide6==6.8.2.1 whisperx==3.8.6 yt-dlp
-  if($LASTEXITCODE){throw "Instalacja aplikacji nie powiodła się."}
-  & $Python -c "import PySide6,torch,whisperx,yt_dlp;print('OK',torch.cuda.is_available())"
-  if($LASTEXITCODE){throw "Test instalacji nie powiódł się."}
-} catch { Write-Host "BLAD: $($_.Exception.Message)";Read-Host "Naciśnij Enter";exit 1 }
-finally { Stop-Transcript | Out-Null }
+    Set-Content -Path $FfmpegPathFile -Value $FfmpegDir -Encoding UTF8
+    Write-Host "Ścieżka FFmpeg zapisana dla aplikacji: $FfmpegDir"
+
+    Write-Step "Kontrola PyTorch i CUDA w środowisku aplikacji."
+    $TorchProbe = & $Python -c "import torch; print('TORCH_OK|%s|%s' % (torch.__version__, torch.cuda.is_available()))" 2>&1
+    $TorchWorks = ($LASTEXITCODE -eq 0 -and ($TorchProbe -join " ") -match 'TORCH_OK')
+    $CudaWorks = ($TorchWorks -and ($TorchProbe -join " ") -match 'TORCH_OK\|[^|]+\|True')
+    if ($CudaWorks) {
+        Write-Ok "PyTorch $($TorchProbe -join ' ') — CUDA jest dostępna. Pomijam pobieranie PyTorch."
+    } elseif ($TorchWorks) {
+        Write-Warn "PyTorch jest zainstalowany, ale torch.cuda.is_available() zwraca False."
+        Write-Host "Nie będę po cichu zastępować działającego PyTorch. Aplikacja będzie mogła użyć CPU; sprawdź sterownik NVIDIA, jeśli oczekujesz CUDA."
+    } else {
+        Write-Warn "PyTorch nie jest dostępny w środowisku aplikacji. Instalacja dotyczy wyłącznie tego środowiska, nie globalnego Pythona."
+        & $Python -m pip install torch==2.8.0 torchvision==0.23.0 torchaudio==2.8.0 --extra-index-url https://download.pytorch.org/whl/cu128
+        if ($LASTEXITCODE -ne 0) { throw "Instalacja PyTorch CUDA nie powiodła się." }
+    }
+
+    Write-Step "Sprawdzanie bibliotek aplikacji. Instalowane będą wyłącznie brakujące moduły."
+    $Missing = @()
+    if (-not (Test-Module "PySide6")) { $Missing += "PySide6==6.8.2.1" } else { Write-Ok "PySide6 już dostępny." }
+    if (-not (Test-Module "whisperx")) { $Missing += "whisperx==3.8.6" } else { Write-Ok "WhisperX już dostępny." }
+    if (-not (Test-Module "yt_dlp")) { $Missing += "yt-dlp" } else { Write-Ok "yt-dlp już dostępny." }
+    if ($Missing.Count -gt 0) {
+        Write-Step "Instalowanie brakujących bibliotek: $($Missing -join ', ')"
+        Write-Host "Pip działa wewnątrz: $Venv. Nie modyfikuje globalnego środowiska Pythona."
+        & $Python -m pip install @Missing
+        if ($LASTEXITCODE -ne 0) { throw "Instalacja brakujących bibliotek nie powiodła się." }
+    } else {
+        Write-Ok "Wszystkie wymagane biblioteki są już dostępne. Pomijam pip install."
+    }
+
+    Write-Step "Końcowy test środowiska, WhisperX, GUI, yt-dlp, FFmpeg i GPU."
+    & $Python -c "import PySide6, torch, whisperx, yt_dlp; print('Python packages: OK'); print('PyTorch:', torch.__version__); print('CUDA available:', torch.cuda.is_available()); print('GPU:', torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CPU mode')"
+    if ($LASTEXITCODE -ne 0) { throw "Końcowy test bibliotek nie powiódł się." }
+    & (Join-Path $FfmpegDir "ffmpeg.exe") -version
+    if ($LASTEXITCODE -ne 0) { throw "FFmpeg nie przeszedł testu uruchomienia." }
+    Write-Ok "Weryfikacja zakończona."
+    Write-Host ""
+    Write-Host "Instalacja zależności zakończona. Log: $Log" -ForegroundColor Green
+    Write-Host "Log instalatora Pythona (jeśli był potrzebny): $PythonInstallLog"
+} catch {
+    Write-Host ""
+    Write-Host ("BŁĄD: " + $_.Exception.Message) -ForegroundColor Red
+    Write-Host "Instalacja została przerwana. Nie usunięto globalnego Pythona, FFmpeg ani sterowników."
+    Write-Host "Log diagnostyczny: $Log"
+    if (Test-Path $PythonInstallLog) { Write-Host "Log instalatora Pythona: $PythonInstallLog" }
+    Read-Host "Naciśnij Enter, aby zamknąć"
+    exit 1
+} finally {
+    Stop-Transcript | Out-Null
+}
