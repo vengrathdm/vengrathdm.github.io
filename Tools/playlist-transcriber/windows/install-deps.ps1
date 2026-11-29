@@ -9,6 +9,21 @@ $PythonInstaller = Join-Path $Root "python-installer.exe"
 $Log = Join-Path $Root "installation.log"
 Start-Transcript -Path $Log -Append | Out-Null
 try {
+    # Zatrzymaj poprzedni lokalny silnik przed aktualizacją.
+    # Inaczej stary pythonw.exe nadal nasłuchuje na 127.0.0.1:8765,
+    # a nowy proces nie może zająć portu — przeglądarka trafia do starego kodu.
+    try {
+        $Listeners = Get-NetTCPConnection -LocalPort 8765 -State Listen -ErrorAction SilentlyContinue
+        foreach ($Listener in $Listeners) {
+            $OwnerPid = [int]$Listener.OwningProcess
+            if ($OwnerPid -gt 0 -and $OwnerPid -ne $PID) {
+                Write-Host "Zatrzymywanie poprzedniego silnika Vengrath (PID $OwnerPid)..."
+                Stop-Process -Id $OwnerPid -Force -ErrorAction SilentlyContinue
+            }
+        }
+    } catch {
+        Write-Host "Nie udalo sie automatycznie sprawdzic portu 8765: $($_.Exception.Message)"
+    }
     if (-not (Test-Path $Python)) {
         $BasePython = $null
         $PyLauncher = Get-Command py.exe -ErrorAction SilentlyContinue
