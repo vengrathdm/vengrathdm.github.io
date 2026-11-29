@@ -223,7 +223,7 @@ async function loadCharacters(){
    dlg.innerHTML=`<div class="fc sp"><div class="pi" style="background-image:url(${portrait})" role="img" aria-label="Portret: ${n}"></div><div class="tx"><button class="x" aria-label="Zamknij">×</button><div class="k">Rozkładówka № 0${i+1}</div><h2>${n}</h2><div class="tags"><span>${cl}</span><span>${race}</span><span class="r">${st}</span></div><div class="k" style="color:var(--moon)">Inspiracja: ${tale}</div><blockquote>${story}</blockquote><p style="color:#b9b6d4;font-style:italic">Pełna historia, relacje i zapiski pojawią się tutaj.</p></div></div>`;
    dlg.showModal();$('.x',dlg).onclick=()=>dlg.close();
   };
-  b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;b.style.transform=`rotateY(${(x-.5)*14}deg) rotateX(${(.5-y)*14}deg)`;$ ('.glare',b).style.setProperty('--gx',x*100+'%');$('.glare',b).style.setProperty('--gy',y*100+'%')});
+  b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;b.style.transform=`rotateY(${(x-.5)*14}deg) rotateX(${(.5-y)*14}deg)`;$('.glare',b).style.setProperty('--gx',x*100+'%');$('.glare',b).style.setProperty('--gy',y*100+'%')});
   b.addEventListener('pointerleave',()=>b.style.transform='');$('#cg').appendChild(b);
  });
 }
