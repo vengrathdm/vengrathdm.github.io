@@ -7,6 +7,10 @@ on:
       - 'Tools/playlist-transcriber/windows/**'
       - '.github/workflows/playlist-transcriber-windows.yml'
 
+concurrency:
+  group: playlist-transcriber-windows-build
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: windows-latest
@@ -31,6 +35,11 @@ jobs:
           New-Item -ItemType Directory -Force -Path "Tools/playlist-transcriber/windows/payload/ffmpeg/bin" | Out-Null
           Copy-Item "$($bin.FullName)\bin\*" "Tools/playlist-transcriber/windows/payload/ffmpeg/bin/" -Force
           Remove-Item $zip,$extract -Recurse -Force
+
+      - name: Set up Python for syntax check
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
 
       - name: Check Python engine syntax
         shell: pwsh
