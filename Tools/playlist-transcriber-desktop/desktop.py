@@ -79,7 +79,7 @@ class MainWindow(QMainWindow):
     def _start_server(self):
         self.server=engine.ThreadingHTTPServer((engine.HOST,engine.PORT),engine.Handler)
         self.server_thread=threading.Thread(target=self.server.serve_forever,daemon=True); self.server_thread.start()
-        self._log("Lokalny interfejs API działa na 127.0.0.1:8765.")
+        self._log(f"Lokalny interfejs API działa na {engine.HOST}:{engine.PORT}.")
     def _build_tray(self):
         self.tray=QSystemTrayIcon(self)
         self.tray.setToolTip("Vengrath Transkrybent — silnik lokalny")
