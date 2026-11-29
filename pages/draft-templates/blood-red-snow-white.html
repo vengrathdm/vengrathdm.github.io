@@ -116,8 +116,28 @@ footer{position:relative;z-index:5;text-align:center;padding:40px 20px 30px;font
 @media(max-width:860px){header{justify-content:center;padding:8px}nav button{padding:9px 11px;font-size:12px;letter-spacing:.1em}.two,.sg,.sess{grid-template-columns:1fr}.insp{grid-template-columns:repeat(2,1fr)}.sp{grid-template-columns:1fr}.sp .pi{min-height:300px}.sp .pi::after{background:linear-gradient(transparent 60%,#0a0e22)}.scrollhint{display:none}.pn{padding:34px 24px}.dos{grid-template-columns:1fr}.dos div:nth-child(odd){border-right:0}.play{flex-wrap:wrap}.sp .tx{padding:30px 24px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
 </style>
+<style id="vengrath-return-style">
+#vengrath-return{
+ position:fixed;left:18px;bottom:18px;z-index:9999;
+ display:flex;align-items:center;gap:10px;padding:8px 15px 8px 9px;
+ color:var(--gold2,var(--gold-hi,var(--gold,var(--acc2,var(--brass2,var(--au2,var(--kin2,var(--rose,var(--red,var(--ac,var(--forest,#d8b96d)))))))))));
+ background:color-mix(in srgb,var(--ink,#101016) 90%,transparent);
+ border:1px solid var(--gold,var(--acc2,var(--brass,var(--au,var(--kin,#c9a24d)))));
+ box-shadow:0 8px 28px #0008,inset 0 0 0 1px #ffffff12;
+ text-decoration:none;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+ transition:transform .25s ease,filter .25s ease,box-shadow .25s ease;
+ font:700 13px/1 var(--f-display,var(--disp,var(--hd,var(--serif,Georgia,serif))));
+ letter-spacing:.22em;text-transform:uppercase;
+}
+#vengrath-return img{display:block;width:34px;height:34px;object-fit:contain;flex:none;filter:drop-shadow(0 2px 5px #0008)}
+#vengrath-return span{white-space:nowrap}
+#vengrath-return:hover{transform:translateY(-3px);filter:brightness(1.14);box-shadow:0 12px 32px #000a,0 0 18px color-mix(in srgb,var(--gold,#d8b96d) 28%,transparent)}
+#vengrath-return:focus-visible{outline:2px solid var(--gold2,var(--gold,var(--acc2,#f6df8a)));outline-offset:4px}
+@media(max-width:600px){#vengrath-return{left:10px;bottom:10px;padding:7px 11px 7px 7px;gap:8px;font-size:11px}#vengrath-return img{width:29px;height:29px}}
+</style>
 </head>
 <body>
+<a id="vengrath-return" href="/pages/draft-templates/" aria-label="Vengrath — powrót do galerii Draft Templates"><img src="/core/graphics/favicon/mg-logo.png" alt=""><span>VENGRATH</span></a>
 <canvas id="bg"></canvas><canvas id="leaves"></canvas><svg id="mos" preserveAspectRatio="none" aria-hidden="true"></svg>
 <header><div class="logo"><svg viewBox="0 0 40 40"><circle cx="20" cy="18" r="13" fill="#f3e6c4"/><path d="M8 38V26l3-3v-5l2-4 2 4v5l2-2v-8l3-7 3 7v8l2 2v-5l2-4 2 4v5l3 3v12z" fill="#080c1d"/></svg><span><b>Blood Red</b> Snow White</span></div><nav id="nav" aria-label="Sekcje kampanii"></nav></header>
 
