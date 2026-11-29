@@ -167,16 +167,16 @@ footer{position:relative;z-index:5;text-align:center;padding:10px 0 30px}footer 
   <div class="wrap" style="padding-bottom:20px"><div class="pnl p0 rv" style="max-width:820px;margin:20px auto 0;text-align:center"><p class="q" style="margin:0">W Barovii nie pytasz, czy ktoś przeżyje. Pytasz tylko, jak długo jeszcze jego cień będzie należał do niego.<small>— zapis znaleziony pośród rzeczy tych, którzy nie wrócili</small></p></div></div>
   <div class="cg" id="cg"></div></section>
 
-<!-- WĄTKI: zachowany istniejący moduł interaktywnej mapy kampanii -->
-<section class="pane" id="watki" aria-label="Wątki kampanii">
-  <div class="sh"><div class="k">Akta / 04 · Rejestr powiązań</div><h2>Wątki w Barovii</h2><div class="emb"></div>
+<!-- NOTATKI: zachowany istniejący moduł interaktywnej mapy relacji kampanii -->
+<section class="pane" id="notatki" aria-label="Notatki">
+  <div class="sh"><div class="k">Akta / 04 · Rejestr powiązań</div><h2>Notatki</h2><div class="emb"></div>
     <p>Mapa postaci, miejsc, stronnictw, wydarzeń i zależności, które splatają się w historii Barovii.</p>
   </div>
   <div class="wrap" style="padding-top:30px">
     <div class="thread-frame">
-      <iframe src="/page/legends-of-barovia/W%C4%85tki-w-Barovii/" title="Interaktywna mapa Wątki w Barovii" loading="lazy" allowfullscreen></iframe>
+      <iframe src="/page/legends-of-barovia/W%C4%85tki-w-Barovii/" title="Interaktywna mapa relacji Barovii" loading="lazy" allowfullscreen></iframe>
     </div>
-    <p class="thread-foot"><a href="/page/legends-of-barovia/W%C4%85tki-w-Barovii/" target="_blank" rel="noopener noreferrer">OTWÓRZ MAPĘ W OSOBNYM OKNIE ↗</a></p>
+    <p class="thread-foot"><a href="/page/legends-of-barovia/W%C4%85tki-w-Barovii/" target="_blank" rel="noopener noreferrer">OTWÓRZ NOTATKI W OSOBNYM OKNIE ↗</a></p>
   </div>
 </section>
 
@@ -184,10 +184,6 @@ footer{position:relative;z-index:5;text-align:center;padding:10px 0 30px}footer 
 <section class="pane" id="kronika" aria-label="Kronika"><div class="sh"><div class="k">Kronika drużyny · 15 sesji</div><h2>Kronika</h2><div class="emb"></div><p>Chronologia kampanii, notatki i nagrania sesji.</p></div>
   <div class="tools"><label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg><input id="q" type="search" placeholder="Szukaj w kronice: Strahd, Irina, Vallaki…" aria-label="Szukaj w kronice"></label><div class="cnt" id="cnt"></div></div>
   <div class="stitch" id="stitch"></div><div id="acts"></div><div style="height:110px"></div></section>
-
-<!-- NOTATKI -->
-<section class="pane" id="notatki" aria-label="Notatki"><div class="sh"><div class="k">Zapiski z drogi</div><h2>Notatki</h2><div class="emb"></div></div>
-  <div class="wrap" style="padding-top:30px"><div class="pnl vp" id="notes-viewport" data-viewport="notatki"><div><svg viewBox="0 0 64 64"><path d="M14 6h28l10 10v42H14zM42 6v10h10M22 28h22M22 36h22M22 44h14"/></svg><h3>Viewport Notatek</h3><p>Tutaj zostanie osadzony moduł notatek.</p><code>#notes-viewport</code></div></div></div></section>
 
 <!-- MAPA -->
 <section class="pane" id="mapa" aria-label="Mapa"><div class="sh"><div class="k">Domena Barovia</div><h2>Mapa</h2><div class="emb"></div></div>
@@ -220,9 +216,9 @@ function stitchURI(){const s=`<svg xmlns="http://www.w3.org/2000/svg" width="60"
 document.documentElement.style.setProperty('--emb',embURI());document.documentElement.style.setProperty('--stitch',stitchURI());
 
 /* ===== nawigacja: wiszące wstążki ===== */
-const S=[['intro','Intro','#672f36'],['postaci','Postaci','#394b60'],['watki','Wątki','#55445f'],['kronika','Kronika','#3b5549'],['notatki','Notatki','#75613d'],['mapa','Mapa','#55445f'],['status','Status','#76513f']];
+const S=[['intro','Intro','#672f36'],['postaci','Postaci','#394b60'],['kronika','Kronika','#3b5549'],['notatki','Notatki','#75613d'],['mapa','Mapa','#55445f'],['status','Status','#76513f']];
 S.forEach(([id,l,c])=>{const b=document.createElement('button');b.dataset.id=id;b.style.setProperty('--c',c);b.setAttribute('aria-label',l);b.innerHTML=`<span>${l}</span>`;b.onclick=()=>go(id);$('#nav').appendChild(b)});
-const RC=['#672f36','#394b60','#55445f','#3b5549','#75613d','#55445f','#76513f','#672f36'];
+const RC=['#672f36','#394b60','#3b5549','#75613d','#55445f','#76513f','#672f36','#394b60'];
 $('#rw').innerHTML=RC.map((c,k)=>`<i style="--c:${c};--k:${k}"></i>`).join('');
 let busy=0;
 function go(id,push=true,inst=false){
