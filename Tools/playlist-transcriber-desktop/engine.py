@@ -8,18 +8,19 @@ from urllib.parse import urlparse, unquote
 APP_DIR=Path(__file__).resolve().parent
 FFMPEG_DIR=APP_DIR/"tools"/"ffmpeg"/"bin"
 FFMPEG_PATH_FILE=APP_DIR/"ffmpeg-path.txt"
-if FFMPEG_PATH_FILE.exists():
-    try:
-        external_ffmpeg=Path(FFMPEG_PATH_FILE.read_text(encoding="utf-8-sig").strip())
-        if (external_ffmpeg/"ffmpeg.exe").exists():
-            os.environ["PATH"]=str(external_ffmpeg)+os.pathsep+os.environ.get("PATH","")
-    except Exception:
-        logging.warning("Could not load external FFmpeg path from %s", FFMPEG_PATH_FILE)
 DEFAULT_OUTPUT=Path.home()/"Documents"/"Vengrath Transcriber"
 ALLOWED_ORIGINS={"https://vengrathdm.github.io","null"}
 HOST,PORT="127.0.0.1",8766
 JOBS={}; LOCK=threading.RLock(); LOG=APP_DIR/"engine.log"
 logging.basicConfig(filename=LOG,level=logging.INFO,format="%(asctime)s %(levelname)s %(message)s",encoding="utf-8")
+if FFMPEG_PATH_FILE.exists():
+    try:
+        external_ffmpeg=Path(FFMPEG_PATH_FILE.read_text(encoding="utf-8-sig").strip())
+        if (external_ffmpeg/"ffmpeg.exe").exists():
+            os.environ["PATH"]=str(external_ffmpeg)+os.pathsep+os.environ.get("PATH","")
+            logging.info("Using detected external FFmpeg: %s", external_ffmpeg)
+    except Exception:
+        logging.exception("Could not load external FFmpeg path from %s", FFMPEG_PATH_FILE)
 def gpu_info():
     try:
         import torch
