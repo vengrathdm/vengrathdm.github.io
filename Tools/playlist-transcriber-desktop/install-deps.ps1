@@ -7,14 +7,23 @@ $Log=Join-Path $Root "desktop-install.log"
 Start-Transcript -Path $Log -Append | Out-Null
 try {
   if(-not(Test-Path $Python)){
+    $BaseDir=Split-Path $Base
     if(-not(Test-Path $Base)){
-      if(-not(Test-Path $Installer)){throw "Brak instalatora Pythona."}
-      New-Item -ItemType Directory -Force -Path (Split-Path $Base) | Out-Null
-      $p=Start-Process $Installer -ArgumentList ('/quiet InstallAllUsers=0 TargetDir="'+(Split-Path $Base)+'" PrependPath=0 Include_test=0 Include_launcher=0 Include_pip=1') -Wait -PassThru
-      if($p.ExitCode -notin @(0,3010)){throw "Instalator Pythona: $($p.ExitCode)"}
+      if(-not(Test-Path $Installer)){throw "Brak instalatora Pythona: $Installer"}
+      New-Item -ItemType Directory -Force -Path $BaseDir | Out-Null
+      Write-Host "Instalowanie lokalnego Pythona do: $BaseDir"
+      & $Installer /quiet "InstallAllUsers=0" "TargetDir=$BaseDir" "PrependPath=0" "Include_test=0" "Include_launcher=0" "Include_pip=1"
+      $InstallExit=$LASTEXITCODE
+      if($InstallExit -notin @(0,3010)){throw "Instalator Pythona zakończył się kodem $InstallExit."}
     }
-    & $Base -m venv (Join-Path $Root "python")
-    if($LASTEXITCODE){throw "Nie udało się utworzyć środowiska Python."}
+    if(-not(Test-Path $Base)){
+      $FoundPython=Get-ChildItem -Path $BaseDir -Filter python.exe -File -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+      if($FoundPython){$Base=$FoundPython.FullName}
+    }
+    if(-not(Test-Path $Base)){throw "Instalator Pythona nie utworzył python.exe. Sprawdź log instalacji: $Log"}
+    Write-Host "Tworzenie środowiska aplikacji przy użyciu: $Base"
+    & "$Base" -m venv (Join-Path $Root "python")
+    if($LASTEXITCODE -ne 0 -or -not(Test-Path $Python)){throw "Nie udało się utworzyć środowiska Python (kod $LASTEXITCODE)."}
   }
   $Ffmpeg=Join-Path $Root "tools\ffmpeg\bin"
   if(-not(Test-Path (Join-Path $Ffmpeg "ffmpeg.exe"))){
