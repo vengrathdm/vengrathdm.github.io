@@ -1,139 +1,556 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pl">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="Sands of Doom — kampania D&D osadzona na Wielkim Pustkowiu. Drużyna, kronika i nagrania sesji."
-    />
-    <meta name="theme-color" content="#080706" />
-    <title>Sands of Doom — Vengrath</title>
-    <link rel="preload" as="image" href="/core/graphics/voronoi/sands-of-doom.webp" fetchpriority="high" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@400;500;600;700&amp;family=Voltaire&amp;family=Brygada+1918:wght@400;500;600;700&amp;display=swap"
-    />
-      <link rel="stylesheet" href="./styles.css" />
-  </head>
-  <body class="sands-of-doom-page campaign-startup-loading">
-    <header
-      class="subpage-hero sands-hero"
-      id="campaign-hero"
-      style="--hero-background: url('/core/graphics/voronoi/sands-of-doom.webp')"
-    >
-      <div class="subpage-hero__copy">
-        <p class="sands-hero-kicker">
-          KIRAT · WIELKIE PUSTKOWIE · MROCZNE FANTASY
-        </p>
-        <h1>
-          SANDS
-          <br />
-          <em class="sands-hero-title-accent">OF DOOM</em>
-        </h1>
-        <p class="sands-hero-lead">
-          Piasek pamięta. Grobowce czekają. A pod ruinami dawnej cywilizacji coś wciąż oddycha.
-        </p>
-        <div class="sands-sigils" aria-hidden="true">
-          <span>𓂀</span><span>☥</span><span>𓆣</span><span>𓃠</span>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sands of Doom — Vengrath</title>
+  <meta name="description" content="Sands of Doom — kampania D&D osadzona na Wielkim Pustkowiu. Drużyna, kronika i nagrania sesji.">
+  <meta name="theme-color" content="#080706">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Alegreya:ital,wght@0,400;0,500;1,400&family=Noto+Sans+Egyptian+Hieroglyphs&display=swap" rel="stylesheet">
+  <style>
+    @property --r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+    :root {
+      --night: #080706;
+      --basalt: #15100c;
+      --sand: #d8b878;
+      --gold: #e0b04a;
+      --gold-hi: #fbe39a;
+      --lapis: #2a4fb8;
+      --turq: #2fb5a6;
+      --carn: #c0472c;
+      --papyrus: #e6d4a0;
+      --ink: #2a1c0e;
+      --goldg: linear-gradient(135deg, #8d6420, #fbe39a 40%, #e0b04a 60%, #8d6420);
+      --f-display: "Cinzel", "Trajan Pro", "Georgia", serif;
+      --f-body: "Alegreya", "Georgia", serif;
+      --f-glyph: "Noto Sans Egyptian Hieroglyphs", "Segoe UI Historic", serif;
+    }
+    * { box-sizing: border-box; margin: 0; }
+    html { scroll-behavior: smooth; }
+    body { font: 400 20px/1.7 var(--f-body); color: #eadfc4; background: var(--night); min-height: 100vh; }
+    a { color: var(--gold-hi); }
+    :focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 3px; }
+    .glyph { font-family: var(--f-glyph); }
+    .gold { background: var(--goldg); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    #sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+    main { position: relative; z-index: 1; }
+    .deck[hidden] { display: none; }
+    .deck { animation: rise .8s ease-out; }
+    @keyframes rise { from { opacity: 0; transform: translateY(20px); } }
+
+    /* Eye of Horus entrance */
+    .eye {
+      position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; background: var(--night);
+      -webkit-mask: radial-gradient(circle at 50% 50%, transparent var(--r), #000 calc(var(--r) + 3px));
+      mask: radial-gradient(circle at 50% 50%, transparent var(--r), #000 calc(var(--r) + 3px));
+      animation: open 1.7s cubic-bezier(.6, 0, .9, .5) 2.3s forwards; cursor: pointer;
+    }
+    @keyframes open { to { --r: 160vmax; } }
+    .eye svg { width: min(70vw, 460px); overflow: visible; }
+    .eye .ink { fill: none; stroke: var(--gold); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.8s ease-out forwards; }
+    .eye .ink:nth-child(n+3) { animation-delay: .4s; }
+    .eye .iris { fill: var(--gold); transform-origin: 100px 50px; animation: pulse 1.1s ease-in-out 1.2s 2; opacity: 0; animation-fill-mode: forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @keyframes pulse { 0% { opacity: 0; transform: scale(.4); } 60% { opacity: 1; transform: scale(1.25); } 100% { opacity: 1; transform: scale(1); } }
+
+    /* Sand bands: section transitions */
+    .bands { position: fixed; inset: 0; z-index: 200; display: flex; flex-direction: column; pointer-events: none; }
+    .bands i {
+      flex: 1; transform: translateX(-101%); overflow: hidden; font: normal 26px/1 var(--f-glyph); letter-spacing: .6em; color: rgba(42, 28, 14, .35);
+      background: linear-gradient(90deg, #b98e47, #e8cf94 30%, #d8b878 70%, #a67c36); border-bottom: 2px solid #5a3a1c; white-space: nowrap; display: flex; align-items: center;
+      transition: transform .55s cubic-bezier(.7, 0, .3, 1) calc(var(--i) * 45ms);
+    }
+    .bands.in i { transform: translateX(0); }
+    .bands.out i { transform: translateX(101%); }
+    .bands.reset i { transition: none; }
+
+    /* Cartouche navigation */
+    .top { position: fixed; top: 0; left: 0; right: 0; z-index: 70; height: 84px; display: flex; justify-content: center; align-items: center; background: linear-gradient(var(--night) 55%, transparent); }
+    .tabs { position: relative; display: flex; gap: 10px; }
+    .tabs button {
+      position: relative; display: flex; align-items: center; gap: 10px; padding: 7px 30px 7px 16px; cursor: pointer; color: var(--sand);
+      background: rgba(21, 16, 12, .92); border: 1.5px solid rgba(224, 176, 74, .55); border-radius: 999px; font: 600 13px var(--f-display); letter-spacing: .14em; transition: .3s;
+    }
+    .tabs button::after { content: ""; position: absolute; right: 13px; top: 20%; bottom: 20%; width: 2px; background: currentColor; opacity: .6; }
+    .tabs button b { font: 400 22px var(--f-glyph); }
+    .tabs button:hover, .tabs button[aria-current="true"] { color: var(--night); background: var(--goldg); border-color: var(--gold-hi); box-shadow: 0 0 22px rgba(224, 176, 74, .55); }
+    .wing { position: absolute; bottom: -22px; width: 92px; height: 26px; translate: -50% 0; transition: left .8s cubic-bezier(.3, 1.3, .5, 1); pointer-events: none; filter: drop-shadow(0 0 8px rgba(224, 176, 74, .7)); }
+    .home { position: fixed; top: 26px; left: 20px; z-index: 71; font: 600 12px var(--f-display); letter-spacing: .2em; text-decoration: none; color: var(--sand); }
+
+    /* Hero */
+    .hero { --px: 0; position: relative; min-height: 100vh; min-height: 100dvh; overflow: hidden; display: grid; place-items: center; text-align: center; padding: 110px 20px 24vh;
+      background: linear-gradient(transparent 35%, rgba(120, 44, 18, .5) 78%, rgba(224, 140, 50, .55)); }
+    .sundisc { position: absolute; left: 50%; bottom: 30%; width: min(86vmin, 680px); aspect-ratio: 1; translate: -50% 50%; border-radius: 50%;
+      background: radial-gradient(circle, #fff3c2 0 16%, #f2b640 28%, rgba(192, 71, 44, .6) 52%, transparent 70%); animation: glow 6s ease-in-out infinite; }
+    .rays { position: absolute; left: 50%; bottom: 30%; width: 220vmax; height: 220vmax; translate: -50% 50%; opacity: .16; animation: turn 180s linear infinite;
+      background: repeating-conic-gradient(from 0deg, var(--gold-hi) 0 2deg, transparent 2deg 9deg); -webkit-mask: radial-gradient(circle, #000, transparent 55%); mask: radial-gradient(circle, #000, transparent 55%); }
+    @keyframes turn { to { rotate: 360deg; } }
+    @keyframes glow { 50% { scale: 1.07; } }
+    .dunes { position: absolute; left: 0; right: 0; bottom: 0; height: 46vh; }
+    .dunes svg { position: absolute; left: -4%; width: 108%; bottom: 0; height: 100%; transform: translateX(calc(var(--px) * var(--d) * 1px)); transition: transform .4s ease-out; }
+    .hero-copy { position: relative; z-index: 2; }
+    .eyebrow { font: 600 13px var(--f-display); letter-spacing: .4em; color: var(--sand); animation: rise 1.4s 3.2s both; }
+    .hero h1 { font: 700 clamp(3.4rem, 12vw, 9.6rem)/.9 var(--f-display); letter-spacing: .06em; margin: 14px 0 0; filter: drop-shadow(0 6px 30px rgba(0, 0, 0, .9)); animation: rise 1.6s 3.4s both; }
+    .hero h1 em { display: block; font-style: italic; font-weight: 400; font-size: .72em; letter-spacing: .14em; }
+    .tagline { max-width: 38ch; margin: 24px auto 0; font-size: 1.3rem; font-style: italic; text-shadow: 0 2px 14px #000; animation: rise 1.6s 3.8s both; }
+    .glyph-row { margin-top: 20px; font-size: 2rem; letter-spacing: .5em; color: var(--gold); animation: rise 1.6s 4s both; }
+    .triad { position: absolute; z-index: 3; left: 0; right: 0; bottom: 22px; display: flex; justify-content: center; gap: 34px; font: 600 12px var(--f-display); letter-spacing: .35em; color: var(--sand); }
+    .triad b { color: var(--gold-hi); font-weight: 700; }
+
+    /* Common */
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 130px 28px 120px; }
+    .label { display: flex; align-items: center; gap: 14px; font: 600 14px var(--f-display); letter-spacing: .3em; color: var(--sand); }
+    .label b { border: 1.5px solid var(--gold); border-radius: 999px; padding: 2px 14px; color: var(--gold-hi); }
+    h2 { font: 700 clamp(2.2rem, 5vw, 3.6rem)/1.05 var(--f-display); letter-spacing: .05em; margin: 10px 0 8px; }
+    .rule { display: flex; align-items: center; gap: 12px; margin: 0 0 40px; color: var(--gold); font-size: 1.5rem; }
+    .rule::before, .rule::after { content: ""; flex: 1; max-width: 160px; height: 2px; background: linear-gradient(90deg, var(--gold), transparent); }
+    .rule::before { transform: scaleX(-1); }
+    h3 { font: 600 1.35rem var(--f-display); letter-spacing: .08em; color: var(--gold-hi); }
+    .slab {
+      background: linear-gradient(#1c1612, #120e0b); border: 1px solid rgba(224, 176, 74, .55);
+      box-shadow: inset 0 0 0 6px #120e0b, inset 0 0 0 7px rgba(224, 176, 74, .3), 0 18px 40px rgba(0, 0, 0, .6);
+    }
+    .about { display: grid; grid-template-columns: 1.3fr 1fr; gap: 30px; align-items: start; }
+    .about .text p { margin-bottom: 1em; }
+    .about .text p:first-child::first-letter { font: 700 4.6rem/.8 var(--f-display); float: left; margin: 6px 12px 0 0; color: var(--gold); }
+    .dossier { padding: 32px 30px; }
+    .dossier svg { width: 100%; display: block; margin-bottom: 14px; }
+    .dossier dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font-size: .98rem; }
+    .dossier dt { font: 600 12px var(--f-display); letter-spacing: .2em; color: var(--sand); padding-top: 4px; }
+    .law { margin-top: 36px; display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center; padding: 28px 34px; border-left: 6px solid var(--carn); }
+    .law .glyph { font-size: 3.6rem; color: var(--carn); line-height: 1; }
+    .law small { font: 600 12px var(--f-display); letter-spacing: .3em; color: var(--carn); }
+
+    /* Postaci */
+    .roster { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 24px; }
+    .stela { cursor: pointer; background: none; border: 0; padding: 0; color: inherit; font: inherit; text-align: center; transition: transform .35s; }
+    .stela:hover { transform: translateY(-8px); }
+    .stela svg { width: 100%; display: block; }
+    .stela span { display: block; font: 600 15px var(--f-display); letter-spacing: .14em; margin-top: 8px; color: var(--sand); }
+    .stela[aria-selected="true"] { filter: drop-shadow(0 0 20px rgba(224, 176, 74, .7)); }
+    .stela[aria-selected="true"] span { color: var(--gold-hi); }
+    .sheet { margin-top: 40px; padding: 38px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+    .role { font: 600 13px var(--f-display); letter-spacing: .25em; color: var(--turq); margin: 4px 0 16px; }
+    .quote { font-style: italic; border-left: 3px solid var(--gold); padding-left: 16px; margin-bottom: 14px; }
+    .stat { display: grid; grid-template-columns: 120px 1fr; align-items: center; margin: 7px 0; font: 600 12px var(--f-display); letter-spacing: .2em; color: var(--sand); }
+    .pips { display: flex; gap: 6px; }
+    .pips i { width: 10px; height: 10px; rotate: 45deg; background: rgba(224, 176, 74, .15); border: 1px solid rgba(224, 176, 74, .5); }
+    .pips i.on { background: var(--gold); box-shadow: 0 0 8px rgba(224, 176, 74, .8); }
+    .fallen-head { margin: 100px 0 10px; text-align: center; }
+    .fallen-head .label { justify-content: center; color: var(--carn); }
+    .fallen-head p { max-width: 54ch; margin: 0 auto; color: #cbbf9f; }
+    .fallen { display: flex; justify-content: center; gap: 40px; margin-top: 36px; flex-wrap: wrap; }
+    .fallen figure { width: 190px; text-align: center; filter: grayscale(.85) brightness(.85); }
+    .fallen svg { width: 100%; display: block; }
+    .fallen figcaption { font: 600 17px var(--f-display); letter-spacing: .2em; margin-top: -10px; position: relative; color: var(--sand); }
+    .fallen figcaption small { display: block; font: italic 15px var(--f-body); letter-spacing: 0; color: #9d927a; }
+
+    /* Kronika */
+    .scroll { display: flex; flex-direction: column; margin: 0 0 30px; filter: drop-shadow(0 14px 18px rgba(0, 0, 0, .6)); }
+    .scroll::before, .scroll::after { content: ""; display: block; height: 16px; border-radius: 8px; background: linear-gradient(#5a3a1c, #b07e40 45%, #4a2e14); box-shadow: inset 0 -2px 3px rgba(0, 0, 0, .4); }
+    .papyrus { margin: 0 16px; background: linear-gradient(90deg, #cdb77f, #ead9a8 14%, #e2cf9b 86%, #c9b278); color: var(--ink); }
+    .scroll > .head { width: calc(100% - 32px); margin: 0 16px; border: 0; text-align: left; cursor: pointer; font: inherit; padding: 22px 30px; display: grid; grid-template-columns: auto 1fr auto; gap: 22px; align-items: center; }
+    .scroll .num { font: 700 1.6rem var(--f-display); color: var(--lapis); border: 2px solid var(--lapis); border-radius: 999px; padding: 2px 20px; position: relative; }
+    .scroll .ttl { font: 700 1.5rem var(--f-display); letter-spacing: .04em; }
+    .scroll .meta { font: italic 1.05rem var(--f-body); color: #6b4a22; }
+    .scroll .body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s ease; margin: 0 16px; }
+    .scroll.open .body { grid-template-rows: 1fr; }
+    .scroll .body > div { overflow: hidden; }
+    .scroll .body p { padding: 4px 34px 8px; }
+    .scroll .body a, .scroll .body em { display: inline-block; margin: 0 34px 20px; font: 600 13px var(--f-display); letter-spacing: .2em; color: var(--lapis); }
+
+    /* Viewports */
+    .viewport { min-height: 62vh; display: grid; place-items: center; text-align: center; padding: 40px; background: repeating-linear-gradient(0deg, rgba(224, 176, 74, .05) 0 3px, transparent 3px 40px); }
+    .viewport code { font: 600 15px ui-monospace, monospace; color: var(--gold-hi); }
+    .viewport p { max-width: 46ch; margin: 10px auto 0; color: #cbbf9f; }
+    .viewport .glyph { font-size: 3rem; color: var(--gold); display: block; }
+
+    /* Status */
+    .gauges { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 26px; }
+    .gauge { padding: 30px 22px 26px; text-align: center; }
+    .gauge svg { width: 150px; overflow: visible; }
+    .level { transition: transform 1s cubic-bezier(.3, 1.2, .5, 1); }
+    .wave { animation: slosh 3s linear infinite; }
+    @keyframes slosh { to { transform: translateX(60px); } }
+    .gauge .val { font: 700 2.3rem var(--f-display); }
+    .gauge p { font-size: .95rem; color: #cbbf9f; }
+    .gauge .ctl { display: flex; gap: 16px; justify-content: center; margin-top: 12px; }
+    .gauge .ctl button { width: 44px; height: 44px; border-radius: 50%; cursor: pointer; font: 22px var(--f-body); background: transparent; color: var(--gold-hi); border: 1.5px solid var(--gold); transition: .25s; }
+    .gauge .ctl button:hover { background: var(--gold); color: var(--night); }
+
+    @media (max-width: 760px) {
+      body { font-size: 18px; }
+      .tabs { gap: 5px; }
+      .tabs button { padding: 7px 14px 7px 12px; }
+      .tabs button span { display: none; }
+      .tabs button::after { display: none; }
+      .home { top: auto; bottom: 14px; left: 14px; }
+      .wing { width: 64px; }
+      .about, .sheet { grid-template-columns: 1fr; }
+      .law { grid-template-columns: 1fr; padding: 24px; }
+      .scroll > .head { grid-template-columns: 1fr; gap: 6px; }
+      .triad { gap: 14px; font-size: 10px; letter-spacing: .2em; }
+      .wrap { padding: 120px 20px 100px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+      .eyebrow, .hero h1, .tagline, .glyph-row { opacity: 1; }
+    }
+    .campaign-audio { position: fixed; right: 18px; bottom: 18px; z-index: 80; width: min(320px, calc(100vw - 36px)); height: 38px; opacity: .88; accent-color: var(--gold); }
+    @media (max-width: 760px) { .campaign-audio { right: 10px; bottom: 10px; width: min(250px, calc(100vw - 20px)); } }
+  </style>
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="eye" id="eye" aria-hidden="true">
+    <svg viewBox="0 0 200 110"><path class="ink" pathLength="1" d="M8 52Q100 -14 192 52Q100 118 8 52Z"/><path class="ink" pathLength="1" d="M22 24Q100 -22 178 24"/><path class="ink" pathLength="1" d="M100 74V98Q100 108 84 106M124 68Q142 90 160 82"/><circle class="iris" cx="100" cy="50" r="22"/><circle cx="100" cy="50" r="8" fill="#080706"/></svg>
+  </div>
+  <div class="bands" id="bands" aria-hidden="true"></div>
+  <a class="home" href="/home/">VENGRATH</a>
+
+  <header class="top">
+    <nav class="tabs" id="tabs" aria-label="Sekcje kampanii">
+      <svg class="wing" id="wing" viewBox="0 0 92 26" aria-hidden="true"><path fill="#e0b04a" d="M42 13C32 3 16 4 2 8c10 2 18 4 25 8-9 0-17 3-22 8 14-1 26-3 37-8zM50 13C60 3 76 4 90 8c-10 2-18 4-25 8 9 0 17 3 22 8-14-1-26-3-37-8z"/><circle cx="46" cy="13" r="7" fill="#fbe39a"/></svg>
+    </nav>
+  </header>
+
+  <main>
+    <section class="deck" id="intro" data-page-section="intro">
+      <header class="hero" id="hero">
+        <div class="sundisc" aria-hidden="true"></div><div class="rays" aria-hidden="true"></div>
+        <div class="dunes" id="dunes" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <p class="eyebrow" id="eyebrow"></p>
+          <h1 class="gold">SANDS <em>OF DOOM</em></h1>
+          <p class="tagline" id="tagline"></p>
+          <p class="glyph-row glyph" aria-hidden="true">𓂀☥𓆣𓃠</p>
         </div>
-        <div class="sands-hero-seal" aria-hidden="true">
-          <span>THE WASTELAND</span><strong>KIRAT</strong><small>DOOM</small>
+        <div class="triad" id="triad"></div>
+      </header>
+      <div class="wrap">
+        <div class="label"><b>01</b> AKTA PUSTKOWIA</div>
+        <h2 class="gold">Kraina pod piaskiem</h2><div class="rule glyph" aria-hidden="true">𓋹</div>
+        <div class="about">
+          <div class="text" id="about"></div>
+          <aside class="slab dossier" id="dossier"></aside>
         </div>
+        <div class="slab law" id="law"></div>
       </div>
-    </header>
-    <main class="sands-content" aria-busy="true">
-      <section
-        class="sands-tab-panel"
-        id="campaign"
-        data-page-section="campaign"
-      >
-        <section class="sands-card sands-card-main">
-          <div class="sands-card-title">
-            <span>01</span><strong>AKTA PUSTKOWIA</strong>
-          </div>
-          <div class="sands-card-body">
-            <div class="sands-intro-grid">
-              <article class="sands-paper">
-                <div class="sands-section-mark">O KAMPANII</div>
-                <h2 id="campaign-intro-title"></h2>
-                <div id="campaign-intro-copy"></div>
-              </article>
-              <aside class="sands-case" aria-label="Dossier kampanii">
-                <div class="sands-case-label">DOSSIER / PUSTKOWIE</div>
-                <div id="campaign-dossier"></div>
-              </aside>
-            </div>
-          </div>
-        </section>
-        <section class="sands-party-portrait">
-          <div class="sands-party-copy">
-            <div class="sands-section-mark">WIELKIE PUSTKOWIE</div>
-            <h2 id="party-title"></h2>
-            <p id="party-description"></p>
-          </div>
-          <figure class="sands-party-image">
-            <img
-              id="party-image"
-              alt="Wielkie Pustkowie z kampanii Sands of Doom"
-              loading="lazy"
-            />
-          </figure>
-        </section>
-        <section class="sands-manifesto">
-          <div class="sands-manifesto-symbol" aria-hidden="true">𓆣</div>
-          <div>
-            <div class="sands-section-mark">ZASADA PUSTKOWIA</div>
-            <p id="manifesto-quote"></p>
-            <span id="manifesto-tags"></span>
-          </div>
-        </section>
-      </section>
+    </section>
 
-      <section
-        class="sands-tab-panel"
-        id="characters"
-        data-page-section="characters"
-        hidden
-      >
-        <section class="sands-section sands-character-intro">
-          <div class="sands-section-mark" id="characters-kicker"></div>
-          <h2 id="characters-title"></h2>
-          <p id="characters-description"></p>
-        </section>
-        <div id="active-character-gallery" aria-live="polite"></div>
-        <section class="sands-fallen">
-          <div class="sands-section-head">
-            <div>
-              <div class="sands-section-mark">
-                CI, KTÓRZY ZOSTALI NA PUSTYNI
-              </div>
-              <h2>Postacie poległe</h2>
-            </div>
-            <p>
-              Nie wszyscy, którzy wkroczyli w Wielkie Pustkowie, wyszli z niego
-              żywi. Busto i Nefira pozostają częścią historii drużyny.
-            </p>
-          </div>
-          <div id="fallen-character-gallery" aria-live="polite"></div>
-        </section>
-      </section>
+    <section class="deck" id="postaci" data-page-section="postaci" hidden>
+      <div class="wrap">
+        <div class="label"><b>02</b> DRUŻYNA</div>
+        <h2 class="gold">Postaci</h2><div class="rule glyph" aria-hidden="true">𓋹</div>
+        <div class="roster" id="roster" role="tablist" aria-label="Drużyna"></div>
+        <article class="slab sheet" id="sheet" role="tabpanel"></article>
+        <div class="fallen-head">
+          <div class="label">CI, KTÓRZY ZOSTALI NA PUSTYNI</div>
+          <h2 style="font-size:2.4rem">Postacie poległe</h2>
+          <p>Nie wszyscy, którzy wkroczyli w Wielkie Pustkowie, wyszli z niego żywi. Busto i Nefira pozostają częścią historii drużyny.</p>
+        </div>
+        <div class="fallen" id="fallen"></div>
+      </div>
+    </section>
 
-      <section
-        class="sands-tab-panel sands-chronicle-panel"
-        id="chronicle"
-        data-page-section="chronicle"
-        hidden
-      >
-        <div id="campaign-chronicle" class="chronicle sands-chronicle"></div>
-      </section>
-    </main>
-    <footer class="sands-footer">
-      <span>VENGRATH · SANDS OF DOOM</span>
-      <a href="#campaign-hero">POWRÓT NA GÓRĘ ↑</a>
-    </footer>
-    <script type="module" src="./app.js"></script>
-  </body>
+    <section class="deck" id="kronika" data-page-section="kronika" hidden>
+      <div class="wrap">
+        <div class="label"><b>03</b> ZWOJE SESJI</div>
+        <h2 class="gold">Kronika</h2><div class="rule glyph" aria-hidden="true">𓏞</div>
+        <div id="scrolls"></div>
+      </div>
+    </section>
+
+    
+
+    
+
+    
+  </main>
+
+  <script>
+    (() => {
+      /* ===== TEMPLATE DATA: podmień treść poniżej, reszta kodu zostaje ===== */
+      const DATA = {
+        "eyebrow": "KIRAT · WIELKIE PUSTKOWIE · MROCZNE FANTASY",
+        "tagline": "Piasek pamięta. Grobowce czekają. A pod ruinami dawnej cywilizacji coś wciąż oddycha.",
+        "triad": [
+                "THE WASTELAND",
+                "KIRAT",
+                "DOOM"
+        ],
+        "about": [
+                "Sands of Doom to kampania D&D w konwencji dark fantasy, osadzona na rozległym Wielkim Pustkowiu. W sercu tego świata leżą ruiny dawnej cywilizacji, starożytne grobowce i ślady bogów, których czas dawno minął.",
+                "Punktem wyjścia jest wielka ekspedycja w głąb pustyni. Bohaterowie trafiają do świata pełnego niebezpiecznych ruin, tajemnic, frakcji i skarbów ukrytych pod piaskiem. W tle narasta zagrożenie związane z dawno uśpioną siłą i armią nieumarłych.",
+                "Historia drużyny wciąż trwa."
+        ],
+        "facts": [
+                [
+                        "Kraina",
+                        "Wielkie Pustkowie"
+                ],
+                [
+                        "Miasto",
+                        "Al-Kirat"
+                ],
+                [
+                        "Ton",
+                        "Mroczne fantasy"
+                ],
+                [
+                        "Status",
+                        "Kampania w toku"
+                ]
+        ],
+        "law": {
+                "title": "Piasek pamięta",
+                "text": "„Piasek pamięta. Grobowce czekają.”"
+        },
+        "party": [
+                {
+                        "n": "Vaelor",
+                        "role": "Warlock · Half-Elf",
+                        "player": "Rezus",
+                        "race": "Half-Elf",
+                        "classes": "Warlock"
+                },
+                {
+                        "n": "Bromli",
+                        "role": "Wizard · Dwarf",
+                        "player": "koksuvi",
+                        "race": "Dwarf",
+                        "classes": "Wizard"
+                },
+                {
+                        "n": "Gromar",
+                        "role": "Barbarian · Half-Orc",
+                        "player": "lexonis",
+                        "race": "Half-Orc",
+                        "classes": "Barbarian"
+                },
+                {
+                        "n": "Samira",
+                        "role": "Fighter · Human",
+                        "player": "jeesoo",
+                        "race": "Human",
+                        "classes": "Fighter"
+                }
+        ],
+        "fallen": [
+                "Busto",
+                "Nefira"
+        ],
+        "sessions": [
+                [
+                        "Porwanie",
+                        "Sesja 1",
+                        "Brak notatek sesji.",
+                        "https://youtu.be/UA_hvflxkqk"
+                ],
+                [
+                        "—jeśli Wiesz, Co Mam na Myśli...",
+                        "Sesja 2",
+                        "Brak notatek sesji.",
+                        "https://youtu.be/KuPykCPIG34"
+                ],
+                [
+                        "Zbutwiałe Głazy",
+                        "Sesja 3",
+                        "Brak notatek sesji.",
+                        "https://youtu.be/sU7JqFpXh3o"
+                ],
+                [
+                        "Rumbold Tomekeeper",
+                        "Sesja 4",
+                        "Brak notatek sesji.",
+                        "https://youtu.be/9TjL1o2IFUw"
+                ],
+                [
+                        "Bogini Węży",
+                        "Sesja 5",
+                        "Brak notatek sesji.",
+                        "https://youtu.be/PsXAdLL9FnI"
+                ],
+                [
+                        "Kunaten Keep",
+                        "Sesja 6",
+                        "Brak notatek sesji.",
+                        "https://youtu.be/vYkE-NeZRRE"
+                ],
+                [
+                        "Wejście do Wielkiej Piramidy i Czarna Urna",
+                        "Sesja 7",
+                        "Brak notatek sesji.",
+                        "https://youtu.be/tmL4FlbFsXk"
+                ],
+                [
+                        "Wielkie Przebudzenie",
+                        "Sesja 8",
+                        "Brak notatek sesji.",
+                        "https://youtu.be/2Fq5jKEK_qg"
+                ],
+                [
+                        "Powstanie Anubian",
+                        "Sesja 9",
+                        "Brak notatek sesji.",
+                        "https://youtu.be/Je3WDsXIaR0"
+                ],
+                [
+                        "Skylark",
+                        "Sesja 10",
+                        "Brak notatek sesji.",
+                        "https://youtu.be/0btoHl0lePA"
+                ],
+                [
+                        "Bitwa o Skylark",
+                        "Sesja 11",
+                        "Brak notatek sesji.",
+                        "https://youtu.be/kFGzvexfHXQ"
+                ],
+                [
+                        "Świątynia Czasu",
+                        "29.10.2026",
+                        "Drużyna dotarła do Świątyni Czasu — miejsca, w którym głos ze snów bohaterów objawił się jako Przepowiednia: gynosfinks, niegdyś Aru, a zarazem ich sojuszniczka w walce przeciwko Lordowi Ammu. Podczas spotkania obdarzyła ich wiedzą i wyjawiła ryzykowny plan odzyskania Boskich Reliktów przed ostatecznym starciem z Ostatnim Faraonem. Zamierza wskrzesić Boskie Dziecię, aby odprawić rytuał, który odetnie króla Anubian od jego połączenia z Ankhem Życia.",
+                        "https://youtu.be/EMfLD4xX6PI"
+                ],
+                [
+                        "Gorgoroth, Pożeracz Orków",
+                        "12.11.2026",
+                        "Drużyna zakradła się do leża Gorgoroth, Pożeraczki Orków, i pokonała legendarną perytonkę. Z jej trzewi wydobyła Kryształową Koronę — jeden z Boskich Reliktów. Przeszukując legowisko pełne orkowych ciał i szkieletów, bohaterowie zdołali również odzyskać legendarnego orkowego wodza wraz z jego ikonicznym toporem.",
+                        "https://youtu.be/0pKgtK3l5Ho"
+                ]
+        ]
+};
+      const SECTIONS = [["intro", "Kampania", "𓂀"], ["postaci", "Postaci", "𓋹"], ["kronika", "Kronika", "𓏞"]];
+      const STATS = ["Siła", "Zręczność", "Kondycja", "Intelekt", "Mądrość", "Charyzma"];
+      const $ = (s, r = document) => r.querySelector(s);
+      const el = (t, h, c) => { const e = document.createElement(t); if (h) e.innerHTML = h; if (c) e.className = c; return e; };
+      let uid = 0;
+
+      /* Intro content */
+      $("#eyebrow").textContent = DATA.eyebrow; $("#tagline").textContent = DATA.tagline;
+      $("#triad").innerHTML = `${DATA.triad[0]}<b>${DATA.triad[1]}</b>${DATA.triad[2]}`;
+      $("#about").innerHTML = DATA.about.map(p => `<p>${p}</p>`).join("");
+      $("#dossier").innerHTML = `<svg viewBox="0 0 300 150" role="img" aria-label="Wielkie Pustkowie"><defs><linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a2c12"/><stop offset="1" stop-color="#15100c"/></linearGradient></defs><rect width="300" height="150" fill="url(#dg)"/><circle cx="210" cy="78" r="34" fill="#f2b640"/><polygon points="40,110 80,50 120,110" fill="#2a150d"/><polygon points="95,110 125,70 155,110" fill="#2a150d"/><path d="M0 112C50 92 90 128 150 108S250 92 300 112V150H0Z" fill="#3a1e10"/><path d="M0 130C60 114 110 144 180 126S260 118 300 132V150H0Z" fill="#15100c"/></svg><h3>Dossier: Pustkowie</h3><dl>${DATA.facts.map(([k, v]) => `<dt>${k.toUpperCase()}</dt><dd>${v}</dd>`).join("")}</dl>`;
+      $("#law").innerHTML = `<span class="glyph" aria-hidden="true">𓃠</span><div><small>ZASADA PUSTKOWIA</small><h3 style="margin:4px 0">${DATA.law.title}</h3><p>${DATA.law.text}</p></div>`;
+
+      /* Generative art */
+      function dune(base, amp, seed) {
+        let d = "M0 400";
+        for (let x = 0; x <= 1600; x += 20) d += `L${x} ${(base + amp * Math.sin(x / 260 + seed) + amp * .5 * Math.sin(x / 110 + seed * 2.3)).toFixed(1)}`;
+        return d + "L1600 400Z";
+      }
+      const layers = [
+        { d: 6, c: "#3a1a0e", base: 250, amp: 24, s: 1, pyr: true }, { d: 14, c: "#26120a", base: 290, amp: 28, s: 3 }, { d: 26, c: "#120b07", base: 330, amp: 22, s: 5 }
+      ];
+      layers.forEach(l => {
+        const s = el("div", `<svg viewBox="0 0 1600 400" preserveAspectRatio="none" style="--d:${l.d}">${l.pyr ? '<polygon points="1050,260 1130,150 1210,260" fill="#4a2312"/><polygon points="1180,260 1230,200 1280,260" fill="#4a2312"/><polygon points="300,260 370,170 440,260" fill="#4a2312"/>' : ""}<path d="${dune(l.base, l.amp, l.s)}" fill="${l.c}"/></svg>`);
+        $("#dunes").appendChild(s.firstChild);
+      });
+
+      function stela(i, ch, dead) {
+        const id = "s" + uid++, c = dead ? "#4b4a47" : ["#7a5a2a", "#6b3a2a", "#2a4a6b", "#4a5a3a"][i % 4];
+        const gl = ["𓂀", "𓋹", "𓆣", "𓃠", "𓇳"][i % 5];
+        return `<svg viewBox="0 0 120 190" role="img" aria-label="Stela: ${ch}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c}"/><stop offset="1" stop-color="#15100c"/></linearGradient></defs><path d="M12 180V58a48 48 0 0 1 96 0v122z" fill="url(#${id})" stroke="#e0b04a" stroke-width="2"/><path d="M20 180V58a40 40 0 0 1 80 0v122" fill="none" stroke="rgba(224,176,74,.4)"/><circle cx="60" cy="56" r="17" fill="#e0b04a" opacity="${dead ? .35 : .9}"/><path d="M14 50 Q60 30 106 50" fill="none" stroke="#e0b04a" stroke-width="2"/><text x="60" y="108" text-anchor="middle" font-family="Noto Sans Egyptian Hieroglyphs,serif" font-size="30" fill="#e0b04a" opacity=".9">${dead ? "𓋹" : gl}</text><text x="60" y="146" text-anchor="middle" font-family="Cinzel,serif" font-size="34" fill="#fbe39a">${ch}</text>${dead ? '<path d="M8 186c20-14 36-6 52-14s36-12 52 6V190H8Z" fill="#d8b878"/>' : '<path d="M4 182h112" stroke="#e0b04a" stroke-width="3"/>'}</svg>`;
+      }
+
+      /* Postaci */
+      const roster = $("#roster"), sheet = $("#sheet");
+      function pick(i) {
+         const c = DATA.party[i];
+         [...roster.children].forEach((b, j) => b.setAttribute("aria-selected", String(i === j)));
+         sheet.innerHTML = `<div><h3 style="font-size:2rem">${c.n}</h3><p class="role">${c.role.toUpperCase()}</p><p class="quote">Gracz: ${c.player}</p></div><div><div class="stat"><span>KLASA</span><strong>${c.classes}</strong></div><div class="stat"><span>RASA</span><strong>${c.race}</strong></div></div>`;
+       }
+      DATA.party.forEach((c, i) => {
+        const b = el("button", stela(i, c.n[0]) + `<span>${c.n.toUpperCase()}</span>`, "stela");
+        b.setAttribute("role", "tab"); b.addEventListener("click", () => pick(i)); roster.appendChild(b);
+      });
+      pick(0);
+      DATA.fallen.forEach((n, i) => $("#fallen").appendChild(el("figure", `${stela(i, n[0], true)}<figcaption>${n.toUpperCase()}<small>zostaje w piasku</small></figcaption>`)));
+
+      /* Kronika */
+      DATA.sessions.forEach(([t, d, n, url], i) => {
+        const last = i === DATA.sessions.length - 1;
+        const sc = el("article", `<button class="head papyrus" aria-expanded="${last}"><span class="num">${["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII"][i] || i + 1}</span><span class="ttl">${t}</span><span class="meta">${d}</span></button><div class="body papyrus"><div><p>${n}</p>${url ? `<a href="${url}">ODTWÓRZ NAGRANIE</a>` : "<em>BRAK NAGRANIA</em>"}</div></div>`, "scroll" + (last ? " open" : ""));
+        const btn = $("button", sc);
+        btn.addEventListener("click", () => { sc.classList.toggle("open"); btn.setAttribute("aria-expanded", String(sc.classList.contains("open"))); });
+        $("#scrolls").appendChild(sc);
+      });
+
+      /* Navigation */
+      const tabs = $("#tabs"), wing = $("#wing"), bands = $("#bands");
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let current = "intro", busy = false;
+      const STRIP = "𓂀𓋹𓆣𓃠𓇳𓏞𓈉".repeat(20);
+      for (let i = 0; i < 8; i++) { const b = el("i", STRIP); b.style.setProperty("--i", i); bands.appendChild(b); }
+      const tbtn = SECTIONS.map(([id, name, g]) => { const b = el("button", `<b class="glyph" aria-hidden="true">${g}</b><span>${name.toUpperCase()}</span>`); b.dataset.go = id; b.setAttribute("aria-label", name); b.title = name; b.addEventListener("click", () => go(id)); tabs.appendChild(b); return b; });
+      function place() { const b = tbtn.find(x => x.dataset.go === current); wing.style.left = b.offsetLeft + b.offsetWidth / 2 + "px"; }
+      function apply(id) {
+        document.querySelectorAll(".deck").forEach(d => (d.hidden = d.id !== id));
+        tbtn.forEach(b => b.setAttribute("aria-current", String(b.dataset.go === id)));
+        current = id; place(); window.scrollTo({ top: 0, behavior: "instant" });
+        try { history.replaceState(null, "", "#" + id); } catch (e) { /* file:// or sandbox */ }
+      }
+      function go(id) {
+        if (busy || id === current) return;
+        if (still) return apply(id);
+        busy = true; bands.className = "bands in";
+        setTimeout(() => { apply(id); bands.className = "bands out"; }, 1000);
+        setTimeout(() => { bands.className = "bands reset"; void bands.offsetWidth; bands.className = "bands"; busy = false; }, 1750);
+      }
+      addEventListener("resize", place);
+
+      /* Entrance and hero */
+      const eye = $("#eye");
+      if (still) eye.remove(); else { eye.addEventListener("click", () => eye.remove()); setTimeout(() => eye.remove(), 4200); }
+      const hero = $("#hero");
+      hero.addEventListener("pointermove", e => hero.style.setProperty("--px", (e.clientX / innerWidth - .5) * -2));
+
+      /* Night sky and wind-blown sand */
+      const cv = $("#sky"), cx = cv.getContext("2d"); let stars = [], sand = [];
+      function seed() {
+        cv.width = innerWidth; cv.height = innerHeight;
+        stars = Array.from({ length: Math.round(innerWidth / 8) }, () => ({ x: Math.random() * cv.width, y: Math.random() * cv.height * .6, r: Math.random() * 1.2 + .2, p: Math.random() * 7 }));
+        sand = Array.from({ length: 90 }, () => ({ x: Math.random() * cv.width, y: Math.random() * cv.height, l: Math.random() * 16 + 4, v: Math.random() * 2 + .8 }));
+      }
+      function tick(t) {
+        cx.clearRect(0, 0, cv.width, cv.height);
+        stars.forEach(s => { cx.globalAlpha = .25 + .6 * Math.abs(Math.sin(t / 1700 + s.p)); cx.fillStyle = "#fbe39a"; cx.fillRect(s.x, s.y, s.r, s.r); });
+        const gust = 1 + .8 * Math.sin(t / 3500);
+        cx.strokeStyle = "#e8c27a"; cx.lineWidth = 1;
+        sand.forEach(p => {
+          p.x += p.v * gust * 2.4; p.y += Math.sin(t / 900 + p.l) * .2; if (p.x > cv.width + 30) { p.x = -30; p.y = Math.random() * cv.height; }
+          cx.globalAlpha = .13; cx.beginPath(); cx.moveTo(p.x, p.y); cx.lineTo(p.x - p.l * gust, p.y); cx.stroke();
+        });
+        requestAnimationFrame(tick);
+      }
+      addEventListener("resize", seed); seed(); if (!still) requestAnimationFrame(tick);
+
+      const start = location.hash.slice(1);
+      apply(SECTIONS.some(s => s[0] === start) ? start : "intro");
+      document.fonts && document.fonts.ready.then(place);
+    })();
+  </script>
+  <audio class="campaign-audio" id="campaign-audio" controls loop preload="none" src="./res/audio/Sands-Of-Doom.mp3" aria-label="Muzyka kampanii Sands of Doom"></audio>
+  <script>
+    (() => {
+      const audio = document.getElementById("campaign-audio");
+      const key = "sands-of-doom-audio-state";
+      try {
+        const saved = JSON.parse(localStorage.getItem(key) || "{}");
+        audio.volume = Math.max(0, Math.min(1, Number(saved.volume ?? 0.5)));
+        audio.addEventListener("loadedmetadata", () => {
+          if (Number.isFinite(saved.time) && saved.time > 0) audio.currentTime = Math.min(saved.time, audio.duration || saved.time);
+        }, { once: true });
+      } catch (_) {}
+      const persist = () => {
+        try { localStorage.setItem(key, JSON.stringify({ volume: audio.volume, time: audio.currentTime || 0 })); } catch (_) {}
+      };
+      ["timeupdate", "volumechange", "pause"].forEach(type => audio.addEventListener(type, persist));
+      window.addEventListener("pagehide", persist);
+    })();
+  </script>
+</body>
 </html>
