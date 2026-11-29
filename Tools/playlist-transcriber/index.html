@@ -88,7 +88,7 @@
         <div class="divider"></div>
         <div class="connection">
           <div class="connection-top"><strong>LOKALNY SILNIK PRZETWARZANIA</strong><span class="status" id="engineStatus">NIEPOŁĄCZONO</span></div>
-          <p id="engineMessage">Aplikacja towarzysząca nie jest połączona. Zainstaluj i uruchom YouTube Wykonaj transkrypcjęr na tym komputerze, aby włączyć pobieranie i transkrypcję.</p>
+          <p id="engineMessage">Aplikacja lokalna nie jest połączona. Zainstaluj program Vengrath Transkrybent i uruchom go na tym komputerze.</p>
           <div class="hardware"><span>PRZETWARZANIE</span><span id="hardwareInfo">Oczekiwanie na silnik lokalny</span></div>
         </div>
 
@@ -112,7 +112,7 @@
           <div class="feature"><span class="feature-icon">01</span><div><b>Wczytaj źródło</b><small>Przeanalizuj film lub playlistę i wybierz materiały.</small></div></div>
           <div class="feature"><span class="feature-icon">02</span><div><b>Pobierz audio</b><small>Wyodrębnij dźwięk i zapisz pliki MP3 lokalnie.</small></div></div>
           <div class="feature"><span class="feature-icon">03</span><div><b>Wykonaj transkrypcję</b><small>WhisperX przetwarza kolejno każde nagranie.</small></div></div>
-          <div class="feature"><span class="feature-icon">04</span><div><b>Eksportuj</b><small>Save Transkrypcja TXTs and Napisy SRT.</small></div></div>
+          <div class="feature"><span class="feature-icon">04</span><div><b>Eksportuj</b><small>Zapisz transkrypcję TXT i napisy SRT.</small></div></div>
         </div>
       </section>
       <section class="panel">
@@ -140,9 +140,11 @@
   };
   async function api(path, options={}) {
     const controller=new AbortController();
-    const timeout=setTimeout(()=>controller.abort(),15000);
+    const timeout=setTimeout(()=>controller.abort(),path==="/inspect"?120000:45000);
     try {
-      const response=await fetch(API+path,{...options,signal:controller.signal,headers:{"Content-Type":"application/json",...(options.headers||{})},mode:"cors",cache:"no-store"});
+      const requestOptions={...options,signal:controller.signal,headers:{"Content-Type":"application/json",...(options.headers||{})},mode:"cors",cache:"no-store",targetAddressSpace:"loopback"};
+      const request=new Request(API+path,requestOptions);
+      const response=await fetch(request);
       const body=await response.json().catch(()=>({}));
       if(!response.ok) throw new Error(body.error||body.message||("Local engine returned "+response.status));
       return body;
@@ -169,8 +171,15 @@
     updateStart();
   }
   async function checkEngine() {
-    try { const info=await api("/status"); if(info.ok===false) throw new Error("Engine not ready"); setConnected(info); }
-    catch { setDisconnected(); }
+    try {
+      const info=await api("/status");
+      if(info.ok===false) throw new Error("Silnik nie zgłosił gotowości.");
+      setConnected(info);
+      return true;
+    } catch(error) {
+      setDisconnected();
+      throw error;
+    }
   }
   function renderItems(items) {
     state.items=items||[];
@@ -201,13 +210,23 @@
   $("inspectBtn").addEventListener("click",async()=>{
     const url=$("youtubeUrl").value.trim();
     if(!url){$("youtubeUrl").focus();return;}
-    if(!state.connected){log("Lokalna aplikacja towarzysząca nie jest połączona.");return;}
-    $("inspectBtn").disabled=true; $("inspectBtn").textContent="WCZYTYWANIE…";
+    $("inspectBtn").disabled=true; $("inspectBtn").textContent="ŁĄCZENIE…";
     try {
+      if(!state.connected) {
+        log("Sprawdzam połączenie z lokalnym silnikiem. Jeśli przeglądarka zapyta o dostęp do sieci lokalnej, wybierz Zezwól.");
+        await checkEngine();
+      }
+      $("inspectBtn").textContent="WCZYTYWANIE…";
       const data=await api("/inspect",{method:"POST",body:JSON.stringify({url})});
       renderItems(data.items||[]);
       log("Wczytano "+state.items.length+" elementów playlisty.");
-    } catch(e) { log("Nie udało się wczytać źródła: "+e.message); alert("Nie udało się wczytać linku YouTube.\n\n"+e.message); }
+    } catch(e) {
+      log("Nie udało się połączyć lub wczytać playlisty: "+e.message);
+      const detail=/Failed to fetch|Load failed|NetworkError|abort/i.test(e.message)
+        ? "Nie można połączyć się z lokalnym silnikiem. Upewnij się, że zainstalowałeś i uruchomiłeś Vengrath Transkrybent. W Chrome/Edge kliknij ikonę ustawień witryny obok adresu strony i zezwól na dostęp do sieci lokalnej, a następnie spróbuj ponownie."
+        : e.message;
+      alert("Nie udało się wczytać playlisty.\n\n"+detail);
+    }
     finally {$("inspectBtn").disabled=false;$("inspectBtn").textContent="WCZYTAJ ZAWARTOŚĆ";}
   });
   $("folderBtn").addEventListener("click",async()=>{
@@ -249,7 +268,7 @@
     state.pollTimer=setTimeout(pollJob,1600);
   }
   ["audioOutput","txtOutput","srtOutput"].forEach(id=>$(id).addEventListener("change",updateStart));
-  checkEngine(); setInterval(checkEngine,8000);
+  setDisconnected();
 })();
 </script>
 </body>
