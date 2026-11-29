@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Lokalny silnik Vengrath Playlist Transcriber."""
 from __future__ import annotations
-import json, os, re, sys, threading, uuid, subprocess, time, logging
+import json, os, re, sys, threading, uuid, subprocess, time, logging, shutil
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, unquote
@@ -77,8 +77,8 @@ def run_job(job_id: str, payload: dict):
         items = [x for x in info["items"] if not selected or x["id"] in selected]
         if not items: items = [{"id": "", "url": source_url, "title": info["title"]}]
         update_job(job_id, status="running", total=len(items), completed=0, progress_percent=0, message="Przygotowanie zadania", current_item="")
-        ffmpeg = str(FFMPEG_DIR) if (FFMPEG_DIR / "ffmpeg.exe").exists() else None
-        os.environ["PATH"] = str(FFMPEG_DIR) + os.pathsep + os.environ.get("PATH", "")
+        ffmpeg = str(FFMPEG_DIR) if (FFMPEG_DIR / "ffmpeg.exe").exists() else (shutil.which("ffmpeg") or None)
+        if FFMPEG_DIR.exists(): os.environ["PATH"] = str(FFMPEG_DIR) + os.pathsep + os.environ.get("PATH", "")
         gpu = gpu_info()
         device, compute = ("cuda", "float16") if gpu.get("available") else ("cpu", "int8")
         for index, item in enumerate(items):
