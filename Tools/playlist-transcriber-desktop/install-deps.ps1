@@ -30,11 +30,11 @@ function Test-Python([string]$Path) {
         $Info = & $Resolved -c "import sys; print('%d.%d|%s' % (sys.version_info[0], sys.version_info[1], sys.executable))" 2>$null
         if ($LASTEXITCODE -ne 0 -or -not $Info) { return $false }
         $Parts = $Info.Trim().Split('|')
-        if ($Parts.Count -lt 3) { return $false }
+        if ($Parts.Count -lt 2) { return $false }
         $Major = [int]$Parts[0]
         $Minor = [int]$Parts[1]
         if ($Major -ne 3 -or $Minor -lt 10 -or $Minor -gt 13) { return $false }
-        if ($Parts[2] -match '\\Microsoft\\WindowsApps\\') { return $false }
+        if ($Parts[1] -match '\\Microsoft\\WindowsApps\\') { return $false }
         return $true
     } catch { return $false }
 }
@@ -200,8 +200,16 @@ try {
     if ($CudaWorks) {
         Write-Ok "PyTorch $($TorchProbe -join ' ') — CUDA jest dostępna. Pomijam pobieranie PyTorch."
     } elseif ($TorchWorks) {
-        Write-Warn "PyTorch jest zainstalowany, ale torch.cuda.is_available() zwraca False."
-        Write-Host "Nie będę po cichu zastępować działającego PyTorch. Aplikacja będzie mogła użyć CPU; sprawdź sterownik NVIDIA, jeśli oczekujesz CUDA."
+        $NvidiaSmi = Get-Command nvidia-smi.exe -ErrorAction SilentlyContinue
+        if (-not $NvidiaSmi) { $NvidiaSmi = Get-Command nvidia-smi -ErrorAction SilentlyContinue }
+        if ($NvidiaSmi) {
+            Write-Warn "Wykryto sterownik NVIDIA, ale obecny PyTorch nie udostępnia CUDA."
+            Write-Host "Instaluję wariant PyTorch CUDA wyłącznie w środowisku aplikacji, aby nie nadpisywać pakietów globalnych."
+            & $Python -m pip install torch==2.8.0 torchvision==0.23.0 torchaudio==2.8.0 --extra-index-url https://download.pytorch.org/whl/cu128
+            if ($LASTEXITCODE -ne 0) { throw "Instalacja PyTorch CUDA nie powiodła się." }
+        } else {
+            Write-Warn "PyTorch jest dostępny, ale CUDA nie. Nie wykryto polecenia nvidia-smi, więc pozostawiam istniejący PyTorch i tryb CPU."
+        }
     } else {
         Write-Warn "PyTorch nie jest dostępny w środowisku aplikacji. Instalacja dotyczy wyłącznie tego środowiska, nie globalnego Pythona."
         & $Python -m pip install torch==2.8.0 torchvision==0.23.0 torchaudio==2.8.0 --extra-index-url https://download.pytorch.org/whl/cu128
