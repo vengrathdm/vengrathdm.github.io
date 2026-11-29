@@ -33,7 +33,7 @@ def ensure_ytdlp():
         raise RuntimeError("Brak modułu yt-dlp. Uruchom ponownie instalator.") from exc
 
 def inspect_url(url: str):
-    if not re.match(r"^https?://(www\\.)?(youtube\\.com|youtu\\.be)/", url, re.I):
+    if not re.match(r"^https?://(www\.)?(youtube\.com|youtu\.be)/", url, re.I):
         raise ValueError("Podaj prawidłowy adres filmu lub playlisty YouTube.")
     ytdlp = ensure_ytdlp()
     opts = {"quiet": True, "no_warnings": True, "extract_flat": "in_playlist", "skip_download": True, "ignoreerrors": True}
@@ -113,19 +113,17 @@ def run_job(job_id: str, payload: dict):
                 if missing:
                     cmd = [sys.executable, "-m", "whisperx", str(audio_path), "--device", device, "--compute_type", compute, "--output_dir", str(outdir), "--output_format", "all"]
                     if language != "auto": cmd += ["--language", language]
-                    proc = subprocess.Popen(cmd, cwd=str(outdir), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8", errors="replace", creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-                    while proc.poll() is None:
-                        with LOCK: cancelled = JOBS[job_id].get("cancel")
-                        if cancelled:
-                            proc.terminate()
-                            try: proc.wait(timeout=8)
-                            except subprocess.TimeoutExpired: proc.kill()
-                            update_job(job_id, status="cancelled", message="Zadanie anulowane."); return
-                        line = proc.stdout.readline() if proc.stdout else ""
-                        if line:
-                            logging.info("WhisperX: %s", line.rstrip())
-                            update_job(job_id, message=line.strip()[:240] or "Transkrypcja w toku")
-                        else: time.sleep(.25)
+                    with open(LOG, "a", encoding="utf-8") as log_file:
+                        proc = subprocess.Popen(cmd, cwd=str(outdir), stdout=log_file, stderr=subprocess.STDOUT, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+                        while proc.poll() is None:
+                            with LOCK: cancelled = JOBS[job_id].get("cancel")
+                            if cancelled:
+                                proc.terminate()
+                                try: proc.wait(timeout=8)
+                                except subprocess.TimeoutExpired: proc.kill()
+                                update_job(job_id, status="cancelled", message="Zadanie anulowane."); return
+                            update_job(job_id, message="Trwa transkrypcja WhisperX…")
+                            time.sleep(1)
                     if proc.returncode != 0: raise RuntimeError(f"WhisperX zakończył pracę z kodem {proc.returncode}. Szczegóły: {LOG}")
                     for ext in ("txt","srt","vtt","tsv","json"):
                         candidate = outdir / f"{stem}.{ext}"
