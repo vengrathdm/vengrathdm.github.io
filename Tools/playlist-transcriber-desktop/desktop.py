@@ -7,7 +7,7 @@ from PySide6.QtGui import QAction, QIcon
 from PySide6.QtWidgets import (QApplication, QMainWindow, QWidget, QVBoxLayout, QHBoxLayout,
     QLabel, QLineEdit, QPushButton, QListWidget, QListWidgetItem, QComboBox, QCheckBox,
     QFileDialog, QProgressBar, QSystemTrayIcon, QMenu, QMessageBox, QGroupBox, QFormLayout,
-    QPlainTextEdit)
+    QPlainTextEdit, QStyle)
 import engine
 
 class Task(QThread):
@@ -83,7 +83,7 @@ class MainWindow(QMainWindow):
     def _build_tray(self):
         self.tray=QSystemTrayIcon(self)
         self.tray.setToolTip("Vengrath Transkrybent — silnik lokalny")
-        self.tray.setIcon(self.style().standardIcon(self.style().StandardPixmap.SP_MediaPlay))
+        self.tray.setIcon(self.style().standardIcon(QStyle.StandardPixmap.SP_ComputerIcon))
         menu=QMenu()
         open_action=QAction("Otwórz Vengrath Transkrybent",self); open_action.triggered.connect(self.showNormal)
         status_action=QAction("Silnik: działa",self); status_action.setEnabled(False)
@@ -152,7 +152,7 @@ class MainWindow(QMainWindow):
             answer=QMessageBox.question(self,"Trwa transkrypcja","Anulować zadanie i zamknąć aplikację?")
             if answer!=QMessageBox.StandardButton.Yes:return
             self.cancel_job()
-            if self.task and self.task.isRunning(): self.task.wait(10000)
+            if self.task and self.task.isRunning(): self.task.wait()
         self.closing=True; self._shutdown(); QApplication.quit()
     def _shutdown(self):
         if self.server:
