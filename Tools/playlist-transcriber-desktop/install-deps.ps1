@@ -27,14 +27,14 @@ function Test-Python([string]$Path) {
     try {
         $Resolved = (Resolve-Path -LiteralPath $Path -ErrorAction Stop).Path
         if ($Resolved -match '\\Microsoft\\WindowsApps\\') { return $false }
-        $Info = & $Resolved -c "import sys; print('%d.%d|%s' % (sys.version_info[0], sys.version_info[1], sys.executable))" 2>$null
+        $Info = & $Resolved -c "import sys; print('%d|%d|%s' % (sys.version_info[0], sys.version_info[1], sys.executable))" 2>$null
         if ($LASTEXITCODE -ne 0 -or -not $Info) { return $false }
         $Parts = $Info.Trim().Split('|')
-        if ($Parts.Count -lt 2) { return $false }
+        if ($Parts.Count -lt 3) { return $false }
         $Major = [int]$Parts[0]
         $Minor = [int]$Parts[1]
         if ($Major -ne 3 -or $Minor -lt 10 -or $Minor -gt 13) { return $false }
-        if ($Parts[1] -match '\\Microsoft\\WindowsApps\\') { return $false }
+        if ($Parts[2] -match '\\Microsoft\\WindowsApps\\') { return $false }
         return $true
     } catch { return $false }
 }
