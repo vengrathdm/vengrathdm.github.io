@@ -6,6 +6,20 @@ $Log = Join-Path $Root "installation.log"
 Start-Transcript -Path $Log -Append | Out-Null
 try {
     if (-not (Test-Path $Python)) { throw "Nie znaleziono dołączonego interpretera Python." }
+    Write-Host "Pobieranie FFmpeg..."
+    $FfmpegRoot = Join-Path $Root "tools\ffmpeg"
+    $FfmpegBin = Join-Path $FfmpegRoot "bin"
+    $TempZip = Join-Path $env:TEMP "vengrath-ffmpeg.zip"
+    $TempExtract = Join-Path $env:TEMP "vengrath-ffmpeg-extract"
+    New-Item -ItemType Directory -Force -Path $FfmpegBin | Out-Null
+    Invoke-WebRequest -Uri "https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip" -OutFile $TempZip
+    if (Test-Path $TempExtract) { Remove-Item $TempExtract -Recurse -Force }
+    Expand-Archive -Path $TempZip -DestinationPath $TempExtract -Force
+    $FfmpegArchive = Get-ChildItem $TempExtract -Directory | Select-Object -First 1
+    if (-not $FfmpegArchive) { throw "Nie udało się rozpakować FFmpeg." }
+    Copy-Item "$($FfmpegArchive.FullName)\bin\*" $FfmpegBin -Recurse -Force
+    Get-ChildItem $FfmpegArchive.FullName -Filter "LICENSE*" -File | Copy-Item -Destination $FfmpegRoot -Force
+    Remove-Item $TempZip,$TempExtract -Recurse -Force
     Write-Host "Aktualizacja narzędzi instalacyjnych..."
     & $Python -m pip install --upgrade pip setuptools wheel
     if ($LASTEXITCODE -ne 0) { throw "Nie udało się zaktualizować pip." }
