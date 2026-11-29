@@ -4,25 +4,88 @@ $Python=Join-Path $Root "python\Scripts\python.exe"
 $Base=Join-Path $Root "python-base\python.exe"
 $Installer=Join-Path $Root "python-installer.exe"
 $Log=Join-Path $Root "desktop-install.log"
+$PythonInstallLog=Join-Path $Root "python-installer.log"
 Start-Transcript -Path $Log -Append | Out-Null
+function Test-PythonCandidate([string]$Path) {
+  if(-not $Path -or -not(Test-Path -LiteralPath $Path -PathType Leaf)){return $false}
+  try {
+    $v=& $Path -c "import sys;print('%d.%d'%sys.version_info[:2])" 2>$null
+    if($LASTEXITCODE -ne 0){return $false}
+    $parts=$v.Trim().Split('.')
+    $major=[int]$parts[0];$minor=[int]$parts[1]
+    return ($major -eq 3 -and $minor -ge 10 -and $minor -le 13)
+  } catch {return $false}
+}
+function Find-Python {
+  $candidates=New-Object System.Collections.Generic.List[string]
+  $cmd=Get-Command python.exe -ErrorAction SilentlyContinue
+  if($cmd){$candidates.Add($cmd.Source)}
+  $py=Get-Command py.exe -ErrorAction SilentlyContinue
+  if($py){
+    $found=& $py.Source -0p 2>$null
+    foreach($line in $found){
+      if($line -match '([A-Za-z]:\\.*?python\.exe)\s*$'){$candidates.Add($Matches[1])}
+    }
+  }
+  $regRoots=@(
+    "HKCU:\Software\Python\PythonCore",
+    "HKLM:\Software\Python\PythonCore",
+    "HKLM:\Software\WOW6432Node\Python\PythonCore"
+  )
+  foreach($rk in $regRoots){
+    if(Test-Path $rk){
+      Get-ChildItem $rk -ErrorAction SilentlyContinue | ForEach-Object {
+        $ip=Join-Path $_.PSPath "InstallPath"
+        if(Test-Path $ip){
+          $v=(Get-ItemProperty $ip -ErrorAction SilentlyContinue).'(default)'
+          if($v){$candidates.Add((Join-Path $v "python.exe"))}
+          $exe=(Get-ItemProperty $ip -ErrorAction SilentlyContinue).ExecutablePath
+          if($exe){$candidates.Add($exe)}
+        }
+      }
+    }
+  }
+  $common=@("$env:LOCALAPPDATA\Programs\Python","$env:ProgramFiles\Python","$env:ProgramFiles\Python311","$env:ProgramFiles\Python312","$env:ProgramFiles\Python313")
+  foreach($dir in $common){
+    if(Test-Path $dir){
+      Get-ChildItem $dir -Filter python.exe -File -Recurse -ErrorAction SilentlyContinue | ForEach-Object {$candidates.Add($_.FullName)}
+    }
+  }
+  foreach($candidate in ($candidates | Select-Object -Unique)){
+    if(Test-PythonCandidate $candidate){return $candidate}
+  }
+  return $null
+}
 try {
   if(-not(Test-Path $Python)){
-    $BaseDir=Split-Path $Base
-    if(-not(Test-Path $Base)){
+    $Found=Find-Python
+    if($Found){
+      $Base=$Found
+      Write-Host "Wykryto kompatybilny Python: $Base"
+    } elseif(-not(Test-Path $Base)){
       if(-not(Test-Path $Installer)){throw "Brak instalatora Pythona: $Installer"}
+      $BaseDir=Split-Path $Base
       New-Item -ItemType Directory -Force -Path $BaseDir | Out-Null
-      Write-Host "Instalowanie lokalnego Pythona do: $BaseDir"
-      $InstallArgs=@("/quiet","InstallAllUsers=0","TargetDir=$BaseDir","PrependPath=0","Include_test=0","Include_launcher=0","Include_pip=1")
+      Write-Host "Nie znaleziono kompatybilnego Pythona. Instalowanie lokalnej kopii do: $BaseDir"
+      $InstallArgs=@("/quiet","InstallAllUsers=0","TargetDir=$BaseDir","PrependPath=0","Include_test=0","Include_launcher=0","Include_pip=1","/log","$PythonInstallLog")
       $InstallProcess=Start-Process -FilePath $Installer -ArgumentList $InstallArgs -Wait -PassThru
       $InstallExit=$InstallProcess.ExitCode
-      if($InstallExit -notin @(0,3010)){throw "Instalator Pythona zakończył się kodem $InstallExit. Log instalatora: $Log"}
+      if($InstallExit -notin @(0,3010)){
+        $detail=""
+        if(Test-Path $PythonInstallLog){$detail=(Get-Content $PythonInstallLog -Tail 20) -join " "}
+        throw "Instalator Pythona zakończył się kodem $InstallExit. Szczegóły: $detail"
+      }
     }
     if(-not(Test-Path $Base)){
-      $FoundPython=Get-ChildItem -Path $BaseDir -Filter python.exe -File -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+      $FoundPython=Get-ChildItem -Path (Split-Path $Base) -Filter python.exe -File -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
       if($FoundPython){$Base=$FoundPython.FullName}
     }
-    if(-not(Test-Path $Base)){throw "Instalator Pythona nie utworzył python.exe. Sprawdź log instalacji: $Log"}
-    Write-Host "Tworzenie środowiska aplikacji przy użyciu: $Base"
+    if(-not(Test-PythonCandidate $Base)){
+      $Found=Find-Python
+      if($Found){$Base=$Found}
+    }
+    if(-not(Test-PythonCandidate $Base)){throw "Nie znaleziono działającego Pythona 3.10–3.13. Log instalatora: $PythonInstallLog"}
+    Write-Host "Tworzenie odizolowanego środowiska aplikacji przy użyciu: $Base"
     & "$Base" -m venv (Join-Path $Root "python")
     if($LASTEXITCODE -ne 0 -or -not(Test-Path $Python)){throw "Nie udało się utworzyć środowiska Python (kod $LASTEXITCODE)."}
   }
