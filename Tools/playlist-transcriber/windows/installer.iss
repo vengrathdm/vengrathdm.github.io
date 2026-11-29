@@ -28,5 +28,3 @@ Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -Fil
 Filename: "{app}\python\pythonw.exe"; Parameters: """{app}\engine.py"""; WorkingDir: "{app}"; Description: "Uruchom lokalny silnik Vengrath"; Flags: postinstall nowait skipifsilent
 [Icons]
 Name: "{userstartup}\Vengrath Transkrybent Playlist"; Filename: "{app}\python\pythonw.exe"; Parameters: """{app}\engine.py"""; WorkingDir: "{app}"
-[UninstallRun]
-Filename: "taskkill.exe"; Parameters: "/IM pythonw.exe /F"; Flags: runhidden
