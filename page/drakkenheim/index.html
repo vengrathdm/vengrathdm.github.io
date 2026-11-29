@@ -171,6 +171,30 @@ footer{position:relative;z-index:2;text-align:center;padding:0 0 28px}footer div
 .audio-dock{position:fixed;right:16px;bottom:16px;z-index:70;background:#0b0c0f;border:1px solid var(--gold);padding:8px;box-shadow:5px 5px 0 #000}
 .audio-dock audio{width:min(270px,calc(100vw - 52px));height:34px}
 @media(max-width:700px){.module-grid{grid-template-columns:1fr}.campaign-art{height:36vh;min-height:220px}.top{min-height:290px}.audio-dock{right:8px;bottom:8px}}
+
+/* embedded campaign modules */
+.embed-wrap{max-width:1500px;padding-top:12px}
+.embed-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px;padding:10px 14px;border:1px solid var(--gold);background:#14151a;font:700 11px var(--lab);letter-spacing:.18em;color:var(--gold2)}
+.embed-toolbar a{color:var(--gold2);text-decoration:none;letter-spacing:.1em}
+.embed-toolbar a:hover{text-decoration:underline}
+.module-viewport{display:block;width:100%;border:1px solid var(--gold);background:#111214;box-shadow:12px 12px 0 #000}
+.notes-viewport{height:clamp(680px,82vh,1050px)}
+.map-viewport{height:clamp(680px,84vh,1100px)}
+.character-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:26px}
+.character-card{position:relative;min-width:0;overflow:hidden;background:#14151a;border:1px solid var(--gold);box-shadow:9px 9px 0 #000}
+.character-card__portrait{height:300px;position:relative;overflow:hidden;background:#0b0c0f}
+.character-card__portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 25%;filter:saturate(.78) contrast(1.05);transition:transform .5s}
+.character-card:hover .character-card__portrait img{transform:scale(1.035)}
+.character-card__portrait::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(8,9,13,.75))}
+.character-card__status{position:absolute;z-index:2;top:12px;right:12px;padding:6px 9px;background:rgba(8,9,13,.88);border:1px solid var(--gold);font:700 10px var(--lab);letter-spacing:.12em;text-transform:uppercase;color:var(--gold2)}
+.character-card__body{padding:18px 18px 20px}
+.character-card h3{font-size:23px;line-height:1.12;color:var(--gold2);overflow-wrap:anywhere}
+.character-card__player{margin-top:5px;color:#d2c5a4;font:700 11px var(--lab);letter-spacing:.12em;text-transform:uppercase}
+.character-card__meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
+.character-card__meta span{padding:5px 8px;border:1px solid rgba(214,173,91,.5);color:var(--cream);font:600 11px var(--lab)}
+.character-empty{grid-column:1/-1}
+@media(max-width:700px){.embed-wrap{padding:28px 12px 70px}.embed-toolbar{align-items:flex-start;flex-direction:column}.notes-viewport{height:72vh;min-height:580px}.map-viewport{height:76vh;min-height:620px}.character-grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:14px}.character-card__portrait{height:230px}.character-card__body{padding:13px}.character-card h3{font-size:19px}}
+
 </style>
 </head>
 <body>
@@ -187,24 +211,51 @@ footer{position:relative;z-index:2;text-align:center;padding:0 0 28px}footer div
   </div>
   <div class="stats rv"><div><b data-n="42">0</b><span>NAGRANIA</span></div><div><b data-n="1">0</b><span>ARCHIWUM</span></div><div><b data-n="2">0</b><span>MODUŁY</span></div><div><b data-n="5">0</b><span>SEKCJE</span></div></div></div>
 </section>
-<section class="pane" id="materialy" aria-label="Materiały"><div class="sh"><div class="lab">Dossier / Archiwum</div><h2>Materiały</h2><p>Zachowany materiał wizualny kampanii.</p></div><div class="wrap" style="padding-top:10px"><div class="archive-grid"><article class="archive-card rv"><img src="/core/graphics/voronoi/drakkenheim.webp" alt="Drakkenheim"><div class="archive-copy"><h3>Dungeons of Drakkenheim</h3><p>Ilustracja archiwalna miasta.</p></div></article></div></div></section>
+<section class="pane" id="postaci" aria-label="Postaci"><div class="sh"><div class="lab">Dossier / Bohaterowie</div><h2>Postaci</h2><p>Postaci przypisane do kampanii Drakkenheim.</p></div><div class="wrap" style="padding-top:10px"><div class="character-grid" id="character-grid" aria-live="polite"><p class="vp">Wczytywanie kart postaci…</p></div></div></section>
 <section class="pane" id="kronika" aria-label="Kronika"><div class="sh"><div class="lab">Kronika wypraw</div><h2>Kronika</h2><p>42 zachowane nagrania. Rozwiń wpis, aby otworzyć sesję na YouTube.</p></div><div class="wrap" style="padding-top:10px"><div class="tl" id="tl"><div class="spine"><i id="sp"></i></div></div></div></section>
-<section class="pane" id="notatki" aria-label="Notatki"><div class="sh"><div class="lab">Dziennik wyprawy</div><h2>Notatki</h2><p>Osobny moduł relacji, postaci i powiązań.</p></div><div class="wrap" style="padding-top:10px"><div class="module-grid"><a class="module-link" href="./Notatki/" target="_blank" rel="noopener noreferrer"><strong>Otwórz Notatki ↗</strong><span>Przejdź do pełnego modułu notatek i mapy relacji.</span></a></div></div></section>
-<section class="pane" id="mapa" aria-label="Mapa"><div class="sh"><div class="lab">Drakkenheim i okolice</div><h2>Mapa</h2><p>Interaktywna mapa z warstwami regionów i znacznikami.</p></div><div class="wrap" style="padding-top:10px"><div class="module-grid"><a class="module-link" href="./Mapa/" target="_blank" rel="noopener noreferrer"><strong>Otwórz Mapę ↗</strong><span>Przejdź do pełnego modułu mapy Drakkenheim.</span></a></div></div></section>
+<section class="pane" id="notatki" aria-label="Notatki"><div class="sh"><div class="lab">Dziennik wyprawy</div><h2>Notatki</h2><p>Osadzony moduł notatek i mapy relacji.</p></div><div class="wrap embed-wrap"><div class="embed-toolbar"><span>ARCHIWUM RELACJI · DRAKKENHEIM</span><a href="./Notatki/" target="_blank" rel="noopener noreferrer">Otwórz w nowej karcie ↗</a></div><iframe class="module-viewport notes-viewport" src="./Notatki/" title="Notatki i mapa relacji kampanii Drakkenheim" loading="lazy"></iframe></div></section>
+<section class="pane" id="mapa" aria-label="Mapa"><div class="sh"><div class="lab">Drakkenheim i okolice</div><h2>Mapa</h2><p>Interaktywna mapa z warstwami regionów i znacznikami.</p></div><div class="wrap embed-wrap"><div class="embed-toolbar"><span>MAPA HEX · DRAKKENHEIM</span><a href="./Mapa/" target="_blank" rel="noopener noreferrer">Otwórz w nowej karcie ↗</a></div><iframe class="module-viewport map-viewport" src="./Mapa/" title="Interaktywna mapa kampanii Drakkenheim" loading="lazy"></iframe></div></section>
 <footer><div class="stripes s"></div><div>DUNGEONS OF DRAKKENHEIM · ARCHIWUM KAMPANII</div></footer>
 <div class="audio-dock"><audio controls preload="none" loop src="./res/audio/Drakkenheim.mp3" aria-label="Muzyka kampanii Drakkenheim"></audio></div>
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const S=[['intro','Kampania'],['materialy','Materiały'],['kronika','Kronika'],['notatki','Notatki'],['mapa','Mapa']];
+const S=[['intro','Kampania'],['postaci','Postaci'],['kronika','Kronika'],['notatki','Notatki'],['mapa','Mapa']];
 S.forEach(([id,label])=>{const b=document.createElement('button');b.dataset.id=id;b.textContent=label;b.onclick=()=>go(id);$('#nav').appendChild(b)});
 let busy=0;
-function go(id,push=true,instant=false){if(!S.some(s=>s[0]===id))id='intro';if(!instant&&$('.pane.on')?.id===id)return;const sw=()=>{$$('.pane').forEach(p=>p.classList.toggle('on',p.id===id));$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.id===id));if(push)history.replaceState(null,'','#'+id);scrollTo(0,0);setTimeout(()=>{rv();if(id==='intro')cnt();if(id==='kronika')prog()},40)};if(instant||busy){sw();return}busy=1;const w=$('#wipe');w.classList.remove('run');void w.offsetWidth;w.classList.add('run');setTimeout(sw,520);setTimeout(()=>busy=0,1250)}
+function go(id,push=true,instant=false){if(!S.some(s=>s[0]===id))id='intro';if(!instant&&$('.pane.on')?.id===id)return;const sw=()=>{$$('.pane').forEach(p=>p.classList.toggle('on',p.id===id));$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.id===id));if(push)history.replaceState(null,'','#'+id);scrollTo(0,0);setTimeout(()=>{rv();if(id==='intro')cnt();if(id==='kronika')prog();if(id==='postaci')loadCharacters()},40)};if(instant||busy){sw();return}busy=1;const w=$('#wipe');w.classList.remove('run');void w.offsetWidth;w.classList.add('run');setTimeout(sw,520);setTimeout(()=>busy=0,1250)}
 addEventListener('hashchange',()=>go(location.hash.slice(1),false));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
 const rv=()=>$$('.pane.on .rv:not(.in)').forEach(e=>io.observe(e));
 const cnt=()=>$$('.pane.on [data-n]').forEach(e=>{const n=+e.dataset.n;let i=0;e.textContent=0;const t=setInterval(()=>{e.textContent=++i;if(i>=n)clearInterval(t)},35)});
 function prog(){const t=$('#tl'),line=$('#sp');if(!t||!line)return;const r=t.getBoundingClientRect();line.style.setProperty('--p',Math.min(100,Math.max(0,(innerHeight*.7-r.top)/r.height*100))+'%')}
 addEventListener('scroll',()=>{if($('.pane.on')?.id==='kronika')prog()},{passive:true});
+
+async function loadCharacters(){
+ const root=$('#character-grid');if(!root||root.dataset.loaded==='true'||root.dataset.loading==='true')return;
+ root.dataset.loading='true';
+ try{
+  const response=await fetch('/core/data/characters.json',{cache:'no-cache'});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const records=await response.json();
+  const selected=records.filter(c=>(c.campaigns||[]).includes('Drakkenheim')&&!(c.campaigns||[]).some(name=>name==='Dungeons of Drakkenheim'||name.startsWith('Heroes of Drakkenheim')));
+  root.replaceChildren();
+  if(!selected.length){const p=document.createElement('p');p.className='vp character-empty';p.textContent='Brak kart postaci przypisanych do tej kampanii.';root.append(p);}
+  selected.forEach(c=>{
+   const card=document.createElement('article');card.className='character-card rv';
+   const portrait=document.createElement('div');portrait.className='character-card__portrait';
+   const img=document.createElement('img');img.src=c.portrait;img.alt='Portret postaci '+c.character;img.loading='lazy';img.decoding='async';portrait.append(img);
+   if(c.status){const status=document.createElement('span');status.className='character-card__status';status.textContent=c.status;portrait.append(status);}
+   const body=document.createElement('div');body.className='character-card__body';
+   const name=document.createElement('h3');name.textContent=c.character||'Bez imienia';
+   const player=document.createElement('div');player.className='character-card__player';player.textContent='Gracz · '+(c.player||'Nie podano');
+   const meta=document.createElement('div');meta.className='character-card__meta';
+   [c.race,...(Array.isArray(c.classes)?c.classes:[])].filter(Boolean).forEach(value=>{const tag=document.createElement('span');tag.textContent=value;meta.append(tag)});
+   body.append(name,player,meta);card.append(portrait,body);root.append(card);
+  });
+  root.dataset.loaded='true';root.dataset.loading='false';rv();
+ }catch(error){console.error('Nie udało się wczytać kart postaci Drakkenheim:',error);root.dataset.loading='false';const p=document.createElement('p');p.className='vp character-empty';p.textContent='Nie udało się wczytać kart postaci.';root.replaceChildren(p);}
+}
+
 async function loadChronicle(){const response=await fetch('./chronicle.json');if(!response.ok)throw Error('HTTP '+response.status);const data=await response.json();const root=$('#tl');(data.sessions||[]).forEach((session,index)=>{const article=document.createElement('article');article.className='ev rv';const card=document.createElement('div');card.className='cd';const date=document.createElement('div');date.className='d';date.textContent=String(session.sessionNumber||session.number||('SESJA '+(index+1))).toUpperCase();const title=document.createElement('h3');title.textContent=session.title||'Bez tytułu';const description=document.createElement('p');description.textContent=session.description||session.notes||'Zapis sesji w archiwum kampanii.';const links=document.createElement('div');links.className='recording-links';(session.recordings||[]).forEach((recording,i)=>{if(!recording.url)return;const a=document.createElement('a');a.href=recording.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=(session.recordings.length>1?'CZĘŚĆ '+(recording.partNumber||i+1):'ODTWÓRZ SESJĘ')+' ↗';links.append(a)});if(!links.childElementCount)links.hidden=true;card.append(date,title,description,links);article.append(card);root.append(article)});rv()}
 loadChronicle().catch(error=>{console.error('Nie udało się wczytać kroniki Drakkenheim:',error);const p=document.createElement('p');p.className='vp';p.textContent='Nie udało się wczytać kroniki sesji.';$('#tl').append(p)});
 go(location.hash.slice(1)||'intro',false,true);document.documentElement.classList.add('sections-ready');cnt();
