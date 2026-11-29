@@ -10,7 +10,7 @@ try {
     & $Python -m pip install --upgrade pip setuptools wheel
     if ($LASTEXITCODE -ne 0) { throw "Nie udało się zaktualizować pip." }
     Write-Host "Instalowanie PyTorch z obsługą CUDA 12.8..."
-    & $Python -m pip install torch==2.8.0 torchvision==0.23.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cu128
+    & $Python -m pip install torch==2.8.0 torchvision==0.23.0 torchaudio==2.8.0 --extra-index-url https://download.pytorch.org/whl/cu128
     if ($LASTEXITCODE -ne 0) { throw "Instalacja PyTorch CUDA nie powiodła się." }
     Write-Host "Instalowanie WhisperX i yt-dlp..."
     & $Python -m pip install whisperx==3.8.6 yt-dlp
