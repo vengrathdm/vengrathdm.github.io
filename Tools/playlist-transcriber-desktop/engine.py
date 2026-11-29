@@ -9,7 +9,7 @@ APP_DIR=Path(__file__).resolve().parent
 FFMPEG_DIR=APP_DIR/"tools"/"ffmpeg"/"bin"
 DEFAULT_OUTPUT=Path.home()/"Documents"/"Vengrath Transcriber"
 ALLOWED_ORIGINS={"https://vengrathdm.github.io","null"}
-HOST,PORT="127.0.0.1",8765
+HOST,PORT="127.0.0.1",8766
 JOBS={}; LOCK=threading.RLock(); LOG=APP_DIR/"engine.log"
 logging.basicConfig(filename=LOG,level=logging.INFO,format="%(asctime)s %(levelname)s %(message)s",encoding="utf-8")
 def gpu_info():
@@ -21,7 +21,7 @@ def ensure_ytdlp():
     try: import yt_dlp; return yt_dlp
     except Exception as e: raise RuntimeError("Brak yt-dlp. Uruchom ponownie instalator.") from e
 def inspect_url(url):
-    if not re.match(r"^https?://(www\\.)?(youtube\\.com|youtu\\.be)/",url,re.I): raise ValueError("Podaj prawidłowy adres YouTube.")
+    if not re.match(r"^https?://(www\.)?(youtube\.com|youtu\.be)/",url,re.I): raise ValueError("Podaj prawidłowy adres YouTube.")
     y=ensure_ytdlp()
     with y.YoutubeDL({"quiet":True,"no_warnings":True,"extract_flat":"in_playlist","skip_download":True,"ignoreerrors":True}) as d: info=d.extract_info(url,download=False)
     if not info: raise RuntimeError("Nie udało się odczytać materiału.")
@@ -72,7 +72,7 @@ def run_job(job_id,payload):
                 if payload.get("diarize"):
                     token=str(payload.get("hf_token") or "").strip()
                     if not token:raise RuntimeError("Diarization wymaga tokenu Hugging Face.")
-                    env["HF_TOKEN"]=token;cmd += ["--diarize"]
+                    cmd += ["--diarize","--hf_token",token]
                 with open(LOG,"a",encoding="utf-8") as log:
                     p=subprocess.Popen(cmd,cwd=str(out),env=env,stdout=log,stderr=subprocess.STDOUT,creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
                     while p.poll() is None:
