@@ -24,18 +24,6 @@ jobs:
           New-Item -ItemType Directory -Force -Path Tools/playlist-transcriber/windows/payload | Out-Null
           Invoke-WebRequest -Uri "https://www.python.org/ftp/python/3.11.9/python-3.11.9-amd64.exe" -OutFile "Tools/playlist-transcriber/windows/payload/python-installer.exe"
 
-      - name: Download FFmpeg essentials
-        shell: pwsh
-        run: |
-          $zip = "Tools/playlist-transcriber/windows/payload/ffmpeg.zip"
-          Invoke-WebRequest -Uri "https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip" -OutFile $zip
-          $extract = "Tools/playlist-transcriber/windows/payload/ffmpeg-extract"
-          Expand-Archive -Path $zip -DestinationPath $extract -Force
-          $bin = Get-ChildItem $extract -Directory | Select-Object -First 1
-          New-Item -ItemType Directory -Force -Path "Tools/playlist-transcriber/windows/payload/ffmpeg/bin" | Out-Null
-          Copy-Item "$($bin.FullName)\bin\*" "Tools/playlist-transcriber/windows/payload/ffmpeg/bin/" -Force
-          Remove-Item $zip,$extract -Recurse -Force
-
       - name: Set up Python for syntax check
         uses: actions/setup-python@v5
         with:
