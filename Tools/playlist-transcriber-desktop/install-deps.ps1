@@ -1,7 +1,7 @@
 $ErrorActionPreference="Stop"
 $Root=Split-Path -Parent $MyInvocation.MyCommand.Path
-$Python=Join-Path $Root "python\\Scripts\\python.exe"
-$Base=Join-Path $Root "python-base\\python.exe"
+$Python=Join-Path $Root "python\Scripts\python.exe"
+$Base=Join-Path $Root "python-base\python.exe"
 $Installer=Join-Path $Root "python-installer.exe"
 $Log=Join-Path $Root "desktop-install.log"
 Start-Transcript -Path $Log -Append | Out-Null
@@ -16,14 +16,14 @@ try {
     & $Base -m venv (Join-Path $Root "python")
     if($LASTEXITCODE){throw "Nie udało się utworzyć środowiska Python."}
   }
-  $Ffmpeg=Join-Path $Root "tools\\ffmpeg\\bin"
+  $Ffmpeg=Join-Path $Root "tools\ffmpeg\bin"
   if(-not(Test-Path (Join-Path $Ffmpeg "ffmpeg.exe"))){
     $zip=Join-Path $env:TEMP "vengrath-ffmpeg.zip";$tmp=Join-Path $env:TEMP "vengrath-ffmpeg"
     Invoke-WebRequest "https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip" -OutFile $zip
     Expand-Archive $zip $tmp -Force
     New-Item -ItemType Directory -Force -Path $Ffmpeg | Out-Null
     $dir=Get-ChildItem $tmp -Directory | Select-Object -First 1
-    Copy-Item "$($dir.FullName)\\bin\\*" $Ffmpeg -Recurse -Force
+    Copy-Item "$($dir.FullName)\bin\*" $Ffmpeg -Recurse -Force
     Remove-Item $zip,$tmp -Recurse -Force
   }
   & $Python -m pip install --upgrade pip setuptools wheel
