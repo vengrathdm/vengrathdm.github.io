@@ -1,0 +1,28 @@
+$ErrorActionPreference = "Stop"
+$ProgressPreference = "SilentlyContinue"
+$Root = Split-Path -Parent $MyInvocation.MyCommand.Path
+$Python = Join-Path $Root "python\python.exe"
+$Log = Join-Path $Root "installation.log"
+Start-Transcript -Path $Log -Append | Out-Null
+try {
+    if (-not (Test-Path $Python)) { throw "Nie znaleziono dołączonego interpretera Python." }
+    Write-Host "Aktualizacja narzędzi instalacyjnych..."
+    & $Python -m pip install --upgrade pip setuptools wheel
+    if ($LASTEXITCODE -ne 0) { throw "Nie udało się zaktualizować pip." }
+    Write-Host "Instalowanie PyTorch z obsługą CUDA 12.8..."
+    & $Python -m pip install torch==2.8.0 torchvision==0.23.0 torchaudio==2.8.0 --index-url https://download.pytorch.org/whl/cu128
+    if ($LASTEXITCODE -ne 0) { throw "Instalacja PyTorch CUDA nie powiodła się." }
+    Write-Host "Instalowanie WhisperX i yt-dlp..."
+    & $Python -m pip install whisperx==3.8.6 yt-dlp
+    if ($LASTEXITCODE -ne 0) { throw "Instalacja WhisperX/yt-dlp nie powiodła się." }
+    Write-Host "Sprawdzanie instalacji..."
+    & $Python -c "import torch, whisperx, yt_dlp; print('Torch:',torch.__version__,'CUDA:',torch.cuda.is_available()); print('GPU:',torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'brak - tryb CPU')"
+    if ($LASTEXITCODE -ne 0) { throw "Test instalacji nie powiódł się." }
+    Write-Host "Instalacja zakończona."
+} catch {
+    Write-Host "BLAD INSTALACJI: $($_.Exception.Message)" -ForegroundColor Red
+    Write-Host "Dziennik: $Log"
+    exit 1
+} finally {
+    Stop-Transcript | Out-Null
+}
