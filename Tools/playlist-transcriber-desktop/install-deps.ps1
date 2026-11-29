@@ -90,8 +90,20 @@ function Find-Python {
     return $null
 }
 function Test-Module([string]$ModuleName) {
-    & $Python -c "import $ModuleName" 2>$null
-    return ($LASTEXITCODE -eq 0)
+    # Nie uruchamiamy Pythona bezpośrednio przez operator &, ponieważ stderr
+    # procesu natywnego może zostać potraktowany przez PowerShell 5.1 jako wyjątek
+    # przy $ErrorActionPreference = Stop. Brak modułu jest normalnym wynikiem testu.
+    $SafeName = $ModuleName -replace '[^A-Za-z0-9_.]', ''
+    if ($SafeName -ne $ModuleName -or [string]::IsNullOrWhiteSpace($SafeName)) {
+        throw "Nieprawidłowa nazwa modułu do sprawdzenia: $ModuleName"
+    }
+    $OutFile = Join-Path $env:TEMP ("vengrath-module-" + $SafeName + "-out.txt")
+    $ErrFile = Join-Path $env:TEMP ("vengrath-module-" + $SafeName + "-err.txt")
+    Remove-Item $OutFile, $ErrFile -Force -ErrorAction SilentlyContinue
+    $Code = "import " + $SafeName
+    $Argument = '"' + $Code + '"'
+    $Process = Start-Process -FilePath $Python -ArgumentList @("-c", $Argument) -NoNewWindow -Wait -PassThru -RedirectStandardOutput $OutFile -RedirectStandardError $ErrFile
+    return ($Process.ExitCode -eq 0)
 }
 function Find-Ffmpeg {
     $Command = Get-Command ffmpeg.exe -ErrorAction SilentlyContinue
@@ -249,8 +261,17 @@ try {
     }
 
     Write-Step "Końcowy test środowiska, WhisperX, GUI, yt-dlp, FFmpeg i GPU."
-    & $Python -c "import PySide6, torch, whisperx, yt_dlp; print('Python packages: OK'); print('PyTorch:', torch.__version__); print('CUDA available:', torch.cuda.is_available()); print('GPU:', torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CPU mode')"
-    if ($LASTEXITCODE -ne 0) { throw "Końcowy test bibliotek nie powiódł się." }
+    $FinalOut = Join-Path $env:TEMP "vengrath-final-check-out.txt"
+    $FinalErr = Join-Path $env:TEMP "vengrath-final-check-err.txt"
+    Remove-Item $FinalOut, $FinalErr -Force -ErrorAction SilentlyContinue
+    $FinalCode = "import PySide6, torch, whisperx, yt_dlp; print('Python packages: OK'); print('PyTorch:', torch.__version__); print('CUDA available:', torch.cuda.is_available()); print('GPU:', torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CPU mode')"
+    $FinalArgument = '"' + $FinalCode + '"'
+    $FinalProcess = Start-Process -FilePath $Python -ArgumentList @("-c", $FinalArgument) -NoNewWindow -Wait -PassThru -RedirectStandardOutput $FinalOut -RedirectStandardError $FinalErr
+    if (Test-Path $FinalOut) { Get-Content $FinalOut | ForEach-Object { Write-Host $_ } }
+    if ($FinalProcess.ExitCode -ne 0) {
+        if (Test-Path $FinalErr) { Get-Content $FinalErr | ForEach-Object { Write-Host $_ -ForegroundColor Red } }
+        throw "Końcowy test bibliotek nie powiódł się (kod: $($FinalProcess.ExitCode)). Szczegóły powyżej."
+    }
     & (Join-Path $FfmpegDir "ffmpeg.exe") -version
     if ($LASTEXITCODE -ne 0) { throw "FFmpeg nie przeszedł testu uruchomienia." }
     Write-Ok "Weryfikacja zakończona."
