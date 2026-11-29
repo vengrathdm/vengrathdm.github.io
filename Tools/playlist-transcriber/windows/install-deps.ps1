@@ -40,8 +40,20 @@ try {
             if (-not $BasePython) { throw "Instalator zwrocil sukces, ale nie znaleziono python.exe w $PythonBaseDir. Sprawdz log instalatora Pythona." }
         }
         Write-Host "Uzywany interpreter bazowy: $BasePython"
-        & $BasePython -m venv $PythonDir
-        if ($LASTEXITCODE -ne 0 -or -not (Test-Path $Python)) { throw "Nie udalo sie utworzyc izolowanego srodowiska Python w $PythonDir." }
+        # Sprawdzamy interpreter i jego modul venv przed tworzeniem srodowiska.
+        $BaseCheck = & $BasePython -c "import sys, venv; print(sys.version); print(venv.__file__)" 2>&1
+        if ($LASTEXITCODE -ne 0) { throw "Interpreter bazowy nie ma sprawnego modulu venv: $($BaseCheck -join ' ')" }
+        # Usuwamy ewentualne pozostalosci po poprzedniej, nieudanej probie instalacji.
+        if (Test-Path $PythonDir) { Remove-Item $PythonDir -Recurse -Force }
+        New-Item -ItemType Directory -Force -Path $PythonDir | Out-Null
+        $VenvLog = Join-Path $Root "venv-creation.log"
+        Write-Host "Tworzenie srodowiska wirtualnego. Szczegoly: $VenvLog"
+        $VenvOutput = & $BasePython -m venv $PythonDir 2>&1
+        $VenvExit = $LASTEXITCODE
+        $VenvOutput | Tee-Object -FilePath $VenvLog
+        if ($VenvExit -ne 0 -or -not (Test-Path $Python)) {
+            throw "Nie udalo sie utworzyc izolowanego srodowiska Python (kod $VenvExit). Szczegoly: $VenvLog. Wyjscie: $($VenvOutput -join ' ')"
+        }
     }
     $SystemFfmpeg = Get-Command ffmpeg.exe -ErrorAction SilentlyContinue
     if ($SystemFfmpeg) { Write-Host "Wykryto FFmpeg: $($SystemFfmpeg.Source). Pomijam pobieranie." } else {
