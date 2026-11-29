@@ -1,4 +1,4 @@
-#define AppName "Vengrath Transkrybent Playlist"
+﻿#define AppName "Vengrath Transkrybent Playlist"
 #define AppVersion "0.1.0"
 #define AppPublisher "Vengrath"
 [Setup]
