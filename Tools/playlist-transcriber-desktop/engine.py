@@ -7,6 +7,14 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, unquote
 APP_DIR=Path(__file__).resolve().parent
 FFMPEG_DIR=APP_DIR/"tools"/"ffmpeg"/"bin"
+FFMPEG_PATH_FILE=APP_DIR/"ffmpeg-path.txt"
+if FFMPEG_PATH_FILE.exists():
+    try:
+        external_ffmpeg=Path(FFMPEG_PATH_FILE.read_text(encoding="utf-8-sig").strip())
+        if (external_ffmpeg/"ffmpeg.exe").exists():
+            os.environ["PATH"]=str(external_ffmpeg)+os.pathsep+os.environ.get("PATH","")
+    except Exception:
+        logging.warning("Could not load external FFmpeg path from %s", FFMPEG_PATH_FILE)
 DEFAULT_OUTPUT=Path.home()/"Documents"/"Vengrath Transcriber"
 ALLOWED_ORIGINS={"https://vengrathdm.github.io","null"}
 HOST,PORT="127.0.0.1",8766
@@ -43,7 +51,6 @@ def run_job(job_id,payload):
         items=[x for x in info["items"] if not chosen or x["id"] in chosen]
         update_job(job_id,status="running",total=len(items),completed=0,progress_percent=0,message="Przygotowanie",current_item="")
         ffmpeg=str(FFMPEG_DIR) if (FFMPEG_DIR/"ffmpeg.exe").exists() else shutil.which("ffmpeg")
-        if FFMPEG_DIR.exists():os.environ["PATH"]=str(FFMPEG_DIR)+os.pathsep+os.environ.get("PATH","")
         gpu=gpu_info(); device,compute=("cuda","float16") if gpu["available"] else ("cpu","int8")
         for i,item in enumerate(items):
             if JOBS[job_id].get("cancel"):update_job(job_id,status="cancelled",message="Anulowano");return
