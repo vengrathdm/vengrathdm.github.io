@@ -30,6 +30,20 @@ jobs:
         run: |
           python -m py_compile Tools/playlist-transcriber-desktop/desktop.py Tools/playlist-transcriber-desktop/engine.py
           if ($LASTEXITCODE -ne 0) { throw "Python syntax check failed." }
+      - name: Check PowerShell installer syntax
+        shell: pwsh
+        run: |
+          $tokens = $null
+          $parseErrors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile(
+            (Join-Path $PWD "Tools/playlist-transcriber-desktop/install-deps.ps1"),
+            [ref]$tokens,
+            [ref]$parseErrors
+          ) | Out-Null
+          if ($parseErrors.Count -gt 0) {
+            $parseErrors | Format-List
+            throw "PowerShell installer syntax check failed."
+          }
       - name: Install Inno Setup
         run: choco install innosetup --yes --no-progress
       - name: Build installer
