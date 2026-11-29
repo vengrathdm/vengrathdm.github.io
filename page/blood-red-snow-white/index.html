@@ -103,6 +103,7 @@ dialog::backdrop{background:rgba(4,6,16,.9);backdrop-filter:blur(6px)}dialog[ope
 .det{padding:38px 40px;min-height:260px}.det .n{font:900 76px/1 var(--disp);color:var(--crim);opacity:.9}.det h3{font-size:40px;line-height:1}.det p{color:#b9b6d4;font-style:italic;margin:12px 0 18px}
 .det.sw{animation:sw .6s}@keyframes sw{from{opacity:0;transform:translateX(30px)}}
 /* viewports */
+.module-viewport{display:flex;flex-direction:column;gap:18px;align-items:stretch;min-height:0;padding:18px}.module-viewport iframe{display:block;width:100%;height:min(78vh,900px);min-height:620px;border:0;background:#080c1d}.module-viewport .btn{align-self:center}@media(max-width:700px){.module-viewport iframe{height:75vh;min-height:520px}}
 .vp{min-height:60vh;display:grid;place-items:center;text-align:center;padding:50px}.vp svg{width:110px;stroke:var(--moon);fill:none;stroke-width:1.4}.vp h3{font-size:36px;margin:10px 0}.vp p{color:#b9b6d4;max-width:420px;margin:4px auto 14px}
 .vp code{background:#000;color:var(--moon);padding:4px 12px;border:1px dashed var(--crim);font-size:14px}
 /* status */
@@ -156,11 +157,11 @@ footer{position:relative;z-index:5;text-align:center;padding:40px 20px 30px;font
 
 <!-- NOTATKI -->
 <section class="pane" id="notatki" aria-label="Notatki"><div class="sh"><div class="k">Zapiski z drogi</div><h2>Notatki</h2></div>
-  <div class="wrap" style="padding-top:20px"><div class="fc vp" id="notes-viewport" data-viewport="notatki"><div><svg viewBox="0 0 64 64"><path d="M14 6h28l10 10v42H14zM42 6v10h10M22 28h22M22 36h22M22 44h14"/></svg><h3>Viewport Notatek</h3><p>Tutaj zostanie osadzony moduł notatek.</p><code>#notes-viewport</code></div></div></div></section>
+  <div class="wrap" style="padding-top:20px"><div class="fc vp module-viewport"><iframe title="Moduł notatek Blood Red Snow White" src="./Notatki/" loading="lazy"></iframe><a class="btn" href="./Notatki/" target="_blank" rel="noopener">Otwórz Notatki osobno ↗</a></div></div></section>
 
 <!-- MAPA -->
 <section class="pane" id="mapa" aria-label="Mapa"><div class="sh"><div class="k">Domena we mgle</div><h2>Mapa</h2></div>
-  <div class="wrap" style="padding-top:20px"><div class="fc vp" id="map-viewport" data-viewport="mapa"><div><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26"/><path d="M32 6v52M6 32h52"/><path d="M32 14l6 18-6 18-6-18z"/></svg><h3>Viewport Mapy</h3><p>Tutaj zostanie osadzona interaktywna mapa.</p><code>#map-viewport</code></div></div></div></section>
+  <div class="wrap" style="padding-top:20px"><div class="fc vp module-viewport"><iframe title="Mapa Blood Red Snow White" src="./Mapa/" loading="lazy"></iframe><a class="btn" href="./Mapa/" target="_blank" rel="noopener">Otwórz Mapę osobno ↗</a></div></div></section>
 
 <!-- STATUS -->
 <section class="pane" id="status" aria-label="Status"><div class="sh"><div class="k">Stan kampanii</div><h2>Status</h2></div>
