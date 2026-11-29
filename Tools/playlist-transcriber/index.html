@@ -96,6 +96,17 @@
         </div>
 
         <div class="divider"></div>
+        <div style="margin-top:4px">
+          <label class="check" style="font-size:16px"><input type="checkbox" id="diarizeOutput"> Rozpoznawanie mówców (speaker diarization)</label>
+          <p class="hint">Doda etykiety, np. [SPEAKER_00], przed wypowiedziami w TXT i SRT. Wymaga tokenu Hugging Face oraz zaakceptowania warunków modelu <a href="https://huggingface.co/pyannote/speaker-diarization-community-1" target="_blank" rel="noopener">pyannote</a>.</p>
+          <div id="hfTokenWrap" hidden style="margin-top:12px">
+            <label class="field-label" for="hfToken">Hugging Face read token</label>
+            <input id="hfToken" type="password" placeholder="hf_…" autocomplete="off" spellcheck="false">
+            <p class="hint">Token jest przekazywany wyłącznie do lokalnego silnika na tym komputerze i nie jest zapisywany w plikach ani logach. <a href="https://huggingface.co/settings/tokens" target="_blank" rel="noopener">Utwórz token</a>.</p>
+          </div>
+        </div>
+
+        <div class="divider"></div>
         <div class="connection">
           <div class="connection-top"><strong>LOKALNY SILNIK PRZETWARZANIA</strong><span class="status" id="engineStatus">NIEPOŁĄCZONO</span></div>
           <p id="engineMessage">Aplikacja lokalna nie jest połączona. Zainstaluj program Vengrath Transkrybent i uruchom go na tym komputerze.</p>
@@ -215,7 +226,8 @@
   }
   function updateStart() {
     const hasOutput=$("audioOutput").checked||$("txtOutput").checked||$("srtOutput").checked;
-    $("startBtn").disabled=!state.connected||!state.items.length||!selectedItems().length||!hasOutput||state.busy;
+    const diarizationReady=!$("diarizeOutput").checked||$("hfToken").value.trim().length>0;
+    $("startBtn").disabled=!state.connected||!state.items.length||!selectedItems().length||!hasOutput||!diarizationReady||state.busy;
   }
   $("inspectBtn").addEventListener("click",async()=>{
     const url=$("youtubeUrl").value.trim();
@@ -250,7 +262,7 @@
     if(!url){alert("Najpierw wklej adres URL YouTube.");return;}
     const outputs=[]; if($("audioOutput").checked)outputs.push("mp3"); if($("txtOutput").checked)outputs.push("txt"); if($("srtOutput").checked)outputs.push("srt");
     if(!outputs.length){alert("Wybierz co najmniej jeden format wyjściowy.");return;}
-    const payload={url,selected_ids:selectedItems().map(x=>x.id).filter(Boolean),language:$("language").value,outputs,download_audio:$("audioOutput").checked,output_dir:state.selectedFolder||null,skip_existing:true};
+    const payload={url,selected_ids:selectedItems().map(x=>x.id).filter(Boolean),language:$("language").value,outputs,download_audio:$("audioOutput").checked,output_dir:state.selectedFolder||null,skip_existing:true,diarize:$("diarizeOutput").checked,hf_token:$("diarizeOutput").checked?$("hfToken").value.trim():null};
     try {
       const result=await api("/jobs",{method:"POST",body:JSON.stringify(payload)});
       state.jobId=result.job_id; state.busy=true; updateStart();
@@ -277,7 +289,9 @@
     } catch(e){log("Utracono połączenie podczas sprawdzania postępu: "+e.message);state.busy=false;state.jobId=null;$("cancelBtn").hidden=true;updateStart();await checkEngine();return;}
     state.pollTimer=setTimeout(pollJob,1600);
   }
-  ["audioOutput","txtOutput","srtOutput"].forEach(id=>$(id).addEventListener("change",updateStart));
+  ["audioOutput","txtOutput","srtOutput","diarizeOutput"].forEach(id=>$(id).addEventListener("change",updateStart));
+  $("diarizeOutput").addEventListener("change",()=>{$("hfTokenWrap").hidden=!$("diarizeOutput").checked;updateStart();});
+  $("hfToken").addEventListener("input",updateStart);
   setDisconnected();
 })();
 </script>
