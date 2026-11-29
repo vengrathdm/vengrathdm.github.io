@@ -87,53 +87,45 @@ def run_job(job_id: str, payload: dict):
                     update_job(job_id, status="cancelled", message="Zadanie anulowane."); return
             title = item.get("title") or f"Nagranie {index+1}"
             update_job(job_id, current_item=title, message=f"Przetwarzanie {index+1}/{len(items)}: {title}", progress_percent=int(index/len(items)*100))
-            template = str(outdir / "%(title).180B [%(id)s].%(ext)s")
-            # Nie uzywamy glob() do nazw zawierajacych [ID]: nawiasy kwadratowe
-            # sa w glob wzorcem klasy znakow, a nie literalnymi nawiasami.
-            video_id = str(item.get("id") or "")
-            def files_for_video(extension=None):
-                if not video_id:
-                    return []
+            # Kazde nagranie pobieramy do osobnego, tymczasowego katalogu.
+            # Dzięki temu wybór pliku nie zależy od tytułu, ID ani wzorca glob.
+            stage_dir = Path(__import__("tempfile").mkdtemp(prefix=".vengrath-audio-", dir=str(outdir)))
+            template = str(stage_dir / "%(title).180B [%(id)s].%(ext)s")
+            def hook(d):
+                with LOCK:
+                    if JOBS[job_id].get("cancel"): raise KeyboardInterrupt("Anulowano")
+                if d.get("status") == "downloading" and d.get("total_bytes"):
+                    pct = int(d["downloaded_bytes"] / d["total_bytes"] * 100)
+                    update_job(job_id, message=f"Pobieranie audio: {pct}%", progress_percent=int((index+pct/100)/len(items)*100))
+            opts = {"format":"bestaudio/best", "outtmpl":template, "noplaylist":True, "quiet":True, "no_warnings":True, "progress_hooks":[hook]}
+            if want_audio:
+                opts["postprocessors"]=[{"key":"FFmpegExtractAudio","preferredcodec":"mp3","preferredquality":"0"}]
+            if ffmpeg: opts["ffmpeg_location"] = ffmpeg
+            try:
+                with ytdlp.YoutubeDL(opts) as ydl:
+                    ydl.download([item.get("url") or source_url])
+                audio_exts = {".mp3", ".m4a", ".webm", ".opus", ".wav", ".aac", ".flac", ".ogg"}
                 found = [
-                    p for p in outdir.iterdir()
-                    if p.is_file() and p.stem.endswith(f"[{video_id}]")
-                    and (extension is None or p.suffix.lower() == extension)
+                    p for p in stage_dir.rglob("*")
+                    if p.is_file() and p.suffix.lower() in audio_exts and not p.name.endswith((".part", ".ytdl"))
                 ]
-                return sorted(found, key=lambda p: p.stat().st_mtime, reverse=True)
-            expected = files_for_video(".mp3")
-            audio_path = expected[0] if payload.get("skip_existing") and expected else None
-            if audio_path is None:
-                def hook(d):
-                    with LOCK:
-                        if JOBS[job_id].get("cancel"): raise KeyboardInterrupt("Anulowano")
-                    if d.get("status") == "downloading" and d.get("total_bytes"):
-                        pct = int(d["downloaded_bytes"] / d["total_bytes"] * 100)
-                        update_job(job_id, message=f"Pobieranie audio: {pct}%", progress_percent=int((index+pct/100)/len(items)*100))
-                opts = {"format":"bestaudio/best", "outtmpl":template, "noplaylist":True, "quiet":True, "no_warnings":True, "progress_hooks":[hook]}
                 if want_audio:
-                    opts["postprocessors"]=[{"key":"FFmpegExtractAudio","preferredcodec":"mp3","preferredquality":"0"}]
-                if ffmpeg: opts["ffmpeg_location"] = ffmpeg
-                download_started = time.time() - 3
-                with ytdlp.YoutubeDL(opts) as ydl: ydl.download([item.get("url") or source_url])
-                matches = files_for_video(".mp3") if want_audio else []
-                if not matches: matches = files_for_video()
-                # Awaryjne wykrywanie: yt-dlp/FFmpeg może zmienić ID lub sposób
-                # zapisania nazwy; wybierz plik audio utworzony w tym katalogu
-                # podczas właśnie zakończonego pobierania.
-                if not matches:
-                    audio_exts = {".mp3", ".m4a", ".webm", ".opus", ".wav", ".aac", ".flac", ".ogg"}
-                    recent = [
-                        p for p in outdir.iterdir()
-                        if p.is_file() and p.suffix.lower() in audio_exts
-                        and p.stat().st_mtime >= download_started
-                    ]
-                    matches = sorted(recent, key=lambda p: p.stat().st_mtime, reverse=True)
-                if not matches:
-                    visible = [p.name for p in outdir.iterdir() if p.is_file()]
-                    logging.error("Nie znaleziono pliku dla video_id=%s title=%r. Pliki w katalogu %s: %s", video_id, title, outdir, visible[-30:])
-                    raise RuntimeError(f"Pobieranie się zakończyło, ale nie udało się wskazać pliku audio. Folder: {outdir}. Szczegóły: {LOG}")
-                audio_path = matches[0]
-                logging.info("Audio wybrane do transkrypcji: %s (ID playlisty: %s)", audio_path, video_id)
+                    mp3s = [p for p in found if p.suffix.lower() == ".mp3"]
+                    if mp3s: found = mp3s
+                found.sort(key=lambda p: p.stat().st_size, reverse=True)
+                if not found:
+                    visible = [p.name for p in stage_dir.rglob("*") if p.is_file()]
+                    logging.error("Brak audio w katalogu roboczym %s; zawartość: %s", stage_dir, visible)
+                    raise RuntimeError(f"yt-dlp zakończył pobieranie, ale katalog roboczy nie zawiera pliku audio. Szczegóły: {LOG}")
+                staged_audio = found[0]
+                final_audio = outdir / staged_audio.name
+                if final_audio.exists():
+                    final_audio = outdir / f"{staged_audio.stem} ({uuid.uuid4().hex[:8]}){staged_audio.suffix}"
+                shutil.move(str(staged_audio), str(final_audio))
+                audio_path = final_audio
+                logging.info("Audio przekazane do WhisperX: %s; katalog roboczy: %s", audio_path, stage_dir)
+            finally:
+                shutil.rmtree(stage_dir, ignore_errors=True)
             stem = audio_path.stem
             wanted_ext = [ext for ext in ("txt","srt") if ext in outputs]
             if wanted_ext:
