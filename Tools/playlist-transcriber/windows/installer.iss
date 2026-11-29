@@ -23,6 +23,6 @@ Source: "engine.py"; DestDir: "{app}"
 Source: "install-deps.ps1"; DestDir: "{app}"
 [Run]
 Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\install-deps.ps1"""; StatusMsg: "Instalowanie WhisperX, PyTorch CUDA i pozostałych składników (może potrwać kilkanaście minut)..."; Flags: waituntilterminated
-Filename: "{app}\python\pythonw.exe"; Parameters: """{app}\engine.py"""; WorkingDir: "{app}"; Description: "Uruchom lokalny silnik Vengrath"; Flags: postinstall nowait skipifsilent; Check: FileExists(ExpandConstant('{app}\python\pythonw.exe'))
+Filename: "{app}\python\Scripts\pythonw.exe"; Parameters: """{app}\engine.py"""; WorkingDir: "{app}"; Description: "Uruchom lokalny silnik Vengrath"; Flags: postinstall nowait skipifsilent; Check: FileExists(ExpandConstant('{app}\python\Scripts\pythonw.exe'))
 [Icons]
-Name: "{userstartup}\Vengrath Transkrybent Playlist"; Filename: "{app}\python\pythonw.exe"; Parameters: """{app}\engine.py"""; WorkingDir: "{app}"; Check: FileExists(ExpandConstant('{app}\python\pythonw.exe'))
+Name: "{userstartup}\Vengrath Transkrybent Playlist"; Filename: "{app}\python\Scripts\pythonw.exe"; Parameters: """{app}\engine.py"""; WorkingDir: "{app}"; Check: FileExists(ExpandConstant('{app}\python\Scripts\pythonw.exe'))
