@@ -261,7 +261,7 @@ const SE=[
 [13,'Kościół Świętego Andrala','Rictavio zabiera drużynę do swojego pokoju i zabezpiecza rozmowę zaklęciem Sanktuarium, po czym ostrzega przed wiedźmami i wskazuje Kościół Świętego Andrala oraz opactwo Świętej Marcovii jako możliwe miejsca ochrony. Ujawnia też, że jego prawdziwe imię jest inne i że planuje zaatakować obóz Vistani, a drużyna dowiaduje się o jego powiązaniach z Rudolfem van Richtenem i płonącym mieczem. Rozmowa kończy się kolejnymi informacjami o Lady Wachter, miejscowej alchemiczce, naturze dusz mieszkańców Barovii i planach Rictavia.',['Ygqwwp1Ymog']],
 [14,'Rictavio, Von Holtz i Vallakovich','Rictavio ujawnia drużynie część swojej historii i planów oraz ostrzega ją przed wiedźmami i innymi zagrożeniami Barovii. Rozmowy dotyczą także Vistani, świętych miejsc i możliwych sposobów ochrony przed nadnaturalnymi siłami. Wątek Vallakovicha, Von Holtza i Rictavia splata się z coraz bardziej napiętą sytuacją w Vallakii.',['7oluNmXLBGI']],
 [15,'Morderstwo Yeleny','',['hK4v_8rlyp0']]];
-const ACTS=[{t:'Akt I · We Mgły',s:'SESJE 1–5',a:1,b:5,c:'#2f6bb8'},{t:'Akt II · Wróżby i wstążki',s:'SESJE 6–9',a:6,b:9,c:'#c1272d'},{t:'Akt III · Vallaki',s:'SESJE 10–15',a:10,b:15,c:'#1f7a52'}];
+const ACTS=[{t:'Akt I · We Mgły',s:'SESJE 1–5',a:1,b:5,c:'#2f6bb8'},{t:'Akt II · Wróżby, wstążki i droga do Vallaki',s:'SESJE 6–10',a:6,b:10,c:'#c1272d'},{t:'Akt III · Vallaki',s:'SESJE 11–15',a:11,b:15,c:'#1f7a52'}];
 const actOf=n=>ACTS.find(a=>n>=a.a&&n<=a.b);
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const hl=(t,q)=>{t=esc(t);if(!q)return t;return t.replace(new RegExp('('+esc(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'),'<mark>$1</mark>')};
