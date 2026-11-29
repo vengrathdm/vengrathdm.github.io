@@ -32,7 +32,7 @@ jobs:
           Copy-Item "$($bin.FullName)\bin\*" "Tools/playlist-transcriber/windows/payload/ffmpeg/bin/" -Force
           Remove-Item $zip,$extract -Recurse -Force
 
-      - name: Install Inno Setup
+      - name: Check Python engine syntax\n        shell: pwsh\n        run: |\n          python -m py_compile Tools/playlist-transcriber/windows/engine.py\n          if ($LASTEXITCODE -ne 0) { throw "Python syntax check failed." }\n\n      - name: Install Inno Setup
         run: choco install innosetup --yes --no-progress
 
       - name: Build installer
