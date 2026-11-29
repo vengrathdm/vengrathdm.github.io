@@ -45,7 +45,7 @@ const entity=id=>data.entities.find(x=>x.id===id),rel=id=>data.relationships.fin
 function toast(s){$("toast").textContent=s;$("toast").classList.add("visible");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("visible"),2800)}
 function setDirty(v){dirty=v;const status=$("dirtyState");if(status){status.textContent=v?"Kopia robocza zmieniona · oczekiwanie na zapis lokalny":"Wczytano dane oficjalne · brak niezapisanych zmian";status.style.color=v?"#efc27a":"#b7ad98"}}
 let saveTimer;
-function openLocalDb(){return new Promise((resolve,reject)=>{if(!("indexedDB" in window)){reject(Error("IndexedDB jest niedostępne"));return}const request=indexedDB.open("Blood Red Snow WhiteRelationshipMap",1);request.onupgradeneeded=()=>{if(!request.result.objectStoreNames.contains("state"))request.result.createObjectStore("state",{keyPath:"id"})};request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error)})}
+function openLocalDb(){return new Promise((resolve,reject)=>{if(!("indexedDB" in window)){reject(Error("IndexedDB jest niedostępne"));return}const request=indexedDB.open("Blood Red Snow White Relationship Map",1);request.onupgradeneeded=()=>{if(!request.result.objectStoreNames.contains("state"))request.result.createObjectStore("state",{keyPath:"id"})};request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error)})}
 async function persistLocal(){
  clearTimeout(saveTimer);saveTimer=setTimeout(async()=>{
   try{const db=await openLocalDb();await new Promise((resolve,reject)=>{const tx=db.transaction("state","readwrite");tx.objectStore("state").put({id:"working",data});tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});db.close();if($("persistenceState")){$("persistenceState").textContent="Zapis lokalny · dane zapisane w tej przeglądarce";$("persistenceState").style.color="#b7c89c"}}
@@ -343,7 +343,7 @@ $("uploadData").onclick=async()=>{
     "Content-Type":"application/json",
     "X-GitHub-Api-Version":"2022-11-28"
    },
-   body:JSON.stringify({event_type:"update_relationships",client_payload:{relationships_b64:relationshipsB64,target_path:"page/ksiazeta-blood-red-snow-white/Blood Red Snow WhiteRelationshipMap/data/relationships.json"}})
+   body:JSON.stringify({event_type:"update_relationships",client_payload:{relationships_b64:relationshipsB64,target_path:"page/blood-red-snow-white/Notatki/data/relationships.json"}})
   });
   if(!response.ok){
    const errorBody=await response.text();
