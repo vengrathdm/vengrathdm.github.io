@@ -9,11 +9,16 @@ Start-Transcript -Path $Log -Append | Out-Null
 function Test-PythonCandidate([string]$Path) {
   if(-not $Path -or -not(Test-Path -LiteralPath $Path -PathType Leaf)){return $false}
   try {
-    $v=& $Path -c "import sys;print('%d.%d'%sys.version_info[:2])" 2>$null
-    if($LASTEXITCODE -ne 0){return $false}
-    $parts=$v.Trim().Split('.')
+    $resolved=(Resolve-Path -LiteralPath $Path -ErrorAction Stop).Path
+    if($resolved -match '\\Microsoft\\WindowsApps\\'){return $false}
+    $v=& $resolved -c "import sys;print('%d.%d|%s'%(sys.version_info[0],sys.version_info[1],sys.executable))" 2>$null
+    if($LASTEXITCODE -ne 0 -or -not $v){return $false}
+    $parts=$v.Trim().Split('|')
+    if($parts.Count -lt 3){return $false}
     $major=[int]$parts[0];$minor=[int]$parts[1]
-    return ($major -eq 3 -and $minor -ge 10 -and $minor -le 13)
+    if($major -ne 3 -or $minor -lt 10 -or $minor -gt 13){return $false}
+    if($parts[2] -match '\\Microsoft\\WindowsApps\\'){return $false}
+    return $true
   } catch {return $false}
 }
 function Find-Python {
