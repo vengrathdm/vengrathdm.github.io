@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Menaces of Irensberg — Mapa Irensbergu</title>
+<title>Drakkenheim — Mapa</title>
 <meta name="description" content="Interaktywna mapa Irensbergu z edytowalną siatką hexów, regionami i znacznikami.">
 <link rel="stylesheet" href="leaflet/leaflet.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="css/map.css">
     <link rel="stylesheet" href="/core/templates/Cursor/Cursor.css">
 </head>
-<body class="irensberg-map-page">
+<body class="drakkenheim-map-page">
 <div id="map"></div>
 <div id="head" class="panel">
   <a class="home-brand" href="/home/" aria-label="Vengrath — strona główna"><img src="/core/graphics/favicon/mg-logo.png" alt=""><span>VENGRATH</span></a>
@@ -30,7 +30,7 @@
   <div class="layer-name-control-wrap"><span class="layer-name-label">Widoczność markerów</span><div id="pinVisibilityMode" class="pin-visibility-control" role="group" aria-label="Widoczność markerów"><button type="button" data-mode="hidden" aria-pressed="false">Ukryj</button><button type="button" data-mode="hover" aria-pressed="true">Najedź</button><button type="button" data-mode="click" aria-pressed="false">Kliknij</button><button type="button" data-mode="always" aria-pressed="false">Zawsze</button></div></div>
 </section>
 <div id="editor" class="floating-panel" hidden>
-  <div class="panel-head"><strong>Dolina Irensberg · Nakładki hexów</strong><button class="panel-close" data-close="editor" type="button">Zamknij</button></div>
+  <div class="panel-head"><strong>Drakkenheim · Nakładki hexów</strong><button class="panel-close" data-close="editor" type="button">Zamknij</button></div>
   <div id="editorTools">
     <div class="editor-field"><span class="editor-field-label">Warstwa nakładki</span><select id="layerSelect"><option value="political">Polityczna</option><option value="geographical">Geograficzna</option></select></div>
     <section class="editor-section">
@@ -49,7 +49,7 @@
 </div>
 <section id="presenter" class="floating-panel terrain-window" hidden>
   <div class="panel-head"><strong>Karta terenu</strong><button class="panel-close" data-close="presenter" type="button">Zamknij</button></div>
-  <div id="presenterBody"><div id="presenterAddress">Nie wybrano hexu</div><div id="presenterSub">Irensberg · Oznaczenie hexu</div><p id="presenterIntro">Wybierz dowolny hex na mapie, aby wyświetlić zapisane o nim informacje.</p><div id="presenterDetails"></div></div>
+  <div id="presenterBody"><div id="presenterAddress">Nie wybrano hexu</div><div id="presenterSub">Drakkenheim · Oznaczenie hexu</div><p id="presenterIntro">Wybierz dowolny hex na mapie, aby wyświetlić zapisane o nim informacje.</p><div id="presenterDetails"></div></div>
 </section>
 <div id="read" class="panel"><small>Najedź na mapę, aby wyświetlić oznaczenie hexu</small></div>
 
