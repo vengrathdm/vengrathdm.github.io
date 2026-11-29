@@ -96,3 +96,63 @@
 .relationship-style-section{margin-top:14px;padding:11px 12px 3px;border:1px solid rgba(222,198,145,.24);border-radius:4px;background:rgba(5,12,15,.22)}
 .relationship-style-section h3{margin:0 0 9px;color:#efd59c;font:15px var(--display);letter-spacing:.1em;text-transform:uppercase}
 .relationship-style-section .dialog-field-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+
+/* Blood Red Snow White — kampanijny system wizualny */
+:root{
+ --night:#080c1d;--indigo:#121a3a;--slate:#2b3862;--moon:#f3e6c4;
+ --bone:#ebe6f4;--crim:#c2102f;--blood:#7a0c20;--leaf:#e3223f;--plum:#2a1633;
+ --display:"Grenze Gotisch","Cormorant SC",serif;
+ --mono:"Cormorant SC",serif;
+ --panel:rgba(12,17,39,.94);--panel-line:rgba(194,16,47,.58);
+ --muted:#b9b6d4;--amber:#f3e6c4;
+}
+html,body,#workspace{background:var(--night);color:var(--bone)}
+body{font:16px/1.5 "Newsreader",Georgia,serif}
+#workspace{background:
+ radial-gradient(ellipse at 18% 12%,rgba(194,16,47,.18),transparent 36%),
+ radial-gradient(ellipse at 82% 86%,rgba(43,56,98,.32),transparent 42%),
+ repeating-linear-gradient(135deg,rgba(235,230,244,.018) 0 1px,transparent 1px 9px),
+ linear-gradient(145deg,#080c1d,#121a3a 58%,#080c1d)}
+#workspace:before{opacity:.16;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.24) 4px)}
+.panel{background:rgba(10,14,34,.92);border:1px solid rgba(194,16,47,.52);border-radius:0;box-shadow:0 12px 36px rgba(0,0,0,.48),inset 0 0 24px rgba(43,56,98,.12);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.brand{font:700 13px/1.2 var(--display);letter-spacing:.16em;color:var(--bone)}
+.brand img{filter:drop-shadow(0 0 10px rgba(227,34,63,.28))}
+.brand-divider{color:var(--crim)}
+.brand strong{color:var(--moon);font:700 12px var(--mono);letter-spacing:.18em}
+.control-window,.dossier-window,.legend,.context-menu,.dialog{background:rgba(10,14,34,.97);border-color:rgba(194,16,47,.62);border-radius:0}
+.tabs{background:rgba(8,12,29,.82);border-color:rgba(235,230,244,.14)}
+.tab{font:700 14px var(--display);letter-spacing:.12em;color:#b9b6d4}
+.tab.active{background:linear-gradient(120deg,var(--blood),var(--crim));border-color:var(--leaf);color:#fff}
+.panel-title h2,.dialog h2,.dossier-window-head h2,.control-group h3,.entity-form-section>h3,.custom-fields-head h3,.relationship-style-section h3,.legend-section h3{font-family:var(--display);color:var(--moon);letter-spacing:.1em}
+.eyebrow,.label-control-title,.search-label,.dialog label,.control-group h3{color:#d6d2e8}
+button,.subtle-button,.primary-button,.danger-button,.file-trigger,.segmented button,.markdown-toolbar button{
+ border-radius:0;
+}
+.subtle-button,.primary-button,.danger-button,.file-trigger,.canvas-tools button,.icon-button,.markdown-toolbar button{
+ border:1px solid rgba(194,16,47,.72);
+ background:linear-gradient(120deg,#24152d,#3a1730);
+ color:var(--bone);font-family:var(--mono);letter-spacing:.06em;
+}
+.subtle-button:hover,.file-trigger:hover,.canvas-tools button:hover,.icon-button:hover,.markdown-toolbar button:hover{
+ background:linear-gradient(120deg,var(--blood),var(--crim));color:#fff;border-color:var(--leaf)
+}
+.primary-button{background:linear-gradient(120deg,var(--blood),var(--crim));border-color:var(--leaf);color:#fff}
+.danger-button{background:#3a1022;border-color:#e3223f;color:#fff}
+.segmented{border-radius:0;border-color:rgba(235,230,244,.2);background:rgba(8,12,29,.72)}
+.segmented button{color:#b9b6d4}
+.segmented button[aria-pressed=true]{background:linear-gradient(120deg,var(--blood),var(--crim));color:#fff}
+input,select,textarea,.search-label input,.dialog input,.dialog select,.dialog textarea{
+ border-radius:0!important;border-color:rgba(235,230,244,.28)!important;background:rgba(8,12,29,.88)!important;color:var(--bone)!important;
+ font-family:"Newsreader",Georgia,serif!important
+}
+input::placeholder,textarea::placeholder{color:#8586a5!important}
+.check-row,.dossier-content,.dossier-fields dd{color:var(--bone)}
+.dossier-notes,.markdown-preview{background:rgba(8,12,29,.72);border-color:rgba(194,16,47,.5)}
+.dossier-notes a,.markdown-preview a{color:var(--moon)}
+.dossier-notes code,.markdown-preview code{background:rgba(194,16,47,.2);color:var(--moon)}
+.legend-icon{border-radius:0;background:#121a3a;border-color:var(--crim);color:var(--moon)}
+.context-menu button:hover,.context-menu-item:focus-within>button{background:linear-gradient(120deg,var(--blood),var(--crim));color:#fff}
+.toast,.graph-tooltip{background:rgba(10,14,34,.98);border-color:rgba(194,16,47,.6);border-radius:0;color:var(--bone)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--moon);outline-offset:2px}
+@media(max-width:720px){.brand strong{color:var(--moon)}}
