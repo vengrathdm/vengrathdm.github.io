@@ -23,9 +23,9 @@ Source: "engine.py"; DestDir: "{app}"
 Source: "install-deps.ps1"; DestDir: "{app}"
 [Run]
 Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\install-deps.ps1"""; StatusMsg: "Instalowanie lokalnego silnika, WhisperX i interfejsu..."; Flags: waituntilterminated
-Filename: "{app}\python\pythonw.exe"; Parameters: """{app}\desktop.py"""; WorkingDir: "{app}"; Description: "Uruchom Vengrath Transkrybent Desktop"; Flags: postinstall nowait skipifsilent
+Filename: "{app}\python\Scripts\pythonw.exe"; Parameters: """{app}\desktop.py"""; WorkingDir: "{app}"; Description: "Uruchom Vengrath Transkrybent Desktop"; Flags: postinstall nowait skipifsilent
 [Icons]
-Name: "{group}\Vengrath Transkrybent Desktop"; Filename: "{app}\python\pythonw.exe"; Parameters: """{app}\desktop.py"""; WorkingDir: "{app}"
-Name: "{userdesktop}\Vengrath Transkrybent Desktop"; Filename: "{app}\python\pythonw.exe"; Parameters: """{app}\desktop.py"""; WorkingDir: "{app}"; Tasks: desktopicon
+Name: "{group}\Vengrath Transkrybent Desktop"; Filename: "{app}\python\Scripts\pythonw.exe"; Parameters: """{app}\desktop.py"""; WorkingDir: "{app}"
+Name: "{userdesktop}\Vengrath Transkrybent Desktop"; Filename: "{app}\python\Scripts\pythonw.exe"; Parameters: """{app}\desktop.py"""; WorkingDir: "{app}"; Tasks: desktopicon
 [Tasks]
 Name: "desktopicon"; Description: "Utwórz skrót na pulpicie"; Flags: unchecked
