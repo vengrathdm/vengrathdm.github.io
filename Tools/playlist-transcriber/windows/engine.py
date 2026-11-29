@@ -133,17 +133,8 @@ def run_job(job_id: str, payload: dict):
                 if missing:
                     cmd = [sys.executable, "-m", "whisperx", str(audio_path), "--device", device, "--compute_type", compute, "--output_dir", str(outdir), "--output_format", "all"]
                     if language != "auto": cmd += ["--language", language]
-                    # Diarization uses Hugging Face gated pyannote models.
-                    # Pass the token through the child environment, not the command line.
-                    child_env = os.environ.copy()
-                    hf_token = str(payload.get("hf_token") or "").strip()
-                    if payload.get("diarize"):
-                        if not hf_token:
-                            raise RuntimeError("Włączono rozpoznawanie mówców, ale nie podano tokenu Hugging Face.")
-                        child_env["HF_TOKEN"] = hf_token
-                        cmd += ["--diarize"]
                     with open(LOG, "a", encoding="utf-8") as log_file:
-                        proc = subprocess.Popen(cmd, cwd=str(outdir), env=child_env, stdout=log_file, stderr=subprocess.STDOUT, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+                        proc = subprocess.Popen(cmd, cwd=str(outdir), stdout=log_file, stderr=subprocess.STDOUT, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
                         while proc.poll() is None:
                             with LOCK: cancelled = JOBS[job_id].get("cancel")
                             if cancelled:
