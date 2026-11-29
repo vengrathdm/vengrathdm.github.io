@@ -88,7 +88,19 @@ def run_job(job_id: str, payload: dict):
             title = item.get("title") or f"Nagranie {index+1}"
             update_job(job_id, current_item=title, message=f"Przetwarzanie {index+1}/{len(items)}: {title}", progress_percent=int(index/len(items)*100))
             template = str(outdir / "%(title).180B [%(id)s].%(ext)s")
-            expected = list(outdir.glob(f"* [{item['id']}].mp3")) if item.get("id") else []
+            # Nie uzywamy glob() do nazw zawierajacych [ID]: nawiasy kwadratowe
+            # sa w glob wzorcem klasy znakow, a nie literalnymi nawiasami.
+            video_id = str(item.get("id") or "")
+            def files_for_video(extension=None):
+                if not video_id:
+                    return []
+                found = [
+                    p for p in outdir.iterdir()
+                    if p.is_file() and p.stem.endswith(f"[{video_id}]")
+                    and (extension is None or p.suffix.lower() == extension)
+                ]
+                return sorted(found, key=lambda p: p.stat().st_mtime, reverse=True)
+            expected = files_for_video(".mp3")
             audio_path = expected[0] if payload.get("skip_existing") and expected else None
             if audio_path is None:
                 def hook(d):
@@ -102,10 +114,13 @@ def run_job(job_id: str, payload: dict):
                     opts["postprocessors"]=[{"key":"FFmpegExtractAudio","preferredcodec":"mp3","preferredquality":"0"}]
                 if ffmpeg: opts["ffmpeg_location"] = ffmpeg
                 with ytdlp.YoutubeDL(opts) as ydl: ydl.download([item.get("url") or source_url])
-                matches = list(outdir.glob(f"* [{item['id']}].mp3")) if item.get("id") and want_audio else []
-                if not matches and item.get("id"): matches = list(outdir.glob(f"* [{item['id']}].*"))
-                if not matches: raise RuntimeError(f"Nie znaleziono pobranego pliku audio dla: {title}")
-                audio_path = max(matches, key=lambda p:p.stat().st_mtime)
+                matches = files_for_video(".mp3") if want_audio else []
+                if not matches: matches = files_for_video()
+                if not matches:
+                    visible = [p.name for p in outdir.iterdir() if p.is_file()]
+                    logging.error("Nie znaleziono pliku dla video_id=%s. Pliki w katalogu: %s", video_id, visible[-30:])
+                    raise RuntimeError(f"Nie znaleziono pobranego pliku audio dla: {title}. Sprawdz folder: {outdir}")
+                audio_path = matches[0]
             stem = audio_path.stem
             wanted_ext = [ext for ext in ("txt","srt") if ext in outputs]
             if wanted_ext:
