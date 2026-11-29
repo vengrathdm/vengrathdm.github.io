@@ -1,11 +1,22 @@
 $ErrorActionPreference = "Stop"
 $ProgressPreference = "SilentlyContinue"
 $Root = Split-Path -Parent $MyInvocation.MyCommand.Path
-$Python = Join-Path $Root "python\python.exe"
+$PythonDir = Join-Path $Root "python"
+$Python = Join-Path $PythonDir "python.exe"
+$PythonInstaller = Join-Path $Root "python-installer.exe"
 $Log = Join-Path $Root "installation.log"
 Start-Transcript -Path $Log -Append | Out-Null
 try {
-    if (-not (Test-Path $Python)) { throw "Nie znaleziono dołączonego interpretera Python." }
+    if (-not (Test-Path $Python)) {
+        if (-not (Test-Path $PythonInstaller)) { throw "Nie znaleziono instalatora Pythona: $PythonInstaller" }
+        Write-Host "Instalowanie lokalnego Pythona 3.11..."
+        New-Item -ItemType Directory -Force -Path $PythonDir | Out-Null
+        & $PythonInstaller /quiet "InstallAllUsers=0" "TargetDir=$PythonDir" "PrependPath=0" "Include_test=0" "Include_launcher=0" "Include_pip=1"
+        $PythonExitCode = $LASTEXITCODE
+        Write-Host "Kod zakonczenia instalatora Pythona: $PythonExitCode"
+        if (($PythonExitCode -ne 0) -and ($PythonExitCode -ne 3010)) { throw "Instalator Pythona zakonczyl sie kodem $PythonExitCode." }
+        if (-not (Test-Path $Python)) { throw "Instalator Pythona zakonczyl prace, ale nie utworzyl pliku: $Python" }
+    }
     Write-Host "Pobieranie FFmpeg..."
     $FfmpegRoot = Join-Path $Root "tools\ffmpeg"
     $FfmpegBin = Join-Path $FfmpegRoot "bin"
