@@ -200,7 +200,10 @@ try {
     $TorchStderr = Join-Path $env:TEMP "vengrath-torch-probe-err.txt"
     Remove-Item $TorchStdout, $TorchStderr -Force -ErrorAction SilentlyContinue
     $TorchCode = "import torch; print('TORCH_OK|%s|%s' % (torch.__version__, torch.cuda.is_available()))"
-    $TorchProcess = Start-Process -FilePath $Python -ArgumentList @("-c", $TorchCode) -NoNewWindow -Wait -PassThru -RedirectStandardOutput $TorchStdout -RedirectStandardError $TorchStderr
+    # Start-Process w Windows PowerShell 5.1 skleja elementy ArgumentList spacjami;
+    # kod Pythona musi być przekazany jako jeden jawnie ujęty w cudzysłów argument.
+    $TorchArgument = '"' + $TorchCode + '"'
+    $TorchProcess = Start-Process -FilePath $Python -ArgumentList @("-c", $TorchArgument) -NoNewWindow -Wait -PassThru -RedirectStandardOutput $TorchStdout -RedirectStandardError $TorchStderr
     $TorchOutText = if (Test-Path $TorchStdout) { Get-Content $TorchStdout -Raw } else { "" }
     $TorchErrText = if (Test-Path $TorchStderr) { Get-Content $TorchStderr -Raw } else { "" }
     $TorchProbe = ($TorchOutText + [Environment]::NewLine + $TorchErrText).Trim()
@@ -224,7 +227,7 @@ try {
         if ($TorchProbe) {
             Write-Host "Szczegóły testu PyTorch:"
             Write-Host $TorchProbe
-            Add-Content -Path $Log -Value ([Environment]::NewLine + "--- PyTorch probe ---" + [Environment]::NewLine + $TorchProbe)
+            # Transcript zapisuje ten sam komunikat; nie otwieramy ponownie pliku logu, który jest zablokowany przez Start-Transcript.
         }
         Write-Warn "Instaluję PyTorch CUDA wyłącznie w środowisku aplikacji, nie w globalnym Pythonie."
         & $Python -m pip install torch==2.8.0 torchvision==0.23.0 torchaudio==2.8.0 --extra-index-url https://download.pytorch.org/whl/cu128
