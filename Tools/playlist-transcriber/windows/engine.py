@@ -113,14 +113,27 @@ def run_job(job_id: str, payload: dict):
                 if want_audio:
                     opts["postprocessors"]=[{"key":"FFmpegExtractAudio","preferredcodec":"mp3","preferredquality":"0"}]
                 if ffmpeg: opts["ffmpeg_location"] = ffmpeg
+                download_started = time.time() - 3
                 with ytdlp.YoutubeDL(opts) as ydl: ydl.download([item.get("url") or source_url])
                 matches = files_for_video(".mp3") if want_audio else []
                 if not matches: matches = files_for_video()
+                # Awaryjne wykrywanie: yt-dlp/FFmpeg może zmienić ID lub sposób
+                # zapisania nazwy; wybierz plik audio utworzony w tym katalogu
+                # podczas właśnie zakończonego pobierania.
+                if not matches:
+                    audio_exts = {".mp3", ".m4a", ".webm", ".opus", ".wav", ".aac", ".flac", ".ogg"}
+                    recent = [
+                        p for p in outdir.iterdir()
+                        if p.is_file() and p.suffix.lower() in audio_exts
+                        and p.stat().st_mtime >= download_started
+                    ]
+                    matches = sorted(recent, key=lambda p: p.stat().st_mtime, reverse=True)
                 if not matches:
                     visible = [p.name for p in outdir.iterdir() if p.is_file()]
-                    logging.error("Nie znaleziono pliku dla video_id=%s. Pliki w katalogu: %s", video_id, visible[-30:])
-                    raise RuntimeError(f"Nie znaleziono pobranego pliku audio dla: {title}. Sprawdz folder: {outdir}")
+                    logging.error("Nie znaleziono pliku dla video_id=%s title=%r. Pliki w katalogu %s: %s", video_id, title, outdir, visible[-30:])
+                    raise RuntimeError(f"Pobieranie się zakończyło, ale nie udało się wskazać pliku audio. Folder: {outdir}. Szczegóły: {LOG}")
                 audio_path = matches[0]
+                logging.info("Audio wybrane do transkrypcji: %s (ID playlisty: %s)", audio_path, video_id)
             stem = audio_path.stem
             wanted_ext = [ext for ext in ("txt","srt") if ext in outputs]
             if wanted_ext:
