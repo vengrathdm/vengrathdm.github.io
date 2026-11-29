@@ -132,7 +132,7 @@
   "use strict";
   const API = "http://127.0.0.1:8765/api/v1";
   const $ = id => document.getElementById(id);
-  const state = { connected:false, items:[], jobId:null, pollTimer:null, selectedFolder:"", busy:false };
+  const state = { connected:false, items:[], jobId:null, pollTimer:null, selectedFolder:"", busy:false, lastMessage:"" };
   const log = message => {
     const box=$("activityLog"); box.classList.add("show");
     box.textContent += "["+new Date().toLocaleTimeString()+"] "+message+"\n";
@@ -225,7 +225,7 @@
     try {
       const result=await api("/jobs",{method:"POST",body:JSON.stringify(payload)});
       state.jobId=result.job_id; state.busy=true; updateStart();
-      $("cancelBtn").hidden=false; $("progressWrap").classList.add("show"); $("activityLog").textContent="";
+      $("cancelBtn").hidden=false; $("progressWrap").classList.add("show"); $("activityLog").textContent=""; state.lastMessage="";
       log("Rozpoczęto zadanie: "+state.jobId); pollJob();
     } catch(e){log("Nie udało się rozpocząć zadania: "+e.message);alert("Nie udało się rozpocząć zadania.\n\n"+e.message);}
   });
@@ -240,7 +240,7 @@
       const pct=Math.max(0,Math.min(100,Number(job.progress_percent)||0));
       $("progressFill").style.width=pct+"%"; $("progressPercent").textContent=Math.round(pct)+"%";
       $("progressLabel").textContent=job.current_item||job.status||"Przetwarzanie…";
-      if(job.message)log(job.message);
+      if(job.message && job.message !== state.lastMessage){log(job.message);state.lastMessage=job.message;}
       if(["completed","failed","cancelled"].includes(job.status)){
         log("Zadanie "+job.status+"."); state.busy=false;state.jobId=null;$("cancelBtn").hidden=true;updateStart();
         $("progressLabel").textContent=job.status.toUpperCase();return;
