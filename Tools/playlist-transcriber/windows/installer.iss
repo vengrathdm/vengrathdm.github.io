@@ -19,7 +19,6 @@ ArchitecturesInstallIn64BitMode=x64
 SetupLogging=yes
 [Files]
 Source: "payload\python-installer.exe"; DestDir: "{tmp}"; Flags: deleteafterinstall
-Source: "payload\ffmpeg\*"; DestDir: "{app}\tools\ffmpeg"; Flags: recursesubdirs createallsubdirs
 Source: "engine.py"; DestDir: "{app}"
 Source: "install-deps.ps1"; DestDir: "{app}"
 [Run]
