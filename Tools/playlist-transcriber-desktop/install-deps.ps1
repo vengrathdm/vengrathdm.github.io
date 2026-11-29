@@ -12,9 +12,10 @@ try {
       if(-not(Test-Path $Installer)){throw "Brak instalatora Pythona: $Installer"}
       New-Item -ItemType Directory -Force -Path $BaseDir | Out-Null
       Write-Host "Instalowanie lokalnego Pythona do: $BaseDir"
-      & $Installer /quiet "InstallAllUsers=0" "TargetDir=$BaseDir" "PrependPath=0" "Include_test=0" "Include_launcher=0" "Include_pip=1"
-      $InstallExit=$LASTEXITCODE
-      if($InstallExit -notin @(0,3010)){throw "Instalator Pythona zakończył się kodem $InstallExit."}
+      $InstallArgs=@("/quiet","InstallAllUsers=0","TargetDir=$BaseDir","PrependPath=0","Include_test=0","Include_launcher=0","Include_pip=1")
+      $InstallProcess=Start-Process -FilePath $Installer -ArgumentList $InstallArgs -Wait -PassThru
+      $InstallExit=$InstallProcess.ExitCode
+      if($InstallExit -notin @(0,3010)){throw "Instalator Pythona zakończył się kodem $InstallExit. Log instalatora: $Log"}
     }
     if(-not(Test-Path $Base)){
       $FoundPython=Get-ChildItem -Path $BaseDir -Filter python.exe -File -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
