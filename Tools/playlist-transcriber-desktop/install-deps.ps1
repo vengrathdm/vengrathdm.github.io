@@ -194,11 +194,20 @@ try {
     Write-Host "Ścieżka FFmpeg zapisana dla aplikacji: $FfmpegDir"
 
     Write-Step "Kontrola PyTorch i CUDA w środowisku aplikacji."
-    $TorchProbe = & $Python -c "import torch; print('TORCH_OK|%s|%s' % (torch.__version__, torch.cuda.is_available()))" 2>&1
-    $TorchWorks = ($LASTEXITCODE -eq 0 -and ($TorchProbe -join " ") -match 'TORCH_OK')
-    $CudaWorks = ($TorchWorks -and ($TorchProbe -join " ") -match 'TORCH_OK\|[^|]+\|True')
+    # Start-Process oddziela stderr procesu natywnego od mechanizmu błędów PowerShell 5.1.
+    # Dzięki temu brak torch lub błąd DLL nie przerywa instalatora przed pokazaniem pełnego tracebacka.
+    $TorchStdout = Join-Path $env:TEMP "vengrath-torch-probe-out.txt"
+    $TorchStderr = Join-Path $env:TEMP "vengrath-torch-probe-err.txt"
+    Remove-Item $TorchStdout, $TorchStderr -Force -ErrorAction SilentlyContinue
+    $TorchCode = "import torch; print('TORCH_OK|%s|%s' % (torch.__version__, torch.cuda.is_available()))"
+    $TorchProcess = Start-Process -FilePath $Python -ArgumentList @("-c", $TorchCode) -NoNewWindow -Wait -PassThru -RedirectStandardOutput $TorchStdout -RedirectStandardError $TorchStderr
+    $TorchOutText = if (Test-Path $TorchStdout) { Get-Content $TorchStdout -Raw } else { "" }
+    $TorchErrText = if (Test-Path $TorchStderr) { Get-Content $TorchStderr -Raw } else { "" }
+    $TorchProbe = ($TorchOutText + [Environment]::NewLine + $TorchErrText).Trim()
+    $TorchWorks = ($TorchProcess.ExitCode -eq 0 -and $TorchOutText -match 'TORCH_OK')
+    $CudaWorks = ($TorchWorks -and $TorchOutText -match 'TORCH_OK\|[^|]+\|True')
     if ($CudaWorks) {
-        Write-Ok "PyTorch $($TorchProbe -join ' ') — CUDA jest dostępna. Pomijam pobieranie PyTorch."
+        Write-Ok "PyTorch $($TorchOutText.Trim()) — CUDA jest dostępna. Pomijam pobieranie PyTorch."
     } elseif ($TorchWorks) {
         $NvidiaSmi = Get-Command nvidia-smi.exe -ErrorAction SilentlyContinue
         if (-not $NvidiaSmi) { $NvidiaSmi = Get-Command nvidia-smi -ErrorAction SilentlyContinue }
@@ -211,7 +220,13 @@ try {
             Write-Warn "PyTorch jest dostępny, ale CUDA nie. Nie wykryto polecenia nvidia-smi, więc pozostawiam istniejący PyTorch i tryb CPU."
         }
     } else {
-        Write-Warn "PyTorch nie jest dostępny w środowisku aplikacji. Instalacja dotyczy wyłącznie tego środowiska, nie globalnego Pythona."
+        Write-Warn "Test importu PyTorch nie powiódł się (kod procesu: $($TorchProcess.ExitCode))."
+        if ($TorchProbe) {
+            Write-Host "Szczegóły testu PyTorch:"
+            Write-Host $TorchProbe
+            Add-Content -Path $Log -Value ([Environment]::NewLine + "--- PyTorch probe ---" + [Environment]::NewLine + $TorchProbe)
+        }
+        Write-Warn "Instaluję PyTorch CUDA wyłącznie w środowisku aplikacji, nie w globalnym Pythonie."
         & $Python -m pip install torch==2.8.0 torchvision==0.23.0 torchaudio==2.8.0 --extra-index-url https://download.pytorch.org/whl/cu128
         if ($LASTEXITCODE -ne 0) { throw "Instalacja PyTorch CUDA nie powiodła się." }
     }
