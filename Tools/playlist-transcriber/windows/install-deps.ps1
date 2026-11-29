@@ -3,23 +3,49 @@ $ProgressPreference = "SilentlyContinue"
 $Root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $PythonDir = Join-Path $Root "python"
 $Python = Join-Path $PythonDir "python.exe"
+$PythonBaseDir = Join-Path $Root "python-base"
+$PythonBase = Join-Path $PythonBaseDir "python.exe"
 $PythonInstaller = Join-Path $Root "python-installer.exe"
 $Log = Join-Path $Root "installation.log"
 Start-Transcript -Path $Log -Append | Out-Null
 try {
     if (-not (Test-Path $Python)) {
-        if (-not (Test-Path $PythonInstaller)) { throw "Nie znaleziono instalatora Pythona: $PythonInstaller" }
-        Write-Host "Instalowanie lokalnego Pythona 3.11..."
-        New-Item -ItemType Directory -Force -Path $PythonDir | Out-Null
-        Write-Host "Plik instalatora: $PythonInstaller"
-        Write-Host "Folder docelowy: $PythonDir"
-        $PythonProcess = Start-Process -FilePath $PythonInstaller -ArgumentList @("/quiet", "InstallAllUsers=0", "TargetDir=`"$PythonDir`"", "PrependPath=0", "Include_test=0", "Include_launcher=0", "Include_pip=1") -Wait -PassThru
-        $PythonExitCode = $PythonProcess.ExitCode
-        Write-Host "Kod zakonczenia instalatora Pythona: $PythonExitCode"
-        if (($PythonExitCode -ne 0) -and ($PythonExitCode -ne 3010)) { throw "Instalator Pythona zakonczyl sie kodem $PythonExitCode." }
-        if (-not (Test-Path $Python)) { throw "Instalator Pythona zakonczyl prace, ale nie utworzyl pliku: $Python" }
+        $BasePython = $null
+        $PyLauncher = Get-Command py.exe -ErrorAction SilentlyContinue
+        if ($PyLauncher) {
+            $Candidate = & $PyLauncher.Source -3.11 -c "import sys; print(sys.executable)" 2>$null
+            if ($LASTEXITCODE -eq 0 -and $Candidate -and (Test-Path $Candidate.Trim())) { $BasePython = $Candidate.Trim() }
+        }
+        if (-not $BasePython) {
+            $Candidates = @(
+                "$env:LOCALAPPDATA\Programs\Python\Python311\python.exe",
+                "$env:ProgramFiles\Python311\python.exe",
+                "$env:ProgramFiles(x86)\Python311-32\python.exe"
+            )
+            foreach ($Candidate in $Candidates) { if (Test-Path $Candidate) { $BasePython = $Candidate; break } }
+        }
+        if (-not $BasePython) {
+            if (-not (Test-Path $PythonInstaller)) { throw "Nie znaleziono Pythona 3.11 ani instalatora: $PythonInstaller" }
+            Write-Host "Nie znaleziono Pythona 3.11. Instalowanie wersji lokalnej..."
+            New-Item -ItemType Directory -Force -Path $PythonBaseDir | Out-Null
+            $Args = '/quiet InstallAllUsers=0 TargetDir="' + $PythonBaseDir + '" PrependPath=0 Include_test=0 Include_launcher=0 Include_pip=1'
+            $Proc = Start-Process -FilePath $PythonInstaller -ArgumentList $Args -Wait -PassThru
+            Write-Host "Kod zakonczenia instalatora Pythona: $($Proc.ExitCode)"
+            if (($Proc.ExitCode -ne 0) -and ($Proc.ExitCode -ne 3010)) { throw "Instalator Pythona zakonczyl sie kodem $($Proc.ExitCode)." }
+            if (Test-Path $PythonBase) { $BasePython = $PythonBase }
+            else {
+                $Found = Get-ChildItem $PythonBaseDir -Filter python.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+                if ($Found) { $BasePython = $Found.FullName }
+            }
+            if (-not $BasePython) { throw "Instalator zwrocil sukces, ale nie znaleziono python.exe w $PythonBaseDir. Sprawdz log instalatora Pythona." }
+        }
+        Write-Host "Uzywany interpreter bazowy: $BasePython"
+        & $BasePython -m venv $PythonDir
+        if ($LASTEXITCODE -ne 0 -or -not (Test-Path $Python)) { throw "Nie udalo sie utworzyc izolowanego srodowiska Python w $PythonDir." }
     }
-    Write-Host "Pobieranie FFmpeg..."
+    $SystemFfmpeg = Get-Command ffmpeg.exe -ErrorAction SilentlyContinue
+    if ($SystemFfmpeg) { Write-Host "Wykryto FFmpeg: $($SystemFfmpeg.Source). Pomijam pobieranie." } else {
+    Write-Host "Nie wykryto FFmpeg. Pobieranie wersji lokalnej..."
     $FfmpegRoot = Join-Path $Root "tools\ffmpeg"
     $FfmpegBin = Join-Path $FfmpegRoot "bin"
     $TempZip = Join-Path $env:TEMP "vengrath-ffmpeg.zip"
@@ -33,6 +59,7 @@ try {
     Copy-Item "$($FfmpegArchive.FullName)\bin\*" $FfmpegBin -Recurse -Force
     Get-ChildItem $FfmpegArchive.FullName -Filter "LICENSE*" -File | Copy-Item -Destination $FfmpegRoot -Force
     Remove-Item $TempZip,$TempExtract -Recurse -Force
+    }
     Write-Host "Aktualizacja narzędzi instalacyjnych..."
     & $Python -m pip install --upgrade pip setuptools wheel
     if ($LASTEXITCODE -ne 0) { throw "Nie udało się zaktualizować pip." }
