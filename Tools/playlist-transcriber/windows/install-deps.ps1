@@ -11,8 +11,10 @@ try {
         if (-not (Test-Path $PythonInstaller)) { throw "Nie znaleziono instalatora Pythona: $PythonInstaller" }
         Write-Host "Instalowanie lokalnego Pythona 3.11..."
         New-Item -ItemType Directory -Force -Path $PythonDir | Out-Null
-        & $PythonInstaller /quiet "InstallAllUsers=0" "TargetDir=$PythonDir" "PrependPath=0" "Include_test=0" "Include_launcher=0" "Include_pip=1"
-        $PythonExitCode = $LASTEXITCODE
+        Write-Host "Plik instalatora: $PythonInstaller"
+        Write-Host "Folder docelowy: $PythonDir"
+        $PythonProcess = Start-Process -FilePath $PythonInstaller -ArgumentList @("/quiet", "InstallAllUsers=0", "TargetDir=`"$PythonDir`"", "PrependPath=0", "Include_test=0", "Include_launcher=0", "Include_pip=1") -Wait -PassThru
+        $PythonExitCode = $PythonProcess.ExitCode
         Write-Host "Kod zakonczenia instalatora Pythona: $PythonExitCode"
         if (($PythonExitCode -ne 0) -and ($PythonExitCode -ne 3010)) { throw "Instalator Pythona zakonczyl sie kodem $PythonExitCode." }
         if (-not (Test-Path $Python)) { throw "Instalator Pythona zakonczyl prace, ale nie utworzyl pliku: $Python" }
@@ -45,8 +47,11 @@ try {
     if ($LASTEXITCODE -ne 0) { throw "Test instalacji nie powiódł się." }
     Write-Host "Instalacja zakończona."
 } catch {
+    Write-Host ""
     Write-Host "BLAD INSTALACJI: $($_.Exception.Message)" -ForegroundColor Red
     Write-Host "Dziennik: $Log"
+    Write-Host "Okno pozostanie otwarte. Skopiuj tresc bledu lub nacisnij Enter, aby zamknac."
+    Read-Host
     exit 1
 } finally {
     Stop-Transcript | Out-Null
