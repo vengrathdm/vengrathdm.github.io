@@ -135,6 +135,7 @@ footer{position:relative;z-index:5;text-align:center;padding:10px 0 30px}footer 
 .thread-foot{text-align:right;margin:14px 0 0}
 @media(max-width:900px){.headlinks{justify-content:flex-end}.headlinks a{font-size:10px;padding:6px 8px}}
 @media(max-width:560px){header .row{align-items:flex-start;gap:8px;flex-direction:column}.headlinks{justify-content:flex-start}.thread-frame{height:78vh;min-height:600px}}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){html,body,body *{cursor:none!important}.vengrath-cursor{position:fixed;top:0;left:0;z-index:2147483647;width:34px;height:34px;pointer-events:none;opacity:0;background:center/contain no-repeat url("/core/templates/Cursor/vengrath-compass.svg");transform:translate3d(-50%,-50%,0);filter:drop-shadow(0 1px 3px rgba(0,0,0,.75)) drop-shadow(0 0 5px rgba(190,145,72,.22));transition:opacity 110ms ease,width 140ms ease,height 140ms ease,filter 140ms ease;will-change:transform}.vengrath-cursor.is-visible{opacity:1}.vengrath-cursor.is-hovering{width:43px;height:43px;filter:drop-shadow(0 0 7px rgba(218,177,104,.55)) drop-shadow(0 1px 3px rgba(0,0,0,.8))}.vengrath-cursor.is-pressed{width:27px;height:27px}}@media(prefers-reduced-motion:reduce){.vengrath-cursor{transition:none!important}}
 </style>
 </head>
 <body>
@@ -287,13 +288,18 @@ function stat(){const l=SE[SE.length-1];$('#lastt').textContent='Ostatnio: S'+St
  $$('.pane.on [data-n]').forEach(e=>{const n=+e.dataset.n;let i=0;e.textContent=0;const t=setInterval(()=>{e.textContent=++i;if(i>=n)clearInterval(t)},70)});$('#alive').textContent=CH.filter(c=>c.st!=='Martwa').length}
 
 /* ===== odtwarzacz: faliste wstążki ===== */
-(function(){const a=$('#au'),pb=$('#pb'),pi=$('#pi'),c=$('#eq'),x=c.getContext('2d');let on=0,amp=.1;const cols=['#c1272d','#2f6bb8','#1f7a52','#d3a64a','#7a4390'];
+(function(){const a=$('#au'),pb=$('#pb'),pi=$('#pi'),c=$('#eq'),x=c.getContext('2d'),key='legendsOfBaroviaTheme';let on=0,amp=.1;const cols=['#c1272d','#2f6bb8','#1f7a52','#d3a64a','#7a4390'];
+ const save=()=>{try{localStorage.setItem(key,JSON.stringify({volume:a.volume,time:a.currentTime||0}))}catch{}};
+ try{const state=JSON.parse(localStorage.getItem(key)||'{}');a.volume=Math.max(0,Math.min(1,Number(state.volume??.5)));const restore=()=>{if(Number(state.time)>0)a.currentTime=Math.min(Number(state.time),a.duration||Number(state.time))};if(a.readyState>=1)restore();else a.addEventListener('loadedmetadata',restore,{once:true})}catch{}
+ ['pause','volumechange','timeupdate','loadedmetadata'].forEach(type=>a.addEventListener(type,save));addEventListener('pagehide',save);
  pb.onclick=()=>{if(a.paused){a.play().then(()=>{on=1;pi.innerHTML='<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>'}).catch(()=>{})}else{a.pause();on=0;pi.innerHTML='<path d="M7 4v16l13-8z"/>'}};
  (function f(t){amp+=((on?1:.12)-amp)*.05;x.clearRect(0,0,c.width,c.height);cols.forEach((col,k)=>{x.beginPath();x.strokeStyle=col;x.lineWidth=5;x.globalAlpha=.85;x.lineCap='round';for(let i=0;i<=100;i++){const px=i*c.width/100,y=c.height/2+Math.sin(t/(500+k*90)+i*.09+k)*amp*(10+k*3)*Math.sin(i/100*Math.PI)+Math.sin(t/230+i*.3+k*2)*amp*5;i?x.lineTo(px,y):x.moveTo(px,y)}x.stroke()});requestAnimationFrame(f)})(0)})();
 
 /* ===== paralaksa ilustracji ===== */
 (function(){addEventListener('pointermove',e=>{const a=$('#art');if(a){a.style.setProperty('--px',((e.clientX/innerWidth-.5)*-16)+'px');a.style.setProperty('--py',((e.clientY/innerHeight-.5)*-10)+'px')}})})();
 
+/* Vengrath site-wide pointer — retained from the existing campaign shell. */
+(function(){const fine=matchMedia("(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)");if(!fine.matches||document.querySelector(".vengrath-cursor"))return;const cursor=document.createElement("span");cursor.className="vengrath-cursor";cursor.setAttribute("aria-hidden","true");document.body.appendChild(cursor);let frame=0,x=-100,y=-100;document.addEventListener("pointermove",e=>{if(e.pointerType==="touch")return;x=e.clientX;y=e.clientY;if(frame)return;frame=requestAnimationFrame(()=>{cursor.style.transform=`translate3d(${x}px,${y}px,0) translate(-50%,-50%)`;cursor.classList.add("is-visible");frame=0})},{passive:true});document.addEventListener("pointerover",e=>{const target=e.target instanceof Element?e.target:null;cursor.classList.toggle("is-hovering",Boolean(target?.closest("a,button,[role='button'],input,textarea,select,summary,label,.cell,.map-pin")))});document.addEventListener("pointerdown",e=>{if(e.pointerType!=="touch")cursor.classList.add("is-pressed")});document.addEventListener("pointerup",()=>cursor.classList.remove("is-pressed"));document.addEventListener("pointercancel",()=>cursor.classList.remove("is-pressed"));document.addEventListener("pointerleave",()=>cursor.classList.remove("is-visible"));document.addEventListener("pointerenter",()=>cursor.classList.add("is-visible"))})();
 go(location.hash.slice(1)||'intro',false,true);
 </script>
 </body>
