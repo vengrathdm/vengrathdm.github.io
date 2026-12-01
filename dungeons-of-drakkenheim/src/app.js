@@ -83,7 +83,7 @@ initEmbeddedWorkspaces();
 initNavigation();
 initCampaignAudio();
 
-fetch('./chronicle.json')
+fetch('../chronicle.json')
   .then(function(response){
     if(!response.ok) throw new Error('Chronicle unavailable');
     return response.json();
