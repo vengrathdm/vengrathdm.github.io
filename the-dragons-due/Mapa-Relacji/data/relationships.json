@@ -1,0 +1,875 @@
+{
+  "schemaVersion": 1,
+  "metadata": {
+    "id": "dragons-due-relationships",
+    "name": "The Dragon's Due — Mapa relacji",
+    "updatedAt": "2026-11-23",
+    "layoutModes": {
+      "complete": "force",
+      "family": "hierarchy",
+      "organization": "hierarchy",
+      "political": "force",
+      "characters": "force"
+    },
+    "entityTypes": [],
+    "relationshipTypes": [
+      {
+        "name": "Sojusznik",
+        "description": "Współpraca lub wzajemne wsparcie.",
+        "color": "#83a98a",
+        "lineStyle": "solid",
+        "direction": "mutual"
+      },
+      {
+        "name": "Służy",
+        "description": "Podległość lub służba wobec osoby albo instytucji.",
+        "color": "#d8bb63",
+        "lineStyle": "solid",
+        "direction": "towards"
+      },
+      {
+        "name": "Wrogość",
+        "description": "Otwarty konflikt lub wrogość.",
+        "color": "#c65c58",
+        "lineStyle": "dashed",
+        "direction": "mutual"
+      },
+      {
+        "name": "Kontroluje",
+        "description": "Sprawowanie kontroli nad osobą, miejscem lub organizacją.",
+        "color": "#9a8ac7",
+        "lineStyle": "solid",
+        "direction": "towards"
+      },
+      {
+        "name": "Należy do",
+        "description": "Członkostwo w organizacji lub stronnictwie.",
+        "color": "#d8bb63",
+        "lineStyle": "solid",
+        "direction": "towards"
+      },
+      {
+        "name": "Znajduje się w",
+        "description": "",
+        "color": "#8c9caa",
+        "lineStyle": "dotted",
+        "direction": "towards"
+      },
+      {
+        "name": "Rodzina",
+        "description": "Więź rodzinna.",
+        "color": "#d8bb63",
+        "lineStyle": "solid",
+        "direction": "mutual"
+      },
+      {
+        "name": "Poszukuje",
+        "description": "Poszukiwanie osoby, miejsca lub przedmiotu.",
+        "color": "#9a8ac7",
+        "lineStyle": "dotted",
+        "direction": "towards"
+      },
+      {
+        "name": "Odpowiada za",
+        "description": "Formalna odpowiedzialność lub jurysdykcja.",
+        "color": "#68468f",
+        "lineStyle": "solid",
+        "direction": "towards"
+      },
+      {
+        "name": "Rodzeństwo",
+        "description": "",
+        "color": "#d8bb63",
+        "lineStyle": "solid",
+        "direction": "none"
+      },
+      {
+        "name": "Właściciel",
+        "description": "",
+        "color": "#d8bb63",
+        "lineStyle": "solid",
+        "direction": "none"
+      },
+      {
+        "name": "Mieszka w",
+        "description": "",
+        "color": "#d8bb63",
+        "lineStyle": "solid",
+        "direction": "towards"
+      },
+      {
+        "name": "Zaatakowali",
+        "description": "",
+        "color": "#d8bb63",
+        "lineStyle": "solid",
+        "direction": "towards"
+      },
+      {
+        "name": "Jest szefem",
+        "description": "",
+        "color": "#d8bb63",
+        "lineStyle": "solid",
+        "direction": "towards"
+      },
+      {
+        "name": "Biorą zboże",
+        "description": "",
+        "color": "#d8bb63",
+        "lineStyle": "solid",
+        "direction": "from"
+      },
+      {
+        "name": "Dostarcza rozkazy i pieniądze",
+        "description": "",
+        "color": "#d8bb63",
+        "lineStyle": "solid",
+        "direction": "towards"
+      },
+      {
+        "name": "Dokonuje kontroli zboża",
+        "description": "",
+        "color": "#d8bb63",
+        "lineStyle": "solid",
+        "direction": "towards"
+      },
+      {
+        "name": "Była w spichlerzu",
+        "description": "",
+        "color": "#d8bb63",
+        "lineStyle": "solid",
+        "direction": "towards"
+      },
+      {
+        "name": "Przebywają w",
+        "description": "",
+        "color": "#d8bb63",
+        "lineStyle": "solid",
+        "direction": "towards"
+      },
+      {
+        "name": "Martwi się o",
+        "description": "",
+        "color": "#d8bb63",
+        "lineStyle": "solid",
+        "direction": "towards"
+      }
+    ],
+    "savedViews": []
+  },
+  "entities": [
+    {
+      "id": "entity-mwtlqnjc-je6o96",
+      "type": "Person",
+      "name": "Tessaly Harnwick",
+      "imageUrl": "https://vengrathdm.github.io/the-dragons-due/Mapa-Relacji/data/res/Tessaly%20Harnwick.webp",
+      "color": "#68468f",
+      "borderColor": "#d8bb63",
+      "lineStyle": "solid",
+      "notes": "",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 1402.4898585107644,
+          "y": 538.9673920426961
+        }
+      },
+      "position": {
+        "x": 1185,
+        "y": 753
+      }
+    },
+    {
+      "id": "entity-mwtlwt56-3hwaq0",
+      "type": "Person",
+      "name": "Corwin Harnwick",
+      "imageUrl": "https://vengrathdm.github.io/the-dragons-due/Mapa-Relacji/data/res/Corwin%20Harnwick.webp",
+      "color": "#68468f",
+      "borderColor": "#d8bb63",
+      "lineStyle": "solid",
+      "notes": "",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 1092.897003273563,
+          "y": 510.86305390954885
+        }
+      },
+      "position": {
+        "x": 962.8127596781273,
+        "y": 692.1839507433118
+      }
+    },
+    {
+      "id": "entity-mwtlx84m-wioc76",
+      "type": "Person",
+      "name": "Joryn Hael",
+      "imageUrl": "https://vengrathdm.github.io/the-dragons-due/Mapa-Relacji/data/res/Captain%20Joryn%20Hael.webp",
+      "color": "#68468f",
+      "borderColor": "#d8bb63",
+      "lineStyle": "solid",
+      "notes": "",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 839.4800824383976,
+          "y": 764.8286927757233
+        }
+      },
+      "position": {
+        "x": 912.0018655121564,
+        "y": 871.552528943667
+      }
+    },
+    {
+      "id": "entity-mwtlxhhy-nqskov",
+      "type": "Location",
+      "name": "Eveningstar",
+      "imageUrl": "",
+      "color": "#3d514d",
+      "borderColor": "#d8bb63",
+      "lineStyle": "solid",
+      "notes": "",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 824.5450712884401,
+          "y": 499.88956300251107
+        }
+      },
+      "position": {
+        "x": 1257.8832535094284,
+        "y": 917.4659875273757
+      }
+    },
+    {
+      "id": "entity-mwtlxqxz-zjehm9",
+      "type": "Location",
+      "name": "Arabel",
+      "imageUrl": "",
+      "color": "#3d514d",
+      "borderColor": "#d8bb63",
+      "lineStyle": "solid",
+      "notes": "",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 1671.2052692032687,
+          "y": 461.56128314919266
+        }
+      },
+      "position": {
+        "x": 1328.8960694522311,
+        "y": 740.5461271181516
+      }
+    },
+    {
+      "id": "entity-mwtly3k1-5hcaod",
+      "type": "Institution",
+      "name": "Firma Przewozowa Harnwick",
+      "imageUrl": "",
+      "color": "#453452",
+      "borderColor": "#d8bb63",
+      "lineStyle": "solid",
+      "notes": "",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 1669.366129443301,
+          "y": 729.9472637679535
+        }
+      },
+      "position": {
+        "x": 1234.0082550459,
+        "y": 594.8474185458495
+      }
+    },
+    {
+      "id": "entity-mwtlzejf-gp113o",
+      "type": "Institution",
+      "name": "Purpurowe Smoki",
+      "imageUrl": "",
+      "color": "#453452",
+      "borderColor": "#d8bb63",
+      "lineStyle": "solid",
+      "notes": "",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 923.1760568112084,
+          "y": 1033.1250979410381
+        }
+      },
+      "position": {
+        "x": 1036.8864728598433,
+        "y": 1027.0461086804933
+      }
+    },
+    {
+      "id": "entity-mwtm0mci-5fh25r",
+      "type": "Faction",
+      "name": "Bandyci z Królewskiego Lasu",
+      "imageUrl": "",
+      "color": "#453452",
+      "borderColor": "#d8bb63",
+      "lineStyle": "solid",
+      "notes": "",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 279.04080147892853,
+          "y": 383.4453764389854
+        }
+      },
+      "position": {
+        "x": 1428.069139993041,
+        "y": 746.0557421481966
+      }
+    },
+    {
+      "id": "entity-mwtm1az1-fqq1eo",
+      "type": "Person",
+      "name": "Orsun Dathe",
+      "imageUrl": "https://vengrathdm.github.io/the-dragons-due/Mapa-Relacji/data/res/Orsun%20Dathe.webp",
+      "color": "#68468f",
+      "borderColor": "#d8bb63",
+      "lineStyle": "solid",
+      "notes": "",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 197.64827147822058,
+          "y": 117.47093503667321
+        }
+      },
+      "position": {
+        "x": 1383.992219752681,
+        "y": 705.651898594533
+      }
+    },
+    {
+      "id": "entity-mwtm2101-eea9r0",
+      "type": "Faction",
+      "name": "Bandyci z Lasu Hullack",
+      "imageUrl": "",
+      "color": "#453452",
+      "borderColor": "#d8bb63",
+      "lineStyle": "solid",
+      "notes": "",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 11.458793759283594,
+          "y": 456.7653320544254
+        }
+      },
+      "position": {
+        "x": 1636.2101522391865,
+        "y": 823.8025320166098
+      }
+    },
+    {
+      "id": "entity-mwtm38b7-5mfzvp",
+      "type": "Person",
+      "name": "Orlic Dane",
+      "imageUrl": "https://vengrathdm.github.io/the-dragons-due/Mapa-Relacji/data/res/Orlic%20Dane.webp",
+      "color": "#68468f",
+      "borderColor": "#d8bb63",
+      "lineStyle": "solid",
+      "notes": "",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": -162.9332940172219,
+          "y": 648.0918885322835
+        }
+      },
+      "position": {
+        "x": 1655.799894568236,
+        "y": 627.9051087261195
+      }
+    },
+    {
+      "id": "entity-mwtm4ijm-dhpb8s",
+      "type": "Person",
+      "name": "Kobieta w czerwonym płaszczu",
+      "imageUrl": "https://vengrathdm.github.io/the-dragons-due/Mapa-Relacji/data/res/Sabra%20Quill.webp",
+      "color": "#68468f",
+      "borderColor": "#d8bb63",
+      "lineStyle": "solid",
+      "notes": "",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 277.9732589338444,
+          "y": 652.3555218430075
+        }
+      },
+      "position": {
+        "x": 1608.6620770889617,
+        "y": 1007.4563663514448
+      }
+    },
+    {
+      "id": "entity-mwtm64jw-uhsq1y",
+      "type": "Person",
+      "name": "Tavi",
+      "imageUrl": "https://vengrathdm.github.io/the-dragons-due/Mapa-Relacji/data/res/Tavi%20Greenmantle.webp",
+      "color": "#68468f",
+      "borderColor": "#d8bb63",
+      "lineStyle": "solid",
+      "notes": "",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 823.1225718760197,
+          "y": 232.12135749603502
+        }
+      },
+      "position": {
+        "x": 1353.3948545047838,
+        "y": 1276.9702632389044
+      }
+    },
+    {
+      "id": "entity-mwtm6nit-4guiex",
+      "type": "Person",
+      "name": "Pell Ostrander",
+      "imageUrl": "https://vengrathdm.github.io/the-dragons-due/Mapa-Relacji/data/res/Pell%20Ostrander.webp",
+      "color": "#68468f",
+      "borderColor": "#d8bb63",
+      "lineStyle": "solid",
+      "notes": "",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 558.7110879994481,
+          "y": 460.4188682279557
+        }
+      },
+      "position": {
+        "x": 1434.3438085829123,
+        "y": 1352.2977621727186
+      }
+    },
+    {
+      "id": "entity-mwtm8bpl-67myqx",
+      "type": "Person",
+      "name": "Hessa Bram",
+      "imageUrl": "https://vengrathdm.github.io/the-dragons-due/Mapa-Relacji/data/res/Mother%20Hessa%20Bram.webp",
+      "color": "#68468f",
+      "borderColor": "#d8bb63",
+      "lineStyle": "solid",
+      "notes": "",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 547.539351148631,
+          "y": 34.677479927458535
+        }
+      },
+      "position": {
+        "x": 1563.224957339271,
+        "y": 1212.5294256439995
+      }
+    },
+    {
+      "id": "entity-mwtmapcs-nm3kgs",
+      "type": "Location",
+      "name": "Wieża Thornwick",
+      "imageUrl": "",
+      "color": "#3d514d",
+      "borderColor": "#d8bb63",
+      "lineStyle": "solid",
+      "notes": "",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": -254.39578459038705,
+          "y": 281.2037937161514
+        }
+      },
+      "position": {
+        "x": 1847.3083980851607,
+        "y": 828.1584329006356
+      }
+    },
+    {
+      "id": "entity-mwtmbwde-8hde6w",
+      "type": "Object",
+      "name": "Magiczny Miecz",
+      "imageUrl": "",
+      "color": "#8f7040",
+      "borderColor": "#d8bb63",
+      "lineStyle": "solid",
+      "notes": "",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": -520.9587483478177,
+          "y": 99.47822106232161
+        }
+      },
+      "position": {
+        "x": 1048.7057625474706,
+        "y": -224.86450297429008
+      }
+    },
+    {
+      "id": "entity-mwtmcvyc-469m7i",
+      "type": "Faction",
+      "name": "Bandyci z Młyna przy Arabel",
+      "imageUrl": "",
+      "color": "#453452",
+      "borderColor": "#d8bb63",
+      "lineStyle": "solid",
+      "notes": "",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 544.8457245391454,
+          "y": 727.634277841262
+        }
+      },
+      "position": {
+        "x": 445.1198367103253,
+        "y": 90.91960907663751
+      }
+    },
+    {
+      "id": "entity-mwto0cgx-lmv1f9",
+      "type": "Location",
+      "name": "Dziki sad w Lesie Królewskim",
+      "imageUrl": "",
+      "color": "#3d514d",
+      "borderColor": "#d8bb63",
+      "lineStyle": "solid",
+      "notes": "",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 863.8957576184965,
+          "y": -30.910384998543066
+        }
+      },
+      "position": {
+        "x": -293.9209954393748,
+        "y": 993.9045250366219
+      }
+    },
+    {
+      "id": "entity-mx3wfjy4-81u8rv",
+      "type": "Object",
+      "name": "Łuk Bliźniaczej Strzały",
+      "imageUrl": "",
+      "color": "#8f7040",
+      "borderColor": "#d8bb63",
+      "lineStyle": "solid",
+      "notes": "",
+      "fields": {},
+      "customFields": [],
+      "position": {
+        "x": 187.25540098451674,
+        "y": 431.38879630059137
+      },
+      "positions": {
+        "complete": {
+          "x": 1089.6255751985846,
+          "y": 235.47615777870274
+        }
+      }
+    },
+    {
+      "id": "entity-mx3wgbcb-4l903d",
+      "type": "Person",
+      "name": "Zielona Wiedźma z Królewskiej Puszczy",
+      "imageUrl": "",
+      "color": "#68468f",
+      "borderColor": "#d8bb63",
+      "lineStyle": "solid",
+      "notes": "",
+      "fields": {},
+      "customFields": [],
+      "position": {
+        "x": 215.54873027612294,
+        "y": 895.0690254734222
+      },
+      "positions": {
+        "complete": {
+          "x": 1028.6379567382892,
+          "y": -299.4141577347417
+        }
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rel-mwtlx0nm-88wc5b",
+      "source": "entity-mwtlwt56-3hwaq0",
+      "target": "entity-mwtlqnjc-je6o96",
+      "type": "Rodzeństwo",
+      "note": "",
+      "color": "#d8bb63",
+      "lineStyle": "solid",
+      "direction": "none"
+    },
+    {
+      "id": "rel-mwtlyfz4-trn8n7",
+      "source": "entity-mwtlqnjc-je6o96",
+      "target": "entity-mwtly3k1-5hcaod",
+      "type": "Właściciel",
+      "note": "",
+      "color": "#d8bb63",
+      "lineStyle": "solid",
+      "direction": "none"
+    },
+    {
+      "id": "rel-mwtlytgn-byuflv",
+      "source": "entity-mwtly3k1-5hcaod",
+      "target": "entity-mwtlxqxz-zjehm9",
+      "type": "Znajduje się w",
+      "note": "",
+      "color": "#8c9caa",
+      "lineStyle": "dotted",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-mwtlzlmu-r0k5v4",
+      "source": "entity-mwtlx84m-wioc76",
+      "target": "entity-mwtlzejf-gp113o",
+      "type": "Należy do",
+      "note": "",
+      "color": "#d8bb63",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-mwtlzvu6-fcuti4",
+      "source": "entity-mwtlx84m-wioc76",
+      "target": "entity-mwtlxhhy-nqskov",
+      "type": "Mieszka w",
+      "note": "",
+      "color": "#d8bb63",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-mwtm04tq-gusfza",
+      "source": "entity-mwtlqnjc-je6o96",
+      "target": "entity-mwtlxqxz-zjehm9",
+      "type": "Mieszka w",
+      "note": "",
+      "color": "#d8bb63",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-mwtm0vyx-nlld69",
+      "source": "entity-mwtm0mci-5fh25r",
+      "target": "entity-mwtlxhhy-nqskov",
+      "type": "Zaatakowali",
+      "note": "",
+      "color": "#d8bb63",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-mwtm1mo1-wsnrzu",
+      "source": "entity-mwtm1az1-fqq1eo",
+      "target": "entity-mwtm0mci-5fh25r",
+      "type": "Jest szefem",
+      "note": "",
+      "color": "#d8bb63",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-mwtm2emp-bxyu98",
+      "source": "entity-mwtm2101-eea9r0",
+      "target": "entity-mwtm0mci-5fh25r",
+      "type": "Biorą zboże",
+      "note": "",
+      "color": "#d8bb63",
+      "lineStyle": "solid",
+      "direction": "from"
+    },
+    {
+      "id": "rel-mwtm3m14-6ee3qo",
+      "source": "entity-mwtm38b7-5mfzvp",
+      "target": "entity-mwtm2101-eea9r0",
+      "type": "Jest szefem",
+      "note": "",
+      "color": "#d8bb63",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-mwtm4tfa-50arj3",
+      "source": "entity-mwtm4ijm-dhpb8s",
+      "target": "entity-mwtm0mci-5fh25r",
+      "type": "Dostarcza rozkazy i pieniądze",
+      "note": "",
+      "color": "#d8bb63",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-mwtm558l-cm845q",
+      "source": "entity-mwtm4ijm-dhpb8s",
+      "target": "entity-mwtm2101-eea9r0",
+      "type": "Dostarcza rozkazy i pieniądze",
+      "note": "",
+      "color": "#d8bb63",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-mwtm5owq-5rwem5",
+      "source": "entity-mwtlwt56-3hwaq0",
+      "target": "entity-mwtlxhhy-nqskov",
+      "type": "Dokonuje kontroli zboża",
+      "note": "",
+      "color": "#d8bb63",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-mwtm69zi-5g6uc2",
+      "source": "entity-mwtm64jw-uhsq1y",
+      "target": "entity-mwtlxhhy-nqskov",
+      "type": "Mieszka w",
+      "note": "",
+      "color": "#d8bb63",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-mwtm6tul-ansknr",
+      "source": "entity-mwtm6nit-4guiex",
+      "target": "entity-mwtlxhhy-nqskov",
+      "type": "Mieszka w",
+      "note": "",
+      "color": "#d8bb63",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-mwtm8h7s-9a805x",
+      "source": "entity-mwtm8bpl-67myqx",
+      "target": "entity-mwtlxhhy-nqskov",
+      "type": "Mieszka w",
+      "note": "",
+      "color": "#d8bb63",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-mwtm8wi0-1w4q4m",
+      "source": "entity-mwtm8bpl-67myqx",
+      "target": "entity-mwtlxhhy-nqskov",
+      "type": "Była w spichlerzu",
+      "note": "",
+      "color": "#d8bb63",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-mwtmb29j-cwti1v",
+      "source": "entity-mwtm2101-eea9r0",
+      "target": "entity-mwtmapcs-nm3kgs",
+      "type": "Przebywają w",
+      "note": "",
+      "color": "#d8bb63",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-mwtmc4sc-ckud8n",
+      "source": "entity-mwtmbwde-8hde6w",
+      "target": "entity-mwtmapcs-nm3kgs",
+      "type": "Znajduje się w",
+      "note": "",
+      "color": "#8c9caa",
+      "lineStyle": "dotted",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-mwtmd1iy-rsqt9k",
+      "source": "entity-mwtm4ijm-dhpb8s",
+      "target": "entity-mwtmcvyc-469m7i",
+      "type": "Dostarcza rozkazy i pieniądze",
+      "note": "",
+      "color": "#d8bb63",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-mwtmdbpx-1ozun4",
+      "source": "entity-mwtmcvyc-469m7i",
+      "target": "entity-mwtm6nit-4guiex",
+      "type": "Zaatakowali",
+      "note": "",
+      "color": "#d8bb63",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-mwtmdhau-6ovzqy",
+      "source": "entity-mwtmcvyc-469m7i",
+      "target": "entity-mwtlwt56-3hwaq0",
+      "type": "Zaatakowali",
+      "note": "",
+      "color": "#d8bb63",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-mwto0qwg-gx4dxu",
+      "source": "entity-mwtm64jw-uhsq1y",
+      "target": "entity-mwto0cgx-lmv1f9",
+      "type": "Martwi się o",
+      "note": "",
+      "color": "#d8bb63",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-mx3wgjsb-lwh650",
+      "source": "entity-mx3wgbcb-4l903d",
+      "target": "entity-mwto0cgx-lmv1f9",
+      "type": "Znajduje się w",
+      "note": "",
+      "color": "#8c9caa",
+      "lineStyle": "dotted",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-mx3wgth7-h0agxa",
+      "source": "entity-mx3wfjy4-81u8rv",
+      "target": "entity-mwtm64jw-uhsq1y",
+      "type": "Należy do",
+      "note": "",
+      "color": "#d8bb63",
+      "lineStyle": "solid",
+      "direction": "towards"
+    }
+  ]
+}

@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'Tools/playlist-transcriber-desktop/**'
+      - 'desktop-tools/playlist-transcriber-desktop/**'
       - '.github/workflows/playlist-transcriber-desktop.yml'
 
 concurrency:
@@ -19,8 +19,8 @@ jobs:
       - name: Download Python 3.11 installer
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force -Path Tools/playlist-transcriber-desktop/payload | Out-Null
-          Invoke-WebRequest -Uri "https://www.python.org/ftp/python/3.11.9/python-3.11.9-amd64.exe" -OutFile "Tools/playlist-transcriber-desktop/payload/python-installer.exe"
+          New-Item -ItemType Directory -Force -Path desktop-tools/playlist-transcriber-desktop/payload | Out-Null
+          Invoke-WebRequest -Uri "https://www.python.org/ftp/python/3.11.9/python-3.11.9-amd64.exe" -OutFile "desktop-tools/playlist-transcriber-desktop/payload/python-installer.exe"
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -28,7 +28,7 @@ jobs:
       - name: Check Python syntax
         shell: pwsh
         run: |
-          python -m py_compile Tools/playlist-transcriber-desktop/desktop.py Tools/playlist-transcriber-desktop/engine.py
+          python -m py_compile desktop-tools/playlist-transcriber-desktop/desktop.py desktop-tools/playlist-transcriber-desktop/engine.py
           if ($LASTEXITCODE -ne 0) { throw "Python syntax check failed." }
       - name: Check PowerShell installer syntax
         shell: pwsh
@@ -36,7 +36,7 @@ jobs:
           $tokens = $null
           $parseErrors = $null
           [System.Management.Automation.Language.Parser]::ParseFile(
-            (Join-Path $PWD "Tools/playlist-transcriber-desktop/install-deps.ps1"),
+            (Join-Path $PWD "desktop-tools/playlist-transcriber-desktop/install-deps.ps1"),
             [ref]$tokens,
             [ref]$parseErrors
           ) | Out-Null
@@ -48,7 +48,7 @@ jobs:
         run: choco install innosetup --yes --no-progress
       - name: Build installer
         shell: pwsh
-        working-directory: Tools/playlist-transcriber-desktop
+        working-directory: desktop-tools/playlist-transcriber-desktop
         run: |
           New-Item -ItemType Directory -Force -Path output | Out-Null
           & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer.iss
@@ -57,6 +57,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Vengrath-Transkrybent-Desktop-Setup
-          path: Tools/playlist-transcriber-desktop/output/*.exe
+          path: desktop-tools/playlist-transcriber-desktop/output/*.exe
           if-no-files-found: error
           retention-days: 30

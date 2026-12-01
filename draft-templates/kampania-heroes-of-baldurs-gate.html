@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1016">
+<title>Bohaterowie Wrót Baldura — Dossier</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,400;1,9..144,700&family=Special+Elite&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0d1016;--navy:#141b27;--steel:#27324a;--paper:#e9dfc6;--paper2:#d3c6a2;--ember:#f0762a;--fist:#d13a2a;--gold:#d4aa5a;--tide:#5aa7b8;--hd:'Fraunces',Georgia,serif;--tw:'Special Elite','Courier New',monospace;--bd:'Spectral',Georgia,serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:#e4dcc8;font:400 1.25rem/1.65 var(--bd);overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;z-index:95;pointer-events:none;opacity:.2;mix-blend-mode:multiply;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .1 0 0 0 0 .12 0 0 0 1.2 -.15'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+#em{position:fixed;inset:0;z-index:70;pointer-events:none}
+/* street-sign nav */
+#nv{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:100;display:flex;gap:8px}
+#nv a{position:relative;display:flex;flex-direction:column;align-items:center;min-width:104px;padding:.3rem 1rem .35rem;text-decoration:none;color:#f4f0e2;background:#1d3a6a;border-radius:4px;box-shadow:inset 0 0 0 2px #1d3a6a,inset 0 0 0 3px #f4f0e2cc,0 8px 14px #000a;transition:.35s}
+#nv a small{font:500 .55rem var(--tw);letter-spacing:.3em;opacity:.7;text-transform:uppercase}
+#nv a b{font:700 .95rem var(--hd);letter-spacing:.06em}
+#nv a:hover{transform:translateY(4px)}#nv a.on{background:var(--fist);box-shadow:inset 0 0 0 2px var(--fist),inset 0 0 0 3px #fff9,0 8px 14px #000a,0 0 22px #d13a2a88;transform:translateY(6px)}
+section{position:relative;padding:17vh clamp(24px,8vw,130px) 15vh}
+.hd{max-width:1250px;margin:0 auto 4.2rem}
+.hd .no{font:400 .9rem var(--tw);letter-spacing:.4em;color:var(--ember);text-transform:uppercase}
+.hd h2{font:900 clamp(3rem,8vw,6.4rem)/1 var(--hd);letter-spacing:-.01em;color:#f3ecd8;text-shadow:0 3px 0 #000}
+.hd h2 em{font-style:italic;font-weight:400;background:linear-gradient(100deg,#ffbf7a,var(--ember) 50%,var(--fist));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hd .sub{max-width:52ch;margin-top:.6rem;font:italic 400 1.2rem var(--bd);color:#9aa3b4}
+.rv{opacity:0;transform:translateY(34px);transition:1.1s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+/* hero */
+.hero{position:relative;height:100vh;min-height:740px;overflow:hidden;background:#0a0d13}
+.hero .im{position:absolute;inset:-4%;background:#101826 url("/core/graphics/voronoi/heroes-of-baldurs-gate.webp") center 30%/cover no-repeat;filter:saturate(.95) contrast(1.06) brightness(.82);transition:transform .2s ease-out;will-change:transform}
+.hero .tn{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,transparent 25%,#0a0d13aa 100%),linear-gradient(#0d1a3055,#0a0d1355 40%,#0a0d13f0 92%);mix-blend-mode:normal}
+.hero .gl{position:absolute;inset:0;background:radial-gradient(circle at 50% 100%,#f0762a50,transparent 55%);mix-blend-mode:screen}
+.hero svg.sk{position:absolute;left:0;right:0;bottom:0;width:100%;height:46%;display:block}
+.hero svg.sk .wn{animation:fk 3.4s ease-in-out infinite}
+@keyframes fk{0%,100%{opacity:.95}45%{opacity:.5}70%{opacity:1}}
+.hero .fr{position:absolute;inset:22px;border:1px solid #d4aa5a77;pointer-events:none;z-index:3}
+.hero .fr i{position:absolute;width:40px;height:40px;border:2px solid var(--gold)}.fr i:nth-child(1){top:-2px;left:-2px;border-right:0;border-bottom:0}.fr i:nth-child(2){top:-2px;right:-2px;border-left:0;border-bottom:0}.fr i:nth-child(3){bottom:-2px;left:-2px;border-right:0;border-top:0}.fr i:nth-child(4){bottom:-2px;right:-2px;border-left:0;border-top:0}
+.ht{position:absolute;left:0;right:0;bottom:14vh;z-index:4;text-align:center;padding:0 7vw}
+.ht .ey{font:400 .95rem var(--tw);letter-spacing:.5em;color:var(--ember);text-transform:uppercase;text-shadow:0 2px 10px #000}
+.ht h1{font:900 clamp(3rem,10vw,8.6rem)/.95 var(--hd);letter-spacing:-.015em;color:#f6eedb;text-shadow:0 4px 0 #000,0 0 60px #000}
+.ht h1 em{display:block;font-style:italic;font-weight:700;background:linear-gradient(100deg,#ffd29a,var(--ember) 45%,var(--fist));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #000) drop-shadow(0 0 30px #f0762a66)}
+.ht p{max-width:50ch;margin:1rem auto 0;font:italic 400 clamp(1.1rem,2.2vw,1.45rem) var(--bd);color:#d8d2c0;text-shadow:0 2px 10px #000}
+.btn{display:inline-block;margin-top:1.6rem;padding:.8rem 2.6rem;font:400 .85rem var(--tw);letter-spacing:.34em;text-transform:uppercase;text-decoration:none;color:#fff;background:var(--fist);border:2px solid #ffffff55;box-shadow:0 0 0 4px #0d1016,0 10px 26px #000a;transition:.35s}
+.btn:hover{background:var(--ember);letter-spacing:.44em;box-shadow:0 0 0 4px #0d1016,0 10px 34px #f0762a88}
+/* campaign */
+#kampania{background:linear-gradient(#0a0d13,#101622)}
+.cm{display:grid;grid-template-columns:1.25fr 1fr;gap:5vw;max-width:1250px;margin:auto}
+.cm p.dc::first-letter{float:left;font:900 5.6rem/.8 var(--hd);color:var(--ember);padding:.4rem .8rem 0 0}
+.cm blockquote{margin-top:1.6rem;padding-left:1.4rem;border-left:4px solid var(--fist);font:italic 400 1.4rem/1.4 var(--bd);color:#f0e6cc}
+.dst{display:grid;gap:1rem;align-content:start}
+.sg{position:relative;padding:1rem 1.4rem 1rem 5.6rem;background:#1d3a6a;border-radius:6px;color:#f4f0e2;box-shadow:inset 0 0 0 2px #1d3a6a,inset 0 0 0 4px #f4f0e2cc,0 14px 24px #000a;transition:.4s}
+.sg:hover{transform:translateX(10px) rotate(-.6deg)}
+.sg i{position:absolute;left:1rem;top:50%;transform:translateY(-50%);width:3.2rem;height:3.2rem;border-radius:50%;background:#f4f0e2;color:#1d3a6a;display:grid;place-items:center;font:900 1.3rem var(--hd)}
+.sg b{display:block;font:700 1.2rem var(--hd);letter-spacing:.04em}.sg small{font:400 .95rem/1.3 var(--bd);opacity:.85;display:block}
+.fts{display:flex;gap:2.4rem;flex-wrap:wrap;margin-top:2.4rem}.fts div{font:400 .75rem var(--tw);letter-spacing:.3em;text-transform:uppercase;color:#7e889c}.fts b{display:block;font:900 2.8rem/1.1 var(--hd);color:#f0e6cc;letter-spacing:0}
+/* board */
+#postaci{background:radial-gradient(ellipse at 50% 0,#27324a55,transparent 60%),repeating-linear-gradient(90deg,#ffffff05 0 2px,transparent 2px 86px),linear-gradient(#101622,#161d2b)}
+.board{position:relative;max-width:1250px;margin:auto;padding-top:150px}
+.seal{position:absolute;left:50%;top:0;transform:translateX(-50%);width:150px;height:150px;z-index:4;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e8564a,#a3241a 60%,#5e0f0a);box-shadow:inset 0 0 0 5px #ffffff14,inset 0 0 0 9px #0004,0 16px 30px #000b,0 0 40px #d13a2a55;text-align:center;font:900 .72rem/1.2 var(--tw);letter-spacing:.2em;color:#ffd7c8;text-transform:uppercase;animation:bob 6s ease-in-out infinite}
+.seal b{display:block;font:900 2.3rem/1 var(--hd);letter-spacing:0;color:#fff2e8;text-shadow:0 2px 0 #5e0f0a}
+@keyframes bob{50%{transform:translateX(-50%) translateY(-6px)}}
+#thr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:visible}
+#thr path{fill:none;stroke:var(--fist);stroke-width:2.4;stroke-linecap:round;filter:drop-shadow(0 4px 3px #000a);stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s cubic-bezier(.3,.7,.2,1),stroke .3s,stroke-width .3s,opacity .3s}
+#thr.dr path{stroke-dashoffset:0}
+#thr path.h{stroke:#ff9a5a;stroke-width:3.6;filter:drop-shadow(0 0 10px #f0762a)}#thr.hot path:not(.h){opacity:.28}
+.flt{display:flex;justify-content:center;gap:.6rem;flex-wrap:wrap;margin-bottom:2.2rem;position:relative;z-index:5}
+.flt button{background:#0008;border:1px solid #d4aa5a77;color:#bdb08a;padding:.35rem 1.4rem;font:400 .78rem var(--tw);letter-spacing:.24em;text-transform:uppercase;cursor:pointer;transition:.3s}
+.flt button.on,.flt button:hover{background:var(--fist);border-color:transparent;color:#fff}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:4.6rem 2.6rem;position:relative;z-index:2;padding-top:3rem}
+.cd{position:relative;cursor:pointer;transform:rotate(var(--r,0deg));transition:.45s cubic-bezier(.2,.8,.3,1),opacity .3s}
+.cd:nth-child(3n+1){--r:-1.6deg}.cd:nth-child(3n+2){--r:1.2deg;margin-top:1.6rem}.cd:nth-child(3n){--r:-.7deg}
+.gal.hot .cd:not(.hot){opacity:.5}
+.cd:hover,.cd.hot{transform:translateY(-10px) rotate(0)}
+.pn{position:absolute;top:-14px;left:50%;margin-left:-11px;width:22px;height:22px;border-radius:50%;z-index:6;background:radial-gradient(circle at 35% 30%,#ff8a7a,#a3241a 60%,#4a0a06);box-shadow:0 6px 8px #000a}
+.pp{background:linear-gradient(#ece2c8,#d8caa4);color:#241a0e;padding:1.5rem 1.4rem 1.2rem;box-shadow:inset 0 0 70px #7a5a2a55,0 20px 34px #000b;position:relative;clip-path:polygon(0 2%,6% 0,18% 1%,33% 0,52% 1%,70% 0,88% 1%,100% 0,99% 25%,100% 55%,98.6% 80%,100% 100%,82% 99%,60% 100%,40% 98.6%,20% 100%,0 99%,1% 70%,0 40%)}
+.pp::after{content:"";position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.04' numOctaves='4'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .3 0 0 0 0 .15 0 0 0 .9 -.4'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23p)'/%3E%3C/svg%3E");mix-blend-mode:multiply;opacity:.5}
+.cr{display:grid;place-items:center;height:150px;position:relative}
+.cr svg{height:100%;filter:drop-shadow(2px 4px 0 #0003)}.cr .gh{position:absolute;inset:0;display:grid;place-items:center;opacity:0;transition:.6s;filter:blur(2px)}.cd:hover .cr .gh{opacity:.45;transform:scale(1.25)}
+.pp h3{font:900 1.5rem/1.1 var(--hd);margin-top:.5rem}.pp .rl{font:400 .75rem var(--tw);letter-spacing:.2em;text-transform:uppercase;color:#8a2a1a}
+.pp p{font-size:1.02rem;line-height:1.4;margin-top:.5rem;color:#3a2c1a}
+.stamp{position:absolute;right:10px;bottom:46px;transform:rotate(-14deg);border:3px solid #b02a1a;color:#b02a1a;padding:.1rem .6rem;font:400 .85rem var(--tw);letter-spacing:.2em;text-transform:uppercase;opacity:.75;mix-blend-mode:multiply}
+dialog{margin:auto;width:min(96%,940px);background:none;border:0;padding:0;overflow:visible;color:#241a0e}
+dialog::backdrop{background:#05070bee;backdrop-filter:blur(6px)}
+.fl{display:grid;grid-template-columns:.75fr 1.25fr;position:relative;background:linear-gradient(#ece2c8,#d3c49c);box-shadow:inset 0 0 100px #7a5a2a66,0 0 0 8px #141b27,0 0 0 10px var(--gold),0 40px 100px #000;animation:op .55s cubic-bezier(.3,1.3,.5,1)}@keyframes op{from{transform:scale(.88) rotate(-2deg);opacity:0}}
+.fl .l{padding:2rem;background:radial-gradient(ellipse at 40% 30%,#27324a,#0d1016);display:grid;place-items:center}.fl .l svg{width:80%;filter:drop-shadow(0 0 30px var(--c))}
+.fl .r{padding:2.4rem 2.6rem 2rem}.fl small{font:400 .78rem var(--tw);letter-spacing:.3em;text-transform:uppercase;color:#8a2a1a}
+.fl h3{font:900 2.4rem/1.05 var(--hd);margin:.2rem 0}.fl .rl{font:italic 400 1.2rem var(--bd);color:#6a4a20}
+.fl p{font-size:1.14rem;line-height:1.5;margin:.8rem 0}.fl table{width:100%;border-collapse:collapse;margin:.5rem 0}
+.fl td{padding:.34rem 0;border-bottom:1px dotted #5a3a1a77;font-family:var(--tw);font-size:.95rem}.fl td:first-child{letter-spacing:.2em;text-transform:uppercase;color:#8a2a1a;font-size:.72rem;width:36%}
+.sec{cursor:pointer;position:relative;margin-top:.9rem;padding:.55rem .9rem;background:#14100a;color:transparent;font-style:italic;font-size:1.06rem;transition:.6s}.sec.sh{background:#f4e8bf;color:#4a1a0a;box-shadow:inset 0 0 0 1px #8a2a1a}
+.sec::before{content:"POUFNE · kliknij, aby odsłonić";position:absolute;inset:0;display:grid;place-items:center;font:400 .7rem var(--tw);letter-spacing:.3em;text-transform:uppercase;color:#d4aa5a}.sec.sh::before{display:none}
+.fl .x{position:absolute;top:-22px;right:-22px;width:46px;height:46px;border-radius:50%;border:2px solid var(--gold);background:var(--fist);color:#fff;font:1.5rem var(--bd);cursor:pointer;z-index:3;box-shadow:0 4px 12px #000a}
+/* zapis */
+#kronika{background:linear-gradient(#161d2b,#0f141d 60%,#0a0d13)}
+.log{max-width:1000px;margin:auto;position:relative;padding-left:60px}
+.log::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:3px;background:repeating-linear-gradient(#d4aa5a55 0 8px,transparent 8px 16px)}
+.log::after{content:"";position:absolute;left:17px;top:0;width:5px;height:var(--p,0%);background:linear-gradient(var(--ember),var(--fist));box-shadow:0 0 14px var(--ember)}
+.en{position:relative;margin-bottom:3.4rem;opacity:.35;transition:opacity .9s}.en.lit{opacity:1}
+.en .bl{position:absolute;left:-52px;top:20px;width:20px;height:20px;border-radius:50%;background:var(--ink);border:3px solid var(--gold);transition:.6s;z-index:2}.en.lit .bl{background:var(--ember);border-color:#ffd29a;box-shadow:0 0 22px var(--ember)}
+.rc{position:relative;background:linear-gradient(#ece2c8,#d8caa4);color:#241a0e;padding:1.8rem 2.2rem;box-shadow:inset 0 0 70px #7a5a2a44,0 18px 30px #000b;clip-path:polygon(0 0,100% 1.5%,99.6% 100%,1% 98.6%)}
+.rc::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:repeating-linear-gradient(90deg,#241a0e 0 16px,transparent 16px 24px);opacity:.14}
+.rc .hdr{display:flex;justify-content:space-between;gap:1rem;font:400 .78rem var(--tw);letter-spacing:.2em;text-transform:uppercase;color:#8a2a1a}
+.rc h4{font:900 1.7rem/1.1 var(--hd);margin:.3rem 0 .6rem}
+.rc .tw{font:400 1.02rem/1.6 var(--tw);color:#2a1e10;min-height:4.8em;white-space:pre-wrap}
+.rc .tw::after{content:"▌";opacity:0;animation:cb .7s steps(1) infinite}.rc.go .tw::after{opacity:1}.rc.done .tw::after{display:none}@keyframes cb{50%{opacity:0}}
+.rc .sts{position:absolute;right:26px;bottom:20px;border:4px solid var(--fist);color:var(--fist);padding:.2rem .9rem;font:400 1.1rem var(--tw);letter-spacing:.24em;text-transform:uppercase;transform:rotate(-12deg) scale(3);opacity:0;mix-blend-mode:multiply;transition:.35s cubic-bezier(.4,1.8,.4,1) .2s}
+.rc.done .sts{opacity:.8;transform:rotate(-12deg) scale(1)}
+.rc.op .sts{border-color:#2a6a3a;color:#2a6a3a}
+/* viewports */
+.vw{max-width:1150px;margin:auto}
+.vp{min-height:62vh;display:grid;place-items:center;text-align:center;padding:3rem;position:relative;color:#9aa3b4;background:linear-gradient(135deg,#141b27,#0d1016);border:2px solid #d4aa5a88;box-shadow:0 0 0 8px #0d1016,0 0 0 9px #d4aa5a44,inset 0 0 100px #000a,0 30px 60px #000c;background-image:repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 34px),repeating-linear-gradient(90deg,#ffffff06 0 1px,transparent 1px 34px)}
+.vp::before,.vp::after{content:"";position:absolute;width:34px;height:34px;border:3px solid var(--fist)}.vp::before{top:-3px;left:-3px;border-right:0;border-bottom:0}.vp::after{bottom:-3px;right:-3px;border-left:0;border-top:0}
+.vp h3{font:900 3.2rem var(--hd);color:#f3ecd8}.vp code{display:inline-block;margin-top:1rem;font:400 .95rem var(--tw);background:#000a;color:var(--ember);padding:.2rem .9rem}
+#notatki{background:linear-gradient(#0a0d13,#10151e)}#mapa{background:linear-gradient(#10151e,#0b1220)}
+@media(max-width:900px){.cm,.fl{grid-template-columns:1fr}.gal{grid-template-columns:1fr 1fr}#thr{display:none}.board{padding-top:170px}#nv a{min-width:56px;padding:.3rem .5rem}#nv a small{display:none}#nv a b{font-size:.7rem}}
+@media(max-width:560px){.gal{grid-template-columns:1fr}.cd:nth-child(n){margin-top:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<style id="vengrath-return-style">
+#vengrath-return{
+ position:fixed;left:18px;bottom:18px;z-index:9999;
+ display:flex;align-items:center;gap:10px;padding:8px 15px 8px 9px;
+ color:var(--gold2,var(--gold-hi,var(--gold,var(--acc2,var(--brass2,var(--au2,var(--kin2,var(--rose,var(--red,var(--ac,var(--forest,#d8b96d)))))))))));
+ background:color-mix(in srgb,var(--ink,#101016) 90%,transparent);
+ border:1px solid var(--gold,var(--acc2,var(--brass,var(--au,var(--kin,#c9a24d)))));
+ box-shadow:0 8px 28px #0008,inset 0 0 0 1px #ffffff12;
+ text-decoration:none;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+ transition:transform .25s ease,filter .25s ease,box-shadow .25s ease;
+ font:700 13px/1 var(--f-display,var(--disp,var(--hd,var(--serif,Georgia,serif))));
+ letter-spacing:.22em;text-transform:uppercase;
+}
+#vengrath-return img{display:block;width:34px;height:34px;object-fit:contain;flex:none;filter:drop-shadow(0 2px 5px #0008)}
+#vengrath-return span{white-space:nowrap}
+#vengrath-return:hover{transform:translateY(-3px);filter:brightness(1.14);box-shadow:0 12px 32px #000a,0 0 18px color-mix(in srgb,var(--gold,#d8b96d) 28%,transparent)}
+#vengrath-return:focus-visible{outline:2px solid var(--gold2,var(--gold,var(--acc2,#f6df8a)));outline-offset:4px}
+@media(max-width:600px){#vengrath-return{left:10px;bottom:10px;padding:7px 11px 7px 7px;gap:8px;font-size:11px}#vengrath-return img{width:29px;height:29px}}
+</style>
+</head>
+<body>
+<a id="vengrath-return" href="/draft-templates/" aria-label="Vengrath — powrót do galerii Draft Templates"><img src="/core/graphics/favicon/mg-logo.png" alt=""><span>VENGRATH</span></a>
+<canvas id="em"></canvas>
+<nav id="nv"></nav>
+
+<section id="intro" style="padding:0;background:#0a0d13">
+ <div class="hero" id="hero">
+  <div class="im" id="im"></div><div class="tn"></div><div class="gl"></div>
+  <svg class="sk" id="sk" viewBox="0 0 1600 360" preserveAspectRatio="none"></svg>
+  <div class="fr"><i></i><i></i><i></i><i></i></div>
+  <div class="ht">
+   <div class="ey">D&amp;D · Kronika przygody</div>
+   <h1>Bohaterowie Wrót <em>Baldura</em></h1>
+   <p>Sześć postaci, sześć dziedzictw i jedno miasto, w którym przeszłość potrafi upomnieć się o każdego.</p>
+   <a class="btn" href="#kampania">Otwórz akta</a>
+  </div>
+ </div>
+</section>
+
+<section id="kampania">
+ <div class="hd rv"><div class="no">01 · O kampanii</div><h2>Wrota <em>Baldura</em></h2><div class="sub">Miasto kupców, Płonącej Pięści i długów, które przeżywają swoich dłużników.</div></div>
+ <div class="cm">
+  <div class="rv">
+   <p class="dc">Baldur’s Gate nigdy nie zasypia. W Dolnym Mieście targują się o każdą monetę, w Górnym ktoś od rana podpisuje wyroki, a w porcie przybywają statki, które nikt nie wywoływał. Sześć osób przyjeżdża do miasta z różnych powodów. Każda z nich nosi za sobą rodzinę, ród albo przysięgę, i każda dowie się, że Wrota pamiętają to, co ona próbowała zostawić.</p>
+   <p style="margin-top:1.1rem;opacity:.9">To kampania o dziedzictwie: o tym, co dostajemy bez pytania i co z tym robimy. Płonąca Pięść ściąga podatki od wszystkich, których przeszłość jest wystarczająco głośna.</p>
+   <blockquote>„W tym mieście nikt nie jest nowy. Są tylko ci, którzy jeszcze nie spotkali swojego dłużnika.”</blockquote>
+   <div class="fts"><div><b>6</b>Postaci</div><div><b>6</b>Dziedzictw</div><div><b>1</b>Miasto</div><div><b>Vengrath</b>Mistrz Gry</div></div>
+  </div>
+  <div class="dst rv">
+   <div class="sg"><i>I</i><b>Dolne Miasto</b><small>Targ, karczmy i ci, którzy widzieli za dużo.</small></div>
+   <div class="sg"><i>II</i><b>Górne Miasto</b><small>Książęta Kupców, mury, rozkazy i listy w kopertach.</small></div>
+   <div class="sg"><i>III</i><b>Port i Zewnętrzne Miasto</b><small>Magazyny, długi, statki i skrzynie, o których nikt nie pyta.</small></div>
+   <div class="sg"><i>IV</i><b>Brama</b><small>Płonąca Pięść. Tu wszystko ma swoją cenę.</small></div>
+  </div>
+ </div>
+</section>
+
+<section id="postaci">
+ <div class="hd rv"><div class="no">02 · Dossier</div><h2>Sześć <em>dziedzictw</em></h2><div class="sub">Czerwona nić łączy każdego z nich z miastem. Najedź na akta, aby zobaczyć, kto za kogo odpowiada.</div></div>
+ <div class="board" id="board">
+  <svg id="thr"></svg>
+  <div class="seal" id="seal"><div>Wrota<b>BG</b>Płonąca Pięść</div></div>
+  <div class="flt rv" id="flt"><button class="on" data-f="*">Wszyscy</button><button data-f="a">Dolne Miasto</button><button data-f="b">Górne Miasto</button></div>
+  <div class="gal" id="gal"></div>
+ </div>
+ <dialog id="dlg"><div class="fl"><button class="x" onclick="dlg.close()">×</button><div class="l" id="dl"></div><div class="r" id="dr"></div></div></dialog>
+</section>
+
+<section id="kronika">
+ <div class="hd rv"><div class="no">03 · Zapis</div><h2>Zachowane <em>akta</em></h2><div class="sub">Dziennik zdarzeń spisany na maszynie. Każda sprawa zamknięta własną pieczęcią.</div></div>
+ <div class="log" id="log"></div>
+</section>
+
+<section id="notatki">
+ <div class="hd rv"><div class="no">04 · Notatki</div><h2>Zapiski <em>śledczego</em></h2></div>
+ <div class="vw rv"><div class="vp" id="notatki-viewport"><div><h3>Notatki</h3>Tu zostanie osadzony viewport modułu Notatek<br><code>#notatki-viewport</code></div></div></div>
+</section>
+
+<section id="mapa">
+ <div class="hd rv"><div class="no">05 · Mapa</div><h2>Plan <em>miasta</em></h2></div>
+ <div class="vw rv"><div class="vp" id="mapa-viewport"><div><h3>Mapa</h3>Tu zostanie osadzony viewport modułu Mapy<br><code>#mapa-viewport</code></div></div></div>
+</section>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+/* skyline */
+(function(){const R=rng(8);let s='<defs><linearGradient id="wt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1018" stop-opacity=".9"/><stop offset="1" stop-color="#0a0d13"/></linearGradient></defs>';let ws='';
+ function bld(x,w,h,k){let d=`M${x} 250V${250-h}`;if(k==1){d+=`L${x+w/2} ${250-h-w*.55}L${x+w} ${250-h}`}else if(k==2){for(let i=0;i<w;i+=w/4)d+=`h${w/8}v-12h${w/8}v12`;d+=`V${250-h}`}else if(k==3){d+=`L${x+w*.2} ${250-h-30}L${x+w*.8} ${250-h-30}L${x+w} ${250-h}`}d+=`H${x+w}V250Z`;
+  for(let i=0;i<Math.floor(w/22)*Math.floor(h/34);i++){if(R()<.35){const wx=x+10+(i%Math.floor(w/22))*22,wy=250-h+14+Math.floor(i/Math.floor(w/22))*34;ws+=`<rect class="wn" style="animation-delay:${(R()*3).toFixed(1)}s" x="${wx}" y="${wy}" width="8" height="12" fill="#ffb464" opacity=".9"/>`}}return `<path d="${d}" fill="#0a0d13"/>`}
+ let b='';let x=-20;while(x<1620){const w=50+R()*90,h=50+R()*130,k=R()<.35?1:R()<.5?2:R()<.7?3:0;b+=bld(x,w,h,k);x+=w+(R()<.4?8:0)}
+ /* gate towers */
+ b+='<g fill="#080a10"><rect x="720" y="40" width="56" height="210"/><rect x="824" y="40" width="56" height="210"/><path d="M714 40h68v-22h-12v12h-14v-12h-14v12h-14v-12h-12ZM818 40h68v-22h-12v12h-14v-12h-14v12h-14v-12h-12Z"/><path d="M776 250V132Q800 100 824 132V250Z"/></g><rect x="728" y="76" width="9" height="14" fill="#ffb464" class="wn"/><rect x="858" y="76" width="9" height="14" fill="#ffb464" class="wn"/>';
+ s+=b+ws;s+='<g stroke="#ffb46433" stroke-width="1.5" fill="none">'+Array.from({length:9},(_,i)=>`<path d="M0 ${268+i*10}Q400 ${262+i*10} 800 ${268+i*10}T1600 ${268+i*10}"/>`).join('')+'</g><rect y="252" width="1600" height="108" fill="url(#wt)" opacity=".85"/>';
+ $('#sk').innerHTML=s})();
+addEventListener('pointermove',e=>{const x=(e.clientX/innerWidth-.5)*-18,y=(e.clientY/innerHeight-.5)*-10;$('#im').style.transform=`translate(${x}px,${y}px) scale(1.02)`});
+/* crests */
+const SYM={
+ horn:'<path d="M20 18C8 14 4 32 14 40C10 28 18 24 26 26Z M60 18C72 14 76 32 66 40C70 28 62 24 54 26Z" /><circle cx="40" cy="46" r="14"/>',
+ leaf:'<path d="M40 12C62 22 66 50 40 70C14 50 18 22 40 12Z"/><path d="M40 70V30" stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none"/>',
+ anvil:'<path d="M14 28H56Q70 28 66 40H50L46 50H56V60H24V50H34L30 40H14Z"/>',
+ wave:'<path d="M12 44C20 30 28 30 36 44S52 58 60 44 72 30 72 30V62H12Z"/><circle cx="40" cy="22" r="8"/>',
+ gear:'<circle cx="40" cy="40" r="16" fill="none" stroke-width="9" stroke="currentColor"/>'+Array.from({length:8},(_,i)=>`<rect x="36" y="8" width="8" height="12" transform="rotate(${i*45} 40 40)"/>`).join(''),
+ flame:'<path d="M40 10C52 28 62 34 58 52C56 64 24 64 22 52C20 40 32 36 34 24C36 32 42 30 40 10Z"/>'};
+const crest=(c,k,id)=>`<svg viewBox="0 0 80 100"><defs><linearGradient id="cg${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c}"/><stop offset="1" stop-color="#2a1a10"/></linearGradient></defs><path d="M6 8H74V54C74 78 56 92 40 98C24 92 6 78 6 54Z" fill="url(#cg${id})" stroke="#241a0e" stroke-width="3"/><path d="M12 14H68V54C68 74 52 86 40 92C28 86 12 74 12 54Z" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.4"/><g fill="#f4ecd0" color="#f4ecd0" stroke="#f4ecd0" stroke-width="0" transform="translate(0 6)">${SYM[k]}</g></svg>`;
+/* characters (sample data — replace with real) */
+const C=[
+{n:'Vera',r:'Bohaterka',g:'a',h:'Dziedzictwo: do uzupełnienia',cl:'Klasa: do uzupełnienia',k:'flame',c:'#e8602a',tag:'W TOKU',d:'Pierwsza z sześciu, o której wiadomo cokolwiek konkretnego. Przybyła do Wrót Baldura z bagażem rodu, który wolałaby zostawić za sobą.',past:'To, co zostawiła, jeszcze nie zostawiło jej.',sec:'Do uzupełnienia przez Mistrza Gry.'},
+{n:'Orrin Delvaux',r:'Weteran Płonącej Pięści',g:'b',h:'Człowiek z Górnego Miasta',cl:'Wojownik',k:'anvil',c:'#b8433a',tag:'ZAMKNIĘTE',d:'Dwadzieścia lat służby, trzy medale i jeden rozkaz, którego nie wykonał. Dziś pilnuje bram, ale nikt nie pamięta, które z nich.',past:'Stary dowódca poprosił go o przysługę.',sec:'Wzorzec do podmiany: kto mu to polecił?'},
+{n:'Tamsin Quillfeather',r:'Artefaktorka z Gondu',g:'a',h:'Gnomka z Gondu',cl:'Artefaktor',k:'gear',c:'#d4aa5a',tag:'W TOKU',d:'Buduje rzeczy, które nikomu nie były potrzebne, aż do dnia, gdy okazały się niezbędne. Jej warsztat w porcie ma wiecznie otwarte okno.',past:'Gondiańska gildia chce jej wynalazek z powrotem.',sec:'Wzorzec do podmiany: co naprawdę zbudowała?'},
+{n:'Kaelith Sunmere',r:'Wędrowny druid',g:'b',h:'Elf księżycowy',cl:'Druid',k:'leaf',c:'#6aa860',tag:'POUFNE',d:'Przyszedł do miasta za głosem, którego nikt inny nie słyszał. Drzewa na bulwarach szumią mu coraz głośniej.',past:'Las, który opuścił, zaczął pytać o niego.',sec:'Wzorzec do podmiany: czyj to głos?'},
+{n:'Dorn Ashvault',r:'Kapłan zapomnianego ołtarza',g:'a',h:'Krasnolud z Dolnego Miasta',cl:'Kleryk',k:'horn',c:'#8a6aaa',tag:'ZAMKNIĘTE',d:'Utrzymuje kapliczkę w piwnicy, do której nikt nie przychodzi. Mimo to ołtarz co noc jest świeżo odkurzony.',past:'Bóstwo, któremu służy, wróciło po swoje.',sec:'Wzorzec do podmiany: które bóstwo?'},
+{n:'Pip Underbough',r:'Bard-informator',g:'b',h:'Niziołek z portu',cl:'Bard',k:'wave',c:'#4a98b8',tag:'W TOKU',d:'Zna plotki, zanim zdążą się zdarzyć, i sprzedaje je po dwa razy. Śpiewa w karczmach, których nazwy zmieniają się co tydzień.',past:'Wierzyciel z portu odnalazł jego pierwszą pieśń.',sec:'Wzorzec do podmiany: komu śpiewał pierwszy raz?'}];
+const gal=$('#gal');
+C.forEach((c,i)=>{const e=document.createElement('div');e.className='cd rv';e.dataset.g=c.g;e.dataset.i=i;
+ e.innerHTML=`<i class="pn"></i><div class="pp"><div class="cr"><div class="gh">${crest(c.c,c.k,'g'+i)}</div>${crest(c.c,c.k,i)}</div><h3>${c.n}</h3><div class="rl">${c.r}</div><p>${c.past}</p><div class="stamp">${c.tag}</div></div>`;
+ e.onclick=()=>{$('#dl').style.setProperty('--c',c.c);$('#dl').innerHTML=crest(c.c,c.k,'m'+i);$('#dr').innerHTML=`<small>Akta nr ${String(i+1).padStart(2,'0')} · Wrota Baldura</small><h3>${c.n}</h3><div class="rl">${c.r}</div><p>${c.d}</p><table><tr><td>Dziedzictwo</td><td>${c.h}</td></tr><tr><td>Klasa</td><td>${c.cl}</td></tr><tr><td>Przeszłość</td><td>${c.past}</td></tr></table><div class="sec" onclick="this.classList.add('sh')">${c.sec}</div>`;dlg.showModal()};
+ e.onmouseenter=()=>hot(i);e.onmouseleave=()=>hot(-1);gal.appendChild(e)});
+dlg.onclick=e=>{if(e.target==dlg)dlg.close()};
+$('#flt').onclick=e=>{const f=e.target.dataset.f;if(!f)return;[...$('#flt').children].forEach(b=>b.classList.toggle('on',b==e.target));$$('.cd').forEach(c=>c.style.display=(f=='*'||c.dataset.g==f)?'':'none');drawT()};
+/* threads */
+const thr=$('#thr'),board=$('#board');function drawT(){if(innerWidth<=900)return;const b=board.getBoundingClientRect(),sl=$('#seal').getBoundingClientRect(),sx=sl.left-b.left+sl.width/2,sy=sl.top-b.top+sl.height-8;let s='';
+ $$('.cd').forEach(c=>{if(c.style.display=='none')return;const p=c.querySelector('.pn').getBoundingClientRect(),px=p.left-b.left+p.width/2,py=p.top-b.top+p.height/2,mx=(sx+px)/2,my=Math.max(sy,py)+40+Math.abs(px-sx)*.06;s+=`<path data-i="${c.dataset.i}" pathLength="1" d="M${sx} ${sy}Q${mx} ${my} ${px} ${py}"/>`});thr.setAttribute('viewBox',`0 0 ${b.width} ${b.height}`);thr.innerHTML=s}
+function hot(i){$$('#thr path').forEach(p=>p.classList.toggle('h',+p.dataset.i===i));thr.classList.toggle('hot',i>=0);gal.classList.toggle('hot',i>=0);$$('.cd').forEach(c=>c.classList.toggle('hot',+c.dataset.i===i))}
+addEventListener('resize',drawT);addEventListener('load',()=>{drawT();setTimeout(drawT,600)});drawT();
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){drawT();setTimeout(()=>thr.classList.add('dr'),150)}}),{threshold:.15}).observe(board);
+/* zapis */
+const E=[['Akta nr 001','Przybycie','Statek wpływa do portu po zmroku. Sześć osób wysiada jedna po drugiej, nikt nie spogląda na pozostałych.','ZAMKNIĘTE'],
+['Akta nr 002','Pierwsze listy','W pokojach, w których nikt jeszcze nie zdążył się rozpakować, czekają koperty. Każda zawiera tę samą pieczęć i inne imię.','ZAMKNIĘTE'],
+['Akta nr 003','Spotkanie w Dolnym Mieście','Karczma bez nazwy, dwa stoły, jedna wolna ława. Drużyna przy piwie przekonuje się, że przypadek ma bardzo precyzyjny adres.','ZAMKNIĘTE'],
+['Akta nr 004','Dług Płonącej Pięści','Za dużo długów, za mało czasu. Brama zamyka się o północy, a ktoś zostawia na stole kluczyk do magazynu w porcie.','W TOKU'],
+['Akta nr 005','Czego nie ma w rejestrach','Dossier zostało zwrócone z jednym brakującym arkuszem. Ten brakujący arkusz opowiada o was wszystkich.','W TOKU']];
+const log=$('#log');E.forEach((x,i)=>{const e=document.createElement('div');e.className='en rv';const op=x[3]=='W TOKU';e.innerHTML=`<i class="bl"></i><div class="rc${op?' op':''}"><div class="hdr"><span>${x[0]}</span><span>Wrota Baldura</span></div><h4>${x[1]}</h4><div class="tw" data-t="${x[2]}"></div><div class="sts">${x[3]}</div></div>`;log.appendChild(e)});
+function type(card){if(card._t)return;card._t=1;const el=card.querySelector('.tw'),t=el.dataset.t;let k=0;card.classList.add('go');const iv=setInterval(()=>{k+=2;el.textContent=t.slice(0,k);if(k>=t.length){clearInterval(iv);card.classList.remove('go');card.classList.add('done')}},16)}
+$$('.en').forEach(s=>new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('lit',e.isIntersecting);if(e.isIntersecting)type(e.target.querySelector('.rc'))}),{rootMargin:'-30% 0px -30% 0px'}).observe(s));
+function sc(){const r=log.getBoundingClientRect();log.style.setProperty('--p',Math.max(0,Math.min(100,(innerHeight*.6-r.top)/r.height*100))+'%')}addEventListener('scroll',sc);sc();
+/* nav + reveal */
+[['#intro','00','Wrota'],['#kampania','01','Kampania'],['#postaci','02','Dossier'],['#kronika','03','Zapis'],['#notatki','04','Notatki'],['#mapa','05','Mapa']].forEach((n,i)=>{const a=document.createElement('a');a.href=n[0];if(!i)a.className='on';a.innerHTML=`<small>Nr ${n[1]}</small><b>${n[2]}</b>`;$('#nv').appendChild(a)});
+$$('section').forEach(s=>new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&$$('#nv a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+e.target.id))),{threshold:.3}).observe(s));
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.1});$$('.rv').forEach((e,i)=>{e.style.transitionDelay=(i%3)*.08+'s';io.observe(e)});
+/* embers */
+const cv=$('#em'),x=cv.getContext('2d');let W,H;function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener('resize',rs);
+const P=Array.from({length:46},()=>({x:Math.random()*2000,y:Math.random()*1200,r:Math.random()*1.8+.5,s:Math.random()*.6+.2,p:Math.random()*6}));
+(function f(t){x.clearRect(0,0,W,H);P.forEach(p=>{p.y-=p.s;p.x+=Math.sin(t/1300+p.p)*.5+.12;if(p.y<-10){p.y=H+10;p.x=Math.random()*W}const a=.3+.5*Math.sin(t/500+p.p),g=x.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*6);g.addColorStop(0,`rgba(255,160,80,${a})`);g.addColorStop(1,'rgba(255,120,40,0)');x.fillStyle=g;x.beginPath();x.arc(p.x,p.y,p.r*6,0,7);x.fill()});requestAnimationFrame(f)})(0);
+</script>
+</body>
+</html>

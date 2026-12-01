@@ -124,7 +124,10 @@ export class VoronoiShatter {
     this.shuffled = shuffle(
       this.records.filter(
         (record) =>
-          typeof record.url === "string" && record.url.startsWith("/page/"),
+          typeof record.url === "string" &&
+          record.url.startsWith("/") &&
+          !record.url.startsWith("//") &&
+          record.url !== "/",
       ),
     );
     this.renderFilters();

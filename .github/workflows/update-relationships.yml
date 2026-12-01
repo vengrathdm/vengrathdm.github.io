@@ -5,6 +5,7 @@ on:
     types: [update_relationships]
 
 permissions:
+  actions: write
   contents: write
 
 concurrency:
@@ -23,7 +24,7 @@ jobs:
       - name: Validate and write JSON
         env:
           RELATIONSHIPS_B64: ${{ github.event.client_payload.relationships_b64 }}
-          TARGET_PATH: ${{ github.event.client_payload.target_path || 'page/the-dragons-due/Mapa-Relacji/data/relationships.json' }}
+          TARGET_PATH: ${{ github.event.client_payload.target_path || 'the-dragons-due/Mapa-Relacji/data/relationships.json' }}
         run: |
           python3 - <<'PY'
           import base64
@@ -32,20 +33,45 @@ jobs:
           from pathlib import Path
 
           allowed_targets = {
-              "page/the-dragons-due/Mapa-Relacji/data/relationships.json",
-              "page/ksiazeta-heartwell/HeartwellRelationshipMap/data/relationships.json",
-              "page/Echtra/RelationshipMap/data/relationships.json",
-              "page/legends-of-barovia/Wątki-w-Barovii/data/relationships.json",
-              "page/arcanum/Notatki/data/relationships.json",
-              "page/swiatynia-pierwotnego-zla/Notatki/data/relationships.json",
-          "page/odyssey/Notatki/data/relationships.json",
-              "page/irensberg/Notatki/data/relationships.json",
-              "page/drakkenheim/Notatki/data/relationships.json",
-              "page/blood-red-snow-white/Notatki/data/relationships.json",
+              "the-dragons-due/Mapa-Relacji/data/relationships.json",
+              "ksiazeta-heartwell/HeartwellRelationshipMap/data/relationships.json",
+              "legends-of-barovia/Wątki-w-Barovii/data/relationships.json",
+              "arcanum/Notatki/data/relationships.json",
+              "swiatynia-pierwotnego-zla/Notatki/data/relationships.json",
+              "odyssey/Notatki/data/relationships.json",
+              "irensberg/Notatki/data/relationships.json",
+              "drakkenheim/Notatki/data/relationships.json",
+              "dungeons-of-drakkenheim/Notatki/data/relationships.json",
+              "blood-red-snow-white/Notatki/data/relationships.json",
           }
           target_path = os.environ.get("TARGET_PATH", "")
+          legacy_paths = {
+              "page/the-dragons-due/Mapa-Relacji/data/relationships.json": "the-dragons-due/Mapa-Relacji/data/relationships.json",
+              "page/ksiazeta-heartwell/HeartwellRelationshipMap/data/relationships.json": "ksiazeta-heartwell/HeartwellRelationshipMap/data/relationships.json",
+              "page/legends-of-barovia/Wątki-w-Barovii/data/relationships.json": "legends-of-barovia/Wątki-w-Barovii/data/relationships.json",
+              "page/arcanum/Notatki/data/relationships.json": "arcanum/Notatki/data/relationships.json",
+              "page/swiatynia-pierwotnego-zla/Notatki/data/relationships.json": "swiatynia-pierwotnego-zla/Notatki/data/relationships.json",
+              "page/odyssey/Notatki/data/relationships.json": "odyssey/Notatki/data/relationships.json",
+              "page/irensberg/Notatki/data/relationships.json": "irensberg/Notatki/data/relationships.json",
+              "page/drakkenheim/Notatki/data/relationships.json": "drakkenheim/Notatki/data/relationships.json",
+              "page/dungeons-of-drakkenheim/Notatki/data/relationships.json": "dungeons-of-drakkenheim/Notatki/data/relationships.json",
+              "page/blood-red-snow-white/Notatki/data/relationships.json": "blood-red-snow-white/Notatki/data/relationships.json",
+              "site/the-dragons-due/Mapa-Relacji/data/relationships.json": "the-dragons-due/Mapa-Relacji/data/relationships.json",
+              "site/ksiazeta-heartwell/HeartwellRelationshipMap/data/relationships.json": "ksiazeta-heartwell/HeartwellRelationshipMap/data/relationships.json",
+              "site/legends-of-barovia/Wątki-w-Barovii/data/relationships.json": "legends-of-barovia/Wątki-w-Barovii/data/relationships.json",
+              "site/arcanum/Notatki/data/relationships.json": "arcanum/Notatki/data/relationships.json",
+              "site/swiatynia-pierwotnego-zla/Notatki/data/relationships.json": "swiatynia-pierwotnego-zla/Notatki/data/relationships.json",
+              "site/odyssey/Notatki/data/relationships.json": "odyssey/Notatki/data/relationships.json",
+              "site/irensberg/Notatki/data/relationships.json": "irensberg/Notatki/data/relationships.json",
+              "site/drakkenheim/Notatki/data/relationships.json": "drakkenheim/Notatki/data/relationships.json",
+              "site/dungeons-of-drakkenheim/Notatki/data/relationships.json": "dungeons-of-drakkenheim/Notatki/data/relationships.json",
+              "site/blood-red-snow-white/Notatki/data/relationships.json": "blood-red-snow-white/Notatki/data/relationships.json",
+          }
+          target_path = legacy_paths.get(target_path, target_path)
           if target_path not in allowed_targets:
               raise SystemExit("Target path is not allowed")
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env_file:
+              env_file.write(f"TARGET_PATH={target_path}\n")
 
           encoded = os.environ.get("RELATIONSHIPS_B64", "")
           if not encoded:
@@ -67,8 +93,6 @@ jobs:
           PY
 
       - name: Commit and push
-        env:
-          TARGET_PATH: ${{ github.event.client_payload.target_path || 'page/the-dragons-due/Mapa-Relacji/data/relationships.json' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -79,3 +103,6 @@ jobs:
           fi
           git commit -m "Update relationship map data"
           git push origin HEAD:main
+          gh workflow run pages.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}

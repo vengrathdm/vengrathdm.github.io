@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shards of the Past — Vengrath</title>
+  <meta name="description" content="Shards of the Past — autorska kampania science fantasy w Antarriah, świecie Pradawnych, zapomnianych ruin i technologii.">
+  <meta name="theme-color" content="#050b1b">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&family=Barlow:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <noscript><style>.boot, .cells { display: none; }</style></noscript>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="boot" id="boot" aria-hidden="true"><pre id="bootText"></pre><small>KLIKNIJ, ABY POMINĄĆ</small></div>
+  <div class="cells" id="cells" aria-hidden="true"></div>
+
+  <nav class="rail" id="rail" aria-label="Sekcje kampanii">
+    <a class="logo" href="/" title="Wróć do Vengrath">SotP</a>
+    <button class="audio-button" id="audioToggle" type="button" aria-label="Odtwórz muzykę">▶</button>
+    <div class="sys">ICCAI<br>ONLINE</div>
+    <a class="home" href="/">VENGRATH</a>
+  </nav>
+
+  <main>
+    <section class="deck" id="intro" data-page-section="intro">
+      <header class="hero" id="hero">
+        <div class="bg"></div><canvas id="shards" aria-hidden="true"></canvas>
+        <i class="bk tl"></i><i class="bk tr"></i><i class="bk bl"></i><i class="bk br"></i>
+        <div class="ro l">SEKTOR <b>ANTARRIAH / PUSTYNIA WSCHODNIA</b><br>SYGNAŁ <b>ICCAI: USZKODZONY</b></div>
+        <div class="ro r">T+ <b id="clock">00:00:00</b><br>ZGODNOŚĆ <b>5E / OGL 1.0a</b></div>
+        <div class="hero-copy">
+          <p class="kick">Autorska kampania · Fantasy / Science fantasy</p>
+          <h1 data-t="SHARDS OF THE PAST">Shards of<em>the Past</em></h1>
+          <p class="tag">Głęboko pod piaskami największej pustyni Antarriah czekają prastare sekrety. Czarodziej z innego świata rozpaczliwie próbuje dostać się do ruiny cywilizacji o wiele bardziej zaawansowanej niż dzisiejszy świat.</p>
+          <a class="btn" href="#akta" id="enter">Rozpocznij skan</a>
+        </div>
+      </header>
+      <div class="wrap" id="akta">
+        <div class="sh"><p class="code">// 01 · Akta kampanii</p><h2>O kampanii</h2></div>
+        <div class="stats">
+          <div class="hud"><b>2–17</b><span>Poziomy postaci</span></div>
+          <div class="hud"><b>16</b><span>Przygód i rozdziałów</span></div>
+          <div class="hud"><b id="player-count">9</b><span>Postaci graczy w rejestrze</span></div>
+          <div class="hud"><b>1</b><span>Szary Człowiek</span></div>
+        </div>
+        <div class="brief">
+          <div>
+            <p>Grupa poszukiwaczy przybywa do Wolnego Miasta Sorsaler na wschodnim wybrzeżu Antarriah. Zostają wynajęci, by zbadać zniknięcia miejscowych uczonych od historii. Za wszystkim stoi jeden człowiek: Alexander Grisseaux.</p>
+            <p>Z pomocą najemników z Porzuconych Synów szuka on legendarnych Zaginionych Archiwów, a później wiedzy po rasie, którą nazywa się Pradawnymi. Ich świątynie budowano z materiałów i technologii, które postaciom wydają się magią, a graczom futurystyczną maszynerią.</p>
+            <p>Ślady prowadzą przez kanały, jaskinie gnolli i zakopany kompleks z uszkodzoną sztuczną inteligencją. Aby ją naprawić, drużyna musi zebrać części rozsiane po całym świecie, a na końcu stanąć w miejscu, gdzie rozstrzygnie się los bariery chroniącej świat przed Otchłanią.</p>
+          </div>
+          <aside class="hud" style="padding:28px 26px"><p class="code">// Dossier: Antarriah</p>
+            <dl class="kv" style="margin-top:14px"><dt>Świat</dt><dd>Antarriah</dd><dt>Start</dt><dd>Wolne Miasto Sorsaler</dd><dt>Gatunek</dt><dd>Fantasy / science fantasy</dd><dt>Zagrożenie</dt><dd>Otwarcie wrót do Otchłani</dd><dt>Postęp</dt><dd>Kamienie milowe</dd><dt>Autor</dt><dd>Mikołaj „Vengrath” Wojtas</dd></dl>
+          </aside>
+        </div>
+
+        <div class="sh"><p class="code">// 02 · Trasa</p><h2>Szlak kampanii</h2></div>
+        <div id="arcs"></div>
+
+        <div class="sh" style="margin-top:80px"><p class="code">// 03 · Antagonista</p><h2>Szary Człowiek</h2></div>
+        <article class="hud gray">
+          <svg viewBox="0 0 200 240" role="img" aria-label="Sylweta Alexandra Grisseaux"><defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fe0ff" stop-opacity=".7"/><stop offset="1" stop-color="#3fe0ff" stop-opacity=".05"/></linearGradient></defs><polygon points="100,8 188,58 188,182 100,232 12,182 12,58" fill="none" stroke="#3fe0ff" stroke-width="2"/><polygon points="100,26 172,68 172,172 100,214 28,172 28,68" fill="url(#gg)" opacity=".25"/><circle cx="100" cy="92" r="30" fill="#0a1a38" stroke="#3fe0ff" stroke-width="2"/><path d="M44 196c4-44 28-64 56-64s52 20 56 64" fill="#0a1a38" stroke="#3fe0ff" stroke-width="2"/><rect x="82" y="86" width="36" height="8" fill="#ff4a3d"/><path d="M60 40l12 10M140 40l-12 10" stroke="#3fe0ff"/></svg>
+          <div>
+            <p class="hint">Dotknij zaczernionych fragmentów, aby je odtajnić</p>
+            <h3 style="font-size:1.9rem;margin:6px 0 12px">Alexander Grisseaux</h3>
+            <p>Potężny czarodziej z innego świata. W swojej rzeczywistości był szanowany i kochany, dopóki żona i córka nie zachorowały na chorobę, której nie umiał pokonać. Żona odeszła, a o życie <span class="rd">dziewczynki o imieniu Anastasia</span> walczy, odkąd wyruszył w podróż przez światy.</p>
+            <p>W Antarriah znany jako „Szary Człowiek”. Zdobył wpływy w Sorsaler, pozyskał <span class="rd">Augury, barona Devona i Porzuconych Synów</span> oraz wydarł Pradawnym dostęp do <span class="rd">Kuźni Strażników</span>, czyli fabryki armii maszyn.</p>
+            <p>Chce przełamać zaklęcia arcymagów, które zamknęły świat przed podróżami między planami. Nie zdaje sobie sprawy, że <span class="rd">po wyłączeniu bariery nie da się jej przywrócić</span>.</p>
+            <p class="q">„I am sorry, Anastasia.”</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="deck" id="postaci" data-page-section="postaci" hidden>
+      <div class="wrap">
+        <div class="sh"><p class="code">// 04 · Rejestr osób i maszyn</p><h2>Postaci</h2></div>
+        <div class="tabs" id="tabs" role="tablist" aria-label="Kategorie postaci"></div>
+        <div class="ids" id="ids"></div>
+        <article class="hud dos" id="dos" role="tabpanel"></article>
+      </div>
+    </section>
+
+    <section class="deck" id="kronika" data-page-section="kronika" hidden>
+      <div class="wrap">
+        <div class="sh"><p class="code">// 05 · Dziennik misji</p><h2>Kronika</h2></div>
+        <div class="log" id="log"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

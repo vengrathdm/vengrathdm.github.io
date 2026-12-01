@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'Tools/playlist-transcriber/windows/**'
+      - 'desktop-tools/playlist-transcriber/windows/**'
       - '.github/workflows/playlist-transcriber-windows.yml'
 
 concurrency:
@@ -21,8 +21,8 @@ jobs:
       - name: Download Python 3.11 installer
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force -Path Tools/playlist-transcriber/windows/payload | Out-Null
-          Invoke-WebRequest -Uri "https://www.python.org/ftp/python/3.11.9/python-3.11.9-amd64.exe" -OutFile "Tools/playlist-transcriber/windows/payload/python-installer.exe"
+          New-Item -ItemType Directory -Force -Path desktop-tools/playlist-transcriber/windows/payload | Out-Null
+          Invoke-WebRequest -Uri "https://www.python.org/ftp/python/3.11.9/python-3.11.9-amd64.exe" -OutFile "desktop-tools/playlist-transcriber/windows/payload/python-installer.exe"
 
       - name: Set up Python for syntax check
         uses: actions/setup-python@v5
@@ -32,7 +32,7 @@ jobs:
       - name: Check Python engine syntax
         shell: pwsh
         run: |
-          python -m py_compile Tools/playlist-transcriber/windows/engine.py
+          python -m py_compile desktop-tools/playlist-transcriber/windows/engine.py
           if ($LASTEXITCODE -ne 0) { throw "Python syntax check failed." }
 
       - name: Install Inno Setup
@@ -40,7 +40,7 @@ jobs:
 
       - name: Build installer
         shell: pwsh
-        working-directory: Tools/playlist-transcriber/windows
+        working-directory: desktop-tools/playlist-transcriber/windows
         run: |
           New-Item -ItemType Directory -Force -Path output | Out-Null
           & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer.iss
@@ -50,6 +50,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Vengrath-Transkrybent-Setup
-          path: Tools/playlist-transcriber/windows/output/*.exe
+          path: desktop-tools/playlist-transcriber/windows/output/*.exe
           if-no-files-found: error
           retention-days: 30

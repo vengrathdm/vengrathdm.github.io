@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "metadata": {
+    "id": "arcanum-world",
+    "name": "Arcanum — atlas kontynentu",
+    "mapId": "arcanum-world",
+    "updatedAt": "2026-11-24",
+    "notes": "Nazwy i opisy odnoszą się do świata gry Arcanum: Of Steamworks and Magick Obscura. Znaczniki są rozmieszczone na zachowanej siatce mapy projektu i mają charakter orientacyjny, nie są odwzorowaniem współrzędnych z gry."
+  },
+  "regions": {
+    "political": [
+      {
+        "id": "unified-kingdom",
+        "name": "Zjednoczone Królestwo",
+        "color": "#9a9b65",
+        "description": "Uprzemysłowione państwo z Tarantem i Ashbury jako głównymi ośrodkami.",
+        "fillStyle": "tint",
+        "hexes": [
+          "A1:3030",
+          "A1:3031",
+          "A1:3032",
+          "A1:3130",
+          "A1:3131",
+          "A1:3132",
+          "A1:3230",
+          "A1:3231",
+          "A1:3232"
+        ]
+      },
+      {
+        "id": "cumbria",
+        "name": "Królestwo Cumbrii",
+        "color": "#a84f35",
+        "description": "Podupadłe królestwo ze stolicą w Dernholm; tradycja ściera się tu z nowoczesnością.",
+        "fillStyle": "hatch",
+        "hexes": [
+          "A1:5550",
+          "A1:5551",
+          "A1:5552",
+          "A1:5650",
+          "A1:5651",
+          "A1:5652",
+          "A1:5750",
+          "A1:5751",
+          "A1:5752"
+        ]
+      }
+    ],
+    "geographical": [
+      {
+        "id": "glimmering-forest",
+        "name": "Lśniący Las",
+        "color": "#647a61",
+        "description": "Leśna kraina elfów, w której technologia spotyka się z nieufnością i starą magią.",
+        "fillStyle": "tint",
+        "hexes": [
+          "A1:4240",
+          "A1:4241",
+          "A1:4340",
+          "A1:4341",
+          "A1:4440",
+          "A1:4441"
+        ]
+      }
+    ]
+  },
+  "markers": [
+    {
+      "id": "pin-crash",
+      "name": "Wrak IFS Zephyr",
+      "style": "ruin",
+      "color": "#c18a55",
+      "description": "Miejsce katastrofy sterowca. Początek historii Żyjącego.",
+      "hex": "A1:3031"
+    },
+    {
+      "id": "pin-shrouded",
+      "name": "Zamglone Wzgórza",
+      "style": "settlement",
+      "color": "#b5c080",
+      "description": "Górnicze miasteczko, kopalnia Bessie Toone i pierwsze zderzenie magii z maszyną parową.",
+      "hex": "A1:3131"
+    },
+    {
+      "id": "pin-tarant",
+      "name": "Tarant",
+      "style": "settlement",
+      "color": "#b5c080",
+      "description": "Stolica Zjednoczonego Królestwa, miasto fabryk, kolei, gazet i gwałtownych przemian.",
+      "hex": "A1:3231"
+    },
+    {
+      "id": "pin-blackroot",
+      "name": "Black Root",
+      "style": "settlement",
+      "color": "#b5c080",
+      "description": "Miasto Cumbrii, związane z handlem i warsztatem Liama.",
+      "hex": "A1:4241"
+    },
+    {
+      "id": "pin-dernholm",
+      "name": "Dernholm",
+      "style": "landmark",
+      "color": "#c18a55",
+      "description": "Stolica Cumbrii i siedziba króla Praetora.",
+      "hex": "A1:4848"
+    },
+    {
+      "id": "pin-caladon",
+      "name": "Caladon",
+      "style": "settlement",
+      "color": "#b5c080",
+      "description": "Nadmorskie królestwo rządzone przez króla Farada.",
+      "hex": "A1:5651"
+    },
+    {
+      "id": "pin-qintarra",
+      "name": "Qintarra",
+      "style": "landmark",
+      "color": "#8b9a68",
+      "description": "Ukryte miasto elfów w Lśniącym Lesie, niechętne technologicznym wpływom.",
+      "hex": "A1:5954"
+    },
+    {
+      "id": "pin-wheel",
+      "name": "Klan Koła",
+      "style": "landmark",
+      "color": "#8b9a68",
+      "description": "Jedna z najważniejszych twierdz krasnoludów w Górach Szarej Skały.",
+      "hex": "A1:5350"
+    },
+    {
+      "id": "pin-tulla",
+      "name": "Tulla",
+      "style": "landmark",
+      "color": "#7596a1",
+      "description": "Miasto magów, do którego technologia nie ma wstępu.",
+      "hex": "A1:5750"
+    }
+  ]
+}

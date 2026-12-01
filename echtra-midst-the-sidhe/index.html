@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080e0b">
+<title>Echtra midst the Sidhe — Vengrath</title>
+<meta name="description" content="Irgaelia to kraina celtyckich legend, dawnych bogów, druidów i Sidhe — istot z Drugiego Świata. Tutaj zmiana pór roku nie jest jedynie częścią natury. Jest częścią porządku świata.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Uncial+Antiqua&display=swap" rel="stylesheet">
+<!--
+  ╔═ EDYCJA TREŚCI ═══════════════════════════════════════════════════════════╗
+  ║ Wszystkie dane (hero, postacie, sesje, linki YT) są w tablicach na dole   ║
+  ║ pliku: HERO_IMG, CHARS, CHAPTERS, SESSIONS. Pole yt: 'https://…' dodaje  ║
+  ║ przycisk nagrania. Notatki/Mapa: wstaw iframe do #notatki-viewport /      ║
+  ║ #mapa-viewport.                                                           ║
+  ╚═══════════════════════════════════════════════════════════════════════════╝
+-->
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="prog"></div>
+<header id="nav">
+ <a class="brand" href="/" aria-label="Vengrath — strona główna">
+  <svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#triskele"/></svg><span>Echtra midst the Sidhe</span>
+ </a>
+ <button id="burger" aria-label="Menu" aria-expanded="false"><i></i></button>
+ <ul class="menu" id="menu">
+  <li><a href="#kampania">Kampania</a></li><li><a href="#postaci">Postaci</a></li><li><a href="#kronika">Kronika</a></li><li><a href="#notatki">Notatki</a></li><li><a href="#mapa">Mapa</a></li>
+ </ul>
+</header><button id="audio-toggle" class="audio-toggle" type="button" aria-label="Odtwórz muzykę" title="Odtwórz muzykę">▶</button>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <g id="triskele" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" style="color:#ecd08a">
+   <g id="tarm"><path d="M0 0C0 -10 3 -22 14 -30C26 -38 40 -30 38 -18C36 -8 24 -6 20 -14C17 -20 24 -24 28 -20"/></g>
+   <use href="#tarm" transform="rotate(120)"/><use href="#tarm" transform="rotate(240)"/>
+   <circle r="3" fill="currentColor" stroke="none"/>
+  </g>
+ </defs>
+</svg>
+
+<main>
+<!-- ═══════════ HERO ═══════════ -->
+<section id="hero" aria-label="Echtra midst the Sidhe">
+ <div class="h-sky"></div>
+ <div class="h-bg" id="hbg"></div>
+ <div class="h-fall" aria-hidden="true">
+  <svg viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax slice">
+   <defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1c15"/><stop offset="1" stop-color="#050a08"/></linearGradient></defs>
+   <circle cx="1180" cy="150" r="46" fill="#e8e0c0" opacity=".85"/><circle cx="1180" cy="150" r="100" fill="#e8e0c0" opacity=".06"/>
+   <path d="M0 470C200 430 330 400 520 420S860 470 1040 430 1400 380 1600 420V600H0Z" fill="#0a1510"/>
+   <g fill="url(#hg)"><path d="M0 520C260 470 420 450 640 480S1020 520 1240 470 1500 460 1600 480V600H0Z"/></g>
+   <g fill="#050a08"><path d="M1040 482l12-96 14-10 18 6 10 100z"/><path d="M1110 484l6-74 16-12 14 8 4 78z"/><path d="M1192 480l14-110 12-8 20 12 6 104z"/><path d="M1270 484l6-50 12-8 12 6 8 54z"/><path d="M1124 366l92 6 4 14-100-2z"/></g>
+   <g fill="#050a08" opacity=".95"><path d="M60 480q40-170 70-10l22-120 28 130 30-80 24 90z" transform="translate(0 30)"/><path d="M180 500q30-190 80-20l30-140 24 150 30-70 30 100z" transform="translate(30 14)"/><path d="M1380 500q30-150 70 0l24-100 20 110 36-70 20 80z"/></g>
+  </svg>
+ </div>
+ <div class="h-shade"></div><div class="h-fog"></div>
+ <canvas id="embers"></canvas>
+ <div class="h-ring" aria-hidden="true"><svg viewBox="-200 -200 400 400" id="ringsvg"></svg></div>
+ <div class="h-in" id="hin">
+  <div class="h-eye">Irgaelia</div>
+  <h1 class="title" id="title" aria-label="Echtra">Echtra</h1>
+  <div class="h-sub">midst the <b>Sidhe</b></div>
+  <div class="h-og" id="hog" aria-hidden="true"></div>
+ </div>
+ <a class="cue" href="#kampania"><span>Wejdź</span><i></i></a>
+</section>
+
+<!-- ═══════════ KAMPANIA ═══════════ -->
+<section id="kampania" class="sec">
+ <div class="bgwash"></div>
+ <div class="wrap">
+  <div class="eyebrow rv" data-og="sceal">Kampania</div>
+  <h2 class="h rv" style="--d:.08s">Irgaelia</h2>
+  <div class="kgrid">
+   <div class="kt">
+    <p class="rv">Irgaelia to kraina wyjęta z celtyckich legend — świat dawnych bogów, druidów i Sidhe, mieszkańców Innego Świata, którzy nigdy nie odeszli, tylko cierpliwie czekają za zasłoną. Tu pory roku nie są pogodą. Są porządkiem świata, a każda z nich ma swoją cenę, swojego pana i swoje święto.</p>
+    <p class="rv" style="--d:.1s">Szóstka nieznajomych zasiada przy jednym stole w noc Samhain, kiedy granica między światami jest najcieńsza. Zanim ognisko dopali się do końca, ich los zostaje splątany z Radą Druidów, wiecznie nadchodzącą zimą i królem, który obiecuje złoto za rzeczy, o których lepiej nie pytać.</p>
+    <p class="rv" style="--d:.2s"><em>Echtra</em> to w starej irlandzkiej tradycji opowieść o podróży do Innego Świata. Ta jeszcze się nie skończyła. Drużyna stoi dziś u progu przeprawy przez morze, ku ziemi Fomorian.</p>
+    <div class="facts rv" style="--d:.1s">
+     <div><b>28</b><span>Sesji</span></div><div><b>5</b><span>Bohaterów</span></div><div><b>VII</b><span>Rozdział</span></div><div><b>5e</b><span>System D&amp;D</span></div>
+    </div>
+   </div>
+   <div class="wheel rv" style="--d:.15s" id="wheel">
+    <svg viewBox="-240 -240 480 480" id="wsvg" role="img" aria-label="Koło roku z czterema świętami ognia"></svg>
+    <div class="cap"><div><b id="wc-t">Samhain</b><small id="wc-d">Tu zaczyna się opowieść</small></div></div>
+   </div>
+  </div>
+  <blockquote class="quote rv">Zima nie jest końcem. To tylko pora, w której świat ma czas, żeby cię posłuchać.<small>Pieśń z Cuilfeorna</small></blockquote>
+ </div>
+</section>
+
+<svg class="plait" data-plait aria-hidden="true"></svg>
+
+<!-- ═══════════ POSTACI ═══════════ -->
+<section id="postaci" class="sec">
+ <div class="wrap">
+  <div class="eyebrow rv" data-og="laoch">Postaci</div>
+  <h2 class="h rv" style="--d:.08s">Drużyna</h2>
+  
+  <div class="cards" id="cards"></div>
+ </div>
+</section>
+<dialog id="dlg" aria-label="Karta postaci"></dialog>
+
+<svg class="plait" data-plait aria-hidden="true"></svg>
+
+<!-- ═══════════ KRONIKA ═══════════ -->
+<section id="kronika" class="sec">
+ <div class="bgwash"></div>
+ <div class="wrap">
+  <div class="k-top">
+   <div>
+    <div class="eyebrow rv" data-og="annala">Kronika</div>
+    <h2 class="h rv" style="--d:.08s;margin-bottom:.4rem">Zapis sesji</h2>
+    
+   </div>
+   <div class="k-tools rv"><button class="pill" id="k-open">Rozwiń wszystkie</button><button class="pill" id="k-close">Zwiń</button></div>
+  </div>
+  <div class="k-wrap">
+   <nav class="k-idx" id="k-idx" aria-label="Rozdziały"></nav>
+   <div class="k-list" id="k-list"></div>
+  </div>
+ </div>
+</section>
+
+<svg class="plait" data-plait aria-hidden="true"></svg>
+
+<!-- ═══════════ NOTATKI ═══════════ -->
+<section id="notatki" class="sec vp-sec">
+ <div class="bgwash"></div>
+ <div class="wrap">
+  <div class="vp-head">
+   <div><div class="eyebrow rv" data-og="ogam">Notatki</div><h2 class="h rv" style="--d:.08s;margin-bottom:0">Mapa myśli</h2></div>
+   
+  </div>
+  <div class="vp rv" id="notatki-viewport" data-vp="notatki">
+   <svg class="kn a" data-knot></svg><svg class="kn b" data-knot></svg><svg class="kn c" data-knot></svg><svg class="kn d" data-knot></svg>
+   <div class="ph"><svg viewBox="-50 -50 100 100"><use href="#triskele"/></svg><h3>Notatki</h3><p>Tu zostanie osadzony viewport Twojej strony z mapą myśli.</p><code>#notatki-viewport</code></div>
+  </div>
+ </div>
+</section>
+
+<!-- ═══════════ MAPA ═══════════ -->
+<section id="mapa" class="sec vp-sec">
+ <div class="bgwash"></div>
+ <div class="wrap">
+  <div class="vp-head">
+   <div><div class="eyebrow rv" data-og="tir">Mapa</div><h2 class="h rv" style="--d:.08s;margin-bottom:0">Ziemie i morza</h2></div>
+   
+  </div>
+  <div class="vp rv" id="mapa-viewport" data-vp="mapa">
+   <svg class="kn a" data-knot></svg><svg class="kn b" data-knot></svg><svg class="kn c" data-knot></svg><svg class="kn d" data-knot></svg>
+   <div class="ph"><svg viewBox="-50 -50 100 100"><use href="#triskele"/></svg><h3>Mapa</h3><p>Tu zostanie osadzony viewport Twojej mapy interaktywnej.</p><code>#mapa-viewport</code></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <svg class="plait" data-plait aria-hidden="true" style="margin-bottom:2.5rem"></svg>
+</footer>
+
+<script defer src="./app.js"></script>
+</body>
+</html>
