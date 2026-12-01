@@ -1,63 +1,130 @@
 {
-  "campaign": {
-    "kicker": "AUTORSKA KAMPANIA · FANTASY / SCIENCE FANTASY",
-    "title": "Shards of the Past",
-    "heroFirstLine": "Shards of",
-    "heroSecondLine": "the Past",
-    "lead": "Shards of the Past to autorska kampania fantasy osadzona w Antarriah — świecie, w którym pozostałości dawnej cywilizacji są zarazem znaleziskami archeologicznymi i śladami technologii, której przeznaczenia nikt już nie rozumie.",
-    "introTitle": "Nie wszystko powinno zostać ponownie uruchomione",
-    "introParagraphs": [
-      "Nie wszystko, co przetrwało tysiące lat, powinno zostać ponownie uruchomione.",
-      "Na Antarriah pustynne piaski skrywają bunkry, świątynie i kompleksy pozostawione przez cywilizację, której technologia wyprzedza współczesny świat o tysiąclecia.",
-      "Wolne Miasto Sorsaler jest punktem wyjścia: śledztwo w sprawie zaginionych uczonych prowadzi do Zaginionych Archiwów, reliktów Pradawnych i uszkodzonej sztucznej inteligencji.",
-      "To fantasy, w którym magia i dawna technologia współistnieją, lecz nie dają się łatwo od siebie odróżnić. W ruinach można znaleźć systemy, maszyny i wiedzę, których funkcji mieszkańcy świata nie potrafią już wyjaśnić.",
-      "Gdy Alexander Grisseaux rusza ku Kuźni Strażników — latającej fortecy zdolnej stworzyć armię — odkrycie przeszłości staje się zagrożeniem dla teraźniejszości. Stawką jest nie tylko władza nad starożytną bronią, lecz także granica oddzielająca świat materialny od Otchłani."
+  "heroImage": "/core/graphics/voronoi/shards-of-the-past.webp",
+  "sections": [
+    [
+      "intro",
+      "Intro"
     ],
-    "dossier": [
+    [
+      "postaci",
+      "Postaci"
+    ],
+    [
+      "kronika",
+      "Kronika"
+    ]
+  ],
+  "groups": {
+    "party": "Drużyna",
+    "allies": "Sojusznicy i NPC",
+    "machines": "Stare Maszyny"
+  },
+  "arcs": [
+    [
+      "Prolog: Wolne Miasto Sorsaler",
       [
-        "FORMAT",
-        "CAMPAIGN BOOK"
-      ],
-      [
-        "ZAKRES",
-        "POZIOMY 2–17"
-      ],
-      [
-        "ŚWIAT",
-        "ANTARRIAH"
-      ],
-      [
-        "RDZEŃ",
-        "PRADAWNI · AI · RUINY"
-      ],
-      [
-        "TON",
-        "SCIENCE FANTASY · TAJEMNICA"
+        [
+          "01",
+          "Nawiedzony dom",
+          "Poziom 2 · Konstrukty",
+          "Dom zmarłego kowala pełen latających mieczy i zbroi. Duch męża ma własny powód, by tu zostać."
+        ],
+        [
+          "02",
+          "Gang orków",
+          "Poziom 3 · Gobliny",
+          "Skoki przestępczości i dziwny narkotyk. Trop prowadzi do rywalki Augury, Królowej Cierni."
+        ],
+        [
+          "03",
+          "Wstają martwi",
+          "Poziom 4 · Nieumarli",
+          "Cmentarz bez opieki przyciągnął nekromantę, który chciał zostać liszem."
+        ],
+        [
+          "04",
+          "Dom aukcyjny ciał",
+          "Poziom 5 · Humanoidy",
+          "Doroczna aukcja niewolników i artefaktów. Trzeba odbić służącą Lady Gloremar."
+        ]
       ]
     ],
-    "audioTitle": "Muzyka świata Antarriah",
-    "audioKicker": "ŚCIEŻKA DŹWIĘKOWA"
-  },
-  "world": {
-    "kicker": "ANTARRIAH / DOKUMENTACJA",
-    "title": "Świat fantasy z warstwą zapomnianej technologii.",
-    "description": "Pradawni pozostawili po sobie świątynie, podziemne kompleksy i maszyny, które współczesne społeczeństwa odczytują przez pryzmat magii, religii i legend.",
-    "sections": [
-      {
-        "kicker": "01 / POD PIASKIEM",
-        "title": "Kompleksy prekursorów",
-        "description": "Bunkry i zatopione instalacje ukryte pod pustyniami zawierają urządzenia, pancerze i systemy stworzone przez cywilizację o możliwościach daleko wykraczających poza obecny poziom świata."
-      },
-      {
-        "kicker": "02 / ŚWIADOMOŚĆ",
-        "title": "Sztuczna inteligencja",
-        "description": "Uszkodzona AI odkryta w dawnym kompleksie nie jest wszechmocnym bytem. To zaawansowany, lecz ograniczony system — możliwy do naprawy, zrozumienia i wykorzystania, z konsekwencjami zależnymi od decyzji bohaterów."
-      },
-      {
-        "kicker": "03 / ZAGROŻENIE",
-        "title": "Kuźnia Strażników",
-        "description": "Latająca forteca i możliwość stworzenia ogromnej armii łączą technologiczną spuściznę Pradawnych z zagrożeniem otwarcia świata materialnego na wpływ Otchłani."
-      }
+    [
+      "Główny łuk: Shards of the Past",
+      [
+        [
+          "05",
+          "Śladem Szarego Człowieka",
+          "Kanały i Zaginione Archiwa",
+          "Znikający uczeni, wejście do Archiwów i księga z lokalizacją Świątyni Pradawnych."
+        ],
+        [
+          "06",
+          "Jaskinie Czarnego Uśmiechu",
+          "Plemię gnolli",
+          "Blackfur, kwas i tunel do Grobowca Pradawnych."
+        ],
+        [
+          "07",
+          "Wewnętrzne Sanktuarium",
+          "ICCAI",
+          "Uszkodzona sztuczna inteligencja prosi o naprawę. Zaczyna się poszukiwanie części."
+        ],
+        [
+          "08",
+          "Zbroja Pradawnych",
+          "Ukryta zatoka",
+          "Aboleth zniewolił przemytników. Pod wodą czeka stara baza morska."
+        ],
+        [
+          "09",
+          "Płomień Arkanów",
+          "Klasztor i piramida",
+          "Opętany feniks, Zoltar Zbezczeszczający i statek VCI „Fury”."
+        ],
+        [
+          "10",
+          "Święta Krew",
+          "Zakon Świętej Krwi",
+          "Upadłe opactwo bloodmaga Thalnosa i klucz do wieży."
+        ],
+        [
+          "11",
+          "Laska Mocy",
+          "Wieża Hasedokiego",
+          "Dwadzieścia cztery piętra pułapek, zagadek i chorego archimaga."
+        ],
+        [
+          "12",
+          "Tablica Pradawnych",
+          "Knife’s Edge",
+          "Wertykalne klify, gricki i trzy klucze do bramy."
+        ],
+        [
+          "13",
+          "Umysł Boga",
+          "Dżungla Dihtilla",
+          "Dwa zielone smoki, szalone enty i Heart of Metal."
+        ],
+        [
+          "14",
+          "Krew Pradawnych",
+          "Louthesdon",
+          "Wojna Seers z Shamani o ziggurat i próbkę krwi."
+        ],
+        [
+          "15",
+          "Kuźnia Strażników",
+          "Nexus",
+          "Latająca forteca wielkości miasta i fabryka armii maszyn."
+        ],
+        [
+          "16",
+          "Worldmantle",
+          "Finał",
+          "Szary Człowiek, egzoszkielet i los bariery przed Otchłanią."
+        ]
+      ]
     ]
-  }
+  ]
 }
