@@ -190,38 +190,7 @@ function mountAudioPlayerButton(player, color = "#d4aa62") {
   return button;
 }
 
-(() => {
-  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
-  if (!finePointer.matches || document.querySelector(".vengrath-cursor")) return;
-  const cursor = node("span", "vengrath-cursor");
-  cursor.setAttribute("aria-hidden", "true");
-  document.body.append(cursor);
-  let frame = 0;
-  let x = -100;
-  let y = -100;
-  document.addEventListener("pointermove", (event) => {
-    if (event.pointerType === "touch") return;
-    x = event.clientX;
-    y = event.clientY;
-    if (frame) return;
-    frame = requestAnimationFrame(() => {
-      cursor.style.transform = "translate3d(" + x + "px, " + y + "px, 0) translate(-50%, -50%)";
-      cursor.classList.add("is-visible");
-      frame = 0;
-    });
-  }, {passive: true});
-  document.addEventListener("pointerover", (event) => {
-    const target = event.target instanceof Element ? event.target : null;
-    cursor.classList.toggle("is-hovering", Boolean(target?.closest("a, button, [role='button'], input, textarea, select, summary, label, .cell, .map-pin")));
-  });
-  document.addEventListener("pointerdown", (event) => {
-    if (event.pointerType !== "touch") cursor.classList.add("is-pressed");
-  });
-  document.addEventListener("pointerup", () => cursor.classList.remove("is-pressed"));
-  document.addEventListener("pointercancel", () => cursor.classList.remove("is-pressed"));
-  document.addEventListener("pointerleave", () => cursor.classList.remove("is-visible"));
-  document.addEventListener("pointerenter", () => cursor.classList.add("is-visible"));
-})();
+/* Cursor behavior is centralized in /core/cursor/cursor.js. */
 
 const campaignAudio = new AudioPlayer({
   src: "/page/tomb-of-annihilation/res/audio/tomb-of-annihilation.mp3",

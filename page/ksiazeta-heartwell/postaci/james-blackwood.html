@@ -188,14 +188,7 @@ footer{margin-top:44px;text-align:center;font:12px var(--type);letter-spacing:.0
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-/* ===== KURSOR HEARTWELL (romb) — tylko dla myszy ===== */
-@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
-  body.ksiazeta-heartwell-page,body.ksiazeta-heartwell-page *{cursor:none!important}
-  .hw-cursor{position:fixed;top:0;left:0;z-index:2147483647;width:28px;height:28px;pointer-events:none;opacity:0;transition:opacity .12s,width .14s,height .14s}
-  .hw-cursor::before,.hw-cursor::after{content:"";position:absolute;inset:3px;border:1px solid var(--amber);transform:rotate(45deg);box-shadow:0 0 7px rgba(212,160,60,.28)}
-  .hw-cursor::after{inset:11px;border:0;background:var(--stamp);box-shadow:0 0 0 1px var(--amber)}
-  .hw-cursor.on{opacity:1}.hw-cursor.hov{width:38px;height:38px}.hw-cursor.dn{width:22px;height:22px}
-}
+/* Cursor appearance and behavior are provided by the shared Vengrath cursor engine. */
 
 /* ===== DRUK — tylko arkusz i karta ===== */
 @media print{
@@ -205,7 +198,7 @@ footer{margin-top:44px;text-align:center;font:12px var(--type);letter-spacing:.0
 }
 </style>
 </head>
-<body class="ksiazeta-heartwell-page">
+<body class="ksiazeta-heartwell-page" data-cursor-theme="heartwell">
 <div class="shell">
   <nav class="rail" aria-label="Sekcje karty postaci">
     <div class="badge" id="badge">HW</div>
@@ -659,16 +652,9 @@ const C = {
   });
   show(location.hash.slice(1));
 
-  /* Kursor Heartwell */
-  if (matchMedia("(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)").matches) {
-    const c = document.createElement("span"); c.className = "hw-cursor"; c.setAttribute("aria-hidden", "true"); document.body.appendChild(c);
-    document.addEventListener("pointermove", (e) => { c.style.transform = `translate3d(${e.clientX}px,${e.clientY}px,0) translate(-50%,-50%)`; c.classList.add("on"); }, { passive: true });
-    document.addEventListener("pointerover", (e) => c.classList.toggle("hov", !!e.target.closest("a,button,label,input,[role=tab]")));
-    document.addEventListener("pointerdown", () => c.classList.add("dn"));
-    document.addEventListener("pointerup", () => c.classList.remove("dn"));
-    document.addEventListener("pointerleave", () => c.classList.remove("on"));
-  }
+  /* Cursor lifecycle is centralized in /core/cursor/cursor.js. */
 })();
 </script>
+<script src="/core/cursor/cursor.js" defer></script>
 </body>
 </html>
