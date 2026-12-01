@@ -1,42 +1,54 @@
 # Vengrath
 
-Vengrath is a static website published at <https://vengrathdm.github.io/>. Public pages live directly in the repository root and use root-level slug URLs.
+Vengrath is a static website published with GitHub Pages at <https://vengrathdm.github.io/>. The repository is the source of truth; the publishing workflow assembles the public files and deploys them through GitHub Actions.
 
-## Repository layout
+## Repository map
 
 ```text
 .
-├── index.html              # Voronoi home page at /
-├── core/                   # Shared home assets and canonical data
-├── <slug>/                 # Campaigns, tools, archives, and draft templates
-├── desktop-tools/           # Sources for Windows desktop applications
-├── scripts/                 # Pages artifact assembly
-└── .github/workflows/       # Publishing and desktop build workflows
+├── index.html                 # Home page
+├── core/                       # Shared data, graphics, cursor, and site utilities
+│   ├── data/                   # Canonical site, character, and achievement data
+│   ├── graphics/               # Home cards, icons, and shared artwork
+│   ├── portraits/              # Character portraits
+│   ├── templates/              # Reusable scripts and presentation utilities
+│   └── vendor/leaflet/         # Shared Leaflet files used by campaign maps
+├── <slug>/                     # Public campaigns, tools, and archives
+├── draft-templates/            # Draft campaign page designs
+├── desktop-tools/              # Windows desktop application source
+├── scripts/                    # GitHub Pages artifact assembly
+└── .github/workflows/          # Website publishing and automation
 ```
 
-For example, `the-dragons-due/index.html` is served at `/the-dragons-due/`, and `playlist-transcriber/index.html` at `/playlist-transcriber/`. Public pages do not use `page/`, `Tools/`, `pages/`, or `home/` URL prefixes.
+Every public slug directory is published at the same path. For example, `the-dragons-due/index.html` is available at `/the-dragons-due/`. The root `index.html` is the home page at `/`.
 
-## Home catalogue and canonical data
+## Home page data
 
-- `core/data/site-pages.json` controls the order, labels, tags, visibility, URL, and Voronoi artwork for home cards.
-- `core/graphics/voronoi/` contains the card artwork.
-- `core/data/characters.json` is the canonical character catalogue.
-- `core/data/achievements.json` is the canonical achievement catalogue.
-- `core/portraits/` contains character portraits.
+- `core/data/site-pages.json` defines the home page cards, including their order, labels, tags, visibility, URL, and artwork.
+- `core/graphics/voronoi/` contains the home page card images.
+- `core/data/characters.json` and `core/data/achievements.json` are canonical character and achievement data.
+- `core/portraits/` contains shared character portraits.
 
-Keep campaign-specific presentation, styles, scripts, content, and assets with their slug. Shared core files are available for site-wide data and reusable behavior; page-specific visual design belongs to the page.
+Keep campaign-specific markup, styling, scripts, and assets inside that campaign's slug. Shared assets should live in `core/` only when multiple pages actually use them.
 
-## Adding a slug
+## Heartwell
 
-1. Add a lowercase kebab-case directory in the repository root.
-2. Keep the page's files and local assets inside that directory.
-3. Use `/core/...` for shared core data or assets and `/<slug>/...` for links to the page's own public route.
-4. Add or update a record in `core/data/site-pages.json` when the page should appear on the Voronoi home page.
+The main Książęta Heartwell campaign page is `ksiazeta-heartwell/index.html`. Its six campaign views are sections of one page, addressed by URL fragments such as `#page-overview`, `#page-factions`, `#page-case`, `#page-sessions`, `#page-map`, and `#page-relationships`. Character profiles and the interactive map tools remain separate pages under the same slug.
 
-The home page is the root `index.html`. Keep tool pages and `draft-templates` at the same level as campaigns.
+## Adding a public page
 
-## GitHub Pages publishing
+1. Create a lowercase, kebab-case directory at the repository root.
+2. Add an `index.html` for a page that should open at `/<slug>/`.
+3. Keep the page's unique assets and code within its slug; link to site-wide shared files using `/core/...` URLs.
+4. Add a record to `core/data/site-pages.json` if the page should appear on the home page.
+5. Check that internal links use the published root-level slug paths.
 
-`.github/workflows/pages.yml` assembles a deploy artifact from the root website folders. It excludes repository documentation, build scripts, and desktop application sources. In repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**.
+## GitHub Pages deployment
 
-The `dist/` folder is generated for deployment and is ignored by Git. The source of truth remains the root pages and `core/` data.
+The `Publish Vengrath site` workflow runs on pushes to `main` and manual dispatch. It invokes `scripts/build-pages.mjs` to assemble a temporary `dist/` artifact, then deploys that artifact with GitHub Pages Actions. Desktop application sources and repository-only files are excluded from the public artifact. The generated `dist/` directory is ignored by Git.
+
+In the repository's GitHub settings, configure **Pages → Build and deployment → Source** as **GitHub Actions**. The build uses Node.js built-ins and does not require installing project packages.
+
+## Relationship data automation
+
+The `Update relationship map data` workflow accepts a `repository_dispatch` event with a base64-encoded JSON payload and an optional `target_path`. The target must exactly match one of the relationship data files allow-listed in `.github/workflows/update-relationships.yml`; the workflow validates the JSON structure before writing it and deploying the update.

@@ -1,5 +1,47 @@
 import { createInlineYouTubePlayer } from "/core/templates/YouTubeInlinePlayer/YouTubeInlinePlayer.js";
 
+/* HEARTWELL SECTION NAVIGATION */
+const pageSections = [...document.querySelectorAll(".pages > .page")];
+const pageTabs = [...document.querySelectorAll(".tab-btn[href^='#page-']")];
+const pageTitles = {
+  "page-overview": "Akta miasta",
+  "page-factions": "Miasto",
+  "page-case": "Drużyna",
+  "page-sessions": "Zapiski z kampanii",
+  "page-map": "Mapa Heartwell",
+  "page-relationships": "Mapa Relacji",
+};
+
+function showPageFromHash() {
+  const requestedId = window.location.hash.slice(1);
+  const activeSection = pageSections.find((section) => section.id === requestedId)
+    || pageSections[0];
+
+  if (!activeSection) return;
+
+  pageSections.forEach((section) => {
+    const active = section === activeSection;
+    section.classList.toggle("active", active);
+    section.setAttribute("aria-hidden", String(!active));
+  });
+
+  pageTabs.forEach((tab) => {
+    const active = tab.hash === `#${activeSection.id}`;
+    tab.classList.toggle("active", active);
+    if (active) tab.setAttribute("aria-current", "page");
+    else tab.removeAttribute("aria-current");
+  });
+
+  document.title = `${pageTitles[activeSection.id]} — Książęta Heartwell`;
+
+  if (requestedId && requestedId !== activeSection.id) {
+    window.history.replaceState(null, "", `#${activeSection.id}`);
+  }
+}
+
+showPageFromHash();
+window.addEventListener("hashchange", showPageFromHash);
+
 /* INLINE SESSION RECORDINGS */
 document.querySelectorAll(".report-entry").forEach((entry) => {
   const source = entry.querySelector(".session-youtube");

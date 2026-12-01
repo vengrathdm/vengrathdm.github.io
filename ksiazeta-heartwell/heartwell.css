@@ -3847,3 +3847,59 @@ h4 {
   background: var(--stamp-red);
 }
 
+
+
+/* Embedded atlas viewport */
+.heartwell-map-viewport {
+  width: 100%;
+  height: min(78vh, 1000px);
+  min-height: 680px;
+  overflow: hidden;
+  border: 1px solid var(--kraft-dark);
+  background: #17232a;
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.28);
+}
+.heartwell-map-viewport iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.character-sheet-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  margin-top: 8px;
+  padding: 9px 16px;
+  border: 2px solid var(--stamp-red);
+  background: rgba(139, 32, 32, 0.08);
+  color: var(--stamp-red);
+  font-family: var(--display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    transform 0.15s ease;
+}
+.character-sheet-link:hover {
+  background: var(--stamp-red);
+  color: var(--paper);
+  transform: translateY(-1px);
+}
+.character-sheet-link:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .heartwell-map-viewport {
+    height: 78vh;
+    min-height: 720px;
+  }
+}
