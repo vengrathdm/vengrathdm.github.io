@@ -37,6 +37,7 @@
       if(!PEOPLE.party.length)throw Error("Brak postaci kampanii w characters.json.");
 
 
+      const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
       const $ = (s, r = document) => r.querySelector(s);
       const el = (t, h, c) => { const e = document.createElement(t); if (h) e.innerHTML = h; if (c) e.className = c; return e; };
       const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
