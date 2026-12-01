@@ -1,12 +1,13 @@
 /* Echtra midst the Sidhe — campaign template runtime */
 async function initialize(){
  const [content,chronicle,manifest]=await Promise.all([
-  fetch('./content.json').then(r=>{if(!r.ok)throw Error('content.json');return r.json()}),
-  fetch('./chronicle.json').then(r=>{if(!r.ok)throw Error('chronicle.json');return r.json()}),
-  fetch('./manifest.json').then(r=>{if(!r.ok)throw Error('manifest.json');return r.json()})
+  fetch('/page/echtra-midst-the-sidhe/content.json').then(r=>{if(!r.ok)throw Error('content.json');return r.json()}),
+  fetch('/page/echtra-midst-the-sidhe/chronicle.json').then(r=>{if(!r.ok)throw Error('chronicle.json');return r.json()}),
+  fetch('/page/echtra-midst-the-sidhe/manifest.json').then(r=>{if(!r.ok)throw Error('manifest.json');return r.json()})
  ]);
  const HERO_IMG=content.heroImage,CHARS=content.characters,CHAPTERS=chronicle.chapters,SESSIONS=chronicle.sessions,NEXT=chronicle.next;
  const campaign=content.campaign;
+ if(!Array.isArray(CHARS)||CHARS.length!==6)throw Error('content.json: oczekiwano dokładnie 6 postaci');if(!Array.isArray(CHAPTERS)||!Array.isArray(SESSIONS))throw Error('chronicle.json: brak tablic rozdziałów lub sesji');
  const cc=document.querySelector('#character-count');if(cc)cc.textContent=String(CHARS.length);
  const ac=document.querySelector('#archive-copy');if(ac){const h=document.createElement('h3');h.textContent=campaign.introTitle||'O kampanii';ac.append(h,...(campaign.introParagraphs||[]).map(p=>{const el=document.createElement('p');el.textContent=p;return el}))}
  const ds=document.querySelector('#archive-dossier');if(ds)ds.replaceChildren(...(campaign.dossier||[]).map(([label,value])=>{const el=document.createElement('span'),b=document.createElement('b');b.textContent=label+':';el.append(b,document.createTextNode(' '+value));return el}));
@@ -155,7 +156,7 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
  $$('.ses>button',list).forEach(b=>b.onclick=()=>tg(b.parentElement));
  $('#k-open').onclick=()=>$$('.ses',list).forEach(s=>{s.classList.add('open');$('button',s).setAttribute('aria-expanded',true)});
  $('#k-close').onclick=()=>$$('.ses',list).forEach(s=>{s.classList.remove('open');$('button',s).setAttribute('aria-expanded',false)});
- /* otwórz ostatnią */ tg($('#s28'));
+ /* otwórz ostatnią */ const lastSession=$('#s28');if(lastSession)tg(lastSession);
  /* nić postępu */
  const upd=()=>{const r=list.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.55-r.top)/r.height));list.style.setProperty('--p',p.toFixed(4))};addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
  const cs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('a',idx).forEach(a=>a.classList.toggle('on',a.dataset.c==e.target.id.slice(5)))}),{rootMargin:'-30% 0px -60% 0px'});$$('.chap',list).forEach(c=>cs.observe(c));
@@ -172,4 +173,4 @@ const audioButton=document.querySelector('#audio-toggle');
  }else if(audioButton)audioButton.hidden=true;
 
 }
-initialize().catch(error=>{console.error('Nie udało się uruchomić kampanii Echtra midst the Sidhe.',error);const m=document.createElement('p');m.className='load-error';m.setAttribute('role','alert');m.textContent='Nie udało się wczytać archiwum kampanii.';document.body.prepend(m)});
+initialize().catch(error=>{console.error('Nie udało się uruchomić kampanii Echtra midst the Sidhe.',error);const m=document.createElement('p');m.className='load-error';m.setAttribute('role','alert');m.textContent='Nie udało się uruchomić kampanii: '+(error&&error.message?error.message:String(error));document.body.prepend(m)});
