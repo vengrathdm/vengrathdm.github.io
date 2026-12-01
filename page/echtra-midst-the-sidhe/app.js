@@ -76,7 +76,7 @@ $('#hog').innerHTML=ogham('sidhe');
 })();
 
 /* ═════════════════ NAV ═════════════════ */
-const nav=$('#nav'),prog=$('#prog'),links=$('.menu a[href^="#"]');
+const nav=$('#nav'),prog=$('#prog'),links=$$('.menu a[href^="#"]');
 const sectionIds=['kampania','postaci','kronika','notatki','mapa'];
 function showSection(id,updateHash=true){
  if(id==='hero')id='kampania';
