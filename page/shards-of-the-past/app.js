@@ -33,7 +33,7 @@
 
       };
       const SESSIONS=chronicle.sessions.map(s=>[s.id,s.t,s.meta,s.summary,s.url||""]),NEXT=chronicle.next;
-      const count=$("#player-count");if(count)count.textContent=String(PEOPLE.party.length);
+      const count=document.querySelector("#player-count");if(count)count.textContent=String(PEOPLE.party.length);
       if(!PEOPLE.party.length)throw Error("Brak postaci kampanii w characters.json.");
 
 
