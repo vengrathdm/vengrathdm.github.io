@@ -138,7 +138,7 @@ footer{position:relative;z-index:5;text-align:center;padding:10px 0 30px}footer 
 /* Cursor styles are centralized in /core/cursor/cursor.css. */
 </style>
 </head>
-<body data-cursor-theme="vengrath">
+<body data-cursor-theme="heartwell">
 <div class="fog"></div><div class="fog b"></div><div id="rw" aria-hidden="true"></div>
 <header><div class="emb"></div><div class="row"><div class="logo"><svg viewBox="0 0 40 40"><circle cx="20" cy="18" r="12" fill="#efcb7a"/><path d="M8 38V27l3-3v-5l2-4 2 4v5l2-2v-8l3-7 3 7v8l2 2v-5l2-4 2 4v5l3 3v11z" fill="#070913"/></svg><span>Legends of <i>Barovia</i></span></div><div class="headlinks"><a href="/">VENGRATH</a><a href="https://www.youtube.com/playlist?list=PLAXuFvwFR_kU" target="_blank" rel="noopener noreferrer">PLAYLISTA YOUTUBE ↗</a></div></div><nav id="nav" aria-label="Sekcje kampanii"></nav></header>
 
@@ -293,11 +293,8 @@ function stat(){const l=SE[SE.length-1];$('#lastt').textContent='Ostatnio: S'+St
 
 /* ===== paralaksa ilustracji ===== */
 (function(){addEventListener('pointermove',e=>{const a=$('#art');if(a){a.style.setProperty('--px',((e.clientX/innerWidth-.5)*-16)+'px');a.style.setProperty('--py',((e.clientY/innerHeight-.5)*-10)+'px')}})})();
-
-/* Cursor behavior is centralized in /core/cursor/cursor.js. */
-
 go(location.hash.slice(1)||'intro',false,true);
 </script>
-<script src="/core/cursor/cursor.js" defer></script>
+
 </body>
 </html>

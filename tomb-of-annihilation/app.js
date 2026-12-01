@@ -189,9 +189,6 @@ function mountAudioPlayerButton(player, color = "#d4aa62") {
   document.body.append(button);
   return button;
 }
-
-/* Cursor behavior is centralized in /core/cursor/cursor.js. */
-
 const campaignAudio = new AudioPlayer({
   src: "/tomb-of-annihilation/res/audio/tomb-of-annihilation.mp3",
   storageKey: "vengrath-audio-tomb-of-annihilation-alternate",

@@ -20,6 +20,8 @@ Vengrath is a static website published with GitHub Pages at <https://vengrathdm.
 └── .github/workflows/          # Website publishing and automation
 ```
 
+The Pages build injects one shared cursor runtime on every HTML page: Heartwell is the default, and Red Hand opts into its own cursor with `data-cursor-theme="red-hand"` on `<body>`.
+
 Every public slug directory is published at the same path. For example, `the-dragons-due/index.html` is available at `/the-dragons-due/`. The root `index.html` is the home page at `/`.
 
 ## Home page data
