@@ -1,4 +1,4 @@
-import { Delaunay } from "https://cdn.jsdelivr.net/npm/d3-delaunay@6.0.4/+esm";
+import { Delaunay } from "../core/vendor/load-d3-delaunay.js";
 
 function seededRandom(seed) {
   let value = seed >>> 0;
