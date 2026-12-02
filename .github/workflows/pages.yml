@@ -32,6 +32,15 @@ jobs:
           name: github-pages
           path: dist
 
+      - name: Upload Pages audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pages-audit-report
+          path: build-reports/pages-audit.json
+          if-no-files-found: warn
+          retention-days: 7
+
   deploy:
     needs: build
     permissions:

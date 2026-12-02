@@ -42,6 +42,20 @@ export function checkPagesReferences(siteRoot) {
   );
   const errors = [];
 
+  function readJson(file, kind) {
+    try {
+      return JSON.parse(fs.readFileSync(path.join(siteRoot, file), "utf8"));
+    } catch (error) {
+      errors.push({
+        fromFile: file,
+        kind,
+        value: file,
+        reason: `invalid JSON: ${error.message}`,
+      });
+      return null;
+    }
+  }
+
   function resolve(value, baseFile, fromFile, kind) {
     const clean = localPath(value);
     if (clean === null) return null;
@@ -166,15 +180,19 @@ export function checkPagesReferences(siteRoot) {
 
   for (const file of files) {
     if (file === "core/data/site-pages.json") {
-      const records = JSON.parse(fs.readFileSync(path.join(siteRoot, file), "utf8"));
+      const records = readJson(file, "page registry JSON");
+      if (!Array.isArray(records)) continue;
       records.forEach((record, index) => {
+        if (!record || typeof record !== "object" || Array.isArray(record)) return;
         if (record.url) resolve(record.url, file, `${file} record ${index + 1}`, "page registry URL");
         if (record.image) resolve(record.image, file, `${file} record ${index + 1}`, "page registry image");
+        if (record.manifest) resolve(record.manifest, file, `${file} record ${index + 1}`, "page registry manifest");
       });
     }
 
     if (file.endsWith("/config/map.json")) {
-      const config = JSON.parse(fs.readFileSync(path.join(siteRoot, file), "utf8"));
+      const config = readJson(file, "map configuration JSON");
+      if (!config || typeof config !== "object" || Array.isArray(config)) continue;
       const pageFile = `${path.posix.dirname(path.posix.dirname(file))}/index.html`;
       if (config.image) resolve(config.image, pageFile, file, "map image");
       if (config.dataUrl) resolve(config.dataUrl, pageFile, file, "map data URL");

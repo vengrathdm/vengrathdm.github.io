@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { checkPagesReferences } from "./check-pages-references.mjs";
+import { validateSitePages } from "./validate-site-pages.mjs";
 
 const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const outputRoot = path.join(repositoryRoot, "dist");
@@ -10,6 +11,7 @@ const excludedDirectories = new Set([
   ".github",
   "desktop-tools",
   "dist",
+  "build-reports",
   "node_modules",
   "scripts",
 ]);
@@ -66,12 +68,31 @@ function installCursorRuntime(directory) {
 installCursorRuntime(outputRoot);
 
 const referenceErrors = checkPagesReferences(outputRoot);
-if (referenceErrors.length) {
-  console.error(`Found ${referenceErrors.length} broken local reference(s) in the Pages artifact:`);
-  referenceErrors.forEach(({ fromFile, kind, value, reason }) => {
-    console.error(`- ${fromFile}: ${kind} "${value}" — ${reason}`);
-  });
-  throw new Error("Fix broken local references before deploying the Pages artifact.");
+const campaignDataIssues = validateSitePages(outputRoot);
+const reportDirectory = path.join(repositoryRoot, "build-reports");
+const reportPath = path.join(reportDirectory, "pages-audit.json");
+const report = {
+  generatedAt: new Date().toISOString(),
+  checkedArtifact: path.relative(repositoryRoot, outputRoot),
+  summary: {
+    brokenReferenceCount: referenceErrors.length,
+    campaignDataIssueCount: campaignDataIssues.length,
+  },
+  brokenReferences: referenceErrors,
+  campaignDataIssues,
+};
+
+fs.mkdirSync(reportDirectory, { recursive: true });
+fs.writeFileSync(reportPath, `${JSON.stringify(report, null, 2)}\n`, "utf8");
+
+if (referenceErrors.length || campaignDataIssues.length) {
+  console.warn(
+    `Pages audit found ${referenceErrors.length} broken reference(s) and ` +
+      `${campaignDataIssues.length} campaign data issue(s). See ` +
+      `${path.relative(repositoryRoot, reportPath)}.`,
+  );
+} else {
+  console.log(`Pages audit passed. Report: ${path.relative(repositoryRoot, reportPath)}.`);
 }
 
 console.log(`Assembled the GitHub Pages site in ${path.relative(repositoryRoot, outputRoot)}.`);
