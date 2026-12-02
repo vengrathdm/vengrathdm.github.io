@@ -7,6 +7,9 @@ Vengrath is a static website published with GitHub Pages at <https://vengrathdm.
 ```text
 .
 ├── index.html                 # Home page
+├── home.js                    # Home page entry point
+├── home.css                   # Home page presentation
+├── home/                      # Home-only catalog, rendering, and interaction modules
 ├── core/                       # Shared data, graphics, cursor, and site utilities
 │   ├── data/                   # Canonical site, character, and achievement data
 │   ├── graphics/               # Home cards, icons, and shared artwork

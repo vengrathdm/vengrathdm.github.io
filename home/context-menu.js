@@ -1,0 +1,112 @@
+import { describe } from "./catalog.js";
+
+export function createContextMenu({
+  contextMenu,
+  contextPreview,
+  getRecords,
+  hidePreview,
+}) {
+  function closeContextPreview() {
+    if (contextPreview.hidden) return;
+    contextPreview.classList.remove("is-open");
+    contextPreview.hidden = true;
+  }
+
+  function openContextPreview(record) {
+    document.querySelector("#context-preview-image").src = record.image || "";
+    document.querySelector("#context-preview-image").alt = record.title || "";
+    document.querySelector("#context-preview-category").textContent =
+      (record.tags || []).join(" · ") || "Kolekcja Vengrath";
+    document.querySelector("#context-preview-title").textContent = record.title || "";
+    document.querySelector("#context-preview-description").textContent = describe(record);
+    document.querySelector("#context-preview-open").href = record.url;
+    hidePreview();
+    contextPreview.hidden = false;
+    contextPreview.classList.add("is-open");
+  }
+
+  function closeContextMenu() {
+    contextMenu.classList.remove("is-open");
+    contextMenu.hidden = true;
+    contextMenu.removeAttribute("data-url");
+    contextMenu.removeAttribute("data-image");
+    contextMenu.removeAttribute("data-title");
+  }
+
+  function openContextMenu(record, x, y) {
+    contextMenu.dataset.url = new URL(record.url, location.href).href;
+    contextMenu.dataset.image = new URL(record.image, location.href).href;
+    contextMenu.dataset.title = record.title || "";
+    contextMenu.hidden = false;
+    contextMenu.classList.add("is-open");
+
+    const padding = 10;
+    const rect = contextMenu.getBoundingClientRect();
+    contextMenu.style.left = `${Math.max(padding, Math.min(x, innerWidth - rect.width - padding))}px`;
+    contextMenu.style.top = `${Math.max(padding, Math.min(y, innerHeight - rect.height - padding))}px`;
+  }
+
+  async function copyAddress(value) {
+    try {
+      await navigator.clipboard.writeText(value);
+    } catch (error) {
+      const field = document.createElement("textarea");
+      field.value = value;
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.append(field);
+      field.select();
+      const copied = document.execCommand("copy");
+      field.remove();
+      if (!copied) throw error;
+    }
+  }
+
+  document.querySelector("#context-preview-close").addEventListener("click", closeContextPreview);
+  contextMenu.addEventListener("click", async (event) => {
+    const button = event.target.closest("button[data-action]");
+    if (!button) return;
+
+    const { action } = button.dataset;
+    const { url, image } = contextMenu.dataset;
+    closeContextMenu();
+
+    if (action === "preview") {
+      const record = getRecords().find(
+        (item) => new URL(item.url, location.href).href === url,
+      );
+      if (record) openContextPreview(record);
+    }
+    if (action === "new-tab") window.open(url, "_blank", "noopener,noreferrer");
+    if (action === "open-image") window.open(image, "_blank", "noopener,noreferrer");
+    if (action === "copy-image") {
+      try {
+        await copyAddress(image);
+        button.blur();
+      } catch (error) {
+        console.warn("Could not copy image URL", error);
+      }
+    }
+    if (action === "copy-link") {
+      try {
+        await copyAddress(url);
+        button.blur();
+      } catch (error) {
+        console.warn("Could not copy link address", error);
+      }
+    }
+  });
+
+  document.addEventListener("pointerdown", (event) => {
+    if (!contextMenu.hidden && !contextMenu.contains(event.target)) closeContextMenu();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      if (!contextMenu.hidden) closeContextMenu();
+      if (!contextPreview.hidden) closeContextPreview();
+    }
+  });
+  window.addEventListener("resize", closeContextMenu);
+
+  return { closeContextMenu, openContextMenu };
+}
