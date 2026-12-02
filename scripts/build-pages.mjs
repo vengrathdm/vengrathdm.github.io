@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { checkPagesReferences } from "./check-pages-references.mjs";
 
 const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const outputRoot = path.join(repositoryRoot, "dist");
@@ -63,5 +64,14 @@ function installCursorRuntime(directory) {
 }
 
 installCursorRuntime(outputRoot);
+
+const referenceErrors = checkPagesReferences(outputRoot);
+if (referenceErrors.length) {
+  console.error(`Found ${referenceErrors.length} broken local reference(s) in the Pages artifact:`);
+  referenceErrors.forEach(({ fromFile, kind, value, reason }) => {
+    console.error(`- ${fromFile}: ${kind} "${value}" — ${reason}`);
+  });
+  throw new Error("Fix broken local references before deploying the Pages artifact.");
+}
 
 console.log(`Assembled the GitHub Pages site in ${path.relative(repositoryRoot, outputRoot)}.`);

@@ -50,7 +50,7 @@ The main Książęta Heartwell campaign page is `ksiazeta-heartwell/index.html`.
 
 ## GitHub Pages deployment
 
-The `Publish Vengrath site` workflow runs on pushes to `main` and manual dispatch. It invokes `scripts/build-pages.mjs` to assemble a temporary `dist/` artifact, then deploys that artifact with GitHub Pages Actions. Desktop application sources and repository-only files are excluded from the public artifact. The generated `dist/` directory is ignored by Git.
+The `Publish Vengrath site` workflow runs on pushes to `main` and manual dispatch. It invokes `scripts/build-pages.mjs` to assemble a temporary `dist/` artifact, validate local page, stylesheet, script, data, and image references, then deploys that artifact with GitHub Pages Actions. A broken static reference fails the build before deployment. Desktop application sources and repository-only files are excluded from the public artifact. The generated `dist/` directory is ignored by Git.
 
 In the repository's GitHub settings, configure **Pages → Build and deployment → Source** as **GitHub Actions**. The build uses Node.js built-ins and does not require installing project packages.
 

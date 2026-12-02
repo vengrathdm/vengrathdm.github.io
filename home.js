@@ -25,6 +25,7 @@ const activeTags = new Set();
 let resizeFrame = 0;
 let previewEnabled = false;
 let worldWidth = 0;
+let renderedWorld = null;
 let dragging = false;
 let lastPointerX = 0;
 let lastMoveTime = 0;
@@ -77,6 +78,8 @@ function syncFilters() {
 
 function build() {
   const items = visibleRecords();
+  renderedWorld?.disconnectImageObserver();
+  renderedWorld = null;
   board.replaceChildren();
   emptyState.hidden = items.length > 0;
 
@@ -103,14 +106,14 @@ function build() {
   const cellWidth = cellHeight * 1.6;
   worldWidth = columns * cellWidth;
 
-  board.append(
-    createVoronoiWorld(items, worldWidth, worldHeight, rows, {
-      prefetchPage,
-      showPreview,
-      hidePreview,
-      openContextMenu,
-    }),
-  );
+  renderedWorld = createVoronoiWorld(items, worldWidth, worldHeight, rows, {
+    viewport,
+    prefetchPage,
+    showPreview,
+    hidePreview,
+    openContextMenu,
+  });
+  board.append(renderedWorld.svg);
   board.style.height = `${worldHeight}px`;
 
   const oldWorld = viewport.scrollLeft;

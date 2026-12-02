@@ -69,7 +69,7 @@ export function createVoronoiWorld(
   width,
   height,
   rows,
-  { prefetchPage, showPreview, hidePreview, openContextMenu },
+  { viewport, prefetchPage, showPreview, hidePreview, openContextMenu },
 ) {
   const columns = Math.ceil(items.length / rows);
   const cellWidth = width / columns;
@@ -110,6 +110,22 @@ export function createVoronoiWorld(
   });
   const defs = createSvgElement("defs");
   svg.append(defs);
+  const imageObserver =
+    typeof IntersectionObserver === "function"
+      ? new IntersectionObserver(
+          (entries, observer) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const image = entry.target;
+              const source = image.dataset.imageSource;
+              if (source) image.setAttribute("href", source);
+              image.removeAttribute("data-image-source");
+              observer.unobserve(image);
+            });
+          },
+          { root: viewport, rootMargin: "0px 600px" },
+        )
+      : null;
 
   sites.forEach((site, index) => {
     const [, , record, copy, itemIndex] = site;
@@ -133,22 +149,29 @@ export function createVoronoiWorld(
     const anchor = createSvgElement("a", {
       href: record.url,
       class: "cell",
-      tabindex: "0",
+      tabindex: copy === 1 ? "0" : "-1",
       "aria-label": `${record.title} — ${(record.tags || []).join(", ")}`,
     });
+    if (copy !== 1) anchor.setAttribute("aria-hidden", "true");
     const image = createSvgElement("image", {
       x,
       y,
       width: cellW,
       height: cellH,
-      href: record.image || "",
       preserveAspectRatio: "xMidYMid slice",
       "clip-path": `url(#${id})`,
       class: "cell-image",
       fetchpriority: copy === 1 ? "high" : "low",
       decoding: "async",
-      loading: copy === 1 ? "eager" : "lazy",
+      loading: "lazy",
     });
+    const imageSource = record.image || "";
+    if (imageObserver) {
+      image.dataset.imageSource = imageSource;
+      imageObserver.observe(image);
+    } else if (imageSource) {
+      image.setAttribute("href", imageSource);
+    }
     anchor.append(image, createSvgElement("path", { d: path, class: "cell-shade" }));
 
     const labels = createSvgElement("g", { "clip-path": `url(#${id})` });
@@ -205,5 +228,10 @@ export function createVoronoiWorld(
     svg.append(anchor);
   });
 
-  return svg;
+  return {
+    svg,
+    disconnectImageObserver() {
+      imageObserver?.disconnect();
+    },
+  };
 }
