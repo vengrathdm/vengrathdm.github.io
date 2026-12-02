@@ -23,6 +23,7 @@ const clearActiveFilters = $("#clear-active-filters");
 let records = [];
 const activeTags = new Set();
 let resizeFrame = 0;
+let searchBuildTimer = 0;
 let previewEnabled = false;
 let worldWidth = 0;
 let renderedWorld = null;
@@ -77,6 +78,8 @@ function syncFilters() {
 }
 
 function build() {
+  window.clearTimeout(searchBuildTimer);
+  searchBuildTimer = 0;
   const items = visibleRecords();
   renderedWorld?.disconnectImageObserver();
   renderedWorld = null;
@@ -194,10 +197,21 @@ document.addEventListener("keydown", (event) => {
   filters.querySelector(".filter-group.is-open [data-filter-toggle]")?.focus();
 });
 
+function rebuildSearchResults() {
+  window.clearTimeout(searchBuildTimer);
+  searchBuildTimer = 0;
+  build();
+}
+
 search.addEventListener("input", () => {
   syncFilters();
   hidePreview();
-  build();
+  window.clearTimeout(searchBuildTimer);
+  searchBuildTimer = window.setTimeout(rebuildSearchResults, 250);
+});
+
+search.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") rebuildSearchResults();
 });
 
 function clearFilters() {

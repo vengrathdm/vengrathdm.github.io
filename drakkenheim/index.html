@@ -1828,7 +1828,43 @@ async function loadChronicle(){const response=await fetch('./chronicle.json');
   if(!response.ok)throw Error('HTTP '+response.status);
   const data=await response.json();
   const root=$('#tl');
-  (data.sessions||[]).forEach((session,index)=>{const article=document.createElement('article');article.className='ev rv';const card=document.createElement('div');card.className='cd';const date=document.createElement('div');date.className='d';date.textContent=String(session.sessionNumber||session.number||('SESJA '+(index+1))).toUpperCase();const title=document.createElement('h3');title.textContent=session.title||'Bez tytułu';const description=document.createElement('p');description.textContent=session.description||session.notes||'Zapis sesji w archiwum kampanii.';const links=document.createElement('div');links.className='recording-links';(session.recordings||[]).forEach((recording,i)=>{if(!recording.url)return;const a=document.createElement('a');a.href=recording.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=(session.recordings.length>1?'CZĘŚĆ '+(recording.partNumber||i+1):'ODTWÓRZ SESJĘ')+' ↗';links.append(a)});if(!links.childElementCount)links.hidden=true;card.append(date,title,description,links);article.append(card);root.append(article)});
+  (data.sessions || []).forEach((session, index) => {
+    const article = document.createElement("article");
+    article.className = "ev rv";
+    const card = document.createElement("div");
+    card.className = "cd";
+
+    const date = document.createElement("div");
+    date.className = "d";
+    date.textContent = String(
+      session.sessionNumber || session.number || `SESJA ${index + 1}`,
+    ).toUpperCase();
+    const title = document.createElement("h3");
+    title.textContent = session.title || "Bez tytułu";
+    const description = document.createElement("p");
+    description.textContent =
+      session.description || session.notes || "Zapis sesji w archiwum kampanii.";
+
+    const links = document.createElement("div");
+    links.className = "recording-links";
+    (session.recordings || []).forEach((recording, recordingIndex) => {
+      if (!recording.url) return;
+      const link = document.createElement("a");
+      link.href = recording.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent =
+        (session.recordings.length > 1
+          ? `CZĘŚĆ ${recording.partNumber || recordingIndex + 1}`
+          : "ODTWÓRZ SESJĘ") + " ↗";
+      links.append(link);
+    });
+    if (!links.childElementCount) links.hidden = true;
+
+    card.append(date, title, description, links);
+    article.append(card);
+    root.append(article);
+  });
   rv()}
 loadChronicle().catch(error=>{console.error('Nie udało się wczytać kroniki Drakkenheim:',error);const p=document.createElement('p');p.className='vp';p.textContent='Nie udało się wczytać kroniki sesji.';$('#tl').append(p)});
 

@@ -6,13 +6,31 @@ export function createContextMenu({
   getRecords,
   hidePreview,
 }) {
+  let previewReturnFocus = null;
+
+  function restorePreviewFocus() {
+    const target = previewReturnFocus;
+    previewReturnFocus = null;
+    if (
+      target?.isConnected &&
+      !target.closest('[aria-hidden="true"]') &&
+      !target.closest("[inert]")
+    ) {
+      target.focus();
+    } else {
+      document.querySelector("#search")?.focus();
+    }
+  }
+
   function closeContextPreview() {
     if (contextPreview.hidden) return;
     contextPreview.classList.remove("is-open");
     contextPreview.hidden = true;
+    restorePreviewFocus();
   }
 
-  function openContextPreview(record) {
+  function openContextPreview(record, returnFocus = document.activeElement) {
+    previewReturnFocus = returnFocus;
     document.querySelector("#context-preview-image").src = record.image || "";
     document.querySelector("#context-preview-image").alt = record.title || "";
     document.querySelector("#context-preview-category").textContent =
@@ -23,6 +41,7 @@ export function createContextMenu({
     hidePreview();
     contextPreview.hidden = false;
     contextPreview.classList.add("is-open");
+    document.querySelector("#context-preview-close")?.focus();
   }
 
   function closeContextMenu() {
@@ -33,7 +52,8 @@ export function createContextMenu({
     contextMenu.removeAttribute("data-title");
   }
 
-  function openContextMenu(record, x, y) {
+  function openContextMenu(record, x, y, returnFocus) {
+    previewReturnFocus = returnFocus || document.activeElement;
     contextMenu.dataset.url = new URL(record.url, location.href).href;
     contextMenu.dataset.image = new URL(record.image, location.href).href;
     contextMenu.dataset.title = record.title || "";
@@ -75,7 +95,7 @@ export function createContextMenu({
       const record = getRecords().find(
         (item) => new URL(item.url, location.href).href === url,
       );
-      if (record) openContextPreview(record);
+      if (record) openContextPreview(record, previewReturnFocus);
     }
     if (action === "new-tab") window.open(url, "_blank", "noopener,noreferrer");
     if (action === "open-image") window.open(image, "_blank", "noopener,noreferrer");

@@ -218,7 +218,7 @@ export function createVoronoiWorld(
     anchor.addEventListener("pointerleave", hidePreview);
     anchor.addEventListener("contextmenu", (event) => {
       event.preventDefault();
-      openContextMenu(record, event.clientX, event.clientY);
+      openContextMenu(record, event.clientX, event.clientY, anchor);
     });
     anchor.addEventListener("focus", () => {
       prefetchPage(record);

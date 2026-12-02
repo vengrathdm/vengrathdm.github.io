@@ -68,7 +68,60 @@ class CharacterGallery{constructor(root,options){this.root=root;
     if(!selected.length){this.root.append(el("p","character-gallery__empty","Brak postaci spełniających kryteria."));
       return;
       }const grid=el("div","character-gallery");
-    selected.forEach(c=>{const card=el("article","character-card");card.dataset.status=c.status||"";const badges=el("div","character-card__achievements"),earned=(c.achievementIds||[]).map(id=>defs.get(id)).filter(Boolean);earned.forEach(a=>{const b=el("span","achievement-badge",a.icon||"✦");b.title=a.name||a.id;badges.append(b);});const portrait=el("div","character-card__portrait"),img=el("img");img.src=c.portrait;img.alt=c.character||"Portret postaci";img.loading="lazy";portrait.append(img,el("span","character-card__status",c.status||""));const body=el("div","character-card__body");body.append(el("h3","",c.character||"Nieznana postać"),el("p","character-card__player",c.player||"Nie podano"));for(const [l,v] of [["Kampanie",c.campaigns],["Klasy",c.classes],["Rasa",c.race]]){const row=el("div","character-card__row");row.append(el("span","character-card__label",l),el("span","character-card__value",Array.isArray(v)?v.join(", "):v||"Nie podano"));body.append(row);}card.append(badges,portrait,body,el("p","character-card__achievement-count",earned.length?earned.length+" osiągnięć":"Brak zdobytych osiągnięć"));grid.append(card);});
+    selected.forEach((character) => {
+      const card = el("article", "character-card");
+      card.dataset.status = character.status || "";
+      const badges = el("div", "character-card__achievements");
+      const earned = (character.achievementIds || [])
+        .map((id) => defs.get(id))
+        .filter(Boolean);
+      earned.forEach((achievement) => {
+        const badge = el("span", "achievement-badge", achievement.icon || "✦");
+        badge.title = achievement.name || achievement.id;
+        badges.append(badge);
+      });
+
+      const portrait = el("div", "character-card__portrait");
+      const image = el("img");
+      image.src = character.portrait;
+      image.alt = character.character || "Portret postaci";
+      image.loading = "lazy";
+      portrait.append(image, el("span", "character-card__status", character.status || ""));
+
+      const body = el("div", "character-card__body");
+      body.append(
+        el("h3", "", character.character || "Nieznana postać"),
+        el("p", "character-card__player", character.player || "Nie podano"),
+      );
+      for (const [label, value] of [
+        ["Kampanie", character.campaigns],
+        ["Klasy", character.classes],
+        ["Rasa", character.race],
+      ]) {
+        const row = el("div", "character-card__row");
+        row.append(
+          el("span", "character-card__label", label),
+          el(
+            "span",
+            "character-card__value",
+            Array.isArray(value) ? value.join(", ") : value || "Nie podano",
+          ),
+        );
+        body.append(row);
+      }
+
+      card.append(
+        badges,
+        portrait,
+        body,
+        el(
+          "p",
+          "character-card__achievement-count",
+          earned.length ? earned.length + " osiągnięć" : "Brak zdobytych osiągnięć",
+        ),
+      );
+      grid.append(card);
+    });
     this.root.append(grid);
     }}
 function createChronicleRecord(s,{accent}){const article=el("article","chronicle-record");

@@ -219,7 +219,7 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
     }
-  
+
 /* Draft Templates: exactly one campaign section is visible at a time. */
 section#intro:not(.dt-active),
 section#postaci:not(.dt-active),
@@ -363,7 +363,28 @@ section.dt-active{display:revert}
       function emblem(i, ch, big) {
         const [bg, fg] = [["#0f5a4a", "#d9b45a"], ["#7a1f2b", "#f6e3a1"], ["#1c2b4a", "#d9b45a"], ["#4a3512", "#f6e3a1"]][i % 4];
         const id = "e" + uid++;
-        return `<svg viewBox="0 0 100 130" ${big ? 'class="big"' : ''} role="img" aria-label="Godło: ${ch}"><defs><clipPath id="${id}"><path d="M4 128V50a46 46 0 0 1 92 0v78z"/></clipPath><linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a6a2a"/><stop offset=".4" stop-color="#f6e3a1"/><stop offset="1" stop-color="#8a6a2a"/></linearGradient></defs><g clip-path="url(#${id})"><rect width="100" height="130" fill="${bg}"/><g fill="${fg}" opacity=".28">${rays(50, 96, 10 + i * 2, 120, 150)}</g><circle cx="50" cy="62" r="22" fill="#0a0908" stroke="url(#${id}g)" stroke-width="2.5"/><circle cx="50" cy="62" r="16" fill="none" stroke="${fg}" stroke-width=".8" stroke-dasharray="2 3"/><path d="M4 100h92M4 110h92M4 120h92" stroke="${fg}" stroke-width=".8" opacity=".5"/></g><text x="50" y="75" text-anchor="middle" font-family="Limelight,serif" font-size="34" fill="url(#${id}g)">${ch}</text><path d="M4 128V50a46 46 0 0 1 92 0v78z" fill="none" stroke="url(#${id}g)" stroke-width="3"/><path d="M10 128V50a40 40 0 0 1 80 0v78" fill="none" stroke="${fg}" stroke-width=".7"/></svg>`;
+        return `<svg viewBox="0 0 100 130" ${big ? 'class="big"' : ''} role="img" aria-label="Godło: ${ch}">` +
+          `<defs>` +
+          `<clipPath id="${id}">` +
+          `<path d="M4 128V50a46 46 0 0 1 92 0v78z"/>` +
+          `</clipPath>` +
+          `<linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1">` +
+          `<stop offset="0" stop-color="#8a6a2a"/>` +
+          `<stop offset=".4" stop-color="#f6e3a1"/>` +
+          `<stop offset="1" stop-color="#8a6a2a"/>` +
+          `</linearGradient>` +
+          `</defs>` +
+          `<g clip-path="url(#${id})">` +
+          `<rect width="100" height="130" fill="${bg}"/>` +
+          `<g fill="${fg}" opacity=".28">${rays(50, 96, 10 + i * 2, 120, 150)}</g>` +
+          `<circle cx="50" cy="62" r="22" fill="#0a0908" stroke="url(#${id}g)" stroke-width="2.5"/>` +
+          `<circle cx="50" cy="62" r="16" fill="none" stroke="${fg}" stroke-width=".8" stroke-dasharray="2 3"/>` +
+          `<path d="M4 100h92M4 110h92M4 120h92" stroke="${fg}" stroke-width=".8" opacity=".5"/>` +
+          `</g>` +
+          `<text x="50" y="75" text-anchor="middle" font-family="Limelight,serif" font-size="34" fill="url(#${id}g)">${ch}</text>` +
+          `<path d="M4 128V50a46 46 0 0 1 92 0v78z" fill="none" stroke="url(#${id}g)" stroke-width="3"/>` +
+          `<path d="M10 128V50a40 40 0 0 1 80 0v78" fill="none" stroke="${fg}" stroke-width=".7"/>` +
+          `</svg>`;
       }
       function portal() {
         let arches = "";
