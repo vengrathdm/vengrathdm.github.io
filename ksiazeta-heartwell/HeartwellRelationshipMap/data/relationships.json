@@ -1,580 +1,485 @@
 {
   "schemaVersion": 1,
   "metadata": {
-    "id": "swiatynia-relations",
-    "name": "Świątynia Pierwotnego Zła — sieć powiązań",
-    "updatedAt": "2026-11-24",
-    "layoutModes": {
-      "complete": "manual"
-    },
+    "id": "heartwell-relationships",
+    "name": "Książęta Heartwell — mapa relacji",
+    "updatedAt": "2026-12-03",
+    "notes": "Odtworzono wyłącznie podstawową strukturę frakcji i dzielnic na podstawie artykułu wiki „Struktura kampanii”. Szczegółowe relacje osobiste i fabularne wymagają uzupełnienia.",
     "relationshipTypes": [
       {
-        "name": "ALLY_OF",
-        "description": "Sojusz lub współpraca",
-        "color": "#83a98a",
-        "lineStyle": "solid",
-        "direction": "mutual"
-      },
-      {
-        "name": "SERVES",
-        "description": "Służy / podlega",
-        "color": "#d4a03c",
-        "lineStyle": "solid",
-        "direction": "towards"
-      },
-      {
-        "name": "SEEKS",
-        "description": "Poszukuje",
-        "color": "#9a8ac7",
-        "lineStyle": "dotted",
-        "direction": "towards"
-      },
-      {
-        "name": "CONTROLS",
-        "description": "Kontroluje",
+        "name": "CONTESTS_CONTROL",
+        "description": "Działa w dzielnicy jako jedna z frakcji walczących o kontrolę",
         "color": "#c65c58",
         "lineStyle": "dashed",
-        "direction": "towards"
-      },
-      {
-        "name": "LOCATED_IN",
-        "description": "Znajduje się w",
-        "color": "#8c9caa",
-        "lineStyle": "solid",
-        "direction": "towards"
-      },
-      {
-        "name": "OPPOSES",
-        "description": "Jest wrogiem",
-        "color": "#c65c58",
-        "lineStyle": "dashed",
-        "direction": "mutual"
-      },
-      {
-        "name": "SEEKS_RELIC",
-        "description": "Poszukuje reliktu",
-        "color": "#d4a03c",
-        "lineStyle": "dotted",
         "direction": "towards"
       }
     ],
-    "notes": "Makietowa baza powiązań postaci, frakcji, lokacji, przedmiotów i wydarzeń.",
-    "savedViews": []
+    "layoutModes": {
+      "complete": "force",
+      "political": "force",
+      "organization": "hierarchy"
+    }
   },
   "entities": [
     {
-      "id": "spz-party",
+      "id": "hw-senatorium",
+      "type": "Location",
+      "name": "Senatorium",
+      "notes": "Dzielnica kampanii.",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 200,
+          "y": 160
+        }
+      }
+    },
+    {
+      "id": "hw-kartel-szumu",
+      "type": "Faction",
+      "name": "Kartel Szumu",
+      "notes": "Frakcja działająca w Senatorium.",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 440,
+          "y": 160
+        }
+      }
+    },
+    {
+      "id": "hw-dom-snow",
+      "type": "Faction",
+      "name": "Dom Snów",
+      "notes": "Frakcja działająca w Senatorium.",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 680,
+          "y": 160
+        }
+      }
+    },
+    {
+      "id": "hw-kolekcja",
+      "type": "Faction",
+      "name": "Kolekcja",
+      "notes": "Frakcja działająca w Senatorium.",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 920,
+          "y": 160
+        }
+      }
+    },
+    {
+      "id": "hw-zabraniec",
+      "type": "Location",
+      "name": "Zabraniiec",
+      "notes": "Dzielnica kampanii.",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 1160,
+          "y": 160
+        }
+      }
+    },
+    {
+      "id": "hw-falcone",
+      "type": "Faction",
+      "name": "Dom Falcone",
+      "notes": "Frakcja działająca w Zabrańcu.",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 200,
+          "y": 340
+        }
+      }
+    },
+    {
+      "id": "hw-kurogane",
+      "type": "Faction",
+      "name": "Dom Kurogane",
+      "notes": "Frakcja działająca w Zabrańcu.",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 440,
+          "y": 340
+        }
+      }
+    },
+    {
+      "id": "hw-reyes",
+      "type": "Faction",
+      "name": "Dom Reyes",
+      "notes": "Frakcja działająca w Zabrańcu.",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 680,
+          "y": 340
+        }
+      }
+    },
+    {
+      "id": "hw-apetoria",
+      "type": "Location",
+      "name": "Apetoria",
+      "notes": "Dzielnica kampanii.",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 920,
+          "y": 340
+        }
+      }
+    },
+    {
+      "id": "hw-marchetti",
+      "type": "Faction",
+      "name": "Marchetti",
+      "notes": "Frakcja działająca w Apetorii.",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 1160,
+          "y": 340
+        }
+      }
+    },
+    {
+      "id": "hw-ossuary",
+      "type": "Faction",
+      "name": "Bracia Ossuary",
+      "notes": "Frakcja działająca w Apetorii.",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 200,
+          "y": 520
+        }
+      }
+    },
+    {
+      "id": "hw-czerwone-fartuchy",
+      "type": "Faction",
+      "name": "Czerwone Fartuchy",
+      "notes": "Frakcja działająca w Apetorii.",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 440,
+          "y": 520
+        }
+      }
+    },
+    {
+      "id": "hw-erozja",
+      "type": "Location",
+      "name": "Erozja",
+      "notes": "Dzielnica kampanii.",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 680,
+          "y": 520
+        }
+      }
+    },
+    {
+      "id": "hw-kosciol-jasnego",
+      "type": "Faction",
+      "name": "Kościół Jasnego",
+      "notes": "Frakcja działająca w Erozji.",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 920,
+          "y": 520
+        }
+      }
+    },
+    {
+      "id": "hw-cyrk-zmyslow",
+      "type": "Faction",
+      "name": "Cyrk Zmysłów",
+      "notes": "Frakcja działająca w Erozji.",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 1160,
+          "y": 520
+        }
+      }
+    },
+    {
+      "id": "hw-ocaleni",
+      "type": "Faction",
+      "name": "Ocaleni",
+      "notes": "Frakcja działająca w Erozji.",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 200,
+          "y": 700
+        }
+      }
+    },
+    {
+      "id": "hw-wisielcze-wzgorze",
+      "type": "Location",
+      "name": "Wisielcze Wzgórze",
+      "notes": "Dzielnica kampanii.",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 440,
+          "y": 700
+        }
+      }
+    },
+    {
+      "id": "hw-ashcroftowie",
+      "type": "Faction",
+      "name": "Ashcroftowie",
+      "notes": "Frakcja działająca na Wisielczym Wzgórzu.",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 680,
+          "y": 700
+        }
+      }
+    },
+    {
+      "id": "hw-nienazwani",
+      "type": "Faction",
+      "name": "Nienazwani",
+      "notes": "Frakcja działająca na Wisielczym Wzgórzu.",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 920,
+          "y": 700
+        }
+      }
+    },
+    {
+      "id": "hw-javert",
+      "type": "Faction",
+      "name": "Javert",
+      "notes": "Frakcja działająca na Wisielczym Wzgórzu.",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 1160,
+          "y": 700
+        }
+      }
+    },
+    {
+      "id": "hw-druzyna",
       "type": "Faction",
       "name": "Drużyna",
-      "imageUrl": "",
-      "color": "#65734a",
-      "borderColor": "#d4a03c",
-      "lineStyle": "solid",
-      "notes": "Bohaterowie badający dolinę.",
+      "notes": "Postacie graczy; oś kampanii.",
       "fields": {},
       "customFields": [],
       "positions": {
         "complete": {
-          "x": 670.3849346836848,
-          "y": 393.95153332313316
+          "x": 200,
+          "y": 880
         }
-      },
-      "position": {
-        "x": 600,
-        "y": 450
       }
     },
     {
-      "id": "spz-pelagietta",
-      "type": "Person",
-      "name": "Pelagietta",
-      "imageUrl": "",
-      "color": "#355c6d",
-      "borderColor": "#d4a03c",
-      "lineStyle": "solid",
-      "notes": "Zwiadowczyni. Jej amulet reaguje na relikty żywiołów.",
-      "fields": {},
-      "customFields": [],
-      "positions": {
-        "complete": {
-          "x": 925.6552941359465,
-          "y": 282.2336752182985
-        }
-      },
-      "position": {
-        "x": 420,
-        "y": 250
-      }
-    },
-    {
-      "id": "spz-luekher",
-      "type": "Person",
-      "name": "Luekher",
-      "imageUrl": "",
-      "color": "#355c6d",
-      "borderColor": "#d4a03c",
-      "lineStyle": "solid",
-      "notes": "Paladyn, który przysiągł chronić mieszkańców.",
-      "fields": {},
-      "customFields": [],
-      "positions": {
-        "complete": {
-          "x": 822.9397370199191,
-          "y": 613.4713151780214
-        }
-      },
-      "position": {
-        "x": 600,
-        "y": 180
-      }
-    },
-    {
-      "id": "spz-damira",
-      "type": "Person",
-      "name": "Damira",
-      "imageUrl": "",
-      "color": "#355c6d",
-      "borderColor": "#d4a03c",
-      "lineStyle": "solid",
-      "notes": "Bardka i mistrzyni kamuflażu.",
-      "fields": {},
-      "customFields": [],
-      "positions": {
-        "complete": {
-          "x": 936.3077639894885,
-          "y": 393.19379217475273
-        }
-      },
-      "position": {
-        "x": 780,
-        "y": 250
-      }
-    },
-    {
-      "id": "spz-pchelka",
-      "type": "Person",
-      "name": "Pchełka",
-      "imageUrl": "",
-      "color": "#355c6d",
-      "borderColor": "#d4a03c",
-      "lineStyle": "solid",
-      "notes": "Druidka wyczuwająca skażenie ziemi.",
-      "fields": {},
-      "customFields": [],
-      "positions": {
-        "complete": {
-          "x": 885.5196020136731,
-          "y": 513.9080507111438
-        }
-      },
-      "position": {
-        "x": 780,
-        "y": 570
-      }
-    },
-    {
-      "id": "spz-cult",
-      "type": "Faction",
-      "name": "Kult Pierwotnego Zła",
-      "imageUrl": "",
-      "color": "#8b2020",
-      "borderColor": "#d4a03c",
-      "lineStyle": "solid",
-      "notes": "Tajny kult czterech żywiołów.",
-      "fields": {},
-      "customFields": [],
-      "positions": {
-        "complete": {
-          "x": 168.79386814796572,
-          "y": 303.0429476019855
-        }
-      },
-      "position": {
-        "x": 1050,
-        "y": 440
-      }
-    },
-    {
-      "id": "spz-fire",
-      "type": "Faction",
-      "name": "Odłam Ognia",
-      "imageUrl": "",
-      "color": "#a84f35",
-      "borderColor": "#d4a03c",
-      "lineStyle": "solid",
-      "notes": "Rytualiści ognia.",
-      "fields": {},
-      "customFields": [],
-      "positions": {
-        "complete": {
-          "x": 107.35920383739156,
-          "y": -162.8826931005405
-        }
-      },
-      "position": {
-        "x": 1260,
-        "y": 200
-      }
-    },
-    {
-      "id": "spz-water",
-      "type": "Faction",
-      "name": "Odłam Wody",
-      "imageUrl": "",
-      "color": "#527b91",
-      "borderColor": "#d4a03c",
-      "lineStyle": "solid",
-      "notes": "Kultyści zalanych podziemi.",
-      "fields": {},
-      "customFields": [],
-      "positions": {
-        "complete": {
-          "x": -398.01919434498393,
-          "y": 355.8269300660508
-        }
-      },
-      "position": {
-        "x": 1300,
-        "y": 430
-      }
-    },
-    {
-      "id": "spz-earth",
-      "type": "Faction",
-      "name": "Odłam Ziemi",
-      "imageUrl": "",
-      "color": "#78804e",
-      "borderColor": "#d4a03c",
-      "lineStyle": "solid",
-      "notes": "Strażnicy kamiennych krypt.",
-      "fields": {},
-      "customFields": [],
-      "positions": {
-        "complete": {
-          "x": -201.8335873093231,
-          "y": 778.4209244311397
-        }
-      },
-      "position": {
-        "x": 1260,
-        "y": 660
-      }
-    },
-    {
-      "id": "spz-air",
-      "type": "Faction",
-      "name": "Odłam Powietrza",
-      "imageUrl": "",
-      "color": "#8798a0",
-      "borderColor": "#d4a03c",
-      "lineStyle": "solid",
-      "notes": "Wieszczowie z wieży.",
-      "fields": {},
-      "customFields": [],
-      "positions": {
-        "complete": {
-          "x": -319.64815822431433,
-          "y": 52.682481391723954
-        }
-      },
-      "position": {
-        "x": 1030,
-        "y": 760
-      }
-    },
-    {
-      "id": "spz-hommlet",
+      "id": "hw-korona",
       "type": "Location",
-      "name": "Hommlet",
-      "imageUrl": "",
-      "color": "#3f716b",
-      "borderColor": "#d4a03c",
-      "lineStyle": "solid",
-      "notes": "Osada i baza wypadowa.",
+      "name": "Korona",
+      "notes": "Cel finałowego aktu kampanii.",
       "fields": {},
       "customFields": [],
       "positions": {
         "complete": {
-          "x": 671.1934774281177,
-          "y": 139.54939660423526
-        }
-      },
-      "position": {
-        "x": 180,
-        "y": 680
-      }
-    },
-    {
-      "id": "spz-moathouse",
-      "type": "Location",
-      "name": "Moathouse",
-      "imageUrl": "",
-      "color": "#8B6F47",
-      "borderColor": "#d4a03c",
-      "lineStyle": "solid",
-      "notes": "Zrujnowana warownia kultystów.",
-      "fields": {},
-      "customFields": [],
-      "positions": {
-        "complete": {
-          "x": 241.56012334214086,
-          "y": -48.808015349670825
-        }
-      },
-      "position": {
-        "x": 450,
-        "y": 820
-      }
-    },
-    {
-      "id": "spz-temple",
-      "type": "Location",
-      "name": "Ruiny Świątyni",
-      "imageUrl": "",
-      "color": "#8B6F47",
-      "borderColor": "#d4a03c",
-      "lineStyle": "solid",
-      "notes": "Kompleks czterech skrzydeł i piątej komnaty.",
-      "fields": {},
-      "customFields": [],
-      "positions": {
-        "complete": {
-          "x": 405.39388137940034,
-          "y": 488.37268390257015
-        }
-      },
-      "position": {
-        "x": 950,
-        "y": 1000
-      }
-    },
-    {
-      "id": "spz-amulet",
-      "type": "Object",
-      "name": "Amulet czterech znaków",
-      "imageUrl": "",
-      "color": "#8B6F47",
-      "borderColor": "#d4a03c",
-      "lineStyle": "solid",
-      "notes": "Przedmiot noszony przez Pelagiettę.",
-      "fields": {},
-      "customFields": [],
-      "positions": {
-        "complete": {
-          "x": 645.4207093711293,
-          "y": -3.721542268573423
-        }
-      },
-      "position": {
-        "x": 230,
-        "y": 430
-      }
-    },
-    {
-      "id": "spz-ritual",
-      "type": "Event",
-      "name": "Rytuał pięciu kręgów",
-      "imageUrl": "",
-      "color": "#66527A",
-      "borderColor": "#d4a03c",
-      "lineStyle": "solid",
-      "notes": "Obrzęd mający połączyć cztery sanktuaria.",
-      "fields": {},
-      "customFields": [],
-      "positions": {
-        "complete": {
-          "x": 113.50424384943084,
-          "y": 687.9239321666624
-        }
-      },
-      "position": {
-        "x": 790,
-        "y": 940
-      }
-    },
-    {
-      "id": "entity-mwurk7in-gocvfr",
-      "type": "Family",
-      "name": "l",
-      "imageUrl": "",
-      "color": "#704653",
-      "borderColor": "#ffffff",
-      "lineStyle": "solid",
-      "notes": "",
-      "fields": {},
-      "customFields": [],
-      "position": {
-        "x": 503.9400730939053,
-        "y": -13.469257772349067
-      },
-      "positions": {
-        "complete": {
-          "x": 503.9400730939053,
-          "y": -13.469257772349067
+          "x": 440,
+          "y": 880
         }
       }
     }
   ],
   "relationships": [
     {
-      "id": "spz-rel-0",
-      "source": "spz-pelagietta",
-      "target": "spz-party",
-      "type": "ALLY_OF",
-      "note": "Powiązanie demonstracyjne w aktach kampanii.",
-      "color": "#83a98a",
-      "lineStyle": "solid",
-      "direction": "mutual"
-    },
-    {
-      "id": "spz-rel-1",
-      "source": "spz-luekher",
-      "target": "spz-party",
-      "type": "ALLY_OF",
-      "note": "Powiązanie demonstracyjne w aktach kampanii.",
-      "color": "#83a98a",
-      "lineStyle": "solid",
-      "direction": "mutual"
-    },
-    {
-      "id": "spz-rel-2",
-      "source": "spz-damira",
-      "target": "spz-party",
-      "type": "ALLY_OF",
-      "note": "Powiązanie demonstracyjne w aktach kampanii.",
-      "color": "#83a98a",
-      "lineStyle": "solid",
-      "direction": "mutual"
-    },
-    {
-      "id": "spz-rel-3",
-      "source": "spz-pchelka",
-      "target": "spz-party",
-      "type": "ALLY_OF",
-      "note": "Powiązanie demonstracyjne w aktach kampanii.",
-      "color": "#83a98a",
-      "lineStyle": "solid",
-      "direction": "mutual"
-    },
-    {
-      "id": "spz-rel-4",
-      "source": "spz-party",
-      "target": "spz-hommlet",
-      "type": "LOCATED_IN",
-      "note": "Powiązanie demonstracyjne w aktach kampanii.",
-      "color": "#8c9caa",
-      "lineStyle": "solid",
-      "direction": "towards"
-    },
-    {
-      "id": "spz-rel-5",
-      "source": "spz-party",
-      "target": "spz-moathouse",
-      "type": "SEEKS",
-      "note": "Powiązanie demonstracyjne w aktach kampanii.",
-      "color": "#9a8ac7",
-      "lineStyle": "dotted",
-      "direction": "towards"
-    },
-    {
-      "id": "spz-rel-6",
-      "source": "spz-party",
-      "target": "spz-temple",
-      "type": "SEEKS",
-      "note": "Powiązanie demonstracyjne w aktach kampanii.",
-      "color": "#9a8ac7",
-      "lineStyle": "dotted",
-      "direction": "towards"
-    },
-    {
-      "id": "spz-rel-7",
-      "source": "spz-cult",
-      "target": "spz-temple",
-      "type": "CONTROLS",
-      "note": "Powiązanie demonstracyjne w aktach kampanii.",
+      "id": "hw-rel-1",
+      "source": "hw-kartel-szumu",
+      "target": "hw-senatorium",
+      "type": "CONTESTS_CONTROL",
+      "note": "Wskazane w strukturze kampanii jako jedna z trzech frakcji walczących o kontrolę nad tą dzielnicą.",
       "color": "#c65c58",
       "lineStyle": "dashed",
       "direction": "towards"
     },
     {
-      "id": "spz-rel-8",
-      "source": "spz-fire",
-      "target": "spz-cult",
-      "type": "SERVES",
-      "note": "Powiązanie demonstracyjne w aktach kampanii.",
-      "color": "#d4a03c",
-      "lineStyle": "solid",
-      "direction": "towards"
-    },
-    {
-      "id": "spz-rel-9",
-      "source": "spz-water",
-      "target": "spz-cult",
-      "type": "SERVES",
-      "note": "Powiązanie demonstracyjne w aktach kampanii.",
-      "color": "#d4a03c",
-      "lineStyle": "solid",
-      "direction": "towards"
-    },
-    {
-      "id": "spz-rel-10",
-      "source": "spz-earth",
-      "target": "spz-cult",
-      "type": "SERVES",
-      "note": "Powiązanie demonstracyjne w aktach kampanii.",
-      "color": "#d4a03c",
-      "lineStyle": "solid",
-      "direction": "towards"
-    },
-    {
-      "id": "spz-rel-11",
-      "source": "spz-air",
-      "target": "spz-cult",
-      "type": "SERVES",
-      "note": "Powiązanie demonstracyjne w aktach kampanii.",
-      "color": "#d4a03c",
-      "lineStyle": "solid",
-      "direction": "towards"
-    },
-    {
-      "id": "spz-rel-12",
-      "source": "spz-pelagietta",
-      "target": "spz-amulet",
-      "type": "ALLY_OF",
-      "note": "Powiązanie demonstracyjne w aktach kampanii.",
-      "color": "#83a98a",
-      "lineStyle": "solid",
-      "direction": "mutual"
-    },
-    {
-      "id": "spz-rel-13",
-      "source": "spz-cult",
-      "target": "spz-ritual",
-      "type": "SEEKS_RELIC",
-      "note": "Powiązanie demonstracyjne w aktach kampanii.",
-      "color": "#d4a03c",
-      "lineStyle": "dotted",
-      "direction": "towards"
-    },
-    {
-      "id": "spz-rel-14",
-      "source": "spz-ritual",
-      "target": "spz-temple",
-      "type": "LOCATED_IN",
-      "note": "Powiązanie demonstracyjne w aktach kampanii.",
-      "color": "#8c9caa",
-      "lineStyle": "solid",
-      "direction": "towards"
-    },
-    {
-      "id": "spz-rel-15",
-      "source": "spz-cult",
-      "target": "spz-party",
-      "type": "OPPOSES",
-      "note": "Powiązanie demonstracyjne w aktach kampanii.",
+      "id": "hw-rel-2",
+      "source": "hw-dom-snow",
+      "target": "hw-senatorium",
+      "type": "CONTESTS_CONTROL",
+      "note": "Wskazane w strukturze kampanii jako jedna z trzech frakcji walczących o kontrolę nad tą dzielnicą.",
       "color": "#c65c58",
       "lineStyle": "dashed",
-      "direction": "mutual"
+      "direction": "towards"
+    },
+    {
+      "id": "hw-rel-3",
+      "source": "hw-kolekcja",
+      "target": "hw-senatorium",
+      "type": "CONTESTS_CONTROL",
+      "note": "Wskazane w strukturze kampanii jako jedna z trzech frakcji walczących o kontrolę nad tą dzielnicą.",
+      "color": "#c65c58",
+      "lineStyle": "dashed",
+      "direction": "towards"
+    },
+    {
+      "id": "hw-rel-4",
+      "source": "hw-falcone",
+      "target": "hw-zabraniec",
+      "type": "CONTESTS_CONTROL",
+      "note": "Wskazane w strukturze kampanii jako jedna z trzech frakcji walczących o kontrolę nad tą dzielnicą.",
+      "color": "#c65c58",
+      "lineStyle": "dashed",
+      "direction": "towards"
+    },
+    {
+      "id": "hw-rel-5",
+      "source": "hw-kurogane",
+      "target": "hw-zabraniec",
+      "type": "CONTESTS_CONTROL",
+      "note": "Wskazane w strukturze kampanii jako jedna z trzech frakcji walczących o kontrolę nad tą dzielnicą.",
+      "color": "#c65c58",
+      "lineStyle": "dashed",
+      "direction": "towards"
+    },
+    {
+      "id": "hw-rel-6",
+      "source": "hw-reyes",
+      "target": "hw-zabraniec",
+      "type": "CONTESTS_CONTROL",
+      "note": "Wskazane w strukturze kampanii jako jedna z trzech frakcji walczących o kontrolę nad tą dzielnicą.",
+      "color": "#c65c58",
+      "lineStyle": "dashed",
+      "direction": "towards"
+    },
+    {
+      "id": "hw-rel-7",
+      "source": "hw-marchetti",
+      "target": "hw-apetoria",
+      "type": "CONTESTS_CONTROL",
+      "note": "Wskazane w strukturze kampanii jako jedna z trzech frakcji walczących o kontrolę nad tą dzielnicą.",
+      "color": "#c65c58",
+      "lineStyle": "dashed",
+      "direction": "towards"
+    },
+    {
+      "id": "hw-rel-8",
+      "source": "hw-ossuary",
+      "target": "hw-apetoria",
+      "type": "CONTESTS_CONTROL",
+      "note": "Wskazane w strukturze kampanii jako jedna z trzech frakcji walczących o kontrolę nad tą dzielnicą.",
+      "color": "#c65c58",
+      "lineStyle": "dashed",
+      "direction": "towards"
+    },
+    {
+      "id": "hw-rel-9",
+      "source": "hw-czerwone-fartuchy",
+      "target": "hw-apetoria",
+      "type": "CONTESTS_CONTROL",
+      "note": "Wskazane w strukturze kampanii jako jedna z trzech frakcji walczących o kontrolę nad tą dzielnicą.",
+      "color": "#c65c58",
+      "lineStyle": "dashed",
+      "direction": "towards"
+    },
+    {
+      "id": "hw-rel-10",
+      "source": "hw-kosciol-jasnego",
+      "target": "hw-erozja",
+      "type": "CONTESTS_CONTROL",
+      "note": "Wskazane w strukturze kampanii jako jedna z trzech frakcji walczących o kontrolę nad tą dzielnicą.",
+      "color": "#c65c58",
+      "lineStyle": "dashed",
+      "direction": "towards"
+    },
+    {
+      "id": "hw-rel-11",
+      "source": "hw-cyrk-zmyslow",
+      "target": "hw-erozja",
+      "type": "CONTESTS_CONTROL",
+      "note": "Wskazane w strukturze kampanii jako jedna z trzech frakcji walczących o kontrolę nad tą dzielnicą.",
+      "color": "#c65c58",
+      "lineStyle": "dashed",
+      "direction": "towards"
+    },
+    {
+      "id": "hw-rel-12",
+      "source": "hw-ocaleni",
+      "target": "hw-erozja",
+      "type": "CONTESTS_CONTROL",
+      "note": "Wskazane w strukturze kampanii jako jedna z trzech frakcji walczących o kontrolę nad tą dzielnicą.",
+      "color": "#c65c58",
+      "lineStyle": "dashed",
+      "direction": "towards"
+    },
+    {
+      "id": "hw-rel-13",
+      "source": "hw-ashcroftowie",
+      "target": "hw-wisielcze-wzgorze",
+      "type": "CONTESTS_CONTROL",
+      "note": "Wskazane w strukturze kampanii jako jedna z trzech frakcji walczących o kontrolę nad tą dzielnicą.",
+      "color": "#c65c58",
+      "lineStyle": "dashed",
+      "direction": "towards"
+    },
+    {
+      "id": "hw-rel-14",
+      "source": "hw-nienazwani",
+      "target": "hw-wisielcze-wzgorze",
+      "type": "CONTESTS_CONTROL",
+      "note": "Wskazane w strukturze kampanii jako jedna z trzech frakcji walczących o kontrolę nad tą dzielnicą.",
+      "color": "#c65c58",
+      "lineStyle": "dashed",
+      "direction": "towards"
+    },
+    {
+      "id": "hw-rel-15",
+      "source": "hw-javert",
+      "target": "hw-wisielcze-wzgorze",
+      "type": "CONTESTS_CONTROL",
+      "note": "Wskazane w strukturze kampanii jako jedna z trzech frakcji walczących o kontrolę nad tą dzielnicą.",
+      "color": "#c65c58",
+      "lineStyle": "dashed",
+      "direction": "towards"
     }
   ]
 }
