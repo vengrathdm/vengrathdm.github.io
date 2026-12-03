@@ -1140,7 +1140,7 @@ $("uploadData").onclick=async()=>{
     "Content-Type":"application/json",
     "X-GitHub-Api-Version":"2022-11-28"
    },
-   body:JSON.stringify({event_type:"update_relationships",client_payload:{relationships_b64:relationshipsB64,target_path:"page/ksiazeta-heartwell/HeartwellRelationshipMap/data/relationships.json"}})
+   body:JSON.stringify({event_type:"update_relationships",client_payload:{relationships_b64:relationshipsB64,target_path:"ksiazeta-heartwell/HeartwellRelationshipMap/data/relationships.json"}})
   });
 
   if(!response.ok){
