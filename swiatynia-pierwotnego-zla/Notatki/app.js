@@ -1135,7 +1135,7 @@ $("uploadData").onclick=async()=>{
    method:"POST",
    headers:{"Authorization":"Bearer "+
         token,"Accept":"application/vnd.github+json","Content-Type":"application/json","X-GitHub-Api-Version":"2022-11-28"},
-   body:JSON.stringify({event_type:"update_relationships",client_payload:{relationships_b64:relationshipsB64,target_path:"page/swiatynia-pierwotnego-zla/Notatki/data/relationships.json"}})
+   body:JSON.stringify({event_type:"update_relationships",client_payload:{relationships_b64:relationshipsB64,target_path:"swiatynia-pierwotnego-zla/Notatki/data/relationships.json"}})
   });
 
   if(!response.ok){const errorBody=await response.text();
