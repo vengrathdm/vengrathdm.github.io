@@ -165,6 +165,25 @@ export function checkPagesReferences(siteRoot) {
     }
   }
 
+  function inspectCampaignJsonAssets(value, pageFile, jsonFile, key = "") {
+    if (Array.isArray(value)) {
+      value.forEach((item) => inspectCampaignJsonAssets(item, pageFile, jsonFile, key));
+      return;
+    }
+    if (!value || typeof value !== "object") {
+      if (
+        typeof value === "string" &&
+        /^(?:image|.*image|portrait|.*audio(?:url|src)?|video(?:url|src)?|src|poster|thumbnail|cover|icon|dataurl|asset|file|path)$/i.test(key)
+      ) {
+        resolve(value, pageFile, jsonFile, `campaign JSON ${key}`);
+      }
+      return;
+    }
+    for (const [childKey, childValue] of Object.entries(value)) {
+      inspectCampaignJsonAssets(childValue, pageFile, jsonFile, childKey);
+    }
+  }
+
   for (const file of files) {
     const extension = path.posix.extname(file).toLowerCase();
     if (extension === ".css") {
@@ -187,6 +206,20 @@ export function checkPagesReferences(siteRoot) {
         if (record.url) resolve(record.url, file, `${file} record ${index + 1}`, "page registry URL");
         if (record.image) resolve(record.image, file, `${file} record ${index + 1}`, "page registry image");
         if (record.manifest) resolve(record.manifest, file, `${file} record ${index + 1}`, "page registry manifest");
+
+        if (record.type !== "campaign" || !record.manifest) return;
+        const manifestFile = resolve(record.manifest, file, `${file} record ${index + 1}`, "campaign manifest");
+        if (!manifestFile) return;
+        const manifest = readJson(manifestFile, "campaign manifest JSON");
+        if (!manifest || typeof manifest !== "object" || Array.isArray(manifest)) return;
+        const pageFile = `${path.posix.dirname(manifestFile)}/index.html`;
+        for (const field of ["theme", "content"]) {
+          if (typeof manifest[field] !== "string") continue;
+          const jsonFile = resolve(manifest[field], manifestFile, manifestFile, `campaign manifest ${field}`);
+          if (!jsonFile || !jsonFile.endsWith(".json")) continue;
+          const data = readJson(jsonFile, `campaign ${field} JSON`);
+          if (data !== null) inspectCampaignJsonAssets(data, pageFile, jsonFile);
+        }
       });
     }
 

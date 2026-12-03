@@ -51,7 +51,7 @@ function makePlaylist(url){const a=el("a",
   return a}
 function mountNavbar(manifest,
 accent){const nav=el("div",
-  "subpage-navbar barber-navbar-mount");
+  "subpage-navbar sunless-navbar-mount");
 
   const left=el("div",
   "subpage-navbar__left");
@@ -621,7 +621,7 @@ initialize().catch((error) => {
   document.body.classList.remove("campaign-startup-loading");
 
   const message = el("p",
-   "barber-load-error",
+   "sunless-load-error",
    "Nie udało się wczytać kampanii.");
 
   message.setAttribute("role",

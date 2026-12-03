@@ -18,6 +18,70 @@ function addIssue(issues, recordIndex, id, field, code, message) {
   });
 }
 
+function readJson(siteRoot, file, issues, recordIndex, id, field) {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(siteRoot, file), "utf8"));
+  } catch (error) {
+    addIssue(issues, recordIndex, id, field, "invalid-json", `${file}: ${error.message}`);
+    return null;
+  }
+}
+
+function resolveArtifactPath(siteRoot, fromFile, reference) {
+  if (typeof reference !== "string" || !reference.trim()) return null;
+  const clean = reference.trim().replaceAll("\\", "/");
+  if (/^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(clean)) return null;
+  const resolved = clean.startsWith("/")
+    ? path.posix.normalize(clean.slice(1))
+    : path.posix.normalize(path.posix.join(path.posix.dirname(fromFile), clean));
+  if (resolved === ".." || resolved.startsWith("../")) return null;
+  return path.join(siteRoot, ...resolved.split("/"));
+}
+
+function validateCampaignManifest(siteRoot, record, recordIndex, issues) {
+  const { id } = record;
+  if (record.type !== "campaign" || !record.manifest) return;
+
+  const manifestPath = resolveArtifactPath(siteRoot, REGISTRY_PATH, record.manifest);
+  if (!manifestPath || !manifestPath.startsWith(`${siteRoot}${path.sep}`)) {
+    addIssue(issues, recordIndex, id, "manifest", "invalid-manifest-path", "Manifest path must stay inside the Pages artifact.");
+    return;
+  }
+  const manifestFile = path.relative(siteRoot, manifestPath).split(path.sep).join("/");
+  const manifest = readJson(siteRoot, manifestFile, issues, recordIndex, id, "manifest");
+  if (!manifest || typeof manifest !== "object" || Array.isArray(manifest)) {
+    if (manifest !== null) addIssue(issues, recordIndex, id, "manifest", "invalid-manifest-root", "Expected a manifest object.");
+    return;
+  }
+
+  for (const field of ["id", "title", "language", "entry", "theme", "content"]) {
+    if (typeof manifest[field] !== "string" || !manifest[field].trim()) {
+      addIssue(issues, recordIndex, id, `manifest.${field}`, "missing-manifest-field", "Expected a non-empty string.");
+    }
+  }
+  if (manifest.entry && manifest.entry !== record.url) {
+    addIssue(issues, recordIndex, id, "manifest.entry", "manifest-entry-mismatch", `Expected ${record.url}.`);
+  }
+  if (!Array.isArray(manifest.sections) || manifest.sections.some((section) => typeof section !== "string" || !section.trim())) {
+    addIssue(issues, recordIndex, id, "manifest.sections", "invalid-sections", "Sections must be an array of non-empty strings.");
+  }
+
+  for (const field of ["theme", "content"]) {
+    const reference = manifest[field];
+    if (typeof reference !== "string" || !reference.trim()) continue;
+    const targetPath = resolveArtifactPath(siteRoot, manifestFile, reference);
+    if (!targetPath || !fs.existsSync(targetPath) || !fs.statSync(targetPath).isFile()) {
+      addIssue(issues, recordIndex, id, `manifest.${field}`, "missing-campaign-json", `Cannot resolve "${reference}" from ${manifestFile}.`);
+      continue;
+    }
+    const targetFile = path.relative(siteRoot, targetPath).split(path.sep).join("/");
+    const data = readJson(siteRoot, targetFile, issues, recordIndex, id, field);
+    if (!data || typeof data !== "object" || Array.isArray(data)) {
+      if (data !== null) addIssue(issues, recordIndex, id, field, "invalid-campaign-json-root", `${targetFile} must contain an object.`);
+    }
+  }
+}
+
 export function validateSitePages(siteRoot) {
   const issues = [];
   let records;
@@ -111,6 +175,8 @@ export function validateSitePages(siteRoot) {
         addIssue(issues, recordIndex, id, "manifest", "invalid-manifest", "Manifest must be null or a site-root-relative path.");
       }
     }
+
+    validateCampaignManifest(siteRoot, record, recordIndex, issues);
   });
 
   return issues;

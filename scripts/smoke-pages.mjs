@@ -6,6 +6,7 @@ import { chromium } from "playwright";
 
 const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const siteRoot = path.join(repositoryRoot, "dist");
+const campaignRegistryPath = path.join(siteRoot, "core/data/site-pages.json");
 const contentTypes = new Map([
   [".css", "text/css; charset=utf-8"],
   [".html", "text/html; charset=utf-8"],
@@ -60,9 +61,24 @@ const origin = `http://127.0.0.1:${address.port}`;
 const failures = new Set();
 const pages = [
   { path: "/", ready: "#board .cell", name: "homepage Voronoi cards" },
-  { path: "/red-hand-of-doom/", ready: "#campaign", name: "Red Hand campaign" },
   { path: "/heartwellwiki/", ready: "#rail li", name: "Heartwell wiki catalog" },
 ];
+
+const campaignRecords = JSON.parse(fs.readFileSync(campaignRegistryPath, "utf8"))
+  .filter((record) => record?.type === "campaign" && typeof record.url === "string");
+for (const record of campaignRecords) {
+  const routeDirectory = record.url.replace(/^\/+|\/+$/g, "");
+  const indexPath = path.join(siteRoot, routeDirectory, "index.html");
+  const html = fs.readFileSync(indexPath, "utf8");
+  const ready = html.includes("data-page-section")
+    ? "[data-page-section]"
+    : html.match(/id=["']campaign["']/i)
+    ? "#campaign"
+    : html.match(/<main\b/i)
+    ? "main"
+    : "body";
+  pages.push({ path: record.url, ready, name: `campaign ${record.id}` });
+}
 
 let browser;
 try {
@@ -104,5 +120,5 @@ if (failures.size) {
   for (const failure of failures) console.error(`- ${failure}`);
   process.exitCode = 1;
 } else {
-  console.log(`Browser smoke check passed for ${pages.length} representative pages.`);
+  console.log(`Browser smoke check passed for ${pages.length} pages, including all ${campaignRecords.length} campaign routes.`);
 }
