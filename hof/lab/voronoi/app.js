@@ -95,8 +95,10 @@ function voronoiCell(site, sites, bounds) {
 
 function makeSites(records, width, height) {
   const rows = Math.max(1, Math.min(6, Math.floor(height / 176)));
-  const tileWidth = Math.max(165, Math.min(270, width / 5.2));
   const columns = Math.max(1, Math.ceil(records.length / rows));
+  // Keep one full period at least as wide as the viewport so the right-hand
+  // wrap boundary remains reachable even with only a few filtered records.
+  const tileWidth = Math.max(165, Math.min(270, width / 5.2), width / columns);
   const cellHeight = height / rows;
   const worldWidth = columns * tileWidth;
   const sites = [];
