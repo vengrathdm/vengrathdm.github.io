@@ -2,483 +2,1011 @@
   "schemaVersion": 1,
   "metadata": {
     "id": "heartwell-relationships",
-    "name": "Książęta Heartwell — mapa relacji",
-    "updatedAt": "2026-12-03",
-    "notes": "Odtworzono wyłącznie podstawową strukturę frakcji i dzielnic na podstawie artykułu wiki „Struktura kampanii”. Szczegółowe relacje osobiste i fabularne wymagają uzupełnienia.",
+    "name": "Mapa demonstracyjna — Zaginiona Kopalnia Phandelver",
+    "updatedAt": "2026-11-20",
+    "layoutModes": {
+      "complete": "force"
+    },
     "relationshipTypes": [
       {
-        "name": "CONTESTS_CONTROL",
-        "description": "Działa w dzielnicy jako jedna z frakcji walczących o kontrolę",
+        "name": "ALLY_OF",
+        "description": "Zaufany sojusznik lub towarzysz.",
+        "color": "#83a98a",
+        "lineStyle": "solid",
+        "direction": "mutual"
+      },
+      {
+        "name": "CAPTURED_BY",
+        "description": "Osoba przetrzymywana w niewoli przez inną osobę.",
         "color": "#c65c58",
         "lineStyle": "dashed",
         "direction": "towards"
+      },
+      {
+        "name": "SERVES",
+        "description": "Podwładny służący przywódcy.",
+        "color": "#d4a03c",
+        "lineStyle": "solid",
+        "direction": "towards"
+      },
+      {
+        "name": "SEEKS",
+        "description": "Poszukuje osoby, miejsca lub przedmiotu.",
+        "color": "#9a8ac7",
+        "lineStyle": "dotted",
+        "direction": "towards"
+      },
+      {
+        "name": "DISCOVERED",
+        "description": "Odkrył lub ponownie odnalazł dane miejsce.",
+        "color": "#8c9caa",
+        "lineStyle": "solid",
+        "direction": "towards"
+      },
+      {
+        "name": "Jest członkiem",
+        "description": "",
+        "color": "#d4a03c",
+        "lineStyle": "solid",
+        "direction": "towards"
+      },
+      {
+        "name": "Kontroluje",
+        "description": "",
+        "color": "#d4a03c",
+        "lineStyle": "solid",
+        "direction": "towards"
+      },
+      {
+        "name": "Znajduje się w",
+        "description": "",
+        "color": "#d4a03c",
+        "lineStyle": "solid",
+        "direction": "towards"
+      },
+      {
+        "name": "Działa w",
+        "description": "",
+        "color": "#d4a03c",
+        "lineStyle": "solid",
+        "direction": "none"
       }
     ],
-    "layoutModes": {
-      "complete": "force",
-      "political": "force",
-      "organization": "hierarchy"
-    }
+    "notes": "Zwięzły przykład obejmujący pięć obiektów i pięć relacji, oparty na przygodzie Zaginiona Kopalnia Phandelver. To dane demonstracyjne, nie kanon kampanii Heartwell.",
+    "savedViews": []
   },
   "entities": [
     {
-      "id": "hw-senatorium",
-      "type": "Location",
-      "name": "Senatorium",
-      "notes": "Dzielnica kampanii.",
+      "id": "entity-mwqgbm67-ta7yht",
+      "type": "Person",
+      "name": "Delilah Brooke",
+      "imageUrl": "https://vengrathdm.github.io/core/portraits/char-0121.webp",
+      "color": "#355c6d",
+      "borderColor": "#ffffff",
+      "lineStyle": "solid",
+      "notes": "",
       "fields": {},
       "customFields": [],
       "positions": {
         "complete": {
-          "x": 200,
-          "y": 160
+          "x": 1741.0673383025098,
+          "y": 1063.824843821048
         }
+      },
+      "position": {
+        "x": 92.06658291638222,
+        "y": -2468.0597897566986
       }
     },
     {
-      "id": "hw-kartel-szumu",
-      "type": "Faction",
-      "name": "Kartel Szumu",
-      "notes": "Frakcja działająca w Senatorium.",
+      "id": "entity-mwqgcihh-a89qm9",
+      "type": "Person",
+      "name": "Alderik Erikson",
+      "imageUrl": "https://vengrathdm.github.io/core/portraits/char-0123.webp",
+      "color": "#355c6d",
+      "borderColor": "#ffffff",
+      "lineStyle": "solid",
+      "notes": "",
       "fields": {},
       "customFields": [],
       "positions": {
         "complete": {
-          "x": 440,
-          "y": 160
+          "x": 1564.6256026638039,
+          "y": 734.4984774024733
         }
+      },
+      "position": {
+        "x": 200.8020812015183,
+        "y": -2464.249983289697
       }
     },
     {
-      "id": "hw-dom-snow",
-      "type": "Faction",
-      "name": "Dom Snów",
-      "notes": "Frakcja działająca w Senatorium.",
+      "id": "entity-mwqgdasf-tpnx28",
+      "type": "Person",
+      "name": "James Blackwood",
+      "imageUrl": "https://vengrathdm.github.io/core/portraits/char-0122.webp",
+      "color": "#355c6d",
+      "borderColor": "#ffffff",
+      "lineStyle": "solid",
+      "notes": "",
       "fields": {},
       "customFields": [],
       "positions": {
         "complete": {
-          "x": 680,
-          "y": 160
+          "x": 1246.1376305147369,
+          "y": 882.3876918687832
         }
+      },
+      "position": {
+        "x": 94.8020812015183,
+        "y": -2326.249983289697
       }
     },
     {
-      "id": "hw-kolekcja",
-      "type": "Faction",
-      "name": "Kolekcja",
-      "notes": "Frakcja działająca w Senatorium.",
+      "id": "entity-mwqgdo45-60y7xj",
+      "type": "Person",
+      "name": "Polter von Geist",
+      "imageUrl": "https://vengrathdm.github.io/core/portraits/char-0120.webp",
+      "color": "#355c6d",
+      "borderColor": "#ffffff",
+      "lineStyle": "solid",
+      "notes": "",
       "fields": {},
       "customFields": [],
       "positions": {
         "complete": {
-          "x": 920,
-          "y": 160
+          "x": 1462.5257606863265,
+          "y": 450.0059634166455
         }
+      },
+      "position": {
+        "x": 231.13541453485163,
+        "y": -2303.249983289697
       }
     },
     {
-      "id": "hw-zabraniec",
-      "type": "Location",
-      "name": "Zabraniec",
-      "notes": "Dzielnica kampanii.",
-      "fields": {},
-      "customFields": [],
-      "positions": {
-        "complete": {
-          "x": 1160,
-          "y": 160
-        }
-      }
-    },
-    {
-      "id": "hw-falcone",
-      "type": "Faction",
-      "name": "Dom Falcone",
-      "notes": "Frakcja działająca w Zabrańcu.",
-      "fields": {},
-      "customFields": [],
-      "positions": {
-        "complete": {
-          "x": 200,
-          "y": 340
-        }
-      }
-    },
-    {
-      "id": "hw-kurogane",
-      "type": "Faction",
-      "name": "Dom Kurogane",
-      "notes": "Frakcja działająca w Zabrańcu.",
-      "fields": {},
-      "customFields": [],
-      "positions": {
-        "complete": {
-          "x": 440,
-          "y": 340
-        }
-      }
-    },
-    {
-      "id": "hw-reyes",
-      "type": "Faction",
-      "name": "Dom Reyes",
-      "notes": "Frakcja działająca w Zabrańcu.",
-      "fields": {},
-      "customFields": [],
-      "positions": {
-        "complete": {
-          "x": 680,
-          "y": 340
-        }
-      }
-    },
-    {
-      "id": "hw-apetoria",
-      "type": "Location",
-      "name": "Apetoria",
-      "notes": "Dzielnica kampanii.",
-      "fields": {},
-      "customFields": [],
-      "positions": {
-        "complete": {
-          "x": 920,
-          "y": 340
-        }
-      }
-    },
-    {
-      "id": "hw-marchetti",
-      "type": "Faction",
-      "name": "Marchetti",
-      "notes": "Frakcja działająca w Apetorii.",
-      "fields": {},
-      "customFields": [],
-      "positions": {
-        "complete": {
-          "x": 1160,
-          "y": 340
-        }
-      }
-    },
-    {
-      "id": "hw-ossuary",
-      "type": "Faction",
-      "name": "Bracia Ossuary",
-      "notes": "Frakcja działająca w Apetorii.",
-      "fields": {},
-      "customFields": [],
-      "positions": {
-        "complete": {
-          "x": 200,
-          "y": 520
-        }
-      }
-    },
-    {
-      "id": "hw-czerwone-fartuchy",
-      "type": "Faction",
-      "name": "Czerwone Fartuchy",
-      "notes": "Frakcja działająca w Apetorii.",
-      "fields": {},
-      "customFields": [],
-      "positions": {
-        "complete": {
-          "x": 440,
-          "y": 520
-        }
-      }
-    },
-    {
-      "id": "hw-erozja",
-      "type": "Location",
-      "name": "Erozja",
-      "notes": "Dzielnica kampanii.",
-      "fields": {},
-      "customFields": [],
-      "positions": {
-        "complete": {
-          "x": 680,
-          "y": 520
-        }
-      }
-    },
-    {
-      "id": "hw-kosciol-jasnego",
-      "type": "Faction",
-      "name": "Kościół Jasnego",
-      "notes": "Frakcja działająca w Erozji.",
-      "fields": {},
-      "customFields": [],
-      "positions": {
-        "complete": {
-          "x": 920,
-          "y": 520
-        }
-      }
-    },
-    {
-      "id": "hw-cyrk-zmyslow",
-      "type": "Faction",
-      "name": "Cyrk Zmysłów",
-      "notes": "Frakcja działająca w Erozji.",
-      "fields": {},
-      "customFields": [],
-      "positions": {
-        "complete": {
-          "x": 1160,
-          "y": 520
-        }
-      }
-    },
-    {
-      "id": "hw-ocaleni",
-      "type": "Faction",
-      "name": "Ocaleni",
-      "notes": "Frakcja działająca w Erozji.",
-      "fields": {},
-      "customFields": [],
-      "positions": {
-        "complete": {
-          "x": 200,
-          "y": 700
-        }
-      }
-    },
-    {
-      "id": "hw-wisielcze-wzgorze",
-      "type": "Location",
-      "name": "Wisielcze Wzgórze",
-      "notes": "Dzielnica kampanii.",
-      "fields": {},
-      "customFields": [],
-      "positions": {
-        "complete": {
-          "x": 440,
-          "y": 700
-        }
-      }
-    },
-    {
-      "id": "hw-ashcroftowie",
-      "type": "Faction",
-      "name": "Ashcroftowie",
-      "notes": "Frakcja działająca na Wisielczym Wzgórzu.",
-      "fields": {},
-      "customFields": [],
-      "positions": {
-        "complete": {
-          "x": 680,
-          "y": 700
-        }
-      }
-    },
-    {
-      "id": "hw-nienazwani",
-      "type": "Faction",
-      "name": "Nienazwani",
-      "notes": "Frakcja działająca na Wisielczym Wzgórzu.",
-      "fields": {},
-      "customFields": [],
-      "positions": {
-        "complete": {
-          "x": 920,
-          "y": 700
-        }
-      }
-    },
-    {
-      "id": "hw-javert",
-      "type": "Faction",
-      "name": "Javert",
-      "notes": "Frakcja działająca na Wisielczym Wzgórzu.",
-      "fields": {},
-      "customFields": [],
-      "positions": {
-        "complete": {
-          "x": 1160,
-          "y": 700
-        }
-      }
-    },
-    {
-      "id": "hw-druzyna",
+      "id": "entity-mwqge81o-iz2fm6",
       "type": "Faction",
       "name": "Drużyna",
-      "notes": "Postacie graczy; oś kampanii.",
+      "imageUrl": "",
+      "color": "#ff00dd",
+      "borderColor": "#fbff00",
+      "lineStyle": "solid",
+      "notes": "",
       "fields": {},
       "customFields": [],
       "positions": {
         "complete": {
-          "x": 200,
-          "y": 880
+          "x": 1296.496516999273,
+          "y": 622.4781357828131
         }
+      },
+      "position": {
+        "x": 162.13541453485163,
+        "y": -2386.249983289697
       }
     },
     {
-      "id": "hw-korona",
-      "type": "Location",
-      "name": "Korona",
-      "notes": "Cel finałowego aktu kampanii.",
+      "id": "entity-mwqgguk7-tuhh3u",
+      "type": "Institution",
+      "name": "Rada Heartwell",
+      "imageUrl": "",
+      "color": "#526878",
+      "borderColor": "#ffffff",
+      "lineStyle": "solid",
+      "notes": "",
       "fields": {},
       "customFields": [],
       "positions": {
         "complete": {
-          "x": 440,
-          "y": 880
+          "x": 521.54501698314,
+          "y": 151.45316685757922
         }
+      },
+      "position": {
+        "x": 817.8433037950522,
+        "y": -40.322688111437344
+      }
+    },
+    {
+      "id": "entity-mwqghot0-2uwwr8",
+      "type": "Person",
+      "name": "Percival Lysander Ignatious Sinclair",
+      "imageUrl": "",
+      "color": "#355c6d",
+      "borderColor": "#ffffff",
+      "lineStyle": "solid",
+      "notes": "",
+      "fields": {
+        "aliases": "Książę Korony",
+        "occupation": "Książę Korony"
+      },
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 790.2043630214889,
+          "y": 101.86117656395072
+        }
+      },
+      "position": {
+        "x": 815.8003156291945,
+        "y": -224.1916230386108
+      }
+    },
+    {
+      "id": "entity-mwqgj6xm-c7m2lx",
+      "type": "Person",
+      "name": "Isadora Crane",
+      "imageUrl": "",
+      "color": "#355c6d",
+      "borderColor": "#ffffff",
+      "lineStyle": "solid",
+      "notes": "",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 720.0573277236484,
+          "y": 722.7481943541902
+        }
+      },
+      "position": {
+        "x": 972.3356730984356,
+        "y": -126.79769008900521
+      }
+    },
+    {
+      "id": "entity-mwqgjflr-ke4sfd",
+      "type": "Person",
+      "name": "Javert Crane",
+      "imageUrl": "",
+      "color": "#355c6d",
+      "borderColor": "#ffffff",
+      "lineStyle": "solid",
+      "notes": "",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 759.8043002688304,
+          "y": -420.5002003221032
+        }
+      },
+      "position": {
+        "x": 681.2544085359253,
+        "y": -198.7336968726065
+      }
+    },
+    {
+      "id": "entity-mwqgjnq4-2bfon4",
+      "type": "Person",
+      "name": "Helena Corvus",
+      "imageUrl": "",
+      "color": "#355c6d",
+      "borderColor": "#ffffff",
+      "lineStyle": "solid",
+      "notes": "",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 492.50731346536645,
+          "y": 419.1238529356093
+        }
+      },
+      "position": {
+        "x": 679.4003877425336,
+        "y": -33.72584626073758
+      }
+    },
+    {
+      "id": "entity-mwqgk9ha-fhhnif",
+      "type": "Person",
+      "name": "Matthias Ravencroft",
+      "imageUrl": "",
+      "color": "#355c6d",
+      "borderColor": "#ffffff",
+      "lineStyle": "solid",
+      "notes": "",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 307.02672406781437,
+          "y": -78.83449851181945
+        }
+      },
+      "position": {
+        "x": 768.0225816666608,
+        "y": 83.8190720403016
+      }
+    },
+    {
+      "id": "entity-mwqgkftg-xw2yd3",
+      "type": "Person",
+      "name": "Vivienne",
+      "imageUrl": "",
+      "color": "#355c6d",
+      "borderColor": "#ffffff",
+      "lineStyle": "solid",
+      "notes": "",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": -39.19145120409701,
+          "y": 252.55577425296013
+        }
+      },
+      "position": {
+        "x": 894.837603934659,
+        "y": 87.15630946840682
+      }
+    },
+    {
+      "id": "entity-mwqgkndh-3zkg9i",
+      "type": "Person",
+      "name": "Sabine Kessler",
+      "imageUrl": "",
+      "color": "#355c6d",
+      "borderColor": "#ffffff",
+      "lineStyle": "solid",
+      "notes": "",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 1105.1959740919465,
+          "y": 205.7618116859055
+        }
+      },
+      "position": {
+        "x": 981.2349729067162,
+        "y": 12.624673574057047
+      }
+    },
+    {
+      "id": "entity-mwqgmbs5-uly40i",
+      "type": "Institution",
+      "name": "Miasto Heartwell",
+      "imageUrl": "",
+      "color": "#526878",
+      "borderColor": "#ffffff",
+      "lineStyle": "solid",
+      "notes": "",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 762.9755135288555,
+          "y": 382.85357072800946
+        }
+      },
+      "position": {
+        "x": 538.6558302106671,
+        "y": 934.6010692425073
+      }
+    },
+    {
+      "id": "entity-mwqgneze-i2a8b3",
+      "type": "Location",
+      "name": "Senatorium (Dzielnica)",
+      "imageUrl": "",
+      "color": "#3f716b",
+      "borderColor": "#ffffff",
+      "lineStyle": "solid",
+      "notes": "",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 620.2751659412709,
+          "y": 989.8217352920976
+        }
+      },
+      "position": {
+        "x": 389.06450634541466,
+        "y": -106.3558490632881
+      }
+    },
+    {
+      "id": "entity-mwqgnvjt-yyd75m",
+      "type": "Location",
+      "name": "Zabraniec (Dzielnica)",
+      "imageUrl": "",
+      "color": "#3f716b",
+      "borderColor": "#ffffff",
+      "lineStyle": "solid",
+      "notes": "",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 1031.3498206914269,
+          "y": 472.03876711736484
+        }
+      },
+      "position": {
+        "x": 472.7964315150804,
+        "y": -59.02910874999878
+      }
+    },
+    {
+      "id": "entity-mwqgof8b-72uhlz",
+      "type": "Location",
+      "name": "Erozja (Dzielnica)",
+      "imageUrl": "",
+      "color": "#3f716b",
+      "borderColor": "#ffffff",
+      "lineStyle": "solid",
+      "notes": "",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 228.00556675121567,
+          "y": 188.02497201007964
+        }
+      },
+      "position": {
+        "x": 500.46437200592646,
+        "y": -214.8432999352898
+      }
+    },
+    {
+      "id": "entity-mwqgoug1-kquth2",
+      "type": "Location",
+      "name": "Wisielcze Wzgórze (Dzielnica)",
+      "imageUrl": "",
+      "color": "#3f716b",
+      "borderColor": "#ffffff",
+      "lineStyle": "solid",
+      "notes": "",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 575.7170671909377,
+          "y": -171.92730961311509
+        }
+      },
+      "position": {
+        "x": 611.8642376664383,
+        "y": -101.2591231833954
+      }
+    },
+    {
+      "id": "entity-mwqgpenq-b9ko2z",
+      "type": "Location",
+      "name": "Apetoria (Dzielnica)",
+      "imageUrl": "",
+      "color": "#3f716b",
+      "borderColor": "#ffffff",
+      "lineStyle": "solid",
+      "notes": "",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 356.8414874640106,
+          "y": 683.847603356083
+        }
+      },
+      "position": {
+        "x": 332.2724179694675,
+        "y": -284.7412548595325
+      }
+    },
+    {
+      "id": "entity-mwqgpp79-f50klb",
+      "type": "Location",
+      "name": "Korona (Dzielnica)",
+      "imageUrl": "",
+      "color": "#3f716b",
+      "borderColor": "#ffffff",
+      "lineStyle": "solid",
+      "notes": "",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 972.019868858622,
+          "y": -105.02672915969288
+        }
+      },
+      "position": {
+        "x": 217.96013752044558,
+        "y": -209.01847035826958
+      }
+    },
+    {
+      "id": "entity-mwqgqd9l-j7ros6",
+      "type": "Faction",
+      "name": "Kartel Szumu",
+      "imageUrl": "",
+      "color": "#65734a",
+      "borderColor": "#ffffff",
+      "lineStyle": "solid",
+      "notes": "",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 81.66536949297563,
+          "y": 754.3018491254318
+        }
+      },
+      "position": {
+        "x": 954.0256921832474,
+        "y": 154.94879529915755
+      }
+    },
+    {
+      "id": "entity-mwqgqy2d-em56zd",
+      "type": "Person",
+      "name": "Marlow Kess",
+      "imageUrl": "",
+      "color": "#355c6d",
+      "borderColor": "#ffffff",
+      "lineStyle": "solid",
+      "notes": "",
+      "fields": {
+        "aliases": "Wujaszek"
+      },
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 11.628720235226751,
+          "y": 1022.7669661843546
+        }
+      },
+      "position": {
+        "x": 1064.1964963032908,
+        "y": -44.89591915115319
+      }
+    },
+    {
+      "id": "entity-mwqgtiyf-jdu4kc",
+      "type": "Faction",
+      "name": "Kolekcja",
+      "imageUrl": "",
+      "color": "#65734a",
+      "borderColor": "#ffffff",
+      "lineStyle": "solid",
+      "notes": "",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 444.78747343400926,
+          "y": 1253.8072498393158
+        }
+      },
+      "position": {
+        "x": 44.51158753115907,
+        "y": -228.69894642305417
+      }
+    },
+    {
+      "id": "entity-mwqgu4s1-7fcfbm",
+      "type": "Faction",
+      "name": "Salon Aurelii",
+      "imageUrl": "",
+      "color": "#65734a",
+      "borderColor": "#ffffff",
+      "lineStyle": "solid",
+      "notes": "",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 792.1185581768486,
+          "y": 1255.2898051934362
+        }
+      },
+      "position": {
+        "x": -32.13811661387677,
+        "y": 164.21130171536484
+      }
+    },
+    {
+      "id": "entity-mwqgumhi-edzqyd",
+      "type": "Person",
+      "name": "Ruda",
+      "imageUrl": "",
+      "color": "#355c6d",
+      "borderColor": "#ffffff",
+      "lineStyle": "solid",
+      "notes": "",
+      "fields": {
+        "aliases": "Ruda"
+      },
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": -295.19118937622807,
+          "y": 1237.792981002282
+        }
+      },
+      "position": {
+        "x": -204.76097973042806,
+        "y": -377.48954858694725
+      }
+    },
+    {
+      "id": "entity-mwqgv1h5-x22212",
+      "type": "Person",
+      "name": "Tobiasz Wrona",
+      "imageUrl": "",
+      "color": "#355c6d",
+      "borderColor": "#ffffff",
+      "lineStyle": "solid",
+      "notes": "",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": -495.86598766249085,
+          "y": 805.5300727398605
+        }
+      },
+      "position": {
+        "x": -426.33659507406105,
+        "y": -116.62290842947235
+      }
+    },
+    {
+      "id": "entity-mwqgvail-qb9hra",
+      "type": "Person",
+      "name": "Brat Senn",
+      "imageUrl": "",
+      "color": "#355c6d",
+      "borderColor": "#ffffff",
+      "lineStyle": "solid",
+      "notes": "",
+      "fields": {},
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": -183.3502224367396,
+          "y": 733.520085739555
+        }
+      },
+      "position": {
+        "x": -225.372664878673,
+        "y": -387.79539116106974
       }
     }
   ],
   "relationships": [
     {
-      "id": "hw-rel-1",
-      "source": "hw-kartel-szumu",
-      "target": "hw-senatorium",
-      "type": "CONTESTS_CONTROL",
-      "note": "Wskazane w strukturze kampanii jako jedna z trzech frakcji walczących o kontrolę nad tą dzielnicą.",
-      "color": "#c65c58",
-      "lineStyle": "dashed",
+      "id": "rel-mwqgekf3-xpbcru",
+      "source": "entity-mwqgdo45-60y7xj",
+      "target": "entity-mwqge81o-iz2fm6",
+      "type": "Jest członkiem",
+      "note": "",
+      "color": "#d4a03c",
+      "lineStyle": "solid",
       "direction": "towards"
     },
     {
-      "id": "hw-rel-2",
-      "source": "hw-dom-snow",
-      "target": "hw-senatorium",
-      "type": "CONTESTS_CONTROL",
-      "note": "Wskazane w strukturze kampanii jako jedna z trzech frakcji walczących o kontrolę nad tą dzielnicą.",
-      "color": "#c65c58",
-      "lineStyle": "dashed",
+      "id": "rel-mwqgepmz-9g7o0j",
+      "source": "entity-mwqgdasf-tpnx28",
+      "target": "entity-mwqge81o-iz2fm6",
+      "type": "Jest członkiem",
+      "note": "",
+      "color": "#d4a03c",
+      "lineStyle": "solid",
       "direction": "towards"
     },
     {
-      "id": "hw-rel-3",
-      "source": "hw-kolekcja",
-      "target": "hw-senatorium",
-      "type": "CONTESTS_CONTROL",
-      "note": "Wskazane w strukturze kampanii jako jedna z trzech frakcji walczących o kontrolę nad tą dzielnicą.",
-      "color": "#c65c58",
-      "lineStyle": "dashed",
+      "id": "rel-mwqgessu-nxwglh",
+      "source": "entity-mwqgbm67-ta7yht",
+      "target": "entity-mwqge81o-iz2fm6",
+      "type": "Jest członkiem",
+      "note": "",
+      "color": "#d4a03c",
+      "lineStyle": "solid",
       "direction": "towards"
     },
     {
-      "id": "hw-rel-4",
-      "source": "hw-falcone",
-      "target": "hw-zabraniec",
-      "type": "CONTESTS_CONTROL",
-      "note": "Wskazane w strukturze kampanii jako jedna z trzech frakcji walczących o kontrolę nad tą dzielnicą.",
-      "color": "#c65c58",
-      "lineStyle": "dashed",
+      "id": "rel-mwqgevke-3461xu",
+      "source": "entity-mwqgcihh-a89qm9",
+      "target": "entity-mwqge81o-iz2fm6",
+      "type": "Jest członkiem",
+      "note": "",
+      "color": "#d4a03c",
+      "lineStyle": "solid",
       "direction": "towards"
     },
     {
-      "id": "hw-rel-5",
-      "source": "hw-kurogane",
-      "target": "hw-zabraniec",
-      "type": "CONTESTS_CONTROL",
-      "note": "Wskazane w strukturze kampanii jako jedna z trzech frakcji walczących o kontrolę nad tą dzielnicą.",
-      "color": "#c65c58",
-      "lineStyle": "dashed",
+      "id": "rel-mwqgkvoz-nbyhef",
+      "source": "entity-mwqgjflr-ke4sfd",
+      "target": "entity-mwqgguk7-tuhh3u",
+      "type": "Jest członkiem",
+      "note": "",
+      "color": "#d4a03c",
+      "lineStyle": "solid",
       "direction": "towards"
     },
     {
-      "id": "hw-rel-6",
-      "source": "hw-reyes",
-      "target": "hw-zabraniec",
-      "type": "CONTESTS_CONTROL",
-      "note": "Wskazane w strukturze kampanii jako jedna z trzech frakcji walczących o kontrolę nad tą dzielnicą.",
-      "color": "#c65c58",
-      "lineStyle": "dashed",
+      "id": "rel-mwqgl16l-lpt7bx",
+      "source": "entity-mwqghot0-2uwwr8",
+      "target": "entity-mwqgguk7-tuhh3u",
+      "type": "Jest członkiem",
+      "note": "",
+      "color": "#d4a03c",
+      "lineStyle": "solid",
       "direction": "towards"
     },
     {
-      "id": "hw-rel-7",
-      "source": "hw-marchetti",
-      "target": "hw-apetoria",
-      "type": "CONTESTS_CONTROL",
-      "note": "Wskazane w strukturze kampanii jako jedna z trzech frakcji walczących o kontrolę nad tą dzielnicą.",
-      "color": "#c65c58",
-      "lineStyle": "dashed",
+      "id": "rel-mwqgl4q9-wec86i",
+      "source": "entity-mwqgj6xm-c7m2lx",
+      "target": "entity-mwqgguk7-tuhh3u",
+      "type": "Jest członkiem",
+      "note": "",
+      "color": "#d4a03c",
+      "lineStyle": "solid",
       "direction": "towards"
     },
     {
-      "id": "hw-rel-8",
-      "source": "hw-ossuary",
-      "target": "hw-apetoria",
-      "type": "CONTESTS_CONTROL",
-      "note": "Wskazane w strukturze kampanii jako jedna z trzech frakcji walczących o kontrolę nad tą dzielnicą.",
-      "color": "#c65c58",
-      "lineStyle": "dashed",
+      "id": "rel-mwqglakq-v7ohvr",
+      "source": "entity-mwqgkndh-3zkg9i",
+      "target": "entity-mwqgguk7-tuhh3u",
+      "type": "Jest członkiem",
+      "note": "",
+      "color": "#d4a03c",
+      "lineStyle": "solid",
       "direction": "towards"
     },
     {
-      "id": "hw-rel-9",
-      "source": "hw-czerwone-fartuchy",
-      "target": "hw-apetoria",
-      "type": "CONTESTS_CONTROL",
-      "note": "Wskazane w strukturze kampanii jako jedna z trzech frakcji walczących o kontrolę nad tą dzielnicą.",
-      "color": "#c65c58",
-      "lineStyle": "dashed",
+      "id": "rel-mwqgldim-ihva9v",
+      "source": "entity-mwqgkftg-xw2yd3",
+      "target": "entity-mwqgguk7-tuhh3u",
+      "type": "Jest członkiem",
+      "note": "",
+      "color": "#d4a03c",
+      "lineStyle": "solid",
       "direction": "towards"
     },
     {
-      "id": "hw-rel-10",
-      "source": "hw-kosciol-jasnego",
-      "target": "hw-erozja",
-      "type": "CONTESTS_CONTROL",
-      "note": "Wskazane w strukturze kampanii jako jedna z trzech frakcji walczących o kontrolę nad tą dzielnicą.",
-      "color": "#c65c58",
-      "lineStyle": "dashed",
+      "id": "rel-mwqglhng-toe0jj",
+      "source": "entity-mwqgk9ha-fhhnif",
+      "target": "entity-mwqgguk7-tuhh3u",
+      "type": "Jest członkiem",
+      "note": "",
+      "color": "#d4a03c",
+      "lineStyle": "solid",
       "direction": "towards"
     },
     {
-      "id": "hw-rel-11",
-      "source": "hw-cyrk-zmyslow",
-      "target": "hw-erozja",
-      "type": "CONTESTS_CONTROL",
-      "note": "Wskazane w strukturze kampanii jako jedna z trzech frakcji walczących o kontrolę nad tą dzielnicą.",
-      "color": "#c65c58",
-      "lineStyle": "dashed",
+      "id": "rel-mwqglkt6-fhbyi7",
+      "source": "entity-mwqgjnq4-2bfon4",
+      "target": "entity-mwqgguk7-tuhh3u",
+      "type": "Jest członkiem",
+      "note": "",
+      "color": "#d4a03c",
+      "lineStyle": "solid",
       "direction": "towards"
     },
     {
-      "id": "hw-rel-12",
-      "source": "hw-ocaleni",
-      "target": "hw-erozja",
-      "type": "CONTESTS_CONTROL",
-      "note": "Wskazane w strukturze kampanii jako jedna z trzech frakcji walczących o kontrolę nad tą dzielnicą.",
-      "color": "#c65c58",
-      "lineStyle": "dashed",
+      "id": "rel-mwqgmlt1-o3v0eo",
+      "source": "entity-mwqgguk7-tuhh3u",
+      "target": "entity-mwqgmbs5-uly40i",
+      "type": "Kontroluje",
+      "note": "",
+      "color": "#d4a03c",
+      "lineStyle": "solid",
       "direction": "towards"
     },
     {
-      "id": "hw-rel-13",
-      "source": "hw-ashcroftowie",
-      "target": "hw-wisielcze-wzgorze",
-      "type": "CONTESTS_CONTROL",
-      "note": "Wskazane w strukturze kampanii jako jedna z trzech frakcji walczących o kontrolę nad tą dzielnicą.",
-      "color": "#c65c58",
-      "lineStyle": "dashed",
+      "id": "rel-mwqgn068-wanm8j",
+      "source": "entity-mwqge81o-iz2fm6",
+      "target": "entity-mwqgmbs5-uly40i",
+      "type": "Znajduje się w",
+      "note": "",
+      "color": "#d4a03c",
+      "lineStyle": "solid",
       "direction": "towards"
     },
     {
-      "id": "hw-rel-14",
-      "source": "hw-nienazwani",
-      "target": "hw-wisielcze-wzgorze",
-      "type": "CONTESTS_CONTROL",
-      "note": "Wskazane w strukturze kampanii jako jedna z trzech frakcji walczących o kontrolę nad tą dzielnicą.",
-      "color": "#c65c58",
-      "lineStyle": "dashed",
+      "id": "rel-mwqgnj6e-kkv0ti",
+      "source": "entity-mwqgneze-i2a8b3",
+      "target": "entity-mwqgmbs5-uly40i",
+      "type": "Znajduje się w",
+      "note": "",
+      "color": "#d4a03c",
+      "lineStyle": "solid",
       "direction": "towards"
     },
     {
-      "id": "hw-rel-15",
-      "source": "hw-javert",
-      "target": "hw-wisielcze-wzgorze",
-      "type": "CONTESTS_CONTROL",
-      "note": "Wskazane w strukturze kampanii jako jedna z trzech frakcji walczących o kontrolę nad tą dzielnicą.",
-      "color": "#c65c58",
-      "lineStyle": "dashed",
+      "id": "rel-mwqgnyws-nqsr0v",
+      "source": "entity-mwqgnvjt-yyd75m",
+      "target": "entity-mwqgmbs5-uly40i",
+      "type": "Znajduje się w",
+      "note": "",
+      "color": "#d4a03c",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-mwqgoig9-elnr24",
+      "source": "entity-mwqgof8b-72uhlz",
+      "target": "entity-mwqgmbs5-uly40i",
+      "type": "Znajduje się w",
+      "note": "",
+      "color": "#d4a03c",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-mwqgoxhv-0v0mwn",
+      "source": "entity-mwqgoug1-kquth2",
+      "target": "entity-mwqgmbs5-uly40i",
+      "type": "Znajduje się w",
+      "note": "",
+      "color": "#d4a03c",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-mwqgpsjj-40o4w7",
+      "source": "entity-mwqgpp79-f50klb",
+      "target": "entity-mwqgmbs5-uly40i",
+      "type": "Znajduje się w",
+      "note": "",
+      "color": "#d4a03c",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-mwqgpvx0-rm3mdh",
+      "source": "entity-mwqgpenq-b9ko2z",
+      "target": "entity-mwqgmbs5-uly40i",
+      "type": "Znajduje się w",
+      "note": "",
+      "color": "#d4a03c",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-mwqgqi2c-u34j1z",
+      "source": "entity-mwqgqd9l-j7ros6",
+      "target": "entity-mwqgneze-i2a8b3",
+      "type": "Działa w",
+      "note": "",
+      "color": "#d4a03c",
+      "lineStyle": "solid",
+      "direction": "none"
+    },
+    {
+      "id": "rel-mwqgr8v1-obzdlg",
+      "source": "entity-mwqgqy2d-em56zd",
+      "target": "entity-mwqgqd9l-j7ros6",
+      "type": "Kontroluje",
+      "note": "",
+      "color": "#d4a03c",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-mwqgsa0b-8ezdc7",
+      "source": "entity-mwqgkftg-xw2yd3",
+      "target": "entity-mwqgof8b-72uhlz",
+      "type": "Kontroluje",
+      "note": "",
+      "color": "#d4a03c",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-mwqgsfn0-6gdygi",
+      "source": "entity-mwqghot0-2uwwr8",
+      "target": "entity-mwqgpp79-f50klb",
+      "type": "Kontroluje",
+      "note": "",
+      "color": "#d4a03c",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-mwqgsm1e-a32ufp",
+      "source": "entity-mwqgk9ha-fhhnif",
+      "target": "entity-mwqgof8b-72uhlz",
+      "type": "Kontroluje",
+      "note": "",
+      "color": "#d4a03c",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-mwqgsrmw-8vj7d0",
+      "source": "entity-mwqgjflr-ke4sfd",
+      "target": "entity-mwqgoug1-kquth2",
+      "type": "Kontroluje",
+      "note": "",
+      "color": "#d4a03c",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-mwqgsws3-0zzf3e",
+      "source": "entity-mwqgjnq4-2bfon4",
+      "target": "entity-mwqgpenq-b9ko2z",
+      "type": "Kontroluje",
+      "note": "",
+      "color": "#d4a03c",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-mwqgt1s6-cxahiq",
+      "source": "entity-mwqgkndh-3zkg9i",
+      "target": "entity-mwqgnvjt-yyd75m",
+      "type": "Kontroluje",
+      "note": "",
+      "color": "#d4a03c",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-mwqgt77u-y0c04j",
+      "source": "entity-mwqgj6xm-c7m2lx",
+      "target": "entity-mwqgneze-i2a8b3",
+      "type": "Kontroluje",
+      "note": "",
+      "color": "#d4a03c",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-mwqgtoss-qp986b",
+      "source": "entity-mwqgtiyf-jdu4kc",
+      "target": "entity-mwqgneze-i2a8b3",
+      "type": "Działa w",
+      "note": "",
+      "color": "#d4a03c",
+      "lineStyle": "solid",
+      "direction": "none"
+    },
+    {
+      "id": "rel-mwqgua65-0zt7g8",
+      "source": "entity-mwqgu4s1-7fcfbm",
+      "target": "entity-mwqgneze-i2a8b3",
+      "type": "Działa w",
+      "note": "",
+      "color": "#d4a03c",
+      "lineStyle": "solid",
+      "direction": "none"
+    },
+    {
+      "id": "rel-mwqgutqi-jd8k49",
+      "source": "entity-mwqgumhi-edzqyd",
+      "target": "entity-mwqgqd9l-j7ros6",
+      "type": "Jest członkiem",
+      "note": "",
+      "color": "#d4a03c",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-mwqgv557-pcfa30",
+      "source": "entity-mwqgv1h5-x22212",
+      "target": "entity-mwqgqd9l-j7ros6",
+      "type": "Jest członkiem",
+      "note": "",
+      "color": "#d4a03c",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-mwqgveu8-ieq08y",
+      "source": "entity-mwqgvail-qb9hra",
+      "target": "entity-mwqgqd9l-j7ros6",
+      "type": "Jest członkiem",
+      "note": "",
+      "color": "#d4a03c",
+      "lineStyle": "solid",
       "direction": "towards"
     }
   ]
