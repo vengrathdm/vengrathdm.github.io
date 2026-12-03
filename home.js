@@ -106,7 +106,7 @@ function build() {
             : maxRows;
   const columns = Math.ceil(items.length / rows);
   const cellHeight = worldHeight / rows;
-  const cellWidth = cellHeight * 1.6;
+  const cellWidth = Math.max(cellHeight * 1.6, viewport.clientWidth / columns);
   worldWidth = columns * cellWidth;
 
   renderedWorld = createVoronoiWorld(items, worldWidth, worldHeight, rows, {
