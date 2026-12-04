@@ -73,3 +73,7 @@
 .choice-effect-block{margin:0 0 12px 24px}
 .selected-choice{border-color:#9b88ee!important;background:#3a3157!important}
 @media(max-width:720px){.effect-row{grid-template-columns:1fr 1fr}.effect-row button{justify-self:end}}
+
+.player-runtime-state{display:flex;flex-wrap:wrap;gap:8px 14px;padding:10px 14px;border-top:1px solid #343d4d;background:#171d28;color:#aeb9ca;font-size:10px}
+.player-runtime-state strong{width:100%;color:#e0e6f0;font-size:10px}
+.player-runtime-state span{white-space:nowrap}

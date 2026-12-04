@@ -503,3 +503,11 @@ Every future commit must update this report and `IMPLEMENTATION_STATUS.md` toget
 - Replay semantics are additive/current-state semantics: re-entering a Sub-scene reapplies its effects to the current runtime state; there is no automatic rollback.
 - Added six state-engine unit tests and wired them into GitHub Actions. CI validation is pending.
 - The current preview runtime state is in-memory only. Persistent game save/load, full game player, and effect authoring validation in a production browser remain future work.
+
+
+### 2026-12-04 — Runtime state effect acceptance coverage
+- Commit `66b5e9a73b0300dc0d691a5b4e8a6c4e38f942a2` passed GitHub Actions run `47395950180`: dependency installation, TypeScript typecheck, production build, ZIP unit tests, condition/routing unit tests, and six state-engine unit tests. The Chromium browser acceptance step also passed.
+- Added a compact live runtime-state inspector to the preview modal so authors can see variable values and character dispositions as effects are applied.
+- Extended Chromium acceptance to author a numeric Sub-scene entry effect, start preview, and assert the live variable value changes. The test also verifies the effect value survives ZIP import and project duplication.
+- The additional browser acceptance assertions are pending the next CI run.
+- GitHub Pages build/deployment run `47395948954` and VNovel Maker deployment run `47395949911` succeeded for commit `66b5e9a73b0300dc0d691a5b4e8a6c4e38f942a2`. The separate site-publication smoke workflow was cancelled by overlapping publication activity.

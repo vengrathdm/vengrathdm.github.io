@@ -91,3 +91,10 @@ Sub-scenes now support ordered state effects on entry, and each Choice option ca
 The runtime preview applies entry effects once when entering each Sub-scene, applies option effects when an option is selected, requires a selection before continuing a Choice Sub-scene, and resolves the next Game Scene against the live preview state. Choice selection itself does not cause a direct scene jump. Re-entering a Sub-scene reapplies its effects to current state; no rollback is performed.
 
 The state engine has six unit tests, included in the CI workflow. Preview state is currently in-memory only; save/load persistence, full player execution, and production-browser coverage of effect editing remain outstanding.
+
+
+## Runtime state acceptance and deployment update (2026-12-04)
+
+Commit `66b5e9a73b0300dc0d691a5b4e8a6c4e38f942a2` passed the full VNovel Maker CI run `47395950180`, including typecheck, production build, ZIP tests, condition/routing tests, state-engine tests, and Chromium acceptance. The GitHub Pages build/deployment and dedicated VNovel Maker deployment both succeeded.
+
+The preview modal now includes a live runtime-state inspector for variables and character dispositions. Chromium acceptance now adds a Sub-scene entry effect, verifies that preview applies it, and checks that the effect persists through ZIP import and project duplication. This expanded browser coverage is pending validation.

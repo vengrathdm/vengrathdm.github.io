@@ -759,6 +759,11 @@ export default function App() {
               }}>{o.text}</button>)}</div>}
             </div>
           </div>
+          <div className="player-runtime-state">
+            <strong>Live runtime state</strong>
+            {project.variables.map(variable => <span key={variable.id}>{variable.name}: {String(runtimeState?.variables[variable.id] ?? variable.initialValue)}</span>)}
+            {project.characters.map(character => <span key={character.id}>{character.name} disposition: {runtimeState?.dispositions[character.id] ?? character.disposition}</span>)}
+          </div>
           <div className="player-controls"><span>Sub-scene {Math.min(playIndex + 1, activeScene?.subscenes.length ?? 1)} / {activeScene?.subscenes.length ?? 0}</span><button className="play-button" onClick={() => {
             if (playIndex + 1 < (activeScene?.subscenes.length ?? 0)) {
               const nextIndex = playIndex + 1, nextSubscene = activeScene?.subscenes[nextIndex];

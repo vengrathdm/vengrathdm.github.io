@@ -91,6 +91,16 @@ try {
   await page.locator(".preview-overlay-image").waitFor();
   assert.ok((await page.locator(".vn-preview").getAttribute("class")).includes("transition-fade"), "Fade should be reflected in the live preview");
 
+  // Add a Sub-scene entry effect and verify the runtime applies it on entry.
+  const entryEffects = page.locator(".form-scroll .effect-editor").last();
+  await entryEffects.locator(".effect-editor-heading button").click();
+  const entryEffect = entryEffects.locator(".effect-row").first();
+  await entryEffect.locator('[aria-label="Effect operation"]').selectOption("add");
+  await entryEffect.locator('[aria-label="Effect value"]').fill("3");
+  await page.getByRole("button", { name: "Preview", exact: true }).click();
+  await page.locator(".player-runtime-state").getByText("trust: 3", { exact: true }).waitFor();
+  await page.locator(".player-modal .player-top .icon-button").click();
+
   const [download] = await Promise.all([
     page.waitForEvent("download"),
     page.getByRole("button", { name: "Export ZIP" }).click()
@@ -112,6 +122,8 @@ try {
   await secondPage.waitForFunction(() => document.querySelectorAll(".preview-sprite-image").length === 2);
   await secondPage.locator(".preview-cg-image").waitFor();
   await secondPage.locator(".preview-overlay-image").waitFor();
+  const importedEntryEffect = secondPage.locator(".form-scroll .effect-editor").last().locator('[aria-label="Effect value"]');
+  assert.equal(await importedEntryEffect.inputValue(), "3", "ZIP import should preserve Sub-scene state effects");
   await secondPage.getByRole("button", { name: "Assets" }).click();
   await secondPage.locator(".asset-card").filter({ hasText: "tiny.png" }).waitFor();
   const importedAssetCount = await secondPage.evaluate(() => new Promise(resolve => {
@@ -147,6 +159,8 @@ try {
   await page.waitForFunction(() => document.querySelectorAll(".preview-sprite-image").length === 2);
   await page.locator(".preview-cg-image").waitFor();
   await page.locator(".preview-overlay-image").waitFor();
+  const duplicatedEntryEffect = page.locator(".form-scroll .effect-editor").last().locator('[aria-label="Effect value"]');
+  assert.equal(await duplicatedEntryEffect.inputValue(), "3", "project duplication should preserve Sub-scene state effects");
   await page.getByRole("button", { name: "Assets" }).click();
   await page.locator(".asset-card").filter({ hasText: "tiny.png" }).waitFor();
   await page.reload();
