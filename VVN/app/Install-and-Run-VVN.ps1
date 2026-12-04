@@ -1,5 +1,5 @@
 # VVN Studio: download, prepare, build, and launch on Windows.
-# Run from PowerShell: .\Install-and-Run-VVN.ps1
+# Run: powershell -ExecutionPolicy Bypass -File .\Install-and-Run-VVN.ps1
 
 $ErrorActionPreference = "Stop"
 $RepoZip = "https://codeload.github.com/vengrathdm/vengrathdm.github.io/zip/refs/heads/main"
@@ -7,59 +7,55 @@ $InstallRoot = Join-Path $env:LOCALAPPDATA "VVNStudio"
 $AppDir = Join-Path $InstallRoot "app"
 $TempDir = Join-Path $env:TEMP ("VVNStudio-" + [guid]::NewGuid().ToString("N"))
 $ZipPath = Join-Path $TempDir "repository.zip"
+$PushedLocation = $false
 
-function Write-Step([string]$Message) {
+function Step([string]$Message) {
     Write-Host ""
     Write-Host "==> $Message" -ForegroundColor Cyan
 }
 function Refresh-Path {
-    $machine = [Environment]::GetEnvironmentVariable("Path", "Machine")
-    $user = [Environment]::GetEnvironmentVariable("Path", "User")
-    $env:Path = "$machine;$user"
-    $env:Path += ";$env:LOCALAPPDATA\Programs\nodejs;$env:APPDATA\npm"
-    $env:Path += ";$env:USERPROFILE\.cargo\bin"
+    $machinePath = [Environment]::GetEnvironmentVariable("Path", "Machine")
+    $userPath = [Environment]::GetEnvironmentVariable("Path", "User")
+    $env:Path = "$machinePath;$userPath;$env:LOCALAPPDATA\Programs\nodejs;$env:APPDATA\npm;$env:USERPROFILE\.cargo\bin"
 }
-function Require-Command([string]$Name, [string]$Help) {
-    if (-not (Get-Command $Name -ErrorAction SilentlyContinue)) {
-        throw "$Name is not available in this PowerShell session. $Help Close and reopen PowerShell after installing it, then run this script again."
-    }
+function Has-Command([string]$Name) {
+    return [bool](Get-Command $Name -ErrorAction SilentlyContinue)
 }
-function Import-VsDevEnvironment([string]$VsDevCmd) {
-    $lines = & cmd.exe /s /c "`"$VsDevCmd`" -no_logo -arch=amd64 -host_arch=amd64 && set"
-    if ($LASTEXITCODE -ne 0) { throw "Could not initialize the Visual Studio C++ build environment." }
-    foreach ($line in $lines) {
-        if ($line -match '^([^=]+)=(.*)
+
 try {
-    Write-Host "VVN Studio setup" -ForegroundColor Magenta
-    Write-Host "This script downloads the app source, checks build tools, builds the desktop editor, and opens it."
-    Write-Host "The editor's separate visual-novel-to-EXE export feature is not implemented yet."
+    if ($env:OS -ne "Windows_NT") { throw "This setup script is for Windows 10 or 11." }
 
-    Write-Step "Checking Windows and package manager"
-    if (-not $IsWindows -and $env:OS -ne "Windows_NT") { throw "This installer is for Windows 10/11." }
-    $winget = Get-Command winget -ErrorAction SilentlyContinue
-    if (-not $winget) {
-        throw "Windows Package Manager (winget) is required for automatic tool installation. Install 'App Installer' from Microsoft Store, then run this script again."
+    Write-Host "VVN Studio setup" -ForegroundColor Magenta
+    Write-Host "This script downloads the app, checks/installs build tools, builds the desktop editor, and opens it."
+    Write-Host "Note: exporting authored visual novels as standalone game EXEs is not implemented yet."
+
+    Step "Checking Windows Package Manager"
+    if (-not (Has-Command "winget")) {
+        throw "winget is required for automatic setup. Install 'App Installer' from the Microsoft Store, then run this script again."
     }
 
-    Write-Step "Checking required build tools"
+    Step "Checking required tools"
     Refresh-Path
     $missing = @()
-    if (-not (Get-Command node -ErrorAction SilentlyContinue)) { $missing += "Node.js" }
-    else {
-        $nodeMajor = [int]((node -p "process.versions.node.split('.')[0]") -join "")
+    if (-not (Has-Command "node")) {
+        $missing += "Node.js 22+"
+    } else {
+        $nodeMajor = [int](node -p "process.versions.node.split('.')[0]")
         if ($nodeMajor -lt 22) { $missing += "Node.js 22+" }
     }
-    if (-not (Get-Command cargo -ErrorAction SilentlyContinue)) { $missing += "Rust" }
-    if (-not (Get-Command cl.exe -ErrorAction SilentlyContinue)) { $missing += "Microsoft C++ Build Tools" }
+    if (-not (Has-Command "npm")) { $missing += "npm" }
+    if (-not (Has-Command "cargo")) { $missing += "Rust" }
+    if (-not (Has-Command "cl.exe")) { $missing += "Microsoft C++ Build Tools" }
 
     if ($missing.Count -gt 0) {
-        Write-Host "The following tools are missing: $($missing -join ', ')" -ForegroundColor Yellow
-        Write-Host "The C++ build tools download is several GB and may take some time."
-        $answer = Read-Host "Install missing tools automatically with winget? (Y/N)"
+        Write-Host "Missing: $($missing -join ', ')" -ForegroundColor Yellow
+        Write-Host "Installing C++ Build Tools can require several GB of downloads."
+        $answer = Read-Host "Install missing tools automatically using winget? (Y/N)"
         if ($answer -notmatch '^(Y|YES)$') {
-            throw "Install the missing tools and run this script again."
+            throw "Install the missing tools manually, then run this script again."
         }
-        if ($missing -contains "Node.js" -or $missing -contains "Node.js 22+") {
+
+        if ($missing -contains "Node.js 22+") {
             winget install --id OpenJS.NodeJS.LTS --exact --accept-package-agreements --accept-source-agreements
             if ($LASTEXITCODE -ne 0) { throw "Node.js installation failed." }
         }
@@ -69,32 +65,28 @@ try {
         }
         if ($missing -contains "Microsoft C++ Build Tools") {
             winget install --id Microsoft.VisualStudio.2022.BuildTools --exact --override "--wait --passive --norestart --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended" --accept-package-agreements --accept-source-agreements
-            if ($LASTEXITCODE -ne 0) { throw "Microsoft C++ Build Tools installation failed. You can install Visual Studio Build Tools manually with the 'Desktop development with C++' workload." }
+            if ($LASTEXITCODE -ne 0) { throw "Microsoft C++ Build Tools installation failed." }
         }
+
         Refresh-Path
     }
 
-    Require-Command "node" "Install Node.js 22 or newer from https://nodejs.org/."
-    Require-Command "npm" "Install Node.js with npm included."
-    Require-Command "cargo" "Install Rust using https://rustup.rs/."
+    if (-not (Has-Command "node")) { throw "Node.js is not available. Close PowerShell, open it again, and rerun this script." }
+    if (-not (Has-Command "npm")) { throw "npm is not available. Reinstall Node.js or reopen PowerShell." }
+    if (-not (Has-Command "cargo")) { throw "Rust is not available. Close PowerShell, open it again, and rerun this script." }
     $nodeMajor = [int](node -p "process.versions.node.split('.')[0]")
-    if ($nodeMajor -lt 22) { throw "Node.js 22 or newer is required. Detected: $(node --version)" }
+    if ($nodeMajor -lt 22) { throw "Node.js 22 or newer is required. Detected $(node --version)." }
 
-    if (-not (Get-Command cl.exe -ErrorAction SilentlyContinue)) {
-        $vswhere = Join-Path ${env:ProgramFiles(x86)} "Microsoft Visual Studio\Installer\vswhere.exe"
-        if (Test-Path $vswhere) {
-            $vsPath = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
-            if ($vsPath) {
-                $vcvars = Join-Path $vsPath "VC\Auxiliary\Build\vcvars64.bat"
-                if (Test-Path $vcvars) {
-                    Write-Host "Found Visual Studio C++ tools. If compilation cannot find cl.exe, run this script from a 'Developer PowerShell for VS 2022' window." -ForegroundColor Yellow
-                }
-            }
-        }
-        throw "The Microsoft C++ compiler (cl.exe) is not on PATH. Open 'Developer PowerShell for VS 2022' from the Start menu and run this script again. Ensure 'Desktop development with C++' is installed."
+    if (Has-Command "rustup") {
+        rustup default stable
+        if ($LASTEXITCODE -ne 0) { throw "Could not configure the Rust stable toolchain." }
     }
 
-    Write-Step "Downloading VVN Studio source from GitHub"
+    if (-not (Has-Command "cl.exe")) {
+        throw "C++ tools were installed or detected, but cl.exe is not on this shell's PATH. Open 'Developer PowerShell for VS 2022' from the Start menu and run this script again."
+    }
+
+    Step "Downloading VVN Studio source"
     New-Item -ItemType Directory -Force -Path $TempDir | Out-Null
     Invoke-WebRequest -Uri $RepoZip -OutFile $ZipPath
     $ExtractDir = Join-Path $TempDir "extract"
@@ -102,159 +94,46 @@ try {
     $RepoDir = Get-ChildItem -LiteralPath $ExtractDir -Directory | Select-Object -First 1
     $SourceApp = Join-Path $RepoDir.FullName "VVN\app"
     if (-not (Test-Path (Join-Path $SourceApp "package.json"))) {
-        throw "The downloaded repository does not contain VVN\app\package.json."
+        throw "The downloaded repository did not contain VVN\app\package.json."
     }
+
     if (Test-Path $AppDir) { Remove-Item -LiteralPath $AppDir -Recurse -Force }
     New-Item -ItemType Directory -Force -Path $InstallRoot | Out-Null
     Copy-Item -LiteralPath $SourceApp -Destination $AppDir -Recurse
-    Write-Host "Source installed to $AppDir"
+    Write-Host "Application source copied to $AppDir"
 
-    Write-Step "Installing application dependencies"
+    Step "Installing JavaScript dependencies"
     Push-Location $AppDir
+    $PushedLocation = $true
     npm install
     if ($LASTEXITCODE -ne 0) { throw "npm install failed." }
 
-    Write-Step "Building VVN Studio for Windows"
+    Step "Building the Windows desktop application"
     npm run tauri -- build --no-bundle
-    if ($LASTEXITCODE -ne 0) { throw "The Tauri build failed. Review the build output above." }
+    if ($LASTEXITCODE -ne 0) { throw "The Tauri build failed. Read the error output above." }
 
     $ExePath = Join-Path $AppDir "src-tauri\target\release\vvn-studio.exe"
     if (-not (Test-Path $ExePath)) {
-        throw "Build command finished, but the expected application was not found: $ExePath"
+        throw "Build finished, but the expected executable was not found: $ExePath"
     }
 
-    Write-Step "Launching VVN Studio"
+    Step "Launching VVN Studio"
     Start-Process -FilePath $ExePath -WorkingDirectory (Split-Path $ExePath)
     Write-Host ""
-    Write-Host "VVN Studio has been built and launched." -ForegroundColor Green
+    Write-Host "VVN Studio was built and launched." -ForegroundColor Green
     Write-Host "Executable: $ExePath"
-    Write-Host "App source/build folder: $AppDir"
-    Write-Host "Run this script again after a future app update to download and rebuild the latest version."
+    Write-Host "Application folder: $AppDir"
+    Write-Host "Run this script again later to download and rebuild the latest version."
 }
 catch {
     Write-Host ""
     Write-Host "SETUP FAILED: $($_.Exception.Message)" -ForegroundColor Red
-    Write-Host "Fix the issue above, then run this script again."
+    Write-Host "Correct the issue above and run the script again."
     exit 1
 }
 finally {
-    if (Get-Location | Where-Object { $_.Path -eq $AppDir }) { Pop-Location }
-    if (Test-Path $TempDir) { Remove-Item -LiteralPath $TempDir -Recurse -Force -ErrorAction SilentlyContinue }
-}
-) {
-            [Environment]::SetEnvironmentVariable($matches[1], $matches[2], "Process")
-        }
+    if ($PushedLocation) { Pop-Location }
+    if (Test-Path $TempDir) {
+        Remove-Item -LiteralPath $TempDir -Recurse -Force -ErrorAction SilentlyContinue
     }
-}
-try {
-    Write-Host "VVN Studio setup" -ForegroundColor Magenta
-    Write-Host "This script downloads the app source, checks build tools, builds the desktop editor, and opens it."
-    Write-Host "The editor's separate visual-novel-to-EXE export feature is not implemented yet."
-
-    Write-Step "Checking Windows and package manager"
-    if (-not $IsWindows -and $env:OS -ne "Windows_NT") { throw "This installer is for Windows 10/11." }
-    $winget = Get-Command winget -ErrorAction SilentlyContinue
-    if (-not $winget) {
-        throw "Windows Package Manager (winget) is required for automatic tool installation. Install 'App Installer' from Microsoft Store, then run this script again."
-    }
-
-    Write-Step "Checking required build tools"
-    Refresh-Path
-    $missing = @()
-    if (-not (Get-Command node -ErrorAction SilentlyContinue)) { $missing += "Node.js" }
-    else {
-        $nodeMajor = [int]((node -p "process.versions.node.split('.')[0]") -join "")
-        if ($nodeMajor -lt 22) { $missing += "Node.js 22+" }
-    }
-    if (-not (Get-Command cargo -ErrorAction SilentlyContinue)) { $missing += "Rust" }
-    if (-not (Get-Command cl.exe -ErrorAction SilentlyContinue)) { $missing += "Microsoft C++ Build Tools" }
-
-    if ($missing.Count -gt 0) {
-        Write-Host "The following tools are missing: $($missing -join ', ')" -ForegroundColor Yellow
-        Write-Host "The C++ build tools download is several GB and may take some time."
-        $answer = Read-Host "Install missing tools automatically with winget? (Y/N)"
-        if ($answer -notmatch '^(Y|YES)$') {
-            throw "Install the missing tools and run this script again."
-        }
-        if ($missing -contains "Node.js" -or $missing -contains "Node.js 22+") {
-            winget install --id OpenJS.NodeJS.LTS --exact --accept-package-agreements --accept-source-agreements
-            if ($LASTEXITCODE -ne 0) { throw "Node.js installation failed." }
-        }
-        if ($missing -contains "Rust") {
-            winget install --id Rustlang.Rustup --exact --accept-package-agreements --accept-source-agreements
-            if ($LASTEXITCODE -ne 0) { throw "Rust installation failed." }
-        }
-        if ($missing -contains "Microsoft C++ Build Tools") {
-            winget install --id Microsoft.VisualStudio.2022.BuildTools --exact --override "--wait --passive --norestart --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended" --accept-package-agreements --accept-source-agreements
-            if ($LASTEXITCODE -ne 0) { throw "Microsoft C++ Build Tools installation failed. You can install Visual Studio Build Tools manually with the 'Desktop development with C++' workload." }
-        }
-        Refresh-Path
-    }
-
-    Require-Command "node" "Install Node.js 22 or newer from https://nodejs.org/."
-    Require-Command "npm" "Install Node.js with npm included."
-    Require-Command "cargo" "Install Rust using https://rustup.rs/."
-    $nodeMajor = [int](node -p "process.versions.node.split('.')[0]")
-    if ($nodeMajor -lt 22) { throw "Node.js 22 or newer is required. Detected: $(node --version)" }
-
-    if (-not (Get-Command cl.exe -ErrorAction SilentlyContinue)) {
-        $vswhere = Join-Path ${env:ProgramFiles(x86)} "Microsoft Visual Studio\Installer\vswhere.exe"
-        if (Test-Path $vswhere) {
-            $vsPath = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
-            if ($vsPath) {
-                $vcvars = Join-Path $vsPath "VC\Auxiliary\Build\vcvars64.bat"
-                if (Test-Path $vcvars) {
-                    Write-Host "Found Visual Studio C++ tools. If compilation cannot find cl.exe, run this script from a 'Developer PowerShell for VS 2022' window." -ForegroundColor Yellow
-                }
-            }
-        }
-        throw "The Microsoft C++ compiler (cl.exe) is not on PATH. Open 'Developer PowerShell for VS 2022' from the Start menu and run this script again. Ensure 'Desktop development with C++' is installed."
-    }
-
-    Write-Step "Downloading VVN Studio source from GitHub"
-    New-Item -ItemType Directory -Force -Path $TempDir | Out-Null
-    Invoke-WebRequest -Uri $RepoZip -OutFile $ZipPath
-    $ExtractDir = Join-Path $TempDir "extract"
-    Expand-Archive -LiteralPath $ZipPath -DestinationPath $ExtractDir -Force
-    $RepoDir = Get-ChildItem -LiteralPath $ExtractDir -Directory | Select-Object -First 1
-    $SourceApp = Join-Path $RepoDir.FullName "VVN\app"
-    if (-not (Test-Path (Join-Path $SourceApp "package.json"))) {
-        throw "The downloaded repository does not contain VVN\app\package.json."
-    }
-    if (Test-Path $AppDir) { Remove-Item -LiteralPath $AppDir -Recurse -Force }
-    New-Item -ItemType Directory -Force -Path $InstallRoot | Out-Null
-    Copy-Item -LiteralPath $SourceApp -Destination $AppDir -Recurse
-    Write-Host "Source installed to $AppDir"
-
-    Write-Step "Installing application dependencies"
-    Push-Location $AppDir
-    npm install
-    if ($LASTEXITCODE -ne 0) { throw "npm install failed." }
-
-    Write-Step "Building VVN Studio for Windows"
-    npm run tauri -- build --no-bundle
-    if ($LASTEXITCODE -ne 0) { throw "The Tauri build failed. Review the build output above." }
-
-    $ExePath = Join-Path $AppDir "src-tauri\target\release\vvn-studio.exe"
-    if (-not (Test-Path $ExePath)) {
-        throw "Build command finished, but the expected application was not found: $ExePath"
-    }
-
-    Write-Step "Launching VVN Studio"
-    Start-Process -FilePath $ExePath -WorkingDirectory (Split-Path $ExePath)
-    Write-Host ""
-    Write-Host "VVN Studio has been built and launched." -ForegroundColor Green
-    Write-Host "Executable: $ExePath"
-    Write-Host "App source/build folder: $AppDir"
-    Write-Host "Run this script again after a future app update to download and rebuild the latest version."
-}
-catch {
-    Write-Host ""
-    Write-Host "SETUP FAILED: $($_.Exception.Message)" -ForegroundColor Red
-    Write-Host "Fix the issue above, then run this script again."
-    exit 1
-}
-finally {
-    if (Get-Location | Where-Object { $_.Path -eq $AppDir }) { Pop-Location }
-    if (Test-Path $TempDir) { Remove-Item -LiteralPath $TempDir -Recurse -Force -ErrorAction SilentlyContinue }
 }
