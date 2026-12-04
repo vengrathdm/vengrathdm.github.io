@@ -126,6 +126,8 @@ try {
   const entryEffect = entryEffects.locator(".effect-row").first();
   await entryEffect.locator('[aria-label="Effect operation"]').selectOption("add");
   await entryEffect.locator('[aria-label="Effect value"]').fill("3");
+  await page.waitForTimeout(800);
+  await page.locator(".save-state").getByText("All changes saved locally", { exact: true }).waitFor();
   await page.getByRole("button", { name: "Preview", exact: true }).click();
   await page.locator(".player-runtime-state").getByText("trust: 3", { exact: true }).waitFor();
   await page.getByRole("button", { name: "Save Slot" }).click();
@@ -142,10 +144,12 @@ try {
   await page.locator(".player-modal .player-top .icon-button").click();
   await page.reload();
   await page.locator(".project-tree").waitFor();
+  await page.locator(".save-state").getByText("Last opened project restored", { exact: true }).waitFor();
   await page.getByRole("button", { name: "Preview", exact: true }).click();
   await page.getByRole("button", { name: "Load Slot" }).click();
   await page.locator(".player-dialogue p").getByText("Recovery checkpoint content", { exact: true }).waitFor();
   await page.locator(".player-runtime-state").getByText("trust: 3", { exact: true }).waitFor();
+  await page.getByText("Sub-scene 1 / 2", { exact: true }).waitFor();
   await page.getByRole("button", { name: "Continue" }).click();
   await page.locator(".player-dialogue p").getByText("This Sub-scene has no dialogue text.", { exact: true }).waitFor();
   await page.getByRole("button", { name: "Finish Game Scene" }).click();

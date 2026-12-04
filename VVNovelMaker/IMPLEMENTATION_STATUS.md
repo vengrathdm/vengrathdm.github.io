@@ -230,3 +230,8 @@ Added a versioned, JSON-serializable runtime snapshot contract independent of Re
 ## Persistent runtime preview save slots (2026-12-04)
 
 Added a project-scoped IndexedDB runtime-save store and three manual save slots in the authoring runtime preview. Authors can save the current scene/Sub-scene position, variables, dispositions, and recorded Choice selections, then restore a slot after closing/reopening the preview or reloading the editor. Deleting a project also deletes its runtime saves. The save data is validated by `runtime-snapshot.ts` on restore. This is a preview/testing workflow; the independent player still needs its own save/load menu, autosave checkpoints, migration policy, thumbnails, and persistence for audio/visual effect channels. Chromium acceptance now saves a slot, advances, reloads the editor, restores the slot, and resumes the story. Validation is pending.
+
+
+## Runtime save-slot acceptance timing correction (2026-12-04)
+
+The first browser acceptance run reached successful save-slot restoration after a full editor reload, including the saved dialogue and variable value, but the next Continue control was absent because the project autosave of the newly authored second Sub-scene had not been explicitly awaited before reloading. The acceptance now waits for the project autosave and the restored-project notice, then asserts the restored position is Sub-scene 1 of 2 before advancing. The prior run passed typecheck, build, and all unit suites; browser acceptance failed at that final Continue action. Revalidation is pending.

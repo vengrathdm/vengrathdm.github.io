@@ -670,3 +670,9 @@ The first Pages smoke run for the character-expression commit exposed an unrelat
 - Added three manual save slots to the runtime preview. Saving records the current scene/Sub-scene position and shared runtime state; loading validates the snapshot and restores the current preview position, state values, and selected Choice.
 - Extended Chromium acceptance to save Slot 1, advance to another Sub-scene, close and reload the editor, load the saved slot, verify the restored dialogue/state, and resume the story.
 - This is editor preview save-slot functionality only. The standalone player, autosave, migrations, thumbnails, and persistent audio/visual effect state remain outstanding. Validation is pending.
+
+
+### 2026-12-04 — Runtime save-slot acceptance timing correction
+- The first save-slot browser run verified that Slot 1 persisted through editor reload and restored the expected dialogue and `trust: 3` state. It then timed out looking for Continue because the browser test had not awaited the latest authored project autosave before reloading.
+- Added an explicit wait for the local autosave notice before preview start, waited for the project-restored notice after reload, and asserted the loaded position is Sub-scene 1 of 2 before advancing.
+- The preceding run passed typecheck, production build, ZIP/condition/state/runtime/project/snapshot unit tests and Pages build/deployment; browser acceptance failed only at the post-load Continue action. Revalidation is pending.
