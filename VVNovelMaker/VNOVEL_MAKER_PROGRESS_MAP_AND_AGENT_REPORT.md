@@ -15,7 +15,7 @@
 **Product direction:** Browser-first, installable PWA; offline-capable after first successful online load; designed for nontechnical visual-novel authors.  
 **Current baseline:** Browser Foundation 0.2  
 **Browser foundation baseline commit:** `b331690a89a6e6953d5dad2a88fbdb2dffd96764` (merge of PR #177).
-**Latest M1 implementation commit:** `c31ea522e297886bac88395f50579afee6a14949` (ZIP bundle import/export and follow-up validation formatting correction; CI pending).  
+**Latest M1 implementation commit:** `74f534e2370df6319a93b6736b9f914196ca5041` (ZIP bundle import/export, manifest validation, and last-opened marker coverage; CI run 47381120653 pending).  
 **Current report status:** Roadmap and agent handoff established. The product is not feature-complete.
 
 ---
@@ -346,3 +346,9 @@ After each commit:
 - Code review found that creating a new project and opening an existing project from the Project Library did not update the explicit last-opened marker. Added marker writes to both actions so startup restoration follows the user's last explicit project selection rather than autosave ordering.
 - Added rejection of duplicate asset IDs in the project payload before comparing its manifest. This prevents a malformed project from collapsing multiple asset references onto one imported ID.
 - CI for ZIP bundle follow-up is still running; this commit triggers a fresh validation run. No browser-level tests are claimed.
+
+
+### 2026-12-04 — M1 ZIP bundle and project-open follow-up validation status
+- Current main head: `74f534e2370df6319a93b6736b9f914196ca5041`. GitHub Actions browser build run 47381120653 was queued and is currently in progress; the Pages deployment workflow was also triggered. Do not claim the ZIP implementation is build-verified until the final run completes successfully.
+- The immediately preceding run 47380791086 failed at TypeScript parsing due a literal newline escape; the source formatting was corrected in commit c31ea522. The current head includes that correction plus explicit last-opened marker updates for New Project and Project Library Open.
+- Complete ZIP bundle behavior has not been exercised in a real browser. ZIP round-trip, CRC rejection, malformed archive, path traversal, and cross-profile import tests remain required.
