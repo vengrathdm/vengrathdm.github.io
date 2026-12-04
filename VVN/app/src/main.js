@@ -89,7 +89,38 @@ function save(){
  a.href=url;a.download=(state.title.toLowerCase().replace(/[^a-z0-9]+/g,'-')||'visual-novel')+'.vvn.json';a.click();URL.revokeObjectURL(url);
  state.dirty=false;$('#save-status').textContent='Saved (downloaded)';toast('Project file downloaded');
 }
-async function openProject(file){try{const p=JSON.parse(await file.text());if(p.format!=='vvn-project'||!Array.isArray(p.nodes))throw new Error('This is not a VVN project file.');Object.assign(state,{title:p.title||'Untitled project',nodes:p.nodes||[],scenes:p.scenes||[],characters:p.characters||[],assets:(p.assets||[]).map(({data,...a})=>a),selectedNode:null,selectedScene:null,dirty:false});fileData.clear();(p.assets||[]).forEach(a=>{if(a.data)fileData.set(a.id,a.data);});state.selectedNode=state.nodes[0]?.id||null;state.selectedScene=state.scenes[0]?.id||null;$('#save-status').textContent='Project opened';render();toast('Project opened successfully');}catch(err){toast('Could not open project: '+err.message);}}
+async function openProject(file) {
+  try {
+    const p = JSON.parse(await file.text());
+    if (p.format !== 'vvn-project' || !Array.isArray(p.nodes)) {
+      throw new Error('This is not a VVN project file.');
+    }
+
+    Object.assign(state, {
+      title: p.title || 'Untitled project',
+      nodes: p.nodes || [],
+      scenes: p.scenes || [],
+      characters: p.characters || [],
+      assets: (p.assets || []).map(({ data, ...asset }) => asset),
+      selectedNode: null,
+      selectedScene: null,
+      dirty: false
+    });
+
+    fileData.clear();
+    (p.assets || []).forEach(asset => {
+      if (asset.data) fileData.set(asset.id, asset.data);
+    });
+
+    state.selectedNode = state.nodes[0]?.id || null;
+    state.selectedScene = state.scenes[0]?.id || null;
+    $('#save-status').textContent = 'Project opened';
+    render();
+    toast('Project opened successfully');
+  } catch (err) {
+    toast('Could not open project: ' + err.message);
+  }
+}
 function validate(){
  const errors=[];
  if(!state.nodes.length)errors.push('Add at least one story node.');
