@@ -259,3 +259,8 @@ This is an independent player surface, not yet a portable exported game: it requ
 The standalone player now has its own audio lifecycle rather than relying on the editor preview. Music and ambience use independent looping channels and honor Keep, Replace, and Stop when entering Sub-scenes; SFX and voiceover play once per Sub-scene entry. Audio Blobs are resolved from the active project's IndexedDB media store, object URLs are cached for the player session, and channels/URLs are cleaned up when playback stops or the player unmounts. Legacy single-character sprite references also render when a Sub-scene has no explicit staging records.
 
 This remains same-origin/local-profile playback. Browser autoplay restrictions can reject playback until a user gesture occurs; manual audio verification, fades, volume authoring, and portable media delivery remain outstanding. Validation is pending.
+
+
+## Standalone audio validation follow-up (2026-12-04)
+
+The first CI attempt after adding player-owned audio passed TypeScript checking, production build, and all six unit suites. Chromium acceptance timed out in the pre-existing project duplicate/delete portion before reaching the new standalone-player assertions; the failure was at the source-project row removal wait, not in player audio. The browser test now explicitly awaits the confirmation dialog, asserts its type, accepts it, and waits for the source project to disappear from the library. Revalidation is pending.

@@ -208,9 +208,12 @@ try {
   const duplicateRow = page.locator('.project-library-item:has(strong:text-is("Browser Acceptance Project Copy"))');
   await duplicateRow.waitFor();
   assert.equal(await duplicateRow.count(), 1, "duplicate project should appear in the library");
-  page.once("dialog", dialog => dialog.accept());
+  const deleteConfirmation = page.waitForEvent("dialog");
   await sourceRow.getByRole("button", { name: "Delete" }).click();
-  await sourceRow.waitFor({ state: "detached" });
+  const deleteDialog = await deleteConfirmation;
+  assert.equal(deleteDialog.type(), "confirm", "deleting a project should require explicit confirmation");
+  await deleteDialog.accept();
+  await page.waitForFunction(() => !Array.from(document.querySelectorAll(".project-library-item strong")).some(item => item.textContent === "Browser Acceptance Project"));
   await duplicateRow.getByRole("button", { name: "Open" }).click();
   await page.locator(".project-tree").getByText("Browser Acceptance Project Copy").waitFor();
   await page.getByRole("button", { name: "Characters" }).click();

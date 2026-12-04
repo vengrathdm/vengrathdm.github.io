@@ -711,3 +711,9 @@ The first Pages smoke run for the character-expression commit exposed an unrelat
 - Audio Blobs are resolved from the active project's IndexedDB media store; object URLs are cached for the player session and revoked during teardown. Playback errors are surfaced in the player status message rather than silently discarded.
 - Added visual entrance animations to the independent player's Fade, Dissolve, and Slide stage layers. Restored rendering for legacy Sub-scenes that use the single `characterAssetId` without explicit character-stage records.
 - Audio fades, authoring volume controls, autoplay/device verification, portable media delivery, and UIScene authoring remain open. Validation is pending.
+
+
+### 2026-12-04 — Browser acceptance deletion wait correction
+- The first validation attempt for standalone player audio passed typecheck, production build, and all six unit suites, but Chromium acceptance timed out in the existing duplicate/delete-project sequence before the standalone-player assertions ran.
+- Replaced the fire-and-forget confirmation listener with an explicitly awaited confirmation event, asserted that it is a confirm dialog, accepted it, and waited for the exact source-project row to disappear from the Project Library.
+- This is a browser-test synchronization correction; it does not change project deletion behavior. Revalidation is pending.
