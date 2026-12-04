@@ -71,15 +71,24 @@ try {
   await page.locator('input[type="file"][accept^="image/"]').setInputFiles(png);
   await page.locator(".asset-card").filter({ hasText: "tiny.png" }).waitFor();
 
+  // Define a reusable character expression and bind it to a sprite asset.
+  await page.getByRole("button", { name: "Characters" }).click();
+  const characterProfile = page.locator(".character-profile").first();
+  await characterProfile.getByRole("button", { name: "Add Expression" }).click();
+  await characterProfile.getByLabel("Expression name · Anna").fill("angry");
+  await characterProfile.getByLabel("Expression sprite · Anna").selectOption({ label: "tiny.png" });
+  await characterProfile.locator("select[multiple]").selectOption({ label: "tiny.png" });
+
   // Verify layered authoring preview: two staged sprites, CG, overlay, and transition.
   await page.getByRole("button", { name: "Scene Builder" }).click();
   await page.getByRole("button", { name: "Stage Character" }).click();
   await page.getByRole("button", { name: "Stage Character" }).click();
   const stageRows = page.locator(".staging-row");
-  await stageRows.nth(0).locator("select").nth(1).selectOption({ label: "tiny.png" });
+  await stageRows.nth(0).locator("select").nth(1).selectOption("");
   await stageRows.nth(0).locator("select").nth(2).selectOption("left");
   await stageRows.nth(1).locator("select").nth(1).selectOption({ label: "tiny.png" });
   await stageRows.nth(1).locator("select").nth(2).selectOption("right");
+  await stageRows.nth(0).locator("input[list]").fill("angry");
   const cgSelect = page.locator(".form-scroll label.field").filter({ hasText: "CG / event illustration" }).locator("select");
   const tinyAssetId = await cgSelect.locator("option").nth(1).getAttribute("value");
   await cgSelect.selectOption(tinyAssetId);
@@ -87,6 +96,7 @@ try {
   await overlaySelect.selectOption([tinyAssetId]);
   await page.locator(".form-scroll label.field").filter({ hasText: "Scene transition" }).locator("select").selectOption("fade");
   await page.waitForFunction(() => document.querySelectorAll(".preview-sprite-image").length === 2);
+  assert.ok((await page.locator(".preview-sprite-image").first().getAttribute("title"))?.includes("angry"), "staged preview should retain the selected expression label");
   await page.locator(".preview-cg-image").waitFor();
   await page.locator(".preview-overlay-image").waitFor();
   assert.ok((await page.locator(".vn-preview").getAttribute("class")).includes("transition-fade"), "Fade should be reflected in the live preview");
@@ -118,6 +128,10 @@ try {
   await secondPage.locator(".project-tree").waitFor();
   await secondPage.locator('input[type="file"][accept*=".zip"]').setInputFiles(zipPath);
   await secondPage.locator(".save-state").getByText(/Project bundle imported with 1 asset/).waitFor();
+  await secondPage.getByRole("button", { name: "Characters" }).click();
+  const importedExpression = secondPage.locator(".character-profile").first().locator(".character-expression-row");
+  assert.equal(await importedExpression.locator('input[aria-label="Expression name · Anna"]').inputValue(), "angry", "ZIP import should preserve named character expressions");
+  assert.ok(await importedExpression.locator('select[aria-label="Expression sprite · Anna"]').inputValue(), "ZIP import should remap expression sprite references");
   await secondPage.getByRole("button", { name: "Scene Builder" }).click();
   await secondPage.waitForFunction(() => document.querySelectorAll(".preview-sprite-image").length === 2);
   await secondPage.locator(".preview-cg-image").waitFor();
@@ -155,6 +169,10 @@ try {
   await sourceRow.waitFor({ state: "detached" });
   await duplicateRow.getByRole("button", { name: "Open" }).click();
   await page.locator(".project-tree").getByText("Browser Acceptance Project Copy").waitFor();
+  await page.getByRole("button", { name: "Characters" }).click();
+  const duplicatedExpression = page.locator(".character-profile").first().locator(".character-expression-row");
+  assert.equal(await duplicatedExpression.locator('input[aria-label="Expression name · Anna"]').inputValue(), "angry", "project duplication should preserve named character expressions");
+  assert.ok(await duplicatedExpression.locator('select[aria-label="Expression sprite · Anna"]').inputValue(), "project duplication should remap expression sprite references");
   await page.getByRole("button", { name: "Scene Builder" }).click();
   await page.waitForFunction(() => document.querySelectorAll(".preview-sprite-image").length === 2);
   await page.locator(".preview-cg-image").waitFor();

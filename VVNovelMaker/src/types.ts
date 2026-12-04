@@ -68,6 +68,13 @@ export interface GameVariable {
   initialValue: number | boolean | string;
 }
 
+export interface CharacterExpression {
+  /** Author-defined expression/mood label used by the staging selector. */
+  name: string;
+  /** Optional sprite override used when this expression is selected. */
+  spriteAssetId?: string;
+}
+
 export interface Character {
   id: string;
   name: string;
@@ -77,6 +84,8 @@ export interface Character {
   portraitAssetId?: string;
   spriteAssetIds?: string[];
   defaultExpression?: string;
+  /** Reusable named expressions with optional expression-specific sprite artwork. */
+  expressions?: CharacterExpression[];
 }
 
 export interface SceneConnection {

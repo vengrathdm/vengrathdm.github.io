@@ -20,7 +20,7 @@ The owner's active priorities, in order, are: **(1) Visual Presentation, (2) Sto
 - Dialogue authoring now supports per-Sub-scene character staging records, sprite references, expressions, positions, CG, voiceover, music, ambience, SFX, transition selections, and multiple overlay image references.
 - The Scene Builder preview loads the background, all staged character sprites, CG illustration, and selected overlay image Blobs from project-owned IndexedDB storage. Sprites are composed at left/center/right positions; CG and overlay images render in ordered visual layers.
 - The authoring preview applies CSS Fade, Dissolve, and Slide entrance effects when those transitions are selected. These are preview-only effects, not yet the independent player's runtime transition system.
-- Character profiles now support descriptions, notes, portrait assets, reusable sprite asset lists, default expressions, and persistent disposition values.
+- Character profiles now support descriptions, notes, portrait assets, reusable sprite asset lists, default expressions, persistent disposition values, and an optional named expression/mood library with expression-specific sprite overrides. Sub-scene staging can select those named expressions, and the preview resolves their sprite overrides before the general sprite fallback.
 - Storyboard connections can be created by dragging between graph nodes, selected, edited, prioritized, marked as fallback/disabled, redirected, or deleted; explicit End Game routes can be added.
 - Duplicate and ZIP import asset remapping now includes character portraits/sprites and all new Sub-scene presentation references, including staged sprites.
 - ZIP parser validates path safety, duplicate names, UTF-8 names, CRC-32, local/central header consistency, directory bounds, overlap, supported storage method, multi-disk/ZIP64 rejection, and a 512 MB limit.
@@ -122,3 +122,8 @@ The first Pages pipeline correction exposed genuine route defects in addition to
 ## Published editor route smoke coverage (2026-12-04)
 
 The repository-wide Pages Chromium smoke test previously did not navigate to `/VVNovelMaker/`; consequently, its success did not verify that the React editor mounted at its GitHub Pages subpath. Added the editor route and require its visible `.app-shell` root, while retaining page-error, console-error, failed-request, and HTTP-status checks. The user-reported white screen remains open until the updated Pages workflow passes and the live route is verified.
+
+
+## Character expression and mood library (2026-12-04)
+
+Added optional named expressions to character profiles. Each expression can reference an expression-specific sprite; staging uses a datalist populated from the selected character library, and the preview resolves the selected expression sprite before the character-wide sprite fallback. Projects without expression records remain valid. ZIP import and project duplication remap expression sprite references. Browser acceptance now covers authoring the expression and checking its name and media reference after both portability workflows. GitHub Actions validation is pending for this commit.

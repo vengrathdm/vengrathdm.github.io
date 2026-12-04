@@ -540,3 +540,10 @@ Every future commit must update this report and `IMPLEMENTATION_STATUS.md` toget
 - The published VNovel Maker route was not included in the repository-wide Pages Chromium smoke test. The prior green Pages smoke result therefore verified the surrounding site routes but did not prove that the editor mounted in the published subdirectory.
 - Added `/VVNovelMaker/` to the Pages smoke route list and require the React application shell (`.app-shell`) to become visible. Existing browser page-error and local console/request checks now apply to the editor route as well.
 - The latest Pages deployment and dedicated editor CI had passed, but the user's reported white screen remains unverified until this newly added deployed-route-equivalent browser check passes. This is diagnostic coverage, not a claim that the user's issue is fixed.
+
+
+## Character expression and mood library — implementation (2026-12-04)
+
+Character profiles now support an optional reusable expression/mood library. Each named expression can reference its own sprite asset; Sub-scene staging accepts a library expression name while retaining free-form labels for projects that do not define presets. The authoring preview resolves the expression-specific sprite before falling back to the character sprite library. Existing project files remain compatible because the new `expressions` field is optional. Project duplication and ZIP import remap expression sprite asset IDs along with other character media references.
+
+The Chromium acceptance workflow now authors an `angry` expression mapped to an imported image, selects it on a staged character, and asserts that both the expression and its sprite reference survive ZIP import and project duplication. Validation for this slice is pending the Actions run triggered by its direct-to-main commit; do not mark it verified until that run passes.

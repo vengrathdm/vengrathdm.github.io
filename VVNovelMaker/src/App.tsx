@@ -147,7 +147,7 @@ export default function App() {
         return {
           characterId: stage.characterId,
           characterName: character?.name ?? "Character",
-          spriteAssetId: stage.spriteAssetId ?? character?.spriteAssetIds?.[0],
+          spriteAssetId: stage.spriteAssetId ?? character?.expressions?.find(item => item.name === (stage.expression ?? character?.defaultExpression))?.spriteAssetId ?? character?.spriteAssetIds?.[0],
           position: stage.position ?? defaultPosition,
           expression: stage.expression ?? character?.defaultExpression ?? "neutral"
         };
@@ -337,7 +337,8 @@ export default function App() {
       characters: saved.characters.map(character => ({
         ...character,
         portraitAssetId: remapAsset(character.portraitAssetId),
-        spriteAssetIds: character.spriteAssetIds?.map(id => remapAsset(id) ?? id)
+        spriteAssetIds: character.spriteAssetIds?.map(id => remapAsset(id) ?? id),
+        expressions: character.expressions?.map(expression => ({ ...expression, spriteAssetId: remapAsset(expression.spriteAssetId) }))
       })),
       scenes: saved.scenes.map(scene => ({
         ...scene,
@@ -470,7 +471,8 @@ export default function App() {
           characters: parsed.characters.map(character => ({
             ...character,
             portraitAssetId: remap(character.portraitAssetId),
-            spriteAssetIds: character.spriteAssetIds?.map(id => remap(id) ?? id)
+            spriteAssetIds: character.spriteAssetIds?.map(id => remap(id) ?? id),
+            expressions: character.expressions?.map(expression => ({ ...expression, spriteAssetId: remap(expression.spriteAssetId) }))
           })),
           scenes: parsed.scenes.map(scene => ({
             ...scene,
@@ -614,7 +616,7 @@ export default function App() {
                     {(activeSubscene.characterStages ?? []).map((stage, index) => <div className="staging-row" key={stage.characterId + index}>
                       <label className="field"><span>Character</span><select value={stage.characterId} onChange={e => updateSubscene(s => ({ ...s, characterStages: (s.characterStages ?? []).map((item, i) => i === index ? { ...item, characterId: e.target.value } : item) }))}>{project.characters.map(character => <option key={character.id} value={character.id}>{character.name}</option>)}</select></label>
                       <label className="field"><span>Sprite</span><select value={stage.spriteAssetId ?? ""} onChange={e => updateSubscene(s => ({ ...s, characterStages: (s.characterStages ?? []).map((item, i) => i === index ? { ...item, spriteAssetId: e.target.value || undefined } : item) }))}><option value="">Character default</option>{project.assets.filter(a => ["png","jpg","jpeg","webp","gif","avif"].includes(a.extension)).map(asset => <option key={asset.id} value={asset.id}>{asset.name}</option>)}</select></label>
-                      <label className="field"><span>Expression</span><input value={stage.expression ?? ""} placeholder="neutral" onChange={e => updateSubscene(s => ({ ...s, characterStages: (s.characterStages ?? []).map((item, i) => i === index ? { ...item, expression: e.target.value } : item) }))}/></label>
+                      <label className="field"><span>Expression / mood</span><input list={`character-expressions-${stage.characterId}-${index}`} value={stage.expression ?? ""} placeholder="neutral" onChange={e => updateSubscene(s => ({ ...s, characterStages: (s.characterStages ?? []).map((item, i) => i === index ? { ...item, expression: e.target.value } : item) }))}/><datalist id={`character-expressions-${stage.characterId}-${index}`}>{project.characters.find(character => character.id === stage.characterId)?.expressions?.map(expression => <option key={expression.name} value={expression.name}/>)}</datalist></label>
                       <label className="field"><span>Position</span><select value={stage.position ?? "center"} onChange={e => updateSubscene(s => ({ ...s, characterStages: (s.characterStages ?? []).map((item, i) => i === index ? { ...item, position: e.target.value as "left" | "center" | "right" } : item) }))}><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select></label>
                       <button className="tiny-icon danger" title="Remove staged character" onClick={() => updateSubscene(s => ({ ...s, characterStages: (s.characterStages ?? []).filter((_, i) => i !== index) }))}><X size={14}/></button>
                     </div>)}
@@ -729,6 +731,7 @@ export default function App() {
                 <label className="field"><span>Character notes</span><textarea rows={2} value={c.notes} onChange={e => updateProject(p => ({ ...p, characters: p.characters.map(x => x.id === c.id ? { ...x, notes: e.target.value } : x) }))}/></label>
                 <label className="field"><span>Portrait asset</span><select value={c.portraitAssetId ?? ""} onChange={e => updateProject(p => ({ ...p, characters: p.characters.map(x => x.id === c.id ? { ...x, portraitAssetId: e.target.value || undefined } : x) }))}><option value="">No portrait</option>{project.assets.filter(a => ["png","jpg","jpeg","webp","gif","avif"].includes(a.extension)).map(a => <option key={a.id} value={a.id}>{a.name}</option>)}</select></label>
                 <label className="field"><span>Reusable sprite assets (Ctrl/Shift-select)</span><select multiple size={3} value={c.spriteAssetIds ?? []} onChange={e => updateProject(p => ({ ...p, characters: p.characters.map(x => x.id === c.id ? { ...x, spriteAssetIds: Array.from(e.target.selectedOptions).map(option => option.value) } : x) }))}>{project.assets.filter(a => ["png","jpg","jpeg","webp","gif","avif"].includes(a.extension)).map(a => <option key={a.id} value={a.id}>{a.name}</option>)}</select></label>
+              <div className="character-expression-library"><div className="route-editor-heading"><strong>Expression & mood library</strong><button className="secondary-button" onClick={() => updateProject(p => ({ ...p, characters: p.characters.map(x => x.id === c.id ? { ...x, expressions: [...(x.expressions ?? []), { name: `expression ${(x.expressions?.length ?? 0) + 1}` }] } : x) }))}><Plus size={12}/> Add Expression</button></div>{(c.expressions ?? []).map((expression, expressionIndex) => <div className="character-expression-row" key={`${c.id}-${expressionIndex}`}><label className="field"><span>Expression name</span><input aria-label={`Expression name · ${c.name}`} value={expression.name} onChange={e => updateProject(p => ({ ...p, characters: p.characters.map(x => x.id === c.id ? { ...x, expressions: (x.expressions ?? []).map((item, i) => i === expressionIndex ? { ...item, name: e.target.value } : item) } : x) }))}/></label><label className="field"><span>Expression sprite</span><select aria-label={`Expression sprite · ${c.name}`} value={expression.spriteAssetId ?? ""} onChange={e => updateProject(p => ({ ...p, characters: p.characters.map(x => x.id === c.id ? { ...x, expressions: (x.expressions ?? []).map((item, i) => i === expressionIndex ? { ...item, spriteAssetId: e.target.value || undefined } : item) } : x) }))}><option value="">Use character default sprite</option>{project.assets.filter(a => ["png","jpg","jpeg","webp","gif","avif"].includes(a.extension)).map(a => <option key={a.id} value={a.id}>{a.name}</option>)}</select></label><button className="tiny-icon danger" title="Remove expression" onClick={() => updateProject(p => ({ ...p, characters: p.characters.map(x => x.id === c.id ? { ...x, expressions: (x.expressions ?? []).filter((_, i) => i !== expressionIndex) } : x) }))}><X size={13}/></button></div>)}</div>
               </div>
             </div>)}
           </div>}
