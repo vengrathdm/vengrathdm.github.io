@@ -382,3 +382,7 @@ After each commit:
 - When the user accepts recovery, the restored project is now saved without creating a new checkpoint and the consumed recovery record is cleared. This prevents the same recovery prompt from recurring on every startup.
 - Extended Chromium acceptance coverage: edit dialogue, allow autosave, make a later edit, reload and accept recovery, assert the earlier text is restored, then reload again and assert the recovery prompt is gone. The remainder of the browser test continues with media ZIP export/import, project duplication/deletion isolation, and last-opened restoration.
 - The prior CI run 47382843633 passed typecheck/build and all ZIP unit tests, installed Chromium, then failed on a strict locator that matched the same project name in three UI regions. The dialog-scoped locator and new recovery coverage are being validated in the next run.
+
+
+### 2026-12-04 — Recovery acceptance synchronization
+- Strengthened the browser recovery assertions to wait for the application's startup restoration status and the recovered dialogue value, rather than only waiting for the initial React shell. This avoids reading the starter project's first-render value before IndexedDB restoration finishes.
