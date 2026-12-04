@@ -57,7 +57,7 @@ test("rejects traversal paths when local and central headers agree", () => {
 test("writer rejects duplicate normalized names and traversal", () => {
   assert.throws(() => createStoredZip([
     { name: "assets/a.png", data: new Uint8Array() },
-    { name: "assets\\\\a.png", data: new Uint8Array() }
+    { name: "assets\\a.png", data: new Uint8Array() }
   ]), /Duplicate ZIP entry/);
   assert.throws(() => createStoredZip([{ name: "../escape.txt", data: new Uint8Array() }]), /Unsafe ZIP entry path/);
 });

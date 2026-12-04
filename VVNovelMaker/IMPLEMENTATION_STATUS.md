@@ -22,7 +22,7 @@ M1 remains **in progress** pending automated and real-browser acceptance evidenc
 - Recovery is a single prior snapshot, not version history. Page-hide flush is best-effort and must not be treated as guaranteed by browsers.
 - Storage quota reporting is informational; there is no proactive quota threshold warning.
 - Legacy ownerless media may remain shared when the Blob cannot be retrieved for duplication.
-- Automated ZIP tests and Chromium browser acceptance tests are being added in this revision. Until their workflow passes, ZIP round-trip, corruption rejection, cross-profile portability, project duplication/deletion isolation, and last-opened restoration are not verified.
+- ZIP tests and Chromium acceptance tests are integrated into CI. The first run passed install, typecheck, and build, then found a malformed duplicate-path test fixture (two backslashes rather than one). The fixture is corrected in this revision; browser tests did not run in that failed attempt.
 - Offline/PWA behavior, deployment behavior, and quota-exhaustion recovery still need dedicated browser/device tests.
 
 ## Remaining product work
@@ -33,7 +33,7 @@ Complete asset manager and portable asset references; narrative schema/engine an
 
 - Project-safety implementation commit `eb43a527cf93bdc4dc7b05c15e6322441db3da03` passed CI run `47379755718` (`npm ci`, typecheck, production build).
 - ZIP bundle and last-opened marker implementation passed CI run `47381120653` (`npm ci`, typecheck, production build).
-- ZIP automated tests and Chromium acceptance tests are introduced in this revision; first CI results are pending.
+- CI run 47382405649: `npm ci`, typecheck, and production build passed; `test:zip` failed on the duplicate-path fixture, so Playwright installation/browser tests were skipped. A corrected fixture is committed for rerun.
 - No manual browser/device verification has been performed from this session.
 
 ## Next implementation step

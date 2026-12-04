@@ -360,3 +360,8 @@ After each commit:
 ### 2026-12-04 — Acceptance harness race and malformed-directory test correction
 - Tightened the malformed-directory unit test so the synthetic archive remains a single-disk archive and exercises entry-count validation rather than the multi-disk guard.
 - Added an explicit wait for the asynchronous duplicate operation before locating the duplicate row in Chromium acceptance testing. CI remains the source of truth for pass/fail.
+
+
+### 2026-12-04 — ZIP unit-test fixture correction
+- CI run 47382405649 passed dependency installation, TypeScript typecheck, and production build, then failed one unit test at the duplicate-normalized-path assertion. Inspection showed the test fixture encoded two literal backslashes, which normalized to an empty path segment rather than the intended single-backslash equivalent path. The fixture now contains one backslash character.
+- Seven other ZIP tests passed in that run. Chromium acceptance did not execute because the workflow correctly stopped after the unit-test failure. The corrected commit triggers a full rerun.
