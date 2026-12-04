@@ -64,7 +64,7 @@ try {
   page.off("dialog", recoveryPromptGuard);
   assert.deepEqual(unexpectedDialogs, [], "accepted recovery should clear the checkpoint instead of prompting repeatedly");
 
-  await page.getByRole("button", { name: "Assets" }).click();
+  await page.getByRole("button", { name: "Asset Library" }).click();
   const png = join(temp, "tiny.png");
   await writeFile(png, Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+j0ioAAAAASUVORK5CYII=", "base64"));
   await page.getByRole("button", { name: "Import Assets" }).first().click();
@@ -214,7 +214,7 @@ try {
   await secondPage.locator(".preview-overlay-image").waitFor();
   const importedEntryEffect = secondPage.locator(".form-scroll .effect-editor").last().locator('[aria-label="Effect value"]');
   assert.equal(await importedEntryEffect.inputValue(), "3", "ZIP import should preserve Sub-scene state effects");
-  await secondPage.getByRole("button", { name: "Assets" }).click();
+  await secondPage.getByRole("button", { name: "Asset Library" }).click();
   await secondPage.locator(".asset-card").filter({ hasText: "tiny.png" }).waitFor();
   const importedAssetCount = await secondPage.evaluate(() => new Promise(resolve => {
     const request = indexedDB.open("vnovel-maker", 3);
@@ -259,7 +259,7 @@ try {
   await page.locator(".preview-overlay-image").waitFor();
   const duplicatedEntryEffect = page.locator(".form-scroll .effect-editor").last().locator('[aria-label="Effect value"]');
   assert.equal(await duplicatedEntryEffect.inputValue(), "3", "project duplication should preserve Sub-scene state effects");
-  await page.getByRole("button", { name: "Assets" }).click();
+  await page.getByRole("button", { name: "Asset Library" }).click();
   await page.locator(".asset-card").filter({ hasText: "tiny.png" }).waitFor();
   await page.reload();
   await page.locator(".project-tree").getByText("Browser Acceptance Project Copy").waitFor();
