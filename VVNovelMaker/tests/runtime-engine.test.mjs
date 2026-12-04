@@ -1,0 +1,74 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { createRequire } from "node:module";
+const require=createRequire(import.meta.url),ts=require("typescript");
+async function sourceModule(path, replacements={}) {
+  let source=await readFile(new URL(path,import.meta.url),"utf8");
+  let compiled=ts.transpileModule(source,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ES2022}}).outputText;
+  for (const [from,to] of Object.entries(replacements)) compiled=compiled.replaceAll(from,to);
+  return "data:text/javascript;base64,"+Buffer.from(compiled).toString("base64");
+}
+const conditionUrl=await sourceModule("../src/condition-engine.ts");
+const stateUrl=await sourceModule("../src/state-engine.ts");
+const runtimeUrl=await sourceModule("../src/runtime-engine.ts",{
+  '"./condition-engine"':JSON.stringify(conditionUrl),
+  '"./state-engine"':JSON.stringify(stateUrl)
+});
+const {startRuntime,selectRuntimeChoice,advanceRuntime}=await import(runtimeUrl);
+const effect=(id,targetId,operation,value)=>({id,targetType:"variable",targetId,operation,value});
+const sub=(id,type="dialogue",effects=[],options=[])=>({id,type,title:id,speaker:"Narrator",text:id,musicMode:"keep",effects,options});
+const scene=(id,subscenes)=>({id,name:id,subscenes});
+const project={
+  schemaVersion:1,name:"Runtime test",assets:[],characters:[{id:"anna",name:"Anna",disposition:50,notes:""}],
+  variables:[{id:"trust",name:"trust",type:"number",initialValue:0},{id:"met",name:"met",type:"boolean",initialValue:false}],
+  scenes:[scene("start",[sub("opening","dialogue",[effect("e1","trust","add",1)]),sub("choice","choice",[],[{id:"yes",text:"Yes",effects:[effect("e2","trust","add",4),effect("e3","met","set",true)]},{id:"no",text:"No"}])]),scene("goodbye",[sub("arrival","dialogue",[effect("e4","trust","add",2)])]),scene("empty",[])],
+  connections:[{id:"branch",fromSceneId:"start",toSceneId:"goodbye",condition:"met == true && trust >= 5",priority:1},{id:"end",fromSceneId:"goodbye",toSceneId:"END",condition:"",priority:1,fallback:true}]
+};
+test("starts at the requested scene and applies first Sub-scene effects once",()=>{
+  const step=startRuntime(project,"start");
+  assert.equal(step.kind,"scene"); assert.equal(step.sceneId,"start"); assert.equal(step.subsceneId,"opening");
+  assert.equal(step.state.variables.trust,1);
+});
+test("advances in Sub-scene order and applies each entry effect once",()=>{
+  const first=startRuntime(project,"start");
+  const second=advanceRuntime(project,"start",0,first.state);
+  assert.equal(second.kind,"scene"); assert.equal(second.subsceneId,"choice"); assert.equal(second.state.variables.trust,1);
+});
+test("choice effects and recorded choice influence the next Game Scene route",()=>{
+  const first=startRuntime(project,"start");
+  const selected=selectRuntimeChoice(project,first.state,"choice","yes");
+  assert.equal(selected.variables.trust,5); assert.equal(selected.variables.met,true); assert.equal(selected.selectedChoices.choice,"yes");
+  const second=advanceRuntime(project,"start",1,selected);
+  assert.equal(second.kind,"scene"); assert.equal(second.sceneId,"goodbye"); assert.equal(second.subsceneId,"arrival");
+  assert.equal(second.state.variables.trust,7);
+});
+test("rejects invalid or repeated choice selection without mutating runtime state",()=>{
+  const first=startRuntime(project,"start");
+  assert.throws(()=>selectRuntimeChoice(project,first.state,"opening","yes"),/not a Choice/);
+  assert.throws(()=>selectRuntimeChoice(project,first.state,"choice","missing"),/does not exist/);
+  const selected=selectRuntimeChoice(project,first.state,"choice","yes");
+  assert.throws(()=>selectRuntimeChoice(project,selected,"choice","no"),/already been selected/);
+  assert.equal(first.state.variables.trust,1);
+});
+test("returns explicit End Game, no-route, route-error, and missing-scene outcomes",()=>{
+  const arrived=advanceRuntime(project,"goodbye",0,startRuntime(project,"goodbye").state);
+  assert.equal(arrived.kind,"end");
+  const noRoute=advanceRuntime(project,"empty",0,startRuntime(project,"empty").state);
+  assert.equal(noRoute.kind,"stopped"); if(noRoute.kind==="stopped") assert.equal(noRoute.reason,"no-route");
+  const broken={...project,connections:[{id:"bad",fromSceneId:"start",toSceneId:"goodbye",condition:"missing == true",priority:1}]};
+  const invalid=advanceRuntime(broken,"start",1,startRuntime(broken,"start").state);
+  assert.equal(invalid.kind,"stopped"); if(invalid.kind==="stopped") assert.equal(invalid.reason,"route-error");
+  const missing=advanceRuntime(project,"absent",0,startRuntime(project,"start").state);
+  assert.equal(missing.kind,"stopped"); if(missing.kind==="stopped") assert.equal(missing.reason,"missing-scene");
+});
+test("routes into empty Game Scenes without inventing a Sub-scene",()=>{
+  const emptyDestination={...project,connections:[{id:"empty-route",fromSceneId:"start",toSceneId:"empty",condition:"",priority:1,fallback:true}]};
+  const step=advanceRuntime(emptyDestination,"start",1,startRuntime(emptyDestination,"start").state);
+  assert.equal(step.kind,"scene"); assert.equal(step.sceneId,"empty"); assert.equal(step.subsceneId,undefined); assert.equal(step.subsceneIndex,0);
+});
+test("rejects invalid Sub-scene indices",()=>{
+  const state=startRuntime(project,"start").state;
+  const invalid=advanceRuntime(project,"start",9,state);
+  assert.equal(invalid.kind,"stopped"); if(invalid.kind==="stopped") assert.equal(invalid.reason,"missing-scene");
+});
