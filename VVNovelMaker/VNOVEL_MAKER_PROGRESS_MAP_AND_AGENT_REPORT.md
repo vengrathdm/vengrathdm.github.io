@@ -278,7 +278,7 @@ After each commit:
 
 ---
 
-## 9. Current handoff for the next agent
+### 2026-12-04 — Documentation consistency pass\n- Rewrote `IMPLEMENTATION_STATUS.md` to remove stale claims that the Project Library was missing and to accurately describe the new M1 slice and its remaining limitations.\n- Confirmed the report and status file distinguish the prior successful browser-foundation CI run from the failed initial M1 run and the not-yet-verified correction.\n\n## 9. Current handoff for the next agent
 
 **Read this report first, then inspect the current source.** Work directly on `main`. The next task is M1, beginning with a compatibility-preserving inspection of the current project model and IndexedDB implementation. Do not jump ahead to narrative routing or large UI additions before project integrity and complete asset-aware backups are in place.
 
