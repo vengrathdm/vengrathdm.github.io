@@ -649,3 +649,10 @@ The first Pages smoke run for the character-expression commit exposed an unrelat
 ### 2026-12-04 — Final ZIP import narrowing cleanup
 - Completed the ZIP import type-safety cleanup by replacing every post-validation `parsed.*` access with `projectData.*`, including character expression remapping and Sub-scene staging/media remapping.
 - Confirmed the validated project binding is established before those accesses. The preceding run still failed typecheck on remaining character/scene references and skipped later steps; the new commit is pending CI.
+
+
+### 2026-12-04 — Structural project validation passed
+- Structural project validation, detailed JSON/ZIP import errors, and the new `test:project` suite passed VNovel Maker workflow run `47423923926` on commit `3a0db91314622e730926e3971e09915d0aa8ba56`.
+- The complete workflow passed dependency installation, typecheck, production build, ZIP/condition/state/runtime/project unit suites, Chromium installation, and browser acceptance.
+- GitHub Pages build/deployment run `47423922838` and Publish Vengrath site run `47423923998` both succeeded.
+- This is structural validation only. Duplicate IDs, cross-reference integrity, semantic route diagnostics, and schema migrations are not yet part of the validator.

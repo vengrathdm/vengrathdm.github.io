@@ -215,3 +215,8 @@ A source review after the first TypeScript correction found two remaining ZIP im
 ## Final ZIP import narrowing cleanup (2026-12-04)
 
 The follow-up typecheck identified remaining `parsed.characters` and `parsed.scenes` accesses in ZIP remapping after `projectData` had been introduced. All post-validation ZIP remapping now reads from `projectData`; the pre-validation JSON parse and `validateProject(parsed)` call remain unchanged. The prior run failed only at typecheck and skipped all tests. The corrected revision is pending validation.
+
+
+## Structural project validation — CI and deployment passed (2026-12-04)
+
+The structural validator and import integration passed VNovel Maker workflow `47423923926` on commit `3a0db91314622e730926e3971e09915d0aa8ba56`. Confirmed steps: `npm ci`, `npm run typecheck`, `npm run build`, `npm run test:zip`, `npm run test:conditions`, `npm run test:state`, `npm run test:runtime`, `npm run test:project`, Chromium installation, and `npm run test:browser`. GitHub Pages build/deployment run `47423922838` and site publish run `47423923998` also succeeded. The validator covers document structure and field types; duplicate-ID checks, cross-reference integrity, semantic graph diagnostics, and schema migration remain separate work.
