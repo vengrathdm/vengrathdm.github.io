@@ -39,7 +39,7 @@ try {
   const newest = page.locator(".project-library-item").first();
   page.once("dialog", dialog => dialog.accept("Browser Acceptance Project"));
   await newest.getByRole("button", { name: "Rename" }).click();
-  await page.getByText("Browser Acceptance Project", { exact: true }).waitFor();
+  await page.getByRole("dialog").getByText("Browser Acceptance Project", { exact: true }).waitFor();
 
   await page.locator(".project-library-modal .icon-button").click();
   await page.getByRole("button", { name: "Assets" }).click();
@@ -94,7 +94,7 @@ try {
   }
   assert.ok(sourceRow, "source project should be in the Project Library");
   await sourceRow.getByRole("button", { name: "Duplicate" }).click();
-  await page.getByText("Browser Acceptance Project Copy", { exact: true }).waitFor();
+  await page.getByRole("dialog").getByText("Browser Acceptance Project Copy", { exact: true }).waitFor();
   let duplicateRow;
   for (let index = 0; index < await rows.count(); index++) {
     const row = rows.nth(index);

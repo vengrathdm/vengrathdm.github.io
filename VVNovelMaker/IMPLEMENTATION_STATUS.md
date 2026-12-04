@@ -33,7 +33,7 @@ Complete asset manager and portable asset references; narrative schema/engine an
 
 - Project-safety implementation commit `eb43a527cf93bdc4dc7b05c15e6322441db3da03` passed CI run `47379755718` (`npm ci`, typecheck, production build).
 - ZIP bundle and last-opened marker implementation passed CI run `47381120653` (`npm ci`, typecheck, production build).
-- CI run 47382405649: `npm ci`, typecheck, and production build passed; `test:zip` failed on the duplicate-path fixture, so Playwright installation/browser tests were skipped. A corrected fixture is committed. CI run 47382608339 passed typecheck/build and all 8 ZIP tests, then failed at browser installation because Playwright 1.56.1 does not support ubuntu26.04. The workflow now targets ubuntu-24.04; browser tests remain pending.
+- CI run 47382405649: `npm ci`, typecheck, and production build passed; `test:zip` failed on the duplicate-path fixture, so Playwright installation/browser tests were skipped. A corrected fixture is committed. CI run 47382608339 passed typecheck/build and all 8 ZIP tests, then failed at browser installation because Playwright 1.56.1 does not support ubuntu26.04. The workflow now targets ubuntu-24.04. Run 47382843633 successfully installed Chromium and executed the browser suite; the first test stopped at an overly broad locator on the rename assertion. This locator is scoped to the dialog in this follow-up; rerun pending.
 - No manual browser/device verification has been performed from this session.
 
 ## Next implementation step

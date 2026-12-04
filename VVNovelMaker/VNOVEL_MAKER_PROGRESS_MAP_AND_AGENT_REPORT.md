@@ -370,3 +370,8 @@ After each commit:
 ### 2026-12-04 — Chromium runner compatibility correction
 - CI run 47382608339 passed `npm ci`, typecheck, production build, and all 8 ZIP unit tests. The browser setup step failed before launching the test because GitHub's ubuntu-latest runner resolved to Ubuntu 26.04, which Playwright 1.56.1 does not support.
 - Pinned the browser-test job to `ubuntu-24.04`, a Playwright-supported runner image. Also selected the first of the two visible Import Assets buttons to avoid Playwright strict-locator ambiguity in the empty Asset Library view. Browser acceptance remains unverified until the next workflow passes.
+
+
+### 2026-12-04 — Chromium acceptance locator correction
+- CI run 47382843633 passed `npm ci`, typecheck, production build, and all 8 ZIP unit tests. Chromium and Playwright installed successfully on Ubuntu 24.04. The browser test started and successfully created/renamed the project, then failed because a text locator for the renamed project matched three expected UI locations (Project Library row, top bar, and project tree).
+- Scoped the rename and duplicate-name assertions to the Project Library dialog to avoid strict-mode ambiguity. The next CI run will exercise the remaining media import, ZIP cross-profile round-trip, duplicate/delete isolation, and last-opened reload checks.
