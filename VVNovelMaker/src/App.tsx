@@ -1,0 +1,231 @@
+import { useMemo, useState } from "react";
+import {
+  BookOpen, Boxes, Braces, ChevronDown, CirclePlay, FilePlus2, FolderOpen,
+  GitBranch, Image, Layers3, Plus, Save, Settings2, SlidersHorizontal,
+  Sparkles, Trash2, Users, Volume2, X
+} from "lucide-react";
+import ReactFlow, { Background, Controls, MiniMap, type Node, type Edge } from "reactflow";
+import "reactflow/dist/style.css";
+import type { Asset, GameScene, Subscene, VNovelProject } from "./types";
+import { createStarterProject, isProject, makeId } from "./project";
+
+type Workspace = "scene" | "storyboard" | "characters" | "variables" | "assets";
+const nav: { id: Workspace; label: string; icon: typeof BookOpen }[] = [
+  { id: "scene", label: "Scene Builder", icon: Layers3 },
+  { id: "storyboard", label: "Storyboard", icon: GitBranch },
+  { id: "characters", label: "Characters", icon: Users },
+  { id: "variables", label: "Variables", icon: Braces },
+  { id: "assets", label: "Assets", icon: Image }
+];
+
+export default function App() {
+  const [project, setProject] = useState<VNovelProject>(() => createStarterProject());
+  const [workspace, setWorkspace] = useState<Workspace>("scene");
+  const [activeSceneId, setActiveSceneId] = useState(project.scenes[0].id);
+  const [activeSubsceneId, setActiveSubsceneId] = useState(project.scenes[0].subscenes[0].id);
+  const [playing, setPlaying] = useState(false);
+  const [playIndex, setPlayIndex] = useState(0);
+  const [notice, setNotice] = useState("Project ready");
+  const [projectPath, setProjectPath] = useState("");
+
+  const activeScene = project.scenes.find(s => s.id === activeSceneId) ?? project.scenes[0];
+  const activeSubscene = activeScene?.subscenes.find(s => s.id === activeSubsceneId) ?? activeScene?.subscenes[0];
+
+  function updateProject(mutator: (p: VNovelProject) => VNovelProject) {
+    setProject(p => mutator(p));
+  }
+  function updateScene(mutator: (scene: GameScene) => GameScene) {
+    updateProject(p => ({ ...p, scenes: p.scenes.map(s => s.id === activeSceneId ? mutator(s) : s) }));
+  }
+  function updateSubscene(mutator: (sub: Subscene) => Subscene) {
+    updateScene(s => ({ ...s, subscenes: s.subscenes.map(sub => sub.id === activeSubsceneId ? mutator(sub) : sub) }));
+  }
+  function addSubscene(type: "dialogue" | "choice") {
+    const sub: Subscene = {
+      id: makeId(), type, title: type === "dialogue" ? "New Dialogue" : "New Choice",
+      speaker: "Narrator", text: "", musicMode: "keep",
+      options: type === "choice" ? [
+        { id: makeId(), text: "Option one" }, { id: makeId(), text: "Option two" }
+      ] : []
+    };
+    updateScene(s => ({ ...s, subscenes: [...s.subscenes, sub] }));
+    setActiveSubsceneId(sub.id);
+  }
+  function addScene() {
+    const scene: GameScene = { id: makeId(), name: `Game Scene ${project.scenes.length + 1}`, subscenes: [] };
+    updateProject(p => ({ ...p, scenes: [...p.scenes, scene] }));
+    setActiveSceneId(scene.id);
+    setActiveSubsceneId("");
+    setWorkspace("scene");
+  }
+  async function save() {
+    if (!window.vnovel) { setNotice("Desktop file actions are available in the Electron build."); return; }
+    const result = await window.vnovel.saveProject(project);
+    if (!result.canceled) { setProjectPath(result.filePath ?? ""); setNotice("Project saved"); }
+  }
+  async function open() {
+    if (!window.vnovel) { setNotice("Open is available in the Electron build."); return; }
+    const result = await window.vnovel.openProject();
+    if (!result.canceled && result.project && isProject(result.project)) {
+      setProject(result.project);
+      setActiveSceneId(result.project.scenes[0]?.id ?? "");
+      setActiveSubsceneId(result.project.scenes[0]?.subscenes[0]?.id ?? "");
+      setProjectPath(result.filePath ?? "");
+      setNotice("Project opened");
+    } else if (!result.canceled) setNotice("The selected file is not a supported VNovel project.");
+  }
+  async function importAssets() {
+    if (!window.vnovel) { setNotice("Asset import is available in the Electron build."); return; }
+    const imported = await window.vnovel.importAssets();
+    if (imported.length) {
+      const assets: Asset[] = imported.map(a => ({
+        ...a, id: makeId(),
+        category: ["png", "jpg", "jpeg", "webp", "gif"].includes(a.extension) ? "other" : "audio"
+      }));
+      updateProject(p => ({ ...p, assets: [...p.assets, ...assets] }));
+      setNotice(`${assets.length} asset(s) added to project references`);
+    }
+  }
+
+  const nodes: Node[] = project.scenes.map((scene, i) => ({
+    id: scene.id, position: { x: 80 + (i % 3) * 260, y: 80 + Math.floor(i / 3) * 160 },
+    data: { label: <div className="graph-node"><b>{scene.name}</b><small>{scene.subscenes.length} Sub-scenes</small></div> },
+    style: { width: 190, borderRadius: 12, border: "1px solid #41495a", background: "#202532", color: "#eef0f6", padding: 10 }
+  }));
+  const edges: Edge[] = project.connections.map(c => ({
+    id: c.id, source: c.fromSceneId, target: c.toSceneId === "END" ? c.fromSceneId : c.toSceneId,
+    label: c.toSceneId === "END" ? "End Game" : (c.condition || "Next"),
+    animated: false, style: { stroke: "#8b9bb4" }
+  }));
+
+  const currentPlayback = activeScene?.subscenes[playIndex] ?? activeScene?.subscenes[0];
+
+  return (
+    <div className="app-shell">
+      <header className="topbar">
+        <div className="brand"><div className="brand-mark"><Sparkles size={17}/></div><div><strong>Vengrath's</strong><span>VNovel Maker</span></div></div>
+        <div className="project-name"><span className="status-dot"/>{project.name}<ChevronDown size={14}/></div>
+        <div className="top-actions">
+          <button className="top-button" onClick={() => { setProject(createStarterProject()); setProjectPath(""); setNotice("New project created"); }}><FilePlus2 size={15}/> New</button>
+          <button className="top-button" onClick={open}><FolderOpen size={15}/> Open</button>
+          <button className="top-button" onClick={save}><Save size={15}/> Save</button>
+          <button className="play-button" onClick={() => { setPlaying(true); setPlayIndex(0); }}><CirclePlay size={16}/> Preview</button>
+        </div>
+      </header>
+
+      <div className="main-layout">
+        <aside className="sidebar">
+          <div className="side-label">WORKSPACES</div>
+          {nav.map(item => {
+            const Icon = item.icon;
+            return <button key={item.id} className={`nav-item ${workspace === item.id ? "selected" : ""}`} onClick={() => setWorkspace(item.id)}>
+              <Icon size={17}/><span>{item.label}</span>
+            </button>;
+          })}
+          <div className="side-divider"/>
+          <div className="side-label">PROJECT</div>
+          <div className="project-tree"><BookOpen size={15}/><span>{project.name}</span></div>
+          {project.scenes.map(scene => <button key={scene.id} className={`tree-item ${scene.id === activeSceneId ? "active" : ""}`} onClick={() => { setActiveSceneId(scene.id); setActiveSubsceneId(scene.subscenes[0]?.id ?? ""); setWorkspace("scene"); }}>
+            <span className="tree-bullet"/>{scene.name}
+          </button>)}
+          <button className="tree-add" onClick={addScene}><Plus size={14}/> Add Game Scene</button>
+          <div className="sidebar-bottom"><Settings2 size={15}/> Settings <span className="version">Prototype 0.1</span></div>
+        </aside>
+
+        <main className="workspace">
+          <div className="workspace-heading">
+            <div><div className="eyebrow">PROJECT / {workspace.toUpperCase()}</div><h1>{nav.find(n => n.id === workspace)?.label}</h1></div>
+            <div className="heading-actions"><span className="save-state">{notice}</span></div>
+          </div>
+
+          {workspace === "scene" && activeScene && <div className="scene-layout">
+            <section className="panel sequence-panel">
+              <div className="panel-header"><div><h2>{activeScene.name}</h2><p>Ordered narrative sequence</p></div><button className="icon-button" title="Add dialogue" onClick={() => addSubscene("dialogue")}><Plus size={17}/></button></div>
+              <div className="sequence-list">
+                {activeScene.subscenes.map((sub, i) => <button key={sub.id} className={`sequence-item ${sub.id === activeSubsceneId ? "active" : ""}`} onClick={() => setActiveSubsceneId(sub.id)}>
+                  <span className="sequence-number">{String(i + 1).padStart(2, "0")}</span><span className="sequence-type">{sub.type === "dialogue" ? "DIALOGUE" : "CHOICE"}</span><strong>{sub.title || "Untitled Sub-scene"}</strong>
+                </button>)}
+                {!activeScene.subscenes.length && <div className="empty-state">This Game Scene has no Sub-scenes yet.</div>}
+              </div>
+              <div className="sequence-footer"><button className="secondary-button" onClick={() => addSubscene("dialogue")}><Plus size={14}/> Dialogue</button><button className="secondary-button" onClick={() => addSubscene("choice")}><Plus size={14}/> Choice</button></div>
+            </section>
+
+            <section className="panel editor-panel">
+              {activeSubscene ? <>
+                <div className="panel-header"><div><h2>Sub-scene Editor</h2><p>Configure narrative content and presentation</p></div><span className="type-pill">{activeSubscene.type}</span></div>
+                <div className="form-scroll">
+                  <label className="field"><span>Sub-scene name</span><input value={activeSubscene.title} onChange={e => updateSubscene(s => ({ ...s, title: e.target.value }))}/></label>
+                  {activeSubscene.type === "dialogue" ? <>
+                    <div className="field-row">
+                      <label className="field"><span>Speaker label</span><input value={activeSubscene.speaker} onChange={e => updateSubscene(s => ({ ...s, speaker: e.target.value }))}/></label>
+                      <label className="field"><span>Background asset</span><select value={activeSubscene.backgroundAssetId ?? ""} onChange={e => updateSubscene(s => ({ ...s, backgroundAssetId: e.target.value || undefined }))}><option value="">None selected</option>{project.assets.filter(a => ["png","jpg","jpeg","webp","gif"].includes(a.extension)).map(a => <option key={a.id} value={a.id}>{a.name}</option>)}</select></label>
+                    </div>
+                    <label className="field"><span>Dialogue text</span><textarea rows={7} value={activeSubscene.text} onChange={e => updateSubscene(s => ({ ...s, text: e.target.value }))} placeholder="Write the dialogue here..."/></label>
+                    <div className="field-row">
+                      <label className="field"><span>Music behavior</span><select value={activeSubscene.musicMode} onChange={e => updateSubscene(s => ({ ...s, musicMode: e.target.value as Subscene["musicMode"] }))}><option value="keep">Keep current music</option><option value="replace">Replace music</option><option value="stop">Stop music</option></select></label>
+                      <label className="field"><span>Music asset (reference)</span><select value={activeSubscene.musicAssetId ?? ""} onChange={e => updateSubscene(s => ({ ...s, musicAssetId: e.target.value || undefined }))}><option value="">None selected</option>{project.assets.filter(a => ["mp3","ogg","wav"].includes(a.extension)).map(a => <option key={a.id} value={a.id}>{a.name}</option>)}</select></label>
+                    </div>
+                  </> : <>
+                    <label className="field"><span>Prompt / optional narration</span><textarea rows={3} value={activeSubscene.text} onChange={e => updateSubscene(s => ({ ...s, text: e.target.value }))}/></label>
+                    <div className="subsection-title">Choice options</div>
+                    {activeSubscene.options.map((option, i) => <div className="option-row" key={option.id}>
+                      <span className="option-index">{i + 1}</span><input value={option.text} onChange={e => updateSubscene(s => ({ ...s, options: s.options.map(o => o.id === option.id ? { ...o, text: e.target.value } : o) }))}/>
+                      <button className="tiny-icon" onClick={() => updateSubscene(s => ({ ...s, options: s.options.filter(o => o.id !== option.id) }))}><X size={14}/></button>
+                    </div>)}
+                    <button className="secondary-button" onClick={() => updateSubscene(s => ({ ...s, options: [...s.options, { id: makeId(), text: "New option" }] }))}><Plus size={14}/> Add option</button>
+                  </>}
+                </div>
+              </> : <div className="empty-editor"><Layers3 size={28}/><h3>No Sub-scene selected</h3><p>Add a Dialogue or Choice Sub-scene to begin authoring.</p></div>}
+            </section>
+
+            <section className="panel preview-panel">
+              <div className="panel-header"><div><h2>Player Preview</h2><p>Approximate runtime presentation</p></div><button className="icon-button" onClick={() => { setPlaying(true); setPlayIndex(0); }}><CirclePlay size={16}/></button></div>
+              <div className="vn-preview">
+                <div className="preview-scene-label">VISUAL NOVEL PREVIEW</div>
+                <div className="preview-character"><div className="character-silhouette">✦</div></div>
+                <div className="dialogue-window"><div className="speaker-name">{activeSubscene?.speaker || "Narrator"}</div><p>{activeSubscene?.text || "Dialogue preview will appear here."}</p><div className="advance-mark">▼</div></div>
+              </div>
+              <div className="preview-caption"><span className="preview-live-dot"/> Live editor preview</div>
+            </section>
+          </div>}
+
+          {workspace === "storyboard" && <div className="panel graph-panel">
+            <div className="panel-header"><div><h2>Game Scene Connections</h2><p>Directed narrative graph · routing conditions are configured per connection</p></div><button className="secondary-button" onClick={addScene}><Plus size={14}/> Add Scene</button></div>
+            <div className="graph-area"><ReactFlow nodes={nodes} edges={edges} fitView><Background color="#343b49" gap={22}/><MiniMap/><Controls/></ReactFlow></div>
+            <div className="graph-note">Prototype note: graph layout and scene nodes are present. Connection editing, condition expressions, priorities, and End Game routing are planned for the next implementation increment.</div>
+          </div>}
+
+          {workspace === "characters" && <div className="panel data-panel">
+            <div className="panel-header"><div><h2>Character Manager</h2><p>Character profiles and persistent disposition values</p></div><button className="secondary-button" onClick={() => updateProject(p => ({ ...p, characters: [...p.characters, { id: makeId(), name: "New Character", disposition: 50, notes: "" }] }))}><Plus size={14}/> Add Character</button></div>
+            {project.characters.map(c => <div className="data-row" key={c.id}><label className="field"><span>Name</span><input value={c.name} onChange={e => updateProject(p => ({ ...p, characters: p.characters.map(x => x.id === c.id ? { ...x, name: e.target.value } : x) }))}/></label><label className="field disposition-field"><span>Disposition · {c.disposition}</span><input type="range" min="0" max="100" value={c.disposition} onChange={e => updateProject(p => ({ ...p, characters: p.characters.map(x => x.id === c.id ? { ...x, disposition: Number(e.target.value) } : x) }))}/></label><label className="field"><span>Notes</span><input value={c.notes} onChange={e => updateProject(p => ({ ...p, characters: p.characters.map(x => x.id === c.id ? { ...x, notes: e.target.value } : x) }))}/></label><button className="tiny-icon danger" onClick={() => updateProject(p => ({ ...p, characters: p.characters.filter(x => x.id !== c.id) }))}><Trash2 size={15}/></button></div>)}
+          </div>}
+
+          {workspace === "variables" && <div className="panel data-panel">
+            <div className="panel-header"><div><h2>Global Variables & Flags</h2><p>Project-wide state values used by narrative conditions</p></div><button className="secondary-button" onClick={() => updateProject(p => ({ ...p, variables: [...p.variables, { id: makeId(), name: "new_variable", type: "number", initialValue: 0 }] }))}><Plus size={14}/> Add Variable</button></div>
+            {project.variables.map(v => <div className="data-row variable-row" key={v.id}><label className="field"><span>Variable name</span><input value={v.name} onChange={e => updateProject(p => ({ ...p, variables: p.variables.map(x => x.id === v.id ? { ...x, name: e.target.value } : x) }))}/></label><label className="field"><span>Type</span><select value={v.type} onChange={e => updateProject(p => ({ ...p, variables: p.variables.map(x => x.id === v.id ? { ...x, type: e.target.value as typeof v.type, initialValue: e.target.value === "number" ? 0 : e.target.value === "boolean" ? false : "" } : x) }))}><option value="number">Number</option><option value="boolean">Boolean</option><option value="text">Text</option><option value="enum">Enumeration</option></select></label><label className="field"><span>Initial value</span><input value={String(v.initialValue)} onChange={e => updateProject(p => ({ ...p, variables: p.variables.map(x => x.id === v.id ? { ...x, initialValue: v.type === "number" ? Number(e.target.value) : v.type === "boolean" ? e.target.value === "true" : e.target.value } : x) }))}/></label><button className="tiny-icon danger" onClick={() => updateProject(p => ({ ...p, variables: p.variables.filter(x => x.id !== v.id) }))}><Trash2 size={15}/></button></div>)}
+          </div>}
+
+          {workspace === "assets" && <div className="panel data-panel">
+            <div className="panel-header"><div><h2>Asset Library</h2><p>Imported file references for this project</p></div><button className="secondary-button" onClick={importAssets}><Plus size={14}/> Import Assets</button></div>
+            {project.assets.length ? <div className="asset-grid">{project.assets.map(a => <div className="asset-card" key={a.id}><div className="asset-icon">{["mp3","ogg","wav"].includes(a.extension) ? <Volume2/> : <Image/>}</div><strong>{a.name}</strong><small>{a.extension.toUpperCase()} · {a.category}</small><code>{a.path}</code></div>)}</div> : <div className="empty-state large"><Boxes size={30}/><h3>No assets imported</h3><p>Import image and audio files to reference them in your Sub-scenes.</p><button className="secondary-button" onClick={importAssets}><Plus size={14}/> Import Assets</button></div>}
+          </div>}
+        </main>
+      </div>
+
+      <footer className="statusbar"><span><span className="status-dot"/> {notice}</span><span>{projectPath || "Unsaved project"} · Schema v{project.schemaVersion}</span></footer>
+
+      {playing && <div className="modal-backdrop">
+        <div className="player-modal">
+          <div className="player-top"><div><span className="eyebrow">RUNTIME PREVIEW</span><h2>{project.name}</h2></div><button className="icon-button" onClick={() => setPlaying(false)}><X/></button></div>
+          <div className="player-stage">
+            <div className="player-art"><div className="player-star">✦</div></div>
+            <div className="player-dialogue"><strong>{currentPlayback?.speaker || "Narrator"}</strong><p>{currentPlayback?.text || "This Sub-scene has no dialogue text."}</p>
+              {currentPlayback?.type === "choice" && <div className="player-choices">{currentPlayback.options.map(o => <button key={o.id} onClick={() => { setNotice(`Selected: ${o.text}`); setPlaying(false); }}>{o.text}</button>)}</div>}
+            </div>
+          </div>
+          <div className="player-controls"><span>Sub-scene {Math.min(playIndex + 1, activeScene?.subscenes.length ?? 1)} / {activeScene?.subscenes.length ?? 0}</span><button className="play-button" onClick={() => { if (playIndex + 1 >= (activeScene?.subscenes.length ?? 0)) setPlaying(false); else setPlayIndex(i => i + 1); }}>{playIndex + 1 >= (activeScene?.subscenes.length ?? 0) ? "Finish Preview" : "Continue"} <ChevronDown size={14}/></button></div>
+        </div>
+      </div>}
+    </div>
+  );
+}

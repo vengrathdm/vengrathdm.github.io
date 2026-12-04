@@ -1,0 +1,68 @@
+export type SubsceneType = "dialogue" | "choice";
+export type VariableType = "number" | "boolean" | "text" | "enum";
+
+export interface Asset {
+  id: string;
+  name: string;
+  path: string;
+  extension: string;
+  category: "background" | "sprite" | "audio" | "cg" | "ui" | "other";
+}
+
+export interface ChoiceOption {
+  id: string;
+  text: string;
+  targetSceneId?: string;
+}
+
+export interface Subscene {
+  id: string;
+  type: SubsceneType;
+  title: string;
+  speaker: string;
+  text: string;
+  backgroundAssetId?: string;
+  characterAssetId?: string;
+  musicMode: "keep" | "replace" | "stop";
+  musicAssetId?: string;
+  sfxAssetId?: string;
+  options: ChoiceOption[];
+}
+
+export interface GameScene {
+  id: string;
+  name: string;
+  subscenes: Subscene[];
+}
+
+export interface GameVariable {
+  id: string;
+  name: string;
+  type: VariableType;
+  initialValue: number | boolean | string;
+}
+
+export interface Character {
+  id: string;
+  name: string;
+  disposition: number;
+  notes: string;
+}
+
+export interface SceneConnection {
+  id: string;
+  fromSceneId: string;
+  toSceneId: string | "END";
+  condition: string;
+  priority: number;
+}
+
+export interface VNovelProject {
+  schemaVersion: 1;
+  name: string;
+  scenes: GameScene[];
+  characters: Character[];
+  variables: GameVariable[];
+  assets: Asset[];
+  connections: SceneConnection[];
+}
