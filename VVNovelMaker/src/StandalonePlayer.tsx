@@ -97,6 +97,7 @@ export default function StandalonePlayer({ projectId }: { projectId?: string }) 
   const [sceneId, setSceneId] = useState("");
   const [subsceneIndex, setSubsceneIndex] = useState(0);
   const [runtimeState, setRuntimeState] = useState<RuntimeState | null>(null);
+  const [visibleTextLength, setVisibleTextLength] = useState(0);
   const [selectedChoiceId, setSelectedChoiceId] = useState("");
   const [terminal, setTerminal] = useState("");
   const [error, setError] = useState("");
@@ -130,6 +131,25 @@ export default function StandalonePlayer({ projectId }: { projectId?: string }) 
   const subscene: Subscene | undefined = scene?.subscenes[subsceneIndex];
   const currentState = runtimeState ?? (project ? initializeRuntimeState(project) : null);
   const selectedChoice = subscene ? currentState?.selectedChoices[subscene.id] ?? selectedChoiceId : "";
+  const dialogueText = subscene?.text || "Continue to progress the story.";
+  const dialogueCharacters = Array.from(dialogueText);
+  const dialogueComplete = visibleTextLength >= dialogueCharacters.length;
+
+  useEffect(() => {
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      setVisibleTextLength(dialogueCharacters.length);
+      return;
+    }
+    setVisibleTextLength(0);
+    if (!dialogueCharacters.length) return;
+    let visible = 0;
+    const timer = window.setInterval(() => {
+      visible = Math.min(visible + 2, dialogueCharacters.length);
+      setVisibleTextLength(visible);
+      if (visible >= dialogueCharacters.length) window.clearInterval(timer);
+    }, 28);
+    return () => window.clearInterval(timer);
+  }, [subscene?.id, dialogueText]);
 
   useEffect(() => {
     if (!project?.projectId) return;
@@ -201,7 +221,9 @@ export default function StandalonePlayer({ projectId }: { projectId?: string }) 
     }
   }
   function advance() {
-    if (!project || !scene || !currentState || (subscene?.type === "choice" && !selectedChoice)) return;
+    if (!project || !scene || !currentState) return;
+    if (!dialogueComplete) { setVisibleTextLength(dialogueCharacters.length); return; }
+    if (subscene?.type === "choice" && !selectedChoice) return;
     try {
       const result: RuntimeStep = advanceRuntime(project, scene.id, subsceneIndex, currentState);
       setRuntimeState(result.state);
@@ -283,7 +305,7 @@ export default function StandalonePlayer({ projectId }: { projectId?: string }) 
         {media.sprites.map(sprite => <img key={sprite.id} className={`preview-sprite-image position-${sprite.position}`} style={{ zIndex: sprite.layer }} src={sprite.url} alt={sprite.name} title={`${sprite.name} · ${sprite.expression}`}/>)}
         {media.cg && <img className="preview-cg-image" src={media.cg} alt="Scene illustration"/>}
         {media.overlays.map((url,index) => <img key={url} className="preview-overlay-image" style={{ zIndex: 4 + index }} src={url} alt="Scene overlay"/>)}
-        <div className="standalone-dialogue"><strong>{subscene?.speaker || "Narrator"}</strong><p>{subscene?.text || "Continue to progress the story."}</p>
+        <div className="standalone-dialogue"><strong>{subscene?.speaker || "Narrator"}</strong><p aria-label={dialogueText}>{dialogueCharacters.slice(0, visibleTextLength).join("")}</p>{!dialogueComplete && <button type="button" className="dialogue-skip" onClick={() => setVisibleTextLength(dialogueCharacters.length)}>Skip text</button>}
           {subscene?.type === "choice" && <div className="player-choices">{subscene.options.map(option => <button key={option.id} disabled={Boolean(selectedChoice)} className={selectedChoice === option.id ? "selected-choice" : ""} onClick={() => choose(option.id)}>{option.text}</button>)}</div>}
         </div>
       </div>

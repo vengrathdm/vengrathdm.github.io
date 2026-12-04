@@ -177,6 +177,9 @@ try {
   await portablePage.locator(".standalone-game .preview-cg-image").waitFor();
   await portablePage.locator(".standalone-game .preview-overlay-image").waitFor();
   await portablePage.locator(".standalone-notice").getByText(/Portable game loaded · 1 media file/).waitFor();
+  await portablePage.getByRole("button", { name: "Skip text" }).waitFor();
+  await portablePage.getByRole("button", { name: "Skip text" }).click();
+  await portablePage.locator(".standalone-dialogue p").getByText("Recovery checkpoint content", { exact: true }).waitFor();
   assert.equal(await portablePage.locator(".topbar").count(), 0, "portable bundle playback must not mount the editor");
   const savePath = join(temp, "portable-save.json");
   const [saveDownload] = await Promise.all([
@@ -187,6 +190,7 @@ try {
   await portablePage.getByRole("button", { name: "Continue" }).click();
   await portablePage.locator(".standalone-footer").getByText(/Sub-scene 2 \/ 2/).waitFor();
   await portablePage.locator('input[type="file"][accept*="application/json"]').setInputFiles(savePath);
+  await portablePage.getByRole("button", { name: "Skip text" }).click();
   await portablePage.locator(".standalone-dialogue p").getByText("Recovery checkpoint content", { exact: true }).waitFor();
   await portablePage.locator(".standalone-state").getByText("trust: 3", { exact: true }).waitFor();
   await portablePage.locator(".standalone-notice").getByText("Portable save file loaded", { exact: true }).waitFor();

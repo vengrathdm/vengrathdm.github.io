@@ -794,3 +794,11 @@ The first Pages smoke run for the character-expression commit exposed an unrelat
 - The standalone player stage is now keyed by the active Sub-scene ID. This remounts the stage when story progression changes Sub-scenes, ensuring Fade, Dissolve, and Slide entrance animations replay instead of depending on a CSS class that may remain unchanged across renders.
 - Added a `prefers-reduced-motion: reduce` override for the editor preview and standalone player visual entrance animations. The authored transition metadata remains intact; only motion playback is suppressed when the operating system requests reduced motion.
 - Validation status: implementation committed; typecheck, production build, unit suites, Chromium transition replay, and accessibility behavior are pending the automated GitHub Actions run. No manual browser/device verification is claimed.
+
+
+### 2026-12-05 — Standalone dialogue typewriter and reduced-motion behavior
+- Added a character-by-character dialogue reveal to the independent player. The reveal restarts for each entered Sub-scene and uses Unicode code points so emoji and supplementary characters are not split.
+- Added a keyboard-focusable Skip text control. Continue now reveals any remaining dialogue before advancing, preventing the default progression action from cutting off unread text. Choice selection remains available while text is revealing.
+- The player bypasses the typewriter animation when the operating system requests reduced motion. The complete dialogue remains available as the paragraph's accessible label while the visual text is revealed.
+- Extended Chromium acceptance to verify the typewriter's skip control and full-text reveal in portable ZIP playback, including save import restoration.
+- Validation status: browser workflow is triggered by this commit; typecheck, production build, unit suites, and Chromium acceptance results are pending. Manual assistive-technology and physical-device checks are not claimed.
