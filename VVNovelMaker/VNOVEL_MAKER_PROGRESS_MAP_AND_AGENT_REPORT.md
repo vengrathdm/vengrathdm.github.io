@@ -15,7 +15,7 @@
 **Product direction:** Browser-first, installable PWA; offline-capable after first successful online load; designed for nontechnical visual-novel authors.  
 **Current baseline:** Browser Foundation 0.2  
 **Browser foundation baseline commit:** `b331690a89a6e6953d5dad2a88fbdb2dffd96764` (merge of PR #177).
-**Latest M1 implementation commit:** `428e99a7e5997785aa97a345feda42ee8a2baa56` (project library UI and migration correction).  
+**Latest M1 implementation commit:** `054511187dc6712a277275f240a4a63726610836` (Pages typecheck correction; next commit adds project safety/recovery).  
 **Current report status:** Roadmap and agent handoff established. The product is not feature-complete.
 
 ---
@@ -69,7 +69,7 @@ The current application is located in `VVNovelMaker/`. The 0.2 browser foundatio
 
 ### Important known limitations / risks
 
-- A Project Library now stores multiple project records in IndexedDB. Explicit last-opened-project tracking, robust recovery, and project-owned asset lifecycle are still incomplete.
+- Project Library now stores multiple project records. The current safety slice adds explicit last-opened-project tracking, one last-known-good recovery snapshot, debounced autosave with best-effort lifecycle flush, quota usage reporting, and project-owned asset deletion. Multi-version recovery history and real-browser lifecycle validation remain outstanding.
 - The current JSON backup contains project JSON, not the actual imported asset Blobs. It is not a complete portable project backup.
 - Asset Blobs are stored in IndexedDB, but complete retrieval, preview, project bundling, path resolution, and exported-player asset access are unfinished.
 - Browser storage is tied to a browser profile/device and can be evicted or cleared. Recovery and quota UX are not complete.
@@ -303,3 +303,4 @@ After each commit:
 - Corrected persistence writes by deriving required, non-optional metadata strings before writing IndexedDB records. Project JSON compatibility remains unchanged.
 - The latest attempted deployment run was a failure; the correction must be verified by a new successful typecheck/build/Pages deployment before claiming the site is fixed.
 - Browser console/runtime testing is still pending. If the deployment succeeds but a browser still shows a blank page, inspect browser console and service-worker cache next.
+\n\n### 2026-12-04 — M1 safety and recovery slice\n- Extended IndexedDB to schema version 2 with dedicated metadata and recovery stores; existing project and asset stores remain in place.\n- Added explicit last-opened-project tracking; startup prefers that marker and retains most-recently-saved fallback for older installations.\n- Debounced autosave and added best-effort asynchronous flush on page-hide/hidden visibility transitions.\n- Preserved one last-known-good project snapshot before changed project writes and added a startup prompt to restore it.\n- Added browser storage usage/quota reporting where supported and clearer quota/security write errors.\n- Newly imported asset Blobs now record their owning project; project deletion removes owned assets and its recovery checkpoint while preserving legacy ownerless assets. Duplicated projects still share existing asset IDs and need a later copy-on-duplicate workflow.\n- Validation is pending on GitHub Actions. No browser-level lifecycle, recovery, quota-exhaustion, or asset-isolation tests have been run; do not mark M1 complete.\n
