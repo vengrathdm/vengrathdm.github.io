@@ -782,3 +782,9 @@ The first Pages smoke run for the character-expression commit exposed an unrelat
 - Portable player save-file export/import passed VNovel Maker workflow `47432514315` on commit `93adb2d148bf34a0a4cfebc8d37881268a13600f`: typecheck, production build, all seven unit suites, and Chromium browser acceptance.
 - Browser acceptance downloaded a JSON save from a portable bundle session, advanced to the second Sub-scene, imported the save, and confirmed the first dialogue and `trust: 3` runtime value were restored. The snapshot validator enforces project identity and schema compatibility.
 - GitHub Pages deployment `47432512722` succeeded. The first browser attempt was a test selector issue (exact matching ignored the scene name preceding the position in the footer); the corrected selector passed. Site publishing for the revision is completing.
+
+
+### 2026-12-04 — Final portable-player branch verification
+- Portable ZIP bundle loading and player save-file export/import are validated on `main`. The portable save-file browser acceptance passed in run `47432514315`; the code-only implementation plus test selector correction are contained in commit `96dd2717f2cf4636a6617fa6d88328ba2c501bb2`.
+- The latest documentation revision `5ec66478b89fbecddf87a1d4d5e4ddf0c8ac6004` passed VNovel Maker workflow `47432813879` and site publish `47432813947`. Pages deployment `47432813006` succeeded on retry attempt 2 after its first deploy job encountered a concurrent in-progress Pages deployment.
+- Remaining portable delivery work is self-contained offline HTML/desktop packaging, not ZIP playback or JSON save exchange.
