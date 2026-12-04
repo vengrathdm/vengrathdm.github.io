@@ -19,9 +19,9 @@ type Workspace = "scene" | "storyboard" | "characters" | "variables" | "assets";
 const nav: { id: Workspace; label: string; icon: typeof BookOpen }[] = [
   { id: "scene", label: "Scene Builder", icon: Layers3 },
   { id: "storyboard", label: "Storyboard", icon: GitBranch },
-  { id: "characters", label: "Characters", icon: Users },
+  { id: "characters", label: "Character Manager", icon: Users },
   { id: "variables", label: "Variables", icon: Braces },
-  { id: "assets", label: "Assets", icon: Image }
+  { id: "assets", label: "Asset Library", icon: Image }
 ];
 
 
@@ -678,7 +678,7 @@ export default function App() {
       {projectLibraryOpen && <div className="modal-backdrop project-library-backdrop"><section className="project-library-modal" role="dialog" aria-modal="true" aria-labelledby="project-library-title"><div className="player-top"><div><span className="eyebrow">LOCAL BROWSER STORAGE</span><h2 id="project-library-title">Project Library</h2></div><button className="icon-button" onClick={() => setProjectLibraryOpen(false)}><X/></button></div><div className="project-library-toolbar"><span>{savedProjects.length} saved project(s) on this browser{storageUsage.usage && storageUsage.quota ? ` · ${(storageUsage.usage / 1048576).toFixed(1)} MB used of ${(storageUsage.quota / 1048576).toFixed(0)} MB` : ""}</span><button className="play-button" onClick={() => { void createNewProject(); setProjectLibraryOpen(false); }}><FilePlus2 size={14}/> New Project</button></div><div className="project-library-list">{savedProjects.length ? savedProjects.map(item => <article className="project-library-item" key={item.projectId}><div className="project-library-info"><strong>{item.name}</strong><small>Last saved {new Date(item.updatedAt).toLocaleString()}</small></div><div className="project-library-actions"><button onClick={() => void openSavedProject(item.projectId)}>Open</button><button onClick={() => void renameSavedProject(item.projectId, item.name)}>Rename</button><button onClick={() => void duplicateSavedProject(item.projectId)}>Duplicate</button><button className="danger-text" onClick={() => void removeSavedProject(item.projectId)}>Delete</button></div></article>) : <div className="empty-state">No saved projects yet. Create a new project to get started.</div>}</div><p className="project-library-footnote">Projects are stored in this browser profile. Use Export ZIP for a complete portable backup with media. Save JSON remains available for legacy text-only interchange.</p></section></div>}
       <header className="topbar">
         <div className="brand"><div className="brand-mark"><Sparkles size={17}/></div><div><strong>Vengrath's</strong><span>VNovel Maker</span></div></div>
-        <div className="project-name"><span className="status-dot"/>{project.name}<ChevronDown size={14}/></div>
+        <input className="project-name-input" aria-label="Project name" title="Edit project name" value={project.name} onChange={event => updateProject(p => ({ ...p, name: event.target.value }))}/>
         <div className="top-actions">
           <button className="top-button" onClick={() => void createNewProject()}><FilePlus2 size={15}/> New</button>
           <button className="top-button" onClick={() => { void refreshProjectLibrary(); setProjectLibraryOpen(true); }}><Boxes size={15}/> Projects</button>
@@ -701,8 +701,7 @@ export default function App() {
             </button>;
           })}
           <div className="side-divider"/>
-          <div className="side-label">PROJECT</div>
-          <div className="project-tree"><BookOpen size={15}/><span>{project.name}</span></div>
+          <div className="side-label">GAME SCENES</div>
           {project.scenes.map(scene => <button key={scene.id} className={`tree-item ${scene.id === activeSceneId ? "active" : ""}`} onClick={() => { setActiveSceneId(scene.id); setActiveSubsceneId(scene.subscenes[0]?.id ?? ""); setWorkspace("scene"); }}>
             <span className="tree-bullet"/>{scene.name}
           </button>)}
@@ -718,7 +717,7 @@ export default function App() {
 
           {workspace === "scene" && activeScene && <div className="scene-layout">
             <section className="panel sequence-panel">
-              <div className="panel-header"><div><h2>{activeScene.name}</h2><p>Ordered narrative sequence</p></div><button className="icon-button" title="Add dialogue" onClick={() => addSubscene("dialogue")}><Plus size={17}/></button></div>
+              <div className="panel-header"><div className="scene-heading-copy"><input className="scene-title-input" aria-label="Game Scene name" value={activeScene.name} onChange={event => updateProject(p => ({ ...p, scenes: p.scenes.map(scene => scene.id === activeScene.id ? { ...scene, name: event.target.value } : scene) }))}/><p>Ordered narrative sequence</p></div><button className="icon-button" title="Add dialogue" onClick={() => addSubscene("dialogue")}><Plus size={17}/></button></div>
               <div className="sequence-list">
                 {activeScene.subscenes.map((sub, i) => <button key={sub.id} className={`sequence-item ${sub.id === activeSubsceneId ? "active" : ""}`} onClick={() => setActiveSubsceneId(sub.id)}>
                   <span className="sequence-number">{String(i + 1).padStart(2, "0")}</span><span className="sequence-type">{sub.type === "dialogue" ? "DIALOGUE" : "CHOICE"}</span><strong>{sub.title || "Untitled Sub-scene"}</strong>
