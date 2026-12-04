@@ -696,4 +696,11 @@ The first Pages smoke run for the character-expression commit exposed an unrelat
 - The player validates and loads the project from IndexedDB, then uses the shared runtime engine for story start, Sub-scene progression, Choice effects, conditional routing, and End Game. It renders background, staged character art, CG, overlays, and authored transitions using the project's locally stored media.
 - Reused the versioned runtime snapshot format and three project-scoped save slots for player save/load. The player UI does not mount editor navigation, graph, asset manager, or authoring controls.
 - This is not yet a portable game export: the player still depends on the same origin and browser profile for project JSON and media. Standalone audio channels, UIScenes, menu/settings/credits, portable media resolution, autosave, and cross-device distribution remain outstanding.
-- Chromium acceptance now launches the player from the editor, asserts that the player mounts without editor chrome, and saves a runtime slot. Full validation is pending.
+- Chromium acceptance now launches the player from the editor, asserts that the player mounts without editor chrome, and saves a runtime slot. VNovel Maker browser workflow run `47427450010` passed on commit `ff1e78d8c3fd205140c50df46c149b64a3c26de4`, including dependency installation, typecheck, production build, ZIP/condition/state/runtime/project/snapshot unit suites, and the Chromium browser acceptance sequence. GitHub Pages deployment run `47427449167` and site publish run `47427450063` also succeeded.
+
+
+### 2026-12-04 — Independent player route validation passed
+- The player route passed the complete VNovel Maker browser workflow on commit `ff1e78d8c3fd205140c50df46c149b64a3c26de4`, run `47427450010`. TypeScript checking, production build, all six unit suites, and Chromium browser acceptance succeeded.
+- Chromium acceptance opened the player from the editor in a separate tab, verified the project title and player surface, asserted the editor toolbar was not mounted, and saved Slot 1 through the player interface.
+- GitHub Pages build/deployment run `47427449167` and site publish run `47427450063` succeeded for the same commit.
+- M8 remains PARTIAL. The player still resolves project data and media from the same origin/browser profile. Portable exported-game packaging, standalone audio, UI scenes, menus/settings/credits, and broader player progression/accessibility acceptance remain open.
