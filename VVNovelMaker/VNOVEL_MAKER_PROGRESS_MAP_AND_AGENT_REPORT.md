@@ -603,3 +603,10 @@ The first Pages smoke run for the character-expression commit exposed an unrelat
 - Refactored the editor runtime preview to delegate story progression to this shared engine. This creates a single domain implementation that a future standalone player can consume without importing React editor state.
 - Added runtime-engine unit tests for entry effects, ordered progression, choice effects and branching, duplicate selection prevention, End Game, no route, invalid conditions, missing scenes, and empty destination scenes.
 - The immediately preceding implementation passed the complete VNovel Maker browser workflow (run `47419769766`) and Pages build/deployment (run `47419767744`). This extraction is awaiting its own CI validation.
+
+
+### 2026-12-04 — Shared narrative runtime engine implementation
+- Implemented `src/runtime-engine.ts` as a React-independent domain module for starting a story, entering Sub-scenes, applying state effects, selecting and recording Choice options, advancing ordered Sub-scenes, resolving conditional Game Scene routes, and handling terminal/error outcomes.
+- Refactored the authoring preview to use the shared engine rather than maintaining its own story progression branches. The route evaluator remains available in the Storyboard inspector for direct route diagnostics.
+- Added `test:runtime` and seven unit tests covering initial effects, ordered progression, choice-driven branching, invalid/repeated choice selection, End Game, no-route, invalid conditions, missing scenes, empty destinations, and invalid indices.
+- Validation is pending for commit `7abb4833481231281bc6df4ac15c23889c42f110`.

@@ -174,3 +174,8 @@ The runtime closes the preview modal when an End Game route is reached. The brow
 ## Shared narrative runtime engine (2026-12-04)
 
 Extracted story progression from the React preview into `src/runtime-engine.ts`. The shared engine now owns starting a Game Scene, applying first-entry Sub-scene effects, advancing ordered Sub-scenes, validating and applying Choice effects exactly once, recording selected options, resolving outgoing conditional routes, entering destination scenes, and returning explicit End Game / no-route / route-error / missing-destination outcomes. The editor preview delegates these operations to the engine instead of duplicating progression logic in component handlers. Added deterministic unit coverage for normal progression, choice-driven branching, invalid/repeated choices, endings, empty scenes, and failure outcomes. The previous commit's complete VNovel Maker workflow passed, including Chromium acceptance (run `47419769766`) and GitHub Pages deployment (run `47419767744`). Validation of this engine extraction is pending.
+
+
+## Shared narrative runtime engine implementation (2026-12-04)
+
+Implemented `src/runtime-engine.ts` and integrated it into the editor preview. Story start and Sub-scene entry now apply entry effects through one shared domain API; Choice selection validates the selected option, applies its effects, and records the choice; advancing moves through ordered Sub-scenes or resolves the completed Game Scene's outgoing route. The engine returns explicit End Game, no-route, route-error, and missing-scene/destination outcomes and handles empty Game Scenes without inventing a Sub-scene. Added `tests/runtime-engine.test.mjs` and the `test:runtime` package script. Validation is pending for the current commits.
