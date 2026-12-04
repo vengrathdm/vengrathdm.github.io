@@ -567,3 +567,9 @@ The first Pages smoke run for the character-expression commit exposed an unrelat
 - Advancing to the next Sub-scene now updates the active Sub-scene ID as well as the playback index, ensuring visual asset resolution and the audio preview follow the same runtime step.
 - Applied the selected Fade, Dissolve, or Slide entrance animation to the runtime visual stage. Dialogue remains above the visual layers.
 - Extended Chromium acceptance to assert the two staged sprites, CG, overlay, and selected transition inside the runtime player. CI is pending; do not mark this slice validated until the workflow passes.
+
+
+### 2026-12-04 — Repeatable Sub-scene transitions
+- Fixed transition lifecycle behavior in both the editor preview and runtime preview. Previously, React reused the same visual-stage element when two consecutive Sub-scenes selected the same transition class, so the CSS entrance animation did not restart.
+- Keyed both visual-stage elements by Sub-scene ID. Entering a new Sub-scene now remounts the stage and restarts the selected Fade, Dissolve, or Slide animation without changing project data or transition timing.
+- Extended Chromium acceptance to author two consecutive Fade Sub-scenes, enter the second during runtime preview, and assert that the previous stage element is detached and the new stage retains Fade. CI validation is pending for this commit.

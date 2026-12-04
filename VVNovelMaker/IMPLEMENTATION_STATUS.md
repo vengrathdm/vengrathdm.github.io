@@ -144,3 +144,8 @@ The audio implementation passed the VNovel Maker GitHub Actions workflow for com
 ## Latest implementation slice — Runtime visual composition (2026-12-04)
 
 The runtime preview now renders the active Sub-scene's background, all staged character sprites, optional CG illustration, and overlay layers instead of a placeholder graphic. Advancing within a Game Scene updates the active Sub-scene selection so its media and audio references are refreshed together. The runtime stage applies the Sub-scene's Fade, Dissolve, or Slide entrance treatment. Chromium acceptance now asserts the runtime composition and transition in addition to the editor preview. Validation is pending the workflow run for this commit; this remains a preview renderer, not a separately exportable player.
+
+
+## Latest implementation slice — Repeatable Sub-scene transitions (2026-12-04)
+
+The editor preview and runtime preview now key their visual stage by Sub-scene ID. This guarantees Fade, Dissolve, and Slide entrance animations restart when entering a new Sub-scene, including consecutive Sub-scenes that use the same transition. Chromium acceptance now creates two consecutive Fade Sub-scenes, enters the second during runtime preview, and asserts that the prior visual stage is replaced.

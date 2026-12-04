@@ -732,7 +732,7 @@ export default function App() {
 
             <section className="panel preview-panel">
               <div className="panel-header"><div><h2>Player Preview</h2><p>Approximate runtime presentation</p></div><button className="icon-button" onClick={startPreview}><CirclePlay size={16}/></button></div>
-              <div className={`vn-preview transition-${activeSubscene?.transition ?? "cut"}`} style={previewBackgroundUrl ? { backgroundImage: `linear-gradient(180deg, #10131b55, #10131bdd), url("${previewBackgroundUrl}")`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}>
+              <div key={activeSubscene?.id ?? "empty"} className={`vn-preview transition-${activeSubscene?.transition ?? "cut"}`} style={previewBackgroundUrl ? { backgroundImage: `linear-gradient(180deg, #10131b55, #10131bdd), url("${previewBackgroundUrl}")`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}>
                 <div className="preview-scene-label">VISUAL NOVEL PREVIEW</div>
                 <div className="preview-character-stage">
                   {previewStageSprites.length ? previewStageSprites.map((stage, index) => <img key={stage.characterId + index} className={`preview-sprite-image position-${stage.position}`} src={stage.url} alt={stage.characterName} title={`${stage.characterName} · ${stage.expression}`}/>) : <div className="character-silhouette">✦</div>}
@@ -828,7 +828,7 @@ export default function App() {
         <div className="player-modal">
           <div className="player-top"><div><span className="eyebrow">RUNTIME PREVIEW</span><h2>{project.name}</h2></div><button className="icon-button" onClick={() => setPlaying(false)}><X/></button></div>
           <AudioPreview projectId={project.projectId} subscene={currentPlayback} playing={playing} onError={setNotice}/>
-          <div className={`player-stage transition-${currentPlayback?.transition ?? "cut"}`}>
+          <div key={currentPlayback?.id ?? "empty"} className={`player-stage transition-${currentPlayback?.transition ?? "cut"}`}>
             <div className="player-art" style={previewBackgroundUrl ? { backgroundImage: `linear-gradient(180deg, #10131b22, #10131b66), url("${previewBackgroundUrl}")`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}>
               {previewStageSprites.length ? previewStageSprites.map((stage, index) => <img key={stage.characterId + index} className={`preview-sprite-image position-${stage.position}`} src={stage.url} alt={stage.characterName} title={`${stage.characterName} · ${stage.expression}`}/>) : <div className="player-star">✦</div>}
               {previewCgUrl && <img className="preview-cg-image" src={previewCgUrl} alt="CG / event illustration"/>}
