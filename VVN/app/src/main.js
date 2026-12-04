@@ -20,30 +20,94 @@ function render(){
   document.querySelectorAll('[data-node]').forEach(el=>el.addEventListener('click',()=>{state.selectedNode=el.dataset.node;render();}));
   renderNodeEditor(); renderScenes(); renderCharacters(); renderAssets();
 }
-function renderNodeEditor(){
- const n=node(state.selectedNode), box=$('#node-editor');
- if(!n){box.className='editor-empty';box.textContent='Select a story node to edit its dialogue and connections.';return;}
- box.className='node-form';
- const destinations=state.nodes.filter(x=>x.id!==n.id);
- const options=destinations.map(x=>`<option value="${x.id}">${escapeHtml(x.text.slice(0,35)||x.type)}</option>`).join('');
- box.innerHTML=`
- <label>Node type<select id="edit-type"><option value="dialogue" ${n.type==='dialogue'?'selected':''}>Dialogue</option><option value="choice" ${n.type==='choice'?'selected':''}>Player choice</option><option value="end" ${n.type==='end'?'selected':''}>Ending</option></select></label>
- <label>Speaker<input id="edit-speaker" value="${escapeHtml(n.speaker)}" placeholder="Narrator or character name"></label>
- <label>Dialogue text<textarea id="edit-text" rows="5" placeholder="Write what happens…">${escapeHtml(n.text)}</textarea></label>
- ${n.type==='dialogue'?'<label>Next node<select id="edit-next"><option value="">No connection</option>'+options+'</select></label>':''}
- ${n.type==='choice'?'<div class="option-editor"><strong>Player choices</strong>'+n.options.map((o,i)=>`<div class="choice-row"><input data-choice-text="${i}" value="${escapeHtml(o.text)}" aria-label="Choice text"><select data-choice-target="${i}"><option value="">Choose destination</option>${options}</select><button class="icon-button" data-remove-choice="${i}" title="Remove choice">×</button></div>`).join('')+'<button id="add-choice" class="btn subtle full">＋ Add choice</button></div>':''}
- <div class="form-actions"><button class="btn danger" id="delete-node">Delete node</button></div>`;
- $('#edit-type').value=n.type;
- if($('#edit-next'))$('#edit-next').value=n.next||'';
- n.options.forEach((o,i)=>{const s=$('[data-choice-target="'+i+'"]');if(s)s.value=o.target||'';});
- $('#edit-type').onchange=e=>{n.type=e.target.value;if(n.type==='choice'&&!n.options.length)n.options=[{text:'Option 1',target:''},{text:'Option 2',target:''}];changed();};
- $('#edit-speaker').oninput=e=>{n.speaker=e.target.value;state.dirty=true;$('#save-status').textContent='Unsaved changes';};
- $('#edit-text').oninput=e=>{n.text=e.target.value;state.dirty=true;$('#save-status').textContent='Unsaved changes';};
- if($('#edit-next'))$('#edit-next').onchange=e=>{n.next=e.target.value;changed();};
- n.options.forEach((o,i)=>{const t=$('[data-choice-text="'+i+'"]'),s=$('[data-choice-target="'+i+'"]');t.oninput=e=>{o.text=e.target.value;state.dirty=true;};s.onchange=e=>{o.target=e.target.value;changed();};});
- document.querySelectorAll('[data-remove-choice]').forEach(b=>b.onclick=()=>{n.options.splice(+b.dataset.removeChoice,1);changed();});
- if($('#add-choice'))$('#add-choice').onclick=()=>{n.options.push({text:'New choice',target:''});changed();};
- $('#delete-node').onclick=()=>{if(!confirm('Delete this node? Connections to it will be cleared.'))return;state.nodes=state.nodes.filter(x=>x.id!==n.id);state.nodes.forEach(x=>{if(x.next===n.id)x.next='';x.options?.forEach(o=>{if(o.target===n.id)o.target='';});});state.selectedNode=null;changed();};
+function renderNodeEditor() {
+  const n = node(state.selectedNode);
+  const box = $('#node-editor');
+  if (!n) {
+    box.className = 'editor-empty';
+    box.textContent = 'Select a story node to edit its dialogue and connections.';
+    return;
+  }
+
+  n.options ||= [];
+  const destinations = state.nodes.filter(item => item.id !== n.id);
+  const destinationOptions = destinations.map(item =>
+    `<option value="${item.id}">${escapeHtml((item.text || item.type).slice(0, 42))}</option>`
+  ).join('');
+  const characterOptions = state.characters.map(c =>
+    `<option value="${c.id}">${escapeHtml(c.name)}</option>`
+  ).join('');
+  const imageOptions = state.assets.filter(a => a.kind === 'image').map(a =>
+    `<option value="${a.id}">${escapeHtml(a.name)}</option>`
+  ).join('');
+
+  box.className = 'node-form';
+  box.innerHTML = `
+    <label>Node type
+      <select id="edit-type">
+        <option value="dialogue">Dialogue</option>
+        <option value="choice">Player choice</option>
+        <option value="end">Ending</option>
+      </select>
+    </label>
+    <div class="form-section-title">Dialogue</div>
+    <label>Speaker / narrator
+      <input id="edit-speaker" value="${escapeHtml(n.speaker || 'Narrator')}" placeholder="Narrator or character name">
+    </label>
+    <label>Dialogue text
+      <textarea id="edit-text" rows="5" placeholder="Write what happens…">${escapeHtml(n.text || '')}</textarea>
+    </label>
+    <div class="form-section-title">Character on screen</div>
+    <label>Character
+      <select id="edit-character"><option value="">No character / narration</option>${characterOptions}</select>
+    </label>
+    <label>Expression / mood
+      <select id="edit-mood">
+        <option value="neutral">Neutral</option><option value="happy">Happy</option>
+        <option value="sad">Sad</option><option value="angry">Angry</option>
+        <option value="surprised">Surprised</option><option value="shy">Shy</option>
+        <option value="worried">Worried</option>
+      </select>
+    </label>
+    <label>Character image for this line
+      <select id="edit-sprite"><option value="">No sprite</option>${imageOptions}</select>
+    </label>
+    <label>Scene
+      <select id="edit-scene"><option value="">Keep current / no scene</option>${state.scenes.map(x => `<option value="${x.id}">${escapeHtml(x.name)}</option>`).join('')}</select>
+    </label>
+    ${n.type === 'dialogue' ? '<label>Next node<select id="edit-next"><option value="">No connection</option>' + destinationOptions + '</select></label>' : ''}
+    ${n.type === 'choice' ? '<div class="option-editor"><strong>Player choices</strong>' + n.options.map((o,i) => `<div class="choice-row"><input data-choice-text="${i}" value="${escapeHtml(o.text)}" aria-label="Choice text"><select data-choice-target="${i}"><option value="">Choose destination</option>${destinationOptions}</select><button class="icon-button" data-remove-choice="${i}" title="Remove choice">×</button></div>`).join('') + '<button id="add-choice" class="btn subtle full">＋ Add choice</button></div>' : ''}
+    <div class="form-actions"><button class="btn danger" id="delete-node">Delete node</button></div>`;
+
+  $('#edit-type').value = n.type;
+  $('#edit-character').value = n.characterId || '';
+  $('#edit-mood').value = n.mood || 'neutral';
+  $('#edit-sprite').value = n.sprite || '';
+  $('#edit-scene').value = n.sceneId || '';
+  if ($('#edit-next')) $('#edit-next').value = n.next || '';
+
+  $('#edit-type').onchange = e => { n.type = e.target.value; if (n.type === 'choice' && !n.options.length) n.options = [{text:'Option 1',target:''},{text:'Option 2',target:''}]; changed(); };
+  $('#edit-speaker').oninput = e => { n.speaker = e.target.value; state.dirty = true; $('#save-status').textContent = 'Unsaved changes'; };
+  $('#edit-text').oninput = e => { n.text = e.target.value; state.dirty = true; $('#save-status').textContent = 'Unsaved changes'; };
+  $('#edit-character').onchange = e => { n.characterId = e.target.value; const c = character(n.characterId); if (c && !n.speaker) n.speaker = c.name; changed(); };
+  $('#edit-mood').onchange = e => { n.mood = e.target.value; changed(); };
+  $('#edit-sprite').onchange = e => { n.sprite = e.target.value; changed(); };
+  $('#edit-scene').onchange = e => { n.sceneId = e.target.value; changed(); };
+  if ($('#edit-next')) $('#edit-next').onchange = e => { n.next = e.target.value; changed(); };
+  n.options.forEach((o,i) => {
+    const t = $('[data-choice-text="' + i + '"]'), target = $('[data-choice-target="' + i + '"]');
+    t.oninput = e => { o.text = e.target.value; state.dirty = true; };
+    target.value = o.target || '';
+    target.onchange = e => { o.target = e.target.value; changed(); };
+  });
+  document.querySelectorAll('[data-remove-choice]').forEach(button => button.onclick = () => { n.options.splice(+button.dataset.removeChoice, 1); changed(); });
+  if ($('#add-choice')) $('#add-choice').onclick = () => { n.options.push({text:'New choice',target:''}); changed(); };
+  $('#delete-node').onclick = () => {
+    if (!confirm('Delete this node? Connections to it will be cleared.')) return;
+    state.nodes = state.nodes.filter(item => item.id !== n.id);
+    state.nodes.forEach(item => { if (item.next === n.id) item.next = ''; item.options?.forEach(o => { if (o.target === n.id) o.target = ''; }); });
+    state.selectedNode = null; changed();
+  };
 }
 function renderScenes(){
  $('#scene-list').innerHTML=state.scenes.map(s=>`<button class="simple-row ${state.selectedScene===s.id?'selected':''}" data-scene="${s.id}"><span>▧</span><span>${escapeHtml(s.name)}</span><small>›</small></button>`).join('')||'<div class="empty-state">No scenes yet. Add your first scene.</div>';
