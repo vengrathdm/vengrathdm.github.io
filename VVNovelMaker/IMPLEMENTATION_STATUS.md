@@ -159,3 +159,8 @@ Character staging now exposes an explicit layer-order value and a visibility tog
 ## Explicit End Game graph terminal (2026-12-04)
 
 The Storyboard now renders a dedicated END GAME terminal node. Connections targeting the project terminal point to that node instead of being drawn as misleading self-loops on their source Game Scene; the terminal cannot originate new connections. Chromium acceptance now creates an End Game route, verifies the visible terminal and connecting edge, and confirms the runtime preview reports the terminal outcome when the parent Game Scene finishes. Validation is pending the workflow for this commit.
+
+
+## Follow-up correctness adjustment — staging identity and terminal selectors (2026-12-04)
+
+Visibility is now filtered by each stage record before sprite loading, rather than looking records up by character ID. This preserves independent visibility when the same character is staged more than once. The staging grid now explicitly allocates columns for the added layer and visibility controls. The End Game browser acceptance selectors now target React Flow node data IDs and the editor save-state notice. Validation is pending.

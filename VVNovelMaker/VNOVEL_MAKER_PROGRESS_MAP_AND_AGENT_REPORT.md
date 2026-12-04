@@ -585,3 +585,9 @@ The first Pages smoke run for the character-expression commit exposed an unrelat
 - Added a dedicated END GAME terminal node to the Storyboard graph and connected `END` routes to it directly. The previous visual fallback drew terminal routes as source-scene self-loops, which obscured their meaning.
 - Prevented the terminal node from originating new connections while retaining drag-to-connect from Game Scenes into END.
 - Extended browser acceptance to create an End Game route, assert its terminal node and graph edge, and finish the runtime preview through the explicit terminal outcome. CI validation is pending.
+
+
+### 2026-12-04 — Staging identity and End Game acceptance correction
+- Filter hidden sprites by their individual stage record before loading media. Character IDs are not unique stage identities because a character may appear multiple times in one Sub-scene.
+- Expanded the staging row grid for layer and visibility controls and tightened the React Flow / runtime notice selectors in the End Game browser test.
+- Validation is pending the current VNovel Maker and Pages workflows.

@@ -239,14 +239,14 @@ export default function App() {
           visible: true
         });
       }
-      const stageSprites = await Promise.all(resolvedStages.map(async stage => ({
+      const stageSprites = await Promise.all(resolvedStages.filter(stage => stage.visible).map(async stage => ({
         characterId: stage.characterId,
         characterName: stage.characterName,
         url: await loadImage(stage.spriteAssetId),
         position: stage.position as "left" | "center" | "right",
         expression: stage.expression,
         layer: stage.layer
-      }))).then(stages => stages.filter(stage => stage.url && resolvedStages.find(record => record.characterId === stage.characterId)?.visible !== false));
+      }))).then(stages => stages.filter(stage => stage.url));
       const overlays = await Promise.all((activeSubscene?.overlayAssetIds ?? []).map(async id => ({
         id,
         url: await loadImage(id)
