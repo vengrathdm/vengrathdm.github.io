@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { clearRecoveryProject, deleteProjectLocally, downloadProjectJson, getAssetBlob, getLastOpenedProjectId, loadRecoveryProject, getStorageUsage, saveProjectBundleLocally, listProjectsLocally, loadProjectById, loadProjectLocally, markProjectOpened, saveAssetBlob, saveProjectLocally, type StoredProjectSummary } from "./browser-storage";
+import { clearRecoveryProject, deleteProjectLocally, downloadProjectJson, getAssetBlob, getLastOpenedProjectId, loadRecoveryProject, getStorageUsage, saveProjectBundleLocally, listProjectsLocally, loadProjectById, loadProjectLocally, markProjectOpened, saveAssetBlob, saveProjectLocally, listRuntimeSaveSlots, loadRuntimeSnapshotLocally, saveRuntimeSnapshotLocally, type RuntimeSaveSlotSummary, type StoredProjectSummary } from "./browser-storage";
 import {
   BookOpen, Boxes, Braces, ChevronDown, CirclePlay, FilePlus2, FolderOpen,
   GitBranch, Image, Layers3, Plus, Save, Settings2, SlidersHorizontal,
@@ -13,6 +13,7 @@ import { createStoredZip, readStoredZip } from "./zip-bundle";
 import { resolveSceneRoute, validateRouting, type ConditionContext } from "./condition-engine";
 import { createConditionContext, initializeRuntimeState, type RuntimeState } from "./state-engine";
 import { advanceRuntime, selectRuntimeChoice, startRuntime } from "./runtime-engine";
+import { createRuntimeSnapshot, restoreRuntimeSnapshot } from "./runtime-snapshot";
 
 type Workspace = "scene" | "storyboard" | "characters" | "variables" | "assets";
 const nav: { id: Workspace; label: string; icon: typeof BookOpen }[] = [
@@ -106,6 +107,8 @@ export default function App() {
   const [playIndex, setPlayIndex] = useState(0);
   const [runtimeState, setRuntimeState] = useState<RuntimeState | null>(null);
   const [selectedChoiceId, setSelectedChoiceId] = useState("");
+  const [runtimeSaveSlot, setRuntimeSaveSlot] = useState("slot-1");
+  const [runtimeSaveSlots, setRuntimeSaveSlots] = useState<RuntimeSaveSlotSummary[]>([]);
   const [notice, setNotice] = useState("Project ready");
   const [projectPath, setProjectPath] = useState("Local browser project");
   const [storageReady, setStorageReady] = useState(false);
@@ -176,6 +179,14 @@ export default function App() {
     }, 650);
     return () => { if (saveTimerRef.current) clearTimeout(saveTimerRef.current); };
   }, [project, storageReady]);
+
+  useEffect(() => {
+    if (!playing || !project.projectId) return;
+    let active = true;
+    void listRuntimeSaveSlots(project.projectId).then(slots => { if (active) setRuntimeSaveSlots(slots); })
+      .catch(() => { if (active) setNotice("Could not read runtime save slots"); });
+    return () => { active = false; };
+  }, [playing, project.projectId]);
 
   useEffect(() => {
     const flush = () => {
@@ -332,6 +343,32 @@ export default function App() {
     setRuntimeState(result.state);
     setActiveSceneId(result.sceneId); setActiveSubsceneId(result.subsceneId ?? "");
     setSelectedChoiceId(""); setPlayIndex(result.subsceneIndex); setPlaying(true);
+  }
+  async function savePreviewSlot() {
+    if (!project.projectId) { setNotice("Save requires a locally identified project"); return; }
+    try {
+      const snapshot = createRuntimeSnapshot(project, activeSceneId, playIndex, runtimeState ?? initializeRuntimeState(project));
+      await saveRuntimeSnapshotLocally(project.projectId, runtimeSaveSlot, snapshot);
+      setRuntimeSaveSlots(await listRuntimeSaveSlots(project.projectId));
+      setNotice(`Preview saved to ${runtimeSaveSlot.replace("slot-", "Slot ")}`);
+    } catch (error) {
+      setNotice(error instanceof Error ? `Could not save preview: ${error.message}` : "Could not save preview");
+    }
+  }
+  async function loadPreviewSlot() {
+    if (!project.projectId) { setNotice("Load requires a locally identified project"); return; }
+    try {
+      const snapshot = await loadRuntimeSnapshotLocally(project.projectId, runtimeSaveSlot);
+      if (!snapshot) { setNotice(`No save exists in ${runtimeSaveSlot.replace("slot-", "Slot ")}`); return; }
+      const restored = restoreRuntimeSnapshot(project, snapshot);
+      setRuntimeState(restored.state);
+      setActiveSceneId(restored.sceneId); setActiveSubsceneId(restored.subsceneId ?? "");
+      setPlayIndex(restored.subsceneIndex);
+      setSelectedChoiceId(restored.subsceneId ? restored.state.selectedChoices[restored.subsceneId] ?? "" : "");
+      setNotice(`Preview loaded from ${runtimeSaveSlot.replace("slot-", "Slot ")}`);
+    } catch (error) {
+      setNotice(error instanceof Error ? `Could not load preview: ${error.message}` : "Could not load preview");
+    }
   }
   function addSubscene(type: "dialogue" | "choice") {
     const sub: Subscene = {
@@ -841,7 +878,7 @@ export default function App() {
 
       {playing && <div className="modal-backdrop">
         <div className="player-modal">
-          <div className="player-top"><div><span className="eyebrow">RUNTIME PREVIEW</span><h2>{project.name}</h2></div><button className="icon-button" onClick={() => setPlaying(false)}><X/></button></div>
+          <div className="player-top"><div><span className="eyebrow">RUNTIME PREVIEW</span><h2>{project.name}</h2></div><div className="player-save-controls"><select aria-label="Runtime save slot" value={runtimeSaveSlot} onChange={event => setRuntimeSaveSlot(event.target.value)}>{[1, 2, 3].map(slot => <option key={slot} value={`slot-${slot}`}>Slot {slot}{runtimeSaveSlots.some(item => item.slotId === `slot-${slot}`) ? " · saved" : ""}</option>)}</select><button className="secondary-button" onClick={() => void savePreviewSlot()}>Save Slot</button><button className="secondary-button" onClick={() => void loadPreviewSlot()}>Load Slot</button><button className="icon-button" onClick={() => setPlaying(false)} aria-label="Close preview"><X/></button></div></div>
           <AudioPreview projectId={project.projectId} subscene={currentPlayback} playing={playing} onError={setNotice}/>
           <div key={currentPlayback?.id ?? "empty"} className={`player-stage transition-${currentPlayback?.transition ?? "cut"}`}>
             <div className="player-art" style={previewBackgroundUrl ? { backgroundImage: `linear-gradient(180deg, #10131b22, #10131b66), url("${previewBackgroundUrl}")`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}>

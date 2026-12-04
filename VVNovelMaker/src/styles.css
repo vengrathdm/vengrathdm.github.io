@@ -91,3 +91,6 @@
 .player-stage.transition-slide .player-art{animation:vn-preview-slide .4s ease both}
 
 .staging-visibility input{width:18px;min-height:18px;align-self:flex-start;margin:9px 0 0;accent-color:var(--accent,#a99aff)}
+
+.player-save-controls{display:flex;align-items:center;gap:8px}.player-save-controls select{max-width:118px;background:#111722;border:1px solid #41495a;border-radius:6px;color:#dce3ee;padding:7px 8px;font-size:10px}.player-save-controls .secondary-button{padding:7px 10px;font-size:10px}
+@media(max-width:700px){.player-save-controls{gap:5px}.player-save-controls .secondary-button{padding:6px 7px}.player-save-controls select{max-width:86px}}

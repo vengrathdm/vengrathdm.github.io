@@ -1,11 +1,13 @@
 import type { VNovelProject } from "./types";
+import type { RuntimeSnapshot } from "./runtime-snapshot";
 
 const DB_NAME = "vnovel-maker";
-const DB_VERSION = 2;
+const DB_VERSION = 3;
 const PROJECT_STORE = "projects";
 const ASSET_STORE = "assets";
 const META_STORE = "meta";
 const RECOVERY_STORE = "recovery";
+const RUNTIME_SAVE_STORE = "runtime-saves";
 const LEGACY_ACTIVE_KEY = "active-project";
 const LAST_OPENED_KEY = "last-opened-project";
 
@@ -18,6 +20,8 @@ export interface StoredProjectSummary {
 interface ProjectRecord { key: string; project: VNovelProject; createdAt: string; updatedAt: string; }
 interface AssetRecord { id: string; projectId?: string; blob: Blob; name: string; }
 interface RecoveryRecord { key: string; project: VNovelProject; savedAt: string; }
+interface RuntimeSaveRecord { key: string; projectId: string; slotId: string; snapshot: RuntimeSnapshot; savedAt: string; }
+export interface RuntimeSaveSlotSummary { slotId: string; savedAt: string; }
 
 function openDatabase(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
@@ -28,6 +32,7 @@ function openDatabase(): Promise<IDBDatabase> {
       if (!db.objectStoreNames.contains(ASSET_STORE)) db.createObjectStore(ASSET_STORE, { keyPath: "id" });
       if (!db.objectStoreNames.contains(META_STORE)) db.createObjectStore(META_STORE, { keyPath: "key" });
       if (!db.objectStoreNames.contains(RECOVERY_STORE)) db.createObjectStore(RECOVERY_STORE, { keyPath: "key" });
+      if (!db.objectStoreNames.contains(RUNTIME_SAVE_STORE)) db.createObjectStore(RUNTIME_SAVE_STORE, { keyPath: "key" });
     };
     request.onsuccess = () => resolve(request.result);
     request.onerror = () => reject(request.error ?? new Error("Unable to open local project storage"));
@@ -166,11 +171,18 @@ export async function loadProjectLocally(): Promise<VNovelProject | undefined> {
 export async function deleteProjectLocally(projectId: string): Promise<void> {
   const db = await openDatabase();
   await new Promise<void>((resolve, reject) => {
-    const tx = db.transaction([PROJECT_STORE, ASSET_STORE, META_STORE, RECOVERY_STORE], "readwrite");
+    const tx = db.transaction([PROJECT_STORE, ASSET_STORE, META_STORE, RECOVERY_STORE, RUNTIME_SAVE_STORE], "readwrite");
     tx.objectStore(PROJECT_STORE).delete(projectId);
     tx.objectStore(RECOVERY_STORE).delete(projectId);
     const marker = tx.objectStore(META_STORE).get(LAST_OPENED_KEY);
     marker.onsuccess = () => { if ((marker.result as { projectId?: string } | undefined)?.projectId === projectId) tx.objectStore(META_STORE).delete(LAST_OPENED_KEY); };
+    const saves = tx.objectStore(RUNTIME_SAVE_STORE).openCursor();
+    saves.onsuccess = () => {
+      const cursor = saves.result;
+      if (!cursor) return;
+      if ((cursor.value as RuntimeSaveRecord).projectId === projectId) cursor.delete();
+      cursor.continue();
+    };
     const assets = tx.objectStore(ASSET_STORE).openCursor();
     assets.onsuccess = () => {
       const cursor = assets.result;
@@ -188,6 +200,23 @@ export async function saveAssetBlob(id: string, file: Blob, projectId?: string):
   await requestValue(ASSET_STORE, "readwrite", store =>
     store.put({ id, projectId, blob: file, name: file instanceof File ? file.name : id } satisfies AssetRecord)
   );
+}
+export async function saveRuntimeSnapshotLocally(projectId: string, slotId: string, snapshot: RuntimeSnapshot): Promise<void> {
+  if (!projectId.trim() || !slotId.trim()) throw new Error("Runtime save requires a project and slot ID");
+  const savedAt = snapshot.savedAt;
+  await requestValue(RUNTIME_SAVE_STORE, "readwrite", store =>
+    store.put({ key: `${projectId}::${slotId}`, projectId, slotId, snapshot, savedAt } satisfies RuntimeSaveRecord)
+  );
+}
+export async function loadRuntimeSnapshotLocally(projectId: string, slotId: string): Promise<RuntimeSnapshot | undefined> {
+  const record = await requestValue<RuntimeSaveRecord | undefined>(RUNTIME_SAVE_STORE, "readonly", store => store.get(`${projectId}::${slotId}`));
+  return record?.projectId === projectId ? record.snapshot : undefined;
+}
+export async function listRuntimeSaveSlots(projectId: string): Promise<RuntimeSaveSlotSummary[]> {
+  const records = await requestValue<RuntimeSaveRecord[]>(RUNTIME_SAVE_STORE, "readonly", store => store.getAll());
+  return records.filter(record => record.projectId === projectId)
+    .map(record => ({ slotId: record.slotId, savedAt: record.savedAt }))
+    .sort((a, b) => a.slotId.localeCompare(b.slotId));
 }
 export async function getAssetBlob(id: string, projectId?: string): Promise<Blob | undefined> {
   const record = await requestValue<AssetRecord | undefined>(ASSET_STORE, "readonly", store => store.get(id));

@@ -225,3 +225,8 @@ The structural validator and import integration passed VNovel Maker workflow `47
 ## Runtime snapshot serialization foundation (2026-12-04)
 
 Added a versioned, JSON-serializable runtime snapshot contract independent of React or browser storage. Snapshot creation records project identity, save timestamp, current Game Scene/Sub-scene position, variables, dispositions, and selected Choice IDs. Restore validates format/version, project identity, current position, exact project variable/disposition sets and types, and that recorded choices still refer to valid options. This is a serialization/validation foundation only; no save-slot UI, IndexedDB persistence, autosave, migration, audio/effect persistence, or standalone-player integration is claimed. Validation is pending.
+
+
+## Persistent runtime preview save slots (2026-12-04)
+
+Added a project-scoped IndexedDB runtime-save store and three manual save slots in the authoring runtime preview. Authors can save the current scene/Sub-scene position, variables, dispositions, and recorded Choice selections, then restore a slot after closing/reopening the preview or reloading the editor. Deleting a project also deletes its runtime saves. The save data is validated by `runtime-snapshot.ts` on restore. This is a preview/testing workflow; the independent player still needs its own save/load menu, autosave checkpoints, migration policy, thumbnails, and persistence for audio/visual effect channels. Chromium acceptance now saves a slot, advances, reloads the editor, restores the slot, and resumes the story. Validation is pending.

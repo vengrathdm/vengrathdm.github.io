@@ -663,3 +663,10 @@ The first Pages smoke run for the character-expression commit exposed an unrelat
 - Added strict restore validation for format/schema version, project identity, timestamps, current scene/subscene position, exact variable/disposition identity sets and value types, and recorded Choice references.
 - Added `test:snapshot` and integrated it into GitHub Actions. This is a pure serialization/validation foundation; actual save slots, browser persistence, autosave, migrations, audio/effect persistence, and standalone-player integration remain outstanding.
 - Baseline structural validation passed workflow `47423923926`, Pages run `47423922838`, and publish run `47423923998`. This snapshot feature is pending validation.
+
+
+### 2026-12-04 — Persistent runtime preview save slots
+- Upgraded the IndexedDB database to version 3 and added a project-scoped runtime save store. Added APIs to save, load, and list runtime save slots; deleting a project removes its saved runtime slots.
+- Added three manual save slots to the runtime preview. Saving records the current scene/Sub-scene position and shared runtime state; loading validates the snapshot and restores the current preview position, state values, and selected Choice.
+- Extended Chromium acceptance to save Slot 1, advance to another Sub-scene, close and reload the editor, load the saved slot, verify the restored dialogue/state, and resume the story.
+- This is editor preview save-slot functionality only. The standalone player, autosave, migrations, thumbnails, and persistent audio/visual effect state remain outstanding. Validation is pending.

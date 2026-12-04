@@ -128,6 +128,8 @@ try {
   await entryEffect.locator('[aria-label="Effect value"]').fill("3");
   await page.getByRole("button", { name: "Preview", exact: true }).click();
   await page.locator(".player-runtime-state").getByText("trust: 3", { exact: true }).waitFor();
+  await page.getByRole("button", { name: "Save Slot" }).click();
+  await page.locator(".save-state").getByText("Preview saved to Slot 1", { exact: true }).waitFor();
   assert.equal(await page.locator(".player-stage .preview-sprite-image").count(), 2, "runtime preview should render both staged character sprites");
   await page.locator(".player-stage .preview-cg-image").waitFor();
   await page.locator(".player-stage .preview-overlay-image").waitFor();
@@ -137,6 +139,15 @@ try {
   await page.waitForFunction(() => document.querySelectorAll(".player-stage").length === 1 && document.querySelector(".player-dialogue p")?.textContent === "This Sub-scene has no dialogue text.");
   assert.equal(await firstRuntimeStage.evaluate(element => element.isConnected), false, "entering a new Sub-scene should remount the runtime stage so the same transition can replay");
   assert.ok((await page.locator(".player-stage").getAttribute("class")).includes("transition-fade"), "the second Sub-scene should retain its selected transition");
+  await page.locator(".player-modal .player-top .icon-button").click();
+  await page.reload();
+  await page.locator(".project-tree").waitFor();
+  await page.getByRole("button", { name: "Preview", exact: true }).click();
+  await page.getByRole("button", { name: "Load Slot" }).click();
+  await page.locator(".player-dialogue p").getByText("Recovery checkpoint content", { exact: true }).waitFor();
+  await page.locator(".player-runtime-state").getByText("trust: 3", { exact: true }).waitFor();
+  await page.getByRole("button", { name: "Continue" }).click();
+  await page.locator(".player-dialogue p").getByText("This Sub-scene has no dialogue text.", { exact: true }).waitFor();
   await page.getByRole("button", { name: "Finish Game Scene" }).click();
   await page.locator(".save-state").getByText("End Game route reached", { exact: true }).waitFor();
 
