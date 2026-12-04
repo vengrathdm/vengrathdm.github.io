@@ -108,26 +108,16 @@ try {
 
   // Duplicate the source project, delete the source, then verify the duplicate's media survives.
   await page.getByRole("button", { name: "Projects" }).click();
-  const rows = page.locator(".project-library-item");
-  let sourceRow;
-  for (let index = 0; index < await rows.count(); index++) {
-    const row = rows.nth(index);
-    if ((await row.locator("strong").textContent()) === "Browser Acceptance Project") sourceRow = row;
-  }
-  assert.ok(sourceRow, "source project should be in the Project Library");
+  const sourceRow = page.locator('.project-library-item:has(strong:text-is("Browser Acceptance Project"))');
+  assert.equal(await sourceRow.count(), 1, "source project should be in the Project Library");
   await sourceRow.getByRole("button", { name: "Duplicate" }).click();
-  await page.getByRole("dialog").getByText("Browser Acceptance Project Copy", { exact: true }).waitFor();
-  let duplicateRow;
-  for (let index = 0; index < await rows.count(); index++) {
-    const row = rows.nth(index);
-    if ((await row.locator("strong").textContent()) === "Browser Acceptance Project Copy") duplicateRow = row;
-  }
-  assert.ok(duplicateRow, "duplicate project should appear in the library");
+  const duplicateRow = page.locator('.project-library-item:has(strong:text-is("Browser Acceptance Project Copy"))');
+  await duplicateRow.waitFor();
+  assert.equal(await duplicateRow.count(), 1, "duplicate project should appear in the library");
   page.once("dialog", dialog => dialog.accept());
   await sourceRow.getByRole("button", { name: "Delete" }).click();
-  await page.getByRole("dialog").getByText("Browser Acceptance Project", { exact: true }).waitFor({ state: "detached" });
-  const remainingDuplicateRow = page.getByRole("dialog").locator(".project-library-item").filter({ hasText: "Browser Acceptance Project Copy" });
-  await remainingDuplicateRow.getByRole("button", { name: "Open" }).click();
+  await sourceRow.waitFor({ state: "detached" });
+  await duplicateRow.getByRole("button", { name: "Open" }).click();
   await page.locator(".project-tree").getByText("Browser Acceptance Project Copy").waitFor();
   await page.getByRole("button", { name: "Assets" }).click();
   await page.locator(".asset-card").filter({ hasText: "tiny.png" }).waitFor();

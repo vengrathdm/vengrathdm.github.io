@@ -403,3 +403,8 @@ After each commit:
 - Corrected the project deletion test to wait for the exact source project name to disappear from the Project Library, rather than waiting on a positional `.nth(0)` locator that began pointing at the duplicate after list reordering.
 - Added a service-worker acceptance check: wait until the production preview's service worker controls the page, reload once to cache application resources, disable the browser context network, reload again, and verify the project editor and last-opened duplicate render while `navigator.onLine` is false.
 - The preceding run 47384283845 passed typecheck/build and all ZIP unit tests, installed Chromium, and completed earlier browser checks; it failed because the positional row locator remained attached to the duplicate after the source row was deleted. The stable name-based assertion and offline check are pending CI validation.
+
+
+### 2026-12-04 — Stable name-keyed Project Library row selectors
+- CI run 47384754410 passed dependency installation, typecheck, production build, all 8 ZIP unit tests, Chromium installation, recovery and ZIP import checks, and reached source deletion. It failed because a row locator created from `.nth(index)` changed identity after Project Library sorting when the duplicate was inserted; the delete action targeted the wrong row.
+- Replaced positional row locators with exact project-name selectors and explicit uniqueness assertions. The next run will verify deletion of the original project, survival of the duplicate's independent Blob, last-opened restoration, and offline service-worker reload.
