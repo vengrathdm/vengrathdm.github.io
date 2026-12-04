@@ -127,9 +127,24 @@ function renderCharacters(){
  state.characters.forEach(c=>{const s=$('[data-char-image="'+c.id+'"]');if(s){s.value=c.image||'';s.onchange=e=>{c.image=e.target.value;changed();};}const n=$('[data-char-name="'+c.id+'"]');n.oninput=e=>{c.name=e.target.value;state.dirty=true;};});
  document.querySelectorAll('[data-char-delete]').forEach(b=>b.onclick=()=>{state.characters=state.characters.filter(c=>c.id!==b.dataset.charDelete);changed();});
 }
-function renderAssets(){
- $('#asset-list').innerHTML=state.assets.map(a=>`<div class="asset-item"><span class="asset-icon">${a.kind==='image'?'▧':'♫'}</span><div><strong>${escapeHtml(a.name)}</strong><small>${a.kind.toUpperCase()}</small></div><button class="icon-button" data-asset-delete="${a.id}">×</button></div>`).join('')||'<div class="empty-state">No imported assets. Use Import files to add images or audio.</div>';
- document.querySelectorAll('[data-asset-delete]').forEach(b=>b.onclick=()=>{const id=b.dataset.assetDelete;state.assets=state.assets.filter(a=>a.id!==id);fileData.delete(id);state.scenes.forEach(s=>{if(s.background===id)s.background='';if(s.music===id)s.music='';});state.characters.forEach(c=>{if(c.image===id)c.image='';});changed();});
+function renderAssets() {
+  $('#asset-list').innerHTML = state.assets.map(asset => {
+    const data = fileData.get(asset.id);
+    const preview = asset.kind === 'image' && data
+      ? `<img class="asset-thumb" src="${data}" alt="">`
+      : `<span class="asset-icon">${asset.kind === 'image' ? '▧' : '♫'}</span>`;
+    const size = asset.size ? (asset.size / 1024 / 1024).toFixed(2) + ' MB' : '';
+    return `<div class="asset-item">${preview}<div><strong>${escapeHtml(asset.name)}</strong><small>${asset.kind.toUpperCase()} · ${size}</small></div><button class="icon-button" data-asset-delete="${asset.id}" aria-label="Remove ${escapeHtml(asset.name)}">×</button></div>`;
+  }).join('') || '<div class="empty-state">No imported assets. Use Import files to add images or audio.</div>';
+  document.querySelectorAll('[data-asset-delete]').forEach(button => button.onclick = () => {
+    const id = button.dataset.assetDelete;
+    state.assets = state.assets.filter(asset => asset.id !== id);
+    fileData.delete(id);
+    state.scenes.forEach(item => { if (item.background === id) item.background = ''; if (item.music === id) item.music = ''; });
+    state.characters.forEach(item => { if (item.image === id) item.image = ''; });
+    state.nodes.forEach(item => { if (item.sprite === id) item.sprite = ''; });
+    changed();
+  });
 }
 function addNode(type='dialogue',text='New dialogue'){
  const n={id:uid(),type,speaker:'Narrator',text,next:'',characterId:'',mood:'neutral',sprite:'',sceneId:'',options:type==='choice'?[{text:'Choice A',target:''},{text:'Choice B',target:''}]:[]};
