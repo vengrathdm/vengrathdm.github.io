@@ -8,7 +8,7 @@ import {
 import ReactFlow, { Background, Controls, MiniMap, type Node, type Edge, type Connection } from "reactflow";
 import "reactflow/dist/style.css";
 import type { Asset, GameScene, StateEffect, Subscene, VNovelProject } from "./types";
-import { createStarterProject, isProject, makeId } from "./project";
+import { createStarterProject, isProject, makeId, validateProject } from "./project";
 import { createStoredZip, readStoredZip } from "./zip-bundle";
 import { resolveSceneRoute, validateRouting, type ConditionContext } from "./condition-engine";
 import { createConditionContext, initializeRuntimeState, type RuntimeState } from "./state-engine";
@@ -514,7 +514,8 @@ export default function App() {
         const manifestBytes = entries.get("manifest.json");
         if (!projectBytes || !manifestBytes) throw new Error("ZIP is missing project.json or manifest.json");
         const parsed: unknown = JSON.parse(new TextDecoder().decode(projectBytes));
-        if (!isProject(parsed)) throw new Error("Unsupported project schema in ZIP");
+        const validation = validateProject(parsed);
+        if (!validation.ok) throw new Error(`Unsupported project schema in ZIP: ${validation.error}`);
         const manifest = JSON.parse(new TextDecoder().decode(manifestBytes)) as {
           format?: string; formatVersion?: number;
           assets?: Array<{ id: string; name: string; filename: string; mimeType?: string; size?: number }>;
@@ -574,7 +575,8 @@ export default function App() {
         await saveProjectBundleLocally(imported, importedAssets);
       } else {
         const parsed: unknown = JSON.parse(await file.text());
-        if (!isProject(parsed)) throw new Error("Unsupported project schema");
+        const validation = validateProject(parsed);
+        if (!validation.ok) throw new Error(`Unsupported project schema: ${validation.error}`);
         imported = {
           ...parsed,
           projectId: makeId(),

@@ -1,0 +1,51 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { createRequire } from "node:module";
+const require=createRequire(import.meta.url),ts=require("typescript");
+const source=await readFile(new URL("../src/project.ts",import.meta.url),"utf8");
+const compiled=ts.transpileModule(source,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ES2022}}).outputText;
+const moduleUrl="data:text/javascript;base64,"+Buffer.from(compiled).toString("base64");
+const {validateProject,isProject}=await import(moduleUrl);
+const valid={
+  schemaVersion:1,name:"Legacy project",
+  scenes:[{id:"scene-1",name:"Opening",subscenes:[{id:"sub-1",type:"dialogue",title:"Start",speaker:"Narrator",text:"Hello",musicMode:"keep",options:[]}]}],
+  characters:[{id:"character-1",name:"Anna",disposition:50,notes:""}],
+  variables:[{id:"variable-1",name:"trust",type:"number",initialValue:0}],
+  assets:[],connections:[]
+};
+test("accepts legacy schemaVersion 1 projects without newer optional metadata",()=>{
+  assert.equal(validateProject(valid).ok,true); assert.equal(isProject(valid),true);
+});
+test("accepts current optional presentation and character fields",()=>{
+  const current=structuredClone(valid);
+  current.projectId="project-1"; current.createdAt="2026-12-04T00:00:00.000Z";
+  current.scenes[0].subscenes[0].characterStages=[{characterId:"character-1",layer:3,visible:false,position:"left"}];
+  current.scenes[0].subscenes[0].overlayAssetIds=["overlay-1"];
+  current.characters[0].expressions=[{name:"angry",spriteAssetId:"sprite-1"}];
+  current.variables.push({id:"flag-1",name:"met",type:"boolean",initialValue:false});
+  assert.equal(validateProject(current).ok,true);
+});
+test("rejects malformed root records and unsupported schema versions with actionable paths",()=>{
+  assert.match(validateProject(null).error,/object/);
+  assert.match(validateProject({...valid,schemaVersion:2}).error,/schema version/);
+  assert.match(validateProject({...valid,scenes:[{id:"scene-1",name:"Opening",subscenes:[{id:"bad",type:"dialogue"}]}]}).error,/subscenes\[0\]\.title/);
+});
+test("rejects invalid typed variable defaults and invalid state effects",()=>{
+  const badVariable=structuredClone(valid); badVariable.variables[0].initialValue="zero";
+  assert.match(validateProject(badVariable).error,/variables\[0\].*initialValue/);
+  const badEffect=structuredClone(valid);
+  badEffect.scenes[0].subscenes[0].effects=[{id:"fx",targetType:"variable",targetId:"variable-1",operation:"add",value:Infinity}];
+  assert.match(validateProject(badEffect).error,/effects\[0\]\.value/);
+});
+test("rejects invalid media staging, route metadata, and optional field types",()=>{
+  const badStage=structuredClone(valid);
+  badStage.scenes[0].subscenes[0].characterStages=[{characterId:"character-1",visible:"false"}];
+  assert.match(validateProject(badStage).error,/visible/);
+  const badRoute=structuredClone(valid);
+  badRoute.connections=[{id:"edge",fromSceneId:"scene-1",toSceneId:"END",condition:"true",priority:"first"}];
+  assert.match(validateProject(badRoute).error,/connections\[0\]/);
+  const badAsset=structuredClone(valid);
+  badAsset.assets=[{id:"asset",name:"Image",path:"image.png",extension:"png",category:"executable"}];
+  assert.match(validateProject(badAsset).error,/assets\[0\]/);
+});

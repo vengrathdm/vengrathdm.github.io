@@ -621,3 +621,10 @@ The first Pages smoke run for the character-expression commit exposed an unrelat
 - The runtime-engine integration passed VNovel Maker workflow run `47422877840` on commit `60512038a6d8215643db29d817f2d0bc4f066290`: dependency installation, typecheck, production build, ZIP, condition, state, and runtime unit suites, Chromium installation, and browser acceptance all succeeded.
 - GitHub Pages build/deployment run `47422877024` and Publish Vengrath site run `47422877873` also completed successfully for the same commit.
 - M3 is now PARTIAL rather than PLANNED. The shared runtime is a tested foundation; schema validation, save/load snapshots, full runtime diagnostics, and independent player integration remain future work.
+
+
+### 2026-12-04 — Structural project validation
+- Replaced `isProject`'s shallow root-array checks with a structural schemaVersion 1 validator covering nested scene/subscene data, options, state effects, character metadata/expressions, typed variable defaults, asset records, staging/presentation fields, and route records.
+- Kept later-added metadata and presentation properties optional for backward compatibility with earlier schemaVersion 1 projects. JSON and ZIP imports now report the failing field path instead of only a generic schema error.
+- Added `test:project` with legacy compatibility, current optional-field, malformed nested record, typed-default, effect-value, stage, route, and asset cases; integrated it into GitHub Actions.
+- Baseline evidence: shared runtime engine passed workflow `47422877840` and Pages deployment `47422877024` on commit `60512038a6d8215643db29d817f2d0bc4f066290`. Structural validation CI is pending.

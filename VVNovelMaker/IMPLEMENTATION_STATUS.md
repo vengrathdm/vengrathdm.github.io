@@ -38,7 +38,7 @@ The owner's active priorities, in order, are: **(1) Visual Presentation, (2) Sto
 
 ## Current limitations and remaining product work
 
-- Storyboard conditions, priorities, and fallback metadata are editable and persisted. A shared condition parser, deterministic route resolver, and React-independent runtime progression engine evaluate routes at Game Scene completion. The preview delegates story start, Sub-scene entry, Choice selection, state effects, and Game Scene transitions to the shared engine; runtime state remains in-memory only.
+- Storyboard conditions, priorities, and fallback metadata are editable and persisted. A shared condition parser, deterministic route resolver, and React-independent runtime progression engine evaluate routes at Game Scene completion. The preview delegates story start, Sub-scene entry, Choice selection, state effects, and Game Scene transitions to the shared engine; runtime state remains in-memory only. Structural project validation now checks nested schemaVersion 1 records and reports actionable field paths on JSON/ZIP import.
 - Character staging, background, CG, overlay image references, and transition metadata are editable; the authoring preview renders multiple staged sprites, CG, and static overlays. It is not yet a full runtime renderer.
 - CSS Fade, Dissolve, and Slide entrance effects are implemented in the authoring preview only. Runtime transition state, animated particles, persistent overlay/effect channels, and full CG composition in the standalone player remain unimplemented.
 - Runtime preview audio now supports persistent music and ambience channels plus one-shot SFX and voiceover, with Keep/Replace/Stop semantics. Audio fades, authoring volume controls, a standalone player audio runtime, and manual device testing remain outstanding.
@@ -190,3 +190,8 @@ Added the new `npm run test:runtime` suite to the VNovel Maker GitHub Actions wo
 ## Shared runtime engine validation (2026-12-04)
 
 The shared runtime engine integration and its dedicated test suite passed the complete VNovel Maker workflow on commit `60512038a6d8215643db29d817f2d0bc4f066290`, run `47422877840`: `npm ci`, TypeScript typecheck, production build, ZIP tests, condition tests, state tests, runtime-engine tests, Chromium installation, and browser acceptance all succeeded. GitHub Pages build/deployment run `47422877024` and site publish run `47422877873` also completed successfully. The runtime engine remains a partial M3 foundation; project schema validation, runtime save/load, full debugger, and independent player remain outstanding.
+
+
+## Structural project validation (2026-12-04)
+
+Replaced the previous shallow root-only project check with a structural validator for the full schemaVersion 1 document: Game Scenes and Sub-scenes, dialogue/choice fields, state effects, character profiles/expressions, typed variable defaults, assets, staging, presentation references, and routing metadata. Optional fields introduced by later implementation slices remain optional so existing schemaVersion 1 projects continue to import. JSON and ZIP import now surface the first actionable field path when validation fails. This validates document shape and field types; referential-integrity diagnostics and formal schema migration remain separate work. The shared runtime engine passed VNovel Maker workflow `47422877840` and Pages deployment `47422877024` on commit `60512038a6d8215643db29d817f2d0bc4f066290`.
