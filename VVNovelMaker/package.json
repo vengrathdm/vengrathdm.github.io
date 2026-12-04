@@ -8,7 +8,9 @@
     "build": "tsc -b && vite build",
     "build:renderer": "tsc -b && vite build",
     "preview": "vite preview --host 0.0.0.0",
-    "typecheck": "tsc -b --pretty false"
+    "typecheck": "tsc -b --pretty false",
+    "test:zip": "node --test tests/zip-bundle.test.mjs",
+    "test:browser": "node tests/browser-acceptance.mjs"
   },
   "dependencies": {
     "@vitejs/plugin-react": "^4.3.4",

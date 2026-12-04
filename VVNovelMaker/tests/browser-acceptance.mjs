@@ -1,0 +1,117 @@
+import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import { setTimeout as delay } from "node:timers/promises";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { chromium } from "playwright";
+
+const origin = "http://127.0.0.1:4173";
+const server = spawn("npm", ["run", "preview", "--", "--host", "127.0.0.1", "--port", "4173", "--strictPort"], {
+  stdio: "ignore",
+  env: { ...process.env, CI: "1" }
+});
+const temp = await mkdtemp(join(tmpdir(), "vnovel-browser-"));
+let browser;
+try {
+  let ready = false;
+  for (let attempt = 0; attempt < 60; attempt++) {
+    try {
+      const response = await fetch(origin);
+      if (response.ok) { ready = true; break; }
+    } catch {}
+    await delay(500);
+  }
+  assert.ok(ready, "Vite preview server did not start");
+  browser = await chromium.launch({ headless: true });
+  const context = await browser.newContext({ acceptDownloads: true });
+  const page = await context.newPage();
+  const pageErrors = [];
+  page.on("pageerror", error => pageErrors.push(error.message));
+  await page.goto(origin);
+  await page.locator(".project-tree").waitFor();
+
+  await page.getByRole("button", { name: "Projects" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "New Project" }).click();
+  await page.locator(".project-tree").waitFor();
+
+  await page.getByRole("button", { name: "Projects" }).click();
+  const newest = page.locator(".project-library-item").first();
+  page.once("dialog", dialog => dialog.accept("Browser Acceptance Project"));
+  await newest.getByRole("button", { name: "Rename" }).click();
+  await page.getByText("Browser Acceptance Project", { exact: true }).waitFor();
+
+  await page.locator(".project-library-modal .icon-button").click();
+  await page.getByRole("button", { name: "Assets" }).click();
+  const png = join(temp, "tiny.png");
+  await writeFile(png, Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+j0ioAAAAASUVORK5CYII=", "base64"));
+  await page.getByRole("button", { name: "Import Assets" }).click();
+  await page.locator('input[type="file"][accept^="image/"]').setInputFiles(png);
+  await page.locator(".asset-card").filter({ hasText: "tiny.png" }).waitFor();
+
+  const [download] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByRole("button", { name: "Export ZIP" }).click()
+  ]);
+  const zipPath = join(temp, "project.vnovel.zip");
+  await download.saveAs(zipPath);
+  const zipBytes = await readFile(zipPath);
+  assert.equal(zipBytes.readUInt32LE(0), 0x04034b50, "exported file should have a ZIP local-header signature");
+
+  // A second context is a clean browser profile: import must restore the project and its media without shared IndexedDB.
+  const secondContext = await browser.newContext();
+  const secondPage = await secondContext.newPage();
+  secondPage.on("pageerror", error => pageErrors.push(error.message));
+  await secondPage.goto(origin);
+  await secondPage.locator(".project-tree").waitFor();
+  await secondPage.locator('input[type="file"][accept*=".zip"]').setInputFiles(zipPath);
+  await secondPage.getByText(/Project bundle imported with 1 asset/).waitFor();
+  await secondPage.getByRole("button", { name: "Assets" }).click();
+  await secondPage.locator(".asset-card").filter({ hasText: "tiny.png" }).waitFor();
+  const importedAssetCount = await secondPage.evaluate(() => new Promise(resolve => {
+    const request = indexedDB.open("vnovel-maker", 2);
+    request.onsuccess = () => {
+      const db = request.result;
+      const tx = db.transaction("assets", "readonly");
+      const get = tx.objectStore("assets").getAll();
+      get.onsuccess = () => {
+        resolve(get.result.filter(item => item.name === "tiny.png" && item.blob && item.blob.size > 0).length);
+        db.close();
+      };
+    };
+    request.onerror = () => resolve(0);
+  }));
+  assert.equal(importedAssetCount, 1, "ZIP import should persist the binary Blob in IndexedDB");
+  await secondContext.close();
+
+  // Duplicate the source project, delete the source, then verify the duplicate's media survives.
+  await page.getByRole("button", { name: "Projects" }).click();
+  const rows = page.locator(".project-library-item");
+  let sourceRow;
+  for (let index = 0; index < await rows.count(); index++) {
+    const row = rows.nth(index);
+    if ((await row.locator("strong").textContent()) === "Browser Acceptance Project") sourceRow = row;
+  }
+  assert.ok(sourceRow, "source project should be in the Project Library");
+  await sourceRow.getByRole("button", { name: "Duplicate" }).click();
+  let duplicateRow;
+  for (let index = 0; index < await rows.count(); index++) {
+    const row = rows.nth(index);
+    if ((await row.locator("strong").textContent()) === "Browser Acceptance Project Copy") duplicateRow = row;
+  }
+  assert.ok(duplicateRow, "duplicate project should appear in the library");
+  page.once("dialog", dialog => dialog.accept());
+  await sourceRow.getByRole("button", { name: "Delete" }).click();
+  await duplicateRow.getByRole("button", { name: "Open" }).click();
+  await page.locator(".project-tree").getByText("Browser Acceptance Project Copy").waitFor();
+  await page.getByRole("button", { name: "Assets" }).click();
+  await page.locator(".asset-card").filter({ hasText: "tiny.png" }).waitFor();
+  await page.reload();
+  await page.locator(".project-tree").getByText("Browser Acceptance Project Copy").waitFor();
+  assert.deepEqual(pageErrors, [], "the editor should not emit uncaught browser errors");
+  console.log("Chromium acceptance passed: create/rename, media import, ZIP export, clean-profile ZIP import, duplicate/delete media isolation, and last-opened restoration.");
+} finally {
+  if (browser) await browser.close();
+  server.kill("SIGTERM");
+  await rm(temp, { recursive: true, force: true });
+}

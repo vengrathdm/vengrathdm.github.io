@@ -15,7 +15,7 @@
 **Product direction:** Browser-first, installable PWA; offline-capable after first successful online load; designed for nontechnical visual-novel authors.  
 **Current baseline:** Browser Foundation 0.2  
 **Browser foundation baseline commit:** `b331690a89a6e6953d5dad2a88fbdb2dffd96764` (merge of PR #177).
-**Latest M1 implementation commit:** `74f534e2370df6319a93b6736b9f914196ca5041` (ZIP bundle import/export, manifest validation, and last-opened marker coverage; CI run 47381120653 pending).  
+**Latest M1 implementation commit:** `56a3910f5c8c7f016d95062a97102c87c3c8d858` (ZIP bundle and last-opened marker implementation; build run 47381120653 passed). Automated ZIP and Chromium acceptance tests are being added in this revision.
 **Current report status:** Roadmap and agent handoff established. The product is not feature-complete.
 
 ---
@@ -69,15 +69,11 @@ The current application is located in `VVNovelMaker/`. The 0.2 browser foundatio
 
 ### Important known limitations / risks
 
-- Project Library now stores multiple project records. The current safety slice adds explicit last-opened-project tracking, one last-known-good recovery snapshot, debounced autosave with best-effort lifecycle flush, quota usage reporting, and project-owned asset deletion. Multi-version recovery history and real-browser lifecycle validation remain outstanding.
-- The current JSON backup contains project JSON, not the actual imported asset Blobs. It is not a complete portable project backup.
-- Asset Blobs are stored in IndexedDB, but complete retrieval, preview, project bundling, path resolution, and exported-player asset access are unfinished.
-- Browser storage is tied to a browser profile/device and can be evicted or cleared. Recovery and quota UX are not complete.
-- The service worker/offline flow needs real browser validation, including GitHub Pages subpath behavior and stale cache updates.
-- The existing editor remains a prototype. Storyboard connections are not fully editable and conditional routing is not implemented.
-- No complete narrative engine, state effects, character staging, persistent audio channels, save slots, custom UI runtime, XML export, or portable game packaging exists yet.
-- Electron source and dependencies are still present as legacy material and should only be removed after the browser migration has been fully validated and no required code is lost.
-- Do not call the product production-ready or feature-complete.
+- M1 now includes complete ZIP export/import for the application's own uncompressed classic ZIP bundles. The importer validates CRC-32, path safety, local/central header agreement, bounds, and record overlap; ZIP64, encryption, compression, and multi-disk variants are rejected. The import cap is 512 MB.
+- The editor supports one recovery snapshot, best-effort page lifecycle flush, and informational storage quota reporting. Real-browser tests are required for crash/reload behavior and quota exhaustion.
+- Legacy ownerless asset Blobs are retained for compatibility; project duplication copies retrievable media into new project-owned IDs.
+- The application remains a prototype. Narrative engine/routing, full authoring, independent player, save slots, XML export, and portable game packaging are not implemented.
+- Offline service-worker behavior and Pages deployment need real-browser verification.
 
 ## 4. Progress map
 
@@ -352,3 +348,10 @@ After each commit:
 - Current main head: `74f534e2370df6319a93b6736b9f914196ca5041`. GitHub Actions browser build run 47381120653 was queued and is currently in progress; the Pages deployment workflow was also triggered. Do not claim the ZIP implementation is build-verified until the final run completes successfully.
 - The immediately preceding run 47380791086 failed at TypeScript parsing due a literal newline escape; the source formatting was corrected in commit c31ea522. The current head includes that correction plus explicit last-opened marker updates for New Project and Project Library Open.
 - Complete ZIP bundle behavior has not been exercised in a real browser. ZIP round-trip, CRC rejection, malformed archive, path traversal, and cross-profile import tests remain required.
+
+
+### 2026-12-04 — M1 automated ZIP and Chromium acceptance tests
+- Added Node test coverage for ZIP round-trip (JSON, manifest, binary payloads, and UTF-8 filenames), CRC corruption, traversal paths, duplicate names, compressed entries, local/central filename mismatch, truncated archives, and inconsistent central-directory metadata. Tests transpile the production TypeScript module using the repository's existing TypeScript dev dependency; no app dependency or lockfile change is required.
+- Hardened ZIP parsing to require exact EOCD comment length and central-directory bounds, reject ZIP64 sentinels and multi-disk archives, verify local and central flags/method/CRC/sizes/names, reject invalid UTF-8 names, and detect overlapping local file records.
+- Added a Chromium Playwright acceptance script to create and rename a project, import a PNG, export a ZIP, import it into a clean browser profile, verify its binary Blob in IndexedDB, duplicate the project, delete the source, and verify the duplicate retains its media after reload (including last-opened restoration).
+- Updated browser CI to install Chromium and run both suites after typecheck/build. Playwright is installed ephemerally with `--no-save --package-lock=false`; it is not an application runtime dependency. CI is pending; no browser test pass is claimed until Actions confirms it.

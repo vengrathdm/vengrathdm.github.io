@@ -1,51 +1,41 @@
 # VNovel Maker — Implementation Status
 
-The full roadmap, architecture rules, acceptance criteria, agent handoff, and mandatory commit protocol are in [VNOVEL_MAKER_PROGRESS_MAP_AND_AGENT_REPORT.md](./VNOVEL_MAKER_PROGRESS_MAP_AND_AGENT_REPORT.md). Every contributor must read that report first and update it in the same commit as any VNovel Maker change.
+The complete roadmap, architecture rules, acceptance criteria, agent handoff, and commit protocol are in [VNOVEL_MAKER_PROGRESS_MAP_AND_AGENT_REPORT.md](./VNOVEL_MAKER_PROGRESS_MAP_AND_AGENT_REPORT.md). Read it before contributing and update it in the same commit as every application, test, workflow, or documentation change.
 
 ## Current milestone: M1 — Project Management & Data Safety
 
-M1 is **in progress**. The first project-library slice is implemented, but backup portability and recovery acceptance criteria are not yet met.
+M1 remains **in progress** pending automated and real-browser acceptance evidence.
 
 ## Implemented
 
-- Browser-first React, TypeScript, and Vite application; default development/build scripts do not launch Electron.
-- PWA manifest, SVG icon, service-worker registration, and same-origin application-shell/resource caching.
-- IndexedDB stores multiple project records with stable local project IDs and creation/update timestamps.
-- Existing single `active-project` IndexedDB record is migrated to a project-library record on first library access.
-- Project Library UI supports create, list, open, rename, duplicate, and delete.
-- Imported legacy JSON projects receive a local project identity and are saved as separate library records.
-- Automatic local project save/restore.
-- JSON project import and JSON backup download.
-- Imported media Blobs are stored in IndexedDB.
-- Existing Scene Builder, Storyboard visualization, Character Manager, Variables workspace, Asset Library, and simplified preview remain available.
+- Browser-first React, TypeScript, Vite application with PWA metadata and same-origin service-worker caching.
+- IndexedDB Project Library with create, open, rename, duplicate, delete, legacy active-project migration, explicit last-opened tracking, and autosave.
+- One previous-version recovery checkpoint per project, best-effort page lifecycle flush, storage usage estimate, and surfaced quota/security errors.
+- Project-owned imported media Blobs; deleting a project removes owned media, and duplication copies retrievable media into new IDs.
+- JSON text-only import/export for compatibility.
+- Complete `.vnovel.zip` export/import: project JSON, manifest, and every referenced media Blob. Import creates fresh project/asset IDs and remaps supported asset references.
+- ZIP parser validates path safety, duplicate names, UTF-8 names, CRC-32, local/central header consistency, directory bounds, overlap, supported storage method, multi-disk/ZIP64 rejection, and a 512 MB limit.
 
-## M1 limitations
+## M1 limitations and acceptance work
 
-- Startup restores the most recently saved project, not a separately tracked last-opened project.
-- Autosave debounce/flush, last-known-good recovery checkpoints, storage-quota warnings, and robust write-failure recovery UX are not complete.
-- Imported asset Blobs remain in a shared asset store rather than a fully project-owned asset store. Deleting a project does not yet garbage-collect unused Blobs.
-- JSON backups do not contain imported binary media. Complete ZIP project export/import, including all referenced assets, is not implemented.
+- ZIP format currently uses stored (uncompressed) entries; compressed, encrypted, ZIP64, and multi-disk archives are intentionally unsupported.
+- Recovery is a single prior snapshot, not version history. Page-hide flush is best-effort and must not be treated as guaranteed by browsers.
+- Storage quota reporting is informational; there is no proactive quota threshold warning.
+- Legacy ownerless media may remain shared when the Blob cannot be retrieved for duplication.
+- Automated ZIP tests and Chromium browser acceptance tests are being added in this revision. Until their workflow passes, ZIP round-trip, corruption rejection, cross-profile portability, project duplication/deletion isolation, and last-opened restoration are not verified.
+- Offline/PWA behavior, deployment behavior, and quota-exhaustion recovery still need dedicated browser/device tests.
 
 ## Remaining product work
 
-- Complete asset manager and portable asset references.
-- Shared versioned schema and narrative/state engine.
-- Editable Storyboard graph, conditional routing, priorities, fallback, and End Game.
-- Full Dialogue/Choice Sub-scene authoring, state effects, character staging, visual effects, and persistent audio channels.
-- Independent game player, UIScenes, safe custom UI runtime, save/load, debugger, validation, readable XML export, and portable game packaging.
-- Real-browser offline/PWA verification and successful GitHub Pages deployment verification.
-- Removal of legacy Electron source/dependencies only after migration validation.
+Complete asset manager and portable asset references; narrative schema/engine and conditional routing; full Dialogue/Choice authoring and state effects; characters, persistent audio and visual effects; independent player and UIScenes; save/load; debugger and validation; readable XML export and portable Windows packaging; onboarding, accessibility, and release hardening.
 
 ## Validation evidence
 
-- Browser foundation CI previously passed `npm ci`, `npm run typecheck`, and `npm run build` on commit `9ed71aa600016502df8f8967d6f6a13d22121a8a`.
-- Pages workflow run `47377680856` for commit `2ee5e211a0f357d7f06501994eb5d8c785e41dda` failed at `npm run typecheck`: IndexedDB project record writes assigned optional project metadata fields to required string fields. The deployment job was skipped, so that revision was not published. A type-safe correction is being committed; deployment remains unverified until the next workflow succeeds.
-- Initial M1 implementation commit `708f2eab950bac3704db222970f100addc67f39e` failed `npm run typecheck` with TS1127/TS1434 caused by malformed newline escapes in `App.tsx`.
-- Corrected App source was pushed in `428e99a7e5997785aa97a345feda42ee8a2baa56`. A successful CI run for the corrected revision has not been confirmed.
-- No browser-level test has yet verified multi-project isolation, legacy migration, or project lifecycle actions.
-
-A passing TypeScript/build workflow is necessary but does not replace browser-level acceptance tests.
+- Project-safety implementation commit `eb43a527cf93bdc4dc7b05c15e6322441db3da03` passed CI run `47379755718` (`npm ci`, typecheck, production build).
+- ZIP bundle and last-opened marker implementation passed CI run `47381120653` (`npm ci`, typecheck, production build).
+- ZIP automated tests and Chromium acceptance tests are introduced in this revision; first CI results are pending.
+- No manual browser/device verification has been performed from this session.
 
 ## Next implementation step
 
-Continue M1: implement explicit last-opened-project tracking, safer debounced autosave/recovery behavior, storage/quota error handling, and project-owned asset lifecycle. Then add complete ZIP bundles containing project JSON and every referenced binary asset, with import/export round-trip tests.
+Run and repair the ZIP and Chromium acceptance suites until green. Then add focused IndexedDB migration/recovery tests and offline service-worker verification before marking M1 complete.

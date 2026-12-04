@@ -46,3 +46,8 @@ See [IMPLEMENTATION_STATUS.md](./IMPLEMENTATION_STATUS.md) for a concise status 
 ## Privacy
 
 The browser foundation does not require user accounts or send project contents to a server. Project data and imported assets are stored in the user's browser storage.
+
+
+## Automated acceptance tests
+
+`npm run test:zip` runs the dependency-free ZIP parser/writer tests with Node's built-in test runner. The browser acceptance suite uses Playwright and Chromium; CI installs Playwright ephemerally, then runs `npm run test:browser` against the production preview. It covers project creation/rename, media import, ZIP export/import into a separate browser profile, duplicate/delete media isolation, and last-opened restoration.

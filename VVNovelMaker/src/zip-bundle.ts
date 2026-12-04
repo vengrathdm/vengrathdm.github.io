@@ -75,13 +75,21 @@ export function readStoredZip(bytes: Uint8Array): Map<string, Uint8Array> {
     if (view.getUint32(i, true) === 0x06054b50) { endOffset = i; break; }
   }
   if (endOffset < 0) throw new Error("ZIP end directory was not found");
+  const diskNumber = view.getUint16(endOffset + 4, true);
+  const centralDisk = view.getUint16(endOffset + 6, true);
+  const diskCount = view.getUint16(endOffset + 8, true);
   const count = view.getUint16(endOffset + 10, true);
   const centralSize = view.getUint32(endOffset + 12, true);
   const centralOffset = view.getUint32(endOffset + 16, true);
-  if (count > MAX_ENTRIES || centralOffset + centralSize > endOffset) throw new Error("Invalid ZIP directory bounds");
+  const commentLength = view.getUint16(endOffset + 20, true);
+  if (endOffset + 22 + commentLength !== bytes.length) throw new Error("Invalid ZIP end directory comment length");
+  if (diskNumber !== 0 || centralDisk !== 0 || diskCount !== count) throw new Error("Multi-disk ZIP archives are not supported");
+  if (count === 0xffff || centralSize === 0xffffffff || centralOffset === 0xffffffff) throw new Error("ZIP64 archives are not supported");
+  if (count > MAX_ENTRIES || centralOffset + centralSize !== endOffset) throw new Error("Invalid ZIP directory bounds");
   const result = new Map<string, Uint8Array>();
   let cursor = centralOffset;
   let totalUncompressed = 0;
+  const localRanges: Array<{ start: number; end: number }> = [];
   for (let index = 0; index < count; index++) {
     if (cursor + 46 > bytes.length || view.getUint32(cursor, true) !== 0x02014b50) throw new Error("Invalid ZIP directory entry");
     const flags = view.getUint16(cursor + 8, true);
@@ -94,23 +102,45 @@ export function readStoredZip(bytes: Uint8Array): Map<string, Uint8Array> {
     const commentLength = view.getUint16(cursor + 32, true);
     const localOffset = view.getUint32(cursor + 42, true);
     const entryEnd = cursor + 46 + nameLength + extraLength + commentLength;
-    if (entryEnd > bytes.length || (flags & 1) !== 0 || (flags & 8) !== 0 || method !== 0 || compressedSize !== uncompressedSize) {
+    if (entryEnd > centralOffset + centralSize || (flags & 1) !== 0 || (flags & 8) !== 0 || method !== 0 || compressedSize !== uncompressedSize || compressedSize === 0xffffffff || uncompressedSize === 0xffffffff || localOffset === 0xffffffff) {
       throw new Error("Unsupported or malformed ZIP entry (only unencrypted, uncompressed ZIP bundles are supported)");
     }
-    const name = safeName(DECODER.decode(bytes.subarray(cursor + 46, cursor + 46 + nameLength)));
+    let decodedName: string;
+    try { decodedName = new TextDecoder("utf-8", { fatal: true }).decode(bytes.subarray(cursor + 46, cursor + 46 + nameLength)); }
+    catch { throw new Error("ZIP entry name is not valid UTF-8"); }
+    const name = safeName(decodedName);
     if (result.has(name)) throw new Error(`Duplicate ZIP entry: ${name}`);
-    if (localOffset + 30 > bytes.length || view.getUint32(localOffset, true) !== 0x04034b50) throw new Error("Invalid ZIP local file header");
+    if (localOffset + 30 > centralOffset || view.getUint32(localOffset, true) !== 0x04034b50) throw new Error("Invalid ZIP local file header");
+    const localFlags = view.getUint16(localOffset + 6, true);
+    const localMethod = view.getUint16(localOffset + 8, true);
+    const localCrc = view.getUint32(localOffset + 14, true);
+    const localCompressedSize = view.getUint32(localOffset + 18, true);
+    const localUncompressedSize = view.getUint32(localOffset + 22, true);
     const localNameLength = view.getUint16(localOffset + 26, true);
     const localExtraLength = view.getUint16(localOffset + 28, true);
-    const dataStart = localOffset + 30 + localNameLength + localExtraLength;
+    const localHeaderEnd = localOffset + 30 + localNameLength + localExtraLength;
+    if (localHeaderEnd > centralOffset || localFlags !== flags || localMethod !== method || localCrc !== crc || localCompressedSize !== compressedSize || localUncompressedSize !== uncompressedSize) {
+      throw new Error("ZIP local and central file headers do not match");
+    }
+    let localName: string;
+    try { localName = new TextDecoder("utf-8", { fatal: true }).decode(bytes.subarray(localOffset + 30, localOffset + 30 + localNameLength)); }
+    catch { throw new Error("ZIP local entry name is not valid UTF-8"); }
+    if (localName !== name) throw new Error("ZIP local and central entry names do not match");
+    const dataStart = localHeaderEnd;
     const dataEnd = dataStart + compressedSize;
     if (dataEnd > centralOffset) throw new Error("ZIP entry data overlaps the directory");
+    localRanges.push({ start: localOffset, end: dataEnd });
     totalUncompressed += uncompressedSize;
     if (totalUncompressed > MAX_ARCHIVE_BYTES) throw new Error("Project ZIP expands beyond the 512 MB import limit");
     const data = bytes.slice(dataStart, dataEnd);
     if (crc32(data) !== crc) throw new Error(`ZIP integrity check failed for ${name}`);
     if (!name.endsWith("/")) result.set(name, data);
     cursor = entryEnd;
+  }
+  if (cursor !== centralOffset + centralSize) throw new Error("ZIP central directory entry count or size is inconsistent");
+  localRanges.sort((a, b) => a.start - b.start);
+  for (let index = 1; index < localRanges.length; index++) {
+    if (localRanges[index - 1].end > localRanges[index].start) throw new Error("ZIP local file records overlap");
   }
   return result;
 }
