@@ -336,3 +336,7 @@ After each commit:
 ### 2026-12-04 — ZIP bundle Blob typing and manifest validation correction
 - GitHub Pages workflow run 47380591658 reached TypeScript check and failed on two Blob constructors because TypeScript's Uint8Array buffer type may be SharedArrayBuffer. The follow-up now passes exact ArrayBuffer slices to Blob constructors.
 - Added strict ZIP manifest-to-project asset ID/count matching and explicit rejection of multi-disk archives. Revalidation is pending; no browser-level round-trip test is claimed.
+
+
+### 2026-12-04 — ZIP manifest validation formatting correction
+- CI run 47380791086 passed dependency installation but failed TypeScript parsing at App.tsx line 287 because a literal newline escape was emitted in the manifest validation block. Replaced it with a real source newline. Build validation is pending for this follow-up.

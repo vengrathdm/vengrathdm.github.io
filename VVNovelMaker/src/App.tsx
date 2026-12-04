@@ -284,7 +284,8 @@ export default function App() {
           if (!asset || typeof asset.id !== "string" || typeof asset.filename !== "string" || typeof asset.name !== "string") {
             throw new Error("ZIP asset manifest contains an invalid entry");
           }
-          if (!projectAssetIds.has(asset.id) || idMap.has(asset.id)) throw new Error("ZIP manifest contains an unknown or duplicate asset ID");\n          const data = entries.get(asset.filename);
+          if (!projectAssetIds.has(asset.id) || idMap.has(asset.id)) throw new Error("ZIP manifest contains an unknown or duplicate asset ID");
+          const data = entries.get(asset.filename);
           if (!data) throw new Error(`ZIP is missing media file: ${asset.name}`);
           if (asset.size !== undefined && asset.size !== data.length) throw new Error(`Media size mismatch: ${asset.name}`);
           const newId = makeId();
