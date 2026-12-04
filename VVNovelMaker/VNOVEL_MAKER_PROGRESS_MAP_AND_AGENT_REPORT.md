@@ -312,3 +312,9 @@ After each commit:
 
 ### 2026-12-04 — M1 safety slice recovery import correction
 - GitHub Actions run 47379616587 passed npm ci but failed typecheck because App.tsx imported getRecoveryProject while the storage module exports loadRecoveryProject. Correcting the import name; build validation remains pending.
+
+
+### 2026-12-04 — M1 safety slice build verification
+- Final code revision: `eb43a527cf93bdc4dc7b05c15e6322441db3da03`. GitHub Actions run 47379755718 completed successfully: `npm ci`, `npm run typecheck`, and `npm run build` all passed.
+- Earlier validation runs 47379300398, 47379484542, and 47379616587 failed during iterative source corrections; their causes are documented above. The final revision is the one with passing checks.
+- No real-browser tests were run. Page lifecycle flush is best-effort, checkpoint restoration and quota reporting need manual/browser verification, and duplicate projects still share existing asset IDs. M1 remains in progress because complete ZIP project backup/import and acceptance tests are outstanding.
