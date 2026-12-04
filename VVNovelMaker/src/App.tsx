@@ -30,7 +30,10 @@ export default function App() {
   const [projectPath, setProjectPath] = useState("Local browser project");
   const [storageReady, setStorageReady] = useState(false);
   const [projectLibraryOpen, setProjectLibraryOpen] = useState(false);
-  const [savedProjects, setSavedProjects] = useState<StoredProjectSummary[]>([]);\n  const [storageUsage, setStorageUsage] = useState<{ usage?: number; quota?: number }>({});\n  const projectRef = useRef(project);\n  const saveTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);\n  const storageReadyRef = useRef(false);\n  projectRef.current = project;
+  const [savedProjects, setSavedProjects] = useState<StoredProjectSummary[]>([]);\n  const [storageUsage, setStorageUsage] = useState<{ usage?: number; quota?: number }>({});
+  const projectRef = useRef(project);
+  const saveTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const storageReadyRef = useRef(false);\n  projectRef.current = project;
   const projectInputRef = useRef<HTMLInputElement>(null);
   const assetInputRef = useRef<HTMLInputElement>(null);
 
@@ -39,6 +42,12 @@ export default function App() {
     (async () => {
       const saved = await loadProjectLocally();
       if (!active) return;
+      if (!saved) {
+        const initial = { ...projectRef.current, projectId: projectRef.current.projectId || makeId(), createdAt: projectRef.current.createdAt || new Date().toISOString() };
+        setProject(initial);
+        await saveProjectLocally(initial);
+        await markProjectOpened(initial.projectId!);
+      }
       if (saved && isProject(saved)) {
         const restored = { ...saved, projectId: saved.projectId || makeId(), createdAt: saved.createdAt || new Date().toISOString() };
         setProject(restored);
@@ -185,7 +194,7 @@ export default function App() {
       setProject(replacement);
       setActiveSceneId(replacement.scenes[0].id);
       setActiveSubsceneId(replacement.scenes[0].subscenes[0].id);
-      await saveProjectLocally(replacement);
+      await saveProjectLocally(replacement);\n      await markProjectOpened(replacement.projectId!);
     }
     await refreshProjectLibrary();
     setNotice("Project deleted");
