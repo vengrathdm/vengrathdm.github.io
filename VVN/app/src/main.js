@@ -1,0 +1,120 @@
+import './style.css';
+
+const $ = (s) => document.querySelector(s);
+const uid = () => Math.random().toString(36).slice(2, 10);
+const state = {
+  title: 'My first visual novel', nodes: [], scenes: [], characters: [], assets: [],
+  selectedNode: null, selectedScene: null, previewNode: null, dirty: false
+};
+const fileData = new Map();
+const escapeHtml = (s='') => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(msg) { const el=$('#toast'); el.textContent=msg; el.classList.add('show'); setTimeout(()=>el.classList.remove('show'),2300); }
+function changed(){state.dirty=true;$('#save-status').textContent='Unsaved changes';render();}
+function node(id){return state.nodes.find(n=>n.id===id);}
+function scene(id){return state.scenes.find(n=>n.id===id);}
+function character(id){return state.characters.find(n=>n.id===id);}
+function render(){
+  $('#project-name').textContent=state.title;
+  $('#node-count').textContent=state.nodes.length+' nodes';
+  $('#node-list').innerHTML=state.nodes.map((n,i)=>`<article class="story-node ${state.selectedNode===n.id?'selected':''}" data-node="${n.id}"><div class="node-index">${i+1}</div><div class="node-main"><div class="node-type">${n.type==='choice'?'PLAYER CHOICE':n.type==='end'?'ENDING':'DIALOGUE'}</div><strong>${escapeHtml(n.speaker||'Narrator')}</strong><p>${escapeHtml(n.text||'Write your dialogue…')}</p>${n.type==='choice'?'<small>'+n.options.length+' options</small>':''}</div><span class="node-arrow">›</span></article>`).join('') || '<div class="empty-state">Your story is empty. Add a dialogue node to begin.</div>';
+  document.querySelectorAll('[data-node]').forEach(el=>el.addEventListener('click',()=>{state.selectedNode=el.dataset.node;render();}));
+  renderNodeEditor(); renderScenes(); renderCharacters(); renderAssets();
+}
+function renderNodeEditor(){
+ const n=node(state.selectedNode), box=$('#node-editor');
+ if(!n){box.className='editor-empty';box.textContent='Select a story node to edit its dialogue and connections.';return;}
+ box.className='node-form';
+ const destinations=state.nodes.filter(x=>x.id!==n.id);
+ const options=destinations.map(x=>`<option value="${x.id}">${escapeHtml(x.text.slice(0,35)||x.type)}</option>`).join('');
+ box.innerHTML=`
+ <label>Node type<select id="edit-type"><option value="dialogue" ${n.type==='dialogue'?'selected':''}>Dialogue</option><option value="choice" ${n.type==='choice'?'selected':''}>Player choice</option><option value="end" ${n.type==='end'?'selected':''}>Ending</option></select></label>
+ <label>Speaker<input id="edit-speaker" value="${escapeHtml(n.speaker)}" placeholder="Narrator or character name"></label>
+ <label>Dialogue text<textarea id="edit-text" rows="5" placeholder="Write what happens…">${escapeHtml(n.text)}</textarea></label>
+ ${n.type==='dialogue'?'<label>Next node<select id="edit-next"><option value="">No connection</option>'+options+'</select></label>':''}
+ ${n.type==='choice'?'<div class="option-editor"><strong>Player choices</strong>'+n.options.map((o,i)=>`<div class="choice-row"><input data-choice-text="${i}" value="${escapeHtml(o.text)}" aria-label="Choice text"><select data-choice-target="${i}"><option value="">Choose destination</option>${options}</select><button class="icon-button" data-remove-choice="${i}" title="Remove choice">×</button></div>`).join('')+'<button id="add-choice" class="btn subtle full">＋ Add choice</button></div>':''}
+ <div class="form-actions"><button class="btn danger" id="delete-node">Delete node</button></div>`;
+ $('#edit-type').value=n.type;
+ if($('#edit-next'))$('#edit-next').value=n.next||'';
+ n.options.forEach((o,i)=>{const s=$('[data-choice-target="'+i+'"]');if(s)s.value=o.target||'';});
+ $('#edit-type').onchange=e=>{n.type=e.target.value;if(n.type==='choice'&&!n.options.length)n.options=[{text:'Option 1',target:''},{text:'Option 2',target:''}];changed();};
+ $('#edit-speaker').oninput=e=>{n.speaker=e.target.value;state.dirty=true;$('#save-status').textContent='Unsaved changes';};
+ $('#edit-text').oninput=e=>{n.text=e.target.value;state.dirty=true;$('#save-status').textContent='Unsaved changes';};
+ if($('#edit-next'))$('#edit-next').onchange=e=>{n.next=e.target.value;changed();};
+ n.options.forEach((o,i)=>{const t=$('[data-choice-text="'+i+'"]'),s=$('[data-choice-target="'+i+'"]');t.oninput=e=>{o.text=e.target.value;state.dirty=true;};s.onchange=e=>{o.target=e.target.value;changed();};});
+ document.querySelectorAll('[data-remove-choice]').forEach(b=>b.onclick=()=>{n.options.splice(+b.dataset.removeChoice,1);changed();});
+ if($('#add-choice'))$('#add-choice').onclick=()=>{n.options.push({text:'New choice',target:''});changed();};
+ $('#delete-node').onclick=()=>{if(!confirm('Delete this node? Connections to it will be cleared.'))return;state.nodes=state.nodes.filter(x=>x.id!==n.id);state.nodes.forEach(x=>{if(x.next===n.id)x.next='';x.options?.forEach(o=>{if(o.target===n.id)o.target='';});});state.selectedNode=null;changed();};
+}
+function renderScenes(){
+ $('#scene-list').innerHTML=state.scenes.map(s=>`<button class="simple-row ${state.selectedScene===s.id?'selected':''}" data-scene="${s.id}"><span>▧</span><span>${escapeHtml(s.name)}</span><small>›</small></button>`).join('')||'<div class="empty-state">No scenes yet. Add your first scene.</div>';
+ document.querySelectorAll('[data-scene]').forEach(b=>b.onclick=()=>{state.selectedScene=b.dataset.scene;renderScenes();});
+ const s=scene(state.selectedScene),box=$('#scene-editor');
+ if(!s){box.innerHTML='<div class="editor-empty">Select a scene to edit it.</div>';return;}
+ const bg=s.background?fileData.get(s.background):null;
+ box.innerHTML=`<label>Scene name<input id="scene-name" value="${escapeHtml(s.name)}"></label><label>Background image<select id="scene-background"><option value="">No background</option>${state.assets.filter(a=>a.kind==='image').map(a=>`<option value="${a.id}">${escapeHtml(a.name)}</option>`).join('')}</select></label><div class="scene-canvas" ${bg?`style="background-image:url('${bg}')"`:''}><span>${bg?'':'Choose a background image'}</span></div><label>Scene music<select id="scene-music"><option value="">No music</option>${state.assets.filter(a=>a.kind==='audio').map(a=>`<option value="${a.id}">${escapeHtml(a.name)}</option>`).join('')}</select></label><button id="delete-scene" class="btn danger">Delete scene</button>`;
+ $('#scene-background').value=s.background||'';$('#scene-music').value=s.music||'';
+ $('#scene-name').oninput=e=>{s.name=e.target.value;state.dirty=true;$('#save-status').textContent='Unsaved changes';};
+ $('#scene-background').onchange=e=>{s.background=e.target.value;changed();};
+ $('#scene-music').onchange=e=>{s.music=e.target.value;changed();};
+ $('#delete-scene').onclick=()=>{if(!confirm('Delete this scene?'))return;state.scenes=state.scenes.filter(x=>x.id!==s.id);state.selectedScene=null;changed();};
+}
+function renderCharacters(){
+ $('#character-list').innerHTML=state.characters.map(c=>`<article class="character-card"><div class="avatar">${c.image&&fileData.get(c.image)?`<img src="${fileData.get(c.image)}">`:'♙'}</div><label>Character name<input data-char-name="${c.id}" value="${escapeHtml(c.name)}"></label><label>Sprite / expression<select data-char-image="${c.id}"><option value="">No sprite</option>${state.assets.filter(a=>a.kind==='image').map(a=>`<option value="${a.id}">${escapeHtml(a.name)}</option>`).join('')}</select></label><button class="btn danger" data-char-delete="${c.id}">Remove character</button></article>`).join('')||'<div class="empty-state">No characters yet. Add a character to build your cast.</div>';
+ state.characters.forEach(c=>{const s=$('[data-char-image="'+c.id+'"]');if(s){s.value=c.image||'';s.onchange=e=>{c.image=e.target.value;changed();};}const n=$('[data-char-name="'+c.id+'"]');n.oninput=e=>{c.name=e.target.value;state.dirty=true;};});
+ document.querySelectorAll('[data-char-delete]').forEach(b=>b.onclick=()=>{state.characters=state.characters.filter(c=>c.id!==b.dataset.charDelete);changed();});
+}
+function renderAssets(){
+ $('#asset-list').innerHTML=state.assets.map(a=>`<div class="asset-item"><span class="asset-icon">${a.kind==='image'?'▧':'♫'}</span><div><strong>${escapeHtml(a.name)}</strong><small>${a.kind.toUpperCase()}</small></div><button class="icon-button" data-asset-delete="${a.id}">×</button></div>`).join('')||'<div class="empty-state">No imported assets. Use Import files to add images or audio.</div>';
+ document.querySelectorAll('[data-asset-delete]').forEach(b=>b.onclick=()=>{const id=b.dataset.assetDelete;state.assets=state.assets.filter(a=>a.id!==id);fileData.delete(id);state.scenes.forEach(s=>{if(s.background===id)s.background='';if(s.music===id)s.music='';});state.characters.forEach(c=>{if(c.image===id)c.image='';});changed();});
+}
+function addNode(type='dialogue',text='New dialogue'){
+ const n={id:uid(),type,speaker:'Narrator',text,next:'',options:type==='choice'?[{text:'Choice A',target:''},{text:'Choice B',target:''}]:[]};
+ state.nodes.push(n);state.selectedNode=n.id;changed();
+}
+function addExample(){
+ state.nodes=[
+ {id:'start',type:'dialogue',speaker:'Narrator',text:'The rain has finally stopped. You arrive at an old railway station.',next:'meet',options:[]},
+ {id:'meet',type:'dialogue',speaker:'Mira',text:'I was wondering when you would get here.',next:'choice',options:[]},
+ {id:'choice',type:'choice',speaker:'Mira',text:'What do you say?',next:'',options:[{text:'I missed you.',target:'warm'},{text:'Sorry I am late.',target:'cool'}]},
+ {id:'warm',type:'dialogue',speaker:'Mira',text:'She smiles. I missed you too.',next:'end1',options:[]},
+ {id:'cool',type:'dialogue',speaker:'Mira',text:'She looks away. It is fine.',next:'end2',options:[]},
+ {id:'end1',type:'end',speaker:'Narrator',text:'Some stories begin again. — The End',next:'',options:[]},
+ {id:'end2',type:'end',speaker:'Narrator',text:'The train leaves in silence. — The End',next:'',options:[]}
+ ];
+ state.title='The Last Train';state.selectedNode='start';changed();toast('Example story loaded');
+}
+function save(){
+ const payload={format:'vvn-project',version:1,title:state.title,nodes:state.nodes,scenes:state.scenes,characters:state.characters,assets:state.assets.map(({id,name,kind,type,size})=>({id,name,kind,type,size}))};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=(state.title.toLowerCase().replace(/[^a-z0-9]+/g,'-')||'visual-novel')+'.vvn.json';a.click();URL.revokeObjectURL(url);
+ state.dirty=false;$('#save-status').textContent='Saved (downloaded)';toast('Project file downloaded');
+}
+function validate(){
+ const errors=[];
+ if(!state.nodes.length)errors.push('Add at least one story node.');
+ if(state.nodes.length&&!state.nodes.some(n=>n.type==='end'))errors.push('Add an ending node.');
+ const ids=new Set(state.nodes.map(n=>n.id));
+ state.nodes.forEach(n=>{if(n.type==='dialogue'&&n.next&&!ids.has(n.next))errors.push('A dialogue node points to a missing node.');if(n.type==='choice'){if(n.options.length<2)errors.push('A choice needs at least two options.');n.options.forEach(o=>{if(!o.target||!ids.has(o.target))errors.push('A choice option has no valid destination.');});}});
+ const start=state.nodes[0];if(start){const seen=new Set(),walk=id=>{if(!id||seen.has(id))return;seen.add(id);const n=node(id);if(!n)return;if(n.type==='choice')n.options.forEach(o=>walk(o.target));else walk(n.next);};walk(start.id);if(!state.nodes.some(n=>n.type==='end'&&seen.has(n.id)))errors.push('No ending is reachable from the first node.');}
+ $('#validation-result').innerHTML=errors.length?'<strong>Needs attention</strong><ul>'+[...new Set(errors)].map(e=>'<li>'+escapeHtml(e)+'</li>').join('')+'</ul>':'<strong class="good">Basic story checks passed.</strong>';
+}
+function showNode(id){
+ const n=node(id);if(!n)return;
+ if(n.type==='end'){$('#game-screen').innerHTML=`<div class="game-dialogue"><div class="game-speaker">THE END</div><p>${escapeHtml(n.text)}</p><button class="choice-button" id="again">Play again</button></div>`;$('#again').onclick=()=>startPreview();$('#preview-position').textContent='Ending';return;}
+ let body='';
+ if(n.type==='choice')body=n.options.map(o=>`<button class="choice-button" data-preview-target="${o.target}">${escapeHtml(o.text)}</button>`).join('');
+ else body='<button class="continue-button" id="continue-preview">Continue →</button>';
+ $('#game-screen').innerHTML=`<div class="game-dialogue"><div class="game-speaker">${escapeHtml(n.speaker||'Narrator')}</div><p>${escapeHtml(n.text)}</p><div class="game-choices">${body}</div></div>`;
+ if(n.type==='choice')document.querySelectorAll('[data-preview-target]').forEach(b=>b.onclick=()=>showNode(b.dataset.previewTarget));
+ else $('#continue-preview').onclick=()=>n.next?showNode(n.next):($('#preview-position').textContent='No next node connected');
+ $('#preview-position').textContent='Playing · '+n.type;
+}
+function startPreview(){if(!state.nodes.length){toast('Add a story node first');return;}showNode(state.nodes[0].id);}
+document.querySelectorAll('.nav-item').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav-item,.view').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('#view-'+b.dataset.view).classList.add('active');if(b.dataset.view==='preview')$('#preview-position').textContent='Ready to play';});
+$('#add-node').onclick=()=>addNode();$('#add-scene').onclick=()=>{const s={id:uid(),name:'New scene',background:'',music:''};state.scenes.push(s);state.selectedScene=s.id;changed();};
+$('#add-character').onclick=()=>{state.characters.push({id:uid(),name:'New character',image:''});changed();};
+$('#new-project').onclick=()=>{if(state.dirty&&!confirm('Discard unsaved changes and start a new project?'))return;Object.assign(state,{title:'Untitled project',nodes:[],scenes:[],characters:[],assets:[],selectedNode:null,selectedScene:null,dirty:false});fileData.clear();$('#save-status').textContent='Not saved';render();};
+$('#save-project').onclick=save;$('#load-example').onclick=addExample;$('#start-preview').onclick=startPreview;$('#restart-preview').onclick=startPreview;$('#validate-project').onclick=validate;
+$('#asset-import').onchange=async e=>{for(const f of e.target.files){const id=uid(),kind=f.type.startsWith('image/')?'image':f.type.startsWith('audio/')?'audio':null;if(!kind)continue;const data=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(f);});fileData.set(id,data);state.assets.push({id,name:f.name,kind,type:f.type,size:f.size});}changed();e.target.value='';};
+window.addEventListener('beforeunload',e=>{if(state.dirty){e.preventDefault();e.returnValue='';}});
+render();
