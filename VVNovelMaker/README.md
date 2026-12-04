@@ -33,7 +33,7 @@ The current foundation stores multiple projects in IndexedDB and provides a Proj
 
 ## Offline behavior
 
-A service worker caches the application shell and same-origin application resources. Load the app successfully online once before offline use. Browser storage and offline availability depend on browser policy and available disk space. Deploy over HTTPS (localhost is treated as a secure development context). Real-browser offline behavior and Pages deployment still require verification.
+A service worker caches the application shell and same-origin application resources. Load the app successfully online once before offline use. Browser storage and offline availability depend on browser policy and available disk space. Deploy over HTTPS (localhost is treated as a secure development context). A headless Chromium acceptance test now verifies a service-worker-controlled offline reload after network access is disabled. Cross-browser/device behavior and offline cache upgrades on the deployed Pages site still require verification.
 
 ## Current development scope
 

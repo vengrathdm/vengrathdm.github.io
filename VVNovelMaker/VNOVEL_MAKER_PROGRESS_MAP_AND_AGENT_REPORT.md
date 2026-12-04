@@ -15,7 +15,7 @@
 **Product direction:** Browser-first, installable PWA; offline-capable after first successful online load; designed for nontechnical visual-novel authors.  
 **Current baseline:** Browser Foundation 0.2  
 **Browser foundation baseline commit:** `b331690a89a6e6953d5dad2a88fbdb2dffd96764` (merge of PR #177).
-**Latest M1 implementation commit:** `56a3910f5c8c7f016d95062a97102c87c3c8d858` (ZIP bundle and last-opened marker implementation; build run 47381120653 passed). Automated ZIP and Chromium acceptance tests are being added in this revision.
+**Latest M1 implementation commit:** `e2cb42cb962c7c50bd5daebcf0082c1011f0d79c` (ZIP hardening, recovery, and project portability acceptance suite; CI run 47385201290 passed).  
 **Current report status:** Roadmap and agent handoff established. The product is not feature-complete.
 
 ---
@@ -408,3 +408,10 @@ After each commit:
 ### 2026-12-04 — Stable name-keyed Project Library row selectors
 - CI run 47384754410 passed dependency installation, typecheck, production build, all 8 ZIP unit tests, Chromium installation, recovery and ZIP import checks, and reached source deletion. It failed because a row locator created from `.nth(index)` changed identity after Project Library sorting when the duplicate was inserted; the delete action targeted the wrong row.
 - Replaced positional row locators with exact project-name selectors and explicit uniqueness assertions. The next run will verify deletion of the original project, survival of the duplicate's independent Blob, last-opened restoration, and offline service-worker reload.
+
+
+### 2026-12-04 — M1 automated acceptance suite passed
+- Final tested application/test revision: `e2cb42cb962c7c50bd5daebcf0082c1011f0d79c`. GitHub Actions run 47385201290 passed all steps: `npm ci`, `npm run typecheck`, `npm run build`, `npm run test:zip` (8/8), Chromium installation, and `npm run test:browser`.
+- The headless Chromium browser test passed project create/rename, image media import, ZIP export, import into a separate browser profile, binary Blob persistence in IndexedDB, recovery checkpoint restore after a later edit, clearing the consumed recovery checkpoint (no repeated prompt), project duplication, deletion of the source project, survival of the duplicate's independent media, last-opened project restoration, and a service-worker-controlled offline reload with the network disabled.
+- GitHub Pages build/deployment run 47385199764 succeeded, and VNovel Maker Pages deployment run 47385201419 succeeded for the same tested commit.
+- M1 is not marked complete: legacy IndexedDB migration, quota exhaustion/write-failure behavior, storage eviction, and cross-browser/physical-device compatibility still need focused verification. The current ZIP format remains uncompressed classic ZIP with a 512 MB import limit.
