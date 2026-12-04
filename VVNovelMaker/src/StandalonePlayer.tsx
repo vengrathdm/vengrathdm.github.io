@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ChevronRight, RotateCcw, Save, X } from "lucide-react";
 import { getAssetBlob, loadProjectById, loadRuntimeSnapshotLocally, listRuntimeSaveSlots, saveRuntimeSnapshotLocally, type RuntimeSaveSlotSummary } from "./browser-storage";
 import { advanceRuntime, selectRuntimeChoice, startRuntime, type RuntimeStep } from "./runtime-engine";
@@ -9,6 +9,83 @@ import type { Subscene, VNovelProject } from "./types";
 
 type Media = { background: string; cg: string; sprites: Array<{ id: string; name: string; url: string; position: "left" | "center" | "right"; layer: number; expression: string }>; overlays: string[] };
 const emptyMedia: Media = { background: "", cg: "", sprites: [], overlays: [] };
+
+
+/** Player-owned audio channels; looping channels persist across Sub-scenes while one-shots are entry-triggered. */
+function StandaloneAudio({ projectId, subscene, playing, onError }: {
+  projectId?: string;
+  subscene?: Subscene;
+  playing: boolean;
+  onError: (message: string) => void;
+}) {
+  const channels = useRef<{ music?: HTMLAudioElement; ambience?: HTMLAudioElement; oneShots: HTMLAudioElement[] }>({ oneShots: [] });
+  const urls = useRef(new Map<string, string>());
+  useEffect(() => {
+    let cancelled = false;
+    const getUrl = async (assetId?: string) => {
+      if (!assetId || !projectId) return "";
+      const cached = urls.current.get(assetId);
+      if (cached) return cached;
+      const blob = await getAssetBlob(assetId, projectId);
+      if (!blob) throw new Error(`Audio asset "${assetId}" is missing`);
+      const url = URL.createObjectURL(blob);
+      urls.current.set(assetId, url);
+      return url;
+    };
+    const stop = (channel: "music" | "ambience") => {
+      const audio = channels.current[channel];
+      if (audio) { audio.pause(); audio.currentTime = 0; channels.current[channel] = undefined; }
+    };
+    const replace = async (channel: "music" | "ambience", assetId?: string) => {
+      if (!assetId) { stop(channel); return; }
+      const url = await getUrl(assetId);
+      if (cancelled) return;
+      stop(channel);
+      const audio = new Audio(url);
+      audio.loop = true;
+      audio.volume = 0.65;
+      channels.current[channel] = audio;
+      await audio.play();
+    };
+    const oneShot = async (assetId?: string) => {
+      if (!assetId) return;
+      const url = await getUrl(assetId);
+      if (cancelled) return;
+      const audio = new Audio(url);
+      channels.current.oneShots.push(audio);
+      audio.addEventListener("ended", () => {
+        channels.current.oneShots = channels.current.oneShots.filter(item => item !== audio);
+      }, { once: true });
+      await audio.play();
+    };
+    if (!playing || !subscene) {
+      stop("music"); stop("ambience");
+      channels.current.oneShots.forEach(audio => audio.pause());
+      channels.current.oneShots = [];
+      return () => { cancelled = true; };
+    }
+    void (async () => {
+      try {
+        if (subscene.musicMode === "stop") stop("music");
+        else if (subscene.musicMode === "replace") await replace("music", subscene.musicAssetId);
+        if (subscene.ambienceMode === "stop") stop("ambience");
+        else if (subscene.ambienceMode === "replace") await replace("ambience", subscene.ambienceAssetId);
+        await Promise.all([oneShot(subscene.sfxAssetId), oneShot(subscene.voiceoverAssetId)]);
+      } catch (reason) {
+        if (!cancelled) onError(`Audio playback: ${reason instanceof Error ? reason.message : "playback unavailable"}`);
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [playing, projectId, subscene?.id]);
+
+  useEffect(() => () => {
+    const current = channels.current;
+    [current.music, current.ambience, ...current.oneShots].forEach(audio => audio?.pause());
+    urls.current.forEach(url => URL.revokeObjectURL(url));
+    urls.current.clear();
+  }, []);
+  return null;
+}
 
 export default function StandalonePlayer({ projectId }: { projectId: string }) {
   const [project, setProject] = useState<VNovelProject | null>(null);
@@ -82,6 +159,8 @@ export default function StandalonePlayer({ projectId }: { projectId: string }) {
           const fallback = subscene.characterAssetId && stages.length === 0 ? await loadImage(subscene.characterAssetId) : "";
           return { id: `${stage.characterId}-${index}`, name: character?.name ?? "Character", url: url || fallback, position: stage.position ?? (stages.length === 1 ? "center" : index === 0 ? "left" : "right"), layer: stage.layer ?? index, expression };
         }));
+        const legacySprite = stages.length === 0 ? await loadImage(subscene.characterAssetId) : "";
+        if (legacySprite) sprites.push({ id: "legacy-stage", name: "Character", url: legacySprite, position: "center", layer: 0, expression: "neutral" });
         const overlays = await Promise.all((subscene.overlayAssetIds ?? []).map(loadImage));
         if (!cancelled) setMedia({ background, cg, sprites: sprites.filter(item => item.url), overlays: overlays.filter(Boolean) });
       } catch (reason) {
@@ -148,6 +227,7 @@ export default function StandalonePlayer({ projectId }: { projectId: string }) {
   if (!project) return null;
   return <main className="standalone-player">
     <header className="standalone-header"><div><span className="eyebrow">STANDALONE PLAYER</span><h1>{project.name}</h1></div><div className="standalone-actions"><label className="standalone-slot"><span>Save slot</span><select aria-label="Player save slot" value={slotId} onChange={event => setSlotId(event.target.value)}>{[1,2,3].map(slot => <option key={slot} value={`slot-${slot}`}>Slot {slot}{slots.some(item => item.slotId === `slot-${slot}`) ? " · saved" : ""}</option>)}</select></label><button onClick={() => void saveSlot()} disabled={!scene || Boolean(terminal)}><Save size={14}/> Save</button><button onClick={() => void loadSlot()}><RotateCcw size={14}/> Load</button><a href={window.location.pathname} aria-label="Return to editor"><ArrowLeft size={15}/> Editor</a></div></header>
+    <StandaloneAudio projectId={project.projectId} subscene={subscene} playing={!terminal} onError={setNotice}/>
     {error && <p className="standalone-error" role="alert">{error}<button onClick={() => setError("")} aria-label="Dismiss error"><X size={14}/></button></p>}
     {terminal ? <section className="standalone-message"><span className="eyebrow">STORY FINISHED</span><h2>{terminal}</h2><p>{notice}</p><button className="standalone-primary" onClick={restart}><RotateCcw size={15}/> Restart story</button></section> : <section className="standalone-game" aria-label="Visual novel player">
       <div className={`standalone-stage transition-${subscene?.transition ?? "cut"}`} style={backgroundStyle}>

@@ -120,3 +120,7 @@
 .standalone-error{width:min(1120px,100%);margin:0 auto;padding:10px 12px;border:1px solid #75494d;border-radius:7px;background:#382326;color:#f2b5b5;font-size:11px;display:flex;justify-content:space-between}
 .standalone-error button{border:0;background:transparent;color:inherit;cursor:pointer}
 @media(max-width:720px){.standalone-header{align-items:flex-start;flex-direction:column}.standalone-actions{width:100%}.standalone-stage{min-height:380px;height:65vh}.standalone-dialogue{width:calc(100% - 20px);margin:0 10px 10px;padding:14px}.standalone-footer{gap:10px}.standalone-state{gap:8px 12px}}
+
+.standalone-stage.transition-fade .preview-sprite-image,.standalone-stage.transition-fade .preview-cg-image,.standalone-stage.transition-fade .preview-overlay-image{animation:vn-preview-fade .45s ease both}
+.standalone-stage.transition-dissolve .preview-sprite-image,.standalone-stage.transition-dissolve .preview-cg-image,.standalone-stage.transition-dissolve .preview-overlay-image{animation:vn-preview-dissolve .65s ease both}
+.standalone-stage.transition-slide .preview-sprite-image,.standalone-stage.transition-slide .preview-cg-image,.standalone-stage.transition-slide .preview-overlay-image{animation:vn-preview-slide .4s ease both}

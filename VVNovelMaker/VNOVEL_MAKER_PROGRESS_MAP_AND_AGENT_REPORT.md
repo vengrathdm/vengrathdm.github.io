@@ -704,3 +704,10 @@ The first Pages smoke run for the character-expression commit exposed an unrelat
 - Chromium acceptance opened the player from the editor in a separate tab, verified the project title and player surface, asserted the editor toolbar was not mounted, and saved Slot 1 through the player interface.
 - GitHub Pages build/deployment run `47427449167` and site publish run `47427450063` succeeded for the same commit.
 - M8 remains PARTIAL. The player still resolves project data and media from the same origin/browser profile. Portable exported-game packaging, standalone audio, UI scenes, menus/settings/credits, and broader player progression/accessibility acceptance remain open.
+
+
+### 2026-12-04 — Standalone player audio runtime
+- Added independent player music and ambience channels with looping playback and Keep/Replace/Stop entry semantics. SFX and voiceover trigger once when a Sub-scene is entered.
+- Audio Blobs are resolved from the active project's IndexedDB media store; object URLs are cached for the player session and revoked during teardown. Playback errors are surfaced in the player status message rather than silently discarded.
+- Added visual entrance animations to the independent player's Fade, Dissolve, and Slide stage layers. Restored rendering for legacy Sub-scenes that use the single `characterAssetId` without explicit character-stage records.
+- Audio fades, authoring volume controls, autoplay/device verification, portable media delivery, and UIScene authoring remain open. Validation is pending.
