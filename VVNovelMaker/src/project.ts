@@ -14,7 +14,11 @@ export function createStarterProject(name = "Untitled Visual Novel"): VNovelProj
     options: []
   };
   const scene: GameScene = { id: sceneId, name: "Opening Scene", subscenes: [firstSubscene] };
+  const now = new Date().toISOString();
   return {
+    projectId: makeId(),
+    createdAt: now,
+    updatedAt: now,
     schemaVersion: 1,
     name,
     scenes: [scene],

@@ -58,6 +58,10 @@ export interface SceneConnection {
 }
 
 export interface VNovelProject {
+  /** Stable local library identity; absent in legacy 0.2 JSON files. */
+  projectId?: string;
+  createdAt?: string;
+  updatedAt?: string;
   schemaVersion: 1;
   name: string;
   scenes: GameScene[];

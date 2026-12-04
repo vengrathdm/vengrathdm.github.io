@@ -85,7 +85,7 @@ Statuses: **DONE** = implemented and supported by evidence; **PARTIAL** = founda
 | ID | Milestone | Status | Exit criteria |
 |---|---|---|---|
 | M0 | Browser foundation / PWA baseline | PARTIAL | Browser app builds; PWA/offline deployment and real browser behavior verified |
-| M1 | Project library, persistence, recovery, backups | NEXT | Multiple projects, safe autosave/recovery, complete ZIP import/export including media |
+| M1 | Project library, persistence, recovery, backups | PARTIAL | Multiple projects, safe autosave/recovery, complete ZIP import/export including media |
 | M2 | Asset management and portability | PLANNED | Stable asset IDs, project-local media, previews, validation, portable references |
 | M3 | Shared schema and narrative/state engine | PLANNED | Deterministic independent engine; dialogue, choices, variables, flags, dispositions, state effects |
 | M4 | Storyboard graph and conditional routing | PLANNED | Editable edges, conditions, priorities, fallback, End Game, diagnostics |
@@ -126,7 +126,7 @@ Retain the browser-first Vite app, manifest, service worker, IndexedDB foundatio
 
 **Exit:** A production build is deployed under the intended subpath, installability is verified where supported, and offline behavior is tested rather than assumed.
 
-### M1 — Project library, persistence, recovery, and complete backups (NEXT)
+### M1 — Project library, persistence, recovery, and complete backups (PARTIAL)
 
 Create a project library supporting New, Open, Rename, Duplicate, Delete, Recent Projects, and project metadata. Use stable project IDs and schema versions. Add robust IndexedDB transaction handling, autosave debounce/flush, explicit save state, storage quota warnings, backup reminders, and crash/reload recovery. Prevent partial writes from destroying the last known-good project.
 
@@ -202,7 +202,7 @@ Provide onboarding, project templates, contextual help, keyboard shortcuts, acce
 
 ## 6. Immediate next implementation sequence
 
-Start M1 in small, independently verifiable slices:
+M1 is underway. The first implementation slice now provides multiple local project records, legacy active-project migration, and a visible project library. Continue with autosave/recovery hardening and asset-aware ZIP bundles. Remaining sequence:
 
 1. Inspect current `VVNovelMaker/src/types.ts`, `project.ts`, `App.tsx`, `browser-storage.ts`, and package scripts before changing them. Preserve current project compatibility.
 2. Define stable project metadata and schema version migration for existing schemaVersion 1 projects.
@@ -246,7 +246,7 @@ After each commit:
 - State what is implemented and what remains.
 - Never claim deployment or runtime validation unless the relevant workflow/browser/device test confirms it.
 
-## 8. Current work log
+## 8. Current work log\n\n### 2026-12-04 — M1 first slice: local project library\n- Added stable optional project identity and creation/update timestamps while retaining schemaVersion 1 compatibility for existing projects.\n- Expanded IndexedDB project storage from a single active-project record to multiple project records using the existing object store; the legacy active-project record is migrated on first library access.\n- Added project library listing, opening, renaming, duplication, and deletion, plus creating and saving distinct projects.\n- Updated app status and this report in the same commit.\n- Validation for this commit: pending GitHub Actions run; no browser automation or manual browser test was available during implementation.\n- Known limitation: imported asset Blobs remain in a separate global asset store; project-specific asset ownership/cleanup and ZIP import/export are not implemented. JSON backups still omit binary assets.\n
 
 ### 2026-12-04 — Browser Foundation 0.2 merged
 - PR #177 merged into `main` as `b331690a89a6e6953d5dad2a88fbdb2dffd96764`.

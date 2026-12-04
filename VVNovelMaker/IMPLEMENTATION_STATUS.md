@@ -2,7 +2,7 @@
 
 This file is a concise implementation snapshot. The mandatory cross-agent roadmap, architecture rules, acceptance criteria, work log, and commit protocol live in [VNOVEL_MAKER_PROGRESS_MAP_AND_AGENT_REPORT.md](./VNOVEL_MAKER_PROGRESS_MAP_AND_AGENT_REPORT.md). Every contributor must read that report first and update it in the same commit as any VNovel Maker change.
 
-## Implemented browser foundation
+## Implemented browser foundation\n- Multi-project IndexedDB records with stable local project IDs and created/updated timestamps.\n- Legacy single active-project record migration into the project library.\n- Project Library UI: create, list, open, rename, duplicate, and delete locally saved projects.\n- Imported legacy JSON projects receive a local project identity and are saved as separate library entries.
 - Browser-first Vite development and production scripts; Electron is not launched by the default scripts.
 - PWA manifest, SVG application icon, service worker registration, application-shell caching, and same-origin resource caching.
 - IndexedDB storage for one active project and imported binary asset Blobs.
@@ -30,5 +30,5 @@ This file is a concise implementation snapshot. The mandatory cross-agent roadma
 ## Next milestone
 M1 — Project library, persistence, recovery, and complete asset-aware ZIP import/export. Follow the acceptance criteria and direct-to-main commit protocol in the progress/agent report.
 
-## Validation caveat
+## Latest implementation validation\n- Project library slice: GitHub Actions validation pending. No browser-level test has been performed for multi-project isolation, migration, or project lifecycle actions.\n\n## Validation caveat
 A successful GitHub Actions build is evidence of dependency installation, type checking, and bundling only. It does not prove end-to-end runtime behavior, offline operation, GitHub Pages deployment, or feature completeness.
