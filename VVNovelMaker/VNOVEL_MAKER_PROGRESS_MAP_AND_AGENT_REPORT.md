@@ -559,3 +559,10 @@ The first Pages smoke run for the character-expression commit exposed an unrelat
 - Audio media Blobs are resolved from the active project's IndexedDB store, object URLs are cached for the preview session, and channels/one-shots are paused and URLs revoked when the preview closes.
 - This is an authoring/runtime-preview slice only. The standalone player, audio fades, authoring volume controls, persistent audio save-state, and manual cross-browser/device playback verification remain outstanding.
 - GitHub Actions validation for this commit is pending. Do not mark the audio milestone complete until the browser workflow passes and playback is manually checked under real browser autoplay policies.
+
+
+### 2026-12-04 — Runtime visual composition follow-up
+- Replaced the runtime preview's decorative placeholder with the actual active Sub-scene composition: background, all staged character sprites, CG illustration, and ordered overlay layers.
+- Advancing to the next Sub-scene now updates the active Sub-scene ID as well as the playback index, ensuring visual asset resolution and the audio preview follow the same runtime step.
+- Applied the selected Fade, Dissolve, or Slide entrance animation to the runtime visual stage. Dialogue remains above the visual layers.
+- Extended Chromium acceptance to assert the two staged sprites, CG, overlay, and selected transition inside the runtime player. CI is pending; do not mark this slice validated until the workflow passes.

@@ -79,3 +79,13 @@
 .player-runtime-state span{white-space:nowrap}
 
 .character-expression-library{padding:10px 18px 4px;border-top:1px solid #2a303d}.character-expression-row{display:grid;grid-template-columns:1fr 1.4fr 27px;gap:8px;align-items:end;margin:8px 0}.character-expression-row .field{margin:0}.character-expression-row .field span{font-size:9px}@media(max-width:900px){.character-expression-row{grid-template-columns:1fr 1fr 27px}}
+
+/* Runtime player composition mirrors the editor stage while keeping dialogue above visual layers. */
+.player-art{background-position:center;background-size:cover;background-repeat:no-repeat}
+.player-art .preview-sprite-image{z-index:1;bottom:0;height:100%;max-width:48%;object-fit:contain}
+.player-art .preview-cg-image{z-index:2;inset:0;width:100%;height:100%;object-fit:contain}
+.player-art .preview-overlay-image{z-index:3;inset:0;width:100%;height:100%;object-fit:cover}
+.player-dialogue{z-index:5;position:relative}
+.player-stage.transition-fade .player-art{animation:vn-preview-fade .45s ease both}
+.player-stage.transition-dissolve .player-art{animation:vn-preview-dissolve .65s ease both}
+.player-stage.transition-slide .player-art{animation:vn-preview-slide .4s ease both}

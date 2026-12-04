@@ -109,6 +109,10 @@ try {
   await entryEffect.locator('[aria-label="Effect value"]').fill("3");
   await page.getByRole("button", { name: "Preview", exact: true }).click();
   await page.locator(".player-runtime-state").getByText("trust: 3", { exact: true }).waitFor();
+  assert.equal(await page.locator(".player-stage .preview-sprite-image").count(), 2, "runtime preview should render both staged character sprites");
+  await page.locator(".player-stage .preview-cg-image").waitFor();
+  await page.locator(".player-stage .preview-overlay-image").waitFor();
+  assert.ok((await page.locator(".player-stage").getAttribute("class")).includes("transition-fade"), "runtime preview should apply the selected scene transition");
   await page.locator(".player-modal .player-top .icon-button").click();
 
   const [download] = await Promise.all([

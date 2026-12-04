@@ -828,8 +828,12 @@ export default function App() {
         <div className="player-modal">
           <div className="player-top"><div><span className="eyebrow">RUNTIME PREVIEW</span><h2>{project.name}</h2></div><button className="icon-button" onClick={() => setPlaying(false)}><X/></button></div>
           <AudioPreview projectId={project.projectId} subscene={currentPlayback} playing={playing} onError={setNotice}/>
-          <div className="player-stage">
-            <div className="player-art"><div className="player-star">✦</div></div>
+          <div className={`player-stage transition-${currentPlayback?.transition ?? "cut"}`}>
+            <div className="player-art" style={previewBackgroundUrl ? { backgroundImage: `linear-gradient(180deg, #10131b22, #10131b66), url("${previewBackgroundUrl}")`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}>
+              {previewStageSprites.length ? previewStageSprites.map((stage, index) => <img key={stage.characterId + index} className={`preview-sprite-image position-${stage.position}`} src={stage.url} alt={stage.characterName} title={`${stage.characterName} · ${stage.expression}`}/>) : <div className="player-star">✦</div>}
+              {previewCgUrl && <img className="preview-cg-image" src={previewCgUrl} alt="CG / event illustration"/>}
+              {previewOverlayUrls.map((overlay, index) => <img key={overlay.id} className="preview-overlay-image" style={{ zIndex: 2 + index }} src={overlay.url} alt="Scene overlay"/> )}
+            </div>
             <div className="player-dialogue"><strong>{currentPlayback?.speaker || "Narrator"}</strong><p>{currentPlayback?.text || "This Sub-scene has no dialogue text."}</p>
               {currentPlayback?.type === "choice" && <div className="player-choices">{currentPlayback.options.map(o => <button key={o.id} disabled={Boolean(selectedChoiceId)} className={selectedChoiceId === o.id ? "selected-choice" : ""} onClick={() => {
                 setRuntimeState(current => recordChoice(applyStateEffects(current ?? initializeRuntimeState(project), o.effects, project), currentPlayback.id, o.id));
@@ -846,7 +850,7 @@ export default function App() {
             if (playIndex + 1 < (activeScene?.subscenes.length ?? 0)) {
               const nextIndex = playIndex + 1, nextSubscene = activeScene?.subscenes[nextIndex];
               if (nextSubscene) setRuntimeState(current => applyStateEffects(current ?? initializeRuntimeState(project), nextSubscene.effects, project));
-              setSelectedChoiceId(""); setPlayIndex(nextIndex); return;
+              setSelectedChoiceId(""); setPlayIndex(nextIndex); if (nextSubscene) setActiveSubsceneId(nextSubscene.id); return;
             }
             const currentState = runtimeState ?? initializeRuntimeState(project);
             const result = activeScene ? resolveSceneRoute(activeScene.id, project.connections, createConditionContext(project, currentState)) : { kind: "none" as const };

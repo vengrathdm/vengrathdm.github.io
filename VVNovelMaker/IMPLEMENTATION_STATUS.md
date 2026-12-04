@@ -139,3 +139,8 @@ The Pages Chromium smoke test and deployment passed in run `47410920172`. During
 The runtime preview now plays project-owned audio references when entering Sub-scenes. Music and ambience have independent persistent channels and honor Keep, Replace, and Stop behavior; SFX and voiceover are triggered as one-shots on Sub-scene entry. Audio object URLs are cached for the preview session and revoked when the preview closes, while audio elements are paused during teardown. This is preview functionality only: it does not yet establish the exported player's audio runtime, fades, volume authoring, or cross-device playback guarantees.
 
 Validation is pending the VNovel Maker GitHub Actions workflow. Browser/device audio playback has not been manually verified; browser autoplay policy may prevent playback until the user interacts with the page.
+
+
+## Latest implementation slice — Runtime visual composition (2026-12-04)
+
+The runtime preview now renders the active Sub-scene's background, all staged character sprites, optional CG illustration, and overlay layers instead of a placeholder graphic. Advancing within a Game Scene updates the active Sub-scene selection so its media and audio references are refreshed together. The runtime stage applies the Sub-scene's Fade, Dissolve, or Slide entrance treatment. Chromium acceptance now asserts the runtime composition and transition in addition to the editor preview. Validation is pending the workflow run for this commit; this remains a preview renderer, not a separately exportable player.
