@@ -124,3 +124,14 @@
 .standalone-stage.transition-fade .preview-sprite-image,.standalone-stage.transition-fade .preview-cg-image,.standalone-stage.transition-fade .preview-overlay-image{animation:vn-preview-fade .45s ease both}
 .standalone-stage.transition-dissolve .preview-sprite-image,.standalone-stage.transition-dissolve .preview-cg-image,.standalone-stage.transition-dissolve .preview-overlay-image{animation:vn-preview-dissolve .65s ease both}
 .standalone-stage.transition-slide .preview-sprite-image,.standalone-stage.transition-slide .preview-cg-image,.standalone-stage.transition-slide .preview-overlay-image{animation:vn-preview-slide .4s ease both}
+
+
+/* Respect system accessibility preferences in both the editor preview and standalone player. */
+@media (prefers-reduced-motion: reduce){
+  .transition-fade .preview-character-stage,.transition-fade .preview-cg-image,.transition-fade .preview-overlay-image,
+  .transition-dissolve .preview-character-stage,.transition-dissolve .preview-cg-image,.transition-dissolve .preview-overlay-image,
+  .transition-slide .preview-character-stage,.transition-slide .preview-cg-image,.transition-slide .preview-overlay-image,
+  .standalone-stage.transition-fade .preview-sprite-image,.standalone-stage.transition-fade .preview-cg-image,.standalone-stage.transition-fade .preview-overlay-image,
+  .standalone-stage.transition-dissolve .preview-sprite-image,.standalone-stage.transition-dissolve .preview-cg-image,.standalone-stage.transition-dissolve .preview-overlay-image,
+  .standalone-stage.transition-slide .preview-sprite-image,.standalone-stage.transition-slide .preview-cg-image,.standalone-stage.transition-slide .preview-overlay-image{animation:none!important}
+}

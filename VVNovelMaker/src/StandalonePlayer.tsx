@@ -279,7 +279,7 @@ export default function StandalonePlayer({ projectId }: { projectId?: string }) 
     <StandaloneAudio projectId={project.projectId} assets={bundleAssets} subscene={subscene} playing={!terminal} onError={setNotice}/>
     {error && <p className="standalone-error" role="alert">{error}<button onClick={() => setError("")} aria-label="Dismiss error"><X size={14}/></button></p>}
     {terminal ? <section className="standalone-message"><span className="eyebrow">STORY FINISHED</span><h2>{terminal}</h2><p>{notice}</p><button className="standalone-primary" onClick={restart}><RotateCcw size={15}/> Restart story</button></section> : <section className="standalone-game" aria-label="Visual novel player">
-      <div className={`standalone-stage transition-${subscene?.transition ?? "cut"}`} style={backgroundStyle}>
+      <div key={subscene?.id ?? "empty"} className={`standalone-stage transition-${subscene?.transition ?? "cut"}`} style={backgroundStyle}>
         {media.sprites.map(sprite => <img key={sprite.id} className={`preview-sprite-image position-${sprite.position}`} style={{ zIndex: sprite.layer }} src={sprite.url} alt={sprite.name} title={`${sprite.name} · ${sprite.expression}`}/>)}
         {media.cg && <img className="preview-cg-image" src={media.cg} alt="Scene illustration"/>}
         {media.overlays.map((url,index) => <img key={url} className="preview-overlay-image" style={{ zIndex: 4 + index }} src={url} alt="Scene overlay"/>)}

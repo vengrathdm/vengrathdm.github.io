@@ -788,3 +788,9 @@ The first Pages smoke run for the character-expression commit exposed an unrelat
 - Portable ZIP bundle loading and player save-file export/import are validated on `main`. The portable save-file browser acceptance passed in run `47432514315`; the code-only implementation plus test selector correction are contained in commit `96dd2717f2cf4636a6617fa6d88328ba2c501bb2`.
 - The latest documentation revision `5ec66478b89fbecddf87a1d4d5e4ddf0c8ac6004` passed VNovel Maker workflow `47432813879` and site publish `47432813947`. Pages deployment `47432813006` succeeded on retry attempt 2 after its first deploy job encountered a concurrent in-progress Pages deployment.
 - Remaining portable delivery work is self-contained offline HTML/desktop packaging, not ZIP playback or JSON save exchange.
+
+
+### 2026-12-04 — Standalone presentation transition lifecycle and reduced motion
+- The standalone player stage is now keyed by the active Sub-scene ID. This remounts the stage when story progression changes Sub-scenes, ensuring Fade, Dissolve, and Slide entrance animations replay instead of depending on a CSS class that may remain unchanged across renders.
+- Added a `prefers-reduced-motion: reduce` override for the editor preview and standalone player visual entrance animations. The authored transition metadata remains intact; only motion playback is suppressed when the operating system requests reduced motion.
+- Validation status: implementation committed; typecheck, production build, unit suites, Chromium transition replay, and accessibility behavior are pending the automated GitHub Actions run. No manual browser/device verification is claimed.
