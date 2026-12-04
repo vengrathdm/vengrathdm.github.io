@@ -738,3 +738,9 @@ The first Pages smoke run for the character-expression commit exposed an unrelat
 - Legacy projects without project IDs receive a deterministic bundle identity for consistent save scoping.
 - Added parser unit coverage and a Chromium acceptance path that opens the exported ZIP in a separate browser context and checks that staged sprites, CG, and overlays render in the player with no editor chrome.
 - This is hosted portable-bundle playback; self-contained offline HTML/executable packaging and device-level validation are still outstanding. Validation pending.
+
+
+### 2026-12-04 — Portable bundle CI and import recovery
+- Added the dedicated `test:playable` unit suite to the required VNovel Maker CI workflow.
+- Kept the portable bundle picker available after validation errors so users can retry with a corrected archive without navigating away or reloading.
+- Full typecheck, unit, production-build, and browser validation pending.

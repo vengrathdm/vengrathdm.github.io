@@ -242,7 +242,7 @@ export default function StandalonePlayer({ projectId }: { projectId?: string }) 
   }
 
   if (!ready) return <main className="standalone-player"><p className="standalone-status">Loading game…</p></main>;
-  if (error && !project) return <main className="standalone-player"><section className="standalone-message"><h1>Unable to open game</h1><p>{error}</p><a href={window.location.pathname}>Return to VNovel Maker</a></section></main>;
+  if (error && !project && projectId) return <main className="standalone-player"><section className="standalone-message"><h1>Unable to open game</h1><p>{error}</p><a href={window.location.pathname}>Return to VNovel Maker</a></section></main>;
   if (!project) return <main className="standalone-player">
     <input ref={bundleInputRef} type="file" accept=".vnovel.zip,application/zip" hidden onChange={event => { void openPlayableBundle(event.target.files?.[0]); event.currentTarget.value = ""; }}/>
     <section className="standalone-message"><span className="eyebrow">PORTABLE GAME PLAYER</span><h1>Open a game bundle</h1><p>{error || "Choose a complete .vnovel.zip export. The game and its media are loaded directly from the file; no editor project or prior browser storage is required."}</p><button className="standalone-primary" onClick={() => bundleInputRef.current?.click()}>Choose VNovel ZIP</button><a href={window.location.pathname}>Return to VNovel Maker</a></section>
