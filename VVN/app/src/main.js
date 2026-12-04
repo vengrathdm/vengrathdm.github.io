@@ -236,6 +236,33 @@ $('#add-node').onclick=()=>addNode();$('#add-scene').onclick=()=>{const s={id:ui
 $('#add-character').onclick=()=>{state.characters.push({id:uid(),name:'New character',image:''});changed();};
 $('#new-project').onclick=()=>{if(state.dirty&&!confirm('Discard unsaved changes and start a new project?'))return;Object.assign(state,{title:'Untitled project',nodes:[],scenes:[],characters:[],assets:[],selectedNode:null,selectedScene:null,dirty:false});fileData.clear();$('#save-status').textContent='Not saved';render();};
 $('#save-project').onclick=save;$('#load-example').onclick=addExample;$('#open-project').onclick=()=>$('#project-import').click();$('#project-import').onchange=e=>{const f=e.target.files[0];if(f)openProject(f);e.target.value='';};$('#start-preview').onclick=startPreview;$('#restart-preview').onclick=startPreview;$('#validate-project').onclick=validate;
-$('#asset-import').onchange=async e=>{for(const f of e.target.files){const id=uid(),kind=f.type.startsWith('image/')?'image':f.type.startsWith('audio/')?'audio':null;if(!kind)continue;const data=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(f);});fileData.set(id,data);state.assets.push({id,name:f.name,kind,type:f.type,size:f.size});}changed();e.target.value='';};
+$('#import-assets').onclick = () => $('#asset-import').click();
+$('#asset-import').onchange = async e => {
+  const files = Array.from(e.target.files || []);
+  if (!files.length) return;
+  let imported = 0;
+  try {
+    for (const file of files) {
+      const kind = file.type.startsWith('image/') ? 'image' : file.type.startsWith('audio/') ? 'audio' : null;
+      if (!kind) continue;
+      const data = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(new Error('Could not read ' + file.name));
+        reader.readAsDataURL(file);
+      });
+      const id = uid();
+      fileData.set(id, data);
+      state.assets.push({id, name:file.name, kind, type:file.type, size:file.size});
+      imported++;
+    }
+    if (imported) { changed(); toast('Imported ' + imported + ' file' + (imported === 1 ? '' : 's')); }
+    else toast('No supported image or audio files were selected');
+  } catch (error) {
+    toast('Import failed: ' + error.message);
+  } finally {
+    e.target.value = '';
+  }
+};
 window.addEventListener('beforeunload',e=>{if(state.dirty){e.preventDefault();e.returnValue='';}});
 render();
