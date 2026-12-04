@@ -114,6 +114,12 @@ try {
   await page.locator(".form-scroll label.field").filter({ hasText: "Scene transition" }).locator("select").selectOption("fade");
   await page.locator(".sequence-item").first().click();
 
+  await page.getByRole("button", { name: "Storyboard" }).click();
+  await page.getByRole("button", { name: "Add End Game route" }).click();
+  await page.locator(".react-flow__node-END").getByText("END GAME").waitFor();
+  assert.ok(await page.locator(".react-flow__edge").count() >= 1, "End Game routes should connect to the visible terminal graph node");
+  await page.getByRole("button", { name: "Scene Builder" }).click();
+
   // Add a Sub-scene entry effect and verify the runtime applies it on entry.
   const entryEffects = page.locator(".form-scroll .effect-editor").last();
   await entryEffects.locator(".effect-editor-heading button").click();
@@ -131,6 +137,8 @@ try {
   await page.waitForFunction(() => document.querySelectorAll(".player-stage").length === 1 && document.querySelector(".player-dialogue p")?.textContent === "This Sub-scene has no dialogue text.");
   assert.equal(await firstRuntimeStage.evaluate(element => element.isConnected), false, "entering a new Sub-scene should remount the runtime stage so the same transition can replay");
   assert.ok((await page.locator(".player-stage").getAttribute("class")).includes("transition-fade"), "the second Sub-scene should retain its selected transition");
+  await page.getByRole("button", { name: "Finish Game Scene" }).click();
+  await page.getByText("End Game route reached", { exact: true }).waitFor();
   await page.locator(".player-modal .player-top .icon-button").click();
 
   const [download] = await Promise.all([

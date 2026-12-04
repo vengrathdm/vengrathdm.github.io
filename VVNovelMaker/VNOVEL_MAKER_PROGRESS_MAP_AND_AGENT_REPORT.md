@@ -579,3 +579,9 @@ The first Pages smoke run for the character-expression commit exposed an unrelat
 - Added optional per-stage `layer` and `visible` fields. Existing project data remains valid: missing layer values fall back to the stage index, and missing visibility defaults to visible.
 - Added authoring controls for numeric layer order (bounded to 0–99) and visibility. Both the Scene Builder and runtime preview apply layer order; hidden stages retain their authoring data and are omitted from rendered sprites.
 - Extended Chromium acceptance to hide and restore a staged character and verify the configured layer value reaches the rendered sprite. CI validation is pending.
+
+
+### 2026-12-04 — Explicit End Game Storyboard terminal
+- Added a dedicated END GAME terminal node to the Storyboard graph and connected `END` routes to it directly. The previous visual fallback drew terminal routes as source-scene self-loops, which obscured their meaning.
+- Prevented the terminal node from originating new connections while retaining drag-to-connect from Game Scenes into END.
+- Extended browser acceptance to create an End Game route, assert its terminal node and graph edge, and finish the runtime preview through the explicit terminal outcome. CI validation is pending.

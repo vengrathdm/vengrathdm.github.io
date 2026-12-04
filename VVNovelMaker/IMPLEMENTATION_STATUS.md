@@ -154,3 +154,8 @@ The editor preview and runtime preview now key their visual stage by Sub-scene I
 ## Character staging layer and visibility controls (2026-12-04)
 
 Character staging now exposes an explicit layer-order value and a visibility toggle. Higher layer values render in front of lower values in both the editor preview and runtime preview. Hiding a staged character removes its sprite from preview without deleting its staging record or changing its character, sprite, expression, or position settings. Both fields are optional in the project model, preserving compatibility with existing projects; omitted layer values use the stage order and omitted visibility defaults to visible. Chromium acceptance now checks visibility toggling and the applied z-index. Validation is pending the workflow for this commit.
+
+
+## Explicit End Game graph terminal (2026-12-04)
+
+The Storyboard now renders a dedicated END GAME terminal node. Connections targeting the project terminal point to that node instead of being drawn as misleading self-loops on their source Game Scene; the terminal cannot originate new connections. Chromium acceptance now creates an End Game route, verifies the visible terminal and connecting edge, and confirms the runtime preview reports the terminal outcome when the parent Game Scene finishes. Validation is pending the workflow for this commit.

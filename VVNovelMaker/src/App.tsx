@@ -613,13 +613,16 @@ export default function App() {
     setNotice(`${added.length} asset(s) imported into local project storage`);
   }
 
-  const nodes: Node[] = project.scenes.map((scene, i) => ({
-    id: scene.id, position: { x: 80 + (i % 3) * 260, y: 80 + Math.floor(i / 3) * 160 },
-    data: { label: <div className="graph-node"><b>{scene.name}</b><small>{scene.subscenes.length} Sub-scenes</small></div> },
-    style: { width: 190, borderRadius: 12, border: "1px solid #41495a", background: "#202532", color: "#eef0f6", padding: 10 }
-  }));
+  const nodes: Node[] = [
+    ...project.scenes.map((scene, i) => ({
+      id: scene.id, position: { x: 80 + (i % 3) * 260, y: 80 + Math.floor(i / 3) * 160 },
+      data: { label: <div className="graph-node"><b>{scene.name}</b><small>{scene.subscenes.length} Sub-scenes</small></div> },
+      style: { width: 190, borderRadius: 12, border: "1px solid #41495a", background: "#202532", color: "#eef0f6", padding: 10 }
+    })),
+    { id: "END", position: { x: 80 + (Math.max(0, Math.min(project.scenes.length, 3) - 1)) * 130, y: 110 + Math.ceil(project.scenes.length / 3) * 160 }, data: { label: <div className="graph-node graph-end-node"><b>END GAME</b><small>Terminal state</small></div> }, style: { width: 160, borderRadius: 12, border: "1px solid #8a6f52", background: "#30271f", color: "#f1dfc7", padding: 10 } }
+  ];
   const edges: Edge[] = project.connections.filter(c => c.enabled !== false).map(c => ({
-    id: c.id, source: c.fromSceneId, target: c.toSceneId === "END" ? c.fromSceneId : c.toSceneId,
+    id: c.id, source: c.fromSceneId, target: c.toSceneId,
     label: c.toSceneId === "END" ? `End Game · P${c.priority}` : `${c.condition || "Always"} · P${c.priority}${c.fallback ? " · fallback" : ""}`,
     animated: false, style: { stroke: c.id === selectedConnectionId ? "#b5a5ff" : "#8b9bb4", strokeWidth: c.id === selectedConnectionId ? 3 : 1.5 }
   }));
@@ -755,7 +758,7 @@ export default function App() {
           {workspace === "storyboard" && <div className="panel graph-panel">
             <div className="panel-header"><div><h2>Game Scene Connections</h2><p>Directed narrative graph · routing conditions are configured per connection</p></div><button className="secondary-button" onClick={addScene}><Plus size={14}/> Add Scene</button></div>
             <div className="graph-area"><ReactFlow nodes={nodes} edges={edges} fitView onConnect={(connection: Connection) => {
-              if (!connection.source || !connection.target || connection.source === connection.target) return;
+              if (!connection.source || !connection.target || connection.source === "END" || connection.source === connection.target) return;
               const created = { id: makeId(), fromSceneId: connection.source, toSceneId: connection.target, condition: "", priority: project.connections.length + 1, fallback: false, enabled: true };
               updateProject(p => ({ ...p, connections: [...p.connections, created] }));
               setSelectedConnectionId(created.id);
