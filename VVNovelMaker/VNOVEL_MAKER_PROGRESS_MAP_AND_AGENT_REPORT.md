@@ -634,3 +634,8 @@ The first Pages smoke run for the character-expression commit exposed an unrelat
 - Fixed TypeScript's `unknown` narrowing in the structural validator by retaining the five checked root arrays as typed `unknown[]` references before traversing them.
 - JSON and ZIP import now use the validated `VNovelProject` returned by `validateProject` rather than spreading/accessing the original `unknown` parse result.
 - The first validation attempt for this feature failed at `npm run typecheck` with these exact narrowing issues; build, tests, and browser acceptance were skipped. No success is claimed for that run. Revalidation is pending.
+
+
+### 2026-12-04 — Project validator local-array binding correction
+- Corrected the five local array initializers to reference the validated root record (`value.*`) rather than self-reference. The immediately preceding type-safety correction had introduced a local binding typo; this revision fixes it before accepting validation evidence.
+- Revalidation is pending.

@@ -92,7 +92,7 @@ function validateProjectShape(value: unknown): string | undefined {
   if (!requiredString(value.name)) return "Project name must be a non-empty string";
   for (const key of ["projectId", "createdAt", "updatedAt"]) if (!optionalString(value[key])) return `Project ${key} must be a string when present`;
   for (const key of ["scenes", "characters", "variables", "assets", "connections"]) if (!Array.isArray(value[key])) return `Project ${key} must be an array`;
-  const scenes = scenes as unknown[], characters = characters as unknown[], variables = variables as unknown[], assets = assets as unknown[], connections = connections as unknown[];
+  const scenes = value.scenes as unknown[], characters = value.characters as unknown[], variables = value.variables as unknown[], assets = value.assets as unknown[], connections = value.connections as unknown[];
   for (let i = 0; i < scenes.length; i++) {
     const scene = scenes[i], path = `scenes[${i}]`;
     if (!record(scene)) return `${path} must be an object`;

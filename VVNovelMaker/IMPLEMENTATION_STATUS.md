@@ -200,3 +200,8 @@ Replaced the previous shallow root-only project check with a structural validato
 ## Project validator type-safety correction (2026-12-04)
 
 The first CI run for structural validation exposed TypeScript narrowing gaps: validated array properties remained typed as `unknown`, and import callers continued spreading the original `unknown` JSON value instead of the validated project. The validator now stores narrowed array references after checking them, and JSON/ZIP import use `validation.project` after the discriminated result succeeds. The failed run stopped at typecheck; no tests or deployment were reported as passing for that revision. Revalidation is pending.
+
+
+## Project validator local-array binding correction (2026-12-04)
+
+Corrected a follow-up edit error in the narrowing fix: the local validated array bindings now explicitly read from `value.scenes`, `value.characters`, `value.variables`, `value.assets`, and `value.connections`. The previous revision accidentally self-referenced those local variables. The new revision is awaiting typecheck and the full CI suite.
