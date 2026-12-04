@@ -72,7 +72,7 @@ try {
   await page.locator(".asset-card").filter({ hasText: "tiny.png" }).waitFor();
 
   // Define a reusable character expression and bind it to a sprite asset.
-  await page.getByRole("button", { name: "Characters" }).click();
+  await page.getByRole("button", { name: "Character Manager" }).click();
   const characterProfile = page.locator(".character-profile").first();
   await characterProfile.getByRole("button", { name: "Add Expression" }).click();
   await characterProfile.getByLabel("Expression name · Anna").fill("angry");
@@ -204,7 +204,7 @@ try {
   await secondPage.locator(".project-tree").waitFor();
   await secondPage.locator('input[type="file"][accept*=".zip"]').setInputFiles(zipPath);
   await secondPage.locator(".save-state").getByText(/Project bundle imported with 1 asset/).waitFor();
-  await secondPage.getByRole("button", { name: "Characters" }).click();
+  await secondPage.getByRole("button", { name: "Character Manager" }).click();
   const importedExpression = secondPage.locator(".character-profile").first().locator(".character-expression-row");
   assert.equal(await importedExpression.locator('input[aria-label="Expression name · Anna"]').inputValue(), "angry", "ZIP import should preserve named character expressions");
   assert.ok(await importedExpression.locator('select[aria-label="Expression sprite · Anna"]').inputValue(), "ZIP import should remap expression sprite references");
@@ -249,7 +249,7 @@ try {
   await page.waitForFunction(() => !Array.from(document.querySelectorAll(".project-library-item strong")).some(item => item.textContent === "Browser Acceptance Project"));
   await duplicateRow.getByRole("button", { name: "Open" }).click();
   await page.locator(".project-tree").getByText("Browser Acceptance Project Copy").waitFor();
-  await page.getByRole("button", { name: "Characters" }).click();
+  await page.getByRole("button", { name: "Character Manager" }).click();
   const duplicatedExpression = page.locator(".character-profile").first().locator(".character-expression-row");
   assert.equal(await duplicatedExpression.locator('input[aria-label="Expression name · Anna"]').inputValue(), "angry", "project duplication should preserve named character expressions");
   assert.ok(await duplicatedExpression.locator('select[aria-label="Expression sprite · Anna"]').inputValue(), "project duplication should remap expression sprite references");
