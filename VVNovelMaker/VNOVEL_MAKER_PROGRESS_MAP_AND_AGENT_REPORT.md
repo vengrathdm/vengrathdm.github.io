@@ -1,0 +1,271 @@
+# Vengrath's VNovel Maker — Progress Map & Agent Handoff Report
+
+> **MANDATORY CONTEXT FILE — READ THIS FIRST.**
+>
+> Every AI assistant, coding agent, contractor, or human contributor making changes under `VVNovelMaker/` MUST read this document before inspecting or editing code. It is the shared source of truth for project goals, architecture constraints, implementation status, known limitations, validation evidence, and next work.
+>
+> **Update rule:** Every commit that changes any VNovel Maker application code, configuration, tests, build/deployment setup, or project documentation MUST also update this file in the same commit. Update the current status, completed/in-progress work, test evidence, known issues, next actions, and the dated change log. Never make an application commit that leaves this report stale. If work is split across commits, every commit must contain a corresponding report update. Do not claim a feature or test is complete without evidence.
+>
+> **Git workflow:** Work directly on `main`. The project owner has explicitly requested direct commits and pushes to `main`, with no pull requests. Do not create a branch or PR unless the owner later changes this instruction. Before pushing, inspect the current `main` head and avoid overwriting newer work. Never force-push.
+
+**Repository:** [vengrathdm/vengrathdm.github.io](https://github.com/vengrathdm/vengrathdm.github.io)  
+**Application folder:** `VVNovelMaker/`  
+**Active branch:** `main`  
+**Product:** Vengrath's VNovel Maker  
+**Product direction:** Browser-first, installable PWA; offline-capable after first successful online load; designed for nontechnical visual-novel authors.  
+**Current baseline:** Browser Foundation 0.2  
+**Last verified main commit before this report:** `b331690a89a6e6953d5dad2a88fbdb2dffd96764` (merge of PR #177).  
+**Current report status:** Roadmap and agent handoff established. The product is not feature-complete.
+
+---
+
+## 1. Product definition and completion target
+
+VNovel Maker is a visual-first authoring tool for creating visual novels without requiring authors to write code. The authoring application runs in a modern browser and should be installable as a Progressive Web App. It should work offline after its application shell has been loaded successfully online. User projects and imported assets should be stored locally by default; cloud accounts or server storage are not a prerequisite.
+
+The exported game is a separate deliverable from the editor. It must run independently of the editor and the author's browser profile. The target export is a portable game package containing a runtime, readable XML project/story data, and ordinary referenced media files (for example PNG, WebP, MP3, and other supported formats). Do not encrypt user-authored story data or assets by default.
+
+**Definition of done:** A nontechnical author can create a project, import and manage assets, build scenes and branching narrative through visual tools, preview and debug the story, save and transfer the project, export a playable game, and distribute that game. The exported game must run on a clean supported target without VNovel Maker or development tools installed.
+
+## 2. Non-negotiable product and architecture decisions
+
+1. **Browser-first editor.** The default application is a web app/PWA, not an Electron app. Node.js is a developer/build requirement only, not an end-user requirement.
+2. **Offline-first behavior.** The editor shell and same-origin application resources must be available offline after initial online load. Project content and media are local by default. Clearly explain browser storage limitations and provide portable backups.
+3. **Project portability.** A complete project bundle must include schema data and all referenced media. A JSON-only backup is not a complete backup once assets are imported.
+4. **Separate editor and game player.** The player must be independent of React editor state and must consume the same validated project format and narrative semantics.
+5. **Shared domain packages.** Narrative execution, conditions, schema validation, asset identity/path resolution, and save-state logic must not be embedded in React components.
+6. **Readable export.** Export readable XML and separate ordinary media files. Keep stable IDs, schema versions, and deterministic export behavior.
+7. **Safe custom scripting.** Future author-authored HTML/CSS/JS UI customization must run in a restricted environment with a narrow documented API. Never execute arbitrary user-authored scripts with privileged application access.
+8. **Reliability before breadth.** Project recovery, asset portability, schema migration, and validation are prerequisites for adding large amounts of authoring UI.
+9. **Direct-to-main workflow.** Commit directly to `main`, as requested by the project owner. Do not create PRs. Keep commits scoped, buildable, and documented here.
+10. **No unsupported completion claims.** Distinguish implemented, partially implemented, planned, and verified. Record exact commands and outcomes for validation.
+
+## 3. Current repository baseline
+
+The current application is located in `VVNovelMaker/`. The 0.2 browser foundation was merged into `main` in commit `b331690a89a6e6953d5dad2a88fbdb2dffd96764` (PR #177).
+
+### Present in the browser foundation
+
+- React + TypeScript + Vite browser application.
+- Browser-first development/build scripts; default scripts no longer launch Electron.
+- PWA manifest and SVG icon.
+- Service worker registration for production and same-origin application-shell/resource caching.
+- IndexedDB storage for one active project record and imported binary asset Blobs.
+- Automatic local project save and restoration.
+- Browser file picker for project JSON import and asset import.
+- JSON project backup download.
+- Existing basic workspaces retained: Scene Builder, Storyboard visualization, Character Manager, Variables Manager, and simplified preview.
+- GitHub Actions workflow for npm install, TypeScript checking, and production build.
+- GitHub Pages deployment workflow intended to publish the built app under `/VVNovelMaker/` while preserving other repository content.
+
+### Verified evidence
+
+- GitHub Actions workflow `VNovel Maker browser build` completed successfully for commit `9ed71aa600016502df8f8967d6f6a13d22121a8a` (the browser foundation head before the Pages workflow commit): `npm ci`, `npm run typecheck`, and `npm run build` all passed.
+- PR #177 is merged into `main`.
+- The GitHub Pages deployment workflow was added in the same change set, but a successful Pages deployment has **not** been verified in this report.
+- No end-to-end browser/offline tests have been evidenced yet.
+- Do not interpret the CI pass as proof that all runtime behaviors work in real browsers or that Pages is deployed.
+
+### Important known limitations / risks
+
+- Only one active project is managed in IndexedDB; there is no proper project library yet.
+- The current JSON backup contains project JSON, not the actual imported asset Blobs. It is not a complete portable project backup.
+- Asset Blobs are stored in IndexedDB, but complete retrieval, preview, project bundling, path resolution, and exported-player asset access are unfinished.
+- Browser storage is tied to a browser profile/device and can be evicted or cleared. Recovery and quota UX are not complete.
+- The service worker/offline flow needs real browser validation, including GitHub Pages subpath behavior and stale cache updates.
+- The existing editor remains a prototype. Storyboard connections are not fully editable and conditional routing is not implemented.
+- No complete narrative engine, state effects, character staging, persistent audio channels, save slots, custom UI runtime, XML export, or portable game packaging exists yet.
+- Electron source and dependencies are still present as legacy material and should only be removed after the browser migration has been fully validated and no required code is lost.
+- Do not call the product production-ready or feature-complete.
+
+## 4. Progress map
+
+Statuses: **DONE** = implemented and supported by evidence; **PARTIAL** = foundation exists but acceptance criteria are not met; **NEXT** = recommended immediate work; **PLANNED** = not yet implemented; **BLOCKED** = waiting on a prerequisite or owner decision.
+
+| ID | Milestone | Status | Exit criteria |
+|---|---|---|---|
+| M0 | Browser foundation / PWA baseline | PARTIAL | Browser app builds; PWA/offline deployment and real browser behavior verified |
+| M1 | Project library, persistence, recovery, backups | NEXT | Multiple projects, safe autosave/recovery, complete ZIP import/export including media |
+| M2 | Asset management and portability | PLANNED | Stable asset IDs, project-local media, previews, validation, portable references |
+| M3 | Shared schema and narrative/state engine | PLANNED | Deterministic independent engine; dialogue, choices, variables, flags, dispositions, state effects |
+| M4 | Storyboard graph and conditional routing | PLANNED | Editable edges, conditions, priorities, fallback, End Game, diagnostics |
+| M5 | Scene and Sub-scene authoring | PARTIAL | Full Dialogue and Choice authoring with ordering, effects, staging, transitions |
+| M6 | Character, variable, and visual-effect systems | PARTIAL | Complete character profiles, staging, typed state, overlays, CG, persistent effects |
+| M7 | Audio and presentation system | PLANNED | Persistent independent music/ambience, one-shot SFX, voiceover, fades, typewriter |
+| M8 | Independent player and UIScene/UI authoring | PLANNED | Standalone player, menus/settings/credits, safe custom UI runtime |
+| M9 | Game save/load and progression | PLANNED | Slots, autosaves, full future-affecting runtime state, migration and corruption handling |
+| M10 | Preview, debugger, validation, automated tests | PARTIAL | Runtime trace/debugger, project diagnostics, unit/integration/browser tests |
+| M11 | XML export and portable game packaging | PLANNED | Readable XML + separate assets + independent player; clean-machine test |
+| M12 | UX polish, documentation, release | PLANNED | Nontechnical user can author, transfer, export, and play a game without code |
+
+### Dependency map
+
+```text
+M0 Browser/PWA baseline
+  -> M1 Project management, autosave, recovery, complete ZIP bundles
+  -> M2 Asset system and project portability
+  -> M3 Shared project schema + narrative/state engine
+  -> M4 Storyboard graph + conditional routing
+  -> M5 Scene/Sub-scene authoring completion
+  -> M6 Characters, variables, staging, visual effects
+  -> M7 Audio and presentation
+  -> M8 Independent game player + UIScenes + safe custom UI
+  -> M9 Save/load and game progression
+  -> M10 Preview/debugger + validation + automated test coverage
+  -> M11 XML export + portable game packaging
+  -> M12 Release hardening, onboarding, docs, clean-machine acceptance
+```
+
+Some work can proceed in parallel only after its data contracts are agreed. Do not implement multiple competing project schemas or duplicate narrative logic in editor and player.
+
+## 5. Detailed milestone requirements and acceptance tests
+
+### M0 — Browser foundation / PWA baseline (PARTIAL)
+
+Retain the browser-first Vite app, manifest, service worker, IndexedDB foundation, and existing workspaces. Verify the Pages workflow and deployed subpath. Test offline startup after a successful online visit, service-worker update behavior, cache invalidation, and local data persistence in at least Chromium-based and Firefox browsers where supported. Confirm the app does not require remote fonts or other nonessential network resources to render.
+
+**Exit:** A production build is deployed under the intended subpath, installability is verified where supported, and offline behavior is tested rather than assumed.
+
+### M1 — Project library, persistence, recovery, and complete backups (NEXT)
+
+Create a project library supporting New, Open, Rename, Duplicate, Delete, Recent Projects, and project metadata. Use stable project IDs and schema versions. Add robust IndexedDB transaction handling, autosave debounce/flush, explicit save state, storage quota warnings, backup reminders, and crash/reload recovery. Prevent partial writes from destroying the last known-good project.
+
+Implement a versioned ZIP project bundle containing project JSON plus all imported media and metadata. Support export and import with validation, safe extraction/path handling, duplicate ID handling, and clear error messages. Preserve compatibility with current 0.2 JSON projects as an import path.
+
+**Acceptance:** Create two projects; edit each; reload; verify isolation. Import images/audio; export ZIP; import into a clean browser profile; verify all project data and media. Simulate malformed project JSON and interrupted/failed writes; the last known-good project remains recoverable.
+
+### M2 — Asset management and portability
+
+Create a central asset catalog with stable IDs, original filename, normalized project-relative path, media type/category, MIME type, size, optional dimensions/duration, tags, and optional hash. Support images, sprites, backgrounds, CG, UI, animation, particles, music, ambience, SFX, voiceovers, and fonts. Add search/filter, thumbnail generation, preview, rename/replace, unused-asset detection, duplicate detection, and missing-reference validation. Store binaries in a project bundle rather than external absolute paths.
+
+**Acceptance:** Move a project bundle to another device/profile and confirm all media resolves. No absolute path from the author's computer is required.
+
+### M3 — Shared schema and narrative/state engine
+
+Define a versioned typed project schema and validation layer. Keep project/domain logic in reusable TypeScript packages/modules, separate from React components. Implement deterministic execution of ordered Game Scenes and Dialogue/Choice Sub-scenes. Support Number, Boolean, Text, and Enumeration variables, flags, per-character numeric disposition, and typed state effects. Replay is literal replay: effects apply again to the current state; no implicit rollback. Define evaluation timing and deterministic ordering for simultaneous effects.
+
+**Acceptance:** Unit tests prove same initial state + same player actions produce same outcomes. Test replay, invalid values, missing references, and schema migration.
+
+### M4 — Storyboard graph and conditional routing
+
+Implement graph edges as first-class project data with stable IDs, source/destination scene IDs, conditions, priority/order, and fallback semantics. Add End Game as an explicit terminal route. Evaluate routing when the parent Game Scene ends. Define deterministic tie-breaking and no-match behavior. Build editable graph connections and property panels; validate unreachable scenes, cycles where relevant, missing destinations, ambiguous fallback, and scenes with no valid exit.
+
+**Acceptance:** A branching test project exercises multiple conditions, priority ties, fallback, and endings; expected routes are asserted in tests.
+
+### M5 — Scene and Sub-scene authoring
+
+Complete Scene Builder and Sub-scene Builder. Game Scenes contain ordered Sub-scenes. Sub-scenes are Dialogue or Choice. Support adding, editing, deleting, duplicating, reordering, and previewing. Dialogue authoring includes speaker label, dialogue, voiceover reference, background, character staging, CG, overlays, transition, music/ambience behavior, SFX, and state effects. Choice authoring includes options, conditional visibility/availability where supported, and option-specific state effects. Do not make a choice jump directly to a different Game Scene; parent-scene exit routing decides the next Game Scene.
+
+**Acceptance:** Author a chapter entirely through UI and play through it without editing JSON.
+
+### M6 — Characters, variables, staging, and visual effects
+
+Character Manager supports metadata, starting disposition, sprites, expressions/moods, and notes. Sub-scene Builder owns character staging (multiple characters, position, layer, expression, visibility, transitions). Global Variables and Flags Manager supports typed defaults, descriptions, validation, and references. Visual layers support backgrounds, CG, overlays, particles, and persistence/clear semantics. Effects must not restart accidentally at every Sub-scene.
+
+**Acceptance:** A chapter changes character disposition and variables, stages multiple characters, and maintains/clears visual effects according to explicit instructions.
+
+### M7 — Audio and presentation
+
+Music and ambience are independent concurrent persistent channels, each with Keep, Replace, and Clear/Stop semantics. SFX plays once on Sub-scene entry, with optional manual replay. Voiceover plays once per dialogue line/Sub-scene with optional replay. Support fades, volume controls, typewriter text, click-to-advance, transitions, and proper lifecycle cleanup.
+
+**Acceptance:** Test simultaneous music and ambience, replacement/fades, one-shot SFX, voiceover replay, and navigation without accidental duplicate playback.
+
+### M8 — Independent player, UIScenes, and safe custom UI
+
+Build a player runtime independent of the React editor. It consumes validated project data and shared narrative semantics. Render backgrounds, sprites, CG, dialogue, choices, transitions, effects, and audio. Implement UIScenes for main menu, settings, credits, save/load, pause, gallery, and other overlays. Default menu: New Game, Continue, Save, Load, Credits, Quit, Settings. Provide HTML/CSS/JS authoring with a rendered viewport only after defining a restricted runtime API and sandbox boundary.
+
+**Acceptance:** Exported player launches without editor code/dev server, runs a story, navigates menus, and cannot access privileged APIs from user-authored scripts.
+
+### M9 — Game save/load and progression
+
+Save all future-affecting runtime state: global variables/flags, character dispositions, recorded choices, current Game Scene/Sub-scene/dialogue position, persistent audio/effects, and other defined engine state. Support multiple slots, Continue, autosave checkpoints, timestamps, optional thumbnails, schema versioning/migrations, and corrupted/incompatible save handling.
+
+**Acceptance:** Save mid-scene, restart player, load, and continue with identical future behavior and relevant presentation state.
+
+### M10 — Preview, debugger, validation, and automated tests
+
+Provide editor runtime preview and debugger: current scene/sub-scene, variables, flags, dispositions, condition evaluations, selected route, event log, and controlled jump/step controls. Validate missing assets, broken edges, unreachable scenes, invalid conditions, duplicate IDs, missing characters, unsupported media, and schema errors. Add unit tests for domain logic; integration tests for project persistence/import/export; browser tests for core authoring workflows and offline mode.
+
+**Acceptance:** Deliberately broken sample projects produce precise actionable diagnostics. Valid sample projects pass the test suite.
+
+### M11 — XML export and portable game packaging
+
+Specify and document XML schema and version. Export readable XML and a separate ordinary asset tree. Include player runtime and required static resources. Resolve all references deterministically and validate every referenced asset. Do not depend on editor IndexedDB or source absolute paths. Produce a portable web game package and, if required by the product release target, a simple downloadable offline package that can be launched by a nontechnical user. Do not promise native EXE output unless separately implemented and tested.
+
+**Acceptance:** Export a sample game; copy to a clean machine; run without Node.js, source repository, VNovel Maker editor, or authoring browser profile. Verify XML readability and media references.
+
+### M12 — UX polish, documentation, and release
+
+Provide onboarding, project templates, contextual help, keyboard shortcuts, accessibility, responsive layout, useful empty states, clear errors, and a sample project. Document supported browsers, offline behavior, storage/backups, project format, asset support, export process, and troubleshooting. Test clean installation and recovery.
+
+**Acceptance:** A nontechnical test user completes a small project and exports/plays it without editing source or JSON and without developer assistance.
+
+## 6. Immediate next implementation sequence
+
+Start M1 in small, independently verifiable slices:
+
+1. Inspect current `VVNovelMaker/src/types.ts`, `project.ts`, `App.tsx`, `browser-storage.ts`, and package scripts before changing them. Preserve current project compatibility.
+2. Define stable project metadata and schema version migration for existing schemaVersion 1 projects.
+3. Refactor IndexedDB to support multiple project records and per-project asset records; add typed transaction helpers and safe error propagation.
+4. Add project library UI (create/open/rename/duplicate/delete/recent).
+5. Add autosave state, debouncing, flush on visibility/page lifecycle where possible, last-known-good recovery, and quota/error UX.
+6. Add ZIP import/export including JSON and every binary asset. Choose a maintained ZIP library only after checking bundle size, browser compatibility, and security posture. Validate archive entries and prevent path traversal.
+7. Add migration tests, storage tests, ZIP round-trip tests, and browser-level acceptance tests.
+8. Update this report in every commit. Do not begin M2 until M1 acceptance criteria pass.
+
+## 7. Engineering and contribution protocol for all agents
+
+Before coding:
+- Read this file completely.
+- Inspect the actual current `main` branch and relevant source files; this report is guidance, not a substitute for source inspection.
+- Check recent commits and existing changes. Do not overwrite another agent's work.
+- Identify the milestone and acceptance criteria affected by the task.
+- Preserve stable project IDs and backward compatibility unless a migration is included.
+
+While coding:
+- Keep domain logic out of React components.
+- Prefer small modules with explicit types and testable pure functions.
+- Validate untrusted project JSON and ZIP contents.
+- Never trust user-authored scripts or imported file names/paths.
+- Avoid adding dependencies without a concrete need.
+- Avoid unrelated refactors.
+- Do not delete legacy Electron files until the browser app and migration are proven and deletion is documented.
+- Never commit secrets, local machine paths, test user data, or generated dependency folders.
+
+Before each commit:
+- Run applicable checks; at minimum run `npm ci` only when lock/dependencies changed, `npm run typecheck`, and `npm run build` for application changes.
+- Run targeted tests and browser checks added for the feature.
+- Record exact commands and pass/fail results. If a check cannot be run, state that explicitly.
+- Update this report in the **same commit**: status table, current work, known limitations, test evidence, next step, and change log.
+- Ensure documentation and `IMPLEMENTATION_STATUS.md` do not contradict this report.
+- Commit directly to `main` with a descriptive message. No PRs under the current owner instruction.
+- Re-read the pushed commit and confirm the branch head advanced as expected.
+
+After each commit:
+- Report the commit SHA and changed files.
+- State what is implemented and what remains.
+- Never claim deployment or runtime validation unless the relevant workflow/browser/device test confirms it.
+
+## 8. Current work log
+
+### 2026-12-04 — Browser Foundation 0.2 merged
+- PR #177 merged into `main` as `b331690a89a6e6953d5dad2a88fbdb2dffd96764`.
+- Browser-first Vite scripts, PWA manifest/icon/service worker, IndexedDB active-project and asset Blob storage, autosave/restore, JSON import/export, and Pages deployment workflow added.
+- Browser CI passed `npm ci`, `npm run typecheck`, and `npm run build` on pre-merge branch commit `9ed71aa600016502df8f8967d6f6a13d22121a8a`.
+- Pages deployment, offline browser behavior, complete ZIP backup, and end-to-end editor behavior remain unverified.
+
+### 2026-12-04 — Agent handoff and progress map established
+- Added this mandatory shared progress/agent report.
+- Established direct-to-`main` commit workflow per owner instruction.
+- M1 Project Management, Persistence, Recovery, and Complete ZIP Backups designated as the next milestone.
+- No application functionality changed in this documentation commit.
+
+---
+
+## 9. Current handoff for the next agent
+
+**Read this report first, then inspect the current source.** Work directly on `main`. The next task is M1, beginning with a compatibility-preserving inspection of the current project model and IndexedDB implementation. Do not jump ahead to narrative routing or large UI additions before project integrity and complete asset-aware backups are in place.
+
+**Required files to inspect first:** `src/types.ts`, `src/project.ts`, `src/App.tsx`, `src/browser-storage.ts`, `package.json`, `package-lock.json`, `vite.config.ts`, `public/sw.js`, `README.md`, and `IMPLEMENTATION_STATUS.md`.
+
+**Required deliverable for every future change:** working code + relevant tests + this report updated in the same commit.

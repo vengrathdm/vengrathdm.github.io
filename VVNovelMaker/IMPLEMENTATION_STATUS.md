@@ -1,27 +1,34 @@
 # Implementation status — Browser Foundation 0.2
 
-## Browser foundation implemented in this branch
-- Browser-first Vite development and production scripts; Electron is no longer launched by the default scripts.
+This file is a concise implementation snapshot. The mandatory cross-agent roadmap, architecture rules, acceptance criteria, work log, and commit protocol live in [VNOVEL_MAKER_PROGRESS_MAP_AND_AGENT_REPORT.md](./VNOVEL_MAKER_PROGRESS_MAP_AND_AGENT_REPORT.md). Every contributor must read that report first and update it in the same commit as any VNovel Maker change.
+
+## Implemented browser foundation
+- Browser-first Vite development and production scripts; Electron is not launched by the default scripts.
 - PWA manifest, SVG application icon, service worker registration, application-shell caching, and same-origin resource caching.
-- IndexedDB storage for the active project and imported binary assets.
-- Automatic local project save after edits and restoration on next launch.
-- JSON project backup download and JSON project import.
+- IndexedDB storage for one active project and imported binary asset Blobs.
+- Automatic local project save and restoration.
+- Browser JSON project import and JSON backup download.
 - Asset import through the browser file picker; imported binary data is retained in IndexedDB.
-- Existing editor workspaces and preview retained.
+- Existing basic Scene Builder, Storyboard visualization, Character Manager, Variables Manager, and simplified preview retained.
+- GitHub Actions browser build workflow passed `npm ci`, `npm run typecheck`, and `npm run build` on the browser foundation branch commit.
 
-## Still to implement
-- Multi-project library, project naming/management, and explicit storage quota/recovery UI.
-- ZIP project bundles containing project JSON and binary assets.
-- Asset retrieval/preview in the editor and exported player.
-- Narrative engine and conditional routing.
-- Editable storyboard connections, priorities, fallback, and End Game.
-- State effects per Sub-scene and choice.
-- Character staging, CG, overlays, particles, and persistent audio channels.
-- Save slots and runtime state serialization.
+## Not yet implemented / not yet verified
+- Multi-project library, complete recovery and storage quota UX.
+- Complete ZIP project bundles containing project JSON and all binary assets.
+- Asset retrieval/preview, robust path resolution, and exported-player asset access.
+- Full narrative engine, typed state effects, conditional routing, priorities, fallback, and End Game.
+- Fully editable Storyboard connections.
+- Full character staging, CG, overlays, particles, and persistent visual effects.
+- Actual persistent music/ambience channels and one-shot SFX/voiceover behavior.
+- Save slots and complete runtime state serialization.
 - Custom HTML/CSS/JS UI authoring and safe runtime API.
-- Readable XML export and independently packaged web player.
-- Automated unit, integration, and browser offline tests.
-- Remove legacy Electron source/dependencies after browser migration is validated.
+- Readable XML export and independently packaged portable game player.
+- Automated unit/integration/browser offline tests.
+- Removal of legacy Electron source/dependencies after browser migration validation.
+- Successful GitHub Pages deployment and real-browser offline verification.
 
-## Validation status
-This branch has not yet been run through npm install, TypeScript checks, production build, or browser offline tests. Those checks must pass before release.
+## Next milestone
+M1 — Project library, persistence, recovery, and complete asset-aware ZIP import/export. Follow the acceptance criteria and direct-to-main commit protocol in the progress/agent report.
+
+## Validation caveat
+A successful GitHub Actions build is evidence of dependency installation, type checking, and bundling only. It does not prove end-to-end runtime behavior, offline operation, GitHub Pages deployment, or feature completeness.

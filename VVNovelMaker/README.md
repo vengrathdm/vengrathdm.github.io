@@ -1,6 +1,10 @@
 # Vengrath's VNovel Maker — Browser Foundation 0.2
 
-VNovel Maker is being migrated from an Electron prototype to a browser-first application. The target is an installable Progressive Web App (PWA) that works online and can reopen offline after its first successful load.
+VNovel Maker is a browser-first visual novel authoring application in active development. The target is an installable Progressive Web App that works online and can reopen offline after its first successful load.
+
+## Required contributor reading
+
+**All AI agents and contributors must read [VNOVEL_MAKER_PROGRESS_MAP_AND_AGENT_REPORT.md](./VNOVEL_MAKER_PROGRESS_MAP_AND_AGENT_REPORT.md) before making changes.** It contains the product definition, architecture constraints, progress map, acceptance criteria, known limitations, and handoff instructions. Every commit that changes VNovel Maker must update that report in the same commit. The project owner has requested direct commits to `main`; do not create pull requests unless that instruction changes.
 
 ## Run the browser application
 
@@ -25,21 +29,19 @@ Deploy the contents of `dist/` to a static HTTPS host. The Vite base path is rel
 
 ## Browser storage and portability
 
-The active project is autosaved in IndexedDB. Imported asset files are stored as binary Blobs in IndexedDB rather than temporary file-system paths. Save downloads a readable JSON project backup, and Open imports one. Browser storage is local to that browser profile and device; clearing site data can remove locally stored projects, so users should keep backups. ZIP bundles and a managed multi-project library are planned follow-up work.
+The current foundation autosaves one active project in IndexedDB. Imported asset files are stored as binary Blobs in IndexedDB rather than temporary file-system paths. Save downloads a readable JSON project backup, and Open imports one. **The current JSON backup does not include imported binary assets and is not yet a complete portable project backup.** Browser storage is local to that browser profile and device; clearing site data can remove locally stored projects. Keep backups and do not clear site data until complete ZIP bundles are implemented.
 
 ## Offline behavior
 
-A service worker caches the application shell and same-origin application resources. Load the app successfully online once before offline use. Browser storage and offline availability depend on browser policy and available disk space. Deploy over HTTPS (localhost is treated as a secure development context).
+A service worker caches the application shell and same-origin application resources. Load the app successfully online once before offline use. Browser storage and offline availability depend on browser policy and available disk space. Deploy over HTTPS (localhost is treated as a secure development context). Real-browser offline behavior and Pages deployment still require verification.
 
-## Current migration status
+## Current development scope
 
 The existing Scene Builder, Storyboard visualization, Character Manager, Variables workspace, and simplified preview are retained. The browser foundation adds local autosave, JSON import/export, binary asset storage, PWA metadata, and a service worker.
 
-This is an incremental migration, not a feature-complete product. Conditional narrative routing, editable graph connections, state-effect authoring, full character staging, persistent audio channels, save slots, ZIP bundles, XML export, and exported player packaging remain unimplemented. Electron source and development dependencies are retained temporarily, but the default development and production scripts now run the browser app.
+This is an incremental prototype, not a feature-complete product. Multi-project management, asset-aware ZIP bundles, conditional narrative routing, editable graph connections, state-effect authoring, full character staging, persistent audio channels, save slots, custom HTML/CSS/JS UI, XML export, and portable game packaging remain future work. Legacy Electron sources/dependencies remain temporarily during migration.
 
-## Deployment
-
-Build the app and deploy `dist/` as a static site. Preserve the deployed subpath. Do not point GitHub Pages directly at TypeScript source; deploy the generated output.
+See [IMPLEMENTATION_STATUS.md](./IMPLEMENTATION_STATUS.md) for a concise status snapshot and the mandatory [progress map and agent report](./VNOVEL_MAKER_PROGRESS_MAP_AND_AGENT_REPORT.md) for the full roadmap and acceptance criteria.
 
 ## Privacy
 
