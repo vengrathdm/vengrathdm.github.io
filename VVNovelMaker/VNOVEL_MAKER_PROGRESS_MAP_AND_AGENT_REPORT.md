@@ -14,7 +14,8 @@
 **Product:** Vengrath's VNovel Maker  
 **Product direction:** Browser-first, installable PWA; offline-capable after first successful online load; designed for nontechnical visual-novel authors.  
 **Current baseline:** Browser Foundation 0.2  
-**Browser foundation baseline commit:** `b331690a89a6e6953d5dad2a88fbdb2dffd96764` (merge of PR #177).\n**Latest M1 implementation commit:** `428e99a7e5997785aa97a345feda42ee8a2baa56` (project library UI and migration correction).  
+**Browser foundation baseline commit:** `b331690a89a6e6953d5dad2a88fbdb2dffd96764` (merge of PR #177).
+**Latest M1 implementation commit:** `428e99a7e5997785aa97a345feda42ee8a2baa56` (project library UI and migration correction).  
 **Current report status:** Roadmap and agent handoff established. The product is not feature-complete.
 
 ---
@@ -252,7 +253,8 @@ After each commit:
 - Added stable optional project identity and creation/update timestamps while retaining schemaVersion 1 compatibility for existing projects.
 - Expanded IndexedDB project storage from a single active-project record to multiple project records using the existing object store; the legacy active-project record is migrated on first library access.
 - Added project library listing, opening, renaming, duplication, and deletion, plus creating and saving distinct projects.
-- Imported legacy JSON projects are assigned a stable local project identity and saved as separate library entries.\n- The README and implementation snapshot were synchronized with the new Project Library capability and remaining M1 limitations.
+- Imported legacy JSON projects are assigned a stable local project identity and saved as separate library entries.
+- The README and implementation snapshot were synchronized with the new Project Library capability and remaining M1 limitations.
 - Updated app status and this report in the same commit.
 - CI run for the initial implementation commit `708f2eab950bac3704db222970f100addc67f39e` failed at `npm run typecheck` due to malformed newline escape characters in `App.tsx` (TS1127/TS1434). The source was corrected in follow-up commit `428e99a7e5997785aa97a345feda42ee8a2baa56`; the corrected revision still requires a successful CI run. No browser automation or manual browser test was available during implementation.
 - Known limitation: imported asset Blobs remain in a separate global asset store; project-specific asset ownership/cleanup and ZIP import/export are not implemented. JSON backups still omit binary assets.

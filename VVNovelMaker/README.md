@@ -29,7 +29,7 @@ Deploy the contents of `dist/` to a static HTTPS host. The Vite base path is rel
 
 ## Browser storage and portability
 
-The current foundation stores multiple projects in IndexedDB and provides a Project Library to create, open, rename, duplicate, and delete them. Imported asset files are stored as binary Blobs in IndexedDB rather than temporary file-system paths. Save downloads a readable JSON project backup, and Open imports one. **The current JSON backup does not include imported binary assets and is not yet a complete portable project backup.** Browser storage is local to that browser profile and device; clearing site data can remove locally stored projects. Keep backups and do not clear site data until complete ZIP bundles are implemented.
+The current foundation autosaves one active project in IndexedDB. Imported asset files are stored as binary Blobs in IndexedDB rather than temporary file-system paths. Save downloads a readable JSON project backup, and Open imports one. **The current JSON backup does not include imported binary assets and is not yet a complete portable project backup.** Browser storage is local to that browser profile and device; clearing site data can remove locally stored projects. Keep backups and do not clear site data until complete ZIP bundles are implemented.
 
 ## Offline behavior
 
@@ -37,9 +37,9 @@ A service worker caches the application shell and same-origin application resour
 
 ## Current development scope
 
-The Project Library, Scene Builder, Storyboard visualization, Character Manager, Variables workspace, and simplified preview are available. The browser foundation adds local autosave, JSON import/export, binary asset storage, PWA metadata, and a service worker.
+The existing Scene Builder, Storyboard visualization, Character Manager, Variables workspace, and simplified preview are retained. The browser foundation adds local autosave, JSON import/export, binary asset storage, PWA metadata, and a service worker.
 
-This is an incremental prototype, not a feature-complete product. Asset-aware ZIP bundles, complete recovery and storage-quota UX, conditional narrative routing, editable graph connections, state-effect authoring, full character staging, persistent audio channels, save slots, custom HTML/CSS/JS UI, XML export, and portable game packaging remain future work. Legacy Electron sources/dependencies remain temporarily during migration.
+This is an incremental prototype, not a feature-complete product. Multi-project management, asset-aware ZIP bundles, conditional narrative routing, editable graph connections, state-effect authoring, full character staging, persistent audio channels, save slots, custom HTML/CSS/JS UI, XML export, and portable game packaging remain future work. Legacy Electron sources/dependencies remain temporarily during migration.
 
 See [IMPLEMENTATION_STATUS.md](./IMPLEMENTATION_STATUS.md) for a concise status snapshot and the mandatory [progress map and agent report](./VNOVEL_MAKER_PROGRESS_MAP_AND_AGENT_REPORT.md) for the full roadmap and acceptance criteria.
 
