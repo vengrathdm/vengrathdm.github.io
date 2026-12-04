@@ -280,7 +280,7 @@ The loader assigns a deterministic project identity to legacy bundles that preda
 
 ## Portable player bundle validation status
 
-The new bundle parser and hosted portable-player acceptance coverage are wired into the VNovel Maker CI workflow. The import screen remains available after a malformed bundle is rejected, allowing the user to select a corrected archive without reloading the player route. Validation of the implementation revision is pending.
+The new bundle parser and hosted portable-player acceptance coverage are wired into the VNovel Maker CI workflow. The import screen remains available after a malformed bundle is rejected, allowing the user to select a corrected archive without reloading the player route. Validation passed on commit `5f853eb4658e630e30d89eab2a4fb4d650c7467e`: VNovel Maker workflow `47431337998` passed typecheck, production build, all seven unit-test suites, and Chromium browser acceptance. GitHub Pages deployment `47431336708` and site publish `47431337997` also succeeded.
 
 
 ## Portable bundle entry point
@@ -291,3 +291,10 @@ The editor top bar now includes a Bundle Player action that opens the portable Z
 ## Portable bundle parser test corrections (2026-12-04)
 
 The first parser test run exposed two assertions that did not match actual data semantics: Blob contents must be read asynchronously with `arrayBuffer()` rather than inferred from the Blob's length, and duplicate manifest IDs were being masked by the subsequent asset-count mismatch check. The test now compares the actual media bytes, and the parser detects duplicate manifest IDs before checking the total count so malformed bundles receive the more specific diagnostic. The prior revision passed typecheck and production build plus all pre-existing suites; only the new parser suite failed. Revalidation is pending.
+
+
+## Portable bundle player — validation passed (2026-12-04)
+
+The hosted portable bundle player passed the complete VNovel Maker workflow on commit `5f853eb4658e630e30d89eab2a4fb4d650c7467e`, run `47431337998`. Validation included TypeScript checking, production build, ZIP/condition/state/runtime/project/snapshot/playable-bundle unit suites, Chromium installation, and browser acceptance. Chromium opened the exported `.vnovel.zip` directly in a separate clean browser context, rendered the bundled staged character sprites, CG, and overlays, and confirmed the editor toolbar was not mounted. GitHub Pages deployment `47431336708` and site publish `47431337997` also succeeded.
+
+The first parser CI attempt exposed test harness and assertion defects: generated ESM test modules needed explicit `.mjs` import suffixes; Blob byte assertions needed to read `arrayBuffer()`; and duplicate manifest IDs needed to be detected before the aggregate asset-count check. Those issues were corrected and the full suite passed. The bundle player is still served by the hosted VNovel Maker application; this milestone does not produce a self-contained offline HTML or desktop executable. Bundle assets are read into memory, while runtime save slots remain local to the browser profile.

@@ -756,3 +756,11 @@ The first Pages smoke run for the character-expression commit exposed an unrelat
 - The first `test:playable` run exposed a test assertion that compared a zero-filled byte array of the Blob's size rather than reading the actual Blob data. The test now awaits `Blob.arrayBuffer()` and compares the stored media bytes.
 - Duplicate manifest asset IDs were caught by the general asset-count check before the duplicate-ID branch. The parser now checks duplicate manifest IDs first, producing a specific diagnostic and making duplicate-media tampering distinguishable from incomplete manifests.
 - The first run's only failures were in these new tests; typecheck, production build, and the six existing unit suites passed. Revalidation pending.
+
+
+### 2026-12-04 — Portable bundle player validation passed
+- The complete VNovel Maker workflow passed on commit `5f853eb4658e630e30d89eab2a4fb4d650c7467e`, run `47431337998`: typecheck, production build, all seven unit suites (including the new playable-bundle suite), and Chromium browser acceptance.
+- Browser acceptance exported the project ZIP, opened `?player=import` in a separate clean browser context, selected the archive directly, and verified the included layered sprites, CG illustration, and overlay render in the standalone player without mounting the editor or importing the project into editor storage.
+- GitHub Pages deployment `47431336708` and site publish `47431337997` succeeded for the same revision.
+- The first parser test attempts failed on the test harness's extensionless ESM imports, an incorrect Blob-byte assertion, and diagnostic ordering for duplicate manifest IDs. The harness and assertions/parser ordering were corrected; the final full workflow is green.
+- The editor now exposes a Bundle Player action beside the local-project Player launch. This is portable ZIP playback through the hosted app, not a self-contained offline HTML or desktop executable. Runtime save slots remain browser-profile-local; physical-device acceptance and offline executable packaging remain open.
