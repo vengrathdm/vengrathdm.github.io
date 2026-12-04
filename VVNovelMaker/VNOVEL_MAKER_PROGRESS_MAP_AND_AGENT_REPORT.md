@@ -591,3 +591,8 @@ The first Pages smoke run for the character-expression commit exposed an unrelat
 - Filter hidden sprites by their individual stage record before loading media. Character IDs are not unique stage identities because a character may appear multiple times in one Sub-scene.
 - Expanded the staging row grid for layer and visibility controls and tightened the React Flow / runtime notice selectors in the End Game browser test.
 - Validation is pending the current VNovel Maker and Pages workflows.
+
+
+### 2026-12-04 — End Game acceptance lifecycle correction
+- Corrected the browser test to account for the intended runtime lifecycle: reaching END GAME closes the preview modal automatically, so the test now waits for the terminal notice and proceeds directly to ZIP export.
+- The preceding workflow passed typecheck, production build, ZIP, condition, and state tests. Its browser test confirmed the End Game route closed the modal, then failed on an obsolete attempt to close that already-closed modal. Revalidation is pending.

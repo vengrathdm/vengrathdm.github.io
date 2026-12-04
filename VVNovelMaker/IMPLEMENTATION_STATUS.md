@@ -164,3 +164,8 @@ The Storyboard now renders a dedicated END GAME terminal node. Connections targe
 ## Follow-up correctness adjustment — staging identity and terminal selectors (2026-12-04)
 
 Visibility is now filtered by each stage record before sprite loading, rather than looking records up by character ID. This preserves independent visibility when the same character is staged more than once. The staging grid now explicitly allocates columns for the added layer and visibility controls. The End Game browser acceptance selectors now target React Flow node data IDs and the editor save-state notice. Validation is pending.
+
+
+## End Game browser acceptance lifecycle correction (2026-12-04)
+
+The runtime closes the preview modal when an End Game route is reached. The browser acceptance now waits for the terminal notice and continues without attempting to close an already-dismissed modal. The preceding run confirmed all typecheck, build, and unit suites passed; browser acceptance reached the terminal route and exposed only this stale close-button action. Validation is pending.

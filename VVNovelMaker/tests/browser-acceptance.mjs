@@ -139,7 +139,6 @@ try {
   assert.ok((await page.locator(".player-stage").getAttribute("class")).includes("transition-fade"), "the second Sub-scene should retain its selected transition");
   await page.getByRole("button", { name: "Finish Game Scene" }).click();
   await page.locator(".save-state").getByText("End Game route reached", { exact: true }).waitFor();
-  await page.locator(".player-modal .player-top .icon-button").click();
 
   const [download] = await Promise.all([
     page.waitForEvent("download"),
