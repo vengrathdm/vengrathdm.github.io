@@ -37,7 +37,7 @@ The owner's active priorities, in order, are: **(1) Visual Presentation, (2) Sto
 
 ## Current limitations and remaining product work
 
-- Storyboard conditions, priorities, and fallback metadata are editable and persisted, but the narrative engine does not yet evaluate routes at Game Scene completion.
+- Storyboard conditions, priorities, and fallback metadata are editable and persisted. A shared condition parser and deterministic route resolver now evaluate routes at Game Scene completion; state effects and live mutable runtime state remain unimplemented.
 - Character staging, background, CG, overlay image references, and transition metadata are editable; the authoring preview renders multiple staged sprites, CG, and static overlays. It is not yet a full runtime renderer.
 - CSS Fade, Dissolve, and Slide entrance effects are implemented in the authoring preview only. Runtime transition state, animated particles, persistent overlay/effect channels, and full CG composition in the standalone player remain unimplemented.
 - Music, ambience, SFX, and voiceover references are stored in the project model; audio playback/mixing and one-shot/replay semantics are not implemented yet.
@@ -70,3 +70,12 @@ The project model adds optional `overlayAssetIds` without changing the current s
 The first implementation commit `126f65a456787a42d2875501c28185b4f24ff6b2` passed GitHub Actions run `47393569598`: `npm ci`, `npm run typecheck`, `npm run build`, `npm run test:zip`, Chromium installation, and the existing `npm run test:browser` suite. The Pages build/deployment completed in run `47393568570`.
 
 The browser suite is now being extended to exercise two staged sprites, CG, overlay images, Fade selection, and visual-reference survival through ZIP import and project duplication. That expanded run has not yet been validated. The separate site publication smoke workflow failed again; it is not the VNovel Maker application test workflow.
+
+
+## Storyboard routing engine — initial implementation (2026-12-04)
+
+A shared, UI-independent condition parser and deterministic Game Scene route resolver are now included. Conditions support variable names, numbers, quoted strings, Boolean literals, parentheses, comparisons, `!`, `&&`, `||`, and `disposition("character-id")`. Boolean variables represent flags. Routes use ascending priority (lower first), preserve insertion order for ties, evaluate regular routes before a single fallback, and support explicit End Game destinations. Invalid conditions are surfaced as routing errors; fallback conditions must be blank.
+
+The Storyboard workspace now provides a Route Evaluator using variable initial values and character profile dispositions, plus project routing diagnostics. The runtime preview resolves a destination when a Game Scene finishes. State effects, choice effects, and live mutable game state are not yet implemented, so this first evaluator/preview uses the current project defaults.
+
+Seven condition/routing unit tests were added. The visual preview browser test now selects the Position control at index 2, matching the actual three-select staging row.

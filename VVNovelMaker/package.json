@@ -10,6 +10,7 @@
     "preview": "vite preview --host 0.0.0.0",
     "typecheck": "tsc -b --pretty false",
     "test:zip": "node --test tests/zip-bundle.test.mjs",
+    "test:conditions": "node --test tests/condition-engine.test.mjs",
     "test:browser": "node tests/browser-acceptance.mjs"
   },
   "dependencies": {

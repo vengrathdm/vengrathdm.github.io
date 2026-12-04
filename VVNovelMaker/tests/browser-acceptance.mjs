@@ -77,9 +77,9 @@ try {
   await page.getByRole("button", { name: "Stage Character" }).click();
   const stageRows = page.locator(".staging-row");
   await stageRows.nth(0).locator("select").nth(1).selectOption({ label: "tiny.png" });
-  await stageRows.nth(0).locator("select").nth(3).selectOption("left");
+  await stageRows.nth(0).locator("select").nth(2).selectOption("left");
   await stageRows.nth(1).locator("select").nth(1).selectOption({ label: "tiny.png" });
-  await stageRows.nth(1).locator("select").nth(3).selectOption("right");
+  await stageRows.nth(1).locator("select").nth(2).selectOption("right");
   const cgSelect = page.locator(".form-scroll label.field").filter({ hasText: "CG / event illustration" }).locator("select");
   const tinyAssetId = await cgSelect.locator("option").nth(1).getAttribute("value");
   await cgSelect.selectOption(tinyAssetId);

@@ -10,6 +10,7 @@ import "reactflow/dist/style.css";
 import type { Asset, GameScene, Subscene, VNovelProject } from "./types";
 import { createStarterProject, isProject, makeId } from "./project";
 import { createStoredZip, readStoredZip } from "./zip-bundle";
+import { resolveSceneRoute, validateRouting, type ConditionContext } from "./condition-engine";
 
 type Workspace = "scene" | "storyboard" | "characters" | "variables" | "assets";
 const nav: { id: Workspace; label: string; icon: typeof BookOpen }[] = [
@@ -34,6 +35,8 @@ export default function App() {
   const [savedProjects, setSavedProjects] = useState<StoredProjectSummary[]>([]);
   const [storageUsage, setStorageUsage] = useState<{ usage?: number; quota?: number }>({});
   const [selectedConnectionId, setSelectedConnectionId] = useState("");
+  const [routeTestSceneId, setRouteTestSceneId] = useState(project.scenes[0].id);
+  const [routeTestMessage, setRouteTestMessage] = useState("");
   const [previewBackgroundUrl, setPreviewBackgroundUrl] = useState("");
   const [previewCgUrl, setPreviewCgUrl] = useState("");
   const [previewStageSprites, setPreviewStageSprites] = useState<Array<{ characterId: string; characterName: string; url: string; position: "left" | "center" | "right"; expression: string }>>([]);
@@ -110,6 +113,12 @@ export default function App() {
   const activeScene = project.scenes.find(s => s.id === activeSceneId) ?? project.scenes[0];
   const activeSubscene = activeScene?.subscenes.find(s => s.id === activeSubsceneId) ?? activeScene?.subscenes[0];
   const selectedConnection = project.connections.find(connection => connection.id === selectedConnectionId);
+  const routingContext: ConditionContext = {
+    variables: Object.fromEntries(project.variables.map(variable => [variable.name, variable.initialValue])),
+    dispositions: Object.fromEntries(project.characters.map(character => [character.id, character.disposition]))
+  };
+  const effectiveRouteTestSceneId = project.scenes.some(scene => scene.id === routeTestSceneId) ? routeTestSceneId : project.scenes[0]?.id ?? "";
+  const routingDiagnostics = validateRouting(project.scenes.map(scene => scene.id), project.connections, routingContext, project.scenes[0]?.id);
   useEffect(() => {
     let disposed = false;
     const objectUrls: string[] = [];
@@ -619,7 +628,7 @@ export default function App() {
               setSelectedConnectionId(created.id);
               setNotice("Storyboard connection created");
             }} onEdgeClick={(_, edge) => setSelectedConnectionId(edge.id)}><Background color="#343b49" gap={22}/><MiniMap/><Controls/></ReactFlow></div>
-            <div className="graph-note">Drag from one scene handle to another to create a directed route. Select a route to edit its condition, priority and fallback behavior. Routing execution is a separate narrative-engine milestone.</div>
+            <div className="graph-note">Routes are evaluated when a Game Scene finishes. Lower numeric priority wins; equal priorities preserve connection creation order. If no regular condition matches, the first enabled fallback route is used. Use blank conditions for an unconditional route.</div>
             <div className="route-editor">
               <div className="route-editor-heading"><strong>Connection properties</strong><button className="secondary-button" onClick={() => {
                 const created = { id: makeId(), fromSceneId: activeSceneId, toSceneId: "END" as const, condition: "", priority: project.connections.length + 1, fallback: false, enabled: true };
@@ -630,15 +639,34 @@ export default function App() {
                 <div className="route-fields">
                   <label className="field"><span>From Game Scene</span><select value={selectedConnection.fromSceneId} onChange={e => updateProject(p => ({ ...p, connections: p.connections.map(c => c.id === selectedConnection.id ? { ...c, fromSceneId: e.target.value } : c) }))}>{project.scenes.map(scene => <option key={scene.id} value={scene.id}>{scene.name}</option>)}</select></label>
                   <label className="field"><span>Destination</span><select value={selectedConnection.toSceneId} onChange={e => updateProject(p => ({ ...p, connections: p.connections.map(c => c.id === selectedConnection.id ? { ...c, toSceneId: e.target.value } : c) }))}><option value="END">End Game</option>{project.scenes.filter(scene => scene.id !== selectedConnection.fromSceneId).map(scene => <option key={scene.id} value={scene.id}>{scene.name}</option>)}</select></label>
-                  <label className="field"><span>Condition expression</span><input value={selectedConnection.condition} placeholder="e.g. trust >= 3" onChange={e => updateProject(p => ({ ...p, connections: p.connections.map(c => c.id === selectedConnection.id ? { ...c, condition: e.target.value } : c) }))}/></label>
+                  <label className="field"><span>Condition expression</span><input value={selectedConnection.condition} placeholder='e.g. trust >= 3 && disposition("character-id") > 50' onChange={e => updateProject(p => ({ ...p, connections: p.connections.map(c => c.id === selectedConnection.id ? { ...c, condition: e.target.value } : c) }))}/></label>
                   <label className="field"><span>Priority (lower runs first)</span><input type="number" value={selectedConnection.priority} onChange={e => updateProject(p => ({ ...p, connections: p.connections.map(c => c.id === selectedConnection.id ? { ...c, priority: Number(e.target.value) } : c) }))}/></label>
                 </div>
+                <p className="route-help">Syntax: variable names, numbers, quoted text, true/false, parentheses, comparisons (==, !=, &gt;, &gt;=, &lt;, &lt;=), NOT (!), AND (&amp;&amp;), OR (||). Character disposition: disposition("character-id") &gt;= 60. Boolean variables act as flags. A fallback route must have a blank condition.</p>
                 <div className="route-flags">
-                  <label><input type="checkbox" checked={Boolean(selectedConnection.fallback)} onChange={e => updateProject(p => ({ ...p, connections: p.connections.map(c => c.id === selectedConnection.id ? { ...c, fallback: e.target.checked } : c) }))}/> Fallback route</label>
+                  <label><input type="checkbox" checked={Boolean(selectedConnection.fallback)} onChange={e => updateProject(p => ({ ...p, connections: p.connections.map(c => c.id === selectedConnection.id ? { ...c, fallback: e.target.checked, condition: e.target.checked ? "" : c.condition } : c) }))}/> Fallback route</label>
                   <label><input type="checkbox" checked={selectedConnection.enabled !== false} onChange={e => updateProject(p => ({ ...p, connections: p.connections.map(c => c.id === selectedConnection.id ? { ...c, enabled: e.target.checked } : c) }))}/> Enabled</label>
                   <button className="secondary-button danger" onClick={() => { updateProject(p => ({ ...p, connections: p.connections.filter(c => c.id !== selectedConnection.id) })); setSelectedConnectionId(""); }}>Delete connection</button>
                 </div>
               </> : <p className="empty-state">Select a graph connection or add an End Game route to edit its routing properties.</p>}
+            </div>
+            <div className="route-inspector">
+              <div className="route-editor-heading"><strong>Route evaluator</strong><span>Initial project state</span></div>
+              <div className="route-test-controls">
+                <label className="field"><span>Game Scene to finish</span><select value={effectiveRouteTestSceneId} onChange={e => { setRouteTestSceneId(e.target.value); setRouteTestMessage(""); }}>{project.scenes.map(scene => <option key={scene.id} value={scene.id}>{scene.name}</option>)}</select></label>
+                <button className="secondary-button" onClick={() => {
+                  const result = resolveSceneRoute(effectiveRouteTestSceneId, project.connections, routingContext);
+                  if (result.kind === "route") setRouteTestMessage(`Next: ${project.scenes.find(scene => scene.id === result.destinationSceneId)?.name ?? result.destinationSceneId}`);
+                  else if (result.kind === "end") setRouteTestMessage("End Game");
+                  else if (result.kind === "none") setRouteTestMessage("No enabled route matched; this scene has no fallback.");
+                  else setRouteTestMessage(`Route error: ${result.error}`);
+                }}>Evaluate route</button>
+              </div>
+              {routeTestMessage && <p className="route-test-result" role="status">{routeTestMessage}</p>}
+              <div className="route-diagnostics">
+                <strong>Project routing diagnostics · {routingDiagnostics.length}</strong>
+                {routingDiagnostics.length ? routingDiagnostics.slice(0, 8).map((item, index) => <p key={`${item.connectionId ?? item.sceneId ?? "diagnostic"}-${index}`} className={`diagnostic-${item.severity}`}>{item.severity.toUpperCase()}: {item.message}</p>) : <p className="diagnostic-ok">No routing issues detected for the current project state.</p>}
+              </div>
             </div>
           </div>}
 
@@ -678,7 +706,21 @@ export default function App() {
               {currentPlayback?.type === "choice" && <div className="player-choices">{currentPlayback.options.map(o => <button key={o.id} onClick={() => { setNotice(`Selected: ${o.text}`); setPlaying(false); }}>{o.text}</button>)}</div>}
             </div>
           </div>
-          <div className="player-controls"><span>Sub-scene {Math.min(playIndex + 1, activeScene?.subscenes.length ?? 1)} / {activeScene?.subscenes.length ?? 0}</span><button className="play-button" onClick={() => { if (playIndex + 1 >= (activeScene?.subscenes.length ?? 0)) setPlaying(false); else setPlayIndex(i => i + 1); }}>{playIndex + 1 >= (activeScene?.subscenes.length ?? 0) ? "Finish Preview" : "Continue"} <ChevronDown size={14}/></button></div>
+          <div className="player-controls"><span>Sub-scene {Math.min(playIndex + 1, activeScene?.subscenes.length ?? 1)} / {activeScene?.subscenes.length ?? 0}</span><button className="play-button" onClick={() => {
+            if (playIndex + 1 < (activeScene?.subscenes.length ?? 0)) { setPlayIndex(i => i + 1); return; }
+            const result = activeScene ? resolveSceneRoute(activeScene.id, project.connections, routingContext) : { kind: "none" as const };
+            if (result.kind === "route") {
+              const nextScene = project.scenes.find(scene => scene.id === result.destinationSceneId);
+              if (!nextScene) { setNotice("Route destination is missing"); setPlaying(false); return; }
+              setActiveSceneId(nextScene.id); setActiveSubsceneId(nextScene.subscenes[0]?.id ?? ""); setPlayIndex(0);
+              setNotice(`Preview routed to ${nextScene.name}`);
+            } else {
+              if (result.kind === "end") setNotice("End Game route reached");
+              else if (result.kind === "error") setNotice(`Route error: ${result.error}`);
+              else setNotice("No matching route; preview ended");
+              setPlaying(false);
+            }
+          }}>{playIndex + 1 >= (activeScene?.subscenes.length ?? 0) ? "Finish Game Scene" : "Continue"} <ChevronDown size={14}/></button></div>
         </div>
       </div>}
     </div>
