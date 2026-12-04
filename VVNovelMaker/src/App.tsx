@@ -1,4 +1,5 @@
-import { useMemo, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { downloadProjectJson, loadProjectLocally, saveAssetBlob, saveProjectLocally } from "./browser-storage";
 import {
   BookOpen, Boxes, Braces, ChevronDown, CirclePlay, FilePlus2, FolderOpen,
   GitBranch, Image, Layers3, Plus, Save, Settings2, SlidersHorizontal,
@@ -26,7 +27,33 @@ export default function App() {
   const [playing, setPlaying] = useState(false);
   const [playIndex, setPlayIndex] = useState(0);
   const [notice, setNotice] = useState("Project ready");
-  const [projectPath, setProjectPath] = useState("");
+  const [projectPath, setProjectPath] = useState("Local browser project");
+  const [storageReady, setStorageReady] = useState(false);
+  const projectInputRef = useRef<HTMLInputElement>(null);
+  const assetInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    let active = true;
+    loadProjectLocally().then(saved => {
+      if (!active) return;
+      if (saved && isProject(saved)) {
+        setProject(saved);
+        setActiveSceneId(saved.scenes[0]?.id ?? "");
+        setActiveSubsceneId(saved.scenes[0]?.subscenes[0]?.id ?? "");
+        setProjectPath("Local browser project");
+        setNotice("Previous project restored");
+      }
+      setStorageReady(true);
+    }).catch(() => {
+      if (active) { setNotice("Local storage unavailable; use project downloads for backup."); setStorageReady(true); }
+    });
+    return () => { active = false; };
+  }, []);
+
+  useEffect(() => {
+    if (!storageReady) return;
+    saveProjectLocally(project).catch(() => setNotice("Could not autosave locally. Download a project backup."));
+  }, [project, storageReady]);
 
   const activeScene = project.scenes.find(s => s.id === activeSceneId) ?? project.scenes[0];
   const activeSubscene = activeScene?.subscenes.find(s => s.id === activeSubsceneId) ?? activeScene?.subscenes[0];
@@ -59,32 +86,48 @@ export default function App() {
     setWorkspace("scene");
   }
   async function save() {
-    if (!window.vnovel) { setNotice("Desktop file actions are available in the Electron build."); return; }
-    const result = await window.vnovel.saveProject(project);
-    if (!result.canceled) { setProjectPath(result.filePath ?? ""); setNotice("Project saved"); }
-  }
-  async function open() {
-    if (!window.vnovel) { setNotice("Open is available in the Electron build."); return; }
-    const result = await window.vnovel.openProject();
-    if (!result.canceled && result.project && isProject(result.project)) {
-      setProject(result.project);
-      setActiveSceneId(result.project.scenes[0]?.id ?? "");
-      setActiveSubsceneId(result.project.scenes[0]?.subscenes[0]?.id ?? "");
-      setProjectPath(result.filePath ?? "");
-      setNotice("Project opened");
-    } else if (!result.canceled) setNotice("The selected file is not a supported VNovel project.");
-  }
-  async function importAssets() {
-    if (!window.vnovel) { setNotice("Asset import is available in the Electron build."); return; }
-    const imported = await window.vnovel.importAssets();
-    if (imported.length) {
-      const assets: Asset[] = imported.map(a => ({
-        ...a, id: makeId(),
-        category: ["png", "jpg", "jpeg", "webp", "gif"].includes(a.extension) ? "other" : "audio"
-      }));
-      updateProject(p => ({ ...p, assets: [...p.assets, ...assets] }));
-      setNotice(`${assets.length} asset(s) added to project references`);
+    try {
+      await saveProjectLocally(project);
+      downloadProjectJson(project);
+      setProjectPath("Local browser project");
+      setNotice("Project saved; JSON backup downloaded");
+    } catch {
+      setNotice("Save failed. Check browser storage permissions and try again.");
     }
+  }
+  function open() { projectInputRef.current?.click(); }
+  async function handleProjectFile(file?: File) {
+    if (!file) return;
+    try {
+      const parsed: unknown = JSON.parse(await file.text());
+      if (!isProject(parsed)) throw new Error("Unsupported project schema");
+      setProject(parsed);
+      setActiveSceneId(parsed.scenes[0]?.id ?? "");
+      setActiveSubsceneId(parsed.scenes[0]?.subscenes[0]?.id ?? "");
+      setProjectPath(file.name);
+      setNotice("Project imported and saved locally");
+    } catch {
+      setNotice("Could not open this project. Select a valid VNovel JSON project.");
+    }
+  }
+  function importAssets() { assetInputRef.current?.click(); }
+  async function handleAssetFiles(files: FileList | null) {
+    if (!files?.length) return;
+    const added: Asset[] = [];
+    for (const file of Array.from(files)) {
+      const extension = file.name.split(".").pop()?.toLowerCase() ?? "";
+      const id = makeId();
+      await saveAssetBlob(id, file);
+      added.push({
+        id,
+        name: file.name,
+        path: `asset://${id}`,
+        extension,
+        category: ["png", "jpg", "jpeg", "webp", "gif"].includes(extension) ? "other" : "audio"
+      });
+    }
+    updateProject(p => ({ ...p, assets: [...p.assets, ...added] }));
+    setNotice(`${added.length} asset(s) imported into local project storage`);
   }
 
   const nodes: Node[] = project.scenes.map((scene, i) => ({
@@ -102,11 +145,13 @@ export default function App() {
 
   return (
     <div className="app-shell">
+      <input ref={projectInputRef} type="file" accept=".json,.vnovel.json,application/json" hidden onChange={e => { void handleProjectFile(e.target.files?.[0]); e.currentTarget.value = ""; }} />
+      <input ref={assetInputRef} type="file" accept="image/*,audio/*,video/*" multiple hidden onChange={e => { void handleAssetFiles(e.target.files); e.currentTarget.value = ""; }} />
       <header className="topbar">
         <div className="brand"><div className="brand-mark"><Sparkles size={17}/></div><div><strong>Vengrath's</strong><span>VNovel Maker</span></div></div>
         <div className="project-name"><span className="status-dot"/>{project.name}<ChevronDown size={14}/></div>
         <div className="top-actions">
-          <button className="top-button" onClick={() => { setProject(createStarterProject()); setProjectPath(""); setNotice("New project created"); }}><FilePlus2 size={15}/> New</button>
+          <button className="top-button" onClick={() => { setProject(createStarterProject()); setProjectPath("Local browser project"); setNotice("New project created"); }}><FilePlus2 size={15}/> New</button>
           <button className="top-button" onClick={open}><FolderOpen size={15}/> Open</button>
           <button className="top-button" onClick={save}><Save size={15}/> Save</button>
           <button className="play-button" onClick={() => { setPlaying(true); setPlayIndex(0); }}><CirclePlay size={16}/> Preview</button>
@@ -206,8 +251,8 @@ export default function App() {
           </div>}
 
           {workspace === "assets" && <div className="panel data-panel">
-            <div className="panel-header"><div><h2>Asset Library</h2><p>Imported file references for this project</p></div><button className="secondary-button" onClick={importAssets}><Plus size={14}/> Import Assets</button></div>
-            {project.assets.length ? <div className="asset-grid">{project.assets.map(a => <div className="asset-card" key={a.id}><div className="asset-icon">{["mp3","ogg","wav"].includes(a.extension) ? <Volume2/> : <Image/>}</div><strong>{a.name}</strong><small>{a.extension.toUpperCase()} · {a.category}</small><code>{a.path}</code></div>)}</div> : <div className="empty-state large"><Boxes size={30}/><h3>No assets imported</h3><p>Import image and audio files to reference them in your Sub-scenes.</p><button className="secondary-button" onClick={importAssets}><Plus size={14}/> Import Assets</button></div>}
+            <div className="panel-header"><div><h2>Asset Library</h2><p>Files stored inside this browser project</p></div><button className="secondary-button" onClick={importAssets}><Plus size={14}/> Import Assets</button></div>
+            {project.assets.length ? <div className="asset-grid">{project.assets.map(a => <div className="asset-card" key={a.id}><div className="asset-icon">{["mp3","ogg","wav"].includes(a.extension) ? <Volume2/> : <Image/>}</div><strong>{a.name}</strong><small>{a.extension.toUpperCase()} · {a.category}</small><code>{a.path.startsWith("asset://") ? "Stored in browser database" : a.path}</code></div>)}</div> : <div className="empty-state large"><Boxes size={30}/><h3>No assets imported</h3><p>Import image and audio files to reference them in your Sub-scenes.</p><button className="secondary-button" onClick={importAssets}><Plus size={14}/> Import Assets</button></div>}
           </div>}
         </main>
       </div>
