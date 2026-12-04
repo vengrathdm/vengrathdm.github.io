@@ -776,3 +776,9 @@ The first Pages smoke run for the character-expression commit exposed an unrelat
 - The first browser acceptance attempt timed out after advancing because the test expected the exact text `Sub-scene 2 / 2`, but the player footer includes the Game Scene name before that position text.
 - Updated the assertion to match the position within `.standalone-footer` instead of requiring an exact whole-node match. The portable ZIP load and save-file download completed before the selector timeout; all seven unit suites and the build passed.
 - Application behavior was not changed. Browser revalidation pending.
+
+
+### 2026-12-04 — Portable runtime save exchange validated
+- Portable player save-file export/import passed VNovel Maker workflow `47432514315` on commit `93adb2d148bf34a0a4cfebc8d37881268a13600f`: typecheck, production build, all seven unit suites, and Chromium browser acceptance.
+- Browser acceptance downloaded a JSON save from a portable bundle session, advanced to the second Sub-scene, imported the save, and confirmed the first dialogue and `trust: 3` runtime value were restored. The snapshot validator enforces project identity and schema compatibility.
+- GitHub Pages deployment `47432512722` succeeded. The first browser attempt was a test selector issue (exact matching ignored the scene name preceding the position in the footer); the corrected selector passed. Site publishing for the revision is completing.
