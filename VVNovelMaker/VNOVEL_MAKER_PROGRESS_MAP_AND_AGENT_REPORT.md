@@ -90,7 +90,7 @@ Statuses: **DONE** = implemented and supported by evidence; **PARTIAL** = founda
 | M6 | Character, variable, and visual-effect systems | PARTIAL | Complete character profiles, staging, typed state, overlays, CG, persistent effects |
 | M7 | Audio and presentation system | PLANNED | Persistent independent music/ambience, one-shot SFX, voiceover, fades, typewriter |
 | M8 | Independent player and UIScene/UI authoring | PLANNED | Standalone player, menus/settings/credits, safe custom UI runtime |
-| M9 | Game save/load and progression | PLANNED | Slots, autosaves, full future-affecting runtime state, migration and corruption handling |
+| M9 | Game save/load and progression | PARTIAL | Slots, autosaves, full future-affecting runtime state, migration and corruption handling |
 | M10 | Preview, debugger, validation, automated tests | PARTIAL | Runtime trace/debugger, project diagnostics, unit/integration/browser tests |
 | M11 | XML export and portable game packaging | PLANNED | Readable XML + separate assets + independent player; clean-machine test |
 | M12 | UX polish, documentation, release | PLANNED | Nontechnical user can author, transfer, export, and play a game without code |
@@ -681,3 +681,11 @@ The first Pages smoke run for the character-expression commit exposed an unrelat
 ### 2026-12-04 — Save-slot acceptance IndexedDB version correction
 - Updated the browser acceptance test's direct `indexedDB.open` call from version 2 to version 3 to match the application database upgrade that added the runtime-save object store.
 - The preceding run passed typecheck/build, ZIP/condition/state/runtime/project/snapshot unit tests, and the new save-slot browser sequence (save, reload, restore, continue). It then failed because the test itself requested the obsolete database version while inspecting imported media. Revalidation is pending.
+
+
+### 2026-12-04 — Persistent runtime preview save slots validated
+- Three manual project-scoped runtime preview slots are stored in the new IndexedDB `runtime-saves` object store. The editor preview can save the current scene/Sub-scene position, variables, dispositions, and recorded Choice selections and restore them after a full editor reload.
+- Project deletion removes its runtime save records. Save snapshots are validated through the shared runtime snapshot contract before restore.
+- Chromium acceptance now covers save, advance, close preview, reload editor, restore slot, verify saved dialogue and variable state, and resume story progression. It also continues through ZIP import/media persistence and the existing portability acceptance checks.
+- VNovel Maker workflow `47425821942` passed all unit suites, typecheck, production build, and Chromium browser acceptance on commit `0df296ac66b315b21ffd15d9945de91506a1a82a`. GitHub Pages deployment run `47425821070` and site publish run `47425822004` also succeeded.
+- M9 is PARTIAL: this is authoring-preview save-slot support, not the standalone player's save/load system. Player menu integration, autosaves/checkpoints, migration policy, thumbnails, and persistent audio/visual effect state remain outstanding.
