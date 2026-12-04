@@ -770,3 +770,9 @@ The first Pages smoke run for the character-expression commit exposed an unrelat
 - Added Export Save and Import Save actions to the standalone player. Export serializes the current state through `createRuntimeSnapshot`; import validates with `restoreRuntimeSnapshot` before changing the active playthrough.
 - Save files carry the project identity, location, variables, character dispositions, and recorded Choice selections. The shared validator rejects incompatible project IDs, invalid positions, type mismatches, and invalid Choice references. Imported JSON is size-limited to 1 MB.
 - Chromium acceptance now exports a save from a portable ZIP playthrough, advances the story, imports the save, and checks that the original dialogue position and variable value are restored. Validation pending.
+
+
+### 2026-12-04 — Portable save browser selector correction
+- The first browser acceptance attempt timed out after advancing because the test expected the exact text `Sub-scene 2 / 2`, but the player footer includes the Game Scene name before that position text.
+- Updated the assertion to match the position within `.standalone-footer` instead of requiring an exact whole-node match. The portable ZIP load and save-file download completed before the selector timeout; all seven unit suites and the build passed.
+- Application behavior was not changed. Browser revalidation pending.

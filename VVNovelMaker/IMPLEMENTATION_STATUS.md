@@ -303,3 +303,8 @@ The first parser CI attempt exposed test harness and assertion defects: generate
 ## Portable runtime save files (2026-12-04)
 
 Added explicit JSON save-file export and import to the standalone player. A player can export the current validated runtime snapshot—including Game Scene/Sub-scene position, variables, character dispositions, and recorded Choice selections—and restore it later in another browser profile after opening the same project bundle. Imports pass through the shared snapshot validator, so mismatched project identities, stale scene positions, invalid state types, and unknown Choice selections are rejected. Save files are limited to 1 MB. This supplements the three browser-local save slots; it does not embed progress into the project ZIP automatically. Validation is pending.
+
+
+## Portable save browser assertion correction (2026-12-04)
+
+The first browser acceptance run for portable save-file exchange successfully loaded the game bundle, exported the JSON save, and advanced the player. The test then timed out because it searched for the exact text `Sub-scene 2 / 2`, while the standalone footer intentionally renders the scene name and position together in one text node. The assertion now matches the position within the footer text. This was a browser-test selector issue; typecheck, production build, and all seven unit suites passed. Browser revalidation is pending.

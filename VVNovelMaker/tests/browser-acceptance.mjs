@@ -185,7 +185,7 @@ try {
   ]);
   await saveDownload.saveAs(savePath);
   await portablePage.getByRole("button", { name: "Continue" }).click();
-  await portablePage.getByText("Sub-scene 2 / 2", { exact: true }).waitFor();
+  await portablePage.locator(".standalone-footer").getByText(/Sub-scene 2 \/ 2/).waitFor();
   await portablePage.locator('input[type="file"][accept*="application/json"]').setInputFiles(savePath);
   await portablePage.locator(".standalone-dialogue p").getByText("Recovery checkpoint content", { exact: true }).waitFor();
   await portablePage.locator(".standalone-state").getByText("trust: 3", { exact: true }).waitFor();
