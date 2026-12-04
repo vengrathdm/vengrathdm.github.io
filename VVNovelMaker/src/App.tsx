@@ -19,9 +19,9 @@ type Workspace = "scene" | "storyboard" | "characters" | "variables" | "assets";
 const nav: { id: Workspace; label: string; icon: typeof BookOpen }[] = [
   { id: "scene", label: "Scene Builder", icon: Layers3 },
   { id: "storyboard", label: "Storyboard", icon: GitBranch },
-  { id: "characters", label: "Characters", icon: Users },
+  { id: "characters", label: "Character Manager", icon: Users },
   { id: "variables", label: "Variables", icon: Braces },
-  { id: "assets", label: "Assets", icon: Image }
+  { id: "assets", label: "Asset Library", icon: Image }
 ];
 
 
@@ -701,8 +701,7 @@ export default function App() {
             </button>;
           })}
           <div className="side-divider"/>
-          <div className="side-label">PROJECT</div>
-          <div className="project-tree"><BookOpen size={15}/><span>{project.name}</span></div>
+          <div className="side-label">GAME SCENES</div>
           {project.scenes.map(scene => <button key={scene.id} className={`tree-item ${scene.id === activeSceneId ? "active" : ""}`} onClick={() => { setActiveSceneId(scene.id); setActiveSubsceneId(scene.subscenes[0]?.id ?? ""); setWorkspace("scene"); }}>
             <span className="tree-bullet"/>{scene.name}
           </button>)}
