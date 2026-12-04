@@ -397,3 +397,9 @@ After each commit:
 ### 2026-12-04 — Browser dialog-handler isolation
 - CI run 47383937325 passed dependency install, typecheck, production build, all 8 ZIP unit tests, Chromium installation, recovery restoration (including checkpoint clearing/no repeated prompt), ZIP import into a separate browser profile, binary media persistence in IndexedDB, and duplicate project creation.
 - The test then failed because a persistent dialog listener used to detect an unexpected repeated recovery prompt also dismissed the later project-delete confirmation, racing the dedicated accept handler. The listener is now explicitly removed after the recovery assertion and before deletion testing. The next run will verify source deletion, duplicate media survival, and last-opened restoration.
+
+
+### 2026-12-04 — Stable project-row deletion assertion and offline acceptance
+- Corrected the project deletion test to wait for the exact source project name to disappear from the Project Library, rather than waiting on a positional `.nth(0)` locator that began pointing at the duplicate after list reordering.
+- Added a service-worker acceptance check: wait until the production preview's service worker controls the page, reload once to cache application resources, disable the browser context network, reload again, and verify the project editor and last-opened duplicate render while `navigator.onLine` is false.
+- The preceding run 47384283845 passed typecheck/build and all ZIP unit tests, installed Chromium, and completed earlier browser checks; it failed because the positional row locator remained attached to the duplicate after the source row was deleted. The stable name-based assertion and offline check are pending CI validation.

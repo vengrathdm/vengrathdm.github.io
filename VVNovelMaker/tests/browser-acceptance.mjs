@@ -125,13 +125,25 @@ try {
   assert.ok(duplicateRow, "duplicate project should appear in the library");
   page.once("dialog", dialog => dialog.accept());
   await sourceRow.getByRole("button", { name: "Delete" }).click();
-  await sourceRow.waitFor({ state: "detached" });
-  await duplicateRow.getByRole("button", { name: "Open" }).click();
+  await page.getByRole("dialog").getByText("Browser Acceptance Project", { exact: true }).waitFor({ state: "detached" });
+  const remainingDuplicateRow = page.getByRole("dialog").locator(".project-library-item").filter({ hasText: "Browser Acceptance Project Copy" });
+  await remainingDuplicateRow.getByRole("button", { name: "Open" }).click();
   await page.locator(".project-tree").getByText("Browser Acceptance Project Copy").waitFor();
   await page.getByRole("button", { name: "Assets" }).click();
   await page.locator(".asset-card").filter({ hasText: "tiny.png" }).waitFor();
   await page.reload();
   await page.locator(".project-tree").getByText("Browser Acceptance Project Copy").waitFor();
+
+  // Verify the installed service worker can reopen the editor and local project without network access.
+  await page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
+  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
+  await page.reload();
+  await page.locator(".project-tree").getByText("Browser Acceptance Project Copy").waitFor();
+  await context.setOffline(true);
+  await page.reload();
+  await page.locator(".project-tree").getByText("Browser Acceptance Project Copy").waitFor();
+  assert.equal(await page.evaluate(() => navigator.onLine), false, "offline reload should run with the network disabled");
+  await context.setOffline(false);
   assert.deepEqual(pageErrors, [], "the editor should not emit uncaught browser errors");
   console.log("Chromium acceptance passed: create/rename, media import, ZIP export, clean-profile ZIP import, duplicate/delete media isolation, and last-opened restoration.");
 } finally {
