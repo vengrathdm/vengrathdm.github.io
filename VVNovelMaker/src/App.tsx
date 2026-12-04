@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { clearRecoveryProject, deleteProjectLocally, downloadProjectJson, getLastOpenedProjectId, loadRecoveryProject, getStorageUsage, listProjectsLocally, loadProjectById, loadProjectLocally, markProjectOpened, saveAssetBlob, saveProjectLocally, type StoredProjectSummary } from "./browser-storage";
+import { clearRecoveryProject, deleteProjectLocally, downloadProjectJson, getAssetBlob, getLastOpenedProjectId, loadRecoveryProject, getStorageUsage, saveProjectBundleLocally, listProjectsLocally, loadProjectById, loadProjectLocally, markProjectOpened, saveAssetBlob, saveProjectLocally, type StoredProjectSummary } from "./browser-storage";
 import {
   BookOpen, Boxes, Braces, ChevronDown, CirclePlay, FilePlus2, FolderOpen,
   GitBranch, Image, Layers3, Plus, Save, Settings2, SlidersHorizontal,
@@ -9,6 +9,7 @@ import ReactFlow, { Background, Controls, MiniMap, type Node, type Edge } from "
 import "reactflow/dist/style.css";
 import type { Asset, GameScene, Subscene, VNovelProject } from "./types";
 import { createStarterProject, isProject, makeId } from "./project";
+import { createStoredZip, readStoredZip } from "./zip-bundle";
 
 type Workspace = "scene" | "storyboard" | "characters" | "variables" | "assets";
 const nav: { id: Workspace; label: string; icon: typeof BookOpen }[] = [
@@ -217,31 +218,120 @@ export default function App() {
       await refreshProjectLibrary();
       downloadProjectJson(project);
       setProjectPath("Local browser project");
-      setNotice("Project saved; JSON backup downloaded");
-    } catch {
-      setNotice("Save failed. Check browser storage permissions and try again.");
+      setNotice("Project saved; JSON backup downloaded (media is not included)");
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : "Save failed. Check browser storage permissions and try again.");
+    }
+  }
+  async function exportProjectZip() {
+    try {
+      const bundleAssets = await Promise.all(project.assets.map(async asset => {
+        const blob = await getAssetBlob(asset.id, project.projectId);
+        if (!blob) throw new Error(`Missing media file: ${asset.name}. The ZIP was not created.`);
+        const extension = asset.extension.replace(/[^a-z0-9]/gi, "").slice(0, 12) || "bin";
+        return { asset, blob, filename: `assets/${asset.id}.${extension}` };
+      }));
+      const manifest = {
+        format: "vnovel-maker-project",
+        formatVersion: 1,
+        exportedAt: new Date().toISOString(),
+        assets: bundleAssets.map(({ asset, blob, filename }) => ({
+          id: asset.id, name: asset.name, filename, mimeType: blob.type || "application/octet-stream", size: blob.size
+        }))
+      };
+      const entries = [
+        { name: "project.json", data: new TextEncoder().encode(JSON.stringify(project, null, 2)) },
+        { name: "manifest.json", data: new TextEncoder().encode(JSON.stringify(manifest, null, 2)) },
+        ...await Promise.all(bundleAssets.map(async ({ blob, filename }) => ({ name: filename, data: new Uint8Array(await blob.arrayBuffer()) })))
+      ];
+      const archive = createStoredZip(entries);
+      const url = URL.createObjectURL(new Blob([archive], { type: "application/zip" }));
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = `${project.name.trim().replace(/[^a-z0-9-_]+/gi, "-") || "vnovel-project"}.vnovel.zip`;
+      anchor.click();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      await saveProjectLocally(project);
+      setNotice(`Complete project bundle exported (${bundleAssets.length} media file(s))`);
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : "Could not export the complete project bundle.");
     }
   }
   function open() { projectInputRef.current?.click(); }
   async function handleProjectFile(file?: File) {
     if (!file) return;
     try {
-      const parsed: unknown = JSON.parse(await file.text());
-      if (!isProject(parsed)) throw new Error("Unsupported project schema");
-      const imported = {
-        ...parsed,
-        projectId: parsed.projectId || makeId(),
-        createdAt: parsed.createdAt || new Date().toISOString()
-      };
+      let imported: VNovelProject;
+      if (file.name.toLowerCase().endsWith(".zip") || file.type === "application/zip") {
+        const entries = readStoredZip(new Uint8Array(await file.arrayBuffer()));
+        const projectBytes = entries.get("project.json");
+        const manifestBytes = entries.get("manifest.json");
+        if (!projectBytes || !manifestBytes) throw new Error("ZIP is missing project.json or manifest.json");
+        const parsed: unknown = JSON.parse(new TextDecoder().decode(projectBytes));
+        if (!isProject(parsed)) throw new Error("Unsupported project schema in ZIP");
+        const manifest = JSON.parse(new TextDecoder().decode(manifestBytes)) as {
+          format?: string; formatVersion?: number;
+          assets?: Array<{ id: string; name: string; filename: string; mimeType?: string; size?: number }>;
+        };
+        if (manifest.format !== "vnovel-maker-project" || manifest.formatVersion !== 1 || !Array.isArray(manifest.assets)) {
+          throw new Error("Unsupported VNovel ZIP bundle format");
+        }
+        const idMap = new Map<string, string>();
+        const importedAssets: Array<{ id: string; name: string; blob: Blob }> = [];
+        for (const asset of manifest.assets) {
+          if (!asset || typeof asset.id !== "string" || typeof asset.filename !== "string" || typeof asset.name !== "string") {
+            throw new Error("ZIP asset manifest contains an invalid entry");
+          }
+          const data = entries.get(asset.filename);
+          if (!data) throw new Error(`ZIP is missing media file: ${asset.name}`);
+          if (asset.size !== undefined && asset.size !== data.length) throw new Error(`Media size mismatch: ${asset.name}`);
+          const newId = makeId();
+          idMap.set(asset.id, newId);
+          importedAssets.push({ id: newId, name: asset.name, blob: new Blob([data], { type: asset.mimeType || "application/octet-stream" }) });
+        }
+        const remap = (id?: string) => id ? (idMap.get(id) || id) : undefined;
+        imported = {
+          ...parsed,
+          projectId: makeId(),
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString(),
+          assets: parsed.assets.map(asset => {
+            const id = remap(asset.id) || makeId();
+            return { ...asset, id, path: `asset://${id}` };
+          }),
+          scenes: parsed.scenes.map(scene => ({
+            ...scene,
+            subscenes: scene.subscenes.map(sub => ({
+              ...sub,
+              backgroundAssetId: remap(sub.backgroundAssetId),
+              characterAssetId: remap(sub.characterAssetId),
+              musicAssetId: remap(sub.musicAssetId),
+              sfxAssetId: remap(sub.sfxAssetId)
+            }))
+          }))
+        };
+        await saveProjectBundleLocally(imported, importedAssets);
+      } else {
+        const parsed: unknown = JSON.parse(await file.text());
+        if (!isProject(parsed)) throw new Error("Unsupported project schema");
+        imported = {
+          ...parsed,
+          projectId: makeId(),
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString()
+        };
+        await saveProjectLocally(imported);
+      }
+      await markProjectOpened(imported.projectId!);
       setProject(imported);
-      await saveProjectLocally(imported);
       await refreshProjectLibrary();
       setActiveSceneId(imported.scenes[0]?.id ?? "");
       setActiveSubsceneId(imported.scenes[0]?.subscenes[0]?.id ?? "");
       setProjectPath(file.name);
-      setNotice("Project imported and saved locally");
-    } catch {
-      setNotice("Could not open this project. Select a valid VNovel JSON project.");
+      setProjectLibraryOpen(false);
+      setNotice(file.name.toLowerCase().endsWith(".zip") ? `Project bundle imported with ${imported.assets.length} asset(s)` : "Project JSON imported (media files are not included)");
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : "Could not open this project file.");
     }
   }
   function importAssets() { assetInputRef.current?.click(); }
@@ -279,9 +369,9 @@ export default function App() {
 
   return (
     <div className="app-shell">
-      <input ref={projectInputRef} type="file" accept=".json,.vnovel.json,application/json" hidden onChange={e => { void handleProjectFile(e.target.files?.[0]); e.currentTarget.value = ""; }} />
+      <input ref={projectInputRef} type="file" accept=".json,.vnovel.json,.zip,application/json,application/zip" hidden onChange={e => { void handleProjectFile(e.target.files?.[0]); e.currentTarget.value = ""; }} />
       <input ref={assetInputRef} type="file" accept="image/*,audio/*,video/*" multiple hidden onChange={e => { void handleAssetFiles(e.target.files); e.currentTarget.value = ""; }} />
-      {projectLibraryOpen && <div className="modal-backdrop project-library-backdrop"><section className="project-library-modal" role="dialog" aria-modal="true" aria-labelledby="project-library-title"><div className="player-top"><div><span className="eyebrow">LOCAL BROWSER STORAGE</span><h2 id="project-library-title">Project Library</h2></div><button className="icon-button" onClick={() => setProjectLibraryOpen(false)}><X/></button></div><div className="project-library-toolbar"><span>{savedProjects.length} saved project(s) on this browser{storageUsage.usage && storageUsage.quota ? ` · ${(storageUsage.usage / 1048576).toFixed(1)} MB used of ${(storageUsage.quota / 1048576).toFixed(0)} MB` : ""}</span><button className="play-button" onClick={() => { void createNewProject(); setProjectLibraryOpen(false); }}><FilePlus2 size={14}/> New Project</button></div><div className="project-library-list">{savedProjects.length ? savedProjects.map(item => <article className="project-library-item" key={item.projectId}><div className="project-library-info"><strong>{item.name}</strong><small>Last saved {new Date(item.updatedAt).toLocaleString()}</small></div><div className="project-library-actions"><button onClick={() => void openSavedProject(item.projectId)}>Open</button><button onClick={() => void renameSavedProject(item.projectId, item.name)}>Rename</button><button onClick={() => void duplicateSavedProject(item.projectId)}>Duplicate</button><button className="danger-text" onClick={() => void removeSavedProject(item.projectId)}>Delete</button></div></article>) : <div className="empty-state">No saved projects yet. Create a new project to get started.</div>}</div><p className="project-library-footnote">Projects are stored in this browser profile. Use Save to download a JSON backup; imported media is not yet included in that backup.</p></section></div>}
+      {projectLibraryOpen && <div className="modal-backdrop project-library-backdrop"><section className="project-library-modal" role="dialog" aria-modal="true" aria-labelledby="project-library-title"><div className="player-top"><div><span className="eyebrow">LOCAL BROWSER STORAGE</span><h2 id="project-library-title">Project Library</h2></div><button className="icon-button" onClick={() => setProjectLibraryOpen(false)}><X/></button></div><div className="project-library-toolbar"><span>{savedProjects.length} saved project(s) on this browser{storageUsage.usage && storageUsage.quota ? ` · ${(storageUsage.usage / 1048576).toFixed(1)} MB used of ${(storageUsage.quota / 1048576).toFixed(0)} MB` : ""}</span><button className="play-button" onClick={() => { void createNewProject(); setProjectLibraryOpen(false); }}><FilePlus2 size={14}/> New Project</button></div><div className="project-library-list">{savedProjects.length ? savedProjects.map(item => <article className="project-library-item" key={item.projectId}><div className="project-library-info"><strong>{item.name}</strong><small>Last saved {new Date(item.updatedAt).toLocaleString()}</small></div><div className="project-library-actions"><button onClick={() => void openSavedProject(item.projectId)}>Open</button><button onClick={() => void renameSavedProject(item.projectId, item.name)}>Rename</button><button onClick={() => void duplicateSavedProject(item.projectId)}>Duplicate</button><button className="danger-text" onClick={() => void removeSavedProject(item.projectId)}>Delete</button></div></article>) : <div className="empty-state">No saved projects yet. Create a new project to get started.</div>}</div><p className="project-library-footnote">Projects are stored in this browser profile. Use Export ZIP for a complete portable backup with media. Save JSON remains available for legacy text-only interchange.</p></section></div>}
       <header className="topbar">
         <div className="brand"><div className="brand-mark"><Sparkles size={17}/></div><div><strong>Vengrath's</strong><span>VNovel Maker</span></div></div>
         <div className="project-name"><span className="status-dot"/>{project.name}<ChevronDown size={14}/></div>
@@ -289,7 +379,8 @@ export default function App() {
           <button className="top-button" onClick={() => void createNewProject()}><FilePlus2 size={15}/> New</button>
           <button className="top-button" onClick={() => { void refreshProjectLibrary(); setProjectLibraryOpen(true); }}><Boxes size={15}/> Projects</button>
           <button className="top-button" onClick={open}><FolderOpen size={15}/> Open</button>
-          <button className="top-button" onClick={save}><Save size={15}/> Save</button>
+          <button className="top-button" onClick={save}><Save size={15}/> Save JSON</button>
+          <button className="top-button" onClick={() => void exportProjectZip()}><Save size={15}/> Export ZIP</button>
           <button className="play-button" onClick={() => { setPlaying(true); setPlayIndex(0); }}><CirclePlay size={16}/> Preview</button>
         </div>
       </header>

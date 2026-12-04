@@ -15,7 +15,7 @@
 **Product direction:** Browser-first, installable PWA; offline-capable after first successful online load; designed for nontechnical visual-novel authors.  
 **Current baseline:** Browser Foundation 0.2  
 **Browser foundation baseline commit:** `b331690a89a6e6953d5dad2a88fbdb2dffd96764` (merge of PR #177).
-**Latest M1 implementation commit:** `054511187dc6712a277275f240a4a63726610836` (Pages typecheck correction; next commit adds project safety/recovery).  
+**Latest M1 implementation commit:** `5652311aff310c7f22e1fa155fbf45cfbda425fe` (asset-copy-on-duplicate; latest CI failed due missing `getAssetBlob` import, corrected in current ZIP bundle follow-up).  
 **Current report status:** Roadmap and agent handoff established. The product is not feature-complete.
 
 ---
@@ -324,3 +324,10 @@ After each commit:
 - Updated Project Library duplication to copy each retrievable asset Blob into a new asset ID owned by the duplicate and rewrite the duplicate's asset path references. Deleting the source project therefore does not delete media copied into the duplicate.
 - Legacy ownerless assets are copied when their Blob can be retrieved; otherwise the reference is retained and remains shared. ZIP portability and full migration/asset integrity tests remain outstanding.
 - This follow-up is being validated by GitHub Actions; the preceding safety-slice code build passed in run 47379755718.
+
+
+### 2026-12-04 — M1 complete ZIP bundle implementation (validation pending)
+- Added a dependency-free ZIP writer/reader using classic ZIP storage (no compression). The archive contains `project.json`, `manifest.json`, and one binary entry for every project asset. Export fails clearly if any referenced asset Blob is missing rather than creating an incomplete backup.
+- ZIP import validates the archive directory and local headers, rejects unsafe paths, duplicate entries, encryption, compression methods other than stored, data descriptors, malformed bounds, unsupported ZIP64/multi-disk variants, CRC-32 mismatches, and archives over 512 MB. This avoids extracting arbitrary filesystem paths because entries are read into memory only.
+- Imported bundles receive new project and asset IDs; asset path fields and current Sub-scene asset references are remapped before one IndexedDB transaction stores the project and its media. JSON import/export remains as a legacy text-only path.
+- Added explicit Save JSON and Export ZIP controls; Open accepts both JSON and ZIP. Updated status and README. CI for the previous duplicate-asset commit failed because App.tsx omitted the getAssetBlob import; the ZIP implementation corrects that import. CI for this revision is pending. No real-browser ZIP round-trip test has been run.

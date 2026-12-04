@@ -204,3 +204,39 @@ export function downloadProjectJson(project: VNovelProject): void {
   anchor.click();
   URL.revokeObjectURL(url);
 }
+
+export interface ProjectBundleAsset { id: string; name: string; blob: Blob; }
+export async function saveProjectBundleLocally(project: VNovelProject, assets: ProjectBundleAsset[]): Promise<void> {
+  const projectId = project.projectId || crypto.randomUUID();
+  const db = await openDatabase();
+  await new Promise<void>((resolve, reject) => {
+    let settled = false;
+    const finish = (error?: unknown) => {
+      if (settled) return;
+      settled = true; db.close();
+      if (error) reject(storageError(error)); else resolve();
+    };
+    try {
+      const tx = db.transaction([PROJECT_STORE, RECOVERY_STORE, ASSET_STORE], "readwrite");
+      const projects = tx.objectStore(PROJECT_STORE);
+      const previousRequest = projects.get(projectId);
+      previousRequest.onsuccess = () => {
+        const previous = previousRequest.result as ProjectRecord | undefined;
+        const now = new Date().toISOString();
+        const createdAt = project.createdAt || previous?.createdAt || now;
+        const normalized: VNovelProject = { ...project, projectId, createdAt, updatedAt: now };
+        if (previous?.project && JSON.stringify(previous.project) !== JSON.stringify(normalized)) {
+          tx.objectStore(RECOVERY_STORE).put({ key: projectId, project: previous.project, savedAt: now } satisfies RecoveryRecord);
+        }
+        for (const asset of assets) {
+          tx.objectStore(ASSET_STORE).put({ id: asset.id, projectId, blob: asset.blob, name: asset.name } satisfies AssetRecord);
+        }
+        projects.put({ key: projectId, project: normalized, createdAt, updatedAt: now } satisfies ProjectRecord);
+      };
+      previousRequest.onerror = () => tx.abort();
+      tx.oncomplete = () => finish();
+      tx.onabort = () => finish(tx.error ?? new Error("Project bundle import was aborted"));
+      tx.onerror = () => finish(tx.error ?? new Error("Project bundle import failed"));
+    } catch (error) { finish(error); }
+  });
+}
