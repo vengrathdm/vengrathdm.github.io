@@ -552,3 +552,10 @@ The Chromium acceptance workflow now authors an `angry` expression mapped to an 
 ## Pages smoke and deployment verification after character-library work (2026-12-04)
 
 The first Pages smoke run for the character-expression commit exposed an unrelated missing campaign image reference at `/dragon-of-icespire-peak/res/graphics/dragon-of-icespire-peak.webp`. The campaign already shipped the correct artwork at `/core/graphics/voronoi/dragon-of-icespire-peak.webp`; `dragon-of-icespire-peak/content.json` was corrected in commit `f5422044613cad20e90673e3aee891e90d5e1383`. The subsequent Pages run `47410920172` passed the production build, Chromium smoke checks (including `/VVNovelMaker/`), artifact upload, and deployment. This fix is a site content correction, not a VNovel Maker code change.
+
+
+### 2026-12-04 — Runtime preview audio channels
+- Added preview playback for the existing music, ambience, SFX, and voiceover asset references. Music and ambience use independent looping channels and honor Keep/Replace/Stop semantics across Sub-scenes; SFX and voiceover play once on Sub-scene entry.
+- Audio media Blobs are resolved from the active project's IndexedDB store, object URLs are cached for the preview session, and channels/one-shots are paused and URLs revoked when the preview closes.
+- This is an authoring/runtime-preview slice only. The standalone player, audio fades, authoring volume controls, persistent audio save-state, and manual cross-browser/device playback verification remain outstanding.
+- GitHub Actions validation for this commit is pending. Do not mark the audio milestone complete until the browser workflow passes and playback is manually checked under real browser autoplay policies.

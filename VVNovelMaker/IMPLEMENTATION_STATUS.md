@@ -132,3 +132,10 @@ Added optional named expressions to character profiles. Each expression can refe
 ## Published route validation follow-up (2026-12-04)
 
 The Pages Chromium smoke test and deployment passed in run `47410920172`. During that run, the smoke test also exposed an unrelated missing party-image URL on Dragon of Icespire Peak; the content reference was corrected in site commit `f5422044613cad20e90673e3aee891e90d5e1383`, after which the complete smoke test and deployment succeeded. The VNovel Maker route is included in that smoke check and its `.app-shell` mount is required.
+
+
+## Latest implementation slice — Runtime preview audio (2026-12-04)
+
+The runtime preview now plays project-owned audio references when entering Sub-scenes. Music and ambience have independent persistent channels and honor Keep, Replace, and Stop behavior; SFX and voiceover are triggered as one-shots on Sub-scene entry. Audio object URLs are cached for the preview session and revoked when the preview closes, while audio elements are paused during teardown. This is preview functionality only: it does not yet establish the exported player's audio runtime, fades, volume authoring, or cross-device playback guarantees.
+
+Validation is pending the VNovel Maker GitHub Actions workflow. Browser/device audio playback has not been manually verified; browser autoplay policy may prevent playback until the user interacts with the page.

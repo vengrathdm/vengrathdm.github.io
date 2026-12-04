@@ -22,6 +22,80 @@ const nav: { id: Workspace; label: string; icon: typeof BookOpen }[] = [
   { id: "assets", label: "Assets", icon: Image }
 ];
 
+
+/** Preview-only audio channels. Music and ambience persist across Sub-scenes;
+ * SFX and voiceover are triggered once whenever a Sub-scene is entered. */
+function AudioPreview({ projectId, subscene, playing, onError }: {
+  projectId?: string;
+  subscene?: Subscene;
+  playing: boolean;
+  onError: (message: string) => void;
+}) {
+  const channels = useRef<{ music?: HTMLAudioElement; ambience?: HTMLAudioElement; oneShots: HTMLAudioElement[] }>({ oneShots: [] });
+  const urls = useRef(new Map<string, string>());
+
+  useEffect(() => {
+    let cancelled = false;
+    const getUrl = async (assetId?: string) => {
+      if (!assetId || !projectId) return "";
+      const cached = urls.current.get(assetId);
+      if (cached) return cached;
+      const blob = await getAssetBlob(assetId, projectId);
+      if (!blob) throw new Error(`Audio asset "${assetId}" is missing`);
+      const url = URL.createObjectURL(blob);
+      urls.current.set(assetId, url);
+      return url;
+    };
+    const stop = (channel: "music" | "ambience") => {
+      const audio = channels.current[channel];
+      if (audio) { audio.pause(); audio.currentTime = 0; channels.current[channel] = undefined; }
+    };
+    const replace = async (channel: "music" | "ambience", assetId?: string) => {
+      if (!assetId) { stop(channel); return; }
+      const url = await getUrl(assetId);
+      if (cancelled) return;
+      stop(channel);
+      const audio = new Audio(url);
+      audio.loop = true;
+      audio.volume = 0.65;
+      channels.current[channel] = audio;
+      await audio.play();
+    };
+    const oneShot = async (assetId?: string) => {
+      if (!assetId) return;
+      const url = await getUrl(assetId);
+      if (cancelled) return;
+      const audio = new Audio(url);
+      channels.current.oneShots.push(audio);
+      audio.addEventListener("ended", () => {
+        channels.current.oneShots = channels.current.oneShots.filter(item => item !== audio);
+      }, { once: true });
+      await audio.play();
+    };
+    if (!playing || !subscene) return () => { cancelled = true; };
+    void (async () => {
+      try {
+        if (subscene.musicMode === "stop") stop("music");
+        else if (subscene.musicMode === "replace") await replace("music", subscene.musicAssetId);
+        if (subscene.ambienceMode === "stop") stop("ambience");
+        else if (subscene.ambienceMode === "replace") await replace("ambience", subscene.ambienceAssetId);
+        await Promise.all([oneShot(subscene.sfxAssetId), oneShot(subscene.voiceoverAssetId)]);
+      } catch (error) {
+        if (!cancelled) onError(`Audio preview: ${error instanceof Error ? error.message : "playback unavailable"}`);
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [playing, projectId, subscene?.id]);
+
+  useEffect(() => () => {
+    const current = channels.current;
+    [current.music, current.ambience, ...current.oneShots].forEach(audio => audio?.pause());
+    urls.current.forEach(url => URL.revokeObjectURL(url));
+    urls.current.clear();
+  }, []);
+  return null;
+}
+
 export default function App() {
   const [project, setProject] = useState<VNovelProject>(() => createStarterProject());
   const [workspace, setWorkspace] = useState<Workspace>("scene");
@@ -753,6 +827,7 @@ export default function App() {
       {playing && <div className="modal-backdrop">
         <div className="player-modal">
           <div className="player-top"><div><span className="eyebrow">RUNTIME PREVIEW</span><h2>{project.name}</h2></div><button className="icon-button" onClick={() => setPlaying(false)}><X/></button></div>
+          <AudioPreview projectId={project.projectId} subscene={currentPlayback} playing={playing} onError={setNotice}/>
           <div className="player-stage">
             <div className="player-art"><div className="player-star">✦</div></div>
             <div className="player-dialogue"><strong>{currentPlayback?.speaker || "Narrator"}</strong><p>{currentPlayback?.text || "This Sub-scene has no dialogue text."}</p>
