@@ -12,16 +12,44 @@ type Media = { background: string; cg: string; sprites: Array<{ id: string; name
 const emptyMedia: Media = { background: "", cg: "", sprites: [], overlays: [] };
 
 
-/** Player-owned audio channels; looping channels persist across Sub-scenes while one-shots are entry-triggered. */
-function StandaloneAudio({ projectId, assets, subscene, playing, onError }: {
+/** Player-owned audio channels with per-channel crossfades and persistent looping tracks. */
+function StandaloneAudio({ projectId, assets, subscene, playing, musicVolume, ambienceVolume, onError }: {
   projectId?: string;
   assets?: Map<string, Blob>;
   subscene?: Subscene;
   playing: boolean;
+  musicVolume: number;
+  ambienceVolume: number;
   onError: (message: string) => void;
 }) {
-  const channels = useRef<{ music?: HTMLAudioElement; ambience?: HTMLAudioElement; oneShots: HTMLAudioElement[] }>({ oneShots: [] });
+  type LoopChannel = { audio: HTMLAudioElement; assetId: string };
+  const channels = useRef<{ music?: LoopChannel; ambience?: LoopChannel; oneShots: HTMLAudioElement[] }>({ oneShots: [] });
   const urls = useRef(new Map<string, string>());
+  const fadeTimers = useRef(new Map<HTMLAudioElement, number>());
+
+  const fadeTo = (audio: HTMLAudioElement, target: number, duration = 420) => new Promise<void>(resolve => {
+    const previous = fadeTimers.current.get(audio);
+    if (previous !== undefined) window.clearInterval(previous);
+    const startVolume = audio.volume;
+    const startedAt = performance.now();
+    if (duration <= 0 || Math.abs(startVolume - target) < 0.01) {
+      audio.volume = target;
+      fadeTimers.current.delete(audio);
+      resolve();
+      return;
+    }
+    const timer = window.setInterval(() => {
+      const progress = Math.min(1, (performance.now() - startedAt) / duration);
+      audio.volume = startVolume + (target - startVolume) * progress;
+      if (progress >= 1) {
+        window.clearInterval(timer);
+        if (fadeTimers.current.get(audio) === timer) fadeTimers.current.delete(audio);
+        resolve();
+      }
+    }, 20);
+    fadeTimers.current.set(audio, timer);
+  });
+
   useEffect(() => {
     let cancelled = false;
     const getUrl = async (assetId?: string) => {
@@ -35,25 +63,51 @@ function StandaloneAudio({ projectId, assets, subscene, playing, onError }: {
       return url;
     };
     const stop = (channel: "music" | "ambience") => {
-      const audio = channels.current[channel];
-      if (audio) { audio.pause(); audio.currentTime = 0; channels.current[channel] = undefined; }
+      const current = channels.current[channel];
+      if (!current) return;
+      void fadeTo(current.audio, 0).then(() => {
+        if (channels.current[channel] === current) {
+          current.audio.pause();
+          current.audio.currentTime = 0;
+          channels.current[channel] = undefined;
+        }
+      });
     };
-    const replace = async (channel: "music" | "ambience", assetId?: string) => {
+    const replace = async (channel: "music" | "ambience", assetId: string | undefined, volume: number) => {
       if (!assetId) { stop(channel); return; }
       const url = await getUrl(assetId);
       if (cancelled) return;
-      stop(channel);
-      const audio = new Audio(url);
-      audio.loop = true;
-      audio.volume = 0.65;
-      channels.current[channel] = audio;
-      await audio.play();
+      const previous = channels.current[channel];
+      if (previous?.assetId === assetId && !previous.audio.ended) {
+        await fadeTo(previous.audio, volume);
+        return;
+      }
+      const next: LoopChannel = { assetId, audio: new Audio(url) };
+      next.audio.loop = true;
+      next.audio.volume = 0;
+      channels.current[channel] = next;
+      try {
+        await next.audio.play();
+        if (cancelled) { next.audio.pause(); return; }
+        const fades = [fadeTo(next.audio, volume)];
+        if (previous) fades.push(fadeTo(previous.audio, 0));
+        await Promise.all(fades);
+        if (previous && channels.current[channel] === next) {
+          previous.audio.pause();
+          previous.audio.currentTime = 0;
+        }
+      } catch (reason) {
+        if (channels.current[channel] === next) channels.current[channel] = previous;
+        next.audio.pause();
+        throw reason;
+      }
     };
     const oneShot = async (assetId?: string) => {
       if (!assetId) return;
       const url = await getUrl(assetId);
       if (cancelled) return;
       const audio = new Audio(url);
+      audio.volume = 0.8;
       channels.current.oneShots.push(audio);
       audio.addEventListener("ended", () => {
         channels.current.oneShots = channels.current.oneShots.filter(item => item !== audio);
@@ -61,7 +115,8 @@ function StandaloneAudio({ projectId, assets, subscene, playing, onError }: {
       await audio.play();
     };
     if (!playing || !subscene) {
-      stop("music"); stop("ambience");
+      stop("music");
+      stop("ambience");
       channels.current.oneShots.forEach(audio => audio.pause());
       channels.current.oneShots = [];
       return () => { cancelled = true; };
@@ -69,20 +124,24 @@ function StandaloneAudio({ projectId, assets, subscene, playing, onError }: {
     void (async () => {
       try {
         if (subscene.musicMode === "stop") stop("music");
-        else if (subscene.musicMode === "replace") await replace("music", subscene.musicAssetId);
+        else if (subscene.musicMode === "replace") await replace("music", subscene.musicAssetId, musicVolume);
+        else if (channels.current.music) await fadeTo(channels.current.music.audio, musicVolume);
         if (subscene.ambienceMode === "stop") stop("ambience");
-        else if (subscene.ambienceMode === "replace") await replace("ambience", subscene.ambienceAssetId);
+        else if (subscene.ambienceMode === "replace") await replace("ambience", subscene.ambienceAssetId, ambienceVolume);
+        else if (channels.current.ambience) await fadeTo(channels.current.ambience.audio, ambienceVolume);
         await Promise.all([oneShot(subscene.sfxAssetId), oneShot(subscene.voiceoverAssetId)]);
       } catch (reason) {
         if (!cancelled) onError(`Audio playback: ${reason instanceof Error ? reason.message : "playback unavailable"}`);
       }
     })();
     return () => { cancelled = true; };
-  }, [playing, projectId, assets, subscene?.id]);
+  }, [playing, projectId, assets, subscene?.id, musicVolume, ambienceVolume]);
 
   useEffect(() => () => {
     const current = channels.current;
-    [current.music, current.ambience, ...current.oneShots].forEach(audio => audio?.pause());
+    fadeTimers.current.forEach(timer => window.clearInterval(timer));
+    fadeTimers.current.clear();
+    [current.music?.audio, current.ambience?.audio, ...current.oneShots].forEach(audio => audio?.pause());
     urls.current.forEach(url => URL.revokeObjectURL(url));
     urls.current.clear();
   }, []);
@@ -98,6 +157,8 @@ export default function StandalonePlayer({ projectId }: { projectId?: string }) 
   const [subsceneIndex, setSubsceneIndex] = useState(0);
   const [runtimeState, setRuntimeState] = useState<RuntimeState | null>(null);
   const [visibleTextLength, setVisibleTextLength] = useState(0);
+  const [musicVolume, setMusicVolume] = useState(0.65);
+  const [ambienceVolume, setAmbienceVolume] = useState(0.45);
   const [selectedChoiceId, setSelectedChoiceId] = useState("");
   const [terminal, setTerminal] = useState("");
   const [error, setError] = useState("");
@@ -297,8 +358,8 @@ export default function StandalonePlayer({ projectId }: { projectId?: string }) 
   </main>;
   return <main className="standalone-player">
     <input ref={saveInputRef} type="file" accept=".json,application/json" hidden onChange={event => { void importSaveFile(event.target.files?.[0]); event.currentTarget.value = ""; }}/>
-    <header className="standalone-header"><div><span className="eyebrow">STANDALONE PLAYER</span><h1>{project.name}</h1></div><div className="standalone-actions"><label className="standalone-slot"><span>Save slot</span><select aria-label="Player save slot" value={slotId} onChange={event => setSlotId(event.target.value)}>{[1,2,3].map(slot => <option key={slot} value={`slot-${slot}`}>Slot {slot}{slots.some(item => item.slotId === `slot-${slot}`) ? " · saved" : ""}</option>)}</select></label><button onClick={() => void saveSlot()} disabled={!scene || Boolean(terminal)}><Save size={14}/> Save</button><button onClick={() => void loadSlot()}><RotateCcw size={14}/> Load</button><button onClick={exportSaveFile} disabled={!scene}><Download size={14}/> Export Save</button><button onClick={() => saveInputRef.current?.click()}><Upload size={14}/> Import Save</button><a href={window.location.pathname} aria-label="Return to editor"><ArrowLeft size={15}/> Editor</a></div></header>
-    <StandaloneAudio projectId={project.projectId} assets={bundleAssets} subscene={subscene} playing={!terminal} onError={setNotice}/>
+    <header className="standalone-header"><div><span className="eyebrow">STANDALONE PLAYER</span><h1>{project.name}</h1></div><div className="standalone-actions"><label className="standalone-volume"><span>Music</span><input aria-label="Music volume" type="range" min="0" max="1" step="0.05" value={musicVolume} onChange={event => setMusicVolume(Number(event.target.value))}/></label><label className="standalone-volume"><span>Ambience</span><input aria-label="Ambience volume" type="range" min="0" max="1" step="0.05" value={ambienceVolume} onChange={event => setAmbienceVolume(Number(event.target.value))}/></label><label className="standalone-slot"><span>Save slot</span><select aria-label="Player save slot" value={slotId} onChange={event => setSlotId(event.target.value)}>{[1,2,3].map(slot => <option key={slot} value={`slot-${slot}`}>Slot {slot}{slots.some(item => item.slotId === `slot-${slot}`) ? " · saved" : ""}</option>)}</select></label><button onClick={() => void saveSlot()} disabled={!scene || Boolean(terminal)}><Save size={14}/> Save</button><button onClick={() => void loadSlot()}><RotateCcw size={14}/> Load</button><button onClick={exportSaveFile} disabled={!scene}><Download size={14}/> Export Save</button><button onClick={() => saveInputRef.current?.click()}><Upload size={14}/> Import Save</button><a href={window.location.pathname} aria-label="Return to editor"><ArrowLeft size={15}/> Editor</a></div></header>
+    <StandaloneAudio projectId={project.projectId} assets={bundleAssets} subscene={subscene} playing={!terminal} musicVolume={musicVolume} ambienceVolume={ambienceVolume} onError={setNotice}/>
     {error && <p className="standalone-error" role="alert">{error}<button onClick={() => setError("")} aria-label="Dismiss error"><X size={14}/></button></p>}
     {terminal ? <section className="standalone-message"><span className="eyebrow">STORY FINISHED</span><h2>{terminal}</h2><p>{notice}</p><button className="standalone-primary" onClick={restart}><RotateCcw size={15}/> Restart story</button></section> : <section className="standalone-game" aria-label="Visual novel player">
       <div key={subscene?.id ?? "empty"} className={`standalone-stage transition-${subscene?.transition ?? "cut"}`} style={backgroundStyle}>

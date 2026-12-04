@@ -802,3 +802,11 @@ The first Pages smoke run for the character-expression commit exposed an unrelat
 - The player bypasses the typewriter animation when the operating system requests reduced motion. The complete dialogue remains available as the paragraph's accessible label while the visual text is revealed.
 - Extended Chromium acceptance to verify the typewriter's skip control and full-text reveal in portable ZIP playback, including save import restoration.
 - Validation status: browser workflow is triggered by this commit; typecheck, production build, unit suites, and Chromium acceptance results are pending. Manual assistive-technology and physical-device checks are not claimed.
+
+
+### 2026-12-05 — Standalone player audio mixing and crossfades
+- Added independent Music and Ambience volume sliders to the standalone player's header. The controls are labelled for assistive technology and update the active channels during playback.
+- Reworked looping channel replacement to crossfade the incoming track up while fading the previous track down. Re-selecting the same asset across Sub-scenes now preserves its playback position rather than restarting it.
+- Stop commands fade looping channels out before pausing. Explicit channel volume changes are applied smoothly, and the player still stops one-shot SFX/voiceover and looping channels when the story reaches a terminal state.
+- Extended portable-player Chromium acceptance to assert both independent volume controls and their initial/default values.
+- Validation status: typecheck, production build, seven unit suites, Chromium acceptance, and Pages/site publishing are pending the current GitHub Actions run. Crossfade listening checks and physical-device autoplay behavior remain unverified.
