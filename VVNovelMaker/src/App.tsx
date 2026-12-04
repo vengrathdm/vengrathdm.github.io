@@ -177,16 +177,25 @@ export default function App() {
     const saved = await loadProjectById(projectId);
     if (!saved) return;
     const now = new Date().toISOString();
+    const duplicateId = makeId();
+    const copiedAssets = await Promise.all(saved.assets.map(async asset => {
+      const blob = await getAssetBlob(asset.id, projectId);
+      if (!blob) return asset;
+      const copiedId = makeId();
+      await saveAssetBlob(copiedId, blob, duplicateId);
+      return { ...asset, id: copiedId, path: `asset://${copiedId}` };
+    }));
     const duplicate = {
       ...saved,
-      projectId: makeId(),
+      projectId: duplicateId,
+      assets: copiedAssets,
       name: `${saved.name} Copy`,
       createdAt: now,
       updatedAt: now
     };
     await saveProjectLocally(duplicate);
     await refreshProjectLibrary();
-    setNotice("Project duplicated");
+    setNotice("Project duplicated with independent copies of available media");
   }
   async function removeSavedProject(projectId: string) {
     if (!window.confirm("Delete this project from this browser? This cannot be undone.")) return;
