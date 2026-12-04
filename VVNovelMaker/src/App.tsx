@@ -28,32 +28,22 @@ export default function App() {
   const [playIndex, setPlayIndex] = useState(0);
   const [notice, setNotice] = useState("Project ready");
   const [projectPath, setProjectPath] = useState("Local browser project");
-  const [storageReady, setStorageReady] = useState(false);
-  const [projectLibraryOpen, setProjectLibraryOpen] = useState(false);
-  const [savedProjects, setSavedProjects] = useState<StoredProjectSummary[]>([]);
+  const [storageReady, setStorageReady] = useState(false);\n  const [projectLibraryOpen, setProjectLibraryOpen] = useState(false);\n  const [savedProjects, setSavedProjects] = useState<StoredProjectSummary[]>([]);
   const projectInputRef = useRef<HTMLInputElement>(null);
   const assetInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     let active = true;
-    loadProjectLocally().then(async saved => {
+    loadProjectLocally().then(saved => {
       if (!active) return;
       if (saved && isProject(saved)) {
-        const restored = {
-          ...saved,
-          projectId: saved.projectId || makeId(),
-          createdAt: saved.createdAt || new Date().toISOString()
-        };
-        setProject(restored);
-        setActiveSceneId(restored.scenes[0]?.id ?? "");
-        setActiveSubsceneId(restored.scenes[0]?.subscenes[0]?.id ?? "");
-        if (!saved.projectId) await saveProjectLocally(restored);
+        setProject(saved);
+        setActiveSceneId(saved.scenes[0]?.id ?? "");
+        setActiveSubsceneId(saved.scenes[0]?.subscenes[0]?.id ?? "");
         setProjectPath("Local browser project");
         setNotice("Previous project restored");
       }
-      const projects = await listProjectsLocally();
-      if (active) setSavedProjects(projects);
-      if (active) setStorageReady(true);
+      listProjectsLocally().then(setSavedProjects).catch(() => undefined);\n      setStorageReady(true);
     }).catch(() => {
       if (active) { setNotice("Local storage unavailable; use project downloads for backup."); setStorageReady(true); }
     });
@@ -95,81 +85,9 @@ export default function App() {
     setActiveSubsceneId("");
     setWorkspace("scene");
   }
-  async function refreshProjectLibrary() {
-    try { setSavedProjects(await listProjectsLocally()); }
-    catch { setNotice("Could not read the local project library."); }
-  }
-  async function createNewProject() {
-    const next = createStarterProject("Untitled Visual Novel");
-    setProject(next);
-    setActiveSceneId(next.scenes[0].id);
-    setActiveSubsceneId(next.scenes[0].subscenes[0].id);
-    setProjectPath("Local browser project");
-    setWorkspace("scene");
-    setPlaying(false);
-    try {
-      await saveProjectLocally(next);
-      await refreshProjectLibrary();
-      setNotice("New project created");
-    } catch { setNotice("New project created in memory; local storage failed."); }
-  }
-  async function openSavedProject(projectId: string) {
-    try {
-      const saved = await loadProjectById(projectId);
-      if (!saved || !isProject(saved)) throw new Error("Project record is invalid");
-      setProject(saved);
-      setActiveSceneId(saved.scenes[0]?.id ?? "");
-      setActiveSubsceneId(saved.scenes[0]?.subscenes[0]?.id ?? "");
-      setProjectPath("Local project library");
-      setProjectLibraryOpen(false);
-      setWorkspace("scene");
-      setPlaying(false);
-      setNotice("Project opened");
-    } catch { setNotice("Could not open that local project."); }
-  }
-  async function renameSavedProject(projectId: string, currentName: string) {
-    const name = window.prompt("Project name", currentName)?.trim();
-    if (!name) return;
-    const saved = await loadProjectById(projectId);
-    if (!saved) return;
-    const renamed = { ...saved, name };
-    await saveProjectLocally(renamed);
-    if (project.projectId === projectId) setProject(renamed);
-    await refreshProjectLibrary();
-    setNotice("Project renamed");
-  }
-  async function duplicateSavedProject(projectId: string) {
-    const saved = await loadProjectById(projectId);
-    if (!saved) return;
-    const now = new Date().toISOString();
-    const duplicate = {
-      ...saved,
-      projectId: makeId(),
-      name: `${saved.name} Copy`,
-      createdAt: now,
-      updatedAt: now
-    };
-    await saveProjectLocally(duplicate);
-    await refreshProjectLibrary();
-    setNotice("Project duplicated");
-  }
-  async function removeSavedProject(projectId: string) {
-    if (!window.confirm("Delete this project from this browser? This cannot be undone.")) return;
-    await deleteProjectLocally(projectId);
-    if (project.projectId === projectId) {
-      const replacement = createStarterProject();
-      setProject(replacement);
-      setActiveSceneId(replacement.scenes[0].id);
-      setActiveSubsceneId(replacement.scenes[0].subscenes[0].id);
-      await saveProjectLocally(replacement);
-    }
-    await refreshProjectLibrary();
-    setNotice("Project deleted");
-  }
   async function save() {
     try {
       await saveProjectLocally(project);
-      await refreshProjectLibrary();
       downloadProjectJson(project);
       setProjectPath("Local browser project");
       setNotice("Project saved; JSON backup downloaded");
@@ -183,16 +101,9 @@ export default function App() {
     try {
       const parsed: unknown = JSON.parse(await file.text());
       if (!isProject(parsed)) throw new Error("Unsupported project schema");
-      const imported = {
-        ...parsed,
-        projectId: parsed.projectId || makeId(),
-        createdAt: parsed.createdAt || new Date().toISOString()
-      };
-      setProject(imported);
-      await saveProjectLocally(imported);
-      await refreshProjectLibrary();
-      setActiveSceneId(imported.scenes[0]?.id ?? "");
-      setActiveSubsceneId(imported.scenes[0]?.subscenes[0]?.id ?? "");
+      setProject(parsed);
+      setActiveSceneId(parsed.scenes[0]?.id ?? "");
+      setActiveSubsceneId(parsed.scenes[0]?.subscenes[0]?.id ?? "");
       setProjectPath(file.name);
       setNotice("Project imported and saved locally");
     } catch {
@@ -236,13 +147,11 @@ export default function App() {
     <div className="app-shell">
       <input ref={projectInputRef} type="file" accept=".json,.vnovel.json,application/json" hidden onChange={e => { void handleProjectFile(e.target.files?.[0]); e.currentTarget.value = ""; }} />
       <input ref={assetInputRef} type="file" accept="image/*,audio/*,video/*" multiple hidden onChange={e => { void handleAssetFiles(e.target.files); e.currentTarget.value = ""; }} />
-      {projectLibraryOpen && <div className="modal-backdrop project-library-backdrop"><section className="project-library-modal" role="dialog" aria-modal="true" aria-labelledby="project-library-title"><div className="player-top"><div><span className="eyebrow">LOCAL BROWSER STORAGE</span><h2 id="project-library-title">Project Library</h2></div><button className="icon-button" onClick={() => setProjectLibraryOpen(false)}><X/></button></div><div className="project-library-toolbar"><span>{savedProjects.length} saved project(s) on this browser</span><button className="play-button" onClick={() => { void createNewProject(); setProjectLibraryOpen(false); }}><FilePlus2 size={14}/> New Project</button></div><div className="project-library-list">{savedProjects.length ? savedProjects.map(item => <article className="project-library-item" key={item.projectId}><div className="project-library-info"><strong>{item.name}</strong><small>Last saved {new Date(item.updatedAt).toLocaleString()}</small></div><div className="project-library-actions"><button onClick={() => void openSavedProject(item.projectId)}>Open</button><button onClick={() => void renameSavedProject(item.projectId, item.name)}>Rename</button><button onClick={() => void duplicateSavedProject(item.projectId)}>Duplicate</button><button className="danger-text" onClick={() => void removeSavedProject(item.projectId)}>Delete</button></div></article>) : <div className="empty-state">No saved projects yet. Create a new project to get started.</div>}</div><p className="project-library-footnote">Projects are stored in this browser profile. Use Save to download a JSON backup; imported media is not yet included in that backup.</p></section></div>}
-      <header className="topbar">
+      {projectLibraryOpen && <div className="modal-backdrop project-library-backdrop"><section className="project-library-modal" role="dialog" aria-modal="true" aria-labelledby="project-library-title"><div className="player-top"><div><span className="eyebrow">LOCAL BROWSER STORAGE</span><h2 id="project-library-title">Project Library</h2></div><button className="icon-button" onClick={() => setProjectLibraryOpen(false)}><X/></button></div><div className="project-library-toolbar"><span>{savedProjects.length} saved project(s) on this browser</span><button className="play-button" onClick={() => { void createNewProject(); setProjectLibraryOpen(false); }}><FilePlus2 size={14}/> New Project</button></div><div className="project-library-list">{savedProjects.length ? savedProjects.map(item => <article className="project-library-item" key={item.projectId}><div className="project-library-info"><strong>{item.name}</strong><small>Last saved {new Date(item.updatedAt).toLocaleString()}</small></div><div className="project-library-actions"><button onClick={() => void openSavedProject(item.projectId)}>Open</button><button onClick={() => void renameSavedProject(item.projectId, item.name)}>Rename</button><button onClick={() => void duplicateSavedProject(item.projectId)}>Duplicate</button><button className="danger-text" onClick={() => void removeSavedProject(item.projectId)}>Delete</button></div></article>) : <div className="empty-state">No saved projects yet. Create a new project to get started.</div>}</div><p className="project-library-footnote">Projects are stored in this browser profile. Use Save to download a JSON backup; imported media is not yet included in that backup.</p></section></div>}\n      <header className="topbar">
         <div className="brand"><div className="brand-mark"><Sparkles size={17}/></div><div><strong>Vengrath's</strong><span>VNovel Maker</span></div></div>
         <div className="project-name"><span className="status-dot"/>{project.name}<ChevronDown size={14}/></div>
         <div className="top-actions">
-          <button className="top-button" onClick={() => void createNewProject()}><FilePlus2 size={15}/> New</button>
-          <button className="top-button" onClick={() => { void refreshProjectLibrary(); setProjectLibraryOpen(true); }}><Boxes size={15}/> Projects</button>
+          <button className="top-button" onClick={() => void createNewProject()}><FilePlus2 size={15}/> New</button>\n          <button className="top-button" onClick={() => { void refreshProjectLibrary(); setProjectLibraryOpen(true); }}><Boxes size={15}/> Projects</button>
           <button className="top-button" onClick={open}><FolderOpen size={15}/> Open</button>
           <button className="top-button" onClick={save}><Save size={15}/> Save</button>
           <button className="play-button" onClick={() => { setPlaying(true); setPlayIndex(0); }}><CirclePlay size={16}/> Preview</button>

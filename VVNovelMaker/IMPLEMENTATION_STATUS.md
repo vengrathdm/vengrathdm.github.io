@@ -31,5 +31,5 @@ This file is a concise implementation snapshot. The mandatory cross-agent roadma
 ## Next milestone
 M1 — Project library, persistence, recovery, and complete asset-aware ZIP import/export. Follow the acceptance criteria and direct-to-main commit protocol in the progress/agent report.
 
-## Latest implementation validation\n- Project library slice: GitHub Actions validation pending. No browser-level test has been performed for multi-project isolation, migration, or project lifecycle actions.\n\n## Validation caveat
+## Latest implementation validation\n- Initial project-library CI run failed on TypeScript parsing (TS1127/TS1434) due to malformed newline escapes in the first pushed App.tsx revision. Corrected in commit `428e99a7e5997785aa97a345feda42ee8a2baa56`; a passing CI run for that correction is not yet confirmed. No browser-level test has been performed for multi-project isolation, migration, or project lifecycle actions.\n\n## Validation caveat
 A successful GitHub Actions build is evidence of dependency installation, type checking, and bundling only. It does not prove end-to-end runtime behavior, offline operation, GitHub Pages deployment, or feature completeness.

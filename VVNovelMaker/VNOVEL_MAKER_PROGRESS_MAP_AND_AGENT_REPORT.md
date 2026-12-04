@@ -247,7 +247,7 @@ After each commit:
 - Never claim deployment or runtime validation unless the relevant workflow/browser/device test confirms it.
 
 ## 8. Current work log\n\n### 2026-12-04 — M1 first slice: local project library\n- Added stable optional project identity and creation/update timestamps while retaining schemaVersion 1 compatibility for existing projects.\n- Expanded IndexedDB project storage from a single active-project record to multiple project records using the existing object store; the legacy active-project record is migrated on first library access.\n- Added project library listing, opening, renaming, duplication, and deletion, plus creating and saving distinct projects.
-- Imported legacy JSON projects are assigned a stable local project identity and saved as separate library entries.\n- Updated app status and this report in the same commit.\n- Initial validation review caught malformed newline escapes and incomplete UI handler wiring in the first pushed revision; corrected immediately in a follow-up commit. Validation remains pending GitHub Actions; no browser automation or manual browser test was available during implementation.\n- Known limitation: imported asset Blobs remain in a separate global asset store; project-specific asset ownership/cleanup and ZIP import/export are not implemented. JSON backups still omit binary assets.\n
+- Imported legacy JSON projects are assigned a stable local project identity and saved as separate library entries.\n- Updated app status and this report in the same commit.\n- CI run for the initial implementation commit `708f2eab950bac3704db222970f100addc67f39e` failed at `npm run typecheck` due to malformed newline escape characters in `App.tsx` (TS1127/TS1434). The source was corrected in follow-up commit `428e99a7e5997785aa97a345feda42ee8a2baa56`; the corrected revision still requires a successful CI run. No browser automation or manual browser test was available during implementation.\n- Known limitation: imported asset Blobs remain in a separate global asset store; project-specific asset ownership/cleanup and ZIP import/export are not implemented. JSON backups still omit binary assets.\n
 
 ### 2026-12-04 — Browser Foundation 0.2 merged
 - PR #177 merged into `main` as `b331690a89a6e6953d5dad2a88fbdb2dffd96764`.
@@ -255,7 +255,7 @@ After each commit:
 - Browser CI passed `npm ci`, `npm run typecheck`, and `npm run build` on pre-merge branch commit `9ed71aa600016502df8f8967d6f6a13d22121a8a`.
 - Pages deployment, offline browser behavior, complete ZIP backup, and end-to-end editor behavior remain unverified.
 
-### 2026-12-04 — Agent handoff and progress map established
+### 2026-12-04 — Validation correction\n- Fixed the App.tsx newline-escape/typecheck failure found by GitHub Actions on the first M1 implementation commit. The corrected commit is `428e99a7e5997785aa97a345feda42ee8a2baa56`.\n- Re-triggering CI through this report update; do not mark M1 complete until corrected typecheck/build and project-library browser tests pass.\n\n### 2026-12-04 — Agent handoff and progress map established
 - Added this mandatory shared progress/agent report.
 - Established direct-to-`main` commit workflow per owner instruction.
 - M1 Project Management, Persistence, Recovery, and Complete ZIP Backups designated as the next milestone.
