@@ -16,7 +16,7 @@
 **Current baseline:** Browser Foundation 0.2  
 **Browser foundation baseline commit:** `b331690a89a6e6953d5dad2a88fbdb2dffd96764` (merge of PR #177).
 **Latest M1 implementation commit:** `e2cb42cb962c7c50bd5daebcf0082c1011f0d79c` (ZIP hardening, recovery, and project portability acceptance suite; CI run 47385201290 passed).  
-**Current report status:** The product is not feature-complete. The active implementation priorities remain Visual Presentation, Storyboard and Branching, and Characters Manager; the shared narrative runtime is now a tested M3 foundation, not a completed engine.
+**Current report status:** The product is not feature-complete. The active implementation priorities remain Visual Presentation, Storyboard and Branching, and Characters Manager; the shared narrative runtime is a tested M3 foundation, and M8 now has its first executable independent-player surface.
 
 ---
 
@@ -89,7 +89,7 @@ Statuses: **DONE** = implemented and supported by evidence; **PARTIAL** = founda
 | M5 | Scene and Sub-scene authoring | PARTIAL | Full Dialogue and Choice authoring with ordering, effects, staging, transitions |
 | M6 | Character, variable, and visual-effect systems | PARTIAL | Complete character profiles, staging, typed state, overlays, CG, persistent effects |
 | M7 | Audio and presentation system | PLANNED | Persistent independent music/ambience, one-shot SFX, voiceover, fades, typewriter |
-| M8 | Independent player and UIScene/UI authoring | PLANNED | Standalone player, menus/settings/credits, safe custom UI runtime |
+| M8 | Independent player and UIScene/UI authoring | PARTIAL | Standalone player, menus/settings/credits, safe custom UI runtime |
 | M9 | Game save/load and progression | PARTIAL | Slots, autosaves, full future-affecting runtime state, migration and corruption handling |
 | M10 | Preview, debugger, validation, automated tests | PARTIAL | Runtime trace/debugger, project diagnostics, unit/integration/browser tests |
 | M11 | XML export and portable game packaging | PLANNED | Readable XML + separate assets + independent player; clean-machine test |
@@ -689,3 +689,11 @@ The first Pages smoke run for the character-expression commit exposed an unrelat
 - Chromium acceptance now covers save, advance, close preview, reload editor, restore slot, verify saved dialogue and variable state, and resume story progression. It also continues through ZIP import/media persistence and the existing portability acceptance checks.
 - VNovel Maker workflow `47425821942` passed all unit suites, typecheck, production build, and Chromium browser acceptance on commit `0df296ac66b315b21ffd15d9945de91506a1a82a`. GitHub Pages deployment run `47425821070` and site publish run `47425822004` also succeeded.
 - M9 is PARTIAL: this is authoring-preview save-slot support, not the standalone player's save/load system. Player menu integration, autosaves/checkpoints, migration policy, thumbnails, and persistent audio/visual effect state remain outstanding.
+
+
+### 2026-12-04 — Independent player route: first executable slice
+- Added a separate player entry selected by the `player` query parameter. The editor can launch the active locally saved project in a new tab without replacing the authoring workspace.
+- The player validates and loads the project from IndexedDB, then uses the shared runtime engine for story start, Sub-scene progression, Choice effects, conditional routing, and End Game. It renders background, staged character art, CG, overlays, and authored transitions using the project's locally stored media.
+- Reused the versioned runtime snapshot format and three project-scoped save slots for player save/load. The player UI does not mount editor navigation, graph, asset manager, or authoring controls.
+- This is not yet a portable game export: the player still depends on the same origin and browser profile for project JSON and media. Standalone audio channels, UIScenes, menu/settings/credits, portable media resolution, autosave, and cross-device distribution remain outstanding.
+- Chromium acceptance now launches the player from the editor, asserts that the player mounts without editor chrome, and saves a runtime slot. Full validation is pending.

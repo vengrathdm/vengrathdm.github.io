@@ -228,6 +228,18 @@ try {
   await page.reload();
   await page.locator(".project-tree").getByText("Browser Acceptance Project Copy").waitFor();
 
+  // Launch the project in its separate player route and verify it runs without editor chrome.
+  const playerPagePromise = context.waitForEvent("page");
+  await page.getByRole("button", { name: "Launch standalone player" }).click();
+  const playerPage = await playerPagePromise;
+  await playerPage.locator(".standalone-player").waitFor();
+  await playerPage.getByRole("heading", { name: "Browser Acceptance Project Copy" }).waitFor();
+  await playerPage.locator(".standalone-game").waitFor();
+  assert.equal(await playerPage.locator(".topbar").count(), 0, "standalone player must not mount the editor toolbar");
+  await playerPage.getByRole("button", { name: "Save", exact: true }).click();
+  await playerPage.getByRole("status").getByText("Saved Slot 1", { exact: true }).waitFor();
+  await playerPage.close();
+
   // Verify the installed service worker can reopen the editor and local project without network access.
   await page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));

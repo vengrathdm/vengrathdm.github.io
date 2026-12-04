@@ -2,7 +2,7 @@
 
 The complete roadmap, architecture rules, acceptance criteria, agent handoff, and commit protocol are in [VNOVEL_MAKER_PROGRESS_MAP_AND_AGENT_REPORT.md](./VNOVEL_MAKER_PROGRESS_MAP_AND_AGENT_REPORT.md). Read it before contributing and update it in the same commit as every application, test, workflow, or documentation change.
 
-## Current implementation focus: Shared Narrative Runtime, Storyboard & Branching, Visual Presentation
+## Current implementation focus: Independent Player foundation, Storyboard & Branching, Visual Presentation
 
 M1 is **functionally sufficient to proceed**, but is not formally closed. The core project workflows have passing Chromium acceptance coverage; legacy migration, quota/write-failure, storage-eviction, and broader cross-browser tests are deferred until release hardening.
 
@@ -41,9 +41,9 @@ The owner's active priorities, in order, are: **(1) Visual Presentation, (2) Sto
 - Storyboard conditions, priorities, and fallback metadata are editable and persisted. A shared condition parser, deterministic route resolver, and React-independent runtime progression engine evaluate routes at Game Scene completion. The preview delegates story start, Sub-scene entry, Choice selection, state effects, and Game Scene transitions to the shared engine. Runtime state is in-memory during play, with three project-scoped manual preview save slots that persist validated snapshots in IndexedDB; standalone-player saves, autosave, and audio/visual effect persistence remain outstanding. Structural project validation now checks nested schemaVersion 1 records and reports actionable field paths on JSON/ZIP import.
 - Character staging, background, CG, overlay image references, and transition metadata are editable; the authoring preview renders multiple staged sprites, CG, and static overlays. It is not yet a full runtime renderer.
 - CSS Fade, Dissolve, and Slide entrance effects are implemented in the authoring preview only. Runtime transition state, animated particles, persistent overlay/effect channels, and full CG composition in the standalone player remain unimplemented.
-- Runtime preview audio now supports persistent music and ambience channels plus one-shot SFX and voiceover, with Keep/Replace/Stop semantics. Audio fades, authoring volume controls, a standalone player audio runtime, and manual device testing remain outstanding.
+- Runtime preview audio now supports persistent music and ambience channels plus one-shot SFX and voiceover, with Keep/Replace/Stop semantics. The independent player currently renders project visuals and narrative state, but standalone audio channels, fades, authoring volume controls, and manual device testing remain outstanding.
 - The Character Manager supports reusable sprite references and named expression presets with expression-specific sprite overrides. Broader sprite catalog tooling, tagging, and batch asset workflows remain outstanding. Disposition state effects are available in Sub-scene authoring.
-- Expand the shared narrative engine with project/schema validation and persisted runtime snapshots; complete Storyboard diagnostics and full scene/choice authoring; then build the independent player, UIScenes, game save/load, runtime audio/visual effects, debugger, readable XML export, portable game packaging, onboarding, accessibility, and release hardening.
+- The independent player now has a separate query-based entry route, loads a locally stored validated project, runs the shared narrative engine, renders project-owned visual assets, and uses the versioned runtime snapshot contract for three save slots. It remains same-origin and same-browser-profile only; portable game packaging, independent asset delivery, standalone audio, UIScenes, autosaves, runtime effect persistence, debugger, readable XML export, onboarding, accessibility, and release hardening remain outstanding.
 
 ## Validation evidence
 
@@ -245,3 +245,10 @@ The save-slot browser test now progresses through save, editor reload, restore, 
 ## Persistent runtime preview save slots — validation passed (2026-12-04)
 
 The runtime preview's three project-scoped manual save slots passed the complete VNovel Maker workflow on commit `0df296ac66b315b21ffd15d9945de91506a1a82a`, run `47425821942`. Validation included dependency installation, typecheck, production build, ZIP/condition/state/runtime/project/snapshot unit suites, Chromium installation, and browser acceptance. The browser test saved Slot 1, advanced to a second Sub-scene, closed the preview, reloaded the editor, restored the slot, verified the restored dialogue and `trust` value, and continued the story. It also continued through ZIP media import/export and the remaining project portability checks after the test-side IndexedDB inspection was updated to database version 3. GitHub Pages build/deployment run `47425821070` and site publish run `47425822004` succeeded. The save-slot implementation remains preview-only; it does not complete M9's standalone-player acceptance criteria.
+
+
+## Independent player — first executable slice (2026-12-04)
+
+Added a distinct player entry route at `?player=<projectId>`, launched from the editor's Player action in a new tab. The player loads and validates the selected project from the same browser's IndexedDB, starts the first Game Scene through the shared runtime engine, renders the current Sub-scene's background, staged character sprites, CG, overlays, and transition, and handles dialogue progression, Choice selection/effects, conditional Game Scene routing, and End Game outcomes without mounting the authoring editor. It reuses the versioned runtime snapshot contract and the project's three persistent save slots.
+
+This is an independent player surface, not yet a portable exported game: it requires the project and media to exist in the same browser profile and origin. Standalone audio playback, UI scenes/menus, portable media packaging, autosave/checkpoints, and cross-browser/device acceptance remain open. Chromium acceptance now launches the player route, verifies editor chrome is absent, and exercises a player save slot. Validation is pending.

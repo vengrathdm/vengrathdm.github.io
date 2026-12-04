@@ -1,10 +1,12 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
+import StandalonePlayer from "./StandalonePlayer";
 import "./styles.css";
 
+const playerProjectId = new URLSearchParams(window.location.search).get("player");
 ReactDOM.createRoot(document.getElementById("root")!).render(
-  <React.StrictMode><App /></React.StrictMode>
+  <React.StrictMode>{playerProjectId ? <StandalonePlayer projectId={playerProjectId} /> : <App />}</React.StrictMode>
 );
 
 if ("serviceWorker" in navigator && import.meta.env.PROD) {
