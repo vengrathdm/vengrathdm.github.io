@@ -702,10 +702,12 @@ export default function App() {
           })}
           <div className="side-divider"/>
           <div className="side-label">GAME SCENES</div>
-          {project.scenes.map(scene => <button key={scene.id} className={`tree-item ${scene.id === activeSceneId ? "active" : ""}`} onClick={() => { setActiveSceneId(scene.id); setActiveSubsceneId(scene.subscenes[0]?.id ?? ""); setWorkspace("scene"); }}>
-            <span className="tree-bullet"/>{scene.name}
-          </button>)}
-          <button className="tree-add" onClick={addScene}><Plus size={14}/> Add Game Scene</button>
+          <div className="project-tree">
+            {project.scenes.map(scene => <button key={scene.id} className={`tree-item ${scene.id === activeSceneId ? "active" : ""}`} onClick={() => { setActiveSceneId(scene.id); setActiveSubsceneId(scene.subscenes[0]?.id ?? ""); setWorkspace("scene"); }}>
+              <span className="tree-bullet"/>{scene.name}
+            </button>)}
+            <button className="tree-add" onClick={addScene}><Plus size={14}/> Add Game Scene</button>
+          </div>
           <div className="sidebar-bottom"><Settings2 size={15}/> Settings <span className="version">Prototype 0.1</span></div>
         </aside>
 
