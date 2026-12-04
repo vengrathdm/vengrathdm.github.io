@@ -61,16 +61,17 @@ export async function saveProjectLocally(project: VNovelProject): Promise<void> 
     getRequest.onsuccess = () => {
       const previous = getRequest.result as ProjectRecord | undefined;
       const now = new Date().toISOString();
+      const normalizedCreatedAt = project.createdAt || previous?.createdAt || now;
       const normalized: VNovelProject = {
         ...project,
-        projectId: project.projectId || projectId,
-        createdAt: project.createdAt || previous?.createdAt || now,
+        projectId,
+        createdAt: normalizedCreatedAt,
         updatedAt: now
       };
       store.put({
         key: projectId,
         project: normalized,
-        createdAt: normalized.createdAt,
+        createdAt: normalizedCreatedAt,
         updatedAt: now
       } satisfies ProjectRecord);
     };
@@ -87,21 +88,24 @@ async function migrateLegacyActiveProject(): Promise<void> {
   );
   if (!legacy?.project) return;
   const now = new Date().toISOString();
+  const projectId = legacy.project.projectId || crypto.randomUUID();
+  const createdAt = legacy.project.createdAt || legacy.createdAt || legacy.updatedAt || now;
+  const updatedAt = legacy.updatedAt || now;
   const project: VNovelProject = {
     ...legacy.project,
-    projectId: legacy.project.projectId || crypto.randomUUID(),
-    createdAt: legacy.project.createdAt || legacy.createdAt || legacy.updatedAt || now,
-    updatedAt: legacy.updatedAt || now
+    projectId,
+    createdAt,
+    updatedAt
   };
   const db = await openDatabase();
   await new Promise<void>((resolve, reject) => {
     const tx = db.transaction(PROJECT_STORE, "readwrite");
     const store = tx.objectStore(PROJECT_STORE);
     store.put({
-      key: project.projectId,
+      key: projectId,
       project,
-      createdAt: project.createdAt,
-      updatedAt: project.updatedAt
+      createdAt,
+      updatedAt
     } satisfies ProjectRecord);
     store.delete(LEGACY_ACTIVE_KEY);
     tx.oncomplete = () => { db.close(); resolve(); };

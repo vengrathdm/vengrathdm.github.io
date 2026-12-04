@@ -295,3 +295,11 @@ After each commit:
 **Required files to inspect first:** `src/types.ts`, `src/project.ts`, `src/App.tsx`, `src/browser-storage.ts`, `package.json`, `package-lock.json`, `vite.config.ts`, `public/sw.js`, `README.md`, and `IMPLEMENTATION_STATUS.md`.
 
 **Required deliverable for every future change:** working code + relevant tests + this report updated in the same commit.
+
+
+### 2026-12-04 — GitHub Pages deployment failure diagnosis and correction
+- Investigated the reported white screen against the latest `main` commit and GitHub Actions run `47377680856`.
+- Confirmed the VNovel Maker Pages workflow failed at `npm run typecheck` in `src/browser-storage.ts` (TS2322): optional `VNovelProject.projectId/createdAt/updatedAt` fields were assigned directly to required IndexedDB record strings. The build, artifact upload, and deploy steps were skipped; therefore the latest Project Library revision was not published.
+- Corrected persistence writes by deriving required, non-optional metadata strings before writing IndexedDB records. Project JSON compatibility remains unchanged.
+- The latest attempted deployment run was a failure; the correction must be verified by a new successful typecheck/build/Pages deployment before claiming the site is fixed.
+- Browser console/runtime testing is still pending. If the deployment succeeds but a browser still shows a blank page, inspect browser console and service-worker cache next.

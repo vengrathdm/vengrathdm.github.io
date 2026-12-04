@@ -39,6 +39,7 @@ M1 is **in progress**. The first project-library slice is implemented, but backu
 ## Validation evidence
 
 - Browser foundation CI previously passed `npm ci`, `npm run typecheck`, and `npm run build` on commit `9ed71aa600016502df8f8967d6f6a13d22121a8a`.
+- Pages workflow run `47377680856` for commit `2ee5e211a0f357d7f06501994eb5d8c785e41dda` failed at `npm run typecheck`: IndexedDB project record writes assigned optional project metadata fields to required string fields. The deployment job was skipped, so that revision was not published. A type-safe correction is being committed; deployment remains unverified until the next workflow succeeds.
 - Initial M1 implementation commit `708f2eab950bac3704db222970f100addc67f39e` failed `npm run typecheck` with TS1127/TS1434 caused by malformed newline escapes in `App.tsx`.
 - Corrected App source was pushed in `428e99a7e5997785aa97a345feda42ee8a2baa56`. A successful CI run for the corrected revision has not been confirmed.
 - No browser-level test has yet verified multi-project isolation, legacy migration, or project lifecycle actions.
