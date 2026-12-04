@@ -176,7 +176,15 @@ export default function App() {
       disposed = true;
       objectUrls.forEach(url => URL.revokeObjectURL(url));
     };
-  }, [activeSubscene, project.characters, project.projectId]);
+  }, [
+    activeSubscene?.backgroundAssetId,
+    activeSubscene?.cgAssetId,
+    activeSubscene?.characterAssetId,
+    activeSubscene?.characterStages,
+    activeSubscene?.overlayAssetIds,
+    project.characters,
+    project.projectId
+  ]);
 
   function updateProject(mutator: (p: VNovelProject) => VNovelProject) {
     setProject(p => mutator(p));

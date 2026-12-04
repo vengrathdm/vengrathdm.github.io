@@ -469,3 +469,11 @@ Every future commit must update this report and `IMPLEMENTATION_STATUS.md` toget
 - Added a multi-select Overlay Images control. Transparent PNG/WebP assets are recommended for foreground effects; the current overlay system displays static images and does not yet animate particles or persist effect channels across Sub-scenes.
 - Updated project duplication and ZIP-import asset-ID remapping to preserve overlay references.
 - Validation for this slice is pending the current GitHub Actions run. No claim is made yet that audio playback, runtime transitions, persistent effects, or the independent game player are complete.
+
+
+### 2026-12-04 — Visual presentation acceptance coverage
+- The first layered-preview implementation commit `126f65a456787a42d2875501c28185b4f24ff6b2` passed GitHub Actions run `47393569598`: dependency installation, TypeScript typecheck, production build, all ZIP unit tests, Chromium installation, and the existing Chromium project/ZIP/recovery/offline acceptance suite.
+- Added explicit Chromium acceptance steps that stage two character sprites at left and right, select a CG illustration and overlay, choose Fade, and assert that the layered preview renders both sprites and both visual layers.
+- Extended the clean-profile ZIP import and project-duplication checks to assert that staged sprites, CG, and overlay references still resolve after asset-ID remapping.
+- Avoided reloading every preview Blob when dialogue text or unrelated Sub-scene fields change by narrowing the media-loader effect dependencies. Raised the dialogue window above visual overlays so overlays remain behind the dialogue UI.
+- The expanded acceptance suite is pending CI validation in the next run. The Pages build/deployment for commit `126f65a456787a42d2875501c28185b4f24ff6b2` completed successfully (run `47393568570`). The separate site publication smoke workflow failed (run `47393569963`); this is tracked separately from the VNovel Maker build and browser tests.

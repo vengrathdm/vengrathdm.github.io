@@ -71,6 +71,26 @@ try {
   await page.locator('input[type="file"][accept^="image/"]').setInputFiles(png);
   await page.locator(".asset-card").filter({ hasText: "tiny.png" }).waitFor();
 
+  // Verify layered authoring preview: two staged sprites, CG, overlay, and transition.
+  await page.getByRole("button", { name: "Scene Builder" }).click();
+  await page.getByRole("button", { name: "Stage Character" }).click();
+  await page.getByRole("button", { name: "Stage Character" }).click();
+  const stageRows = page.locator(".staging-row");
+  await stageRows.nth(0).locator("select").nth(1).selectOption({ label: "tiny.png" });
+  await stageRows.nth(0).locator("select").nth(3).selectOption("left");
+  await stageRows.nth(1).locator("select").nth(1).selectOption({ label: "tiny.png" });
+  await stageRows.nth(1).locator("select").nth(3).selectOption("right");
+  const cgSelect = page.locator(".form-scroll label.field").filter({ hasText: "CG / event illustration" }).locator("select");
+  const tinyAssetId = await cgSelect.locator("option").nth(1).getAttribute("value");
+  await cgSelect.selectOption(tinyAssetId);
+  const overlaySelect = page.locator(".form-scroll label.field").filter({ hasText: "Overlay images" }).locator("select");
+  await overlaySelect.selectOption([tinyAssetId]);
+  await page.locator(".form-scroll label.field").filter({ hasText: "Scene transition" }).locator("select").selectOption("fade");
+  await page.waitForFunction(() => document.querySelectorAll(".preview-sprite-image").length === 2);
+  await page.locator(".preview-cg-image").waitFor();
+  await page.locator(".preview-overlay-image").waitFor();
+  assert.ok((await page.locator(".vn-preview").getAttribute("class")).includes("transition-fade"), "Fade should be reflected in the live preview");
+
   const [download] = await Promise.all([
     page.waitForEvent("download"),
     page.getByRole("button", { name: "Export ZIP" }).click()
@@ -88,6 +108,10 @@ try {
   await secondPage.locator(".project-tree").waitFor();
   await secondPage.locator('input[type="file"][accept*=".zip"]').setInputFiles(zipPath);
   await secondPage.locator(".save-state").getByText(/Project bundle imported with 1 asset/).waitFor();
+  await secondPage.getByRole("button", { name: "Scene Builder" }).click();
+  await secondPage.waitForFunction(() => document.querySelectorAll(".preview-sprite-image").length === 2);
+  await secondPage.locator(".preview-cg-image").waitFor();
+  await secondPage.locator(".preview-overlay-image").waitFor();
   await secondPage.getByRole("button", { name: "Assets" }).click();
   await secondPage.locator(".asset-card").filter({ hasText: "tiny.png" }).waitFor();
   const importedAssetCount = await secondPage.evaluate(() => new Promise(resolve => {
@@ -119,6 +143,10 @@ try {
   await sourceRow.waitFor({ state: "detached" });
   await duplicateRow.getByRole("button", { name: "Open" }).click();
   await page.locator(".project-tree").getByText("Browser Acceptance Project Copy").waitFor();
+  await page.getByRole("button", { name: "Scene Builder" }).click();
+  await page.waitForFunction(() => document.querySelectorAll(".preview-sprite-image").length === 2);
+  await page.locator(".preview-cg-image").waitFor();
+  await page.locator(".preview-overlay-image").waitFor();
   await page.getByRole("button", { name: "Assets" }).click();
   await page.locator(".asset-card").filter({ hasText: "tiny.png" }).waitFor();
   await page.reload();
@@ -135,7 +163,7 @@ try {
   assert.equal(await page.evaluate(() => navigator.onLine), false, "offline reload should run with the network disabled");
   await context.setOffline(false);
   assert.deepEqual(pageErrors, [], "the editor should not emit uncaught browser errors");
-  console.log("Chromium acceptance passed: create/rename, media import, ZIP export, clean-profile ZIP import, duplicate/delete media isolation, and last-opened restoration.");
+  console.log("Chromium acceptance passed: project recovery, layered visual authoring preview, ZIP round-trip of visual references, duplicate/delete media isolation, and offline restoration.");
 } finally {
   if (browser) await browser.close();
   server.kill("SIGTERM");

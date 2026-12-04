@@ -63,3 +63,10 @@ Continue the owner's priority sequence: deepen Visual Presentation, complete Sto
 The Scene Builder now previews all staged character sprites instead of only the first one, using their left/center/right stage positions and character default sprite/expression fallbacks. It also renders an optional CG illustration and multiple selected overlay images as separate layers. Fade, Dissolve, and Slide selections trigger lightweight CSS entrance effects in this editor preview.
 
 The project model adds optional `overlayAssetIds` without changing the current schema version, and duplicate/ZIP-import asset remapping preserves those references. This remains an authoring preview: static overlays are not animated, effects do not persist across Sub-scenes, transitions are not yet part of a shared runtime, and no audio playback is implemented.
+
+
+## Layered visual preview — validation update (2026-12-04)
+
+The first implementation commit `126f65a456787a42d2875501c28185b4f24ff6b2` passed GitHub Actions run `47393569598`: `npm ci`, `npm run typecheck`, `npm run build`, `npm run test:zip`, Chromium installation, and the existing `npm run test:browser` suite. The Pages build/deployment completed in run `47393568570`.
+
+The browser suite is now being extended to exercise two staged sprites, CG, overlay images, Fade selection, and visual-reference survival through ZIP import and project duplication. That expanded run has not yet been validated. The separate site publication smoke workflow failed again; it is not the VNovel Maker application test workflow.
