@@ -644,3 +644,8 @@ The first Pages smoke run for the character-expression commit exposed an unrelat
 ### 2026-12-04 — ZIP import validated-data reference correction
 - Updated the remaining ZIP media-remapping paths to read `characters` and `scenes` from the structurally validated `projectData`, not the original `unknown` JSON value.
 - Re-scanned the ZIP import block to ensure no `parsed.*` property reads remain after validation. The corrected commit is awaiting CI.
+
+
+### 2026-12-04 — Final ZIP import narrowing cleanup
+- Completed the ZIP import type-safety cleanup by replacing every post-validation `parsed.*` access with `projectData.*`, including character expression remapping and Sub-scene staging/media remapping.
+- Confirmed the validated project binding is established before those accesses. The preceding run still failed typecheck on remaining character/scene references and skipped later steps; the new commit is pending CI.

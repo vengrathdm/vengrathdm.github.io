@@ -210,3 +210,8 @@ Corrected a follow-up edit error in the narrowing fix: the local validated array
 ## ZIP import validated-data reference correction (2026-12-04)
 
 A source review after the first TypeScript correction found two remaining ZIP import remapping expressions that still read `parsed.characters` and `parsed.scenes`. They now use `projectData`, the typed result of successful structural validation, consistently with the asset remapping and spread operations. This is a correctness/type-safety follow-up; validation of the corrected revision is pending.
+
+
+## Final ZIP import narrowing cleanup (2026-12-04)
+
+The follow-up typecheck identified remaining `parsed.characters` and `parsed.scenes` accesses in ZIP remapping after `projectData` had been introduced. All post-validation ZIP remapping now reads from `projectData`; the pre-validation JSON parse and `validateProject(parsed)` call remain unchanged. The prior run failed only at typecheck and skipped all tests. The corrected revision is pending validation.
