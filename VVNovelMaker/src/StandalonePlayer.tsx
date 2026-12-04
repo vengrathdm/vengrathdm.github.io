@@ -5,6 +5,7 @@ import { advanceRuntime, selectRuntimeChoice, startRuntime, type RuntimeStep } f
 import { createRuntimeSnapshot, restoreRuntimeSnapshot } from "./runtime-snapshot";
 import { isProject } from "./project";
 import { initializeRuntimeState, type RuntimeState } from "./state-engine";
+import { readPlayableBundle } from "./playable-bundle";
 import type { Subscene, VNovelProject } from "./types";
 
 type Media = { background: string; cg: string; sprites: Array<{ id: string; name: string; url: string; position: "left" | "center" | "right"; layer: number; expression: string }>; overlays: string[] };
@@ -12,8 +13,9 @@ const emptyMedia: Media = { background: "", cg: "", sprites: [], overlays: [] };
 
 
 /** Player-owned audio channels; looping channels persist across Sub-scenes while one-shots are entry-triggered. */
-function StandaloneAudio({ projectId, subscene, playing, onError }: {
+function StandaloneAudio({ projectId, assets, subscene, playing, onError }: {
   projectId?: string;
+  assets?: Map<string, Blob>;
   subscene?: Subscene;
   playing: boolean;
   onError: (message: string) => void;
@@ -23,10 +25,10 @@ function StandaloneAudio({ projectId, subscene, playing, onError }: {
   useEffect(() => {
     let cancelled = false;
     const getUrl = async (assetId?: string) => {
-      if (!assetId || !projectId) return "";
+      if (!assetId) return "";
       const cached = urls.current.get(assetId);
       if (cached) return cached;
-      const blob = await getAssetBlob(assetId, projectId);
+      const blob = assets?.get(assetId) ?? (projectId ? await getAssetBlob(assetId, projectId) : undefined);
       if (!blob) throw new Error(`Audio asset "${assetId}" is missing`);
       const url = URL.createObjectURL(blob);
       urls.current.set(assetId, url);
@@ -76,7 +78,7 @@ function StandaloneAudio({ projectId, subscene, playing, onError }: {
       }
     })();
     return () => { cancelled = true; };
-  }, [playing, projectId, subscene?.id]);
+  }, [playing, projectId, assets, subscene?.id]);
 
   useEffect(() => () => {
     const current = channels.current;
@@ -87,8 +89,10 @@ function StandaloneAudio({ projectId, subscene, playing, onError }: {
   return null;
 }
 
-export default function StandalonePlayer({ projectId }: { projectId: string }) {
+export default function StandalonePlayer({ projectId }: { projectId?: string }) {
   const [project, setProject] = useState<VNovelProject | null>(null);
+  const [bundleAssets, setBundleAssets] = useState<Map<string, Blob>>(new Map());
+  const bundleInputRef = useRef<HTMLInputElement>(null);
   const [sceneId, setSceneId] = useState("");
   const [subsceneIndex, setSubsceneIndex] = useState(0);
   const [runtimeState, setRuntimeState] = useState<RuntimeState | null>(null);
@@ -103,6 +107,7 @@ export default function StandalonePlayer({ projectId }: { projectId: string }) {
 
   useEffect(() => {
     let active = true;
+    if (!projectId) { setNotice("Choose a portable VNovel ZIP bundle to start playing."); setReady(true); return () => { active = false; }; }
     void loadProjectById(projectId).then(saved => {
       if (!active) return;
       if (!saved || !isProject(saved)) throw new Error("This project is unavailable or failed validation in this browser profile.");
@@ -139,7 +144,7 @@ export default function StandalonePlayer({ projectId }: { projectId: string }) {
     if (!project || !subscene) return () => { cancelled = true; };
     const loadImage = async (assetId?: string) => {
       if (!assetId) return "";
-      const blob = await getAssetBlob(assetId, project.projectId);
+      const blob = bundleAssets.get(assetId) ?? (project.projectId ? await getAssetBlob(assetId, project.projectId) : undefined);
       if (!blob || cancelled) return "";
       const url = URL.createObjectURL(blob);
       urls.push(url);
@@ -168,9 +173,23 @@ export default function StandalonePlayer({ projectId }: { projectId: string }) {
       }
     })();
     return () => { cancelled = true; urls.forEach(url => URL.revokeObjectURL(url)); };
-  }, [project, subscene?.id]);
+  }, [project, bundleAssets, subscene?.id]);
 
   const backgroundStyle = useMemo(() => media.background ? { backgroundImage: `linear-gradient(180deg,#10131b22,#10131b66),url("${media.background}")` } : undefined, [media.background]);
+
+  async function openPlayableBundle(file?: File) {
+    if (!file) return;
+    try {
+      const playable = readPlayableBundle(new Uint8Array(await file.arrayBuffer()));
+      if (!playable.project.scenes.length) throw new Error("This project has no Game Scenes.");
+      const started = startRuntime(playable.project, playable.project.scenes[0].id);
+      if (started.kind !== "scene") throw new Error(started.kind === "stopped" ? started.message : "The game could not start.");
+      setProject(playable.project); setBundleAssets(playable.assets);
+      setSceneId(started.sceneId); setSubsceneIndex(started.subsceneIndex); setRuntimeState(started.state);
+      setSelectedChoiceId(""); setTerminal(""); setError(""); setSlots([]);
+      setNotice(`Portable game loaded · ${playable.assets.size} media file(s)`); setReady(true);
+    } catch (reason) { setError(reason instanceof Error ? reason.message : "The playable bundle could not be opened."); }
+  }
 
   function restart() {
     if (!project?.scenes[0]) return;
@@ -224,10 +243,13 @@ export default function StandalonePlayer({ projectId }: { projectId: string }) {
 
   if (!ready) return <main className="standalone-player"><p className="standalone-status">Loading game…</p></main>;
   if (error && !project) return <main className="standalone-player"><section className="standalone-message"><h1>Unable to open game</h1><p>{error}</p><a href={window.location.pathname}>Return to VNovel Maker</a></section></main>;
-  if (!project) return null;
+  if (!project) return <main className="standalone-player">
+    <input ref={bundleInputRef} type="file" accept=".vnovel.zip,application/zip" hidden onChange={event => { void openPlayableBundle(event.target.files?.[0]); event.currentTarget.value = ""; }}/>
+    <section className="standalone-message"><span className="eyebrow">PORTABLE GAME PLAYER</span><h1>Open a game bundle</h1><p>{error || "Choose a complete .vnovel.zip export. The game and its media are loaded directly from the file; no editor project or prior browser storage is required."}</p><button className="standalone-primary" onClick={() => bundleInputRef.current?.click()}>Choose VNovel ZIP</button><a href={window.location.pathname}>Return to VNovel Maker</a></section>
+  </main>;
   return <main className="standalone-player">
     <header className="standalone-header"><div><span className="eyebrow">STANDALONE PLAYER</span><h1>{project.name}</h1></div><div className="standalone-actions"><label className="standalone-slot"><span>Save slot</span><select aria-label="Player save slot" value={slotId} onChange={event => setSlotId(event.target.value)}>{[1,2,3].map(slot => <option key={slot} value={`slot-${slot}`}>Slot {slot}{slots.some(item => item.slotId === `slot-${slot}`) ? " · saved" : ""}</option>)}</select></label><button onClick={() => void saveSlot()} disabled={!scene || Boolean(terminal)}><Save size={14}/> Save</button><button onClick={() => void loadSlot()}><RotateCcw size={14}/> Load</button><a href={window.location.pathname} aria-label="Return to editor"><ArrowLeft size={15}/> Editor</a></div></header>
-    <StandaloneAudio projectId={project.projectId} subscene={subscene} playing={!terminal} onError={setNotice}/>
+    <StandaloneAudio projectId={project.projectId} assets={bundleAssets} subscene={subscene} playing={!terminal} onError={setNotice}/>
     {error && <p className="standalone-error" role="alert">{error}<button onClick={() => setError("")} aria-label="Dismiss error"><X size={14}/></button></p>}
     {terminal ? <section className="standalone-message"><span className="eyebrow">STORY FINISHED</span><h2>{terminal}</h2><p>{notice}</p><button className="standalone-primary" onClick={restart}><RotateCcw size={15}/> Restart story</button></section> : <section className="standalone-game" aria-label="Visual novel player">
       <div className={`standalone-stage transition-${subscene?.transition ?? "cut"}`} style={backgroundStyle}>

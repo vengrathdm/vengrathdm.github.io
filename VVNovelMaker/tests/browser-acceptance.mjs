@@ -164,6 +164,22 @@ try {
   const zipBytes = await readFile(zipPath);
   assert.equal(zipBytes.readUInt32LE(0), 0x04034b50, "exported file should have a ZIP local-header signature");
 
+  // Open the exported game directly in a clean browser profile without importing it into the editor.
+  const portableContext = await browser.newContext();
+  const portablePage = await portableContext.newPage();
+  portablePage.on("pageerror", error => pageErrors.push(error.message));
+  await portablePage.goto(`${origin}/?player=import`);
+  await portablePage.getByRole("heading", { name: "Open a game bundle" }).waitFor();
+  await portablePage.locator('input[type="file"][accept*=".vnovel.zip"]').setInputFiles(zipPath);
+  await portablePage.getByRole("heading", { name: "Browser Acceptance Project" }).waitFor();
+  await portablePage.locator(".standalone-game").waitFor();
+  await portablePage.waitForFunction(() => document.querySelectorAll(".standalone-game .preview-sprite-image").length === 2);
+  await portablePage.locator(".standalone-game .preview-cg-image").waitFor();
+  await portablePage.locator(".standalone-game .preview-overlay-image").waitFor();
+  await portablePage.locator(".standalone-notice").getByText(/Portable game loaded · 1 media file/).waitFor();
+  assert.equal(await portablePage.locator(".topbar").count(), 0, "portable bundle playback must not mount the editor");
+  await portableContext.close();
+
   // A second context is a clean browser profile: import must restore the project and its media without shared IndexedDB.
   const secondContext = await browser.newContext();
   const secondPage = await secondContext.newPage();

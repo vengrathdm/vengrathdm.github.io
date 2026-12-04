@@ -730,3 +730,11 @@ The first Pages smoke run for the character-expression commit exposed an unrelat
 - The browser acceptance sequence also passed after correcting the test's native-confirm dialog handler to accept the dialog concurrently with the click. The initial failing attempts were test-harness synchronization issues before the new player-specific checks ran; no application deletion behavior was changed.
 - GitHub Pages deployment run `47428872121` and site publish run `47428874191` succeeded for the same revision.
 - Audio behavior is implemented but not manually verified on physical browsers/devices. Autoplay policy, fades, volume authoring, and portable media resolution remain open.
+
+
+### 2026-12-04 — Portable bundle playback entry
+- Added `src/playable-bundle.ts` to validate and open the complete existing `.vnovel.zip` export directly in memory. It validates the project with the shared schema validator, verifies the versioned manifest, exact asset coverage, unique IDs and filenames, safe media paths, MIME types, byte sizes, and rejects unlisted or missing files.
+- Added the dedicated `?player=import` entry. It accepts a ZIP file and starts the shared standalone runtime without importing the project into the editor or relying on editor IndexedDB project/media records. Visual assets and player audio resolve from the in-memory bundle. Player save slots remain browser-local and project-scoped.
+- Legacy projects without project IDs receive a deterministic bundle identity for consistent save scoping.
+- Added parser unit coverage and a Chromium acceptance path that opens the exported ZIP in a separate browser context and checks that staged sprites, CG, and overlays render in the player with no editor chrome.
+- This is hosted portable-bundle playback; self-contained offline HTML/executable packaging and device-level validation are still outstanding. Validation pending.

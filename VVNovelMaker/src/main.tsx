@@ -4,9 +4,9 @@ import App from "./App";
 import StandalonePlayer from "./StandalonePlayer";
 import "./styles.css";
 
-const playerProjectId = new URLSearchParams(window.location.search).get("player");
+const playerParam = new URLSearchParams(window.location.search).get("player");
 ReactDOM.createRoot(document.getElementById("root")!).render(
-  <React.StrictMode>{playerProjectId ? <StandalonePlayer projectId={playerProjectId} /> : <App />}</React.StrictMode>
+  <React.StrictMode>{playerParam !== null ? <StandalonePlayer projectId={playerParam === "import" ? undefined : playerParam} /> : <App />}</React.StrictMode>
 );
 
 if ("serviceWorker" in navigator && import.meta.env.PROD) {

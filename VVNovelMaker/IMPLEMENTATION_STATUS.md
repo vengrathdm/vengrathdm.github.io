@@ -269,3 +269,10 @@ The first CI attempt after adding player-owned audio passed TypeScript checking,
 ## Browser acceptance dialog synchronization correction (2026-12-04)
 
 The first retry of the project deletion browser test exposed a test-harness synchronization error: it awaited the click before accepting the native confirmation dialog, while Playwright correctly held the click open until that dialog was handled. The test now attaches a dialog handler that accepts the confirmation concurrently with the click, then waits for the source row to be removed. Application deletion logic was not changed. Revalidation is pending.
+
+
+## Portable player bundle loading (2026-12-04)
+
+Added a dedicated `?player=import` entry that opens the existing complete `.vnovel.zip` project export directly from a file, without first importing the project into the editor or depending on the editor's IndexedDB project/media records. The loader validates the project schema and bundle manifest, checks exact asset coverage, duplicate IDs and filenames, MIME metadata, file sizes, and rejects unlisted or missing media. Imported assets remain in memory and are served to the same shared narrative runtime, visual renderer, and audio channels. Portable playthrough save slots use the existing project-scoped browser save store; the bundle itself is not copied into browser storage.
+
+The loader assigns a deterministic project identity to legacy bundles that predate project IDs, so save slots remain scoped consistently for repeated opens. A dedicated parser test suite covers valid bundles, legacy identity, malformed metadata, missing media, duplicate/mismatched assets, size mismatches, unsafe paths, and unlisted files. Chromium acceptance opens the exported game in a separate clean browser context and verifies the player renders the included visual assets without mounting the editor. Validation is pending. This is portable bundle playback through the hosted VNovel Maker player; a self-contained offline executable/HTML export remains separate work.
