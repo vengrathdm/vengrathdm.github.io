@@ -84,7 +84,7 @@ try {
   await secondPage.goto(origin);
   await secondPage.locator(".project-tree").waitFor();
   await secondPage.locator('input[type="file"][accept*=".zip"]').setInputFiles(zipPath);
-  await secondPage.getByText(/Project bundle imported with 1 asset/).waitFor();
+  await secondPage.locator(".save-state").getByText(/Project bundle imported with 1 asset/).waitFor();
   await secondPage.getByRole("button", { name: "Assets" }).click();
   await secondPage.locator(".asset-card").filter({ hasText: "tiny.png" }).waitFor();
   const importedAssetCount = await secondPage.evaluate(() => new Promise(resolve => {
@@ -122,6 +122,7 @@ try {
   assert.ok(duplicateRow, "duplicate project should appear in the library");
   page.once("dialog", dialog => dialog.accept());
   await sourceRow.getByRole("button", { name: "Delete" }).click();
+  await sourceRow.waitFor({ state: "detached" });
   await duplicateRow.getByRole("button", { name: "Open" }).click();
   await page.locator(".project-tree").getByText("Browser Acceptance Project Copy").waitFor();
   await page.getByRole("button", { name: "Assets" }).click();

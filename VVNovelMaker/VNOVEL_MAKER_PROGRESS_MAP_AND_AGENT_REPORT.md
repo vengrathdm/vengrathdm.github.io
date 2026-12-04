@@ -386,3 +386,9 @@ After each commit:
 
 ### 2026-12-04 — Recovery acceptance synchronization
 - Strengthened the browser recovery assertions to wait for the application's startup restoration status and the recovered dialogue value, rather than only waiting for the initial React shell. This avoids reading the starter project's first-render value before IndexedDB restoration finishes.
+
+
+### 2026-12-04 — Cross-profile import locator and deletion synchronization
+- CI run 47383592215 passed `npm ci`, typecheck, production build, all 8 ZIP unit tests, Chromium installation, and the browser recovery scenario: the previous dialogue text was restored after a later edit and the consumed recovery checkpoint did not prompt again on the next reload.
+- The browser suite then stopped because the import-status text appeared in both the main status area and footer; scoped the assertion to the unique `.save-state` element. Added a wait for the source Project Library row to detach after deletion before opening its duplicate, preventing a race between asynchronous deletion and opening.
+- Cross-profile ZIP import, Blob persistence, duplicate/delete media isolation, and last-opened reload are still pending in the next CI run.
