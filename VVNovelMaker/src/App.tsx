@@ -30,10 +30,12 @@ export default function App() {
   const [projectPath, setProjectPath] = useState("Local browser project");
   const [storageReady, setStorageReady] = useState(false);
   const [projectLibraryOpen, setProjectLibraryOpen] = useState(false);
-  const [savedProjects, setSavedProjects] = useState<StoredProjectSummary[]>([]);\n  const [storageUsage, setStorageUsage] = useState<{ usage?: number; quota?: number }>({});
+  const [savedProjects, setSavedProjects] = useState<StoredProjectSummary[]>([]);
+  const [storageUsage, setStorageUsage] = useState<{ usage?: number; quota?: number }>({});
   const projectRef = useRef(project);
   const saveTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  const storageReadyRef = useRef(false);\n  projectRef.current = project;
+  const storageReadyRef = useRef(false);
+  projectRef.current = project;
   const projectInputRef = useRef<HTMLInputElement>(null);
   const assetInputRef = useRef<HTMLInputElement>(null);
 
@@ -194,7 +196,8 @@ export default function App() {
       setProject(replacement);
       setActiveSceneId(replacement.scenes[0].id);
       setActiveSubsceneId(replacement.scenes[0].subscenes[0].id);
-      await saveProjectLocally(replacement);\n      await markProjectOpened(replacement.projectId!);
+      await saveProjectLocally(replacement);
+      await markProjectOpened(replacement.projectId!);
     }
     await refreshProjectLibrary();
     setNotice("Project deleted");
