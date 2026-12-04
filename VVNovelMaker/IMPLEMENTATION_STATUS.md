@@ -2,7 +2,8 @@
 
 This file is a concise implementation snapshot. The mandatory cross-agent roadmap, architecture rules, acceptance criteria, work log, and commit protocol live in [VNOVEL_MAKER_PROGRESS_MAP_AND_AGENT_REPORT.md](./VNOVEL_MAKER_PROGRESS_MAP_AND_AGENT_REPORT.md). Every contributor must read that report first and update it in the same commit as any VNovel Maker change.
 
-## Implemented browser foundation\n- Multi-project IndexedDB records with stable local project IDs and created/updated timestamps.\n- Legacy single active-project record migration into the project library.\n- Project Library UI: create, list, open, rename, duplicate, and delete locally saved projects.\n- Imported legacy JSON projects receive a local project identity and are saved as separate library entries.
+## Implemented browser foundation\n- Multi-project IndexedDB records with stable local project IDs and created/updated timestamps.\n- Legacy single active-project record migration into the project library.\n- Project Library UI: create, list, open, rename, duplicate, and delete locally saved projects.
+- Imported JSON projects receive a stable local ID and are saved as separate library records.\n- Imported legacy JSON projects receive a local project identity and are saved as separate library entries.
 - Browser-first Vite development and production scripts; Electron is not launched by the default scripts.
 - PWA manifest, SVG application icon, service worker registration, application-shell caching, and same-origin resource caching.
 - IndexedDB storage for one active project and imported binary asset Blobs.
