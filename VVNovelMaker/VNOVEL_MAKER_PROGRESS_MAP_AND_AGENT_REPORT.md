@@ -331,3 +331,8 @@ After each commit:
 - ZIP import validates the archive directory and local headers, rejects unsafe paths, duplicate entries, encryption, compression methods other than stored, data descriptors, malformed bounds, unsupported ZIP64/multi-disk variants, CRC-32 mismatches, and archives over 512 MB. This avoids extracting arbitrary filesystem paths because entries are read into memory only.
 - Imported bundles receive new project and asset IDs; asset path fields and current Sub-scene asset references are remapped before one IndexedDB transaction stores the project and its media. JSON import/export remains as a legacy text-only path.
 - Added explicit Save JSON and Export ZIP controls; Open accepts both JSON and ZIP. Updated status and README. CI for the previous duplicate-asset commit failed because App.tsx omitted the getAssetBlob import; the ZIP implementation corrects that import. CI for this revision is pending. No real-browser ZIP round-trip test has been run.
+
+
+### 2026-12-04 — ZIP bundle Blob typing and manifest validation correction
+- GitHub Pages workflow run 47380591658 reached TypeScript check and failed on two Blob constructors because TypeScript's Uint8Array buffer type may be SharedArrayBuffer. The follow-up now passes exact ArrayBuffer slices to Blob constructors.
+- Added strict ZIP manifest-to-project asset ID/count matching and explicit rejection of multi-disk archives. Revalidation is pending; no browser-level round-trip test is claimed.

@@ -245,7 +245,7 @@ export default function App() {
         ...await Promise.all(bundleAssets.map(async ({ blob, filename }) => ({ name: filename, data: new Uint8Array(await blob.arrayBuffer()) })))
       ];
       const archive = createStoredZip(entries);
-      const url = URL.createObjectURL(new Blob([archive], { type: "application/zip" }));
+      const url = URL.createObjectURL(new Blob([archive.buffer.slice(archive.byteOffset, archive.byteOffset + archive.byteLength) as ArrayBuffer], { type: "application/zip" }));
       const anchor = document.createElement("a");
       anchor.href = url;
       anchor.download = `${project.name.trim().replace(/[^a-z0-9-_]+/gi, "-") || "vnovel-project"}.vnovel.zip`;
@@ -276,18 +276,20 @@ export default function App() {
         if (manifest.format !== "vnovel-maker-project" || manifest.formatVersion !== 1 || !Array.isArray(manifest.assets)) {
           throw new Error("Unsupported VNovel ZIP bundle format");
         }
+        const projectAssetIds = new Set(parsed.assets.map(asset => asset.id));
+        if (manifest.assets.length !== projectAssetIds.size) throw new Error("ZIP manifest asset count does not match the project");
         const idMap = new Map<string, string>();
         const importedAssets: Array<{ id: string; name: string; blob: Blob }> = [];
         for (const asset of manifest.assets) {
           if (!asset || typeof asset.id !== "string" || typeof asset.filename !== "string" || typeof asset.name !== "string") {
             throw new Error("ZIP asset manifest contains an invalid entry");
           }
-          const data = entries.get(asset.filename);
+          if (!projectAssetIds.has(asset.id) || idMap.has(asset.id)) throw new Error("ZIP manifest contains an unknown or duplicate asset ID");\n          const data = entries.get(asset.filename);
           if (!data) throw new Error(`ZIP is missing media file: ${asset.name}`);
           if (asset.size !== undefined && asset.size !== data.length) throw new Error(`Media size mismatch: ${asset.name}`);
           const newId = makeId();
           idMap.set(asset.id, newId);
-          importedAssets.push({ id: newId, name: asset.name, blob: new Blob([data], { type: asset.mimeType || "application/octet-stream" }) });
+          importedAssets.push({ id: newId, name: asset.name, blob: new Blob([data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength) as ArrayBuffer], { type: asset.mimeType || "application/octet-stream" }) });
         }
         const remap = (id?: string) => id ? (idMap.get(id) || id) : undefined;
         imported = {
