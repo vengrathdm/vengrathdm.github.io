@@ -160,6 +160,7 @@ export default function StandalonePlayer({ projectId }: { projectId?: string }) 
   const [bundleAssets, setBundleAssets] = useState<Map<string, Blob>>(new Map());
   const bundleInputRef = useRef<HTMLInputElement>(null);
   const saveInputRef = useRef<HTMLInputElement>(null);
+  const dialogueTimerRef = useRef<number | null>(null);
   const [sceneId, setSceneId] = useState("");
   const [subsceneIndex, setSubsceneIndex] = useState(0);
   const [runtimeState, setRuntimeState] = useState<RuntimeState | null>(null);
@@ -204,6 +205,10 @@ export default function StandalonePlayer({ projectId }: { projectId?: string }) 
   const dialogueComplete = visibleTextLength >= dialogueCharacters.length;
 
   useEffect(() => {
+    if (dialogueTimerRef.current !== null) {
+      window.clearInterval(dialogueTimerRef.current);
+      dialogueTimerRef.current = null;
+    }
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
       setVisibleTextLength(dialogueCharacters.length);
       return;
@@ -214,9 +219,16 @@ export default function StandalonePlayer({ projectId }: { projectId?: string }) 
     const timer = window.setInterval(() => {
       visible = Math.min(visible + 2, dialogueCharacters.length);
       setVisibleTextLength(visible);
-      if (visible >= dialogueCharacters.length) window.clearInterval(timer);
+      if (visible >= dialogueCharacters.length) {
+        window.clearInterval(timer);
+        if (dialogueTimerRef.current === timer) dialogueTimerRef.current = null;
+      }
     }, 28);
-    return () => window.clearInterval(timer);
+    dialogueTimerRef.current = timer;
+    return () => {
+      window.clearInterval(timer);
+      if (dialogueTimerRef.current === timer) dialogueTimerRef.current = null;
+    };
   }, [subscene?.id, dialogueText]);
 
   useEffect(() => {
@@ -373,7 +385,7 @@ export default function StandalonePlayer({ projectId }: { projectId?: string }) 
         {media.sprites.map(sprite => <img key={sprite.id} className={`preview-sprite-image position-${sprite.position}`} style={{ zIndex: sprite.layer }} src={sprite.url} alt={sprite.name} title={`${sprite.name} · ${sprite.expression}`}/>)}
         {media.cg && <img className="preview-cg-image" src={media.cg} alt="Scene illustration"/>}
         {media.overlays.map((url,index) => <img key={url} className="preview-overlay-image" style={{ zIndex: 4 + index }} src={url} alt="Scene overlay"/>)}
-        <div className="standalone-dialogue"><strong>{subscene?.speaker || "Narrator"}</strong><p aria-label={dialogueText}>{dialogueCharacters.slice(0, visibleTextLength).join("")}</p>{!dialogueComplete && <button type="button" className="dialogue-skip" onClick={() => setVisibleTextLength(dialogueCharacters.length)}>Skip text</button>}
+        <div className="standalone-dialogue"><strong>{subscene?.speaker || "Narrator"}</strong><p aria-label={dialogueText}>{dialogueCharacters.slice(0, visibleTextLength).join("")}</p>{!dialogueComplete && <button type="button" className="dialogue-skip" onClick={() => { if (dialogueTimerRef.current !== null) { window.clearInterval(dialogueTimerRef.current); dialogueTimerRef.current = null; } setVisibleTextLength(dialogueCharacters.length); }}>Skip text</button>}
           {subscene?.type === "choice" && <div className="player-choices">{subscene.options.map(option => <button key={option.id} disabled={Boolean(selectedChoice)} className={selectedChoice === option.id ? "selected-choice" : ""} onClick={() => choose(option.id)}>{option.text}</button>)}</div>}
         </div>
       </div>
