@@ -639,3 +639,8 @@ The first Pages smoke run for the character-expression commit exposed an unrelat
 ### 2026-12-04 — Project validator local-array binding correction
 - Corrected the five local array initializers to reference the validated root record (`value.*`) rather than self-reference. The immediately preceding type-safety correction had introduced a local binding typo; this revision fixes it before accepting validation evidence.
 - Revalidation is pending.
+
+
+### 2026-12-04 — ZIP import validated-data reference correction
+- Updated the remaining ZIP media-remapping paths to read `characters` and `scenes` from the structurally validated `projectData`, not the original `unknown` JSON value.
+- Re-scanned the ZIP import block to ensure no `parsed.*` property reads remain after validation. The corrected commit is awaiting CI.

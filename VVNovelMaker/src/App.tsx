@@ -551,13 +551,13 @@ export default function App() {
             const id = remap(asset.id) || makeId();
             return { ...asset, id, path: `asset://${id}` };
           }),
-          characters: parsed.characters.map(character => ({
+          characters: projectData.characters.map(character => ({
             ...character,
             portraitAssetId: remap(character.portraitAssetId),
             spriteAssetIds: character.spriteAssetIds?.map(id => remap(id) ?? id),
             expressions: character.expressions?.map(expression => ({ ...expression, spriteAssetId: remap(expression.spriteAssetId) }))
           })),
-          scenes: parsed.scenes.map(scene => ({
+          scenes: projectData.scenes.map(scene => ({
             ...scene,
             subscenes: scene.subscenes.map(sub => ({
               ...sub,

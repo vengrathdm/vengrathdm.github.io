@@ -205,3 +205,8 @@ The first CI run for structural validation exposed TypeScript narrowing gaps: va
 ## Project validator local-array binding correction (2026-12-04)
 
 Corrected a follow-up edit error in the narrowing fix: the local validated array bindings now explicitly read from `value.scenes`, `value.characters`, `value.variables`, `value.assets`, and `value.connections`. The previous revision accidentally self-referenced those local variables. The new revision is awaiting typecheck and the full CI suite.
+
+
+## ZIP import validated-data reference correction (2026-12-04)
+
+A source review after the first TypeScript correction found two remaining ZIP import remapping expressions that still read `parsed.characters` and `parsed.scenes`. They now use `projectData`, the typed result of successful structural validation, consistently with the asset remapping and spread operations. This is a correctness/type-safety follow-up; validation of the corrected revision is pending.
