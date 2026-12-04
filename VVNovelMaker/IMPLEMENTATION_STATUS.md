@@ -2,7 +2,7 @@
 
 The complete roadmap, architecture rules, acceptance criteria, agent handoff, and commit protocol are in [VNOVEL_MAKER_PROGRESS_MAP_AND_AGENT_REPORT.md](./VNOVEL_MAKER_PROGRESS_MAP_AND_AGENT_REPORT.md). Read it before contributing and update it in the same commit as every application, test, workflow, or documentation change.
 
-## Current implementation focus: Visual Presentation, Storyboard & Branching, Characters Manager
+## Current implementation focus: Shared Narrative Runtime, Storyboard & Branching, Visual Presentation
 
 M1 is **functionally sufficient to proceed**, but is not formally closed. The core project workflows have passing Chromium acceptance coverage; legacy migration, quota/write-failure, storage-eviction, and broader cross-browser tests are deferred until release hardening.
 
@@ -21,7 +21,8 @@ The owner's active priorities, in order, are: **(1) Visual Presentation, (2) Sto
 - The Scene Builder preview loads the background, all staged character sprites, CG illustration, and selected overlay image Blobs from project-owned IndexedDB storage. Sprites are composed at left/center/right positions; CG and overlay images render in ordered visual layers.
 - The authoring preview applies CSS Fade, Dissolve, and Slide entrance effects when those transitions are selected. These are preview-only effects, not yet the independent player's runtime transition system.
 - Character profiles now support descriptions, notes, portrait assets, reusable sprite asset lists, default expressions, persistent disposition values, and an optional named expression/mood library with expression-specific sprite overrides. Sub-scene staging can select those named expressions, and the preview resolves their sprite overrides before the general sprite fallback.
-- Storyboard connections can be created by dragging between graph nodes, selected, edited, prioritized, marked as fallback/disabled, redirected, or deleted; explicit End Game routes can be added.
+- Storyboard connections can be created by dragging between graph nodes, selected, edited, prioritized, marked as fallback/disabled, redirected, or deleted; explicit End Game routes can be added and rendered as a dedicated terminal node.
+- Shared narrative runtime engine now starts Game Scenes, applies Sub-scene entry effects, advances ordered Sub-scenes, applies and records Choice effects, resolves conditional routes, and returns explicit terminal/error outcomes. The editor preview delegates story progression to this React-independent module.
 - Duplicate and ZIP import asset remapping now includes character portraits/sprites and all new Sub-scene presentation references, including staged sprites.
 - ZIP parser validates path safety, duplicate names, UTF-8 names, CRC-32, local/central header consistency, directory bounds, overlap, supported storage method, multi-disk/ZIP64 rejection, and a 512 MB limit.
 - Automated Node ZIP tests and a Playwright/Chromium production-preview acceptance suite are part of GitHub Actions.
@@ -37,12 +38,12 @@ The owner's active priorities, in order, are: **(1) Visual Presentation, (2) Sto
 
 ## Current limitations and remaining product work
 
-- Storyboard conditions, priorities, and fallback metadata are editable and persisted. A shared condition parser and deterministic route resolver evaluate routes at Game Scene completion. The preview also maintains live in-memory variables and character dispositions, applies ordered Sub-scene entry effects and per-choice effects, and resolves routes against the updated state.
+- Storyboard conditions, priorities, and fallback metadata are editable and persisted. A shared condition parser, deterministic route resolver, and React-independent runtime progression engine evaluate routes at Game Scene completion. The preview delegates story start, Sub-scene entry, Choice selection, state effects, and Game Scene transitions to the shared engine; runtime state remains in-memory only.
 - Character staging, background, CG, overlay image references, and transition metadata are editable; the authoring preview renders multiple staged sprites, CG, and static overlays. It is not yet a full runtime renderer.
 - CSS Fade, Dissolve, and Slide entrance effects are implemented in the authoring preview only. Runtime transition state, animated particles, persistent overlay/effect channels, and full CG composition in the standalone player remain unimplemented.
 - Runtime preview audio now supports persistent music and ambience channels plus one-shot SFX and voiceover, with Keep/Replace/Stop semantics. Audio fades, authoring volume controls, a standalone player audio runtime, and manual device testing remain outstanding.
 - The Character Manager supports reusable sprite references and named expression presets with expression-specific sprite overrides. Broader sprite catalog tooling, tagging, and batch asset workflows remain outstanding. Disposition state effects are available in Sub-scene authoring.
-- Complete the Asset Management catalog, shared narrative/condition engine, full scene and choice authoring, runtime audio/visual effects, independent player and UIScenes, game save/load, debugger/validation, readable XML export, portable Windows packaging, onboarding, accessibility, and release hardening.
+- Expand the shared narrative engine with project/schema validation and persisted runtime snapshots; complete Storyboard diagnostics and full scene/choice authoring; then build the independent player, UIScenes, game save/load, runtime audio/visual effects, debugger, readable XML export, portable game packaging, onboarding, accessibility, and release hardening.
 
 ## Validation evidence
 
@@ -55,7 +56,7 @@ The owner's active priorities, in order, are: **(1) Visual Presentation, (2) Sto
 
 ## Next implementation step
 
-Continue the owner's priority sequence: deepen Visual Presentation, complete Storyboard condition/routing semantics, then expand the Characters Manager and its reusable sprite/expression workflows. Build Asset Management capabilities as required by those workflows. Keep M1 migration, quota/write-failure, storage-eviction, and cross-browser checks explicitly deferred for release hardening.
+Continue M3 from the shared runtime foundation: add project/schema validation and robust runtime snapshot serialization before introducing the standalone player. In parallel, complete M4 routing diagnostics (conditional reachability, route ambiguity, and actionable graph errors) and M5 Choice authoring. Keep M1 legacy migration, quota/write-failure, storage-eviction, and cross-browser checks explicitly deferred for release hardening.
 
 
 ## Latest implementation slice — Layered visual preview (2026-12-04)
@@ -184,3 +185,8 @@ Implemented `src/runtime-engine.ts` and integrated it into the editor preview. S
 ## Runtime test CI integration (2026-12-04)
 
 Added the new `npm run test:runtime` suite to the VNovel Maker GitHub Actions workflow so the shared narrative engine's tests execute on every relevant push and pull request. The first run after engine integration is still in progress; the workflow change will trigger a fresh run that includes the new suite.
+
+
+## Shared runtime engine validation (2026-12-04)
+
+The shared runtime engine integration and its dedicated test suite passed the complete VNovel Maker workflow on commit `60512038a6d8215643db29d817f2d0bc4f066290`, run `47422877840`: `npm ci`, TypeScript typecheck, production build, ZIP tests, condition tests, state tests, runtime-engine tests, Chromium installation, and browser acceptance all succeeded. GitHub Pages build/deployment run `47422877024` and site publish run `47422877873` also completed successfully. The runtime engine remains a partial M3 foundation; project schema validation, runtime save/load, full debugger, and independent player remain outstanding.

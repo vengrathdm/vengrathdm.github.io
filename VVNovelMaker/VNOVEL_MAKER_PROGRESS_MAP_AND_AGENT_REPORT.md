@@ -16,7 +16,7 @@
 **Current baseline:** Browser Foundation 0.2  
 **Browser foundation baseline commit:** `b331690a89a6e6953d5dad2a88fbdb2dffd96764` (merge of PR #177).
 **Latest M1 implementation commit:** `e2cb42cb962c7c50bd5daebcf0082c1011f0d79c` (ZIP hardening, recovery, and project portability acceptance suite; CI run 47385201290 passed).  
-**Current report status:** Roadmap and agent handoff established. The product is not feature-complete. The owner's active implementation priorities are Visual Presentation, Storyboard and Branching, and Characters Manager, in that order.
+**Current report status:** The product is not feature-complete. The active implementation priorities remain Visual Presentation, Storyboard and Branching, and Characters Manager; the shared narrative runtime is now a tested M3 foundation, not a completed engine.
 
 ---
 
@@ -84,7 +84,7 @@ Statuses: **DONE** = implemented and supported by evidence; **PARTIAL** = founda
 | M0 | Browser foundation / PWA baseline | PARTIAL | Browser app builds; PWA/offline deployment and real browser behavior verified |
 | M1 | Project library, persistence, recovery, backups | PARTIAL | Multiple projects, safe autosave/recovery, complete ZIP import/export including media |
 | M2 | Asset management and portability | PLANNED | Stable asset IDs, project-local media, previews, validation, portable references |
-| M3 | Shared schema and narrative/state engine | PLANNED | Deterministic independent engine; dialogue, choices, variables, flags, dispositions, state effects |
+| M3 | Shared schema and narrative/state engine | PARTIAL | Deterministic independent engine; dialogue, choices, variables, flags, dispositions, state effects |
 | M4 | Storyboard graph and conditional routing | PARTIAL | Editable edges, conditions, priorities, fallback, End Game, diagnostics |
 | M5 | Scene and Sub-scene authoring | PARTIAL | Full Dialogue and Choice authoring with ordering, effects, staging, transitions |
 | M6 | Character, variable, and visual-effect systems | PARTIAL | Complete character profiles, staging, typed state, overlays, CG, persistent effects |
@@ -199,16 +199,16 @@ Provide onboarding, project templates, contextual help, keyboard shortcuts, acce
 
 ## 6. Immediate next implementation sequence
 
-M1 is underway. The first implementation slice now provides multiple local project records, legacy active-project migration, and a visible project library. Continue with autosave/recovery hardening and asset-aware ZIP bundles. Remaining sequence:
+M1 is functionally sufficient to proceed but remains PARTIAL until release-hardening coverage is complete. M3 now has a React-independent narrative runtime foundation with unit and browser validation. Do not mark the shared engine complete: project schema validation, persisted runtime snapshots, and additional domain invariants remain outstanding.
 
-1. Inspect current `VVNovelMaker/src/types.ts`, `project.ts`, `App.tsx`, `browser-storage.ts`, and package scripts before changing them. Preserve current project compatibility.
-2. Define stable project metadata and schema version migration for existing schemaVersion 1 projects.
-3. Refactor IndexedDB to support multiple project records and per-project asset records; add typed transaction helpers and safe error propagation.
-4. Add project library UI (create/open/rename/duplicate/delete/recent).
-5. Add autosave state, debouncing, flush on visibility/page lifecycle where possible, last-known-good recovery, and quota/error UX.
-6. Add ZIP import/export including JSON and every binary asset. Choose a maintained ZIP library only after checking bundle size, browser compatibility, and security posture. Validate archive entries and prevent path traversal.
-7. Add migration tests, storage tests, ZIP round-trip tests, and browser-level acceptance tests.
-8. Update this report in every commit. Do not begin M2 until M1 acceptance criteria pass.
+1. Extend M3 with strict project/schema validation and clear migration boundaries while preserving existing schemaVersion 1 projects.
+2. Add runtime snapshot serialization and validation for variables, dispositions, selected choices, current Game Scene/Sub-scene position, and future-affecting presentation state. Keep persistence storage separate from the pure engine.
+3. Complete M4 routing diagnostics: conditional reachability, unreachable scenes, invalid destinations, duplicate IDs, fallback ambiguity, route loops, and scenes with no valid exit. Keep diagnostics actionable and avoid treating intentionally looping stories as errors.
+4. Complete M5 authoring acceptance for Choice options, ordered Sub-scenes, duplication/reordering, and state effects. Choice options must not directly jump to Game Scenes; parent-scene routing remains authoritative.
+5. Continue M6/M7 presentation work with explicit persistent-effect and audio lifecycle semantics. Keep preview behavior aligned with shared runtime contracts.
+6. Build M8's independent player only after the shared schema/runtime contracts are stable. Do not import React editor state or duplicate narrative logic in the player.
+7. Keep M1 legacy migration, quota/write-failure, storage-eviction, and cross-browser checks tracked for release hardening.
+8. Update this report in every commit, run targeted unit/browser checks, and record exact workflow evidence. Do not claim a milestone is complete until its exit criteria pass.
 
 ## 7. Engineering and contribution protocol for all agents
 
@@ -615,3 +615,9 @@ The first Pages smoke run for the character-expression commit exposed an unrelat
 ### 2026-12-04 — Runtime test CI integration
 - Added `npm run test:runtime` to `.github/workflows/vnovel-maker.yml` between the existing state-engine tests and Chromium setup. Runtime-engine tests are now part of the required browser-build workflow rather than only being available as a local script.
 - Validation of the runtime suite and updated workflow is pending.
+
+
+### 2026-12-04 — Shared narrative runtime validation
+- The runtime-engine integration passed VNovel Maker workflow run `47422877840` on commit `60512038a6d8215643db29d817f2d0bc4f066290`: dependency installation, typecheck, production build, ZIP, condition, state, and runtime unit suites, Chromium installation, and browser acceptance all succeeded.
+- GitHub Pages build/deployment run `47422877024` and Publish Vengrath site run `47422877873` also completed successfully for the same commit.
+- M3 is now PARTIAL rather than PLANNED. The shared runtime is a tested foundation; schema validation, save/load snapshots, full runtime diagnostics, and independent player integration remain future work.
