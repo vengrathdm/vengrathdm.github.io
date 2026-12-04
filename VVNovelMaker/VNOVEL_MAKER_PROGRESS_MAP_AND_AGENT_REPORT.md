@@ -573,3 +573,9 @@ The first Pages smoke run for the character-expression commit exposed an unrelat
 - Fixed transition lifecycle behavior in both the editor preview and runtime preview. Previously, React reused the same visual-stage element when two consecutive Sub-scenes selected the same transition class, so the CSS entrance animation did not restart.
 - Keyed both visual-stage elements by Sub-scene ID. Entering a new Sub-scene now remounts the stage and restarts the selected Fade, Dissolve, or Slide animation without changing project data or transition timing.
 - Extended Chromium acceptance to author two consecutive Fade Sub-scenes, enter the second during runtime preview, and assert that the previous stage element is detached and the new stage retains Fade. CI validation is pending for this commit.
+
+
+### 2026-12-04 — Character staging layer and visibility
+- Added optional per-stage `layer` and `visible` fields. Existing project data remains valid: missing layer values fall back to the stage index, and missing visibility defaults to visible.
+- Added authoring controls for numeric layer order (bounded to 0–99) and visibility. Both the Scene Builder and runtime preview apply layer order; hidden stages retain their authoring data and are omitted from rendered sprites.
+- Extended Chromium acceptance to hide and restore a staged character and verify the configured layer value reaches the rendered sprite. CI validation is pending.

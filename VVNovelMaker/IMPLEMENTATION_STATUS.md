@@ -149,3 +149,8 @@ The runtime preview now renders the active Sub-scene's background, all staged ch
 ## Latest implementation slice — Repeatable Sub-scene transitions (2026-12-04)
 
 The editor preview and runtime preview now key their visual stage by Sub-scene ID. This guarantees Fade, Dissolve, and Slide entrance animations restart when entering a new Sub-scene, including consecutive Sub-scenes that use the same transition. Chromium acceptance now creates two consecutive Fade Sub-scenes, enters the second during runtime preview, and asserts that the prior visual stage is replaced.
+
+
+## Character staging layer and visibility controls (2026-12-04)
+
+Character staging now exposes an explicit layer-order value and a visibility toggle. Higher layer values render in front of lower values in both the editor preview and runtime preview. Hiding a staged character removes its sprite from preview without deleting its staging record or changing its character, sprite, expression, or position settings. Both fields are optional in the project model, preserving compatibility with existing projects; omitted layer values use the stage order and omitted visibility defaults to visible. Chromium acceptance now checks visibility toggling and the applied z-index. Validation is pending the workflow for this commit.

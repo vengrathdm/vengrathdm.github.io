@@ -29,6 +29,10 @@ export interface CharacterStage {
   spriteAssetId?: string;
   expression?: string;
   position?: "left" | "center" | "right";
+  /** Higher values render in front of lower values. */
+  layer?: number;
+  /** Hidden stages retain their authored settings but are omitted from preview. */
+  visible?: boolean;
 }
 
 export interface Subscene {

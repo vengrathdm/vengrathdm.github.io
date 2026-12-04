@@ -96,6 +96,14 @@ try {
   await overlaySelect.selectOption([tinyAssetId]);
   await page.locator(".form-scroll label.field").filter({ hasText: "Scene transition" }).locator("select").selectOption("fade");
   await page.waitForFunction(() => document.querySelectorAll(".preview-sprite-image").length === 2);
+  await page.getByLabel("Layer order · Anna").first().fill("8");
+  await page.getByLabel("Layer order · Anna").nth(1).fill("2");
+  const stagedVisibility = page.getByLabel("Visible · Anna").first();
+  await stagedVisibility.uncheck();
+  await page.waitForFunction(() => document.querySelectorAll(".preview-sprite-image").length === 1);
+  await stagedVisibility.check();
+  await page.waitForFunction(() => document.querySelectorAll(".preview-sprite-image").length === 2);
+  assert.equal(await page.locator(".preview-sprite-image").first().evaluate(element => getComputedStyle(element).zIndex), "8", "staged sprites should honor their explicit layer order");
   assert.ok((await page.locator(".preview-sprite-image").first().getAttribute("title"))?.includes("angry"), "staged preview should retain the selected expression label");
   await page.locator(".preview-cg-image").waitFor();
   await page.locator(".preview-overlay-image").waitFor();
