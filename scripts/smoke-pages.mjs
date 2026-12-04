@@ -70,7 +70,9 @@ for (const record of campaignRecords) {
   const routeDirectory = record.url.replace(/^\/+|\/+$/g, "");
   const indexPath = path.join(siteRoot, routeDirectory, "index.html");
   const html = fs.readFileSync(indexPath, "utf8");
-  const ready = html.includes("data-page-section")
+  const ready = record.visibility !== "public"
+    ? "body"
+    : html.includes("data-page-section")
     ? "[data-page-section]"
     : html.match(/id=["']campaign["']/i)
     ? "#campaign"

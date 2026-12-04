@@ -37,11 +37,11 @@ The owner's active priorities, in order, are: **(1) Visual Presentation, (2) Sto
 
 ## Current limitations and remaining product work
 
-- Storyboard conditions, priorities, and fallback metadata are editable and persisted. A shared condition parser and deterministic route resolver now evaluate routes at Game Scene completion; state effects and live mutable runtime state remain unimplemented.
+- Storyboard conditions, priorities, and fallback metadata are editable and persisted. A shared condition parser and deterministic route resolver evaluate routes at Game Scene completion. The preview also maintains live in-memory variables and character dispositions, applies ordered Sub-scene entry effects and per-choice effects, and resolves routes against the updated state.
 - Character staging, background, CG, overlay image references, and transition metadata are editable; the authoring preview renders multiple staged sprites, CG, and static overlays. It is not yet a full runtime renderer.
 - CSS Fade, Dissolve, and Slide entrance effects are implemented in the authoring preview only. Runtime transition state, animated particles, persistent overlay/effect channels, and full CG composition in the standalone player remain unimplemented.
 - Music, ambience, SFX, and voiceover references are stored in the project model; audio playback/mixing and one-shot/replay semantics are not implemented yet.
-- The Character Manager has profile metadata and reusable sprite references, but does not yet provide a full sprite/expression library workflow or disposition state-effect authoring.
+- The Character Manager has profile metadata and reusable sprite references, but does not yet provide a full sprite/expression library workflow. Disposition state effects are available in the Sub-scene effect authoring controls.
 - Complete the Asset Management catalog, shared narrative/condition engine, full scene and choice authoring, runtime audio/visual effects, independent player and UIScenes, game save/load, debugger/validation, readable XML export, portable Windows packaging, onboarding, accessibility, and release hardening.
 
 ## Validation evidence
@@ -103,3 +103,12 @@ The preview modal now includes a live runtime-state inspector for variables and 
 ## Latest validation — runtime state effects (2026-12-04)
 
 Commit `36facaa1a086e4d9b58c8e2e53286a590f4a5de4` passed GitHub Actions run `47396300150`: dependency installation, typecheck, production build, ZIP unit tests, condition/routing unit tests, state-engine unit tests, Chromium installation, and expanded browser acceptance. The browser test verified Sub-scene entry effects execute in preview and survive ZIP import and project duplication. GitHub Pages build/deployment run `47396298952` and dedicated VNovel Maker deployment run `47396300184` both succeeded.
+
+
+## GitHub Pages pipeline correction (2026-12-04)
+
+The VNovel Maker's own workflow passed on commit e82d764 (`npm ci`, typecheck, and production build). The repository-wide Pages workflow failed in its Chromium smoke check because it treated intentionally hidden campaign routes as though their `<main>` element had to be visible. The VNovel Maker-specific Pages workflow was also being cancelled by the repository-wide workflow because both deployed under the same Pages concurrency group.
+
+The deployment pipeline is consolidated: the repository-wide Pages workflow now installs dependencies and builds VNovel Maker before assembling the site; the assembly script excludes the VNovel Maker source/dependency tree and copies only `VVNovelMaker/dist` into the published `/VVNovelMaker/` folder after the legacy cursor injector runs. Hidden campaign smoke checks now verify the route body loads without requiring hidden content to become visible. The redundant competing VNovel Maker Pages deployment workflow is removed; the VNovel Maker CI workflow remains responsible for its dedicated unit and browser tests.
+
+The fix is committed directly to `main`. Validation is pending the Actions runs triggered by this commit.

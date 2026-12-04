@@ -14,6 +14,7 @@ const excludedDirectories = new Set([
   "build-reports",
   "node_modules",
   "scripts",
+  "VVNovelMaker",
 ]);
 const excludedFiles = new Set([".editorconfig", ".gitignore", "README.md"]);
 
@@ -66,6 +67,13 @@ function installCursorRuntime(directory) {
 }
 
 installCursorRuntime(outputRoot);
+
+const vnovelBuildRoot = path.join(repositoryRoot, "VVNovelMaker", "dist");
+const vnovelBuildIndex = path.join(vnovelBuildRoot, "index.html");
+if (!fs.existsSync(vnovelBuildIndex)) {
+  throw new Error("Build VVNovelMaker before assembling the Pages site (VVNovelMaker/dist/index.html is missing).");
+}
+fs.cpSync(vnovelBuildRoot, path.join(outputRoot, "VVNovelMaker"), { recursive: true });
 
 const referenceErrors = checkPagesReferences(outputRoot);
 const campaignDataIssues = validateSitePages(outputRoot);
