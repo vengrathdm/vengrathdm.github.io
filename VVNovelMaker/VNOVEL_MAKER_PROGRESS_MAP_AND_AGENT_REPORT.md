@@ -282,6 +282,12 @@ After each commit:
 - Rewrote `IMPLEMENTATION_STATUS.md` to remove stale claims that the Project Library was missing and to accurately describe the new M1 slice and its remaining limitations.
 - Confirmed the report and status file distinguish the prior successful browser-foundation CI run from the failed initial M1 run and the not-yet-verified correction.
 
+### 2026-12-04 — Main-tree consistency correction
+- Rebased the working tree update on the actual latest `main` tree to preserve all earlier commits.
+- Restored the corrected Project Library UI source from commit `428e99a7e5997785aa97a345feda42ee8a2baa56`, which had been omitted by a later documentation-only tree update.
+- Synchronized README and implementation status with the current Project Library capability and outstanding M1 limitations.
+- CI for the corrected source remains unconfirmed; the earlier failure is recorded above.
+
 ## 9. Current handoff for the next agent
 
 **Read this report first, then inspect the current source.** Work directly on `main`. The next task is M1, beginning with a compatibility-preserving inspection of the current project model and IndexedDB implementation. Do not jump ahead to narrative routing or large UI additions before project integrity and complete asset-aware backups are in place.
