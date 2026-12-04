@@ -132,7 +132,7 @@ function renderAssets(){
  document.querySelectorAll('[data-asset-delete]').forEach(b=>b.onclick=()=>{const id=b.dataset.assetDelete;state.assets=state.assets.filter(a=>a.id!==id);fileData.delete(id);state.scenes.forEach(s=>{if(s.background===id)s.background='';if(s.music===id)s.music='';});state.characters.forEach(c=>{if(c.image===id)c.image='';});changed();});
 }
 function addNode(type='dialogue',text='New dialogue'){
- const n={id:uid(),type,speaker:'Narrator',text,next:'',options:type==='choice'?[{text:'Choice A',target:''},{text:'Choice B',target:''}]:[]};
+ const n={id:uid(),type,speaker:'Narrator',text,next:'',characterId:'',mood:'neutral',sprite:'',sceneId:'',options:type==='choice'?[{text:'Choice A',target:''},{text:'Choice B',target:''}]:[]};
  state.nodes.push(n);state.selectedNode=n.id;changed();
 }
 function addExample(){
@@ -194,16 +194,41 @@ function validate(){
  const start=state.nodes[0];if(start){const seen=new Set(),walk=id=>{if(!id||seen.has(id))return;seen.add(id);const n=node(id);if(!n)return;if(n.type==='choice')n.options.forEach(o=>walk(o.target));else walk(n.next);};walk(start.id);if(!state.nodes.some(n=>n.type==='end'&&seen.has(n.id)))errors.push('No ending is reachable from the first node.');}
  $('#validation-result').innerHTML=errors.length?'<strong>Needs attention</strong><ul>'+[...new Set(errors)].map(e=>'<li>'+escapeHtml(e)+'</li>').join('')+'</ul>':'<strong class="good">Basic story checks passed.</strong>';
 }
-function showNode(id){
- const n=node(id);if(!n)return;
- if(n.type==='end'){$('#game-screen').innerHTML=`<div class="game-dialogue"><div class="game-speaker">THE END</div><p>${escapeHtml(n.text)}</p><button class="choice-button" id="again">Play again</button></div>`;$('#again').onclick=()=>startPreview();$('#preview-position').textContent='Ending';return;}
- let body='';
- if(n.type==='choice')body=n.options.map(o=>`<button class="choice-button" data-preview-target="${o.target}">${escapeHtml(o.text)}</button>`).join('');
- else body='<button class="continue-button" id="continue-preview">Continue →</button>';
- $('#game-screen').innerHTML=`<div class="game-dialogue"><div class="game-speaker">${escapeHtml(n.speaker||'Narrator')}</div><p>${escapeHtml(n.text)}</p><div class="game-choices">${body}</div></div>`;
- if(n.type==='choice')document.querySelectorAll('[data-preview-target]').forEach(b=>b.onclick=()=>showNode(b.dataset.previewTarget));
- else $('#continue-preview').onclick=()=>n.next?showNode(n.next):($('#preview-position').textContent='No next node connected');
- $('#preview-position').textContent='Playing · '+n.type;
+function showNode(id) {
+  const n = node(id);
+  if (!n) return;
+  const activeScene = scene(n.sceneId) || state.scenes[0];
+  const background = activeScene?.background ? fileData.get(activeScene.background) : null;
+  const spriteAsset = n.sprite ? fileData.get(n.sprite) : null;
+  const characterName = character(n.characterId)?.name || n.speaker || 'Narrator';
+  const mood = n.mood || 'neutral';
+
+  if (n.type === 'end') {
+    $('#game-screen').innerHTML = `<div class="game-dialogue"><div class="game-speaker">THE END</div><p>${escapeHtml(n.text)}</p><button class="choice-button" id="again">Play again</button></div>`;
+    $('#again').onclick = () => startPreview();
+    $('#preview-position').textContent = 'Ending';
+    return;
+  }
+
+  const choices = n.type === 'choice'
+    ? n.options.map(o => `<button class="choice-button" data-preview-target="${o.target}">${escapeHtml(o.text)}</button>`).join('')
+    : '<button class="continue-button" id="continue-preview">Continue →</button>';
+
+  $('#game-screen').innerHTML = `
+    <div class="preview-scene" style="${background ? `background-image:url('${background}')` : ''}">
+      ${spriteAsset ? `<div class="preview-character"><img src="${spriteAsset}" alt="${escapeHtml(characterName)} — ${escapeHtml(mood)}"></div>` : ''}
+      <div class="game-dialogue">
+        <div class="game-speaker">${escapeHtml(characterName)} <span class="mood-tag">${escapeHtml(mood)}</span></div>
+        <p>${escapeHtml(n.text)}</p>
+        <div class="game-choices">${choices}</div>
+      </div>
+    </div>`;
+  if (n.type === 'choice') {
+    document.querySelectorAll('[data-preview-target]').forEach(button => button.onclick = () => showNode(button.dataset.previewTarget));
+  } else {
+    $('#continue-preview').onclick = () => n.next ? showNode(n.next) : ($('#preview-position').textContent = 'No next node connected');
+  }
+  $('#preview-position').textContent = 'Playing · ' + n.type;
 }
 function startPreview(){if(!state.nodes.length){toast('Add a story node first');return;}showNode(state.nodes[0].id);}
 document.querySelectorAll('.nav-item').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav-item,.view').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('#view-'+b.dataset.view).classList.add('active');if(b.dataset.view==='preview')$('#preview-position').textContent='Ready to play';});
