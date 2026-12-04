@@ -135,7 +135,14 @@ function StandaloneAudio({ projectId, assets, subscene, playing, musicVolume, am
       }
     })();
     return () => { cancelled = true; };
-  }, [playing, projectId, assets, subscene?.id, musicVolume, ambienceVolume]);
+  }, [playing, projectId, assets, subscene?.id]);
+
+  useEffect(() => {
+    const music = channels.current.music;
+    const ambience = channels.current.ambience;
+    if (music) void fadeTo(music.audio, musicVolume);
+    if (ambience) void fadeTo(ambience.audio, ambienceVolume);
+  }, [musicVolume, ambienceVolume]);
 
   useEffect(() => () => {
     const current = channels.current;

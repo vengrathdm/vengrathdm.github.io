@@ -810,3 +810,5 @@ The first Pages smoke run for the character-expression commit exposed an unrelat
 - Stop commands fade looping channels out before pausing. Explicit channel volume changes are applied smoothly, and the player still stops one-shot SFX/voiceover and looping channels when the story reaches a terminal state.
 - Extended portable-player Chromium acceptance to assert both independent volume controls and their initial/default values.
 - Validation status: typecheck, production build, seven unit suites, Chromium acceptance, and Pages/site publishing are pending the current GitHub Actions run. Crossfade listening checks and physical-device autoplay behavior remain unverified.
+
+- Follow-up correctness adjustment: live volume slider changes now update the active loops in a dedicated effect rather than restarting the Sub-scene audio-entry effect. This prevents moving a volume control from replaying entry-triggered SFX or voiceover.

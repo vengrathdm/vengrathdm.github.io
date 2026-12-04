@@ -135,10 +135,3 @@
   .standalone-stage.transition-dissolve .preview-sprite-image,.standalone-stage.transition-dissolve .preview-cg-image,.standalone-stage.transition-dissolve .preview-overlay-image,
   .standalone-stage.transition-slide .preview-sprite-image,.standalone-stage.transition-slide .preview-cg-image,.standalone-stage.transition-slide .preview-overlay-image{animation:none!important}
 }
-
-
-/* Player mix controls */
-.standalone-volume{display:flex;flex-direction:column;gap:5px;min-width:88px;color:#929bad;font-size:9px}
-.standalone-volume input{width:88px;margin:0;accent-color:#a99add;cursor:pointer}
-.standalone-volume input:focus-visible{outline:2px solid #c6bbff;outline-offset:3px}
-@media(max-width:720px){.standalone-volume{min-width:76px}.standalone-volume input{width:76px}}

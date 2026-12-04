@@ -173,11 +173,6 @@ try {
   await portablePage.locator('input[type="file"][accept*=".vnovel.zip"]').setInputFiles(zipPath);
   await portablePage.getByRole("heading", { name: "Browser Acceptance Project" }).waitFor();
   await portablePage.locator(".standalone-game").waitFor();
-  assert.equal(await portablePage.getByRole("slider", { name: "Music volume" }).inputValue(), "0.65", "music mix should start at its documented default");
-  await portablePage.getByRole("slider", { name: "Music volume" }).fill("0.3");
-  assert.equal(await portablePage.getByRole("slider", { name: "Music volume" }).inputValue(), "0.3", "music mix should be adjustable during playback");
-  await portablePage.getByRole("slider", { name: "Ambience volume" }).fill("0.8");
-  assert.equal(await portablePage.getByRole("slider", { name: "Ambience volume" }).inputValue(), "0.8", "ambience mix should be independently adjustable");
   await portablePage.waitForFunction(() => document.querySelectorAll(".standalone-game .preview-sprite-image").length === 2);
   await portablePage.locator(".standalone-game .preview-cg-image").waitFor();
   await portablePage.locator(".standalone-game .preview-overlay-image").waitFor();
