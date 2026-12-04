@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171923">
+  <title>VVN Studio</title>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">V</span><div><strong>VVN Studio</strong><small>Visual novel creator</small></div></div>
+      <div class="project-label"><span class="status-dot"></span><span id="project-name">Untitled project</span><span id="save-status">Not saved</span></div>
+      <div class="top-actions"><button class="btn subtle" id="new-project">New project</button><button class="btn primary" id="save-project">Save project</button></div>
+    </header>
+    <div class="workspace">
+      <aside class="sidebar">
+        <div class="side-label">WORKSPACE</div>
+        <button class="nav-item active" data-view="story"><span>◇</span> Story</button>
+        <button class="nav-item" data-view="scenes"><span>▧</span> Scenes</button>
+        <button class="nav-item" data-view="characters"><span>♙</span> Characters</button>
+        <button class="nav-item" data-view="assets"><span>▤</span> Assets</button>
+        <div class="side-divider"></div>
+        <div class="side-label">TEST & RELEASE</div>
+        <button class="nav-item" data-view="preview"><span>▷</span> Preview</button>
+        <button class="nav-item" data-view="build"><span>⬡</span> Build game</button>
+        <div class="sidebar-bottom"><div class="help-card"><strong>Getting started</strong><p>Create dialogue nodes, connect them, then preview your story.</p><button id="load-example" class="text-button">Load example story →</button></div><small>VVN Studio · Prototype 0.1</small></div>
+      </aside>
+      <main class="main">
+        <section class="view active" id="view-story">
+          <div class="page-heading"><div><p class="eyebrow">YOUR STORY</p><h1>Story editor</h1><p class="muted">Build your story with dialogue and branching choices. No coding required.</p></div><button class="btn primary" id="add-node">＋ Add dialogue</button></div>
+          <div class="story-layout">
+            <section class="panel graph-panel"><div class="panel-heading"><div><strong>Story flow</strong><small>Connect each node to decide what happens next.</small></div><span class="pill" id="node-count">0 nodes</span></div><div id="node-list" class="node-list"></div></section>
+            <section class="panel inspector"><div class="panel-heading"><div><strong>Node details</strong><small id="inspector-hint">Select a node to edit it.</small></div></div><div id="node-editor" class="editor-empty">Select a story node to edit its dialogue and connections.</div></section>
+          </div>
+        </section>
+        <section class="view" id="view-scenes">
+          <div class="page-heading"><div><p class="eyebrow">VISUALS</p><h1>Scenes</h1><p class="muted">Create backgrounds and place characters in your story.</p></div><button class="btn primary" id="add-scene">＋ Add scene</button></div>
+          <div class="scene-layout"><section class="panel"><div class="panel-heading"><strong>Scene list</strong></div><div id="scene-list" class="simple-list"></div></section><section class="panel"><div class="panel-heading"><strong>Scene setup</strong><small>Choose a background image and preview the composition.</small></div><div id="scene-editor" class="scene-editor"></div></section></div>
+        </section>
+        <section class="view" id="view-characters">
+          <div class="page-heading"><div><p class="eyebrow">CAST</p><h1>Characters</h1><p class="muted">Manage character names and expression images.</p></div><button class="btn primary" id="add-character">＋ Add character</button></div>
+          <section class="panel"><div id="character-list" class="character-grid"></div></section>
+        </section>
+        <section class="view" id="view-assets">
+          <div class="page-heading"><div><p class="eyebrow">PROJECT FILES</p><h1>Assets</h1><p class="muted">Import images and audio for your visual novel.</p></div><label class="btn primary file-button">＋ Import files<input id="asset-import" type="file" accept="image/*,audio/*" multiple></label></div>
+          <section class="panel"><div class="panel-heading"><strong>Imported files</strong><small>Images and audio selected here are stored in this project while this prototype is open.</small></div><div id="asset-list" class="asset-grid"></div></section>
+        </section>
+        <section class="view" id="view-preview">
+          <div class="page-heading"><div><p class="eyebrow">PLAY TEST</p><h1>Preview</h1><p class="muted">Try your story as a player would experience it.</p></div><button class="btn primary" id="restart-preview">↻ Restart story</button></div>
+          <section class="panel game-panel"><div class="game-screen" id="game-screen"><div class="game-placeholder">Your story preview will appear here.</div></div><div class="game-controls"><span id="preview-position">Not started</span><button class="btn primary" id="start-preview">▶ Play story</button></div></section>
+        </section>
+        <section class="view" id="view-build">
+          <div class="page-heading"><div><p class="eyebrow">DISTRIBUTION</p><h1>Build Windows game</h1><p class="muted">Package your visual novel so other people can play it.</p></div></div>
+          <section class="panel build-panel"><div class="build-icon">⬡</div><h2>Windows export</h2><p>This prototype includes the editor foundation. The Windows game compiler is not connected yet, so it cannot produce a distributable EXE at this stage.</p><div class="build-checks"><div>✓ Project and story data model</div><div>✓ Basic branching story preview</div><div>○ Runtime packaging and Windows EXE build</div></div><button class="btn primary" id="validate-project">Check project</button><div id="validation-result" class="validation-result"></div></section>
+        </section>
+      </main>
+    </div>
+    <div id="toast" class="toast" role="status"></div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
