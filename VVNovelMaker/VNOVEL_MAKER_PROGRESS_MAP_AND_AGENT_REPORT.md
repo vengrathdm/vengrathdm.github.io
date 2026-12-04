@@ -534,3 +534,9 @@ Every future commit must update this report and `IMPLEMENTATION_STATUS.md` toget
 - Added the missing Descent into Avernus `theme.heroImage` reference to the existing `/core/graphics/voronoi/descent-into-avernus.webp` asset, removing the generated `/undefined` request.
 - Fixed Dragon of Icespire Peak hero initialization to target its actual `.doip-hero-kicker` and `.doip-hero-lead` elements instead of nonexistent campaign-startup class names.
 - Validation is pending the Pages build and Chromium smoke test on this commit.
+
+
+### 2026-12-04 — VNovel Maker blank-page smoke coverage
+- The published VNovel Maker route was not included in the repository-wide Pages Chromium smoke test. The prior green Pages smoke result therefore verified the surrounding site routes but did not prove that the editor mounted in the published subdirectory.
+- Added `/VVNovelMaker/` to the Pages smoke route list and require the React application shell (`.app-shell`) to become visible. Existing browser page-error and local console/request checks now apply to the editor route as well.
+- The latest Pages deployment and dedicated editor CI had passed, but the user's reported white screen remains unverified until this newly added deployed-route-equivalent browser check passes. This is diagnostic coverage, not a claim that the user's issue is fixed.

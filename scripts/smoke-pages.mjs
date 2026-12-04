@@ -62,6 +62,7 @@ const failures = new Set();
 const pages = [
   { path: "/", ready: "#board .cell", name: "homepage Voronoi cards" },
   { path: "/heartwellwiki/", ready: "#rail li", name: "Heartwell wiki catalog" },
+  { path: "/VVNovelMaker/", ready: ".app-shell", name: "VNovel Maker editor" },
 ];
 
 const campaignRecords = JSON.parse(fs.readFileSync(campaignRegistryPath, "utf8"))

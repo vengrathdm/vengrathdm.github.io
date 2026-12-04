@@ -117,3 +117,8 @@ The fix is committed directly to `main`. Validation is pending the Actions runs 
 ## Site smoke-test follow-up (2026-12-04)
 
 The first Pages pipeline correction exposed genuine route defects in addition to harmless Chromium request cancellations. The smoke test now ignores only `net::ERR_ABORTED` request failures caused by navigation away from pages; HTTP error responses and other failed local requests remain fatal. Fixed three campaign defects found by the test: Rime of the Frostmaiden's party image pointed to a nonexistent local JPG and now reuses its existing campaign WebP artwork; Descent into Avernus lacked the `heroImage` theme field, which produced a request to `/descent-into-avernus/undefined`, and now points to its existing Voronoi artwork; Dragon of Icespire Peak JavaScript queried outdated kicker/lead classes and now safely updates the classes actually present in its HTML. Fresh Pages smoke validation is pending.
+
+
+## Published editor route smoke coverage (2026-12-04)
+
+The repository-wide Pages Chromium smoke test previously did not navigate to `/VVNovelMaker/`; consequently, its success did not verify that the React editor mounted at its GitHub Pages subpath. Added the editor route and require its visible `.app-shell` root, while retaining page-error, console-error, failed-request, and HTTP-status checks. The user-reported white screen remains open until the updated Pages workflow passes and the live route is verified.
