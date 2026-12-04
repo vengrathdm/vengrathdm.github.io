@@ -42,6 +42,24 @@ try {
   await page.getByRole("dialog").getByText("Browser Acceptance Project", { exact: true }).waitFor();
 
   await page.locator(".project-library-modal .icon-button").click();
+
+  // Two edits separated by autosave create a last-known-good recovery checkpoint.
+  const dialogue = page.locator("textarea").first();
+  await dialogue.fill("Recovery checkpoint content");
+  await page.waitForTimeout(1000);
+  await dialogue.fill("Latest draft content");
+  await page.waitForTimeout(1000);
+  page.once("dialog", dialog => dialog.accept());
+  await page.reload();
+  await page.locator(".project-tree").waitFor();
+  await page.locator("textarea").first().waitFor();
+  assert.equal(await page.locator("textarea").first().inputValue(), "Recovery checkpoint content", "accepting recovery should restore the previous saved dialogue");
+  const unexpectedDialogs = [];
+  page.on("dialog", async dialog => { unexpectedDialogs.push(dialog.type()); await dialog.dismiss(); });
+  await page.reload();
+  await page.locator(".project-tree").waitFor();
+  assert.deepEqual(unexpectedDialogs, [], "accepted recovery should clear the checkpoint instead of prompting repeatedly");
+
   await page.getByRole("button", { name: "Assets" }).click();
   const png = join(temp, "tiny.png");
   await writeFile(png, Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+j0ioAAAAASUVORK5CYII=", "base64"));

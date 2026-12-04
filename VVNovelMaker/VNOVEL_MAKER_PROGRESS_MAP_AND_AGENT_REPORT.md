@@ -375,3 +375,10 @@ After each commit:
 ### 2026-12-04 — Chromium acceptance locator correction
 - CI run 47382843633 passed `npm ci`, typecheck, production build, and all 8 ZIP unit tests. Chromium and Playwright installed successfully on Ubuntu 24.04. The browser test started and successfully created/renamed the project, then failed because a text locator for the renamed project matched three expected UI locations (Project Library row, top bar, and project tree).
 - Scoped the rename and duplicate-name assertions to the Project Library dialog to avoid strict-mode ambiguity. The next CI run will exercise the remaining media import, ZIP cross-profile round-trip, duplicate/delete isolation, and last-opened reload checks.
+
+
+### 2026-12-04 — Recovery checkpoint semantics and browser acceptance coverage
+- Corrected checkpoint comparison to ignore the volatile `updatedAt` field. Previously, a page-hide flush could create a redundant checkpoint even when project content had not changed, potentially replacing the useful last-known-good snapshot.
+- When the user accepts recovery, the restored project is now saved without creating a new checkpoint and the consumed recovery record is cleared. This prevents the same recovery prompt from recurring on every startup.
+- Extended Chromium acceptance coverage: edit dialogue, allow autosave, make a later edit, reload and accept recovery, assert the earlier text is restored, then reload again and assert the recovery prompt is gone. The remainder of the browser test continues with media ZIP export/import, project duplication/deletion isolation, and last-opened restoration.
+- The prior CI run 47382843633 passed typecheck/build and all ZIP unit tests, installed Chromium, then failed on a strict locator that matched the same project name in three UI regions. The dialog-scoped locator and new recovery coverage are being validated in the next run.

@@ -35,6 +35,10 @@ function openDatabase(): Promise<IDBDatabase> {
   });
 }
 
+function projectContentChanged(previous: VNovelProject, next: VNovelProject): boolean {
+  return JSON.stringify({ ...previous, updatedAt: undefined }) !== JSON.stringify({ ...next, updatedAt: undefined });
+}
+
 function storageError(error: unknown): Error {
   if (error instanceof DOMException && (error.name === "QuotaExceededError" || error.name === "NS_ERROR_DOM_QUOTA_REACHED")) {
     return new Error("Browser storage is full. Export a project backup or free browser storage space, then try again.");
@@ -93,7 +97,7 @@ export async function saveProjectLocally(project: VNovelProject, options: { chec
         const now = new Date().toISOString();
         const createdAt = project.createdAt || previous?.createdAt || now;
         const normalized: VNovelProject = { ...project, projectId, createdAt, updatedAt: now };
-        if (options.checkpoint !== false && previous?.project && JSON.stringify(previous.project) !== JSON.stringify(normalized)) {
+        if (options.checkpoint !== false && previous?.project && projectContentChanged(previous.project, normalized)) {
           tx.objectStore(RECOVERY_STORE).put({ key: projectId, project: previous.project, savedAt: now } satisfies RecoveryRecord);
         }
         projects.put({ key: projectId, project: normalized, createdAt, updatedAt: now } satisfies ProjectRecord);

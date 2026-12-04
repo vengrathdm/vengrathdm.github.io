@@ -64,6 +64,7 @@ export default function App() {
           setActiveSceneId(recovery.project.scenes[0]?.id ?? "");
           setActiveSubsceneId(recovery.project.scenes[0]?.subscenes[0]?.id ?? "");
           await saveProjectLocally(recovery.project, { checkpoint: false });
+          await clearRecoveryProject(restored.projectId!);
         }
         setProjectPath("Local browser project");
         setNotice("Last opened project restored");
