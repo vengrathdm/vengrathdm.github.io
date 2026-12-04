@@ -16,7 +16,7 @@
 **Current baseline:** Browser Foundation 0.2  
 **Browser foundation baseline commit:** `b331690a89a6e6953d5dad2a88fbdb2dffd96764` (merge of PR #177).
 **Latest M1 implementation commit:** `e2cb42cb962c7c50bd5daebcf0082c1011f0d79c` (ZIP hardening, recovery, and project portability acceptance suite; CI run 47385201290 passed).  
-**Current report status:** Roadmap and agent handoff established. The product is not feature-complete.
+**Current report status:** Roadmap and agent handoff established. The product is not feature-complete. The owner's active implementation priorities are Visual Presentation, Storyboard and Branching, and Characters Manager, in that order.
 
 ---
 
@@ -85,7 +85,7 @@ Statuses: **DONE** = implemented and supported by evidence; **PARTIAL** = founda
 | M1 | Project library, persistence, recovery, backups | PARTIAL | Multiple projects, safe autosave/recovery, complete ZIP import/export including media |
 | M2 | Asset management and portability | PLANNED | Stable asset IDs, project-local media, previews, validation, portable references |
 | M3 | Shared schema and narrative/state engine | PLANNED | Deterministic independent engine; dialogue, choices, variables, flags, dispositions, state effects |
-| M4 | Storyboard graph and conditional routing | PLANNED | Editable edges, conditions, priorities, fallback, End Game, diagnostics |
+| M4 | Storyboard graph and conditional routing | PARTIAL | Editable edges, conditions, priorities, fallback, End Game, diagnostics |
 | M5 | Scene and Sub-scene authoring | PARTIAL | Full Dialogue and Choice authoring with ordering, effects, staging, transitions |
 | M6 | Character, variable, and visual-effect systems | PARTIAL | Complete character profiles, staging, typed state, overlays, CG, persistent effects |
 | M7 | Audio and presentation system | PLANNED | Persistent independent music/ambience, one-shot SFX, voiceover, fades, typewriter |
@@ -415,3 +415,47 @@ After each commit:
 - The headless Chromium browser test passed project create/rename, image media import, ZIP export, import into a separate browser profile, binary Blob persistence in IndexedDB, recovery checkpoint restore after a later edit, clearing the consumed recovery checkpoint (no repeated prompt), project duplication, deletion of the source project, survival of the duplicate's independent media, last-opened project restoration, and a service-worker-controlled offline reload with the network disabled.
 - GitHub Pages build/deployment run 47385199764 succeeded, and VNovel Maker Pages deployment run 47385201419 succeeded for the same tested commit.
 - M1 is not marked complete: legacy IndexedDB migration, quota exhaustion/write-failure behavior, storage eviction, and cross-browser/physical-device compatibility still need focused verification. The current ZIP format remains uncompressed classic ZIP with a 512 MB import limit.
+
+
+---
+
+## 10. Owner priority update and implementation handoff — 2026-12-04
+
+The project owner explicitly set the active priorities in this order:
+
+1. **Visual Presentation**
+2. **Storyboard and Branching**
+3. **Characters Manager**
+
+This priority order supersedes the earlier generic milestone sequencing wherever the two conflict. Asset Management remains important, but should be implemented as enabling infrastructure for these three areas rather than taking priority over them.
+
+### Implementation delivered in this slice
+
+- Extended the backwards-compatible project model with optional character-stage records (character, sprite asset, expression, and screen position).
+- Added optional Sub-scene presentation references for CG/event illustration, voiceover, ambience, and transition type while retaining the existing background, music, and SFX fields.
+- Added Scene Builder controls for staging one or more characters, choosing sprite assets, expressions and left/center/right positions, and assigning background, CG, voiceover, music, ambience, SFX, and transition metadata.
+- Added a live editor preview that loads the selected background and first staged character sprite from the project's IndexedDB media store. This is a limited authoring preview, not the finished game renderer.
+- Expanded Character Manager profiles with description/role, notes, portrait asset, reusable sprite asset list, default expression, and existing persistent disposition.
+- Added editable Storyboard connections: drag between graph nodes to create a route; select a route to edit source, destination, condition text, priority, fallback and enabled state; add explicit End Game routes; delete routes.
+- Updated duplicate-project and ZIP-import media-ID remapping to include character portrait/sprite references and all newly added Sub-scene presentation references. This preserves project-owned media identity when project copies or imported bundles receive new asset IDs.
+
+### Explicit limitations after this slice
+
+- Route condition strings, priority, fallback, and enabled state are stored and edited, but are not yet executed. The shared condition/narrative engine and Game Scene completion routing remain future work.
+- The preview renders the selected background and first staged sprite only. It does not yet render multi-character compositions, CG overlays, transitions, particles, or complete runtime UI.
+- Audio references and Keep/Replace/Stop choices are stored; music/ambience mixing, one-shot SFX, and voiceover playback are not yet implemented.
+- Character sprite lists and default expression metadata are present, but a dedicated expression/mood library and character disposition state-effect editor remain future work.
+- No new automated UI acceptance tests have yet been added for these authoring controls. Typecheck, production build, ZIP unit tests, and existing Chromium acceptance suite must be run against the resulting commit before treating this slice as validated.
+
+### M1 disposition
+
+M1 is **functionally sufficient to proceed**, not formally complete. Existing Chromium acceptance tests cover core project creation, save/restore, ZIP portability, media duplication/deletion isolation, and offline reload. Legacy IndexedDB migration, quota exhaustion/write-failure, storage eviction, and broad cross-browser/device testing are deferred until release hardening and must remain visible as outstanding risks.
+
+### Next work order
+
+1. Deepen Visual Presentation: multiple character composition, CG and overlay rendering, persistent effect channels, transition behavior, and actual audio playback controls.
+2. Complete Storyboard and Branching: define and implement a documented condition grammar, deterministic priority/fallback semantics, Game Scene completion routing, End Game handling, and diagnostics with unit tests.
+3. Expand Characters Manager: sprite/expression library, mood definitions, disposition ranges/metadata, and reusable character staging presets.
+4. Implement Asset Management features needed by these workflows (category assignment, search, preview, tags, usage tracking, missing-reference validation).
+
+Every future commit must update this report and `IMPLEMENTATION_STATUS.md` together, and must be pushed directly to `main` without a pull request.

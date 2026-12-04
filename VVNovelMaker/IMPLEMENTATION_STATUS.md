@@ -2,9 +2,11 @@
 
 The complete roadmap, architecture rules, acceptance criteria, agent handoff, and commit protocol are in [VNOVEL_MAKER_PROGRESS_MAP_AND_AGENT_REPORT.md](./VNOVEL_MAKER_PROGRESS_MAP_AND_AGENT_REPORT.md). Read it before contributing and update it in the same commit as every application, test, workflow, or documentation change.
 
-## Current milestone: M1 — Project Management & Data Safety
+## Current implementation focus: Visual Presentation, Storyboard & Branching, Characters Manager
 
-M1 remains **in progress**. The first automated Chromium acceptance slice now passes, but additional storage migration, quota-failure, and cross-browser/device acceptance work remains before M1 can be closed.
+M1 is **functionally sufficient to proceed**, but is not formally closed. The core project workflows have passing Chromium acceptance coverage; legacy migration, quota/write-failure, storage-eviction, and broader cross-browser tests are deferred until release hardening.
+
+The owner's active priorities, in order, are: **(1) Visual Presentation, (2) Storyboard and Branching, (3) Characters Manager**. Asset Management is supporting infrastructure and should be built where needed without displacing those priorities.
 
 ## Implemented
 
@@ -15,6 +17,11 @@ M1 remains **in progress**. The first automated Chromium acceptance slice now pa
 - Project-owned imported media Blobs; deleting a project removes owned media, and duplication copies retrievable media into new IDs.
 - JSON text-only import/export for compatibility.
 - Complete `.vnovel.zip` export/import: project JSON, manifest, and every referenced media Blob. Import creates fresh project/asset IDs and remaps supported asset references.
+- Dialogue authoring now supports per-Sub-scene character staging records, sprite references, expressions, positions, CG, voiceover, music, ambience, SFX, and transition selections.
+- The Scene Builder preview loads selected background and staged character sprite Blobs from project-owned IndexedDB storage.
+- Character profiles now support descriptions, notes, portrait assets, reusable sprite asset lists, default expressions, and persistent disposition values.
+- Storyboard connections can be created by dragging between graph nodes, selected, edited, prioritized, marked as fallback/disabled, redirected, or deleted; explicit End Game routes can be added.
+- Duplicate and ZIP import asset remapping now includes character portraits/sprites and all new Sub-scene presentation references, including staged sprites.
 - ZIP parser validates path safety, duplicate names, UTF-8 names, CRC-32, local/central header consistency, directory bounds, overlap, supported storage method, multi-disk/ZIP64 rejection, and a 512 MB limit.
 - Automated Node ZIP tests and a Playwright/Chromium production-preview acceptance suite are part of GitHub Actions.
 
@@ -27,9 +34,13 @@ M1 remains **in progress**. The first automated Chromium acceptance slice now pa
 - Automated coverage does not yet exercise legacy IndexedDB migration, quota exhaustion/write failure, or browser storage eviction. Cross-browser and physical-device offline behavior also remain unverified.
 - The current Chromium offline check validates service-worker-controlled reload after disabling network in a clean headless browser profile; it does not prove offline behavior on every browser/device or after a deployed Pages cache upgrade.
 
-## Remaining product work
+## Current limitations and remaining product work
 
-Complete asset manager and portable asset references; narrative schema/engine and conditional routing; full Dialogue/Choice authoring and state effects; characters, persistent audio and visual effects; independent player and UIScenes; save/load; debugger and validation; readable XML export and portable Windows packaging; onboarding, accessibility, and release hardening.
+- Storyboard conditions, priorities, and fallback metadata are editable and persisted, but the narrative engine does not yet evaluate routes at Game Scene completion.
+- Character staging and presentation references are editable; the preview currently renders the selected background and first staged sprite only. It is not yet a full runtime renderer.
+- Music, ambience, SFX, voiceover, CG, and transition selections are stored in the project model; audio playback, transition effects, and CG presentation are not implemented yet.
+- The Character Manager has profile metadata and reusable sprite references, but does not yet provide a full sprite/expression library workflow or disposition state-effect authoring.
+- Complete the Asset Management catalog, shared narrative/condition engine, full scene and choice authoring, runtime audio/visual effects, independent player and UIScenes, game save/load, debugger/validation, readable XML export, portable Windows packaging, onboarding, accessibility, and release hardening.
 
 ## Validation evidence
 
@@ -42,4 +53,4 @@ Complete asset manager and portable asset references; narrative schema/engine an
 
 ## Next implementation step
 
-Add focused automated tests for legacy IndexedDB migration, quota/write-failure handling, and asset ownership edge cases. Then perform manual cross-browser/offline verification before closing M1 and beginning M2 Asset Management.
+Continue the owner's priority sequence: deepen Visual Presentation, complete Storyboard condition/routing semantics, then expand the Characters Manager and its reusable sprite/expression workflows. Build Asset Management capabilities as required by those workflows. Keep M1 migration, quota/write-failure, storage-eviction, and cross-browser checks explicitly deferred for release hardening.

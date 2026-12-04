@@ -5,7 +5,7 @@ import {
   GitBranch, Image, Layers3, Plus, Save, Settings2, SlidersHorizontal,
   Sparkles, Trash2, Users, Volume2, X
 } from "lucide-react";
-import ReactFlow, { Background, Controls, MiniMap, type Node, type Edge } from "reactflow";
+import ReactFlow, { Background, Controls, MiniMap, type Node, type Edge, type Connection } from "reactflow";
 import "reactflow/dist/style.css";
 import type { Asset, GameScene, Subscene, VNovelProject } from "./types";
 import { createStarterProject, isProject, makeId } from "./project";
@@ -33,6 +33,9 @@ export default function App() {
   const [projectLibraryOpen, setProjectLibraryOpen] = useState(false);
   const [savedProjects, setSavedProjects] = useState<StoredProjectSummary[]>([]);
   const [storageUsage, setStorageUsage] = useState<{ usage?: number; quota?: number }>({});
+  const [selectedConnectionId, setSelectedConnectionId] = useState("");
+  const [previewBackgroundUrl, setPreviewBackgroundUrl] = useState("");
+  const [previewSpriteUrl, setPreviewSpriteUrl] = useState("");
   const projectRef = useRef(project);
   const saveTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const storageReadyRef = useRef(false);
@@ -104,6 +107,42 @@ export default function App() {
 
   const activeScene = project.scenes.find(s => s.id === activeSceneId) ?? project.scenes[0];
   const activeSubscene = activeScene?.subscenes.find(s => s.id === activeSubsceneId) ?? activeScene?.subscenes[0];
+  const selectedConnection = project.connections.find(connection => connection.id === selectedConnectionId);
+  const stagedPreview = activeSubscene?.characterStages?.[0];
+  const previewCharacter = project.characters.find(character => character.id === stagedPreview?.characterId);
+
+  useEffect(() => {
+    let disposed = false;
+    let backgroundUrl = "";
+    let spriteUrl = "";
+    setPreviewBackgroundUrl("");
+    setPreviewSpriteUrl("");
+    const loadPreview = async () => {
+      const backgroundId = activeSubscene?.backgroundAssetId;
+      const spriteId = stagedPreview?.spriteAssetId ?? activeSubscene?.characterAssetId
+        ?? previewCharacter?.spriteAssetIds?.[0];
+      if (backgroundId) {
+        const blob = await getAssetBlob(backgroundId, project.projectId);
+        if (blob && !disposed) {
+          backgroundUrl = URL.createObjectURL(blob);
+          setPreviewBackgroundUrl(backgroundUrl);
+        }
+      }
+      if (spriteId) {
+        const blob = await getAssetBlob(spriteId, project.projectId);
+        if (blob && !disposed) {
+          spriteUrl = URL.createObjectURL(blob);
+          setPreviewSpriteUrl(spriteUrl);
+        }
+      }
+    };
+    void loadPreview().catch(() => undefined);
+    return () => {
+      disposed = true;
+      if (backgroundUrl) URL.revokeObjectURL(backgroundUrl);
+      if (spriteUrl) URL.revokeObjectURL(spriteUrl);
+    };
+  }, [activeSubscene?.backgroundAssetId, activeSubscene?.characterAssetId, stagedPreview?.spriteAssetId, previewCharacter?.spriteAssetIds, project.projectId]);
 
   function updateProject(mutator: (p: VNovelProject) => VNovelProject) {
     setProject(p => mutator(p));
@@ -182,17 +221,39 @@ export default function App() {
     if (!saved) return;
     const now = new Date().toISOString();
     const duplicateId = makeId();
+    const assetIdMap = new Map<string, string>();
     const copiedAssets = await Promise.all(saved.assets.map(async asset => {
       const blob = await getAssetBlob(asset.id, projectId);
       if (!blob) return asset;
       const copiedId = makeId();
+      assetIdMap.set(asset.id, copiedId);
       await saveAssetBlob(copiedId, blob, duplicateId);
       return { ...asset, id: copiedId, path: `asset://${copiedId}` };
     }));
+    const remapAsset = (assetId?: string) => assetId ? (assetIdMap.get(assetId) ?? assetId) : undefined;
     const duplicate = {
       ...saved,
       projectId: duplicateId,
       assets: copiedAssets,
+      characters: saved.characters.map(character => ({
+        ...character,
+        portraitAssetId: remapAsset(character.portraitAssetId),
+        spriteAssetIds: character.spriteAssetIds?.map(id => remapAsset(id) ?? id)
+      })),
+      scenes: saved.scenes.map(scene => ({
+        ...scene,
+        subscenes: scene.subscenes.map(subscene => ({
+          ...subscene,
+          backgroundAssetId: remapAsset(subscene.backgroundAssetId),
+          characterAssetId: remapAsset(subscene.characterAssetId),
+          cgAssetId: remapAsset(subscene.cgAssetId),
+          voiceoverAssetId: remapAsset(subscene.voiceoverAssetId),
+          musicAssetId: remapAsset(subscene.musicAssetId),
+          ambienceAssetId: remapAsset(subscene.ambienceAssetId),
+          sfxAssetId: remapAsset(subscene.sfxAssetId),
+          characterStages: subscene.characterStages?.map(stage => ({ ...stage, spriteAssetId: remapAsset(stage.spriteAssetId) }))
+        }))
+      })),
       name: `${saved.name} Copy`,
       createdAt: now,
       updatedAt: now
@@ -306,14 +367,23 @@ export default function App() {
             const id = remap(asset.id) || makeId();
             return { ...asset, id, path: `asset://${id}` };
           }),
+          characters: parsed.characters.map(character => ({
+            ...character,
+            portraitAssetId: remap(character.portraitAssetId),
+            spriteAssetIds: character.spriteAssetIds?.map(id => remap(id) ?? id)
+          })),
           scenes: parsed.scenes.map(scene => ({
             ...scene,
             subscenes: scene.subscenes.map(sub => ({
               ...sub,
               backgroundAssetId: remap(sub.backgroundAssetId),
               characterAssetId: remap(sub.characterAssetId),
+              cgAssetId: remap(sub.cgAssetId),
+              voiceoverAssetId: remap(sub.voiceoverAssetId),
               musicAssetId: remap(sub.musicAssetId),
-              sfxAssetId: remap(sub.sfxAssetId)
+              ambienceAssetId: remap(sub.ambienceAssetId),
+              sfxAssetId: remap(sub.sfxAssetId),
+              characterStages: sub.characterStages?.map(stage => ({ ...stage, spriteAssetId: remap(stage.spriteAssetId) }))
             }))
           }))
         };
@@ -354,7 +424,7 @@ export default function App() {
         name: file.name,
         path: `asset://${id}`,
         extension,
-        category: ["png", "jpg", "jpeg", "webp", "gif"].includes(extension) ? "other" : "audio"
+        category: ["png", "jpg", "jpeg", "webp", "gif", "avif"].includes(extension) ? "background" : "audio"
       });
     }
     updateProject(p => ({ ...p, assets: [...p.assets, ...added] }));
@@ -366,10 +436,10 @@ export default function App() {
     data: { label: <div className="graph-node"><b>{scene.name}</b><small>{scene.subscenes.length} Sub-scenes</small></div> },
     style: { width: 190, borderRadius: 12, border: "1px solid #41495a", background: "#202532", color: "#eef0f6", padding: 10 }
   }));
-  const edges: Edge[] = project.connections.map(c => ({
+  const edges: Edge[] = project.connections.filter(c => c.enabled !== false).map(c => ({
     id: c.id, source: c.fromSceneId, target: c.toSceneId === "END" ? c.fromSceneId : c.toSceneId,
-    label: c.toSceneId === "END" ? "End Game" : (c.condition || "Next"),
-    animated: false, style: { stroke: "#8b9bb4" }
+    label: c.toSceneId === "END" ? `End Game · P${c.priority}` : `${c.condition || "Always"} · P${c.priority}${c.fallback ? " · fallback" : ""}`,
+    animated: false, style: { stroke: c.id === selectedConnectionId ? "#b5a5ff" : "#8b9bb4", strokeWidth: c.id === selectedConnectionId ? 3 : 1.5 }
   }));
 
   const currentPlayback = activeScene?.subscenes[playIndex] ?? activeScene?.subscenes[0];
@@ -437,12 +507,34 @@ export default function App() {
                   {activeSubscene.type === "dialogue" ? <>
                     <div className="field-row">
                       <label className="field"><span>Speaker label</span><input value={activeSubscene.speaker} onChange={e => updateSubscene(s => ({ ...s, speaker: e.target.value }))}/></label>
-                      <label className="field"><span>Background asset</span><select value={activeSubscene.backgroundAssetId ?? ""} onChange={e => updateSubscene(s => ({ ...s, backgroundAssetId: e.target.value || undefined }))}><option value="">None selected</option>{project.assets.filter(a => ["png","jpg","jpeg","webp","gif"].includes(a.extension)).map(a => <option key={a.id} value={a.id}>{a.name}</option>)}</select></label>
+                      <label className="field"><span>Background asset</span><select value={activeSubscene.backgroundAssetId ?? ""} onChange={e => updateSubscene(s => ({ ...s, backgroundAssetId: e.target.value || undefined }))}><option value="">None selected</option>{project.assets.filter(a => ["png","jpg","jpeg","webp","gif","avif"].includes(a.extension)).map(a => <option key={a.id} value={a.id}>{a.name}</option>)}</select></label>
                     </div>
+                    <div className="subsection-title">Character staging</div>
+                    {(activeSubscene.characterStages ?? []).map((stage, index) => <div className="staging-row" key={stage.characterId + index}>
+                      <label className="field"><span>Character</span><select value={stage.characterId} onChange={e => updateSubscene(s => ({ ...s, characterStages: (s.characterStages ?? []).map((item, i) => i === index ? { ...item, characterId: e.target.value } : item) }))}>{project.characters.map(character => <option key={character.id} value={character.id}>{character.name}</option>)}</select></label>
+                      <label className="field"><span>Sprite</span><select value={stage.spriteAssetId ?? ""} onChange={e => updateSubscene(s => ({ ...s, characterStages: (s.characterStages ?? []).map((item, i) => i === index ? { ...item, spriteAssetId: e.target.value || undefined } : item) }))}><option value="">Character default</option>{project.assets.filter(a => ["png","jpg","jpeg","webp","gif","avif"].includes(a.extension)).map(asset => <option key={asset.id} value={asset.id}>{asset.name}</option>)}</select></label>
+                      <label className="field"><span>Expression</span><input value={stage.expression ?? ""} placeholder="neutral" onChange={e => updateSubscene(s => ({ ...s, characterStages: (s.characterStages ?? []).map((item, i) => i === index ? { ...item, expression: e.target.value } : item) }))}/></label>
+                      <label className="field"><span>Position</span><select value={stage.position ?? "center"} onChange={e => updateSubscene(s => ({ ...s, characterStages: (s.characterStages ?? []).map((item, i) => i === index ? { ...item, position: e.target.value as "left" | "center" | "right" } : item) }))}><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select></label>
+                      <button className="tiny-icon danger" title="Remove staged character" onClick={() => updateSubscene(s => ({ ...s, characterStages: (s.characterStages ?? []).filter((_, i) => i !== index) }))}><X size={14}/></button>
+                    </div>)}
+                    <button className="secondary-button" onClick={() => { const character = project.characters[0]; if (character) updateSubscene(s => ({ ...s, characterStages: [...(s.characterStages ?? []), { characterId: character.id, spriteAssetId: character.spriteAssetIds?.[0], expression: character.defaultExpression ?? "neutral", position: "center" }] })); }} disabled={!project.characters.length}><Plus size={14}/> Stage Character</button>
+                    <div className="subsection-title">Dialogue and scene presentation</div>
                     <label className="field"><span>Dialogue text</span><textarea rows={7} value={activeSubscene.text} onChange={e => updateSubscene(s => ({ ...s, text: e.target.value }))} placeholder="Write the dialogue here..."/></label>
                     <div className="field-row">
                       <label className="field"><span>Music behavior</span><select value={activeSubscene.musicMode} onChange={e => updateSubscene(s => ({ ...s, musicMode: e.target.value as Subscene["musicMode"] }))}><option value="keep">Keep current music</option><option value="replace">Replace music</option><option value="stop">Stop music</option></select></label>
-                      <label className="field"><span>Music asset (reference)</span><select value={activeSubscene.musicAssetId ?? ""} onChange={e => updateSubscene(s => ({ ...s, musicAssetId: e.target.value || undefined }))}><option value="">None selected</option>{project.assets.filter(a => ["mp3","ogg","wav"].includes(a.extension)).map(a => <option key={a.id} value={a.id}>{a.name}</option>)}</select></label>
+                      <label className="field"><span>Music asset</span><select value={activeSubscene.musicAssetId ?? ""} onChange={e => updateSubscene(s => ({ ...s, musicAssetId: e.target.value || undefined }))}><option value="">None selected</option>{project.assets.filter(a => ["mp3","ogg","wav","m4a","flac"].includes(a.extension)).map(a => <option key={a.id} value={a.id}>{a.name}</option>)}</select></label>
+                    </div>
+                    <div className="field-row">
+                      <label className="field"><span>Ambience behavior</span><select value={activeSubscene.ambienceMode ?? "keep"} onChange={e => updateSubscene(s => ({ ...s, ambienceMode: e.target.value as NonNullable<Subscene["ambienceMode"]> }))}><option value="keep">Keep current ambience</option><option value="replace">Replace ambience</option><option value="stop">Stop ambience</option></select></label>
+                      <label className="field"><span>Ambience asset</span><select value={activeSubscene.ambienceAssetId ?? ""} onChange={e => updateSubscene(s => ({ ...s, ambienceAssetId: e.target.value || undefined }))}><option value="">None selected</option>{project.assets.filter(a => ["mp3","ogg","wav","m4a","flac"].includes(a.extension)).map(a => <option key={a.id} value={a.id}>{a.name}</option>)}</select></label>
+                    </div>
+                    <div className="field-row">
+                      <label className="field"><span>One-shot sound effect</span><select value={activeSubscene.sfxAssetId ?? ""} onChange={e => updateSubscene(s => ({ ...s, sfxAssetId: e.target.value || undefined }))}><option value="">None selected</option>{project.assets.filter(a => ["mp3","ogg","wav","m4a","flac"].includes(a.extension)).map(a => <option key={a.id} value={a.id}>{a.name}</option>)}</select></label>
+                      <label className="field"><span>Voiceover</span><select value={activeSubscene.voiceoverAssetId ?? ""} onChange={e => updateSubscene(s => ({ ...s, voiceoverAssetId: e.target.value || undefined }))}><option value="">None selected</option>{project.assets.filter(a => ["mp3","ogg","wav","m4a","flac"].includes(a.extension)).map(a => <option key={a.id} value={a.id}>{a.name}</option>)}</select></label>
+                    </div>
+                    <div className="field-row">
+                      <label className="field"><span>CG / event illustration</span><select value={activeSubscene.cgAssetId ?? ""} onChange={e => updateSubscene(s => ({ ...s, cgAssetId: e.target.value || undefined }))}><option value="">None selected</option>{project.assets.filter(a => ["png","jpg","jpeg","webp","gif","avif"].includes(a.extension)).map(a => <option key={a.id} value={a.id}>{a.name}</option>)}</select></label>
+                      <label className="field"><span>Scene transition</span><select value={activeSubscene.transition ?? "cut"} onChange={e => updateSubscene(s => ({ ...s, transition: e.target.value as NonNullable<Subscene["transition"]> }))}><option value="cut">Cut</option><option value="fade">Fade</option><option value="dissolve">Dissolve</option><option value="slide">Slide</option></select></label>
                     </div>
                   </> : <>
                     <label className="field"><span>Prompt / optional narration</span><textarea rows={3} value={activeSubscene.text} onChange={e => updateSubscene(s => ({ ...s, text: e.target.value }))}/></label>
@@ -459,9 +551,9 @@ export default function App() {
 
             <section className="panel preview-panel">
               <div className="panel-header"><div><h2>Player Preview</h2><p>Approximate runtime presentation</p></div><button className="icon-button" onClick={() => { setPlaying(true); setPlayIndex(0); }}><CirclePlay size={16}/></button></div>
-              <div className="vn-preview">
+              <div className="vn-preview" style={previewBackgroundUrl ? { backgroundImage: `linear-gradient(180deg, #10131b55, #10131bdd), url("${previewBackgroundUrl}")`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}>
                 <div className="preview-scene-label">VISUAL NOVEL PREVIEW</div>
-                <div className="preview-character"><div className="character-silhouette">✦</div></div>
+                <div className="preview-character">{previewSpriteUrl ? <img className="preview-sprite-image" src={previewSpriteUrl} alt={previewCharacter?.name ?? "Staged character"}/> : <div className="character-silhouette">✦</div>}</div>
                 <div className="dialogue-window"><div className="speaker-name">{activeSubscene?.speaker || "Narrator"}</div><p>{activeSubscene?.text || "Dialogue preview will appear here."}</p><div className="advance-mark">▼</div></div>
               </div>
               <div className="preview-caption"><span className="preview-live-dot"/> Live editor preview</div>
@@ -470,13 +562,47 @@ export default function App() {
 
           {workspace === "storyboard" && <div className="panel graph-panel">
             <div className="panel-header"><div><h2>Game Scene Connections</h2><p>Directed narrative graph · routing conditions are configured per connection</p></div><button className="secondary-button" onClick={addScene}><Plus size={14}/> Add Scene</button></div>
-            <div className="graph-area"><ReactFlow nodes={nodes} edges={edges} fitView><Background color="#343b49" gap={22}/><MiniMap/><Controls/></ReactFlow></div>
-            <div className="graph-note">Prototype note: graph layout and scene nodes are present. Connection editing, condition expressions, priorities, and End Game routing are planned for the next implementation increment.</div>
+            <div className="graph-area"><ReactFlow nodes={nodes} edges={edges} fitView onConnect={(connection: Connection) => {
+              if (!connection.source || !connection.target || connection.source === connection.target) return;
+              const created = { id: makeId(), fromSceneId: connection.source, toSceneId: connection.target, condition: "", priority: project.connections.length + 1, fallback: false, enabled: true };
+              updateProject(p => ({ ...p, connections: [...p.connections, created] }));
+              setSelectedConnectionId(created.id);
+              setNotice("Storyboard connection created");
+            }} onEdgeClick={(_, edge) => setSelectedConnectionId(edge.id)}><Background color="#343b49" gap={22}/><MiniMap/><Controls/></ReactFlow></div>
+            <div className="graph-note">Drag from one scene handle to another to create a directed route. Select a route to edit its condition, priority and fallback behavior. Routing execution is a separate narrative-engine milestone.</div>
+            <div className="route-editor">
+              <div className="route-editor-heading"><strong>Connection properties</strong><button className="secondary-button" onClick={() => {
+                const created = { id: makeId(), fromSceneId: activeSceneId, toSceneId: "END" as const, condition: "", priority: project.connections.length + 1, fallback: false, enabled: true };
+                updateProject(p => ({ ...p, connections: [...p.connections, created] }));
+                setSelectedConnectionId(created.id);
+              }} disabled={!activeSceneId}><Plus size={13}/> Add End Game route</button></div>
+              {selectedConnection ? <>
+                <div className="route-fields">
+                  <label className="field"><span>From Game Scene</span><select value={selectedConnection.fromSceneId} onChange={e => updateProject(p => ({ ...p, connections: p.connections.map(c => c.id === selectedConnection.id ? { ...c, fromSceneId: e.target.value } : c) }))}>{project.scenes.map(scene => <option key={scene.id} value={scene.id}>{scene.name}</option>)}</select></label>
+                  <label className="field"><span>Destination</span><select value={selectedConnection.toSceneId} onChange={e => updateProject(p => ({ ...p, connections: p.connections.map(c => c.id === selectedConnection.id ? { ...c, toSceneId: e.target.value } : c) }))}><option value="END">End Game</option>{project.scenes.filter(scene => scene.id !== selectedConnection.fromSceneId).map(scene => <option key={scene.id} value={scene.id}>{scene.name}</option>)}</select></label>
+                  <label className="field"><span>Condition expression</span><input value={selectedConnection.condition} placeholder="e.g. trust >= 3" onChange={e => updateProject(p => ({ ...p, connections: p.connections.map(c => c.id === selectedConnection.id ? { ...c, condition: e.target.value } : c) }))}/></label>
+                  <label className="field"><span>Priority (lower runs first)</span><input type="number" value={selectedConnection.priority} onChange={e => updateProject(p => ({ ...p, connections: p.connections.map(c => c.id === selectedConnection.id ? { ...c, priority: Number(e.target.value) } : c) }))}/></label>
+                </div>
+                <div className="route-flags">
+                  <label><input type="checkbox" checked={Boolean(selectedConnection.fallback)} onChange={e => updateProject(p => ({ ...p, connections: p.connections.map(c => c.id === selectedConnection.id ? { ...c, fallback: e.target.checked } : c) }))}/> Fallback route</label>
+                  <label><input type="checkbox" checked={selectedConnection.enabled !== false} onChange={e => updateProject(p => ({ ...p, connections: p.connections.map(c => c.id === selectedConnection.id ? { ...c, enabled: e.target.checked } : c) }))}/> Enabled</label>
+                  <button className="secondary-button danger" onClick={() => { updateProject(p => ({ ...p, connections: p.connections.filter(c => c.id !== selectedConnection.id) })); setSelectedConnectionId(""); }}>Delete connection</button>
+                </div>
+              </> : <p className="empty-state">Select a graph connection or add an End Game route to edit its routing properties.</p>}
+            </div>
           </div>}
 
           {workspace === "characters" && <div className="panel data-panel">
-            <div className="panel-header"><div><h2>Character Manager</h2><p>Character profiles and persistent disposition values</p></div><button className="secondary-button" onClick={() => updateProject(p => ({ ...p, characters: [...p.characters, { id: makeId(), name: "New Character", disposition: 50, notes: "" }] }))}><Plus size={14}/> Add Character</button></div>
-            {project.characters.map(c => <div className="data-row" key={c.id}><label className="field"><span>Name</span><input value={c.name} onChange={e => updateProject(p => ({ ...p, characters: p.characters.map(x => x.id === c.id ? { ...x, name: e.target.value } : x) }))}/></label><label className="field disposition-field"><span>Disposition · {c.disposition}</span><input type="range" min="0" max="100" value={c.disposition} onChange={e => updateProject(p => ({ ...p, characters: p.characters.map(x => x.id === c.id ? { ...x, disposition: Number(e.target.value) } : x) }))}/></label><label className="field"><span>Notes</span><input value={c.notes} onChange={e => updateProject(p => ({ ...p, characters: p.characters.map(x => x.id === c.id ? { ...x, notes: e.target.value } : x) }))}/></label><button className="tiny-icon danger" onClick={() => updateProject(p => ({ ...p, characters: p.characters.filter(x => x.id !== c.id) }))}><Trash2 size={15}/></button></div>)}
+            <div className="panel-header"><div><h2>Character Manager</h2><p>Character profiles and persistent disposition values</p></div><button className="secondary-button" onClick={() => updateProject(p => ({ ...p, characters: [...p.characters, { id: makeId(), name: "New Character", disposition: 50, notes: "", description: "", defaultExpression: "neutral", spriteAssetIds: [] }] }))}><Plus size={14}/> Add Character</button></div>
+            {project.characters.map(c => <div className="character-profile" key={c.id}>
+              <div className="data-row"><label className="field"><span>Character name</span><input value={c.name} onChange={e => updateProject(p => ({ ...p, characters: p.characters.map(x => x.id === c.id ? { ...x, name: e.target.value } : x) }))}/></label><label className="field disposition-field"><span>Persistent disposition · {c.disposition}</span><input type="range" min="0" max="100" value={c.disposition} onChange={e => updateProject(p => ({ ...p, characters: p.characters.map(x => x.id === c.id ? { ...x, disposition: Number(e.target.value) } : x) }))}/></label><label className="field"><span>Default expression</span><input value={c.defaultExpression ?? ""} placeholder="neutral" onChange={e => updateProject(p => ({ ...p, characters: p.characters.map(x => x.id === c.id ? { ...x, defaultExpression: e.target.value } : x) }))}/></label><button className="tiny-icon danger" title="Delete character" onClick={() => updateProject(p => ({ ...p, characters: p.characters.filter(x => x.id !== c.id) }))}><Trash2 size={15}/></button></div>
+              <div className="character-detail-grid">
+                <label className="field"><span>Description / role</span><textarea rows={2} value={c.description ?? ""} onChange={e => updateProject(p => ({ ...p, characters: p.characters.map(x => x.id === c.id ? { ...x, description: e.target.value } : x) }))} placeholder="Character bio, role, personality..."/></label>
+                <label className="field"><span>Character notes</span><textarea rows={2} value={c.notes} onChange={e => updateProject(p => ({ ...p, characters: p.characters.map(x => x.id === c.id ? { ...x, notes: e.target.value } : x) }))}/></label>
+                <label className="field"><span>Portrait asset</span><select value={c.portraitAssetId ?? ""} onChange={e => updateProject(p => ({ ...p, characters: p.characters.map(x => x.id === c.id ? { ...x, portraitAssetId: e.target.value || undefined } : x) }))}><option value="">No portrait</option>{project.assets.filter(a => ["png","jpg","jpeg","webp","gif","avif"].includes(a.extension)).map(a => <option key={a.id} value={a.id}>{a.name}</option>)}</select></label>
+                <label className="field"><span>Reusable sprite assets (Ctrl/Shift-select)</span><select multiple size={3} value={c.spriteAssetIds ?? []} onChange={e => updateProject(p => ({ ...p, characters: p.characters.map(x => x.id === c.id ? { ...x, spriteAssetIds: Array.from(e.target.selectedOptions).map(option => option.value) } : x) }))}>{project.assets.filter(a => ["png","jpg","jpeg","webp","gif","avif"].includes(a.extension)).map(a => <option key={a.id} value={a.id}>{a.name}</option>)}</select></label>
+              </div>
+            </div>)}
           </div>}
 
           {workspace === "variables" && <div className="panel data-panel">

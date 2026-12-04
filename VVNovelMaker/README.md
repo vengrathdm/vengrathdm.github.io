@@ -37,9 +37,11 @@ A service worker caches the application shell and same-origin application resour
 
 ## Current development scope
 
-The Project Library, Scene Builder, Storyboard visualization, Character Manager, Variables workspace, and simplified preview are available. The browser foundation adds local autosave, JSON import/export, binary asset storage, PWA metadata, and a service worker.
+The Project Library, Scene Builder, Storyboard, Character Manager, Variables workspace, and simplified preview are available. The editor supports editable directed Storyboard connections with condition text, priority, fallback and End Game metadata; character profiles with descriptions, portrait and reusable sprite references; and Sub-scene presentation fields for character staging, backgrounds, CG, voiceover, music, ambience, SFX and transitions. The Scene Builder preview can display a selected background and the first staged character sprite.
 
-This is an incremental prototype, not a feature-complete product. Multi-version recovery, pre-emptive storage-quota UX, conditional narrative routing, editable graph connections, state-effect authoring, full character staging, persistent audio channels, save slots, custom HTML/CSS/JS UI, XML export, and portable game packaging remain future work. Legacy Electron sources/dependencies remain temporarily during migration.
+The owner's active priorities are, in order: **Visual Presentation**, **Storyboard and Branching**, and **Characters Manager**. Asset Management is supporting infrastructure for those features.
+
+This remains an incremental prototype, not a feature-complete product. Storyboard conditions are stored but not evaluated by a narrative engine; presentation audio and transitions are stored but not played; the preview is not a full runtime renderer. Full asset catalog management, state-effect authoring, persistent audio/effects, save slots, independent player, custom HTML/CSS/JS UI, XML export, and portable game packaging remain future work. Legacy Electron sources/dependencies remain temporarily during migration.
 
 See [IMPLEMENTATION_STATUS.md](./IMPLEMENTATION_STATUS.md) for a concise status snapshot and the mandatory [progress map and agent report](./VNOVEL_MAKER_PROGRESS_MAP_AND_AGENT_REPORT.md) for the full roadmap and acceptance criteria.
 

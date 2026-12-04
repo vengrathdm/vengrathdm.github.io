@@ -15,6 +15,13 @@ export interface ChoiceOption {
   targetSceneId?: string;
 }
 
+export interface CharacterStage {
+  characterId: string;
+  spriteAssetId?: string;
+  expression?: string;
+  position?: "left" | "center" | "right";
+}
+
 export interface Subscene {
   id: string;
   type: SubsceneType;
@@ -23,8 +30,14 @@ export interface Subscene {
   text: string;
   backgroundAssetId?: string;
   characterAssetId?: string;
+  characterStages?: CharacterStage[];
+  cgAssetId?: string;
+  voiceoverAssetId?: string;
+  transition?: "cut" | "fade" | "dissolve" | "slide";
   musicMode: "keep" | "replace" | "stop";
   musicAssetId?: string;
+  ambienceMode?: "keep" | "replace" | "stop";
+  ambienceAssetId?: string;
   sfxAssetId?: string;
   options: ChoiceOption[];
 }
@@ -47,6 +60,10 @@ export interface Character {
   name: string;
   disposition: number;
   notes: string;
+  description?: string;
+  portraitAssetId?: string;
+  spriteAssetIds?: string[];
+  defaultExpression?: string;
 }
 
 export interface SceneConnection {
@@ -55,6 +72,8 @@ export interface SceneConnection {
   toSceneId: string | "END";
   condition: string;
   priority: number;
+  fallback?: boolean;
+  enabled?: boolean;
 }
 
 export interface VNovelProject {
