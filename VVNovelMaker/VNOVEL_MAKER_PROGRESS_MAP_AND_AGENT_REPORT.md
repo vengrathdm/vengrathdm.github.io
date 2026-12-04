@@ -488,3 +488,8 @@ Every future commit must update this report and `IMPLEMENTATION_STATUS.md` toget
 - Added Node unit tests for expression parsing, types, unknown identifiers, priority ordering/tie-breaking, disabled routes, fallback behavior, End Game, invalid expressions, and structural diagnostics.
 - Corrected the layered visual preview browser acceptance selectors: character staging rows contain three selects (character, sprite, position), not four.
 - CI for the preceding visual preview acceptance commit `9db2debebf2f7cf980adc3ea077e2061abb0b31f` failed only at the new browser test's incorrect position-select index; typecheck, production build, ZIP unit tests, and both Pages deployment jobs passed. The selector correction and new routing implementation are included in this commit; fresh CI is pending.
+
+
+### 2026-12-04 — Condition engine CI integration
+- Added `npm run test:conditions` to the VNovel Maker GitHub Actions workflow so the seven new parser/routing tests run on every relevant push and pull request. The engine's unit test file is no longer merely a local/manual test.
+- The current implementation CI run for `81cc29186e9a8fe8e6140abc906d6d629eda6b43` was started before this workflow update and therefore will not include the new condition test step; the follow-up workflow run will include it.

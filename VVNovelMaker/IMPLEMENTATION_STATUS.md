@@ -79,3 +79,6 @@ A shared, UI-independent condition parser and deterministic Game Scene route res
 The Storyboard workspace now provides a Route Evaluator using variable initial values and character profile dispositions, plus project routing diagnostics. The runtime preview resolves a destination when a Game Scene finishes. State effects, choice effects, and live mutable game state are not yet implemented, so this first evaluator/preview uses the current project defaults.
 
 Seven condition/routing unit tests were added. The visual preview browser test now selects the Position control at index 2, matching the actual three-select staging row.
+
+
+Condition-engine unit tests are now wired into the VNovel Maker GitHub Actions workflow via `npm run test:conditions`. The current run for the initial routing commit predates that workflow edit; the next run will exercise the dedicated suite.
