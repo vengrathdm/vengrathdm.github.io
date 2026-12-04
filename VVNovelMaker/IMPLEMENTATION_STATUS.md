@@ -286,3 +286,8 @@ The new bundle parser and hosted portable-player acceptance coverage are wired i
 ## Portable bundle entry point
 
 The editor top bar now includes a Bundle Player action that opens the portable ZIP loader in a separate tab. Authors can export the existing complete project ZIP and open that archive in the player without importing it into the editor first. The route and direct file selection remain available for recipients who open the hosted player independently.
+
+
+## Portable bundle parser test corrections (2026-12-04)
+
+The first parser test run exposed two assertions that did not match actual data semantics: Blob contents must be read asynchronously with `arrayBuffer()` rather than inferred from the Blob's length, and duplicate manifest IDs were being masked by the subsequent asset-count mismatch check. The test now compares the actual media bytes, and the parser detects duplicate manifest IDs before checking the total count so malformed bundles receive the more specific diagnostic. The prior revision passed typecheck and production build plus all pre-existing suites; only the new parser suite failed. Revalidation is pending.

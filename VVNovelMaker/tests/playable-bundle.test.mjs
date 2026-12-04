@@ -22,11 +22,11 @@ const media = new Uint8Array([137,80,78,71,13,10,26,10,0,1,2,3]);
 function archive({ document = project, assets = [{ id: "image-1", name: "tiny.png", filename: "assets/image-1.png", mimeType: "image/png", size: media.length }], files = [{ name: "assets/image-1.png", data: media }] } = {}) {
   return createStoredZip([{ name: "project.json", data: new TextEncoder().encode(JSON.stringify(document)) }, { name: "manifest.json", data: new TextEncoder().encode(JSON.stringify({ format: "vnovel-maker-project", formatVersion: 1, assets })) }, ...files]);
 }
-test("opens a complete project bundle and exposes media blobs by original asset ID", () => {
+test("opens a complete project bundle and exposes media blobs by original asset ID", async () => {
   const result = readPlayableBundle(archive());
   assert.equal(result.project.name, "Portable Test"); assert.equal(result.project.projectId, "portable-1");
   assert.equal(result.assets.get("image-1").type, "image/png");
-  assert.deepEqual([...new Uint8Array(result.assets.get("image-1").size)], [...media]);
+  assert.deepEqual([...new Uint8Array(await result.assets.get("image-1").arrayBuffer())], [...media]);
 });
 test("assigns a stable identity to legacy projects without projectId", () => {
   const legacy = structuredClone(project); delete legacy.projectId; const bytes = archive({ document: legacy });

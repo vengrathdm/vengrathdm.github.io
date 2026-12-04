@@ -24,6 +24,13 @@ export function readPlayableBundle(bytes: Uint8Array): PlayableBundle {
   if (manifest.format !== "vnovel-maker-project" || manifest.formatVersion !== 1 || !Array.isArray(manifest.assets)) throw new Error("Unsupported VNovel playable bundle format");
   const expected = new Map(project.assets.map(asset => [asset.id, asset]));
   if (expected.size !== project.assets.length) throw new Error("Project contains duplicate asset IDs");
+  const manifestIds = new Set<string>();
+  for (const item of manifest.assets) {
+    if (item && typeof item.id === "string") {
+      if (manifestIds.has(item.id)) throw new Error(`Bundle media manifest contains duplicate asset ID: ${item.id}`);
+      manifestIds.add(item.id);
+    }
+  }
   if (manifest.assets.length !== expected.size) throw new Error("Bundle media manifest does not match the project asset count");
   const assets = new Map<string, Blob>(), filenames = new Set<string>();
   for (const item of manifest.assets) {

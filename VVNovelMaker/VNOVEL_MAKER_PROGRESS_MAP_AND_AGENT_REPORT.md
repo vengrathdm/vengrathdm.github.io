@@ -750,3 +750,9 @@ The first Pages smoke run for the character-expression commit exposed an unrelat
 - Added a dedicated Bundle Player action beside the existing local-project Player launch. It opens the hosted portable bundle loader in a new tab, where the exported `.vnovel.zip` can be selected directly.
 - Corrected the parser test harness to rewrite extensionless TypeScript imports to the generated `.mjs` module filenames before running its compiled modules under Node's ESM loader.
 - Validation pending.
+
+
+### 2026-12-04 — Portable bundle test and diagnostic correction
+- The first `test:playable` run exposed a test assertion that compared a zero-filled byte array of the Blob's size rather than reading the actual Blob data. The test now awaits `Blob.arrayBuffer()` and compares the stored media bytes.
+- Duplicate manifest asset IDs were caught by the general asset-count check before the duplicate-ID branch. The parser now checks duplicate manifest IDs first, producing a specific diagnostic and making duplicate-media tampering distinguishable from incomplete manifests.
+- The first run's only failures were in these new tests; typecheck, production build, and the six existing unit suites passed. Revalidation pending.
