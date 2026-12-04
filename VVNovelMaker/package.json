@@ -14,7 +14,8 @@
     "test:state": "node --test tests/state-engine.test.mjs",
     "test:browser": "node tests/browser-acceptance.mjs",
     "test:runtime": "node --test tests/runtime-engine.test.mjs",
-    "test:project": "node --test tests/project-validation.test.mjs"
+    "test:project": "node --test tests/project-validation.test.mjs",
+    "test:snapshot": "node --test tests/runtime-snapshot.test.mjs"
   },
   "dependencies": {
     "@vitejs/plugin-react": "^4.3.4",

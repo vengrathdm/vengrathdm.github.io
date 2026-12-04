@@ -656,3 +656,10 @@ The first Pages smoke run for the character-expression commit exposed an unrelat
 - The complete workflow passed dependency installation, typecheck, production build, ZIP/condition/state/runtime/project unit suites, Chromium installation, and browser acceptance.
 - GitHub Pages build/deployment run `47423922838` and Publish Vengrath site run `47423923998` both succeeded.
 - This is structural validation only. Duplicate IDs, cross-reference integrity, semantic route diagnostics, and schema migrations are not yet part of the validator.
+
+
+### 2026-12-04 — Runtime snapshot serialization foundation
+- Added `src/runtime-snapshot.ts` with a versioned JSON-safe save contract for project identity, current Game Scene/Sub-scene position, variables, character dispositions, and recorded Choice selections.
+- Added strict restore validation for format/schema version, project identity, timestamps, current scene/subscene position, exact variable/disposition identity sets and value types, and recorded Choice references.
+- Added `test:snapshot` and integrated it into GitHub Actions. This is a pure serialization/validation foundation; actual save slots, browser persistence, autosave, migrations, audio/effect persistence, and standalone-player integration remain outstanding.
+- Baseline structural validation passed workflow `47423923926`, Pages run `47423922838`, and publish run `47423923998`. This snapshot feature is pending validation.

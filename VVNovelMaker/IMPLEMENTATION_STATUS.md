@@ -220,3 +220,8 @@ The follow-up typecheck identified remaining `parsed.characters` and `parsed.sce
 ## Structural project validation — CI and deployment passed (2026-12-04)
 
 The structural validator and import integration passed VNovel Maker workflow `47423923926` on commit `3a0db91314622e730926e3971e09915d0aa8ba56`. Confirmed steps: `npm ci`, `npm run typecheck`, `npm run build`, `npm run test:zip`, `npm run test:conditions`, `npm run test:state`, `npm run test:runtime`, `npm run test:project`, Chromium installation, and `npm run test:browser`. GitHub Pages build/deployment run `47423922838` and site publish run `47423923998` also succeeded. The validator covers document structure and field types; duplicate-ID checks, cross-reference integrity, semantic graph diagnostics, and schema migration remain separate work.
+
+
+## Runtime snapshot serialization foundation (2026-12-04)
+
+Added a versioned, JSON-serializable runtime snapshot contract independent of React or browser storage. Snapshot creation records project identity, save timestamp, current Game Scene/Sub-scene position, variables, dispositions, and selected Choice IDs. Restore validates format/version, project identity, current position, exact project variable/disposition sets and types, and that recorded choices still refer to valid options. This is a serialization/validation foundation only; no save-slot UI, IndexedDB persistence, autosave, migration, audio/effect persistence, or standalone-player integration is claimed. Validation is pending.
