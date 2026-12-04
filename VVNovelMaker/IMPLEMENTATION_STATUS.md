@@ -98,3 +98,8 @@ The state engine has six unit tests, included in the CI workflow. Preview state 
 Commit `66b5e9a73b0300dc0d691a5b4e8a6c4e38f942a2` passed the full VNovel Maker CI run `47395950180`, including typecheck, production build, ZIP tests, condition/routing tests, state-engine tests, and Chromium acceptance. The GitHub Pages build/deployment and dedicated VNovel Maker deployment both succeeded.
 
 The preview modal now includes a live runtime-state inspector for variables and character dispositions. Chromium acceptance now adds a Sub-scene entry effect, verifies that preview applies it, and checks that the effect persists through ZIP import and project duplication. This expanded browser coverage is pending validation.
+
+
+## Latest validation — runtime state effects (2026-12-04)
+
+Commit `36facaa1a086e4d9b58c8e2e53286a590f4a5de4` passed GitHub Actions run `47396300150`: dependency installation, typecheck, production build, ZIP unit tests, condition/routing unit tests, state-engine unit tests, Chromium installation, and expanded browser acceptance. The browser test verified Sub-scene entry effects execute in preview and survive ZIP import and project duplication. GitHub Pages build/deployment run `47396298952` and dedicated VNovel Maker deployment run `47396300184` both succeeded.

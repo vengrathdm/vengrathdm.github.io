@@ -509,5 +509,11 @@ Every future commit must update this report and `IMPLEMENTATION_STATUS.md` toget
 - Commit `66b5e9a73b0300dc0d691a5b4e8a6c4e38f942a2` passed GitHub Actions run `47395950180`: dependency installation, TypeScript typecheck, production build, ZIP unit tests, condition/routing unit tests, and six state-engine unit tests. The Chromium browser acceptance step also passed.
 - Added a compact live runtime-state inspector to the preview modal so authors can see variable values and character dispositions as effects are applied.
 - Extended Chromium acceptance to author a numeric Sub-scene entry effect, start preview, and assert the live variable value changes. The test also verifies the effect value survives ZIP import and project duplication.
-- The additional browser acceptance assertions are pending the next CI run.
+- The expanded Chromium acceptance passed in GitHub Actions run `47396300150`, including authoring a numeric Sub-scene entry effect, verifying that Preview applies it to the live runtime state, and checking that the effect value survives ZIP import and project duplication.
 - GitHub Pages build/deployment run `47395948954` and VNovel Maker deployment run `47395949911` succeeded for commit `66b5e9a73b0300dc0d691a5b4e8a6c4e38f942a2`. The separate site-publication smoke workflow was cancelled by overlapping publication activity.
+
+
+### 2026-12-04 — Runtime state browser validation complete
+- Commit `36facaa1a086e4d9b58c8e2e53286a590f4a5de4` passed GitHub Actions run `47396300150`: `npm ci`, `npm run typecheck`, `npm run build`, `npm run test:zip`, `npm run test:conditions`, `npm run test:state`, Chromium installation, and the expanded `npm run test:browser` suite.
+- Browser acceptance verified two staged character sprites, CG and overlay rendering, Fade preview selection, Sub-scene entry state effect execution (trust increases by 3 in preview), ZIP import preservation of that effect, and project duplication preservation of that effect, alongside existing project recovery, media portability, and offline reload checks.
+- Both GitHub Pages build/deployment run `47396298952` and dedicated VNovel Maker deployment run `47396300184` succeeded for this commit. The separate site-publication smoke workflow was cancelled by overlapping publication activity; it is not the VNovel Maker build or Pages deployment workflow.
