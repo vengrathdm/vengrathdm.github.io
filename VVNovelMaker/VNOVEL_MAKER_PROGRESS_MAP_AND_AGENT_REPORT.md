@@ -676,3 +676,8 @@ The first Pages smoke run for the character-expression commit exposed an unrelat
 - The first save-slot browser run verified that Slot 1 persisted through editor reload and restored the expected dialogue and `trust: 3` state. It then timed out looking for Continue because the browser test had not awaited the latest authored project autosave before reloading.
 - Added an explicit wait for the local autosave notice before preview start, waited for the project-restored notice after reload, and asserted the loaded position is Sub-scene 1 of 2 before advancing.
 - The preceding run passed typecheck, production build, ZIP/condition/state/runtime/project/snapshot unit tests and Pages build/deployment; browser acceptance failed only at the post-load Continue action. Revalidation is pending.
+
+
+### 2026-12-04 — Save-slot acceptance IndexedDB version correction
+- Updated the browser acceptance test's direct `indexedDB.open` call from version 2 to version 3 to match the application database upgrade that added the runtime-save object store.
+- The preceding run passed typecheck/build, ZIP/condition/state/runtime/project/snapshot unit tests, and the new save-slot browser sequence (save, reload, restore, continue). It then failed because the test itself requested the obsolete database version while inspecting imported media. Revalidation is pending.

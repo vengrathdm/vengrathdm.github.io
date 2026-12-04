@@ -235,3 +235,8 @@ Added a project-scoped IndexedDB runtime-save store and three manual save slots 
 ## Runtime save-slot acceptance timing correction (2026-12-04)
 
 The first browser acceptance run reached successful save-slot restoration after a full editor reload, including the saved dialogue and variable value, but the next Continue control was absent because the project autosave of the newly authored second Sub-scene had not been explicitly awaited before reloading. The acceptance now waits for the project autosave and the restored-project notice, then asserts the restored position is Sub-scene 1 of 2 before advancing. The prior run passed typecheck, build, and all unit suites; browser acceptance failed at that final Continue action. Revalidation is pending.
+
+
+## Save-slot browser acceptance IndexedDB version correction (2026-12-04)
+
+The save-slot browser test now progresses through save, editor reload, restore, and story continuation. Its next ZIP-media assertion still opened IndexedDB explicitly at version 2, which correctly fails after the application database was upgraded to version 3 for the runtime-save store. Updated the test's direct IndexedDB inspection to open version 3. The preceding run passed typecheck, production build, all six unit suites, and the save-slot portion of Chromium acceptance; it failed only at that stale test-side database version. Revalidation is pending.

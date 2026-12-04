@@ -185,7 +185,7 @@ try {
   await secondPage.getByRole("button", { name: "Assets" }).click();
   await secondPage.locator(".asset-card").filter({ hasText: "tiny.png" }).waitFor();
   const importedAssetCount = await secondPage.evaluate(() => new Promise(resolve => {
-    const request = indexedDB.open("vnovel-maker", 2);
+    const request = indexedDB.open("vnovel-maker", 3);
     request.onsuccess = () => {
       const db = request.result;
       const tx = db.transaction("assets", "readonly");
