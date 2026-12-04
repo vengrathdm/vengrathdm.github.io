@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { clearRecoveryProject, deleteProjectLocally, downloadProjectJson, getLastOpenedProjectId, getRecoveryProject, getStorageUsage, listProjectsLocally, loadProjectById, loadProjectLocally, markProjectOpened, saveAssetBlob, saveProjectLocally, type StoredProjectSummary } from "./browser-storage";
+import { clearRecoveryProject, deleteProjectLocally, downloadProjectJson, getLastOpenedProjectId, loadRecoveryProject, getStorageUsage, listProjectsLocally, loadProjectById, loadProjectLocally, markProjectOpened, saveAssetBlob, saveProjectLocally, type StoredProjectSummary } from "./browser-storage";
 import {
   BookOpen, Boxes, Braces, ChevronDown, CirclePlay, FilePlus2, FolderOpen,
   GitBranch, Image, Layers3, Plus, Save, Settings2, SlidersHorizontal,
@@ -57,7 +57,7 @@ export default function App() {
         setActiveSubsceneId(restored.scenes[0]?.subscenes[0]?.id ?? "");
         if (!saved.projectId) await saveProjectLocally(restored);
         await markProjectOpened(restored.projectId!);
-        const recovery = await getRecoveryProject(restored.projectId!);
+        const recovery = await loadRecoveryProject(restored.projectId!);
         if (recovery && active && window.confirm(`A previous version of "${restored.name}" is available from ${new Date(recovery.savedAt).toLocaleString()}. Restore that recovery checkpoint?`)) {
           setProject(recovery.project);
           setActiveSceneId(recovery.project.scenes[0]?.id ?? "");

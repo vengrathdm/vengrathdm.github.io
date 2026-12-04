@@ -308,3 +308,7 @@ After each commit:
 ### 2026-12-04 — M1 safety UI second formatting correction
 - Follow-up CI run 47379484542 was queued after the first correction; source inspection found three remaining literal newline escape sequences in App.tsx. Replaced the remaining malformed sequences before the next typecheck run.
 - The first safety-slice commit remains a failed validation attempt; do not treat it as a passing build. The current main revision is expected to rerun CI.
+
+
+### 2026-12-04 — M1 safety slice recovery import correction
+- GitHub Actions run 47379616587 passed npm ci but failed typecheck because App.tsx imported getRecoveryProject while the storage module exports loadRecoveryProject. Correcting the import name; build validation remains pending.
