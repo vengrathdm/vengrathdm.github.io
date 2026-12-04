@@ -82,3 +82,12 @@ Seven condition/routing unit tests were added. The visual preview browser test n
 
 
 Condition-engine unit tests are now wired into the VNovel Maker GitHub Actions workflow via `npm run test:conditions`. The current run for the initial routing commit predates that workflow edit; the next run will exercise the dedicated suite.
+
+
+## Runtime state effects and stateful branching preview (2026-12-04)
+
+Sub-scenes now support ordered state effects on entry, and each Choice option can carry its own effects. Effects can set/add/subtract numeric variables and character dispositions; Boolean, Text, and Enumeration variables support Set. Character dispositions are clamped to 0–100. The state engine is independent of React, records selected choice IDs, and exposes updated variable names/dispositions to the condition evaluator.
+
+The runtime preview applies entry effects once when entering each Sub-scene, applies option effects when an option is selected, requires a selection before continuing a Choice Sub-scene, and resolves the next Game Scene against the live preview state. Choice selection itself does not cause a direct scene jump. Re-entering a Sub-scene reapplies its effects to current state; no rollback is performed.
+
+The state engine has six unit tests, included in the CI workflow. Preview state is currently in-memory only; save/load persistence, full player execution, and production-browser coverage of effect editing remain outstanding.

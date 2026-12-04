@@ -9,10 +9,19 @@ export interface Asset {
   category: "background" | "sprite" | "audio" | "cg" | "ui" | "other";
 }
 
+export interface StateEffect {
+  id: string;
+  targetType: "variable" | "disposition";
+  targetId: string;
+  operation: "set" | "add" | "subtract";
+  value: number | boolean | string;
+}
+
 export interface ChoiceOption {
   id: string;
   text: string;
   targetSceneId?: string;
+  effects?: StateEffect[];
 }
 
 export interface CharacterStage {
@@ -41,6 +50,8 @@ export interface Subscene {
   ambienceMode?: "keep" | "replace" | "stop";
   ambienceAssetId?: string;
   sfxAssetId?: string;
+  /** Applied once when this Sub-scene is entered. */
+  effects?: StateEffect[];
   options: ChoiceOption[];
 }
 

@@ -7,10 +7,11 @@ import {
 } from "lucide-react";
 import ReactFlow, { Background, Controls, MiniMap, type Node, type Edge, type Connection } from "reactflow";
 import "reactflow/dist/style.css";
-import type { Asset, GameScene, Subscene, VNovelProject } from "./types";
+import type { Asset, GameScene, StateEffect, Subscene, VNovelProject } from "./types";
 import { createStarterProject, isProject, makeId } from "./project";
 import { createStoredZip, readStoredZip } from "./zip-bundle";
 import { resolveSceneRoute, validateRouting, type ConditionContext } from "./condition-engine";
+import { applyStateEffects, createConditionContext, initializeRuntimeState, recordChoice, type RuntimeState } from "./state-engine";
 
 type Workspace = "scene" | "storyboard" | "characters" | "variables" | "assets";
 const nav: { id: Workspace; label: string; icon: typeof BookOpen }[] = [
@@ -28,6 +29,8 @@ export default function App() {
   const [activeSubsceneId, setActiveSubsceneId] = useState(project.scenes[0].subscenes[0].id);
   const [playing, setPlaying] = useState(false);
   const [playIndex, setPlayIndex] = useState(0);
+  const [runtimeState, setRuntimeState] = useState<RuntimeState | null>(null);
+  const [selectedChoiceId, setSelectedChoiceId] = useState("");
   const [notice, setNotice] = useState("Project ready");
   const [projectPath, setProjectPath] = useState("Local browser project");
   const [storageReady, setStorageReady] = useState(false);
@@ -113,10 +116,8 @@ export default function App() {
   const activeScene = project.scenes.find(s => s.id === activeSceneId) ?? project.scenes[0];
   const activeSubscene = activeScene?.subscenes.find(s => s.id === activeSubsceneId) ?? activeScene?.subscenes[0];
   const selectedConnection = project.connections.find(connection => connection.id === selectedConnectionId);
-  const routingContext: ConditionContext = {
-    variables: Object.fromEntries(project.variables.map(variable => [variable.name, variable.initialValue])),
-    dispositions: Object.fromEntries(project.characters.map(character => [character.id, character.disposition]))
-  };
+  const initialRuntimeState = initializeRuntimeState(project);
+  const routingContext: ConditionContext = createConditionContext(project, initialRuntimeState);
   const effectiveRouteTestSceneId = project.scenes.some(scene => scene.id === routeTestSceneId) ? routeTestSceneId : project.scenes[0]?.id ?? "";
   const routingDiagnostics = validateRouting(project.scenes.map(scene => scene.id), project.connections, routingContext, project.scenes[0]?.id);
   useEffect(() => {
@@ -203,6 +204,53 @@ export default function App() {
   }
   function updateSubscene(mutator: (sub: Subscene) => Subscene) {
     updateScene(s => ({ ...s, subscenes: s.subscenes.map(sub => sub.id === activeSubsceneId ? mutator(sub) : sub) }));
+  }
+  function makeDefaultEffect(): StateEffect {
+    const variable = project.variables[0];
+    if (variable) return { id: makeId(), targetType: "variable", targetId: variable.id, operation: "set", value: variable.initialValue };
+    const character = project.characters[0];
+    return { id: makeId(), targetType: "disposition", targetId: character?.id ?? "", operation: "add", value: 1 };
+  }
+  function renderEffectEditor(effects: StateEffect[], onChange: (next: StateEffect[]) => void, heading: string) {
+    return <div className="effect-editor">
+      <div className="effect-editor-heading"><strong>{heading}</strong><button className="secondary-button" disabled={!project.variables.length && !project.characters.length} onClick={() => onChange([...effects, makeDefaultEffect()])}><Plus size={12}/> Add effect</button></div>
+      {effects.map((effect, index) => {
+        const variable = effect.targetType === "variable" ? project.variables.find(item => item.id === effect.targetId) : undefined;
+        const isNumeric = effect.targetType === "disposition" || variable?.type === "number";
+        const isBoolean = variable?.type === "boolean";
+        const targetValue = `${effect.targetType}:${effect.targetId}`;
+        return <div className="effect-row" key={effect.id}>
+          <select aria-label="Effect target" value={targetValue} onChange={event => {
+            const [targetType, targetId] = event.target.value.split(":");
+            const nextVariable = targetType === "variable" ? project.variables.find(item => item.id === targetId) : undefined;
+            onChange(effects.map((item, i) => i === index ? {
+              id: item.id, targetType: targetType as StateEffect["targetType"], targetId,
+              operation: targetType === "disposition" ? "add" : "set",
+              value: targetType === "disposition" ? 1 : nextVariable?.initialValue ?? ""
+            } : item));
+          }}>
+            <optgroup label="Global variables">{project.variables.map(item => <option key={item.id} value={`variable:${item.id}`}>{item.name}</option>)}</optgroup>
+            <optgroup label="Character disposition">{project.characters.map(item => <option key={item.id} value={`disposition:${item.id}`}>{item.name} · disposition</option>)}</optgroup>
+          </select>
+          <select aria-label="Effect operation" value={effect.operation} onChange={event => onChange(effects.map((item, i) => i === index ? { ...item, operation: event.target.value as StateEffect["operation"] } : item))}>
+            <option value="set">Set</option>{isNumeric && <><option value="add">Add</option><option value="subtract">Subtract</option></>}
+          </select>
+          {isBoolean ? <select aria-label="Effect value" value={String(effect.value)} onChange={event => onChange(effects.map((item, i) => i === index ? { ...item, value: event.target.value === "true" } : item))}><option value="true">True</option><option value="false">False</option></select>
+            : isNumeric ? <input aria-label="Effect value" type="number" value={String(effect.value)} onChange={event => onChange(effects.map((item, i) => i === index ? { ...item, value: Number(event.target.value) } : item))}/>
+            : <input aria-label="Effect value" value={String(effect.value)} onChange={event => onChange(effects.map((item, i) => i === index ? { ...item, value: event.target.value } : item))}/>}
+          <button className="tiny-icon danger" title="Remove state effect" onClick={() => onChange(effects.filter((_, i) => i !== index))}><X size={13}/></button>
+        </div>;
+      })}
+      <p className="field-hint">Effects run in order. Numeric values support Set, Add, and Subtract. Boolean/text/enum values support Set only.</p>
+    </div>;
+  }
+  function startPreview() {
+    const scene = project.scenes.find(item => item.id === activeSceneId) ?? project.scenes[0];
+    if (!scene) return;
+    const initial = initializeRuntimeState(project);
+    setRuntimeState(applyStateEffects(initial, scene.subscenes[0]?.effects, project));
+    setActiveSceneId(scene.id); setActiveSubsceneId(scene.subscenes[0]?.id ?? "");
+    setSelectedChoiceId(""); setPlayIndex(0); setPlaying(true);
   }
   function addSubscene(type: "dialogue" | "choice") {
     const sub: Subscene = {
@@ -511,7 +559,7 @@ export default function App() {
           <button className="top-button" onClick={open}><FolderOpen size={15}/> Open</button>
           <button className="top-button" onClick={save}><Save size={15}/> Save JSON</button>
           <button className="top-button" onClick={() => void exportProjectZip()}><Save size={15}/> Export ZIP</button>
-          <button className="play-button" onClick={() => { setPlaying(true); setPlayIndex(0); }}><CirclePlay size={16}/> Preview</button>
+          <button className="play-button" onClick={startPreview}><CirclePlay size={16}/> Preview</button>
         </div>
       </header>
 
@@ -599,13 +647,15 @@ export default function App() {
                       <button className="tiny-icon" onClick={() => updateSubscene(s => ({ ...s, options: s.options.filter(o => o.id !== option.id) }))}><X size={14}/></button>
                     </div>)}
                     <button className="secondary-button" onClick={() => updateSubscene(s => ({ ...s, options: [...s.options, { id: makeId(), text: "New option" }] }))}><Plus size={14}/> Add option</button>
+                    {activeSubscene.options.map(option => <div className="choice-effect-block" key={`choice-effects-${option.id}`}>{renderEffectEditor(option.effects ?? [], effects => updateSubscene(s => ({ ...s, options: s.options.map(item => item.id === option.id ? { ...item, effects } : item) })), `Effects · ${option.text || "Choice option"}`)}</div>)}
                   </>}
+                  {renderEffectEditor(activeSubscene.effects ?? [], effects => updateSubscene(s => ({ ...s, effects })), "Effects on Sub-scene entry")}
                 </div>
               </> : <div className="empty-editor"><Layers3 size={28}/><h3>No Sub-scene selected</h3><p>Add a Dialogue or Choice Sub-scene to begin authoring.</p></div>}
             </section>
 
             <section className="panel preview-panel">
-              <div className="panel-header"><div><h2>Player Preview</h2><p>Approximate runtime presentation</p></div><button className="icon-button" onClick={() => { setPlaying(true); setPlayIndex(0); }}><CirclePlay size={16}/></button></div>
+              <div className="panel-header"><div><h2>Player Preview</h2><p>Approximate runtime presentation</p></div><button className="icon-button" onClick={startPreview}><CirclePlay size={16}/></button></div>
               <div className={`vn-preview transition-${activeSubscene?.transition ?? "cut"}`} style={previewBackgroundUrl ? { backgroundImage: `linear-gradient(180deg, #10131b55, #10131bdd), url("${previewBackgroundUrl}")`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}>
                 <div className="preview-scene-label">VISUAL NOVEL PREVIEW</div>
                 <div className="preview-character-stage">
@@ -703,15 +753,25 @@ export default function App() {
           <div className="player-stage">
             <div className="player-art"><div className="player-star">✦</div></div>
             <div className="player-dialogue"><strong>{currentPlayback?.speaker || "Narrator"}</strong><p>{currentPlayback?.text || "This Sub-scene has no dialogue text."}</p>
-              {currentPlayback?.type === "choice" && <div className="player-choices">{currentPlayback.options.map(o => <button key={o.id} onClick={() => { setNotice(`Selected: ${o.text}`); setPlaying(false); }}>{o.text}</button>)}</div>}
+              {currentPlayback?.type === "choice" && <div className="player-choices">{currentPlayback.options.map(o => <button key={o.id} disabled={Boolean(selectedChoiceId)} className={selectedChoiceId === o.id ? "selected-choice" : ""} onClick={() => {
+                setRuntimeState(current => recordChoice(applyStateEffects(current ?? initializeRuntimeState(project), o.effects, project), currentPlayback.id, o.id));
+                setSelectedChoiceId(o.id); setNotice(`Selected: ${o.text} · state effects applied`);
+              }}>{o.text}</button>)}</div>}
             </div>
           </div>
           <div className="player-controls"><span>Sub-scene {Math.min(playIndex + 1, activeScene?.subscenes.length ?? 1)} / {activeScene?.subscenes.length ?? 0}</span><button className="play-button" onClick={() => {
-            if (playIndex + 1 < (activeScene?.subscenes.length ?? 0)) { setPlayIndex(i => i + 1); return; }
-            const result = activeScene ? resolveSceneRoute(activeScene.id, project.connections, routingContext) : { kind: "none" as const };
+            if (playIndex + 1 < (activeScene?.subscenes.length ?? 0)) {
+              const nextIndex = playIndex + 1, nextSubscene = activeScene?.subscenes[nextIndex];
+              if (nextSubscene) setRuntimeState(current => applyStateEffects(current ?? initializeRuntimeState(project), nextSubscene.effects, project));
+              setSelectedChoiceId(""); setPlayIndex(nextIndex); return;
+            }
+            const currentState = runtimeState ?? initializeRuntimeState(project);
+            const result = activeScene ? resolveSceneRoute(activeScene.id, project.connections, createConditionContext(project, currentState)) : { kind: "none" as const };
             if (result.kind === "route") {
               const nextScene = project.scenes.find(scene => scene.id === result.destinationSceneId);
               if (!nextScene) { setNotice("Route destination is missing"); setPlaying(false); return; }
+              setRuntimeState(applyStateEffects(currentState, nextScene.subscenes[0]?.effects, project));
+              setSelectedChoiceId("");
               setActiveSceneId(nextScene.id); setActiveSubsceneId(nextScene.subscenes[0]?.id ?? ""); setPlayIndex(0);
               setNotice(`Preview routed to ${nextScene.name}`);
             } else {
@@ -720,7 +780,7 @@ export default function App() {
               else setNotice("No matching route; preview ended");
               setPlaying(false);
             }
-          }}>{playIndex + 1 >= (activeScene?.subscenes.length ?? 0) ? "Finish Game Scene" : "Continue"} <ChevronDown size={14}/></button></div>
+          }} disabled={currentPlayback?.type === "choice" && !selectedChoiceId}>{playIndex + 1 >= (activeScene?.subscenes.length ?? 0) ? "Finish Game Scene" : "Continue"} <ChevronDown size={14}/></button></div>
         </div>
       </div>}
     </div>

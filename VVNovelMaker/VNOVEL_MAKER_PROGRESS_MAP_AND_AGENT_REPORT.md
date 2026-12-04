@@ -493,3 +493,13 @@ Every future commit must update this report and `IMPLEMENTATION_STATUS.md` toget
 ### 2026-12-04 — Condition engine CI integration
 - Added `npm run test:conditions` to the VNovel Maker GitHub Actions workflow so the seven new parser/routing tests run on every relevant push and pull request. The engine's unit test file is no longer merely a local/manual test.
 - The current implementation CI run for `81cc29186e9a8fe8e6140abc906d6d629eda6b43` was started before this workflow update and therefore will not include the new condition test step; the follow-up workflow run will include it.
+
+
+### 2026-12-04 — Runtime state effects and stateful branching preview
+- Added optional typed state effects to Dialogue/Choice Sub-scenes and individual Choice options, preserving compatibility with existing schema-version-1 projects.
+- Added a standalone state engine that initializes variable and character disposition values, applies ordered Set/Add/Subtract effects, records selected option IDs, and produces condition-evaluation context from live runtime state. Numeric character disposition changes are constrained to the existing 0–100 profile range.
+- Added authoring controls for Sub-scene entry effects and per-choice-option effects. Numeric variables and character dispositions support Set/Add/Subtract; Boolean, Text, and Enumeration variables support Set.
+- Updated runtime preview so Sub-scene entry effects execute when a Sub-scene is entered, Choice option effects execute only when the authoring choice is selected, and the next Game Scene is resolved against the resulting live variable/disposition state. A Choice Sub-scene requires an option selection before Continue; selecting an option does not directly route to another Game Scene.
+- Replay semantics are additive/current-state semantics: re-entering a Sub-scene reapplies its effects to the current runtime state; there is no automatic rollback.
+- Added six state-engine unit tests and wired them into GitHub Actions. CI validation is pending.
+- The current preview runtime state is in-memory only. Persistent game save/load, full game player, and effect authoring validation in a production browser remain future work.
