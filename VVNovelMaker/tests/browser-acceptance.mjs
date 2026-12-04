@@ -178,6 +178,18 @@ try {
   await portablePage.locator(".standalone-game .preview-overlay-image").waitFor();
   await portablePage.locator(".standalone-notice").getByText(/Portable game loaded · 1 media file/).waitFor();
   assert.equal(await portablePage.locator(".topbar").count(), 0, "portable bundle playback must not mount the editor");
+  const savePath = join(temp, "portable-save.json");
+  const [saveDownload] = await Promise.all([
+    portablePage.waitForEvent("download"),
+    portablePage.getByRole("button", { name: "Export Save" }).click()
+  ]);
+  await saveDownload.saveAs(savePath);
+  await portablePage.getByRole("button", { name: "Continue" }).click();
+  await portablePage.getByText("Sub-scene 2 / 2", { exact: true }).waitFor();
+  await portablePage.locator('input[type="file"][accept*="application/json"]').setInputFiles(savePath);
+  await portablePage.locator(".standalone-dialogue p").getByText("Recovery checkpoint content", { exact: true }).waitFor();
+  await portablePage.locator(".standalone-state").getByText("trust: 3", { exact: true }).waitFor();
+  await portablePage.locator(".standalone-notice").getByText("Portable save file loaded", { exact: true }).waitFor();
   await portableContext.close();
 
   // A second context is a clean browser profile: import must restore the project and its media without shared IndexedDB.

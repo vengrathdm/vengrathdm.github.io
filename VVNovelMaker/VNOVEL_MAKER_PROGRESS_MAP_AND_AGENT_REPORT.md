@@ -764,3 +764,9 @@ The first Pages smoke run for the character-expression commit exposed an unrelat
 - GitHub Pages deployment `47431336708` and site publish `47431337997` succeeded for the same revision.
 - The first parser test attempts failed on the test harness's extensionless ESM imports, an incorrect Blob-byte assertion, and diagnostic ordering for duplicate manifest IDs. The harness and assertions/parser ordering were corrected; the final full workflow is green.
 - The editor now exposes a Bundle Player action beside the local-project Player launch. This is portable ZIP playback through the hosted app, not a self-contained offline HTML or desktop executable. Runtime save slots remain browser-profile-local; physical-device acceptance and offline executable packaging remain open.
+
+
+### 2026-12-04 — Portable runtime save-file exchange
+- Added Export Save and Import Save actions to the standalone player. Export serializes the current state through `createRuntimeSnapshot`; import validates with `restoreRuntimeSnapshot` before changing the active playthrough.
+- Save files carry the project identity, location, variables, character dispositions, and recorded Choice selections. The shared validator rejects incompatible project IDs, invalid positions, type mismatches, and invalid Choice references. Imported JSON is size-limited to 1 MB.
+- Chromium acceptance now exports a save from a portable ZIP playthrough, advances the story, imports the save, and checks that the original dialogue position and variable value are restored. Validation pending.

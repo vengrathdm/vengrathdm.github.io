@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, ChevronRight, RotateCcw, Save, X } from "lucide-react";
+import { ArrowLeft, ChevronRight, Download, RotateCcw, Save, Upload, X } from "lucide-react";
 import { getAssetBlob, loadProjectById, loadRuntimeSnapshotLocally, listRuntimeSaveSlots, saveRuntimeSnapshotLocally, type RuntimeSaveSlotSummary } from "./browser-storage";
 import { advanceRuntime, selectRuntimeChoice, startRuntime, type RuntimeStep } from "./runtime-engine";
 import { createRuntimeSnapshot, restoreRuntimeSnapshot } from "./runtime-snapshot";
@@ -93,6 +93,7 @@ export default function StandalonePlayer({ projectId }: { projectId?: string }) 
   const [project, setProject] = useState<VNovelProject | null>(null);
   const [bundleAssets, setBundleAssets] = useState<Map<string, Blob>>(new Map());
   const bundleInputRef = useRef<HTMLInputElement>(null);
+  const saveInputRef = useRef<HTMLInputElement>(null);
   const [sceneId, setSceneId] = useState("");
   const [subsceneIndex, setSubsceneIndex] = useState(0);
   const [runtimeState, setRuntimeState] = useState<RuntimeState | null>(null);
@@ -222,6 +223,31 @@ export default function StandalonePlayer({ projectId }: { projectId?: string }) 
       setNotice(`Saved ${slotId.replace("slot-", "Slot ")}`);
     } catch (reason) { setError(reason instanceof Error ? reason.message : "Save failed"); }
   }
+  function exportSaveFile() {
+    if (!project || !scene || !currentState) return;
+    try {
+      const snapshot = createRuntimeSnapshot(project, scene.id, subsceneIndex, currentState);
+      const blob = new Blob([JSON.stringify(snapshot, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = `${project.name.trim().replace(/[^a-z0-9-_]+/gi, "-") || "vnovel-game"}-save.json`;
+      anchor.click();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setNotice("Portable save file exported");
+    } catch (reason) { setError(reason instanceof Error ? reason.message : "Save export failed"); }
+  }
+  async function importSaveFile(file?: File) {
+    if (!file || !project) return;
+    try {
+      if (file.size > 1024 * 1024) throw new Error("Runtime save files must be smaller than 1 MB");
+      const payload: unknown = JSON.parse(await file.text());
+      const restored = restoreRuntimeSnapshot(project, payload);
+      setSceneId(restored.sceneId); setSubsceneIndex(restored.subsceneIndex); setRuntimeState(restored.state);
+      setSelectedChoiceId(restored.subsceneId ? restored.state.selectedChoices[restored.subsceneId] ?? "" : "");
+      setTerminal(""); setError(""); setNotice("Portable save file loaded");
+    } catch (reason) { setError(reason instanceof Error ? reason.message : "Save file could not be loaded"); }
+  }
   async function loadSlot() {
     if (!project?.projectId) return;
     try {
@@ -248,7 +274,8 @@ export default function StandalonePlayer({ projectId }: { projectId?: string }) 
     <section className="standalone-message"><span className="eyebrow">PORTABLE GAME PLAYER</span><h1>Open a game bundle</h1><p>{error || "Choose a complete .vnovel.zip export. The game and its media are loaded directly from the file; no editor project or prior browser storage is required."}</p><button className="standalone-primary" onClick={() => bundleInputRef.current?.click()}>Choose VNovel ZIP</button><a href={window.location.pathname}>Return to VNovel Maker</a></section>
   </main>;
   return <main className="standalone-player">
-    <header className="standalone-header"><div><span className="eyebrow">STANDALONE PLAYER</span><h1>{project.name}</h1></div><div className="standalone-actions"><label className="standalone-slot"><span>Save slot</span><select aria-label="Player save slot" value={slotId} onChange={event => setSlotId(event.target.value)}>{[1,2,3].map(slot => <option key={slot} value={`slot-${slot}`}>Slot {slot}{slots.some(item => item.slotId === `slot-${slot}`) ? " · saved" : ""}</option>)}</select></label><button onClick={() => void saveSlot()} disabled={!scene || Boolean(terminal)}><Save size={14}/> Save</button><button onClick={() => void loadSlot()}><RotateCcw size={14}/> Load</button><a href={window.location.pathname} aria-label="Return to editor"><ArrowLeft size={15}/> Editor</a></div></header>
+    <input ref={saveInputRef} type="file" accept=".json,application/json" hidden onChange={event => { void importSaveFile(event.target.files?.[0]); event.currentTarget.value = ""; }}/>
+    <header className="standalone-header"><div><span className="eyebrow">STANDALONE PLAYER</span><h1>{project.name}</h1></div><div className="standalone-actions"><label className="standalone-slot"><span>Save slot</span><select aria-label="Player save slot" value={slotId} onChange={event => setSlotId(event.target.value)}>{[1,2,3].map(slot => <option key={slot} value={`slot-${slot}`}>Slot {slot}{slots.some(item => item.slotId === `slot-${slot}`) ? " · saved" : ""}</option>)}</select></label><button onClick={() => void saveSlot()} disabled={!scene || Boolean(terminal)}><Save size={14}/> Save</button><button onClick={() => void loadSlot()}><RotateCcw size={14}/> Load</button><button onClick={exportSaveFile} disabled={!scene}><Download size={14}/> Export Save</button><button onClick={() => saveInputRef.current?.click()}><Upload size={14}/> Import Save</button><a href={window.location.pathname} aria-label="Return to editor"><ArrowLeft size={15}/> Editor</a></div></header>
     <StandaloneAudio projectId={project.projectId} assets={bundleAssets} subscene={subscene} playing={!terminal} onError={setNotice}/>
     {error && <p className="standalone-error" role="alert">{error}<button onClick={() => setError("")} aria-label="Dismiss error"><X size={14}/></button></p>}
     {terminal ? <section className="standalone-message"><span className="eyebrow">STORY FINISHED</span><h2>{terminal}</h2><p>{notice}</p><button className="standalone-primary" onClick={restart}><RotateCcw size={15}/> Restart story</button></section> : <section className="standalone-game" aria-label="Visual novel player">
