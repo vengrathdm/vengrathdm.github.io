@@ -365,3 +365,8 @@ After each commit:
 ### 2026-12-04 — ZIP unit-test fixture correction
 - CI run 47382405649 passed dependency installation, TypeScript typecheck, and production build, then failed one unit test at the duplicate-normalized-path assertion. Inspection showed the test fixture encoded two literal backslashes, which normalized to an empty path segment rather than the intended single-backslash equivalent path. The fixture now contains one backslash character.
 - Seven other ZIP tests passed in that run. Chromium acceptance did not execute because the workflow correctly stopped after the unit-test failure. The corrected commit triggers a full rerun.
+
+
+### 2026-12-04 — Chromium runner compatibility correction
+- CI run 47382608339 passed `npm ci`, typecheck, production build, and all 8 ZIP unit tests. The browser setup step failed before launching the test because GitHub's ubuntu-latest runner resolved to Ubuntu 26.04, which Playwright 1.56.1 does not support.
+- Pinned the browser-test job to `ubuntu-24.04`, a Playwright-supported runner image. Also selected the first of the two visible Import Assets buttons to avoid Playwright strict-locator ambiguity in the empty Asset Library view. Browser acceptance remains unverified until the next workflow passes.

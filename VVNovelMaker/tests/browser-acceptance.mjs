@@ -45,7 +45,7 @@ try {
   await page.getByRole("button", { name: "Assets" }).click();
   const png = join(temp, "tiny.png");
   await writeFile(png, Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+j0ioAAAAASUVORK5CYII=", "base64"));
-  await page.getByRole("button", { name: "Import Assets" }).click();
+  await page.getByRole("button", { name: "Import Assets" }).first().click();
   await page.locator('input[type="file"][accept^="image/"]').setInputFiles(png);
   await page.locator(".asset-card").filter({ hasText: "tiny.png" }).waitFor();
 
