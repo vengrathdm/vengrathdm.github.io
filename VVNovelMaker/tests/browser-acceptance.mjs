@@ -282,10 +282,12 @@ try {
   await page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
   await page.reload();
-  await page.locator(".project-tree").getByText("Browser Acceptance Project Copy").waitFor();
+  await page.getByRole("textbox", { name: "Project name" }).waitFor();
+  assert.equal(await page.getByRole("textbox", { name: "Project name" }).inputValue(), "Browser Acceptance Project Copy", "offline reload should restore the duplicated project title");
   await context.setOffline(true);
   await page.reload();
-  await page.locator(".project-tree").getByText("Browser Acceptance Project Copy").waitFor();
+  await page.getByRole("textbox", { name: "Project name" }).waitFor();
+  assert.equal(await page.getByRole("textbox", { name: "Project name" }).inputValue(), "Browser Acceptance Project Copy", "offline reload should restore the duplicated project title");
   assert.equal(await page.evaluate(() => navigator.onLine), false, "offline reload should run with the network disabled");
   await context.setOffline(false);
   assert.deepEqual(pageErrors, [], "the editor should not emit uncaught browser errors");
