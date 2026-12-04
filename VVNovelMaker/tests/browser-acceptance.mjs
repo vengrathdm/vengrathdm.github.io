@@ -248,7 +248,8 @@ try {
   await deleteConfirmation;
   await page.waitForFunction(() => !Array.from(document.querySelectorAll(".project-library-item strong")).some(item => item.textContent === "Browser Acceptance Project"));
   await duplicateRow.getByRole("button", { name: "Open" }).click();
-  await page.locator(".project-tree").getByText("Browser Acceptance Project Copy").waitFor();
+  await page.getByRole("textbox", { name: "Project name" }).waitFor();
+  assert.equal(await page.getByRole("textbox", { name: "Project name" }).inputValue(), "Browser Acceptance Project Copy", "opening the duplicate should load its project title");
   await page.getByRole("button", { name: "Character Manager" }).click();
   const duplicatedExpression = page.locator(".character-profile").first().locator(".character-expression-row");
   assert.equal(await duplicatedExpression.locator('input[aria-label="Expression name · Anna"]').inputValue(), "angry", "project duplication should preserve named character expressions");
@@ -262,7 +263,8 @@ try {
   await page.getByRole("button", { name: "Asset Library" }).click();
   await page.locator(".asset-card").filter({ hasText: "tiny.png" }).waitFor();
   await page.reload();
-  await page.locator(".project-tree").getByText("Browser Acceptance Project Copy").waitFor();
+  await page.getByRole("textbox", { name: "Project name" }).waitFor();
+  assert.equal(await page.getByRole("textbox", { name: "Project name" }).inputValue(), "Browser Acceptance Project Copy", "reloading should restore the duplicated project title");
 
   // Launch the project in its separate player route and verify it runs without editor chrome.
   const playerPagePromise = context.waitForEvent("page");
