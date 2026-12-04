@@ -264,3 +264,8 @@ This remains same-origin/local-profile playback. Browser autoplay restrictions c
 ## Standalone audio validation follow-up (2026-12-04)
 
 The first CI attempt after adding player-owned audio passed TypeScript checking, production build, and all six unit suites. Chromium acceptance timed out in the pre-existing project duplicate/delete portion before reaching the new standalone-player assertions; the failure was at the source-project row removal wait, not in player audio. The browser test now explicitly awaits the confirmation dialog, asserts its type, accepts it, and waits for the source project to disappear from the library. Revalidation is pending.
+
+
+## Browser acceptance dialog synchronization correction (2026-12-04)
+
+The first retry of the project deletion browser test exposed a test-harness synchronization error: it awaited the click before accepting the native confirmation dialog, while Playwright correctly held the click open until that dialog was handled. The test now attaches a dialog handler that accepts the confirmation concurrently with the click, then waits for the source row to be removed. Application deletion logic was not changed. Revalidation is pending.

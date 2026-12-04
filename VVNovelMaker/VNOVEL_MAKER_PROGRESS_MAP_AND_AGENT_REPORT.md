@@ -717,3 +717,9 @@ The first Pages smoke run for the character-expression commit exposed an unrelat
 - The first validation attempt for standalone player audio passed typecheck, production build, and all six unit suites, but Chromium acceptance timed out in the existing duplicate/delete-project sequence before the standalone-player assertions ran.
 - Replaced the fire-and-forget confirmation listener with an explicitly awaited confirmation event, asserted that it is a confirm dialog, accepted it, and waited for the exact source-project row to disappear from the Project Library.
 - This is a browser-test synchronization correction; it does not change project deletion behavior. Revalidation is pending.
+
+
+### 2026-12-04 — Confirmation-dialog test handler concurrency fix
+- The previous browser-test correction waited for the click to finish before accepting the confirmation dialog. Playwright holds the click while a native dialog is open, so the test itself deadlocked until timeout.
+- The acceptance test now attaches an event handler that asserts and accepts the confirmation dialog concurrently with the click action, then verifies that the exact source project row is removed.
+- No application behavior changed. Revalidation is pending.
