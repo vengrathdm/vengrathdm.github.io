@@ -145,6 +145,7 @@ export default function App() {
     setPlaying(false);
     try {
       await saveProjectLocally(next);
+      await markProjectOpened(next.projectId!);
       await refreshProjectLibrary();
       setNotice("New project created");
     } catch { setNotice("New project created in memory; local storage failed."); }
@@ -154,6 +155,7 @@ export default function App() {
       const saved = await loadProjectById(projectId);
       if (!saved || !isProject(saved)) throw new Error("Project record is invalid");
       setProject(saved);
+      await markProjectOpened(projectId);
       setActiveSceneId(saved.scenes[0]?.id ?? "");
       setActiveSubsceneId(saved.scenes[0]?.subscenes[0]?.id ?? "");
       setProjectPath("Local project library");
@@ -277,6 +279,7 @@ export default function App() {
           throw new Error("Unsupported VNovel ZIP bundle format");
         }
         const projectAssetIds = new Set(parsed.assets.map(asset => asset.id));
+        if (parsed.assets.length !== projectAssetIds.size) throw new Error("Project contains duplicate asset IDs");
         if (manifest.assets.length !== projectAssetIds.size) throw new Error("ZIP manifest asset count does not match the project");
         const idMap = new Map<string, string>();
         const importedAssets: Array<{ id: string; name: string; blob: Blob }> = [];

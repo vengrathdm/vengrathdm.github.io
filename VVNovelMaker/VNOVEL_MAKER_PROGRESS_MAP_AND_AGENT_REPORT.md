@@ -15,7 +15,7 @@
 **Product direction:** Browser-first, installable PWA; offline-capable after first successful online load; designed for nontechnical visual-novel authors.  
 **Current baseline:** Browser Foundation 0.2  
 **Browser foundation baseline commit:** `b331690a89a6e6953d5dad2a88fbdb2dffd96764` (merge of PR #177).
-**Latest M1 implementation commit:** `5652311aff310c7f22e1fa155fbf45cfbda425fe` (asset-copy-on-duplicate; latest CI failed due missing `getAssetBlob` import, corrected in current ZIP bundle follow-up).  
+**Latest M1 implementation commit:** `c31ea522e297886bac88395f50579afee6a14949` (ZIP bundle import/export and follow-up validation formatting correction; CI pending).  
 **Current report status:** Roadmap and agent handoff established. The product is not feature-complete.
 
 ---
@@ -340,3 +340,9 @@ After each commit:
 
 ### 2026-12-04 — ZIP manifest validation formatting correction
 - CI run 47380791086 passed dependency installation but failed TypeScript parsing at App.tsx line 287 because a literal newline escape was emitted in the manifest validation block. Replaced it with a real source newline. Build validation is pending for this follow-up.
+
+
+### 2026-12-04 — M1 project-open marker coverage and ZIP identity validation
+- Code review found that creating a new project and opening an existing project from the Project Library did not update the explicit last-opened marker. Added marker writes to both actions so startup restoration follows the user's last explicit project selection rather than autosave ordering.
+- Added rejection of duplicate asset IDs in the project payload before comparing its manifest. This prevents a malformed project from collapsing multiple asset references onto one imported ID.
+- CI for ZIP bundle follow-up is still running; this commit triggers a fresh validation run. No browser-level tests are claimed.
