@@ -14,7 +14,7 @@
 **Product:** Vengrath's VNovel Maker  
 **Product direction:** Browser-first, installable PWA; offline-capable after first successful online load; designed for nontechnical visual-novel authors.  
 **Current baseline:** Browser Foundation 0.2  
-**Last verified main commit before this report:** `b331690a89a6e6953d5dad2a88fbdb2dffd96764` (merge of PR #177).  
+**Browser foundation baseline commit:** `b331690a89a6e6953d5dad2a88fbdb2dffd96764` (merge of PR #177).\n**Latest M1 implementation commit:** `428e99a7e5997785aa97a345feda42ee8a2baa56` (project library UI and migration correction).  
 **Current report status:** Roadmap and agent handoff established. The product is not feature-complete.
 
 ---
@@ -68,7 +68,7 @@ The current application is located in `VVNovelMaker/`. The 0.2 browser foundatio
 
 ### Important known limitations / risks
 
-- Only one active project is managed in IndexedDB; there is no proper project library yet.
+- A Project Library now stores multiple project records in IndexedDB. Explicit last-opened-project tracking, robust recovery, and project-owned asset lifecycle are still incomplete.
 - The current JSON backup contains project JSON, not the actual imported asset Blobs. It is not a complete portable project backup.
 - Asset Blobs are stored in IndexedDB, but complete retrieval, preview, project bundling, path resolution, and exported-player asset access are unfinished.
 - Browser storage is tied to a browser profile/device and can be evicted or cleared. Recovery and quota UX are not complete.
@@ -246,8 +246,17 @@ After each commit:
 - State what is implemented and what remains.
 - Never claim deployment or runtime validation unless the relevant workflow/browser/device test confirms it.
 
-## 8. Current work log\n\n### 2026-12-04 — M1 first slice: local project library\n- Added stable optional project identity and creation/update timestamps while retaining schemaVersion 1 compatibility for existing projects.\n- Expanded IndexedDB project storage from a single active-project record to multiple project records using the existing object store; the legacy active-project record is migrated on first library access.\n- Added project library listing, opening, renaming, duplication, and deletion, plus creating and saving distinct projects.
-- Imported legacy JSON projects are assigned a stable local project identity and saved as separate library entries.\n- Updated app status and this report in the same commit.\n- CI run for the initial implementation commit `708f2eab950bac3704db222970f100addc67f39e` failed at `npm run typecheck` due to malformed newline escape characters in `App.tsx` (TS1127/TS1434). The source was corrected in follow-up commit `428e99a7e5997785aa97a345feda42ee8a2baa56`; the corrected revision still requires a successful CI run. No browser automation or manual browser test was available during implementation.\n- Known limitation: imported asset Blobs remain in a separate global asset store; project-specific asset ownership/cleanup and ZIP import/export are not implemented. JSON backups still omit binary assets.\n
+## 8. Current work log
+
+### 2026-12-04 — M1 first slice: local project library
+- Added stable optional project identity and creation/update timestamps while retaining schemaVersion 1 compatibility for existing projects.
+- Expanded IndexedDB project storage from a single active-project record to multiple project records using the existing object store; the legacy active-project record is migrated on first library access.
+- Added project library listing, opening, renaming, duplication, and deletion, plus creating and saving distinct projects.
+- Imported legacy JSON projects are assigned a stable local project identity and saved as separate library entries.\n- The README and implementation snapshot were synchronized with the new Project Library capability and remaining M1 limitations.
+- Updated app status and this report in the same commit.
+- CI run for the initial implementation commit `708f2eab950bac3704db222970f100addc67f39e` failed at `npm run typecheck` due to malformed newline escape characters in `App.tsx` (TS1127/TS1434). The source was corrected in follow-up commit `428e99a7e5997785aa97a345feda42ee8a2baa56`; the corrected revision still requires a successful CI run. No browser automation or manual browser test was available during implementation.
+- Known limitation: imported asset Blobs remain in a separate global asset store; project-specific asset ownership/cleanup and ZIP import/export are not implemented. JSON backups still omit binary assets.
+
 
 ### 2026-12-04 — Browser Foundation 0.2 merged
 - PR #177 merged into `main` as `b331690a89a6e6953d5dad2a88fbdb2dffd96764`.
@@ -255,7 +264,11 @@ After each commit:
 - Browser CI passed `npm ci`, `npm run typecheck`, and `npm run build` on pre-merge branch commit `9ed71aa600016502df8f8967d6f6a13d22121a8a`.
 - Pages deployment, offline browser behavior, complete ZIP backup, and end-to-end editor behavior remain unverified.
 
-### 2026-12-04 — Validation correction\n- Fixed the App.tsx newline-escape/typecheck failure found by GitHub Actions on the first M1 implementation commit. The corrected commit is `428e99a7e5997785aa97a345feda42ee8a2baa56`.\n- Re-triggering CI through this report update; do not mark M1 complete until corrected typecheck/build and project-library browser tests pass.\n\n### 2026-12-04 — Agent handoff and progress map established
+### 2026-12-04 — Validation correction
+- Fixed the App.tsx newline-escape/typecheck failure found by GitHub Actions on the first M1 implementation commit. The corrected commit is `428e99a7e5997785aa97a345feda42ee8a2baa56`.
+- Re-triggering CI through this report update; do not mark M1 complete until corrected typecheck/build and project-library browser tests pass.
+
+### 2026-12-04 — Agent handoff and progress map established
 - Added this mandatory shared progress/agent report.
 - Established direct-to-`main` commit workflow per owner instruction.
 - M1 Project Management, Persistence, Recovery, and Complete ZIP Backups designated as the next milestone.
