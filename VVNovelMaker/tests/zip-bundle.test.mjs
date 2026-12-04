@@ -83,6 +83,7 @@ test("reader rejects truncated and inconsistent central directories", () => {
   const archive = createStoredZip([{ name: "project.json", data: encoder.encode("{}") }]);
   assert.throws(() => readStoredZip(archive.slice(0, 12)), /not a valid project ZIP/);
   const broken = archive.slice();
+  new DataView(broken.buffer).setUint16(broken.length - 14, 2, true);
   new DataView(broken.buffer).setUint16(broken.length - 12, 2, true);
   assert.throws(() => readStoredZip(broken), /central directory entry count or size is inconsistent|Invalid ZIP directory entry/);
 });

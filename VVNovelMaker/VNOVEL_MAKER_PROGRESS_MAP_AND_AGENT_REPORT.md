@@ -355,3 +355,8 @@ After each commit:
 - Hardened ZIP parsing to require exact EOCD comment length and central-directory bounds, reject ZIP64 sentinels and multi-disk archives, verify local and central flags/method/CRC/sizes/names, reject invalid UTF-8 names, and detect overlapping local file records.
 - Added a Chromium Playwright acceptance script to create and rename a project, import a PNG, export a ZIP, import it into a clean browser profile, verify its binary Blob in IndexedDB, duplicate the project, delete the source, and verify the duplicate retains its media after reload (including last-opened restoration).
 - Updated browser CI to install Chromium and run both suites after typecheck/build. Playwright is installed ephemerally with `--no-save --package-lock=false`; it is not an application runtime dependency. CI is pending; no browser test pass is claimed until Actions confirms it.
+
+
+### 2026-12-04 — Acceptance harness race and malformed-directory test correction
+- Tightened the malformed-directory unit test so the synthetic archive remains a single-disk archive and exercises entry-count validation rather than the multi-disk guard.
+- Added an explicit wait for the asynchronous duplicate operation before locating the duplicate row in Chromium acceptance testing. CI remains the source of truth for pass/fail.

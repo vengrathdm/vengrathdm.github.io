@@ -94,6 +94,7 @@ try {
   }
   assert.ok(sourceRow, "source project should be in the Project Library");
   await sourceRow.getByRole("button", { name: "Duplicate" }).click();
+  await page.getByText("Browser Acceptance Project Copy", { exact: true }).waitFor();
   let duplicateRow;
   for (let index = 0; index < await rows.count(); index++) {
     const row = rows.nth(index);
