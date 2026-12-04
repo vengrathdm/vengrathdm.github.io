@@ -610,3 +610,8 @@ The first Pages smoke run for the character-expression commit exposed an unrelat
 - Refactored the authoring preview to use the shared engine rather than maintaining its own story progression branches. The route evaluator remains available in the Storyboard inspector for direct route diagnostics.
 - Added `test:runtime` and seven unit tests covering initial effects, ordered progression, choice-driven branching, invalid/repeated choice selection, End Game, no-route, invalid conditions, missing scenes, empty destinations, and invalid indices.
 - Validation is pending for commit `7abb4833481231281bc6df4ac15c23889c42f110`.
+
+
+### 2026-12-04 — Runtime test CI integration
+- Added `npm run test:runtime` to `.github/workflows/vnovel-maker.yml` between the existing state-engine tests and Chromium setup. Runtime-engine tests are now part of the required browser-build workflow rather than only being available as a local script.
+- Validation of the runtime suite and updated workflow is pending.

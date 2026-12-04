@@ -179,3 +179,8 @@ Extracted story progression from the React preview into `src/runtime-engine.ts`.
 ## Shared narrative runtime engine implementation (2026-12-04)
 
 Implemented `src/runtime-engine.ts` and integrated it into the editor preview. Story start and Sub-scene entry now apply entry effects through one shared domain API; Choice selection validates the selected option, applies its effects, and records the choice; advancing moves through ordered Sub-scenes or resolves the completed Game Scene's outgoing route. The engine returns explicit End Game, no-route, route-error, and missing-scene/destination outcomes and handles empty Game Scenes without inventing a Sub-scene. Added `tests/runtime-engine.test.mjs` and the `test:runtime` package script. Validation is pending for the current commits.
+
+
+## Runtime test CI integration (2026-12-04)
+
+Added the new `npm run test:runtime` suite to the VNovel Maker GitHub Actions workflow so the shared narrative engine's tests execute on every relevant push and pull request. The first run after engine integration is still in progress; the workflow change will trigger a fresh run that includes the new suite.
