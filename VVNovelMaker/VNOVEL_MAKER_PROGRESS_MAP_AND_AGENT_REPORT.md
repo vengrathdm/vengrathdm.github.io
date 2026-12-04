@@ -392,3 +392,8 @@ After each commit:
 - CI run 47383592215 passed `npm ci`, typecheck, production build, all 8 ZIP unit tests, Chromium installation, and the browser recovery scenario: the previous dialogue text was restored after a later edit and the consumed recovery checkpoint did not prompt again on the next reload.
 - The browser suite then stopped because the import-status text appeared in both the main status area and footer; scoped the assertion to the unique `.save-state` element. Added a wait for the source Project Library row to detach after deletion before opening its duplicate, preventing a race between asynchronous deletion and opening.
 - Cross-profile ZIP import, Blob persistence, duplicate/delete media isolation, and last-opened reload are still pending in the next CI run.
+
+
+### 2026-12-04 — Browser dialog-handler isolation
+- CI run 47383937325 passed dependency install, typecheck, production build, all 8 ZIP unit tests, Chromium installation, recovery restoration (including checkpoint clearing/no repeated prompt), ZIP import into a separate browser profile, binary media persistence in IndexedDB, and duplicate project creation.
+- The test then failed because a persistent dialog listener used to detect an unexpected repeated recovery prompt also dismissed the later project-delete confirmation, racing the dedicated accept handler. The listener is now explicitly removed after the recovery assertion and before deletion testing. The next run will verify source deletion, duplicate media survival, and last-opened restoration.

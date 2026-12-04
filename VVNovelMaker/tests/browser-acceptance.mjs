@@ -56,9 +56,12 @@ try {
   await page.waitForFunction(() => document.querySelector("textarea")?.value === "Recovery checkpoint content");
   assert.equal(await page.locator("textarea").first().inputValue(), "Recovery checkpoint content", "accepting recovery should restore the previous saved dialogue");
   const unexpectedDialogs = [];
-  page.on("dialog", async dialog => { unexpectedDialogs.push(dialog.type()); await dialog.dismiss(); });
+  const recoveryPromptGuard = async dialog => { unexpectedDialogs.push(dialog.type()); await dialog.dismiss(); };
+  page.on("dialog", recoveryPromptGuard);
   await page.reload();
   await page.locator(".save-state").getByText("Last opened project restored").waitFor();
+  await page.waitForTimeout(250);
+  page.off("dialog", recoveryPromptGuard);
   assert.deepEqual(unexpectedDialogs, [], "accepted recovery should clear the checkpoint instead of prompting repeatedly");
 
   await page.getByRole("button", { name: "Assets" }).click();
