@@ -686,6 +686,7 @@ export default function App() {
           <button className="top-button" onClick={save}><Save size={15}/> Save JSON</button>
           <button className="top-button" onClick={() => void exportProjectZip()}><Save size={15}/> Export ZIP</button>
           <button className="top-button" onClick={() => { if (!project.projectId) { setNotice("Save the project locally before launching the player"); return; } window.open(`${window.location.pathname}?player=${encodeURIComponent(project.projectId)}`, "_blank", "noopener"); }} aria-label="Launch standalone player"><CirclePlay size={15}/> Player</button>
+          <button className="top-button" onClick={() => window.open(`${window.location.pathname}?player=import`, "_blank", "noopener")} aria-label="Open portable bundle player"><FolderOpen size={15}/> Bundle Player</button>
           <button className="play-button" onClick={startPreview}><CirclePlay size={16}/> Preview</button>
         </div>
       </header>

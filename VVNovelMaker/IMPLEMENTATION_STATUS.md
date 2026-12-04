@@ -281,3 +281,8 @@ The loader assigns a deterministic project identity to legacy bundles that preda
 ## Portable player bundle validation status
 
 The new bundle parser and hosted portable-player acceptance coverage are wired into the VNovel Maker CI workflow. The import screen remains available after a malformed bundle is rejected, allowing the user to select a corrected archive without reloading the player route. Validation of the implementation revision is pending.
+
+
+## Portable bundle entry point
+
+The editor top bar now includes a Bundle Player action that opens the portable ZIP loader in a separate tab. Authors can export the existing complete project ZIP and open that archive in the player without importing it into the editor first. The route and direct file selection remain available for recipients who open the hosted player independently.

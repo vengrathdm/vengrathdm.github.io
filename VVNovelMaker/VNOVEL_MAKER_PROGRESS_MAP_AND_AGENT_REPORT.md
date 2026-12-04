@@ -744,3 +744,9 @@ The first Pages smoke run for the character-expression commit exposed an unrelat
 - Added the dedicated `test:playable` unit suite to the required VNovel Maker CI workflow.
 - Kept the portable bundle picker available after validation errors so users can retry with a corrected archive without navigating away or reloading.
 - Full typecheck, unit, production-build, and browser validation pending.
+
+
+### 2026-12-04 — Bundle player discoverability
+- Added a dedicated Bundle Player action beside the existing local-project Player launch. It opens the hosted portable bundle loader in a new tab, where the exported `.vnovel.zip` can be selected directly.
+- Corrected the parser test harness to rewrite extensionless TypeScript imports to the generated `.mjs` module filenames before running its compiled modules under Node's ESM loader.
+- Validation pending.
