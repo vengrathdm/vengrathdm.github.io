@@ -27,8 +27,10 @@ function mountNavbar(container,accent){
 function initializeHero(content,accent){
   const hero=document.querySelector("#campaign-hero");
   const copy=hero.querySelector(".subpage-hero__copy");
-  const kicker=copy.querySelector(".campaign-startup-kicker");kicker.className="doip-hero-kicker";kicker.textContent=content.campaign.kicker;
-  const lead=copy.querySelector(".campaign-startup-lead");lead.className="doip-hero-lead";lead.textContent=content.campaign.lead;
+  const kicker=copy.querySelector(".doip-hero-kicker");
+  if(kicker) kicker.textContent=content.campaign.kicker;
+  const lead=copy.querySelector(".doip-hero-lead");
+  if(lead) lead.textContent=content.campaign.lead;
   const heading=copy.querySelector("h1");heading.replaceChildren(document.createTextNode("Dragon of"),document.createElement("br"),Object.assign(document.createElement("span"),{className:"doip-hero-title-accent",textContent:"Icespire Peak"}));
   const mount=document.createElement("div");mount.className="doip-navbar-mount";hero.prepend(mount);
   const mist=document.createElement("div");mist.className="doip-hero-mist-line";mist.setAttribute("aria-hidden","true");hero.append(mist);

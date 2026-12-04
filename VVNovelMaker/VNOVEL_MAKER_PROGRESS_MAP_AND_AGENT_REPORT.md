@@ -525,3 +525,12 @@ Every future commit must update this report and `IMPLEMENTATION_STATUS.md` toget
 - Diagnosed competing Pages deployments: `pages.yml` and `vnovel-maker-pages.yml` shared the same `github-pages` concurrency group with cancellation enabled. Consolidated deployment ownership into `pages.yml`; it now builds VNovel Maker and includes only its production `dist` output at `/VVNovelMaker/`. The competing dedicated deployment workflow is removed; `vnovel-maker.yml` remains the dedicated VNovel Maker CI workflow.
 - Updated the Pages assembly script to exclude the source tree and node_modules from the published artifact, copy the built application only after legacy cursor injection, and fail clearly if the VNovel Maker production build is missing.
 - This pipeline correction is pending fresh GitHub Actions validation. Do not mark the deployment fixed until the Pages smoke check and deployment both pass.
+
+
+### 2026-12-04 — Follow-up Pages smoke-test defects
+- Reviewed the full Chromium smoke failure log for commit `75d00a93c17cdb07134ed01a0f9f0a6be7aa7eb0`.
+- Classified `net::ERR_ABORTED` image/script requests as expected navigation cancellations; smoke testing now ignores only that exact cancellation code while retaining failures for HTTP 4xx/5xx and other request failures.
+- Fixed Rime of the Frostmaiden's nonexistent `/res/graphics/hero-image.jpg` reference by reusing the existing `/core/graphics/voronoi/rime-of-the-frostmaiden.webp` asset.
+- Added the missing Descent into Avernus `theme.heroImage` reference to the existing `/core/graphics/voronoi/descent-into-avernus.webp` asset, removing the generated `/undefined` request.
+- Fixed Dragon of Icespire Peak hero initialization to target its actual `.doip-hero-kicker` and `.doip-hero-lead` elements instead of nonexistent campaign-startup class names.
+- Validation is pending the Pages build and Chromium smoke test on this commit.

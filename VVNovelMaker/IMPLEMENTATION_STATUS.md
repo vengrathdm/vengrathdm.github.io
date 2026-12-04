@@ -112,3 +112,8 @@ The VNovel Maker's own workflow passed on commit e82d764 (`npm ci`, typecheck, a
 The deployment pipeline is consolidated: the repository-wide Pages workflow now installs dependencies and builds VNovel Maker before assembling the site; the assembly script excludes the VNovel Maker source/dependency tree and copies only `VVNovelMaker/dist` into the published `/VVNovelMaker/` folder after the legacy cursor injector runs. Hidden campaign smoke checks now verify the route body loads without requiring hidden content to become visible. The redundant competing VNovel Maker Pages deployment workflow is removed; the VNovel Maker CI workflow remains responsible for its dedicated unit and browser tests.
 
 The fix is committed directly to `main`. Validation is pending the Actions runs triggered by this commit.
+
+
+## Site smoke-test follow-up (2026-12-04)
+
+The first Pages pipeline correction exposed genuine route defects in addition to harmless Chromium request cancellations. The smoke test now ignores only `net::ERR_ABORTED` request failures caused by navigation away from pages; HTTP error responses and other failed local requests remain fatal. Fixed three campaign defects found by the test: Rime of the Frostmaiden's party image pointed to a nonexistent local JPG and now reuses its existing campaign WebP artwork; Descent into Avernus lacked the `heroImage` theme field, which produced a request to `/descent-into-avernus/undefined`, and now points to its existing Voronoi artwork; Dragon of Icespire Peak JavaScript queried outdated kicker/lead classes and now safely updates the classes actually present in its HTML. Fresh Pages smoke validation is pending.

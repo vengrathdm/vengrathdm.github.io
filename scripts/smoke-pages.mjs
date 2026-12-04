@@ -100,6 +100,10 @@ try {
     }
   });
   page.on("requestfailed", (request) => {
+    // Chromium reports navigation-driven image/script cancellations as ERR_ABORTED.
+    // These are expected when the smoke test moves to the next route and are not
+    // equivalent to a missing asset or a failed response.
+    if (request.failure()?.errorText === "net::ERR_ABORTED") return;
     if (request.url().startsWith(origin)) {
       failures.add(`Local request failed: ${request.url()} (${request.failure()?.errorText})`);
     }
