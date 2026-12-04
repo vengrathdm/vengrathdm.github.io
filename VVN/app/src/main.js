@@ -84,12 +84,12 @@ function addExample(){
  state.title='The Last Train';state.selectedNode='start';changed();toast('Example story loaded');
 }
 function save(){
- const payload={format:'vvn-project',version:1,title:state.title,nodes:state.nodes,scenes:state.scenes,characters:state.characters,assets:state.assets.map(({id,name,kind,type,size})=>({id,name,kind,type,size}))};
+ const payload={format:'vvn-project',version:1,title:state.title,nodes:state.nodes,scenes:state.scenes,characters:state.characters,assets:state.assets.map(a=>({...a,data:fileData.get(a.id)||null}))};
  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
  a.href=url;a.download=(state.title.toLowerCase().replace(/[^a-z0-9]+/g,'-')||'visual-novel')+'.vvn.json';a.click();URL.revokeObjectURL(url);
  state.dirty=false;$('#save-status').textContent='Saved (downloaded)';toast('Project file downloaded');
 }
-function validate(){
+async function openProject(file){try{const p=JSON.parse(await file.text());if(p.format!=='vvn-project'||!Array.isArray(p.nodes))throw new Error('This is not a VVN project file.');Object.assign(state,{title:p.title||'Untitled project',nodes:p.nodes||[],scenes:p.scenes||[],characters:p.characters||[],assets:(p.assets||[]).map(({data,...a})=>a),selectedNode:null,selectedScene:null,dirty:false});fileData.clear();(p.assets||[]).forEach(a=>{if(a.data)fileData.set(a.id,a.data);});state.selectedNode=state.nodes[0]?.id||null;state.selectedScene=state.scenes[0]?.id||null;$('#save-status').textContent='Project opened';render();toast('Project opened successfully');}catch(err){toast('Could not open project: '+err.message);}}\nfunction validate(){
  const errors=[];
  if(!state.nodes.length)errors.push('Add at least one story node.');
  if(state.nodes.length&&!state.nodes.some(n=>n.type==='end'))errors.push('Add an ending node.');
@@ -114,7 +114,7 @@ document.querySelectorAll('.nav-item').forEach(b=>b.onclick=()=>{document.queryS
 $('#add-node').onclick=()=>addNode();$('#add-scene').onclick=()=>{const s={id:uid(),name:'New scene',background:'',music:''};state.scenes.push(s);state.selectedScene=s.id;changed();};
 $('#add-character').onclick=()=>{state.characters.push({id:uid(),name:'New character',image:''});changed();};
 $('#new-project').onclick=()=>{if(state.dirty&&!confirm('Discard unsaved changes and start a new project?'))return;Object.assign(state,{title:'Untitled project',nodes:[],scenes:[],characters:[],assets:[],selectedNode:null,selectedScene:null,dirty:false});fileData.clear();$('#save-status').textContent='Not saved';render();};
-$('#save-project').onclick=save;$('#load-example').onclick=addExample;$('#start-preview').onclick=startPreview;$('#restart-preview').onclick=startPreview;$('#validate-project').onclick=validate;
+$('#save-project').onclick=save;$('#load-example').onclick=addExample;$('#open-project').onclick=()=>$('#project-import').click();$('#project-import').onchange=e=>{const f=e.target.files[0];if(f)openProject(f);e.target.value='';};$('#start-preview').onclick=startPreview;$('#restart-preview').onclick=startPreview;$('#validate-project').onclick=validate;
 $('#asset-import').onchange=async e=>{for(const f of e.target.files){const id=uid(),kind=f.type.startsWith('image/')?'image':f.type.startsWith('audio/')?'audio':null;if(!kind)continue;const data=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(f);});fileData.set(id,data);state.assets.push({id,name:f.name,kind,type:f.type,size:f.size});}changed();e.target.value='';};
 window.addEventListener('beforeunload',e=>{if(state.dirty){e.preventDefault();e.returnValue='';}});
 render();
