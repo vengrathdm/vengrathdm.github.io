@@ -92,14 +92,15 @@ function validateProjectShape(value: unknown): string | undefined {
   if (!requiredString(value.name)) return "Project name must be a non-empty string";
   for (const key of ["projectId", "createdAt", "updatedAt"]) if (!optionalString(value[key])) return `Project ${key} must be a string when present`;
   for (const key of ["scenes", "characters", "variables", "assets", "connections"]) if (!Array.isArray(value[key])) return `Project ${key} must be an array`;
-  for (let i = 0; i < value.scenes.length; i++) {
-    const scene = value.scenes[i], path = `scenes[${i}]`;
+  const scenes = scenes as unknown[], characters = characters as unknown[], variables = variables as unknown[], assets = assets as unknown[], connections = connections as unknown[];
+  for (let i = 0; i < scenes.length; i++) {
+    const scene = scenes[i], path = `scenes[${i}]`;
     if (!record(scene)) return `${path} must be an object`;
     if (!requiredString(scene.id) || !requiredString(scene.name) || !Array.isArray(scene.subscenes)) return `${path} has invalid identity or Sub-scenes`;
     for (let j = 0; j < scene.subscenes.length; j++) { const issue = validateSubscene(scene.subscenes[j], `${path}.subscenes[${j}]`); if (issue) return issue; }
   }
-  for (let i = 0; i < value.characters.length; i++) {
-    const character = value.characters[i], path = `characters[${i}]`;
+  for (let i = 0; i < characters.length; i++) {
+    const character = characters[i], path = `characters[${i}]`;
     if (!record(character) || !requiredString(character.id) || !requiredString(character.name) || !finiteNumber(character.disposition) || typeof character.notes !== "string") return `${path} has invalid identity, disposition, or notes`;
     for (const key of ["description", "portraitAssetId", "defaultExpression"]) if (!optionalString(character[key])) return `${path}.${key} must be a string when present`;
     if (character.spriteAssetIds !== undefined && !stringArray(character.spriteAssetIds)) return `${path}.spriteAssetIds must be an array of strings`;
@@ -111,20 +112,20 @@ function validateProjectShape(value: unknown): string | undefined {
       }
     }
   }
-  for (let i = 0; i < value.variables.length; i++) {
-    const variable = value.variables[i], path = `variables[${i}]`;
+  for (let i = 0; i < variables.length; i++) {
+    const variable = variables[i], path = `variables[${i}]`;
     if (!record(variable) || !requiredString(variable.id) || !requiredString(variable.name)) return `${path} has invalid identity`;
     const valid = variable.type === "number" ? finiteNumber(variable.initialValue)
       : variable.type === "boolean" ? typeof variable.initialValue === "boolean"
       : (variable.type === "text" || variable.type === "enum") ? typeof variable.initialValue === "string" : false;
     if (!valid) return `${path} has an invalid type or initialValue`;
   }
-  for (let i = 0; i < value.assets.length; i++) {
-    const asset = value.assets[i], path = `assets[${i}]`;
+  for (let i = 0; i < assets.length; i++) {
+    const asset = assets[i], path = `assets[${i}]`;
     if (!record(asset) || !requiredString(asset.id) || typeof asset.name !== "string" || typeof asset.path !== "string" || typeof asset.extension !== "string" || !["background", "sprite", "audio", "cg", "ui", "other"].includes(String(asset.category))) return `${path} is invalid`;
   }
-  for (let i = 0; i < value.connections.length; i++) {
-    const connection = value.connections[i], path = `connections[${i}]`;
+  for (let i = 0; i < connections.length; i++) {
+    const connection = connections[i], path = `connections[${i}]`;
     if (!record(connection) || !requiredString(connection.id) || !requiredString(connection.fromSceneId) || !(requiredString(connection.toSceneId) || connection.toSceneId === "END") || typeof connection.condition !== "string" || !finiteNumber(connection.priority)) return `${path} is invalid`;
     if (connection.fallback !== undefined && typeof connection.fallback !== "boolean") return `${path}.fallback must be a Boolean`;
     if (connection.enabled !== undefined && typeof connection.enabled !== "boolean") return `${path}.enabled must be a Boolean`;

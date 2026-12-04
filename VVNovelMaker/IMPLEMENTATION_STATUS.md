@@ -195,3 +195,8 @@ The shared runtime engine integration and its dedicated test suite passed the co
 ## Structural project validation (2026-12-04)
 
 Replaced the previous shallow root-only project check with a structural validator for the full schemaVersion 1 document: Game Scenes and Sub-scenes, dialogue/choice fields, state effects, character profiles/expressions, typed variable defaults, assets, staging, presentation references, and routing metadata. Optional fields introduced by later implementation slices remain optional so existing schemaVersion 1 projects continue to import. JSON and ZIP import now surface the first actionable field path when validation fails. This validates document shape and field types; referential-integrity diagnostics and formal schema migration remain separate work. The shared runtime engine passed VNovel Maker workflow `47422877840` and Pages deployment `47422877024` on commit `60512038a6d8215643db29d817f2d0bc4f066290`.
+
+
+## Project validator type-safety correction (2026-12-04)
+
+The first CI run for structural validation exposed TypeScript narrowing gaps: validated array properties remained typed as `unknown`, and import callers continued spreading the original `unknown` JSON value instead of the validated project. The validator now stores narrowed array references after checking them, and JSON/ZIP import use `validation.project` after the discriminated result succeeds. The failed run stopped at typecheck; no tests or deployment were reported as passing for that revision. Revalidation is pending.

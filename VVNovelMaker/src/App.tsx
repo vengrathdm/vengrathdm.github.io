@@ -516,6 +516,7 @@ export default function App() {
         const parsed: unknown = JSON.parse(new TextDecoder().decode(projectBytes));
         const validation = validateProject(parsed);
         if (!validation.ok) throw new Error(`Unsupported project schema in ZIP: ${validation.error}`);
+        const projectData = validation.project;
         const manifest = JSON.parse(new TextDecoder().decode(manifestBytes)) as {
           format?: string; formatVersion?: number;
           assets?: Array<{ id: string; name: string; filename: string; mimeType?: string; size?: number }>;
@@ -523,8 +524,8 @@ export default function App() {
         if (manifest.format !== "vnovel-maker-project" || manifest.formatVersion !== 1 || !Array.isArray(manifest.assets)) {
           throw new Error("Unsupported VNovel ZIP bundle format");
         }
-        const projectAssetIds = new Set(parsed.assets.map(asset => asset.id));
-        if (parsed.assets.length !== projectAssetIds.size) throw new Error("Project contains duplicate asset IDs");
+        const projectAssetIds = new Set(projectData.assets.map(asset => asset.id));
+        if (projectData.assets.length !== projectAssetIds.size) throw new Error("Project contains duplicate asset IDs");
         if (manifest.assets.length !== projectAssetIds.size) throw new Error("ZIP manifest asset count does not match the project");
         const idMap = new Map<string, string>();
         const importedAssets: Array<{ id: string; name: string; blob: Blob }> = [];
@@ -542,11 +543,11 @@ export default function App() {
         }
         const remap = (id?: string) => id ? (idMap.get(id) || id) : undefined;
         imported = {
-          ...parsed,
+          ...projectData,
           projectId: makeId(),
           createdAt: new Date().toISOString(),
           updatedAt: new Date().toISOString(),
-          assets: parsed.assets.map(asset => {
+          assets: projectData.assets.map(asset => {
             const id = remap(asset.id) || makeId();
             return { ...asset, id, path: `asset://${id}` };
           }),
@@ -578,7 +579,7 @@ export default function App() {
         const validation = validateProject(parsed);
         if (!validation.ok) throw new Error(`Unsupported project schema: ${validation.error}`);
         imported = {
-          ...parsed,
+          ...validation.project,
           projectId: makeId(),
           createdAt: new Date().toISOString(),
           updatedAt: new Date().toISOString()

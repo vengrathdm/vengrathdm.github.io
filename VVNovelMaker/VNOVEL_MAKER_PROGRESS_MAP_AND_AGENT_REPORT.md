@@ -628,3 +628,9 @@ The first Pages smoke run for the character-expression commit exposed an unrelat
 - Kept later-added metadata and presentation properties optional for backward compatibility with earlier schemaVersion 1 projects. JSON and ZIP imports now report the failing field path instead of only a generic schema error.
 - Added `test:project` with legacy compatibility, current optional-field, malformed nested record, typed-default, effect-value, stage, route, and asset cases; integrated it into GitHub Actions.
 - Baseline evidence: shared runtime engine passed workflow `47422877840` and Pages deployment `47422877024` on commit `60512038a6d8215643db29d817f2d0bc4f066290`. Structural validation CI is pending.
+
+
+### 2026-12-04 — Project validator type-safety correction
+- Fixed TypeScript's `unknown` narrowing in the structural validator by retaining the five checked root arrays as typed `unknown[]` references before traversing them.
+- JSON and ZIP import now use the validated `VNovelProject` returned by `validateProject` rather than spreading/accessing the original `unknown` parse result.
+- The first validation attempt for this feature failed at `npm run typecheck` with these exact narrowing issues; build, tests, and browser acceptance were skipped. No success is claimed for that run. Revalidation is pending.
