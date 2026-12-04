@@ -459,3 +459,13 @@ M1 is **functionally sufficient to proceed**, not formally complete. Existing Ch
 4. Implement Asset Management features needed by these workflows (category assignment, search, preview, tags, usage tracking, missing-reference validation).
 
 Every future commit must update this report and `IMPLEMENTATION_STATUS.md` together, and must be pushed directly to `main` without a pull request.
+
+
+### 2026-12-04 — Layered Visual Presentation preview
+- Extended the backward-compatible Sub-scene schema with optional `overlayAssetIds`, allowing multiple reusable visual layers to be attached to a Dialogue Sub-scene without changing existing project schema version 1 records.
+- Replaced the first-character-only preview media loader with a project-scoped loader for the background, every staged character sprite, CG illustration, and selected overlay images. Object URLs are revoked when the preview selection changes or the component unmounts.
+- The Scene Builder now displays multiple staged sprites at left/center/right positions, a CG illustration layer, and selected overlay layers above character art and below the dialogue window. Character default sprites and default expressions are used when a stage does not override them; legacy `characterAssetId` records continue to preview as a centered character.
+- Added visual preview transition animations for Fade, Dissolve, and Slide. Cut remains immediate. These are authoring-preview effects only; they are not yet a shared runtime transition engine.
+- Added a multi-select Overlay Images control. Transparent PNG/WebP assets are recommended for foreground effects; the current overlay system displays static images and does not yet animate particles or persist effect channels across Sub-scenes.
+- Updated project duplication and ZIP-import asset-ID remapping to preserve overlay references.
+- Validation for this slice is pending the current GitHub Actions run. No claim is made yet that audio playback, runtime transitions, persistent effects, or the independent game player are complete.

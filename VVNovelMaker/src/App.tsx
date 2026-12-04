@@ -35,7 +35,9 @@ export default function App() {
   const [storageUsage, setStorageUsage] = useState<{ usage?: number; quota?: number }>({});
   const [selectedConnectionId, setSelectedConnectionId] = useState("");
   const [previewBackgroundUrl, setPreviewBackgroundUrl] = useState("");
-  const [previewSpriteUrl, setPreviewSpriteUrl] = useState("");
+  const [previewCgUrl, setPreviewCgUrl] = useState("");
+  const [previewStageSprites, setPreviewStageSprites] = useState<Array<{ characterId: string; characterName: string; url: string; position: "left" | "center" | "right"; expression: string }>>([]);
+  const [previewOverlayUrls, setPreviewOverlayUrls] = useState<Array<{ id: string; url: string }>>([]);
   const projectRef = useRef(project);
   const saveTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const storageReadyRef = useRef(false);
@@ -108,41 +110,73 @@ export default function App() {
   const activeScene = project.scenes.find(s => s.id === activeSceneId) ?? project.scenes[0];
   const activeSubscene = activeScene?.subscenes.find(s => s.id === activeSubsceneId) ?? activeScene?.subscenes[0];
   const selectedConnection = project.connections.find(connection => connection.id === selectedConnectionId);
-  const stagedPreview = activeSubscene?.characterStages?.[0];
-  const previewCharacter = project.characters.find(character => character.id === stagedPreview?.characterId);
-
   useEffect(() => {
     let disposed = false;
-    let backgroundUrl = "";
-    let spriteUrl = "";
+    const objectUrls: string[] = [];
     setPreviewBackgroundUrl("");
-    setPreviewSpriteUrl("");
-    const loadPreview = async () => {
-      const backgroundId = activeSubscene?.backgroundAssetId;
-      const spriteId = stagedPreview?.spriteAssetId ?? activeSubscene?.characterAssetId
-        ?? previewCharacter?.spriteAssetIds?.[0];
-      if (backgroundId) {
-        const blob = await getAssetBlob(backgroundId, project.projectId);
-        if (blob && !disposed) {
-          backgroundUrl = URL.createObjectURL(blob);
-          setPreviewBackgroundUrl(backgroundUrl);
-        }
-      }
-      if (spriteId) {
-        const blob = await getAssetBlob(spriteId, project.projectId);
-        if (blob && !disposed) {
-          spriteUrl = URL.createObjectURL(blob);
-          setPreviewSpriteUrl(spriteUrl);
-        }
-      }
+    setPreviewCgUrl("");
+    setPreviewStageSprites([]);
+    setPreviewOverlayUrls([]);
+
+    const loadImage = async (assetId?: string) => {
+      if (!assetId) return "";
+      const blob = await getAssetBlob(assetId, project.projectId);
+      if (!blob || disposed) return "";
+      const url = URL.createObjectURL(blob);
+      objectUrls.push(url);
+      return url;
     };
-    void loadPreview().catch(() => undefined);
+
+    const loadPreview = async () => {
+      const backgroundUrl = await loadImage(activeSubscene?.backgroundAssetId);
+      const cgUrl = await loadImage(activeSubscene?.cgAssetId);
+      const stageRecords = activeSubscene?.characterStages ?? [];
+      const resolvedStages = stageRecords.map((stage, index) => {
+        const character = project.characters.find(item => item.id === stage.characterId);
+        const defaultPosition = stageRecords.length === 1 ? "center" : index === 0 ? "left" : index === 1 ? "right" : "center";
+        return {
+          characterId: stage.characterId,
+          characterName: character?.name ?? "Character",
+          spriteAssetId: stage.spriteAssetId ?? character?.spriteAssetIds?.[0],
+          position: stage.position ?? defaultPosition,
+          expression: stage.expression ?? character?.defaultExpression ?? "neutral"
+        };
+      });
+      if (!resolvedStages.length && activeSubscene?.characterAssetId) {
+        resolvedStages.push({
+          characterId: "legacy-stage",
+          characterName: "Staged character",
+          spriteAssetId: activeSubscene.characterAssetId,
+          position: "center" as const,
+          expression: "neutral"
+        });
+      }
+      const stageSprites = await Promise.all(resolvedStages.map(async stage => ({
+        characterId: stage.characterId,
+        characterName: stage.characterName,
+        url: await loadImage(stage.spriteAssetId),
+        position: stage.position as "left" | "center" | "right",
+        expression: stage.expression
+      })));
+      const overlays = await Promise.all((activeSubscene?.overlayAssetIds ?? []).map(async id => ({
+        id,
+        url: await loadImage(id)
+      })));
+      if (disposed) return;
+      setPreviewBackgroundUrl(backgroundUrl);
+      setPreviewCgUrl(cgUrl);
+      setPreviewStageSprites(stageSprites.filter(stage => stage.url));
+      setPreviewOverlayUrls(overlays.filter(overlay => overlay.url));
+    };
+
+    void loadPreview().catch(error => {
+      if (!disposed) setNotice(`Preview media could not be loaded: ${error instanceof Error ? error.message : "missing asset"}`);
+    });
     return () => {
       disposed = true;
-      if (backgroundUrl) URL.revokeObjectURL(backgroundUrl);
-      if (spriteUrl) URL.revokeObjectURL(spriteUrl);
+      objectUrls.forEach(url => URL.revokeObjectURL(url));
     };
-  }, [activeSubscene?.backgroundAssetId, activeSubscene?.characterAssetId, stagedPreview?.spriteAssetId, previewCharacter?.spriteAssetIds, project.projectId]);
+  }, [activeSubscene, project.characters, project.projectId]);
 
   function updateProject(mutator: (p: VNovelProject) => VNovelProject) {
     setProject(p => mutator(p));
@@ -247,6 +281,7 @@ export default function App() {
           backgroundAssetId: remapAsset(subscene.backgroundAssetId),
           characterAssetId: remapAsset(subscene.characterAssetId),
           cgAssetId: remapAsset(subscene.cgAssetId),
+          overlayAssetIds: subscene.overlayAssetIds?.map(id => remapAsset(id) ?? id),
           voiceoverAssetId: remapAsset(subscene.voiceoverAssetId),
           musicAssetId: remapAsset(subscene.musicAssetId),
           ambienceAssetId: remapAsset(subscene.ambienceAssetId),
@@ -379,6 +414,7 @@ export default function App() {
               backgroundAssetId: remap(sub.backgroundAssetId),
               characterAssetId: remap(sub.characterAssetId),
               cgAssetId: remap(sub.cgAssetId),
+              overlayAssetIds: sub.overlayAssetIds?.map(id => remap(id) ?? id),
               voiceoverAssetId: remap(sub.voiceoverAssetId),
               musicAssetId: remap(sub.musicAssetId),
               ambienceAssetId: remap(sub.ambienceAssetId),
@@ -536,6 +572,8 @@ export default function App() {
                       <label className="field"><span>CG / event illustration</span><select value={activeSubscene.cgAssetId ?? ""} onChange={e => updateSubscene(s => ({ ...s, cgAssetId: e.target.value || undefined }))}><option value="">None selected</option>{project.assets.filter(a => ["png","jpg","jpeg","webp","gif","avif"].includes(a.extension)).map(a => <option key={a.id} value={a.id}>{a.name}</option>)}</select></label>
                       <label className="field"><span>Scene transition</span><select value={activeSubscene.transition ?? "cut"} onChange={e => updateSubscene(s => ({ ...s, transition: e.target.value as NonNullable<Subscene["transition"]> }))}><option value="cut">Cut</option><option value="fade">Fade</option><option value="dissolve">Dissolve</option><option value="slide">Slide</option></select></label>
                     </div>
+                    <label className="field"><span>Overlay images (Ctrl/Shift-select)</span><select multiple size={3} value={activeSubscene.overlayAssetIds ?? []} onChange={e => updateSubscene(s => ({ ...s, overlayAssetIds: Array.from(e.target.selectedOptions).map(option => option.value) }))}>{project.assets.filter(a => ["png","jpg","jpeg","webp","gif","avif"].includes(a.extension)).map(asset => <option key={asset.id} value={asset.id}>{asset.name}</option>)}</select></label>
+                    <p className="field-hint">Overlays are layered above character sprites in the live preview. Transparent PNG/WebP files work best for effects and foreground elements.</p>
                   </> : <>
                     <label className="field"><span>Prompt / optional narration</span><textarea rows={3} value={activeSubscene.text} onChange={e => updateSubscene(s => ({ ...s, text: e.target.value }))}/></label>
                     <div className="subsection-title">Choice options</div>
@@ -551,9 +589,13 @@ export default function App() {
 
             <section className="panel preview-panel">
               <div className="panel-header"><div><h2>Player Preview</h2><p>Approximate runtime presentation</p></div><button className="icon-button" onClick={() => { setPlaying(true); setPlayIndex(0); }}><CirclePlay size={16}/></button></div>
-              <div className="vn-preview" style={previewBackgroundUrl ? { backgroundImage: `linear-gradient(180deg, #10131b55, #10131bdd), url("${previewBackgroundUrl}")`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}>
+              <div className={`vn-preview transition-${activeSubscene?.transition ?? "cut"}`} style={previewBackgroundUrl ? { backgroundImage: `linear-gradient(180deg, #10131b55, #10131bdd), url("${previewBackgroundUrl}")`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}>
                 <div className="preview-scene-label">VISUAL NOVEL PREVIEW</div>
-                <div className="preview-character">{previewSpriteUrl ? <img className="preview-sprite-image" src={previewSpriteUrl} alt={previewCharacter?.name ?? "Staged character"}/> : <div className="character-silhouette">✦</div>}</div>
+                <div className="preview-character-stage">
+                  {previewStageSprites.length ? previewStageSprites.map((stage, index) => <img key={stage.characterId + index} className={`preview-sprite-image position-${stage.position}`} src={stage.url} alt={stage.characterName} title={`${stage.characterName} · ${stage.expression}`}/>) : <div className="character-silhouette">✦</div>}
+                </div>
+                {previewCgUrl && <img className="preview-cg-image" src={previewCgUrl} alt="CG / event illustration"/>}
+                {previewOverlayUrls.map((overlay, index) => <img key={overlay.id} className="preview-overlay-image" style={{ zIndex: 4 + index }} src={overlay.url} alt="Scene overlay"/> )}
                 <div className="dialogue-window"><div className="speaker-name">{activeSubscene?.speaker || "Narrator"}</div><p>{activeSubscene?.text || "Dialogue preview will appear here."}</p><div className="advance-mark">▼</div></div>
               </div>
               <div className="preview-caption"><span className="preview-live-dot"/> Live editor preview</div>

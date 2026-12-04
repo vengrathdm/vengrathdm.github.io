@@ -17,8 +17,9 @@ The owner's active priorities, in order, are: **(1) Visual Presentation, (2) Sto
 - Project-owned imported media Blobs; deleting a project removes owned media, and duplication copies retrievable media into new IDs.
 - JSON text-only import/export for compatibility.
 - Complete `.vnovel.zip` export/import: project JSON, manifest, and every referenced media Blob. Import creates fresh project/asset IDs and remaps supported asset references.
-- Dialogue authoring now supports per-Sub-scene character staging records, sprite references, expressions, positions, CG, voiceover, music, ambience, SFX, and transition selections.
-- The Scene Builder preview loads selected background and staged character sprite Blobs from project-owned IndexedDB storage.
+- Dialogue authoring now supports per-Sub-scene character staging records, sprite references, expressions, positions, CG, voiceover, music, ambience, SFX, transition selections, and multiple overlay image references.
+- The Scene Builder preview loads the background, all staged character sprites, CG illustration, and selected overlay image Blobs from project-owned IndexedDB storage. Sprites are composed at left/center/right positions; CG and overlay images render in ordered visual layers.
+- The authoring preview applies CSS Fade, Dissolve, and Slide entrance effects when those transitions are selected. These are preview-only effects, not yet the independent player's runtime transition system.
 - Character profiles now support descriptions, notes, portrait assets, reusable sprite asset lists, default expressions, and persistent disposition values.
 - Storyboard connections can be created by dragging between graph nodes, selected, edited, prioritized, marked as fallback/disabled, redirected, or deleted; explicit End Game routes can be added.
 - Duplicate and ZIP import asset remapping now includes character portraits/sprites and all new Sub-scene presentation references, including staged sprites.
@@ -37,8 +38,9 @@ The owner's active priorities, in order, are: **(1) Visual Presentation, (2) Sto
 ## Current limitations and remaining product work
 
 - Storyboard conditions, priorities, and fallback metadata are editable and persisted, but the narrative engine does not yet evaluate routes at Game Scene completion.
-- Character staging and presentation references are editable; the preview currently renders the selected background and first staged sprite only. It is not yet a full runtime renderer.
-- Music, ambience, SFX, voiceover, CG, and transition selections are stored in the project model; audio playback, transition effects, and CG presentation are not implemented yet.
+- Character staging, background, CG, overlay image references, and transition metadata are editable; the authoring preview renders multiple staged sprites, CG, and static overlays. It is not yet a full runtime renderer.
+- CSS Fade, Dissolve, and Slide entrance effects are implemented in the authoring preview only. Runtime transition state, animated particles, persistent overlay/effect channels, and full CG composition in the standalone player remain unimplemented.
+- Music, ambience, SFX, and voiceover references are stored in the project model; audio playback/mixing and one-shot/replay semantics are not implemented yet.
 - The Character Manager has profile metadata and reusable sprite references, but does not yet provide a full sprite/expression library workflow or disposition state-effect authoring.
 - Complete the Asset Management catalog, shared narrative/condition engine, full scene and choice authoring, runtime audio/visual effects, independent player and UIScenes, game save/load, debugger/validation, readable XML export, portable Windows packaging, onboarding, accessibility, and release hardening.
 
@@ -54,3 +56,10 @@ The owner's active priorities, in order, are: **(1) Visual Presentation, (2) Sto
 ## Next implementation step
 
 Continue the owner's priority sequence: deepen Visual Presentation, complete Storyboard condition/routing semantics, then expand the Characters Manager and its reusable sprite/expression workflows. Build Asset Management capabilities as required by those workflows. Keep M1 migration, quota/write-failure, storage-eviction, and cross-browser checks explicitly deferred for release hardening.
+
+
+## Latest implementation slice — Layered visual preview (2026-12-04)
+
+The Scene Builder now previews all staged character sprites instead of only the first one, using their left/center/right stage positions and character default sprite/expression fallbacks. It also renders an optional CG illustration and multiple selected overlay images as separate layers. Fade, Dissolve, and Slide selections trigger lightweight CSS entrance effects in this editor preview.
+
+The project model adds optional `overlayAssetIds` without changing the current schema version, and duplicate/ZIP-import asset remapping preserves those references. This remains an authoring preview: static overlays are not animated, effects do not persist across Sub-scenes, transitions are not yet part of a shared runtime, and no audio playback is implemented.

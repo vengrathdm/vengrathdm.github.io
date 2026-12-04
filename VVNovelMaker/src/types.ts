@@ -32,6 +32,8 @@ export interface Subscene {
   characterAssetId?: string;
   characterStages?: CharacterStage[];
   cgAssetId?: string;
+  /** Additional visual layers rendered above character sprites and below the dialogue UI. */
+  overlayAssetIds?: string[];
   voiceoverAssetId?: string;
   transition?: "cut" | "fade" | "dissolve" | "slide";
   musicMode: "keep" | "replace" | "stop";
