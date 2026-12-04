@@ -11,7 +11,8 @@ import type { Asset, GameScene, StateEffect, Subscene, VNovelProject } from "./t
 import { createStarterProject, isProject, makeId } from "./project";
 import { createStoredZip, readStoredZip } from "./zip-bundle";
 import { resolveSceneRoute, validateRouting, type ConditionContext } from "./condition-engine";
-import { applyStateEffects, createConditionContext, initializeRuntimeState, recordChoice, type RuntimeState } from "./state-engine";
+import { createConditionContext, initializeRuntimeState, type RuntimeState } from "./state-engine";
+import { advanceRuntime, selectRuntimeChoice, startRuntime } from "./runtime-engine";
 
 type Workspace = "scene" | "storyboard" | "characters" | "variables" | "assets";
 const nav: { id: Workspace; label: string; icon: typeof BookOpen }[] = [
@@ -326,10 +327,11 @@ export default function App() {
   function startPreview() {
     const scene = project.scenes.find(item => item.id === activeSceneId) ?? project.scenes[0];
     if (!scene) return;
-    const initial = initializeRuntimeState(project);
-    setRuntimeState(applyStateEffects(initial, scene.subscenes[0]?.effects, project));
-    setActiveSceneId(scene.id); setActiveSubsceneId(scene.subscenes[0]?.id ?? "");
-    setSelectedChoiceId(""); setPlayIndex(0); setPlaying(true);
+    const result = startRuntime(project, scene.id);
+    if (result.kind !== "scene") { setNotice(result.kind === "stopped" ? result.message : "Could not start preview"); return; }
+    setRuntimeState(result.state);
+    setActiveSceneId(result.sceneId); setActiveSubsceneId(result.subsceneId ?? "");
+    setSelectedChoiceId(""); setPlayIndex(result.subsceneIndex); setPlaying(true);
   }
   function addSubscene(type: "dialogue" | "choice") {
     const sub: Subscene = {
@@ -846,7 +848,7 @@ export default function App() {
             </div>
             <div className="player-dialogue"><strong>{currentPlayback?.speaker || "Narrator"}</strong><p>{currentPlayback?.text || "This Sub-scene has no dialogue text."}</p>
               {currentPlayback?.type === "choice" && <div className="player-choices">{currentPlayback.options.map(o => <button key={o.id} disabled={Boolean(selectedChoiceId)} className={selectedChoiceId === o.id ? "selected-choice" : ""} onClick={() => {
-                setRuntimeState(current => recordChoice(applyStateEffects(current ?? initializeRuntimeState(project), o.effects, project), currentPlayback.id, o.id));
+                setRuntimeState(current => selectRuntimeChoice(project, current ?? initializeRuntimeState(project), currentPlayback.id, o.id));
                 setSelectedChoiceId(o.id); setNotice(`Selected: ${o.text} · state effects applied`);
               }}>{o.text}</button>)}</div>}
             </div>
@@ -857,24 +859,16 @@ export default function App() {
             {project.characters.map(character => <span key={character.id}>{character.name} disposition: {runtimeState?.dispositions[character.id] ?? character.disposition}</span>)}
           </div>
           <div className="player-controls"><span>Sub-scene {Math.min(playIndex + 1, activeScene?.subscenes.length ?? 1)} / {activeScene?.subscenes.length ?? 0}</span><button className="play-button" onClick={() => {
-            if (playIndex + 1 < (activeScene?.subscenes.length ?? 0)) {
-              const nextIndex = playIndex + 1, nextSubscene = activeScene?.subscenes[nextIndex];
-              if (nextSubscene) setRuntimeState(current => applyStateEffects(current ?? initializeRuntimeState(project), nextSubscene.effects, project));
-              setSelectedChoiceId(""); setPlayIndex(nextIndex); if (nextSubscene) setActiveSubsceneId(nextSubscene.id); return;
-            }
             const currentState = runtimeState ?? initializeRuntimeState(project);
-            const result = activeScene ? resolveSceneRoute(activeScene.id, project.connections, createConditionContext(project, currentState)) : { kind: "none" as const };
-            if (result.kind === "route") {
-              const nextScene = project.scenes.find(scene => scene.id === result.destinationSceneId);
-              if (!nextScene) { setNotice("Route destination is missing"); setPlaying(false); return; }
-              setRuntimeState(applyStateEffects(currentState, nextScene.subscenes[0]?.effects, project));
-              setSelectedChoiceId("");
-              setActiveSceneId(nextScene.id); setActiveSubsceneId(nextScene.subscenes[0]?.id ?? ""); setPlayIndex(0);
-              setNotice(`Preview routed to ${nextScene.name}`);
+            const result = activeScene ? advanceRuntime(project, activeScene.id, playIndex, currentState) : { kind: "stopped" as const, state: currentState, reason: "missing-scene" as const, message: "Current Game Scene no longer exists" };
+            if (result.kind === "scene") {
+              setRuntimeState(result.state); setSelectedChoiceId("");
+              setActiveSceneId(result.sceneId); setActiveSubsceneId(result.subsceneId ?? ""); setPlayIndex(result.subsceneIndex);
+              const nextScene = project.scenes.find(scene => scene.id === result.sceneId);
+              if (nextScene && nextScene.id !== activeScene?.id) setNotice(`Preview routed to ${nextScene.name}`);
             } else {
-              if (result.kind === "end") setNotice("End Game route reached");
-              else if (result.kind === "error") setNotice(`Route error: ${result.error}`);
-              else setNotice("No matching route; preview ended");
+              setRuntimeState(result.state);
+              setNotice(result.kind === "end" ? "End Game route reached" : result.message);
               setPlaying(false);
             }
           }} disabled={currentPlayback?.type === "choice" && !selectedChoiceId}>{playIndex + 1 >= (activeScene?.subscenes.length ?? 0) ? "Finish Game Scene" : "Continue"} <ChevronDown size={14}/></button></div>

@@ -12,7 +12,8 @@
     "test:zip": "node --test tests/zip-bundle.test.mjs",
     "test:conditions": "node --test tests/condition-engine.test.mjs",
     "test:state": "node --test tests/state-engine.test.mjs",
-    "test:browser": "node tests/browser-acceptance.mjs"
+    "test:browser": "node tests/browser-acceptance.mjs",
+    "test:runtime": "node --test tests/runtime-engine.test.mjs"
   },
   "dependencies": {
     "@vitejs/plugin-react": "^4.3.4",

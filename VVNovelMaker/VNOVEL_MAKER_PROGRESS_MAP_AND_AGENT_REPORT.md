@@ -596,3 +596,10 @@ The first Pages smoke run for the character-expression commit exposed an unrelat
 ### 2026-12-04 — End Game acceptance lifecycle correction
 - Corrected the browser test to account for the intended runtime lifecycle: reaching END GAME closes the preview modal automatically, so the test now waits for the terminal notice and proceeds directly to ZIP export.
 - The preceding workflow passed typecheck, production build, ZIP, condition, and state tests. Its browser test confirmed the End Game route closed the modal, then failed on an obsolete attempt to close that already-closed modal. Revalidation is pending.
+
+
+### 2026-12-04 — Shared narrative runtime engine
+- Added a framework-independent runtime engine module for story start, Sub-scene entry, ordered advancement, choice selection/effects, route resolution, destination entry, and explicit terminal/error outcomes.
+- Refactored the editor runtime preview to delegate story progression to this shared engine. This creates a single domain implementation that a future standalone player can consume without importing React editor state.
+- Added runtime-engine unit tests for entry effects, ordered progression, choice effects and branching, duplicate selection prevention, End Game, no route, invalid conditions, missing scenes, and empty destination scenes.
+- The immediately preceding implementation passed the complete VNovel Maker browser workflow (run `47419769766`) and Pages build/deployment (run `47419767744`). This extraction is awaiting its own CI validation.
