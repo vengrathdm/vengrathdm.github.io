@@ -1,61 +1,46 @@
-# Vengrath's VNovel Maker — Prototype 0.1
+# Vengrath's VNovel Maker — Browser Foundation 0.2
 
-This repository is the first runnable desktop prototype, not the complete product described in the design specification. It establishes the TypeScript/React/Electron foundation and a small authoring-to-preview workflow.
+VNovel Maker is being migrated from an Electron prototype to a browser-first application. The target is an installable Progressive Web App (PWA) that works online and can reopen offline after its first successful load.
 
-## Included in this prototype
+## Run the browser application
 
-- Electron desktop shell with context isolation, sandboxing, and a narrow preload bridge.
-- Create a starter project, open a project JSON file, and save a project JSON file.
-- Scene Builder with ordered Dialogue and Choice Sub-scenes.
-- Edit speaker labels, dialogue text, choice options, and basic music behavior.
-- Basic player preview of the selected Game Scene.
-- Character Manager with numeric disposition values.
-- Global Variables & Flags workspace with Number, Boolean, Text, and Enumeration types.
-- Asset import references for common image and audio formats.
-- Storyboard workspace with scene nodes and a preliminary connection display.
-- Typed project model and stable IDs.
-
-## Requirements
-
-- Windows 10/11, macOS, or Linux
-- Node.js 20 or newer
-- pnpm 9 or newer (npm can also be used)
-
-## Run in development
+Development requirements only: Node.js 20+ and npm.
 
 ```bash
-pnpm install
-pnpm dev
+npm ci
+npm run dev
 ```
 
-The Vite renderer runs locally and Electron opens the desktop window.
+Open the local URL printed by Vite. End users will not need Node.js or a terminal; those are development-only requirements.
 
-## Build
+## Production build
 
 ```bash
-pnpm build:renderer
+npm run typecheck
+npm run build
+npm run preview
 ```
 
-For a packaged Windows portable build, run on Windows:
+Deploy the contents of `dist/` to a static HTTPS host. The Vite base path is relative so the application can be hosted at a project subpath, including a GitHub Pages project site.
 
-```bash
-pnpm build
-```
+## Browser storage and portability
 
-The build configuration currently targets Electron Builder's `portable` Windows target. Packaging has not yet been validated on a clean Windows machine.
+The active project is autosaved in IndexedDB. Imported asset files are stored as binary Blobs in IndexedDB rather than temporary file-system paths. Save downloads a readable JSON project backup, and Open imports one. Browser storage is local to that browser profile and device; clearing site data can remove locally stored projects, so users should keep backups. ZIP bundles and a managed multi-project library are planned follow-up work.
 
-## Project format
+## Offline behavior
 
-Projects are currently saved as versioned JSON (`schemaVersion: 1`). This is the editor's initial working format. The planned export pipeline will validate the project model and convert it into readable XML plus separate referenced asset files.
+A service worker caches the application shell and same-origin application resources. Load the app successfully online once before offline use. Browser storage and offline availability depend on browser policy and available disk space. Deploy over HTTPS (localhost is treated as a secure development context).
 
-## Current limitations
+## Current migration status
 
-This is an early foundation, not a feature-complete visual novel engine. In particular, conditional scene routing, editable graph connections, state-effect authoring, character sprite staging, persistent audio playback, save slots, full asset copying/packaging, custom HTML/CSS/JS UI authoring, and XML export are not implemented yet. Asset import currently records source file paths; it does not copy files into a managed project assets directory. The preview is a simplified prototype renderer.
+The existing Scene Builder, Storyboard visualization, Character Manager, Variables workspace, and simplified preview are retained. The browser foundation adds local autosave, JSON import/export, binary asset storage, PWA metadata, and a service worker.
 
-## Suggested next implementation increment
+This is an incremental migration, not a feature-complete product. Conditional narrative routing, editable graph connections, state-effect authoring, full character staging, persistent audio channels, save slots, ZIP bundles, XML export, and exported player packaging remain unimplemented. Electron source and development dependencies are retained temporarily, but the default development and production scripts now run the browser app.
 
-1. Add project-local asset copying and stable asset path resolution.
-2. Implement the narrative runtime independently of React.
-3. Add variable effects and conditional outgoing Scene connections with priorities and fallback.
-4. Connect Storyboard graph edge editing to the narrative model.
-5. Add XML export and test the exported player separately from the editor.
+## Deployment
+
+Build the app and deploy `dist/` as a static site. Preserve the deployed subpath. Do not point GitHub Pages directly at TypeScript source; deploy the generated output.
+
+## Privacy
+
+The browser foundation does not require user accounts or send project contents to a server. Project data and imported assets are stored in the user's browser storage.
