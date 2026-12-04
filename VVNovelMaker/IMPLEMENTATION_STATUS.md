@@ -164,7 +164,7 @@ The Storyboard now renders a dedicated END GAME terminal node. Connections targe
 
 ## Follow-up correctness adjustment — staging identity and terminal selectors (2026-12-04)
 
-Visibility is now filtered by each stage record before sprite loading, rather than looking records up by character ID. This preserves independent visibility when the same character is staged more than once. The staging grid now explicitly allocates columns for the added layer and visibility controls. The End Game browser acceptance selectors now target React Flow node data IDs and the editor save-state notice. Validation is pending.
+Visibility is now filtered by each stage record before sprite loading, rather than looking records up by character ID. This preserves independent visibility when the same character is staged more than once. The staging grid now explicitly allocates columns for the added layer and visibility controls. The End Game browser acceptance selectors now target React Flow node data IDs and the editor save-state notice. Validation passed on commit `54d1c58f2e67aebcc0326019faa4174c6f18a6a7`: VNovel Maker workflow run `47428874216` passed typecheck, production build, all six unit suites, and Chromium browser acceptance. GitHub Pages deployment run `47428872121` and site publish run `47428874191` also succeeded.
 
 
 ## End Game browser acceptance lifecycle correction (2026-12-04)

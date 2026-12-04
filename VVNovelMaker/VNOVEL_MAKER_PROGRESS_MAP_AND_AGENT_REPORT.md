@@ -723,3 +723,10 @@ The first Pages smoke run for the character-expression commit exposed an unrelat
 - The previous browser-test correction waited for the click to finish before accepting the confirmation dialog. Playwright holds the click while a native dialog is open, so the test itself deadlocked until timeout.
 - The acceptance test now attaches an event handler that asserts and accepts the confirmation dialog concurrently with the click action, then verifies that the exact source project row is removed.
 - No application behavior changed. Revalidation is pending.
+
+
+### 2026-12-04 — Standalone player audio validation passed
+- The standalone player audio runtime and legacy single-sprite fallback passed the complete VNovel Maker workflow on commit `54d1c58f2e67aebcc0326019faa4174c6f18a6a7`, run `47428874216`. TypeScript checking, production build, ZIP/condition/state/runtime/project/snapshot unit suites, Chromium installation, and browser acceptance all succeeded.
+- The browser acceptance sequence also passed after correcting the test's native-confirm dialog handler to accept the dialog concurrently with the click. The initial failing attempts were test-harness synchronization issues before the new player-specific checks ran; no application deletion behavior was changed.
+- GitHub Pages deployment run `47428872121` and site publish run `47428874191` succeeded for the same revision.
+- Audio behavior is implemented but not manually verified on physical browsers/devices. Autoplay policy, fades, volume authoring, and portable media resolution remain open.
