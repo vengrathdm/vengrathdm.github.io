@@ -40,8 +40,8 @@ The owner's active priorities, in order, are: **(1) Visual Presentation, (2) Sto
 - Storyboard conditions, priorities, and fallback metadata are editable and persisted. A shared condition parser and deterministic route resolver evaluate routes at Game Scene completion. The preview also maintains live in-memory variables and character dispositions, applies ordered Sub-scene entry effects and per-choice effects, and resolves routes against the updated state.
 - Character staging, background, CG, overlay image references, and transition metadata are editable; the authoring preview renders multiple staged sprites, CG, and static overlays. It is not yet a full runtime renderer.
 - CSS Fade, Dissolve, and Slide entrance effects are implemented in the authoring preview only. Runtime transition state, animated particles, persistent overlay/effect channels, and full CG composition in the standalone player remain unimplemented.
-- Music, ambience, SFX, and voiceover references are stored in the project model; audio playback/mixing and one-shot/replay semantics are not implemented yet.
-- The Character Manager has profile metadata and reusable sprite references, but does not yet provide a full sprite/expression library workflow. Disposition state effects are available in the Sub-scene effect authoring controls.
+- Runtime preview audio now supports persistent music and ambience channels plus one-shot SFX and voiceover, with Keep/Replace/Stop semantics. Audio fades, authoring volume controls, a standalone player audio runtime, and manual device testing remain outstanding.
+- The Character Manager supports reusable sprite references and named expression presets with expression-specific sprite overrides. Broader sprite catalog tooling, tagging, and batch asset workflows remain outstanding. Disposition state effects are available in Sub-scene authoring.
 - Complete the Asset Management catalog, shared narrative/condition engine, full scene and choice authoring, runtime audio/visual effects, independent player and UIScenes, game save/load, debugger/validation, readable XML export, portable Windows packaging, onboarding, accessibility, and release hardening.
 
 ## Validation evidence
@@ -62,7 +62,7 @@ Continue the owner's priority sequence: deepen Visual Presentation, complete Sto
 
 The Scene Builder now previews all staged character sprites instead of only the first one, using their left/center/right stage positions and character default sprite/expression fallbacks. It also renders an optional CG illustration and multiple selected overlay images as separate layers. Fade, Dissolve, and Slide selections trigger lightweight CSS entrance effects in this editor preview.
 
-The project model adds optional `overlayAssetIds` without changing the current schema version, and duplicate/ZIP-import asset remapping preserves those references. This remains an authoring preview: static overlays are not animated, effects do not persist across Sub-scenes, transitions are not yet part of a shared runtime, and no audio playback is implemented.
+The project model adds optional `overlayAssetIds` without changing the current schema version, and duplicate/ZIP-import asset remapping preserves those references. This remains an authoring/runtime preview rather than a standalone player: static overlays are not animated, visual/audio channels do not yet support fades or persistent authored effect timelines, and transitions are not yet shared with an exportable runtime.
 
 
 ## Layered visual preview — validation update (2026-12-04)
@@ -138,7 +138,7 @@ The Pages Chromium smoke test and deployment passed in run `47410920172`. During
 
 The runtime preview now plays project-owned audio references when entering Sub-scenes. Music and ambience have independent persistent channels and honor Keep, Replace, and Stop behavior; SFX and voiceover are triggered as one-shots on Sub-scene entry. Audio object URLs are cached for the preview session and revoked when the preview closes, while audio elements are paused during teardown. This is preview functionality only: it does not yet establish the exported player's audio runtime, fades, volume authoring, or cross-device playback guarantees.
 
-Validation is pending the VNovel Maker GitHub Actions workflow. Browser/device audio playback has not been manually verified; browser autoplay policy may prevent playback until the user interacts with the page.
+The audio implementation passed the VNovel Maker GitHub Actions workflow for commit `7510fa1dc33726ac49fe155f55ad5592d4f667b9` (run `47413459850`), and the Pages deployment workflow also succeeded (run `47413458828`). Browser/device audio playback has not been manually verified; browser autoplay policy may prevent playback until the user interacts with the page.
 
 
 ## Latest implementation slice — Runtime visual composition (2026-12-04)

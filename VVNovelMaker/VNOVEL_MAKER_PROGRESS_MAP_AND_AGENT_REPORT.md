@@ -558,7 +558,8 @@ The first Pages smoke run for the character-expression commit exposed an unrelat
 - Added preview playback for the existing music, ambience, SFX, and voiceover asset references. Music and ambience use independent looping channels and honor Keep/Replace/Stop semantics across Sub-scenes; SFX and voiceover play once on Sub-scene entry.
 - Audio media Blobs are resolved from the active project's IndexedDB store, object URLs are cached for the preview session, and channels/one-shots are paused and URLs revoked when the preview closes.
 - This is an authoring/runtime-preview slice only. The standalone player, audio fades, authoring volume controls, persistent audio save-state, and manual cross-browser/device playback verification remain outstanding.
-- GitHub Actions validation for this commit is pending. Do not mark the audio milestone complete until the browser workflow passes and playback is manually checked under real browser autoplay policies.
+- The VNovel Maker CI workflow passed for this commit in run `47413459850`, including dependency installation, typecheck, production build, ZIP/condition/state unit suites, and Chromium browser acceptance. GitHub Pages build/deployment passed in run `47413458828`.
+- Manual audio playback on physical browsers/devices remains unverified; browser autoplay policy may prevent playback until the user interacts with the page. Audio fades, authoring volume controls, standalone player audio runtime, and persistent audio save-state remain outstanding.
 
 
 ### 2026-12-04 — Runtime visual composition follow-up
