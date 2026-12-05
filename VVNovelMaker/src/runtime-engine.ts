@@ -50,6 +50,16 @@ export function advanceRuntime(project: VNovelProject, sceneId: string, subscene
     return { kind: "scene", sceneId: scene.id, subsceneId: next.id, subsceneIndex: nextIndex, state: applyStateEffects(state, next.effects, project) };
   }
 
+  const directChoiceDestination = [...scene.subscenes].reverse().map(subscene => {
+    const selectedOptionId = state.selectedChoices[subscene.id];
+    return subscene.options.find(option => option.id === selectedOptionId)?.targetSceneId;
+  }).find((destination): destination is string => Boolean(destination));
+  if (directChoiceDestination) {
+    const destination = project.scenes.find(item => item.id === directChoiceDestination);
+    if (!destination) return { kind: "stopped", state, reason: "missing-destination", message: "Selected Choice destination is missing" };
+    return enterScene(project, destination, state);
+  }
+
   const route = resolveSceneRoute(scene.id, project.connections, createConditionContext(project, state));
   if (route.kind === "end") return { kind: "end", state, connectionId: route.connection.id };
   if (route.kind === "error") return { kind: "stopped", state, reason: "route-error", message: route.error };
