@@ -139,6 +139,18 @@ try {
   await page.getByRole("button", { name: "Add End Game route" }).click();
   await page.locator('.react-flow__node[data-id="END"]').getByText("END GAME").waitFor();
   assert.ok(await page.locator(".react-flow__edge").count() >= 1, "End Game routes should connect to the visible terminal graph node");
+  const routeCondition = page.locator(".route-fields .field").filter({ hasText: "Condition expression" }).locator("input");
+  await routeCondition.fill("trust >= 5");
+  await page.getByLabel("Test variable · trust").fill("6");
+  await page.getByRole("button", { name: "Evaluate route" }).click();
+  await page.locator(".route-test-result").getByText("End Game", { exact: true }).waitFor();
+  await page.getByLabel("Test variable · trust").fill("2");
+  await page.getByRole("button", { name: "Evaluate route" }).click();
+  await page.locator(".route-test-result").getByText("No enabled route matched; this scene has no fallback.", { exact: true }).waitFor();
+  await page.getByRole("button", { name: "Reset to project defaults" }).click();
+  await page.locator(".route-flags label").filter({ hasText: "Enabled" }).locator("input").uncheck();
+  assert.ok(await page.locator(".react-flow__edge").count() >= 1, "disabled routes should remain visible in the graph for editing");
+  assert.ok((await page.locator(".react-flow__edge").first().getAttribute("style"))?.includes("opacity"), "disabled routes should be visually de-emphasized");
   await page.getByRole("button", { name: "Scene Builder" }).click();
 
   // Add a Sub-scene entry effect and verify the runtime applies it on entry.

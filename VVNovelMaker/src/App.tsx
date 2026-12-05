@@ -118,6 +118,8 @@ export default function App() {
   const [selectedConnectionId, setSelectedConnectionId] = useState("");
   const [routeTestSceneId, setRouteTestSceneId] = useState(project.scenes[0].id);
   const [routeTestMessage, setRouteTestMessage] = useState("");
+  const [routeTestVariableValues, setRouteTestVariableValues] = useState<Record<string, number | boolean | string>>({});
+  const [routeTestDispositionValues, setRouteTestDispositionValues] = useState<Record<string, number>>({});
   const [previewBackgroundUrl, setPreviewBackgroundUrl] = useState("");
   const [previewCgUrl, setPreviewCgUrl] = useState("");
   const [previewStageSprites, setPreviewStageSprites] = useState<Array<{ characterId: string; characterName: string; url: string; position: "left" | "center" | "right"; expression: string; layer: number; entrance: "none" | "fade" | "reveal-left" | "reveal-right" | "rise" }>>([]);
@@ -204,6 +206,10 @@ export default function App() {
   const selectedConnection = project.connections.find(connection => connection.id === selectedConnectionId);
   const initialRuntimeState = initializeRuntimeState(project);
   const routingContext: ConditionContext = createConditionContext(project, initialRuntimeState);
+  const routeTestContext: ConditionContext = {
+    variables: Object.fromEntries(project.variables.map(variable => [variable.name, routeTestVariableValues[variable.id] ?? variable.initialValue])),
+    dispositions: Object.fromEntries(project.characters.map(character => [character.id, routeTestDispositionValues[character.id] ?? character.disposition]))
+  };
   const effectiveRouteTestSceneId = project.scenes.some(scene => scene.id === routeTestSceneId) ? routeTestSceneId : project.scenes[0]?.id ?? "";
   const routingDiagnostics = validateRouting(project.scenes.map(scene => scene.id), project.connections, routingContext, project.scenes[0]?.id);
   useEffect(() => {
@@ -682,10 +688,11 @@ export default function App() {
     })),
     { id: "END", position: { x: 80 + (Math.max(0, Math.min(project.scenes.length, 3) - 1)) * 130, y: 110 + Math.ceil(project.scenes.length / 3) * 160 }, data: { label: <div className="graph-node graph-end-node"><b>END GAME</b><small>Terminal state</small></div> }, style: { width: 160, borderRadius: 12, border: "1px solid #8a6f52", background: "#30271f", color: "#f1dfc7", padding: 10 } }
   ];
-  const edges: Edge[] = project.connections.filter(c => c.enabled !== false).map(c => ({
+  const edges: Edge[] = project.connections.map(c => ({
     id: c.id, source: c.fromSceneId, target: c.toSceneId,
-    label: c.toSceneId === "END" ? `End Game · P${c.priority}` : `${c.condition || "Always"} · P${c.priority}${c.fallback ? " · fallback" : ""}`,
-    animated: false, style: { stroke: c.id === selectedConnectionId ? "#b5a5ff" : "#8b9bb4", strokeWidth: c.id === selectedConnectionId ? 3 : 1.5 }
+    label: `${c.toSceneId === "END" ? "End Game" : c.condition || "Always"} · P${c.priority}${c.fallback ? " · fallback" : ""}${c.enabled === false ? " · disabled" : ""}`,
+    animated: false,
+    style: { stroke: c.enabled === false ? "#596273" : c.fallback ? "#c69b62" : c.id === selectedConnectionId ? "#b5a5ff" : "#8b9bb4", strokeWidth: c.id === selectedConnectionId ? 3 : 1.5, strokeDasharray: c.enabled === false ? "5 5" : c.fallback ? "4 4" : undefined, opacity: c.enabled === false ? 0.45 : 1 }
   }));
 
   const currentPlayback = activeScene?.subscenes[playIndex] ?? activeScene?.subscenes[0];
@@ -865,12 +872,23 @@ export default function App() {
               <div className="route-test-controls">
                 <label className="field"><span>Game Scene to finish</span><select value={effectiveRouteTestSceneId} onChange={e => { setRouteTestSceneId(e.target.value); setRouteTestMessage(""); }}>{project.scenes.map(scene => <option key={scene.id} value={scene.id}>{scene.name}</option>)}</select></label>
                 <button className="secondary-button" onClick={() => {
-                  const result = resolveSceneRoute(effectiveRouteTestSceneId, project.connections, routingContext);
+                  const result = resolveSceneRoute(effectiveRouteTestSceneId, project.connections, routeTestContext);
                   if (result.kind === "route") setRouteTestMessage(`Next: ${project.scenes.find(scene => scene.id === result.destinationSceneId)?.name ?? result.destinationSceneId}`);
                   else if (result.kind === "end") setRouteTestMessage("End Game");
                   else if (result.kind === "none") setRouteTestMessage("No enabled route matched; this scene has no fallback.");
                   else setRouteTestMessage(`Route error: ${result.error}`);
                 }}>Evaluate route</button>
+              </div>
+              <div className="route-test-state">
+                <div className="route-editor-heading"><strong>Test state overrides</strong><button className="secondary-button" onClick={() => { setRouteTestVariableValues({}); setRouteTestDispositionValues({}); setRouteTestMessage(""); }}>Reset to project defaults</button></div>
+                <p className="field-hint">Change these temporary values to test different branches. They do not modify the project or affect a playthrough.</p>
+                <div className="route-test-value-grid">
+                  {project.variables.map(variable => <label className="field" key={variable.id}><span>{variable.name}</span>
+                    {variable.type === "boolean" ? <select aria-label={`Test variable · ${variable.name}`} value={String(routeTestVariableValues[variable.id] ?? variable.initialValue)} onChange={e => setRouteTestVariableValues(values => ({ ...values, [variable.id]: e.target.value === "true" }))}><option value="true">True</option><option value="false">False</option></select>
+                      : <input aria-label={`Test variable · ${variable.name}`} type={variable.type === "number" ? "number" : "text"} value={String(routeTestVariableValues[variable.id] ?? variable.initialValue)} onChange={e => setRouteTestVariableValues(values => ({ ...values, [variable.id]: variable.type === "number" ? Number(e.target.value) : e.target.value }))}/>}
+                  </label>)}
+                  {project.characters.map(character => <label className="field" key={character.id}><span>{character.name} · disposition</span><input aria-label={`Test disposition · ${character.name}`} type="number" min="0" max="100" value={routeTestDispositionValues[character.id] ?? character.disposition} onChange={e => setRouteTestDispositionValues(values => ({ ...values, [character.id]: Number(e.target.value) }))}/></label>)}
+                </div>
               </div>
               {routeTestMessage && <p className="route-test-result" role="status">{routeTestMessage}</p>}
               <div className="route-diagnostics">
