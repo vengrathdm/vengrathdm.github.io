@@ -339,3 +339,5 @@ The overlay stack is intentionally placed between scene artwork and dialogue UI:
 The first browser acceptance run for ordered overlays exposed one stale single-element wait in the runtime-preview test. The assertion has been updated to wait for and verify both ordered overlays and their stacking relationship to the dialogue UI.
 
 The second browser run identified later responsive/theme CSS overrides that still assigned a lower z-index to the editor and runtime dialogue windows. Those final cascade rules are now raised above the overlay stack; the standalone dialogue rule is aligned as well. Browser acceptance checks the effective computed z-index values, not just the base declarations.
+
+The subsequent browser run advanced through runtime and portable playback and exposed one remaining stale single-overlay wait in the clean-profile ZIP-import assertion. That check now expects both imported overlays and verifies their persisted order and dialogue stacking.

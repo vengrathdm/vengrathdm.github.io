@@ -236,7 +236,9 @@ try {
   await secondPage.getByRole("button", { name: "Scene Builder" }).click();
   await secondPage.waitForFunction(() => document.querySelectorAll(".preview-sprite-image").length === 2);
   await secondPage.locator(".preview-cg-image").waitFor();
-  await secondPage.locator(".preview-overlay-image").waitFor();
+  await secondPage.locator(".preview-overlay-image").nth(1).waitFor();
+  assert.deepEqual(await secondPage.locator(".preview-overlay-image").evaluateAll(items => items.map(item => item.alt)), ["Scene overlay · tiny-front.png", "Scene overlay · tiny.png"], "ZIP import should preserve overlay order in the editor preview");
+  assert.equal(await secondPage.locator(".dialogue-window").evaluate(element => getComputedStyle(element).zIndex), "110", "ZIP-imported project dialogue should remain above overlays");
   const importedEntryEffect = secondPage.locator(".form-scroll .effect-editor").last().locator('[aria-label="Effect value"]');
   assert.equal(await importedEntryEffect.inputValue(), "3", "ZIP import should preserve Sub-scene state effects");
   await secondPage.getByRole("button", { name: "Asset Library" }).click();

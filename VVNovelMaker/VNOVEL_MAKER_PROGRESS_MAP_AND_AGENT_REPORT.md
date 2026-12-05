@@ -838,3 +838,5 @@ The first Pages smoke run for the character-expression commit exposed an unrelat
 - Corrected the runtime-preview browser assertion to expect the two-image overlay stack and verify order plus dialogue layering; the first failure was a stale single-element locator, not a product runtime error.
 
 - Corrected later theme/responsive CSS overrides that superseded the base dialogue z-index declarations; the effective stacking level for editor, runtime, and standalone dialogue windows is now 110.
+
+- Updated the clean-profile ZIP-import browser assertion to expect the two-image overlay stack and verify order plus dialogue layering after import.
