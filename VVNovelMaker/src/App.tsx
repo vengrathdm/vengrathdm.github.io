@@ -12,7 +12,7 @@ import { createStarterProject, isProject, makeId, validateProject } from "./proj
 import { createStoredZip, readStoredZip } from "./zip-bundle";
 import { resolveSceneRoute, validateRouting, type ConditionContext } from "./condition-engine";
 import { createConditionContext, initializeRuntimeState, type RuntimeState } from "./state-engine";
-import { advanceRuntime, evaluateChoiceAvailability, selectRuntimeChoice, startRuntime } from "./runtime-engine";
+import { advanceRuntime, evaluateChoiceAvailability, selectRuntimeChoice, startRuntime, type RuntimeStep } from "./runtime-engine";
 import { createRuntimeSnapshot, restoreRuntimeSnapshot } from "./runtime-snapshot";
 
 type Workspace = "scene" | "storyboard" | "characters" | "variables" | "assets";
@@ -732,7 +732,7 @@ export default function App() {
     const step = startRuntime(project, effectiveRouteTestSceneId, initialState);
     const scene = step.kind === "scene" ? project.scenes.find(item => item.id === step.sceneId) : undefined;
     const subscene = step.kind === "scene" ? scene?.subscenes[step.subsceneIndex] : undefined;
-    setDebugRun({ step, trace: [step.kind === "scene" ? `Start → ${scene?.name ?? step.sceneId} / ${subscene?.title ?? "Opening"}` : `Stopped: ${step.message}`] });
+    setDebugRun({ step, trace: [step.kind === "scene" ? `Start → ${scene?.name ?? step.sceneId} / ${subscene?.title ?? "Opening"}` : step.kind === "end" ? "End Game" : `Stopped: ${step.message}`] });
   }
 
   function chooseDebugOption(optionId: string) {
