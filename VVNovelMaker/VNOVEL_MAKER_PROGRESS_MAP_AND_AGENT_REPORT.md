@@ -15,7 +15,7 @@
 **Product direction:** Browser-first, installable PWA; offline-capable after first successful online load; designed for nontechnical visual-novel authors.  
 **Current baseline:** Browser Foundation 0.2  
 **Browser foundation baseline commit:** `b331690a89a6e6953d5dad2a88fbdb2dffd96764` (merge of PR #177).
-**Latest M1 implementation commit:** `e2cb42cb962c7c50bd5daebcf0082c1011f0d79c` (ZIP hardening, recovery, and project portability acceptance suite; CI run 47385201290 passed).  
+**Latest implementation commit:** `7400ee697a09c1c397b5423b3110cfe4e2dfa535` (Storyboard reachability and reversible branch debugger; build, unit suites, Chromium acceptance, and Pages deployment passed in CI runs 47533083317 and 47533083776).  
 **Current report status:** The product is not feature-complete. The active implementation priorities remain Visual Presentation, Storyboard and Branching, and Characters Manager; the shared narrative runtime is a tested M3 foundation, and M8 now has a hosted portable ZIP player with JSON save exchange.
 
 ---
@@ -883,3 +883,12 @@ Continue branching work with debugger affordances for stepping backward, editing
 - The debugger history is temporary and isolated from project defaults and persistent preview save slots.
 - Added condition-engine tests for Choice-based reachability, downstream traversal, unreachable scenes, and missing direct Choice references.
 - Validation status: code and unit tests committed together; typecheck, production build, complete unit suites, Chromium acceptance, and Pages deployment pending CI.
+
+
+## Character Manager profile operations (2026-12-05)
+
+Character profiles can now be duplicated from the Character Manager. Duplication creates a fresh character ID and independent copies of the sprite ID list and expression records while retaining references to the project’s existing media assets. This supports creating variants without rebuilding expression libraries.
+
+Deleting a character now also removes its staged-character records and disposition-targeted effects from Dialogue and Choice Sub-scenes, preventing dangling character references from being left in the project. The manager header reports the current character count. Chromium acceptance verifies duplicate naming, copied expression/sprite references, independent edits, and removal of the duplicate.
+
+Validation status for this change: pending CI. Previous commit `7400ee6` passed typecheck, production build, all unit suites, Chromium browser acceptance, Pages smoke check, and deployment.

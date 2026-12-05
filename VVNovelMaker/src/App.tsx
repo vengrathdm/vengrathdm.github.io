@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { clearRecoveryProject, deleteProjectLocally, downloadProjectJson, getAssetBlob, getLastOpenedProjectId, loadRecoveryProject, getStorageUsage, saveProjectBundleLocally, listProjectsLocally, loadProjectById, loadProjectLocally, markProjectOpened, saveAssetBlob, saveProjectLocally, listRuntimeSaveSlots, loadRuntimeSnapshotLocally, saveRuntimeSnapshotLocally, type RuntimeSaveSlotSummary, type StoredProjectSummary } from "./browser-storage";
 import {
-  BookOpen, Boxes, Braces, ChevronDown, CirclePlay, FilePlus2, FolderOpen,
+  BookOpen, Boxes, Braces, ChevronDown, CirclePlay, Copy, FilePlus2, FolderOpen,
   GitBranch, Image, Layers3, Plus, Save, Settings2, SlidersHorizontal,
   Sparkles, Trash2, Users, Volume2, X
 } from "lucide-react";
@@ -323,6 +323,29 @@ export default function App() {
 
   function updateProject(mutator: (p: VNovelProject) => VNovelProject) {
     setProject(p => mutator(p));
+  }
+  function duplicateCharacter(characterId: string) {
+    updateProject(p => {
+      const source = p.characters.find(character => character.id === characterId);
+      if (!source) return p;
+      const duplicate = { ...source, id: makeId(), name: `${source.name} Copy`, spriteAssetIds: [...(source.spriteAssetIds ?? [])], expressions: source.expressions?.map(expression => ({ ...expression })) };
+      return { ...p, characters: [...p.characters, duplicate] };
+    });
+    setNotice("Character duplicated; profile and expression references copied");
+  }
+
+  function deleteCharacter(characterId: string) {
+    updateProject(p => ({
+      ...p,
+      characters: p.characters.filter(character => character.id !== characterId),
+      scenes: p.scenes.map(scene => ({ ...scene, subscenes: scene.subscenes.map(subscene => ({
+        ...subscene,
+        characterStages: subscene.characterStages?.filter(stage => stage.characterId !== characterId),
+        effects: subscene.effects?.filter(effect => effect.targetType !== "disposition" || effect.targetId !== characterId),
+        options: subscene.options.map(option => ({ ...option, effects: option.effects?.filter(effect => effect.targetType !== "disposition" || effect.targetId !== characterId) }))
+      })) }))
+    }));
+    setNotice("Character deleted and its staging/disposition references cleared");
   }
   function updateScene(mutator: (scene: GameScene) => GameScene) {
     updateProject(p => ({ ...p, scenes: p.scenes.map(s => s.id === activeSceneId ? mutator(s) : s) }));
@@ -1035,9 +1058,9 @@ export default function App() {
           </div>}
 
           {workspace === "characters" && <div className="panel data-panel">
-            <div className="panel-header"><div><h2>Character Manager</h2><p>Character profiles and persistent disposition values</p></div><button className="secondary-button" onClick={() => updateProject(p => ({ ...p, characters: [...p.characters, { id: makeId(), name: "New Character", disposition: 50, notes: "", description: "", defaultExpression: "neutral", spriteAssetIds: [] }] }))}><Plus size={14}/> Add Character</button></div>
+            <div className="panel-header"><div><h2>Character Manager</h2><p>{project.characters.length} character{project.characters.length === 1 ? "" : "s"} · profiles, expressions, and persistent disposition</p></div><button className="secondary-button" onClick={() => updateProject(p => ({ ...p, characters: [...p.characters, { id: makeId(), name: "New Character", disposition: 50, notes: "", description: "", defaultExpression: "neutral", spriteAssetIds: [] }] }))}><Plus size={14}/> Add Character</button></div>
             {project.characters.map(c => <div className="character-profile" key={c.id}>
-              <div className="data-row"><label className="field"><span>Character name</span><input value={c.name} onChange={e => updateProject(p => ({ ...p, characters: p.characters.map(x => x.id === c.id ? { ...x, name: e.target.value } : x) }))}/></label><label className="field disposition-field"><span>Persistent disposition · {c.disposition}</span><input type="range" min="0" max="100" value={c.disposition} onChange={e => updateProject(p => ({ ...p, characters: p.characters.map(x => x.id === c.id ? { ...x, disposition: Number(e.target.value) } : x) }))}/></label><label className="field"><span>Default expression</span><input value={c.defaultExpression ?? ""} placeholder="neutral" onChange={e => updateProject(p => ({ ...p, characters: p.characters.map(x => x.id === c.id ? { ...x, defaultExpression: e.target.value } : x) }))}/></label><button className="tiny-icon danger" title="Delete character" onClick={() => updateProject(p => ({ ...p, characters: p.characters.filter(x => x.id !== c.id) }))}><Trash2 size={15}/></button></div>
+              <div className="data-row"><label className="field"><span>Character name</span><input value={c.name} onChange={e => updateProject(p => ({ ...p, characters: p.characters.map(x => x.id === c.id ? { ...x, name: e.target.value } : x) }))}/></label><label className="field disposition-field"><span>Persistent disposition · {c.disposition}</span><input type="range" min="0" max="100" value={c.disposition} onChange={e => updateProject(p => ({ ...p, characters: p.characters.map(x => x.id === c.id ? { ...x, disposition: Number(e.target.value) } : x) }))}/></label><label className="field"><span>Default expression</span><input value={c.defaultExpression ?? ""} placeholder="neutral" onChange={e => updateProject(p => ({ ...p, characters: p.characters.map(x => x.id === c.id ? { ...x, defaultExpression: e.target.value } : x) }))}/></label><button className="secondary-button character-duplicate" aria-label={"Duplicate character " + c.name} onClick={() => duplicateCharacter(c.id)}><Copy size={13}/> Duplicate</button><button className="tiny-icon danger" title="Delete character" aria-label={"Delete character " + c.name} onClick={() => deleteCharacter(c.id)}><Trash2 size={15}/></button></div>
               <div className="character-detail-grid">
                 <label className="field"><span>Description / role</span><textarea rows={2} value={c.description ?? ""} onChange={e => updateProject(p => ({ ...p, characters: p.characters.map(x => x.id === c.id ? { ...x, description: e.target.value } : x) }))} placeholder="Character bio, role, personality..."/></label>
                 <label className="field"><span>Character notes</span><textarea rows={2} value={c.notes} onChange={e => updateProject(p => ({ ...p, characters: p.characters.map(x => x.id === c.id ? { ...x, notes: e.target.value } : x) }))}/></label>

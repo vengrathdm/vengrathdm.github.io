@@ -381,3 +381,11 @@ Validation includes project-position schema tests, Chromium drag-and-reload pers
 - Branch debugger now stores temporary checkpoints across simulation advances and Choice selections. Step back restores both the previous runtime state and its execution trace, enabling alternate-branch replay without mutating project defaults or real save slots.
 - Added automated routing tests for direct Choice reachability and invalid destination references.
 - Validation status: pending CI on the implementation commit. Manual cross-browser/device testing remains outstanding.
+
+
+## Character Manager profile operations (2026-12-05)
+
+- Added character duplication with a new stable ID, copied metadata, independent sprite ID arrays, and independent expression records. Existing media assets are referenced rather than redundantly copied.
+- Character deletion now cleans up staged-character records and disposition-targeted Dialogue/Choice effects throughout the project to prevent dangling references.
+- Added a live character count and Chromium acceptance coverage for duplicate naming, expression/sprite retention, independent edits, and deleting the copy.
+- Validation for this commit: pending CI. The preceding Storyboard commit passed all automated suites and Pages deployment.

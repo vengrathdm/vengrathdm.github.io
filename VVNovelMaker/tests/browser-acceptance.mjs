@@ -83,6 +83,19 @@ try {
   await characterProfile.getByLabel("Expression sprite · Anna").selectOption({ label: "tiny.png" });
   await characterProfile.locator("select[multiple]").selectOption({ label: "tiny.png" });
 
+  // Duplicate a profile, verify independent editing, then remove the copy.
+  await characterProfile.getByRole("button", { name: "Duplicate character Anna" }).click();
+  const characterProfiles = page.locator(".character-profile");
+  await expect(characterProfiles).toHaveCount(2);
+  const copiedProfile = characterProfiles.nth(1);
+  assert.equal(await copiedProfile.locator(".data-row input").first().inputValue(), "Anna Copy", "duplicate should receive a distinct name");
+  assert.equal(await copiedProfile.locator(".character-expression-row input").inputValue(), "angry", "duplicate should copy expression names");
+  assert.equal(await copiedProfile.locator(".character-expression-row select").inputValue(), await characterProfile.locator(".character-expression-row select").inputValue(), "duplicate should retain expression sprite references");
+  await copiedProfile.locator(".data-row input").first().fill("Anna Alternate");
+  assert.equal(await characterProfile.locator(".data-row input").first().inputValue(), "Anna", "editing the duplicate must not mutate the source profile");
+  await copiedProfile.getByRole("button", { name: "Delete character Anna Alternate" }).click();
+  await expect(characterProfiles).toHaveCount(1);
+
   // Verify layered authoring preview: two staged sprites, CG, overlay, and transition.
   await page.getByRole("button", { name: "Scene Builder" }).click();
   await page.getByRole("button", { name: "Stage Character" }).click();
