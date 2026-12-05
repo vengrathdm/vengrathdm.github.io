@@ -411,8 +411,12 @@ export default function App() {
     try {
       const saved = await loadProjectById(projectId);
       if (!saved || !isProject(saved)) throw new Error("Project record is invalid");
-      setProject(saved);
+      // Cancel any pending autosave for the project being left before switching IDs.
+      if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
+      projectRef.current = saved;
+      await saveProjectLocally(saved);
       await markProjectOpened(projectId);
+      setProject(saved);
       setActiveSceneId(saved.scenes[0]?.id ?? "");
       setActiveSubsceneId(saved.scenes[0]?.subscenes[0]?.id ?? "");
       setProjectPath("Local project library");
@@ -420,7 +424,9 @@ export default function App() {
       setWorkspace("scene");
       setPlaying(false);
       setNotice("Project opened");
-    } catch { setNotice("Could not open that local project."); }
+    } catch (error) {
+      setNotice(`Could not open that local project: ${error instanceof Error ? error.message : "project data is unavailable"}`);
+    }
   }
   async function renameSavedProject(projectId: string, currentName: string) {
     const name = window.prompt("Project name", currentName)?.trim();
@@ -435,13 +441,16 @@ export default function App() {
   }
   async function duplicateSavedProject(projectId: string) {
     const saved = await loadProjectById(projectId);
-    if (!saved) return;
+    if (!saved || !isProject(saved)) {
+      setNotice("Could not duplicate that project because its saved data is invalid.");
+      return;
+    }
     const now = new Date().toISOString();
     const duplicateId = makeId();
     const assetIdMap = new Map<string, string>();
     const copiedAssets = await Promise.all(saved.assets.map(async asset => {
       const blob = await getAssetBlob(asset.id, projectId);
-      if (!blob) return asset;
+      if (!blob) throw new Error(`Cannot duplicate project: media file "${asset.name}" is missing.`);
       const copiedId = makeId();
       assetIdMap.set(asset.id, copiedId);
       await saveAssetBlob(copiedId, blob, duplicateId);
