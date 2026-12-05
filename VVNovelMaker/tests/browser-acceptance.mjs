@@ -284,7 +284,8 @@ try {
   await page.getByRole("button", { name: "Scene Builder" }).click();
   await page.waitForFunction(() => document.querySelectorAll(".preview-sprite-image").length === 2);
   await page.locator(".preview-cg-image").waitFor();
-  await page.locator(".preview-overlay-image").waitFor();
+  await page.locator(".preview-overlay-image").nth(1).waitFor();
+  assert.deepEqual(await page.locator(".preview-overlay-image").evaluateAll(items => items.map(item => item.alt)), ["Scene overlay · tiny-front.png", "Scene overlay · tiny.png"], "duplicated project should preserve authored overlay order");
   const duplicatedEntryEffect = page.locator(".form-scroll .effect-editor").last().locator('[aria-label="Effect value"]');
   assert.equal(await duplicatedEntryEffect.inputValue(), "3", "project duplication should preserve Sub-scene state effects");
   await page.getByRole("button", { name: "Asset Library" }).click();

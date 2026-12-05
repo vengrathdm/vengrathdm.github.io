@@ -341,3 +341,5 @@ The first browser acceptance run for ordered overlays exposed one stale single-e
 The second browser run identified later responsive/theme CSS overrides that still assigned a lower z-index to the editor and runtime dialogue windows. Those final cascade rules are now raised above the overlay stack; the standalone dialogue rule is aligned as well. Browser acceptance checks the effective computed z-index values, not just the base declarations.
 
 The subsequent browser run advanced through runtime and portable playback and exposed one remaining stale single-overlay wait in the clean-profile ZIP-import assertion. That check now expects both imported overlays and verifies their persisted order and dialogue stacking.
+
+The duplicate-project browser path also contained a legacy single-overlay wait. It now checks both overlay assets and their order after opening the duplicated project, covering the final persistence path in the acceptance suite.
