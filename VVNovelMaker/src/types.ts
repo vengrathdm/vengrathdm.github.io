@@ -31,6 +31,8 @@ export interface CharacterStage {
   position?: "left" | "center" | "right";
   /** Higher values render in front of lower values. */
   layer?: number;
+  /** Entrance animation played when this Sub-scene is entered. */
+  entrance?: "none" | "fade" | "reveal-left" | "reveal-right" | "rise";
   /** Hidden stages retain their authored settings but are omitted from preview. */
   visible?: boolean;
 }

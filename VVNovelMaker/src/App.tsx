@@ -120,7 +120,7 @@ export default function App() {
   const [routeTestMessage, setRouteTestMessage] = useState("");
   const [previewBackgroundUrl, setPreviewBackgroundUrl] = useState("");
   const [previewCgUrl, setPreviewCgUrl] = useState("");
-  const [previewStageSprites, setPreviewStageSprites] = useState<Array<{ characterId: string; characterName: string; url: string; position: "left" | "center" | "right"; expression: string; layer: number }>>([]);
+  const [previewStageSprites, setPreviewStageSprites] = useState<Array<{ characterId: string; characterName: string; url: string; position: "left" | "center" | "right"; expression: string; layer: number; entrance: "none" | "fade" | "reveal-left" | "reveal-right" | "rise" }>>([]);
   const [previewOverlayUrls, setPreviewOverlayUrls] = useState<Array<{ id: string; url: string }>>([]);
   const projectRef = useRef(project);
   const saveTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -237,7 +237,8 @@ export default function App() {
           position: stage.position ?? defaultPosition,
           expression: stage.expression ?? character?.defaultExpression ?? "neutral",
           layer: Number.isFinite(stage.layer) ? stage.layer! : index,
-          visible: stage.visible !== false
+          visible: stage.visible !== false,
+          entrance: stage.entrance ?? "none"
         };
       });
       if (!resolvedStages.length && activeSubscene?.characterAssetId) {
@@ -248,7 +249,8 @@ export default function App() {
           position: "center" as const,
           expression: "neutral",
           layer: 0,
-          visible: true
+          visible: true,
+          entrance: "none"
         });
       }
       const stageSprites = await Promise.all(resolvedStages.filter(stage => stage.visible).map(async stage => ({
@@ -257,7 +259,8 @@ export default function App() {
         url: await loadImage(stage.spriteAssetId),
         position: stage.position as "left" | "center" | "right",
         expression: stage.expression,
-        layer: stage.layer
+        layer: stage.layer,
+        entrance: stage.entrance
       }))).then(stages => stages.filter(stage => stage.url));
       const overlays = await Promise.all((activeSubscene?.overlayAssetIds ?? []).map(async id => ({
         id,
@@ -761,6 +764,7 @@ export default function App() {
                       <label className="field"><span>Sprite</span><select value={stage.spriteAssetId ?? ""} onChange={e => updateSubscene(s => ({ ...s, characterStages: (s.characterStages ?? []).map((item, i) => i === index ? { ...item, spriteAssetId: e.target.value || undefined } : item) }))}><option value="">Character default</option>{project.assets.filter(a => ["png","jpg","jpeg","webp","gif","avif"].includes(a.extension)).map(asset => <option key={asset.id} value={asset.id}>{asset.name}</option>)}</select></label>
                       <label className="field"><span>Expression / mood</span><input list={`character-expressions-${stage.characterId}-${index}`} value={stage.expression ?? ""} placeholder="neutral" onChange={e => updateSubscene(s => ({ ...s, characterStages: (s.characterStages ?? []).map((item, i) => i === index ? { ...item, expression: e.target.value } : item) }))}/><datalist id={`character-expressions-${stage.characterId}-${index}`}>{project.characters.find(character => character.id === stage.characterId)?.expressions?.map(expression => <option key={expression.name} value={expression.name}/>)}</datalist></label>
                       <label className="field"><span>Position</span><select value={stage.position ?? "center"} onChange={e => updateSubscene(s => ({ ...s, characterStages: (s.characterStages ?? []).map((item, i) => i === index ? { ...item, position: e.target.value as "left" | "center" | "right" } : item) }))}><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select></label>
+                      <label className="field"><span>Entrance</span><select aria-label={`Entrance · ${project.characters.find(character => character.id === stage.characterId)?.name ?? "Character"}`} value={stage.entrance ?? "none"} onChange={e => updateSubscene(s => ({ ...s, characterStages: (s.characterStages ?? []).map((item, i) => i === index ? { ...item, entrance: e.target.value as "none" | "fade" | "reveal-left" | "reveal-right" | "rise" } : item) }))}><option value="none">None</option><option value="fade">Fade in</option><option value="reveal-left">Reveal from left</option><option value="reveal-right">Reveal from right</option><option value="rise">Rise into view</option></select></label>
                       <label className="field"><span>Layer order</span><input aria-label={`Layer order · ${project.characters.find(character => character.id === stage.characterId)?.name ?? "Character"}`} type="number" min="0" max="99" value={stage.layer ?? index} onChange={e => updateSubscene(s => ({ ...s, characterStages: (s.characterStages ?? []).map((item, i) => i === index ? { ...item, layer: Math.max(0, Math.min(99, Number(e.target.value) || 0)) } : item) }))}/></label>
                       <label className="field staging-visibility"><span>Visible</span><input aria-label={`Visible · ${project.characters.find(character => character.id === stage.characterId)?.name ?? "Character"}`} type="checkbox" checked={stage.visible !== false} onChange={e => updateSubscene(s => ({ ...s, characterStages: (s.characterStages ?? []).map((item, i) => i === index ? { ...item, visible: e.target.checked } : item) }))}/></label>
                       <button className="tiny-icon danger" title="Remove staged character" onClick={() => updateSubscene(s => ({ ...s, characterStages: (s.characterStages ?? []).filter((_, i) => i !== index) }))}><X size={14}/></button>
@@ -806,7 +810,7 @@ export default function App() {
               <div key={activeSubscene?.id ?? "empty"} className={`vn-preview transition-${activeSubscene?.transition ?? "cut"}`} style={previewBackgroundUrl ? { backgroundImage: `linear-gradient(180deg, #10131b55, #10131bdd), url("${previewBackgroundUrl}")`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}>
                 <div className="preview-scene-label">VISUAL NOVEL PREVIEW</div>
                 <div className="preview-character-stage">
-                  {previewStageSprites.length ? previewStageSprites.map((stage, index) => <img key={stage.characterId + index} className={`preview-sprite-image position-${stage.position}`} style={{ zIndex: stage.layer }} src={stage.url} alt={stage.characterName} title={`${stage.characterName} · ${stage.expression}`}/>) : <div className="character-silhouette">✦</div>}
+                  {previewStageSprites.length ? previewStageSprites.map((stage, index) => <img key={stage.characterId + index} className={`preview-sprite-image position-${stage.position} stage-enter-${stage.entrance}`} style={{ zIndex: stage.layer }} src={stage.url} alt={stage.characterName} title={`${stage.characterName} · ${stage.expression}`}/>) : <div className="character-silhouette">✦</div>}
                 </div>
                 {previewCgUrl && <img className="preview-cg-image" src={previewCgUrl} alt="CG / event illustration"/>}
                 {previewOverlayUrls.map((overlay, index) => <img key={overlay.id} className="preview-overlay-image" style={{ zIndex: 4 + index }} src={overlay.url} alt="Scene overlay"/> )}
@@ -901,7 +905,7 @@ export default function App() {
           <AudioPreview projectId={project.projectId} subscene={currentPlayback} playing={playing} onError={setNotice}/>
           <div key={currentPlayback?.id ?? "empty"} className={`player-stage transition-${currentPlayback?.transition ?? "cut"}`}>
             <div className="player-art" style={previewBackgroundUrl ? { backgroundImage: `linear-gradient(180deg, #10131b22, #10131b66), url("${previewBackgroundUrl}")`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}>
-              {previewStageSprites.length ? previewStageSprites.map((stage, index) => <img key={stage.characterId + index} className={`preview-sprite-image position-${stage.position}`} style={{ zIndex: stage.layer }} src={stage.url} alt={stage.characterName} title={`${stage.characterName} · ${stage.expression}`}/>) : <div className="player-star">✦</div>}
+              {previewStageSprites.length ? previewStageSprites.map((stage, index) => <img key={stage.characterId + index} className={`preview-sprite-image position-${stage.position} stage-enter-${stage.entrance}`} style={{ zIndex: stage.layer }} src={stage.url} alt={stage.characterName} title={`${stage.characterName} · ${stage.expression}`}/>) : <div className="player-star">✦</div>}
               {previewCgUrl && <img className="preview-cg-image" src={previewCgUrl} alt="CG / event illustration"/>}
               {previewOverlayUrls.map((overlay, index) => <img key={overlay.id} className="preview-overlay-image" style={{ zIndex: 2 + index }} src={overlay.url} alt="Scene overlay"/> )}
             </div>

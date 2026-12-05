@@ -8,7 +8,8 @@ import { initializeRuntimeState, type RuntimeState } from "./state-engine";
 import { readPlayableBundle } from "./playable-bundle";
 import type { Subscene, VNovelProject } from "./types";
 
-type Media = { background: string; cg: string; sprites: Array<{ id: string; name: string; url: string; position: "left" | "center" | "right"; layer: number; expression: string }>; overlays: string[] };
+type StageEntrance = "none" | "fade" | "reveal-left" | "reveal-right" | "rise";
+type Media = { background: string; cg: string; sprites: Array<{ id: string; name: string; url: string; position: "left" | "center" | "right"; layer: number; expression: string; entrance: StageEntrance }>; overlays: string[] };
 const emptyMedia: Media = { background: "", cg: "", sprites: [], overlays: [] };
 
 
@@ -263,10 +264,10 @@ export default function StandalonePlayer({ projectId }: { projectId?: string }) 
           const spriteId = stage.spriteAssetId ?? expressionSprite ?? character?.spriteAssetIds?.[0];
           const url = await loadImage(spriteId);
           const fallback = subscene.characterAssetId && stages.length === 0 ? await loadImage(subscene.characterAssetId) : "";
-          return { id: `${stage.characterId}-${index}`, name: character?.name ?? "Character", url: url || fallback, position: stage.position ?? (stages.length === 1 ? "center" : index === 0 ? "left" : "right"), layer: stage.layer ?? index, expression };
+          return { id: `${stage.characterId}-${index}`, name: character?.name ?? "Character", url: url || fallback, position: stage.position ?? (stages.length === 1 ? "center" : index === 0 ? "left" : "right"), layer: stage.layer ?? index, expression, entrance: stage.entrance ?? "none" };
         }));
         const legacySprite = stages.length === 0 ? await loadImage(subscene.characterAssetId) : "";
-        if (legacySprite) sprites.push({ id: "legacy-stage", name: "Character", url: legacySprite, position: "center", layer: 0, expression: "neutral" });
+        if (legacySprite) sprites.push({ id: "legacy-stage", name: "Character", url: legacySprite, position: "center", layer: 0, expression: "neutral", entrance: "none" });
         const overlays = await Promise.all((subscene.overlayAssetIds ?? []).map(loadImage));
         if (!cancelled) setMedia({ background, cg, sprites: sprites.filter(item => item.url), overlays: overlays.filter(Boolean) });
       } catch (reason) {
@@ -382,7 +383,7 @@ export default function StandalonePlayer({ projectId }: { projectId?: string }) 
     {error && <p className="standalone-error" role="alert">{error}<button onClick={() => setError("")} aria-label="Dismiss error"><X size={14}/></button></p>}
     {terminal ? <section className="standalone-message"><span className="eyebrow">STORY FINISHED</span><h2>{terminal}</h2><p>{notice}</p><button className="standalone-primary" onClick={restart}><RotateCcw size={15}/> Restart story</button></section> : <section className="standalone-game" aria-label="Visual novel player">
       <div key={subscene?.id ?? "empty"} className={`standalone-stage transition-${subscene?.transition ?? "cut"}`} style={backgroundStyle}>
-        {media.sprites.map(sprite => <img key={sprite.id} className={`preview-sprite-image position-${sprite.position}`} style={{ zIndex: sprite.layer }} src={sprite.url} alt={sprite.name} title={`${sprite.name} · ${sprite.expression}`}/>)}
+        {media.sprites.map(sprite => <img key={sprite.id} className={`preview-sprite-image position-${sprite.position} stage-enter-${sprite.entrance}`} style={{ zIndex: sprite.layer }} src={sprite.url} alt={sprite.name} title={`${sprite.name} · ${sprite.expression}`}/>)}
         {media.cg && <img className="preview-cg-image" src={media.cg} alt="Scene illustration"/>}
         {media.overlays.map((url,index) => <img key={url} className="preview-overlay-image" style={{ zIndex: 4 + index }} src={url} alt="Scene overlay"/>)}
         <div className="standalone-dialogue"><strong>{subscene?.speaker || "Narrator"}</strong><p aria-label={dialogueText}>{dialogueCharacters.slice(0, visibleTextLength).join("")}</p>{!dialogueComplete && <button type="button" className="dialogue-skip" onClick={() => { if (dialogueTimerRef.current !== null) { window.clearInterval(dialogueTimerRef.current); dialogueTimerRef.current = null; } setVisibleTextLength(dialogueCharacters.length); }}>Skip text</button>}

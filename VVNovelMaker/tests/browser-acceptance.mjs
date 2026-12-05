@@ -86,6 +86,7 @@ try {
   const stageRows = page.locator(".staging-row");
   await stageRows.nth(0).locator("select").nth(1).selectOption("");
   await stageRows.nth(0).locator("select").nth(2).selectOption("left");
+  await stageRows.nth(0).locator("select").nth(3).selectOption("reveal-left");
   await stageRows.nth(1).locator("select").nth(1).selectOption({ label: "tiny.png" });
   await stageRows.nth(1).locator("select").nth(2).selectOption("right");
   await stageRows.nth(0).locator("input[list]").fill("angry");
@@ -105,6 +106,7 @@ try {
   await page.waitForFunction(() => document.querySelectorAll(".preview-sprite-image").length === 2);
   assert.equal(await page.locator(".preview-sprite-image").first().evaluate(element => getComputedStyle(element).zIndex), "8", "staged sprites should honor their explicit layer order");
   assert.ok((await page.locator(".preview-sprite-image").first().getAttribute("title"))?.includes("angry"), "staged preview should retain the selected expression label");
+  assert.ok((await page.locator(".preview-sprite-image").first().getAttribute("class"))?.includes("stage-enter-reveal-left"), "the editor preview should apply the authored per-character entrance");
   await page.locator(".preview-cg-image").waitFor();
   await page.locator(".preview-overlay-image").waitFor();
   assert.ok((await page.locator(".vn-preview").getAttribute("class")).includes("transition-fade"), "Fade should be reflected in the live preview");
@@ -174,6 +176,7 @@ try {
   await portablePage.getByRole("heading", { name: "Browser Acceptance Project" }).waitFor();
   await portablePage.locator(".standalone-game").waitFor();
   await portablePage.waitForFunction(() => document.querySelectorAll(".standalone-game .preview-sprite-image").length === 2);
+  assert.ok((await portablePage.locator(".standalone-game .preview-sprite-image").first().getAttribute("class"))?.includes("stage-enter-reveal-left"), "portable player should preserve and play the authored character entrance");
   await portablePage.locator(".standalone-game .preview-cg-image").waitFor();
   await portablePage.locator(".standalone-game .preview-overlay-image").waitFor();
   await portablePage.locator(".standalone-notice").getByText(/Portable game loaded · 1 media file/).waitFor();

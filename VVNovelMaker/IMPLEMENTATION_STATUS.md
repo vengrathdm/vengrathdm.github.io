@@ -318,3 +318,8 @@ Portable player JSON save-file export/import passed the full VNovel Maker workfl
 ## Latest branch validation — portable player and save exchange (2026-12-04)
 
 The implementation is present on `main` and its latest code revision `96dd2717f2cf4636a6617fa6d88328ba2c501bb2` passed VNovel Maker workflow `47432099643` after the browser acceptance selector correction was applied in `93adb2d148bf34a0a4cfebc8d37881268a13600f` (workflow `47432514315`). The subsequent documentation revision `5ec66478b89fbecddf87a1d4d5e4ddf0c8ac6004` passed VNovel Maker workflow `47432813879`, GitHub Pages deployment `47432813006` (successful retry, attempt 2; initial deployment conflicted with an in-progress deployment), and site publish `47432813947`. Portable ZIP playback and JSON save-file exchange are validated. Self-contained offline packaging remains open.
+
+
+## Per-character entrance animations (2026-12-05)
+
+Character staging now supports an optional per-stage entrance animation: None, Fade in, Reveal from left, Reveal from right, and Rise into view. The authored setting is rendered in both the editor's live visual preview and the independent/portable player when a Sub-scene is entered. The animation uses opacity and clip-path so it does not overwrite the sprite's left/center/right positioning transform. Existing schemaVersion 1 projects remain compatible because the field is optional; the structural validator rejects unsupported values. Reduced-motion preferences disable these entrance animations. Unit validation and Chromium acceptance coverage were added; CI validation is pending.

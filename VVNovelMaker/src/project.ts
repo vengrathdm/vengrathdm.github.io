@@ -54,6 +54,7 @@ function validateStage(value: unknown, path: string): string | undefined {
   if (!optionalEnum(value.position, ["left", "center", "right"])) return `${path}.position is invalid`;
   if (value.layer !== undefined && !finiteNumber(value.layer)) return `${path}.layer must be a finite number`;
   if (value.visible !== undefined && typeof value.visible !== "boolean") return `${path}.visible must be a Boolean`;
+  if (!optionalEnum(value.entrance, ["none", "fade", "reveal-left", "reveal-right", "rise"])) return `${path}.entrance is invalid`;
   return undefined;
 }
 function validateOption(value: unknown, path: string): string | undefined {

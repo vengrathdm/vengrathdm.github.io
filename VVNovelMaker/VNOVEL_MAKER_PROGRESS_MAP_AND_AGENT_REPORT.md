@@ -16,7 +16,7 @@
 **Current baseline:** Browser Foundation 0.2  
 **Browser foundation baseline commit:** `b331690a89a6e6953d5dad2a88fbdb2dffd96764` (merge of PR #177).
 **Latest M1 implementation commit:** `e2cb42cb962c7c50bd5daebcf0082c1011f0d79c` (ZIP hardening, recovery, and project portability acceptance suite; CI run 47385201290 passed).  
-**Current report status:** The product is not feature-complete. The active implementation priorities remain Visual Presentation, Storyboard and Branching, and Characters Manager; the shared narrative runtime is a tested M3 foundation, and M8 now has its first executable independent-player surface.
+**Current report status:** The product is not feature-complete. The active implementation priorities remain Visual Presentation, Storyboard and Branching, and Characters Manager; the shared narrative runtime is a tested M3 foundation, and M8 now has a hosted portable ZIP player with JSON save exchange.
 
 ---
 
@@ -812,3 +812,10 @@ The first Pages smoke run for the character-expression commit exposed an unrelat
 - Validation status: typecheck, production build, seven unit suites, Chromium acceptance, and Pages/site publishing are pending the current GitHub Actions run. Crossfade listening checks and physical-device autoplay behavior remain unverified.
 
 - Follow-up correctness adjustment: live volume slider changes now update the active loops in a dedicated effect rather than restarting the Sub-scene audio-entry effect. This prevents moving a volume control from replaying entry-triggered SFX or voiceover.
+
+
+### 2026-12-05 — Authored per-character entrance animations
+- Extended the optional CharacterStage presentation data with a validated entrance mode: none, fade, reveal-left, reveal-right, or rise. This preserves existing schemaVersion 1 projects without migration.
+- Added the entrance selector to Character staging. The editor preview and standalone player now apply the authored entrance when the Sub-scene stage mounts; clip-path/opacity animation avoids clobbering the sprite's horizontal positioning transform.
+- Added reduced-motion overrides for the new animations and expanded project-validator and Chromium acceptance coverage. The browser test checks the editor preview and confirms the selected entrance survives ZIP export into the portable player.
+- Validation status: implementation and tests committed together; typecheck, production build, unit suites, Chromium acceptance, and Pages deployment are pending CI.

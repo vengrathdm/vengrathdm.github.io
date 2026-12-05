@@ -20,7 +20,7 @@ test("accepts legacy schemaVersion 1 projects without newer optional metadata",(
 test("accepts current optional presentation and character fields",()=>{
   const current=structuredClone(valid);
   current.projectId="project-1"; current.createdAt="2026-12-04T00:00:00.000Z";
-  current.scenes[0].subscenes[0].characterStages=[{characterId:"character-1",layer:3,visible:false,position:"left"}];
+  current.scenes[0].subscenes[0].characterStages=[{characterId:"character-1",layer:3,visible:false,position:"left",entrance:"reveal-left"}];
   current.scenes[0].subscenes[0].overlayAssetIds=["overlay-1"];
   current.characters[0].expressions=[{name:"angry",spriteAssetId:"sprite-1"}];
   current.variables.push({id:"flag-1",name:"met",type:"boolean",initialValue:false});
@@ -42,6 +42,9 @@ test("rejects invalid media staging, route metadata, and optional field types",(
   const badStage=structuredClone(valid);
   badStage.scenes[0].subscenes[0].characterStages=[{characterId:"character-1",visible:"false"}];
   assert.match(validateProject(badStage).error,/visible/);
+  const badEntrance=structuredClone(valid);
+  badEntrance.scenes[0].subscenes[0].characterStages=[{characterId:"character-1",entrance:"teleport"}];
+  assert.match(validateProject(badEntrance).error,/entrance/);
   const badRoute=structuredClone(valid);
   badRoute.connections=[{id:"edge",fromSceneId:"scene-1",toSceneId:"END",condition:"true",priority:"first"}];
   assert.match(validateProject(badRoute).error,/connections\[0\]/);
