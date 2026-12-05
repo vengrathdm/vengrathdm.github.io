@@ -148,6 +148,7 @@ try {
   await page.getByRole("button", { name: "Evaluate route" }).click();
   await page.locator(".route-test-result").getByText("No enabled route matched; this scene has no fallback.", { exact: true }).waitFor();
   await page.getByRole("button", { name: "Reset to project defaults" }).click();
+  await routeCondition.fill("");
   await page.locator(".route-flags label").filter({ hasText: "Enabled" }).locator("input").uncheck();
   await page.waitForFunction(() => {
     const edge = document.querySelector(".react-flow__edge-path");
