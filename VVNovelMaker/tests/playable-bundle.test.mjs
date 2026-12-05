@@ -11,7 +11,7 @@ async function compile(name) {
   const source = await readFile(new URL(name + ".ts", root), "utf8");
   const output = ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 } }).outputText
     .replaceAll('from "./project"', 'from "./project.mjs"')
-    .replaceAll('from "./condition-engine"', 'from "./condition-engine.mjs')
+    .replaceAll('from "./condition-engine"', 'from "./condition-engine.mjs"')
     .replaceAll('from "./zip-bundle"', 'from "./zip-bundle.mjs"');
   await writeFile(join(temp, name + ".mjs"), output);
 }
