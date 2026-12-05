@@ -810,8 +810,9 @@ export default function App() {
                     <label className="field"><span>Prompt / optional narration</span><textarea rows={3} value={activeSubscene.text} onChange={e => updateSubscene(s => ({ ...s, text: e.target.value }))}/></label>
                     <div className="subsection-title">Choice options</div>
                     {activeSubscene.options.map((option, i) => <div className="option-row" key={option.id}>
-                      <span className="option-index">{i + 1}</span><input value={option.text} onChange={e => updateSubscene(s => ({ ...s, options: s.options.map(o => o.id === option.id ? { ...o, text: e.target.value } : o) }))}/>
-                      <button className="tiny-icon" onClick={() => updateSubscene(s => ({ ...s, options: s.options.filter(o => o.id !== option.id) }))}><X size={14}/></button>
+                      <span className="option-index">{i + 1}</span><input aria-label={`Choice text · ${i + 1}`} value={option.text} onChange={e => updateSubscene(s => ({ ...s, options: s.options.map(o => o.id === option.id ? { ...o, text: e.target.value } : o) }))}/>
+                      <label className="choice-destination"><span>Destination</span><select aria-label={`Choice destination · ${option.text || `Option ${i + 1}`}`} value={option.targetSceneId ?? ""} onChange={e => updateSubscene(s => ({ ...s, options: s.options.map(o => o.id === option.id ? { ...o, targetSceneId: e.target.value || undefined } : o) }))}><option value="">Use Storyboard routes</option>{project.scenes.map(scene => <option key={scene.id} value={scene.id}>{scene.name}</option>)}</select></label>
+                      <button className="tiny-icon" aria-label={`Remove choice ${i + 1}`} onClick={() => updateSubscene(s => ({ ...s, options: s.options.filter(o => o.id !== option.id) }))}><X size={14}/></button>
                     </div>)}
                     <button className="secondary-button" onClick={() => updateSubscene(s => ({ ...s, options: [...s.options, { id: makeId(), text: "New option" }] }))}><Plus size={14}/> Add option</button>
                     {activeSubscene.options.map(option => <div className="choice-effect-block" key={`choice-effects-${option.id}`}>{renderEffectEditor(option.effects ?? [], effects => updateSubscene(s => ({ ...s, options: s.options.map(item => item.id === option.id ? { ...item, effects } : item) })), `Effects · ${option.text || "Choice option"}`)}</div>)}
@@ -845,7 +846,7 @@ export default function App() {
               setSelectedConnectionId(created.id);
               setNotice("Storyboard connection created");
             }} onEdgeClick={(_, edge) => setSelectedConnectionId(edge.id)}><Background color="#343b49" gap={22}/><MiniMap/><Controls/></ReactFlow></div>
-            <div className="graph-note">Routes are evaluated when a Game Scene finishes. Lower numeric priority wins; equal priorities preserve connection creation order. If no regular condition matches, the first enabled fallback route is used. Use blank conditions for an unconditional route.</div>
+            <div className="graph-note">Routes are evaluated when a Game Scene finishes. Lower numeric priority wins; equal priorities preserve connection creation order. If no regular condition matches, the first enabled fallback route is used. Use blank conditions for an unconditional route. A selected Choice option with a direct destination takes precedence over these connections for that playthrough.</div>
             <div className="route-editor">
               <div className="route-editor-heading"><strong>Connection properties</strong><button className="secondary-button" onClick={() => {
                 const created = { id: makeId(), fromSceneId: activeSceneId, toSceneId: "END" as const, condition: "", priority: project.connections.length + 1, fallback: false, enabled: true };
