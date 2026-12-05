@@ -148,7 +148,10 @@ try {
   await page.locator(".save-state").getByText("Preview saved to Slot 1", { exact: true }).waitFor();
   assert.equal(await page.locator(".player-stage .preview-sprite-image").count(), 2, "runtime preview should render both staged character sprites");
   await page.locator(".player-stage .preview-cg-image").waitFor();
-  await page.locator(".player-stage .preview-overlay-image").waitFor();
+  await page.locator(".player-stage .preview-overlay-image").nth(1).waitFor();
+  assert.deepEqual(await page.locator(".player-stage .preview-overlay-image").evaluateAll(items => items.map(item => item.alt)), ["Scene overlay · tiny-front.png", "Scene overlay · tiny.png"], "runtime preview should preserve authored overlay order");
+  assert.equal(await page.locator(".player-stage .preview-overlay-image").first().evaluate(element => getComputedStyle(element).zIndex), "100", "runtime overlays should render above staged character sprites");
+  assert.equal(await page.locator(".player-dialogue").evaluate(element => getComputedStyle(element).zIndex), "110", "runtime dialogue UI should remain above foreground overlays");
   assert.ok((await page.locator(".player-stage").getAttribute("class")).includes("transition-fade"), "runtime preview should apply the selected scene transition");
   const firstRuntimeStage = await page.locator(".player-stage").elementHandle();
   await page.getByRole("button", { name: "Continue" }).click();

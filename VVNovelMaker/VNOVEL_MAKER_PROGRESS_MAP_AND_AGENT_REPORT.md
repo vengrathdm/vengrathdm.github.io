@@ -834,3 +834,5 @@ The first Pages smoke run for the character-expression commit exposed an unrelat
 - Validation status: code and browser assertions committed; full CI and Pages deployment pending.
 
 - Kept the dialogue and choice interface above the new foreground overlay stack; browser acceptance checks this stacking boundary in editor and portable playback.
+
+- Corrected the runtime-preview browser assertion to expect the two-image overlay stack and verify order plus dialogue layering; the first failure was a stale single-element locator, not a product runtime error.
