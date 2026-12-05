@@ -97,6 +97,10 @@ try {
   const cgSelect = page.locator(".form-scroll label.field").filter({ hasText: "CG / event illustration" }).locator("select");
   const tinyAssetId = await cgSelect.locator("option").nth(1).getAttribute("value");
   await cgSelect.selectOption(tinyAssetId);
+  await page.getByLabel("CG placement").selectOption("behind");
+  assert.equal(await page.locator(".preview-cg-image").evaluate(element => getComputedStyle(element).zIndex), "1", "CG can be placed behind characters");
+  await page.getByLabel("CG placement").selectOption("foreground");
+  await page.getByLabel("CG fit").selectOption("cover");
   const overlaySelect = page.getByLabel("Add overlay image");
   await overlaySelect.selectOption(tinyAssetId);
   const frontAssetId = await overlaySelect.locator('option').filter({ hasText: "tiny-front.png" }).getAttribute("value");
@@ -117,6 +121,8 @@ try {
   assert.ok((await page.locator(".preview-sprite-image").first().getAttribute("class"))?.includes("stage-enter-reveal-left"), "the editor preview should apply the authored per-character entrance");
   assert.ok((await page.locator(".preview-sprite-image").first().evaluate(element => getComputedStyle(element).animationName)).includes("vn-stage-reveal-left"), "the editor preview should run the authored entrance animation");
   await page.locator(".preview-cg-image").waitFor();
+  assert.equal(await page.locator(".preview-cg-image").evaluate(element => getComputedStyle(element).objectFit), "cover", "editor preview should apply the authored CG fit");
+  assert.equal(await page.locator(".preview-cg-image").evaluate(element => getComputedStyle(element).zIndex), "3", "editor preview should place foreground CG above characters");
   await page.locator(".preview-overlay-image").nth(1).waitFor();
   assert.deepEqual(await page.locator(".preview-overlay-image").evaluateAll(items => items.map(item => item.alt)), ["Scene overlay · tiny-front.png", "Scene overlay · tiny.png"], "editor preview should honor authored overlay order");
   assert.equal(await page.locator(".preview-overlay-image").first().evaluate(element => getComputedStyle(element).zIndex), "100", "foreground overlays should render above staged character sprites");
@@ -148,6 +154,8 @@ try {
   await page.locator(".save-state").getByText("Preview saved to Slot 1", { exact: true }).waitFor();
   assert.equal(await page.locator(".player-stage .preview-sprite-image").count(), 2, "runtime preview should render both staged character sprites");
   await page.locator(".player-stage .preview-cg-image").waitFor();
+  assert.equal(await page.locator(".player-stage .preview-cg-image").evaluate(element => getComputedStyle(element).objectFit), "cover", "runtime preview should apply the authored CG fit");
+  assert.equal(await page.locator(".player-stage .preview-cg-image").evaluate(element => getComputedStyle(element).zIndex), "3", "runtime preview should place foreground CG above characters");
   await page.locator(".player-stage .preview-overlay-image").nth(1).waitFor();
   assert.deepEqual(await page.locator(".player-stage .preview-overlay-image").evaluateAll(items => items.map(item => item.alt)), ["Scene overlay · tiny-front.png", "Scene overlay · tiny.png"], "runtime preview should preserve authored overlay order");
   assert.equal(await page.locator(".player-stage .preview-overlay-image").first().evaluate(element => getComputedStyle(element).zIndex), "100", "runtime overlays should render above staged character sprites");
@@ -197,6 +205,8 @@ try {
   assert.equal(await portablePage.locator(".standalone-game .preview-sprite-image").first().evaluate(element => getComputedStyle(element).animationName), "none", "reduced-motion preference should suppress character entrance animation");
   await portablePage.emulateMedia({ reducedMotion: "no-preference" });
   await portablePage.locator(".standalone-game .preview-cg-image").waitFor();
+  assert.equal(await portablePage.locator(".standalone-game .preview-cg-image").evaluate(element => getComputedStyle(element).objectFit), "cover", "portable player should preserve the authored CG fit");
+  assert.equal(await portablePage.locator(".standalone-game .preview-cg-image").evaluate(element => getComputedStyle(element).zIndex), "3", "portable player should preserve foreground CG placement");
   await portablePage.locator(".standalone-game .preview-overlay-image").nth(1).waitFor();
   assert.deepEqual(await portablePage.locator(".standalone-game .preview-overlay-image").evaluateAll(items => items.map(item => item.alt)), ["tiny-front.png", "tiny.png"], "portable player should preserve the authored overlay stack order");
   assert.equal(await portablePage.locator(".standalone-game .preview-overlay-image").first().evaluate(element => getComputedStyle(element).zIndex), "100", "portable overlays should render above staged character sprites");
@@ -236,6 +246,8 @@ try {
   await secondPage.getByRole("button", { name: "Scene Builder" }).click();
   await secondPage.waitForFunction(() => document.querySelectorAll(".preview-sprite-image").length === 2);
   await secondPage.locator(".preview-cg-image").waitFor();
+  assert.equal(await secondPage.locator(".preview-cg-image").evaluate(element => getComputedStyle(element).objectFit), "cover", "ZIP import should preserve CG fit");
+  assert.equal(await secondPage.locator(".preview-cg-image").evaluate(element => getComputedStyle(element).zIndex), "3", "ZIP import should preserve CG placement");
   await secondPage.locator(".preview-overlay-image").nth(1).waitFor();
   assert.deepEqual(await secondPage.locator(".preview-overlay-image").evaluateAll(items => items.map(item => item.alt)), ["Scene overlay · tiny-front.png", "Scene overlay · tiny.png"], "ZIP import should preserve overlay order in the editor preview");
   assert.equal(await secondPage.locator(".dialogue-window").evaluate(element => getComputedStyle(element).zIndex), "110", "ZIP-imported project dialogue should remain above overlays");

@@ -427,3 +427,7 @@ h1,h2,h3,.brand strong,.brand span,.workspace-heading h1,.panel-header h2,.subse
 .overlay-layer-actions{display:flex;gap:3px}
 .overlay-layer-actions .tiny-icon{width:25px;height:25px}
 .overlay-layer-actions .tiny-icon:disabled{opacity:.3;cursor:not-allowed}
+
+
+/* Keep CG placement deterministic relative to character staging in both players. */
+.player-art .preview-character-stage,.standalone-stage .preview-character-stage{inset:0}
