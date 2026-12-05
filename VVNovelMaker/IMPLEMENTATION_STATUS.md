@@ -323,3 +323,8 @@ The implementation is present on `main` and its latest code revision `96dd2717f2
 ## Per-character entrance animations (2026-12-05)
 
 Character staging now supports an optional per-stage entrance animation: None, Fade in, Reveal from left, Reveal from right, and Rise into view. The authored setting is rendered in both the editor's live visual preview and the independent/portable player when a Sub-scene is entered. The animation uses opacity and clip-path so it does not overwrite the sprite's left/center/right positioning transform. Existing schemaVersion 1 projects remain compatible because the field is optional; the structural validator rejects unsupported values. Reduced-motion preferences disable these entrance animations. Unit validation and Chromium acceptance coverage were added; CI validation is pending.
+
+
+## Per-character entrance animation composition correction (2026-12-05)
+
+The standalone player's scene transition now animates the complete stage container instead of competing with the per-character sprite animation. This allows scene-level Fade/Dissolve/Slide and each character's authored entrance to play together. Reduced-motion handling now suppresses both animation layers. Chromium acceptance checks the computed animation names in the editor and portable player and verifies that reduced-motion disables the character entrance. Validation is pending CI.

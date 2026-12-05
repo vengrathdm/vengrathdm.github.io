@@ -129,9 +129,9 @@
 .standalone-error button{border:0;background:transparent;color:inherit;cursor:pointer}
 @media(max-width:720px){.standalone-header{align-items:flex-start;flex-direction:column}.standalone-actions{width:100%}.standalone-stage{min-height:380px;height:65vh}.standalone-dialogue{width:calc(100% - 20px);margin:0 10px 10px;padding:14px}.standalone-footer{gap:10px}.standalone-state{gap:8px 12px}}
 
-.standalone-stage.transition-fade .preview-sprite-image,.standalone-stage.transition-fade .preview-cg-image,.standalone-stage.transition-fade .preview-overlay-image{animation:vn-preview-fade .45s ease both}
-.standalone-stage.transition-dissolve .preview-sprite-image,.standalone-stage.transition-dissolve .preview-cg-image,.standalone-stage.transition-dissolve .preview-overlay-image{animation:vn-preview-dissolve .65s ease both}
-.standalone-stage.transition-slide .preview-sprite-image,.standalone-stage.transition-slide .preview-cg-image,.standalone-stage.transition-slide .preview-overlay-image{animation:vn-preview-slide .4s ease both}
+.standalone-stage.transition-fade{animation:vn-preview-fade .45s ease both}
+.standalone-stage.transition-dissolve{animation:vn-preview-dissolve .65s ease both}
+.standalone-stage.transition-slide{animation:vn-preview-slide .4s ease both}
 
 
 /* Respect system accessibility preferences in both the editor preview and standalone player. */
@@ -139,9 +139,7 @@
   .transition-fade .preview-character-stage,.transition-fade .preview-cg-image,.transition-fade .preview-overlay-image,
   .transition-dissolve .preview-character-stage,.transition-dissolve .preview-cg-image,.transition-dissolve .preview-overlay-image,
   .transition-slide .preview-character-stage,.transition-slide .preview-cg-image,.transition-slide .preview-overlay-image,
-  .standalone-stage.transition-fade .preview-sprite-image,.standalone-stage.transition-fade .preview-cg-image,.standalone-stage.transition-fade .preview-overlay-image,
-  .standalone-stage.transition-dissolve .preview-sprite-image,.standalone-stage.transition-dissolve .preview-cg-image,.standalone-stage.transition-dissolve .preview-overlay-image,
-  .standalone-stage.transition-slide .preview-sprite-image,.standalone-stage.transition-slide .preview-cg-image,.standalone-stage.transition-slide .preview-overlay-image,
+  .standalone-stage.transition-fade,.standalone-stage.transition-dissolve,.standalone-stage.transition-slide,
   .stage-enter-fade,.stage-enter-reveal-left,.stage-enter-reveal-right,.stage-enter-rise{animation:none!important}
 }
 
@@ -367,9 +365,9 @@ h1,h2,h3,.brand strong,.brand span,.workspace-heading h1,.panel-header h2,.subse
 .standalone-message a{color:#fff}
 .standalone-error{width:min(1120px,100%);margin:0 auto;padding:10px 12px;border:1px solid var(--vnm-border-strong);border-radius:4px;background:var(--vnm-panel-3);color:#fff;font-size:11px;display:flex;justify-content:space-between}
 .standalone-error button{border:0;background:transparent;color:inherit;cursor:pointer}
-.standalone-stage.transition-fade .preview-sprite-image,.standalone-stage.transition-fade .preview-cg-image,.standalone-stage.transition-fade .preview-overlay-image{animation:vn-preview-fade .45s ease both}
-.standalone-stage.transition-dissolve .preview-sprite-image,.standalone-stage.transition-dissolve .preview-cg-image,.standalone-stage.transition-dissolve .preview-overlay-image{animation:vn-preview-dissolve .65s ease both}
-.standalone-stage.transition-slide .preview-sprite-image,.standalone-stage.transition-slide .preview-cg-image,.standalone-stage.transition-slide .preview-overlay-image{animation:vn-preview-slide .4s ease both}
+.standalone-stage.transition-fade{animation:vn-preview-fade .45s ease both}
+.standalone-stage.transition-dissolve{animation:vn-preview-dissolve .65s ease both}
+.standalone-stage.transition-slide{animation:vn-preview-slide .4s ease both}
 @media(max-width:980px){
   .app-shell{height:auto;min-height:100vh;overflow:visible}
   .main-layout{display:flex;flex-direction:column}

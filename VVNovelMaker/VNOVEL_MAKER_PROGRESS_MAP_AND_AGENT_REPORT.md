@@ -819,3 +819,9 @@ The first Pages smoke run for the character-expression commit exposed an unrelat
 - Added the entrance selector to Character staging. The editor preview and standalone player now apply the authored entrance when the Sub-scene stage mounts; clip-path/opacity animation avoids clobbering the sprite's horizontal positioning transform.
 - Added reduced-motion overrides for the new animations and expanded project-validator and Chromium acceptance coverage. The browser test checks the editor preview and confirms the selected entrance survives ZIP export into the portable player.
 - Validation status: implementation and tests committed together; typecheck, production build, unit suites, Chromium acceptance, and Pages deployment are pending CI.
+
+
+### 2026-12-05 — Compose scene and character entrance animations
+- Adjusted standalone-player scene transitions to animate the stage container rather than overriding the sprite-level animation shorthand. Scene-level Fade, Dissolve, or Slide can now run concurrently with per-character Fade/Reveal/Rise.
+- Extended reduced-motion overrides to the standalone stage transition container and added Chromium assertions for the actual computed animation names in editor and portable playback, including suppression under reduced-motion emulation.
+- Validation status: follow-up implementation and acceptance assertions committed; full CI pending.
