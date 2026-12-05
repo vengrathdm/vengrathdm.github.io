@@ -690,7 +690,7 @@ export default function App() {
   ];
   const edges: Edge[] = project.connections.map(c => ({
     id: c.id, source: c.fromSceneId, target: c.toSceneId,
-    label: `${c.toSceneId === "END" ? "End Game" : c.condition || "Always"} · P${c.priority}${c.fallback ? " · fallback" : ""}${c.enabled === false ? " · disabled" : ""}`,
+    label: `${c.fallback ? "Fallback" : c.condition || "Always"} → ${c.toSceneId === "END" ? "End Game" : project.scenes.find(scene => scene.id === c.toSceneId)?.name ?? "Missing scene"} · P${c.priority}${c.enabled === false ? " · disabled" : ""}`,
     animated: false,
     style: { stroke: c.enabled === false ? "#596273" : c.fallback ? "#c69b62" : c.id === selectedConnectionId ? "#b5a5ff" : "#8b9bb4", strokeWidth: c.id === selectedConnectionId ? 3 : 1.5, strokeDasharray: c.enabled === false ? "5 5" : c.fallback ? "4 4" : undefined, opacity: c.enabled === false ? 0.45 : 1 }
   }));
@@ -874,8 +874,8 @@ export default function App() {
                 <label className="field"><span>Game Scene to finish</span><select value={effectiveRouteTestSceneId} onChange={e => { setRouteTestSceneId(e.target.value); setRouteTestMessage(""); }}>{project.scenes.map(scene => <option key={scene.id} value={scene.id}>{scene.name}</option>)}</select></label>
                 <button className="secondary-button" onClick={() => {
                   const result = resolveSceneRoute(effectiveRouteTestSceneId, project.connections, routeTestContext);
-                  if (result.kind === "route") setRouteTestMessage(`Next: ${project.scenes.find(scene => scene.id === result.destinationSceneId)?.name ?? result.destinationSceneId}`);
-                  else if (result.kind === "end") setRouteTestMessage("End Game");
+                  if (result.kind === "route") setRouteTestMessage(`Next: ${project.scenes.find(scene => scene.id === result.destinationSceneId)?.name ?? result.destinationSceneId} · ${result.connection.fallback ? "Fallback" : result.connection.condition || "Always"} · Priority ${result.connection.priority}`);
+                  else if (result.kind === "end") setRouteTestMessage(`End Game · ${result.connection.fallback ? "Fallback" : result.connection.condition || "Always"} · Priority ${result.connection.priority}`);
                   else if (result.kind === "none") setRouteTestMessage("No enabled route matched; this scene has no fallback.");
                   else setRouteTestMessage(`Route error: ${result.error}`);
                 }}>Evaluate route</button>
