@@ -43,6 +43,25 @@ test("choice effects and recorded choice influence the next Game Scene route",()
   assert.equal(second.kind,"scene"); assert.equal(second.sceneId,"goodbye"); assert.equal(second.subsceneId,"arrival");
   assert.equal(second.state.variables.trust,7);
 });
+test("a selected Choice direct destination takes precedence over Storyboard connections",()=>{
+  const direct=structuredClone(project);
+  direct.scenes[0].subscenes[1].options[0].targetSceneId="empty";
+  const first=startRuntime(direct,"start");
+  const selected=selectRuntimeChoice(direct,first.state,"choice","yes");
+  const result=advanceRuntime(direct,"start",1,selected);
+  assert.equal(result.kind,"scene");
+  assert.equal(result.sceneId,"empty");
+  assert.equal(result.subsceneId,undefined);
+});
+test("a removed direct Choice destination fails explicitly instead of silently routing elsewhere",()=>{
+  const direct=structuredClone(project);
+  direct.scenes[0].subscenes[1].options[0].targetSceneId="missing";
+  const first=startRuntime(direct,"start");
+  const selected=selectRuntimeChoice(direct,first.state,"choice","yes");
+  const result=advanceRuntime(direct,"start",1,selected);
+  assert.equal(result.kind,"stopped");
+  if(result.kind==="stopped") assert.equal(result.reason,"missing-destination");
+});
 test("rejects invalid or repeated choice selection without mutating runtime state",()=>{
   const first=startRuntime(project,"start");
   assert.throws(()=>selectRuntimeChoice(project,first.state,"opening","yes"),/not a Choice/);

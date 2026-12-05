@@ -27,6 +27,14 @@ test("accepts current optional presentation and character fields",()=>{
   current.variables.push({id:"flag-1",name:"met",type:"boolean",initialValue:false});
   assert.equal(validateProject(current).ok,true);
 });
+test("accepts direct Choice destinations and rejects references to missing Game Scenes",()=>{
+  const direct=structuredClone(valid);
+  direct.scenes.push({id:"scene-2",name:"Branch",subscenes:[]});
+  direct.scenes[0].subscenes[0].options=[{id:"option-1",text:"Go",targetSceneId:"scene-2"}];
+  assert.equal(validateProject(direct).ok,true);
+  direct.scenes[0].subscenes[0].options[0].targetSceneId="deleted-scene";
+  assert.match(validateProject(direct).error,/targetSceneId references a missing Game Scene/);
+});
 test("rejects malformed root records and unsupported schema versions with actionable paths",()=>{
   assert.match(validateProject(null).error,/object/);
   assert.match(validateProject({...valid,schemaVersion:2}).error,/schema version/);
