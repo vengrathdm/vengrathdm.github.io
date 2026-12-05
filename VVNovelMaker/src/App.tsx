@@ -688,12 +688,19 @@ export default function App() {
     })),
     { id: "END", position: { x: 80 + (Math.max(0, Math.min(project.scenes.length, 3) - 1)) * 130, y: 110 + Math.ceil(project.scenes.length / 3) * 160 }, data: { label: <div className="graph-node graph-end-node"><b>END GAME</b><small>Terminal state</small></div> }, style: { width: 160, borderRadius: 12, border: "1px solid #8a6f52", background: "#30271f", color: "#f1dfc7", padding: 10 } }
   ];
-  const edges: Edge[] = project.connections.map(c => ({
+  const connectionEdges: Edge[] = project.connections.map(c => ({
     id: c.id, source: c.fromSceneId, target: c.toSceneId,
     label: `${c.fallback ? "Fallback" : c.condition || "Always"} → ${c.toSceneId === "END" ? "End Game" : project.scenes.find(scene => scene.id === c.toSceneId)?.name ?? "Missing scene"} · P${c.priority}${c.enabled === false ? " · disabled" : ""}`,
     animated: false,
     style: { stroke: c.enabled === false ? "#596273" : c.fallback ? "#c69b62" : c.id === selectedConnectionId ? "#b5a5ff" : "#8b9bb4", strokeWidth: c.id === selectedConnectionId ? 3 : 1.5, strokeDasharray: c.enabled === false ? "5 5" : c.fallback ? "4 4" : undefined, opacity: c.enabled === false ? 0.45 : 1 }
   }));
+  const choiceEdges: Edge[] = project.scenes.flatMap(scene => scene.subscenes.flatMap(subscene => subscene.type === "choice"
+    ? subscene.options.filter(option => Boolean(option.targetSceneId)).map(option => ({
+      id: `choice:${option.id}`, source: scene.id, target: option.targetSceneId!,
+      label: `Choice: ${option.text || "Option"} → ${project.scenes.find(item => item.id === option.targetSceneId)?.name ?? "Missing scene"}`,
+      animated: false, style: { stroke: "#a18de5", strokeWidth: 2, strokeDasharray: "2 3" }
+    })) : []));
+  const edges: Edge[] = [...connectionEdges, ...choiceEdges];
 
   const currentPlayback = activeScene?.subscenes[playIndex] ?? activeScene?.subscenes[0];
 
@@ -845,8 +852,17 @@ export default function App() {
               updateProject(p => ({ ...p, connections: [...p.connections, created] }));
               setSelectedConnectionId(created.id);
               setNotice("Storyboard connection created");
-            }} onEdgeClick={(_, edge) => setSelectedConnectionId(edge.id)}><Background color="#343b49" gap={22}/><MiniMap/><Controls/></ReactFlow></div>
-            <div className="graph-note">Routes are evaluated when a Game Scene finishes. Lower numeric priority wins; equal priorities preserve connection creation order. If no regular condition matches, the first enabled fallback route is used. Use blank conditions for an unconditional route. A selected Choice option with a direct destination takes precedence over these connections for that playthrough.</div>
+            }} onEdgeClick={(_, edge) => {
+              if (edge.id.startsWith("choice:")) {
+                const optionId = edge.id.slice("choice:".length);
+                for (const scene of project.scenes) {
+                  const subscene = scene.subscenes.find(item => item.type === "choice" && item.options.some(option => option.id === optionId));
+                  if (subscene) { setActiveSceneId(scene.id); setActiveSubsceneId(subscene.id); setWorkspace("scene"); return; }
+                }
+              }
+              setSelectedConnectionId(edge.id);
+            }}><Background color="#343b49" gap={22}/><MiniMap/><Controls/></ReactFlow></div>
+            <div className="graph-note">Routes are evaluated when a Game Scene finishes. Lower numeric priority wins; equal priorities preserve connection creation order. If no regular condition matches, the first enabled fallback route is used. Use blank conditions for an unconditional route. A selected Choice option with a direct destination takes precedence over these connections for that playthrough. Purple dotted edges represent direct Choice destinations; select one to open its Choice editor.</div>
             <div className="route-editor">
               <div className="route-editor-heading"><strong>Connection properties</strong><button className="secondary-button" onClick={() => {
                 const created = { id: makeId(), fromSceneId: activeSceneId, toSceneId: "END" as const, condition: "", priority: project.connections.length + 1, fallback: false, enabled: true };
