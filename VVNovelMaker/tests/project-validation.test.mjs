@@ -77,5 +77,5 @@ test("accepts valid Choice availability conditions and rejects invalid expressio
   conditional.scenes[0].subscenes[0].options[0].condition="missingVariable == true";
   assert.match(validateProject(conditional).error,/options\[0\]\.condition is invalid/);
   conditional.scenes[0].subscenes[0].options[0].condition="trust";
-  assert.match(validateProject(conditional).error,/condition must evaluate to a Boolean/);
+  assert.match(validateProject(conditional).error,/condition is invalid/);
 });

@@ -125,7 +125,6 @@ test("Choice availability conditions hide unavailable options and update with ru
 test("a Choice with no available options can advance without a selection",()=>{
   const conditional=structuredClone(project);
   conditional.scenes[0].subscenes[1].options.forEach(option=>option.condition="false");
-  conditional.connections.push({id:"continue-fallback",fromSceneId:"start",toSceneId:"goodbye",condition:"",priority:99,fallback:true});
   const first=startRuntime(conditional,"start");
   const result=advanceRuntime(conditional,"start",1,first.state);
   assert.equal(result.kind,"scene");
