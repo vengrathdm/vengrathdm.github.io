@@ -73,6 +73,8 @@ function validateSubscene(value: unknown, path: string): string | undefined {
   if (!["keep", "replace", "stop"].includes(String(value.musicMode))) return `${path}.musicMode is invalid`;
   if (!optionalEnum(value.ambienceMode, ["keep", "replace", "stop"])) return `${path}.ambienceMode is invalid`;
   if (!optionalEnum(value.transition, ["cut", "fade", "dissolve", "slide"])) return `${path}.transition is invalid`;
+  if (!optionalEnum(value.cgPlacement, ["behind", "foreground"])) return `${path}.cgPlacement is invalid`;
+  if (!optionalEnum(value.cgFit, ["contain", "cover"])) return `${path}.cgFit is invalid`;
   for (const key of ["backgroundAssetId", "characterAssetId", "cgAssetId", "voiceoverAssetId", "musicAssetId", "ambienceAssetId", "sfxAssetId"]) if (!optionalString(value[key])) return `${path}.${key} must be a string when present`;
   if (value.characterStages !== undefined) {
     if (!Array.isArray(value.characterStages)) return `${path}.characterStages must be an array`;

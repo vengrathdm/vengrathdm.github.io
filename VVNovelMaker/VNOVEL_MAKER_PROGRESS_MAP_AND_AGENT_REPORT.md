@@ -842,3 +842,11 @@ The first Pages smoke run for the character-expression commit exposed an unrelat
 - Updated the clean-profile ZIP-import browser assertion to expect the two-image overlay stack and verify order plus dialogue layering after import.
 
 - Updated duplicate-project acceptance to verify the two authored overlay assets and their order after duplicating and reopening a project.
+
+
+### 2026-12-05 — CG placement and fit controls
+- Added optional Sub-scene CG placement (behind or foreground) and fit (contain or cover) properties, with legacy-safe defaults and validator checks.
+- Added authoring controls and applied the same stacking/fitting rules in editor preview, runtime preview, standalone playback, and portable ZIP playback.
+- Wrapped runtime and standalone sprites in a shared stage stacking context so behind-character CG reliably sits below all character layer values.
+- Extended project validation and Chromium acceptance to cover behind/foreground placement, cover fitting, and ZIP round-trip preservation.
+- Validation status: implementation and test updates committed; full CI and Pages deployment pending.

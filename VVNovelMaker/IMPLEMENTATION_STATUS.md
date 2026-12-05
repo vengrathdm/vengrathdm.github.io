@@ -343,3 +343,8 @@ The second browser run identified later responsive/theme CSS overrides that stil
 The subsequent browser run advanced through runtime and portable playback and exposed one remaining stale single-overlay wait in the clean-profile ZIP-import assertion. That check now expects both imported overlays and verifies their persisted order and dialogue stacking.
 
 The duplicate-project browser path also contained a legacy single-overlay wait. It now checks both overlay assets and their order after opening the duplicated project, covering the final persistence path in the acceptance suite.
+
+
+## CG placement and fit controls (2026-12-05)
+
+Sub-scene CG/event illustrations now support two authorable presentation properties: placement behind or in front of staged characters, and contain or cover fitting. These optional schemaVersion 1 fields default to foreground placement and contain fitting, preserving the existing presentation for legacy projects. The editor preview, runtime preview, standalone player, and portable ZIP player apply the same settings. The standalone/runtime character sprites now share a dedicated stage stacking context so a behind-character CG remains behind every authored character layer. Project validation rejects unsupported values; Chromium acceptance covers both placement choices, cover fitting, and ZIP round-trip playback.

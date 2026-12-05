@@ -22,6 +22,7 @@ test("accepts current optional presentation and character fields",()=>{
   current.projectId="project-1"; current.createdAt="2026-12-04T00:00:00.000Z";
   current.scenes[0].subscenes[0].characterStages=[{characterId:"character-1",layer:3,visible:false,position:"left",entrance:"reveal-left"}];
   current.scenes[0].subscenes[0].overlayAssetIds=["overlay-1"];
+  current.scenes[0].subscenes[0].cgPlacement="foreground"; current.scenes[0].subscenes[0].cgFit="cover";
   current.characters[0].expressions=[{name:"angry",spriteAssetId:"sprite-1"}];
   current.variables.push({id:"flag-1",name:"met",type:"boolean",initialValue:false});
   assert.equal(validateProject(current).ok,true);
@@ -45,6 +46,10 @@ test("rejects invalid media staging, route metadata, and optional field types",(
   const badEntrance=structuredClone(valid);
   badEntrance.scenes[0].subscenes[0].characterStages=[{characterId:"character-1",entrance:"teleport"}];
   assert.match(validateProject(badEntrance).error,/entrance/);
+  const badCg=structuredClone(valid); badCg.scenes[0].subscenes[0].cgPlacement="above-dialogue";
+  assert.match(validateProject(badCg).error,/cgPlacement/);
+  const badCgFit=structuredClone(valid); badCgFit.scenes[0].subscenes[0].cgFit="stretch";
+  assert.match(validateProject(badCgFit).error,/cgFit/);
   const badRoute=structuredClone(valid);
   badRoute.connections=[{id:"edge",fromSceneId:"scene-1",toSceneId:"END",condition:"true",priority:"first"}];
   assert.match(validateProject(badRoute).error,/connections\[0\]/);

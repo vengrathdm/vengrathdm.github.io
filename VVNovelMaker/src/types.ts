@@ -47,6 +47,10 @@ export interface Subscene {
   characterAssetId?: string;
   characterStages?: CharacterStage[];
   cgAssetId?: string;
+  /** CG position relative to staged characters. */
+  cgPlacement?: "behind" | "foreground";
+  /** How the CG artwork fills its display area. */
+  cgFit?: "contain" | "cover";
   /** Additional visual layers rendered above character sprites and below the dialogue UI. */
   overlayAssetIds?: string[];
   voiceoverAssetId?: string;
