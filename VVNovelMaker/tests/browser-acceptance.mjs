@@ -389,6 +389,7 @@ try {
   const choiceCondition = page.getByLabel("Choice condition · Option one");
   await choiceCondition.fill("trust >= 5");
   assert.equal(await choiceCondition.inputValue(), "trust >= 5", "Choice availability conditions should be editable");
+  await page.getByRole("button", { name: "Storyboard" }).click();
   await page.getByLabel("Test variable · trust").fill("5");
   await page.getByRole("button", { name: "Start simulation" }).click();
   for (let attempt = 0; attempt < 10; attempt++) {
