@@ -98,6 +98,7 @@ try {
   const tinyAssetId = await cgSelect.locator("option").nth(1).getAttribute("value");
   await cgSelect.selectOption(tinyAssetId);
   await page.getByLabel("CG placement").selectOption("behind");
+  await page.locator(".preview-cg-image").waitFor();
   assert.equal(await page.locator(".preview-cg-image").evaluate(element => getComputedStyle(element).zIndex), "1", "CG can be placed behind characters");
   await page.getByLabel("CG placement").selectOption("foreground");
   await page.getByLabel("CG fit").selectOption("cover");
