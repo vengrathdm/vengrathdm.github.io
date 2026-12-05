@@ -333,3 +333,5 @@ The standalone player's scene transition now animates the complete stage contain
 ## Ordered foreground overlay layers (2026-12-05)
 
 Scene Builder now provides an ordered overlay stack instead of relying on the browser's multi-select ordering. Authors can add, move, and remove individual overlay assets; the list is explicitly bottom-to-top, and the same order is preserved in editor preview, runtime preview, standalone playback, and portable ZIP playback. Overlay layers now use a dedicated high z-index range so they remain in front of staged characters even when character layers use values up to 99. Existing projects retain their overlayAssetIds arrays without migration. Chromium acceptance covers reorder behavior, visible stack order, foreground composition, and portable ZIP playback.
+
+The overlay stack is intentionally placed between scene artwork and dialogue UI: dialogue windows retain a higher stacking level so foreground effects cannot obscure text or choices.

@@ -832,3 +832,5 @@ The first Pages smoke run for the character-expression commit exposed an unrelat
 - Applied overlay ordering consistently to editor and standalone/portable previews, with a dedicated z-index range above character sprites (including maximum authored sprite layers).
 - Extended Chromium acceptance to import two foreground assets, reorder them, and verify that editor and portable playback preserve both the selected order and foreground stacking.
 - Validation status: code and browser assertions committed; full CI and Pages deployment pending.
+
+- Kept the dialogue and choice interface above the new foreground overlay stack; browser acceptance checks this stacking boundary in editor and portable playback.

@@ -120,6 +120,7 @@ try {
   await page.locator(".preview-overlay-image").nth(1).waitFor();
   assert.deepEqual(await page.locator(".preview-overlay-image").evaluateAll(items => items.map(item => item.alt)), ["Scene overlay · tiny-front.png", "Scene overlay · tiny.png"], "editor preview should honor authored overlay order");
   assert.equal(await page.locator(".preview-overlay-image").first().evaluate(element => getComputedStyle(element).zIndex), "100", "foreground overlays should render above staged character sprites");
+  assert.equal(await page.locator(".dialogue-window").evaluate(element => getComputedStyle(element).zIndex), "110", "editor dialogue UI should remain above foreground overlays");
   assert.ok((await page.locator(".vn-preview").getAttribute("class")).includes("transition-fade"), "Fade should be reflected in the live preview");
 
   // Add a second Sub-scene with the same transition; each entry must replay the transition.
@@ -196,6 +197,7 @@ try {
   await portablePage.locator(".standalone-game .preview-overlay-image").nth(1).waitFor();
   assert.deepEqual(await portablePage.locator(".standalone-game .preview-overlay-image").evaluateAll(items => items.map(item => item.alt)), ["tiny-front.png", "tiny.png"], "portable player should preserve the authored overlay stack order");
   assert.equal(await portablePage.locator(".standalone-game .preview-overlay-image").first().evaluate(element => getComputedStyle(element).zIndex), "100", "portable overlays should render above staged character sprites");
+  assert.equal(await portablePage.locator(".standalone-dialogue").evaluate(element => getComputedStyle(element).zIndex), "110", "portable dialogue UI should remain above foreground overlays");
   await portablePage.locator(".standalone-notice").getByText(/Portable game loaded · 2 media files/).waitFor();
   await portablePage.getByRole("button", { name: "Skip text" }).waitFor();
   await portablePage.getByRole("button", { name: "Skip text" }).click();
