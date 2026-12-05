@@ -5,7 +5,7 @@ import {
   GitBranch, Image, Layers3, Plus, Save, Settings2, SlidersHorizontal,
   Sparkles, Trash2, Users, Volume2, X
 } from "lucide-react";
-import ReactFlow, { Background, Controls, MiniMap, type Node, type Edge, type Connection } from "reactflow";
+import ReactFlow, { Background, Controls, MiniMap, useNodesState, type Node, type Edge, type Connection } from "reactflow";
 import "reactflow/dist/style.css";
 import type { Asset, GameScene, StateEffect, Subscene, VNovelProject } from "./types";
 import { createStarterProject, isProject, makeId, validateProject } from "./project";
@@ -116,6 +116,7 @@ export default function App() {
   const [savedProjects, setSavedProjects] = useState<StoredProjectSummary[]>([]);
   const [storageUsage, setStorageUsage] = useState<{ usage?: number; quota?: number }>({});
   const [selectedConnectionId, setSelectedConnectionId] = useState("");
+  const [nodes, setNodes, onNodesChange] = useNodesState<Node>([]);
   const [routeTestSceneId, setRouteTestSceneId] = useState(project.scenes[0].id);
   const [routeTestMessage, setRouteTestMessage] = useState("");
   const [routeTestVariableValues, setRouteTestVariableValues] = useState<Record<string, number | boolean | string>>({});
@@ -211,7 +212,23 @@ export default function App() {
     dispositions: Object.fromEntries(project.characters.map(character => [character.id, routeTestDispositionValues[character.id] ?? character.disposition]))
   };
   const effectiveRouteTestSceneId = project.scenes.some(scene => scene.id === routeTestSceneId) ? routeTestSceneId : project.scenes[0]?.id ?? "";
+
   const routingDiagnostics = validateRouting(project.scenes.map(scene => scene.id), project.connections, routingContext, project.scenes[0]?.id);
+
+  // The graph is controlled so drag coordinates remain stable while editing.
+  // Persist only after the drag ends; autosave then writes them with the project.
+  useEffect(() => {
+    setNodes([
+      ...project.scenes.map((scene, i) => ({
+        id: scene.id,
+        position: scene.storyboardPosition ?? { x: 80 + (i % 3) * 260, y: 80 + Math.floor(i / 3) * 160 },
+        data: { label: <div className="graph-node"><b>{scene.name}</b><small>{scene.subscenes.length} Sub-scenes</small></div> },
+        style: { width: 190, borderRadius: 12, border: "1px solid #41495a", background: "#202532", color: "#eef0f6", padding: 10 }
+      })),
+      { id: "END", position: { x: 80 + (Math.max(0, Math.min(project.scenes.length, 3) - 1)) * 130, y: 110 + Math.ceil(project.scenes.length / 3) * 160 }, data: { label: <div className="graph-node graph-end-node"><b>END GAME</b><small>Terminal state</small></div> }, style: { width: 160, borderRadius: 12, border: "1px solid #8a6f52", background: "#30271f", color: "#f1dfc7", padding: 10 } }
+    ]);
+  }, [project.scenes, setNodes]);
+
   useEffect(() => {
     let disposed = false;
     const objectUrls: string[] = [];
@@ -680,14 +697,6 @@ export default function App() {
     setNotice(`${added.length} asset(s) imported into local project storage`);
   }
 
-  const nodes: Node[] = [
-    ...project.scenes.map((scene, i) => ({
-      id: scene.id, position: { x: 80 + (i % 3) * 260, y: 80 + Math.floor(i / 3) * 160 },
-      data: { label: <div className="graph-node"><b>{scene.name}</b><small>{scene.subscenes.length} Sub-scenes</small></div> },
-      style: { width: 190, borderRadius: 12, border: "1px solid #41495a", background: "#202532", color: "#eef0f6", padding: 10 }
-    })),
-    { id: "END", position: { x: 80 + (Math.max(0, Math.min(project.scenes.length, 3) - 1)) * 130, y: 110 + Math.ceil(project.scenes.length / 3) * 160 }, data: { label: <div className="graph-node graph-end-node"><b>END GAME</b><small>Terminal state</small></div> }, style: { width: 160, borderRadius: 12, border: "1px solid #8a6f52", background: "#30271f", color: "#f1dfc7", padding: 10 } }
-  ];
   const connectionEdges: Edge[] = project.connections.map(c => ({
     id: c.id, source: c.fromSceneId, target: c.toSceneId,
     label: `${c.fallback ? "Fallback" : c.condition || "Always"} → ${c.toSceneId === "END" ? "End Game" : project.scenes.find(scene => scene.id === c.toSceneId)?.name ?? "Missing scene"} · P${c.priority}${c.enabled === false ? " · disabled" : ""}`,
@@ -850,7 +859,7 @@ export default function App() {
 
           {workspace === "storyboard" && <div className="panel graph-panel">
             <div className="panel-header"><div><h2>Game Scene Connections</h2><p>Directed narrative graph · routing conditions are configured per connection</p></div><button className="secondary-button" onClick={addScene}><Plus size={14}/> Add Scene</button></div>
-            <div className="graph-area"><ReactFlow nodes={nodes} edges={edges} fitView onConnect={(connection: Connection) => {
+            <div className="graph-area"><ReactFlow nodes={nodes} edges={edges} onNodesChange={onNodesChange} onNodeDragStop={(_, node) => updateProject(p => ({ ...p, scenes: p.scenes.map(scene => scene.id === node.id ? { ...scene, storyboardPosition: { x: node.position.x, y: node.position.y } } : scene) }))} fitView onConnect={(connection: Connection) => {
               if (!connection.source || !connection.target || connection.source === "END" || connection.source === connection.target) return;
               const created = { id: makeId(), fromSceneId: connection.source, toSceneId: connection.target, condition: "", priority: project.connections.length + 1, fallback: false, enabled: true };
               updateProject(p => ({ ...p, connections: [...p.connections, created] }));

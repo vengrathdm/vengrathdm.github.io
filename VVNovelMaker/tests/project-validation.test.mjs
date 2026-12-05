@@ -79,3 +79,14 @@ test("accepts valid Choice availability conditions and rejects invalid expressio
   conditional.scenes[0].subscenes[0].options[0].condition="trust";
   assert.match(validateProject(conditional).error,/condition is invalid/);
 });
+
+
+test("validates optional persisted Storyboard positions",()=>{
+  const positioned=structuredClone(valid);
+  positioned.scenes[0].storyboardPosition={x:420,y:180};
+  assert.equal(validateProject(positioned).ok,true);
+  positioned.scenes[0].storyboardPosition={x:Infinity,y:180};
+  assert.match(validateProject(positioned).error,/storyboardPosition must contain finite/);
+  positioned.scenes[0].storyboardPosition={x:20};
+  assert.match(validateProject(positioned).error,/storyboardPosition must contain finite/);
+});

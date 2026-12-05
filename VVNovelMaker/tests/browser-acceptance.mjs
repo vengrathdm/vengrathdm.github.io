@@ -136,6 +136,24 @@ try {
   await page.locator(".sequence-item").first().click();
 
   await page.getByRole("button", { name: "Storyboard" }).click();
+  const firstSceneNode = page.locator('.react-flow__node:not([data-id="END"])').first();
+  await firstSceneNode.waitFor();
+  const initialPosition = await firstSceneNode.evaluate(element => element.style.transform);
+  const nodeBox = await firstSceneNode.boundingBox();
+  await page.mouse.move(nodeBox.x + 90, nodeBox.y + 22);
+  await page.mouse.down();
+  await page.mouse.move(nodeBox.x + 190, nodeBox.y + 112, { steps: 10 });
+  await page.mouse.up();
+  await page.waitForTimeout(500);
+  const movedTransform = await firstSceneNode.evaluate(element => element.style.transform);
+  assert.notEqual(movedTransform, initialPosition, "Scene nodes should be draggable on the Storyboard canvas");
+  await page.waitForTimeout(900);
+  await page.reload();
+  await page.locator(".project-tree").waitFor();
+  await page.getByRole("button", { name: "Storyboard" }).click();
+  await page.locator('.react-flow__node:not([data-id="END"])').first().waitFor();
+  const persistedTransform = await page.locator('.react-flow__node:not([data-id="END"])').first().evaluate(element => element.style.transform);
+  assert.equal(persistedTransform, movedTransform, "dragged Scene positions should persist across reload");
   await page.getByRole("button", { name: "Add End Game route" }).click();
   await page.locator('.react-flow__node[data-id="END"]').getByText("END GAME").waitFor();
   assert.ok(await page.locator(".react-flow__edge").count() >= 1, "End Game routes should connect to the visible terminal graph node");

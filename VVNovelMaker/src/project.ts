@@ -101,6 +101,7 @@ function validateProjectShape(value: unknown): string | undefined {
     const scene = scenes[i], path = `scenes[${i}]`;
     if (!record(scene)) return `${path} must be an object`;
     if (!requiredString(scene.id) || !requiredString(scene.name) || !Array.isArray(scene.subscenes)) return `${path} has invalid identity or Sub-scenes`;
+    if (scene.storyboardPosition !== undefined && (!record(scene.storyboardPosition) || !finiteNumber(scene.storyboardPosition.x) || !finiteNumber(scene.storyboardPosition.y))) return `${path}.storyboardPosition must contain finite x and y coordinates`;
     for (let j = 0; j < scene.subscenes.length; j++) { const issue = validateSubscene(scene.subscenes[j], `${path}.subscenes[${j}]`); if (issue) return issue; }
   }
   const knownSceneIds = new Set(scenes.map(scene => (scene as Record<string, unknown>).id as string));

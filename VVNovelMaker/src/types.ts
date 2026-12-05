@@ -72,6 +72,8 @@ export interface GameScene {
   id: string;
   name: string;
   subscenes: Subscene[];
+  /** Optional persisted Storyboard canvas coordinates in flow-space pixels. */
+  storyboardPosition?: { x: number; y: number };
 }
 
 export interface GameVariable {
