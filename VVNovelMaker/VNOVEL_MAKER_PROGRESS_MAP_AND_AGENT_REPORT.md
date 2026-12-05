@@ -854,3 +854,4 @@ The first Pages smoke run for the character-expression commit exposed an unrelat
 - Stabilized the final offline-reload acceptance by waiting for the duplicated project title to be restored from local storage before asserting it; the prior failure sampled the initial starter-project title too early.
 
 - Added direct Choice destination authoring and runtime routing; the latest selected Choice controls direct routing: a selected direct target takes precedence over Storyboard graph connections, while an unassigned latest choice defers to condition/priority/fallback routing. Added cross-reference validation and runtime/browser coverage.
+- Route evaluation results now include the matched condition/fallback and priority; graph edge labels show the route, destination, priority, and disabled state.

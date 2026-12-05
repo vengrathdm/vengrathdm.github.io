@@ -20,6 +20,7 @@ export interface StateEffect {
 export interface ChoiceOption {
   id: string;
   text: string;
+  /** Optional direct destination after the containing Game Scene completes. */
   targetSceneId?: string;
   effects?: StateEffect[];
 }

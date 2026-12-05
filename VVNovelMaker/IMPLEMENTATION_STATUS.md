@@ -355,3 +355,5 @@ The CG browser run passed the CG-specific preview checks and reached the final o
 ## Choice destination routing (2026-12-05)
 
 Choice options can now target a specific Game Scene directly or defer to the Storyboard route graph. At Game Scene completion, the most recently encountered selected Choice with a direct destination overrides graph routing for that playthrough; choices without a direct destination continue through the existing condition/priority/fallback resolver. Missing destination references are rejected by project validation. Runtime tests cover routing precedence and deleted destinations, and browser acceptance covers destination authoring and clearing the direct target.
+
+The route evaluator also reports the matched condition (or fallback/unconditional route) and its priority in the result, while graph edge labels show the condition/fallback, destination, priority, and disabled state.

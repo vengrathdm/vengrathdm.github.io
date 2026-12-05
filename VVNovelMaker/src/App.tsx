@@ -869,7 +869,7 @@ export default function App() {
               </> : <p className="empty-state">Select a graph connection or add an End Game route to edit its routing properties.</p>}
             </div>
             <div className="route-inspector">
-              <div className="route-editor-heading"><strong>Route evaluator</strong><span>Initial project state</span></div>
+              <div className="route-editor-heading"><strong>Route evaluator</strong><span>Scenario test state</span></div>
               <div className="route-test-controls">
                 <label className="field"><span>Game Scene to finish</span><select value={effectiveRouteTestSceneId} onChange={e => { setRouteTestSceneId(e.target.value); setRouteTestMessage(""); }}>{project.scenes.map(scene => <option key={scene.id} value={scene.id}>{scene.name}</option>)}</select></label>
                 <button className="secondary-button" onClick={() => {
