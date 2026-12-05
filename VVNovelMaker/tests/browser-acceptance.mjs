@@ -143,7 +143,7 @@ try {
   await routeCondition.fill("trust >= 5");
   await page.getByLabel("Test variable · trust").fill("6");
   await page.getByRole("button", { name: "Evaluate route" }).click();
-  await page.locator(".route-test-result").getByText("End Game", { exact: true }).waitFor();
+  await page.locator(".route-test-result").getByText(/^End Game · trust >= 5 · Priority/).waitFor();
   await page.getByLabel("Test variable · trust").fill("2");
   await page.getByRole("button", { name: "Evaluate route" }).click();
   await page.locator(".route-test-result").getByText("No enabled route matched; this scene has no fallback.", { exact: true }).waitFor();
