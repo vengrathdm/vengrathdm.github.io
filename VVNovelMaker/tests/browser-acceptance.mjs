@@ -248,7 +248,7 @@ try {
   await deleteConfirmation;
   await page.waitForFunction(() => !Array.from(document.querySelectorAll(".project-library-item strong")).some(item => item.textContent === "Browser Acceptance Project"));
   await duplicateRow.getByRole("button", { name: "Open" }).click();
-  await page.waitForFunction(() => document.querySelector<HTMLInputElement>('[aria-label="Project name"]')?.value === "Browser Acceptance Project Copy");
+  await page.waitForFunction(() => document.querySelector('[aria-label="Project name"]')?.value === "Browser Acceptance Project Copy");
   assert.equal(await page.getByRole("textbox", { name: "Project name" }).inputValue(), "Browser Acceptance Project Copy", "opening the duplicate should load its project title");
   await page.getByRole("button", { name: "Character Manager" }).click();
   const duplicatedExpression = page.locator(".character-profile").first().locator(".character-expression-row");
@@ -264,7 +264,7 @@ try {
   await page.locator(".asset-card").filter({ hasText: "tiny.png" }).waitFor();
   await page.reload();
   await page.locator(".save-state").getByText("Last opened project restored", { exact: true }).waitFor();
-  await page.waitForFunction(() => document.querySelector<HTMLInputElement>('[aria-label="Project name"]')?.value === "Browser Acceptance Project Copy");
+  await page.waitForFunction(() => document.querySelector('[aria-label="Project name"]')?.value === "Browser Acceptance Project Copy");
   assert.equal(await page.getByRole("textbox", { name: "Project name" }).inputValue(), "Browser Acceptance Project Copy", "reloading should restore the duplicated project title");
 
   // Launch the project in its separate player route and verify it runs without editor chrome.
@@ -284,7 +284,7 @@ try {
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
   await page.reload();
   await page.locator(".save-state").getByText("Last opened project restored", { exact: true }).waitFor();
-  await page.waitForFunction(() => document.querySelector<HTMLInputElement>('[aria-label="Project name"]')?.value === "Browser Acceptance Project Copy");
+  await page.waitForFunction(() => document.querySelector('[aria-label="Project name"]')?.value === "Browser Acceptance Project Copy");
   assert.equal(await page.getByRole("textbox", { name: "Project name" }).inputValue(), "Browser Acceptance Project Copy", "offline reload should restore the duplicated project title");
   await context.setOffline(true);
   await page.reload();
