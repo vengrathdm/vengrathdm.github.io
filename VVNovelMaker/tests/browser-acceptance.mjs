@@ -201,7 +201,7 @@ try {
   assert.deepEqual(await portablePage.locator(".standalone-game .preview-overlay-image").evaluateAll(items => items.map(item => item.alt)), ["tiny-front.png", "tiny.png"], "portable player should preserve the authored overlay stack order");
   assert.equal(await portablePage.locator(".standalone-game .preview-overlay-image").first().evaluate(element => getComputedStyle(element).zIndex), "100", "portable overlays should render above staged character sprites");
   assert.equal(await portablePage.locator(".standalone-dialogue").evaluate(element => getComputedStyle(element).zIndex), "110", "portable dialogue UI should remain above foreground overlays");
-  await portablePage.locator(".standalone-notice").getByText(/Portable game loaded · 2 media files/).waitFor();
+  await portablePage.locator(".standalone-notice").getByText(/Portable game loaded · 2 media file/).waitFor();
   await portablePage.getByRole("button", { name: "Skip text" }).waitFor();
   await portablePage.getByRole("button", { name: "Skip text" }).click();
   await portablePage.locator(".standalone-dialogue p").getByText("Recovery checkpoint content", { exact: true }).waitFor();
@@ -228,7 +228,7 @@ try {
   await secondPage.goto(origin);
   await secondPage.locator(".project-tree").waitFor();
   await secondPage.locator('input[type="file"][accept*=".zip"]').setInputFiles(zipPath);
-  await secondPage.locator(".save-state").getByText(/Project bundle imported with 2 assets/).waitFor();
+  await secondPage.locator(".save-state").getByText(/Project bundle imported with 2 asset/).waitFor();
   await secondPage.getByRole("button", { name: "Character Manager" }).click();
   const importedExpression = secondPage.locator(".character-profile").first().locator(".character-expression-row");
   assert.equal(await importedExpression.locator('input[aria-label="Expression name · Anna"]').inputValue(), "angry", "ZIP import should preserve named character expressions");
