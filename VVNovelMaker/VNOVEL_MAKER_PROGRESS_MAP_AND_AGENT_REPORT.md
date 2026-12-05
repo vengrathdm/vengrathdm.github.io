@@ -861,3 +861,17 @@ The first Pages smoke run for the character-expression commit exposed an unrelat
 ## Conditional Choice availability (2026-12-05)
 
 Choice options now support an optional availability condition using the same safe expression language as Storyboard routes. Conditions are evaluated against the current runtime variables and character dispositions, with empty conditions preserving the legacy always-available behavior. False conditions hide the option in both the editor runtime preview and standalone player. If every option is unavailable, the player explains that no options currently apply and allows the story to continue; otherwise a player must select one of the visible options before advancing. Runtime selection rechecks the condition against the current state, so hidden options cannot be selected through stale UI or direct runtime calls. Invalid expressions are surfaced as errors rather than silently treated as false. Project validation checks the expression against initial project state, and runtime tests cover state changes, invalid expressions, unavailable selections, and the no-options path. Chromium acceptance covers condition authoring.
+
+
+## Storyboard branch debugger and saved canvas layout (2026-12-05)
+
+The Storyboard graph now uses controlled React Flow nodes. Authors can drag Game Scene blocks freely; each drag completion stores the scene's flow-space x/y coordinates in the project as optional `storyboardPosition`. Existing projects without positions continue to use the established automatic grid placement. Project validation rejects malformed or non-finite coordinates, and the normal project autosave/JSON/ZIP pathways carry the positions with the project.
+
+A Branch debugger has been added beneath the route evaluator. It starts the shared runtime at the selected Game Scene using the current temporary variable/disposition overrides, advances through Sub-scenes, evaluates Choice availability, applies selected Choice effects, and displays live variable/disposition values. Its execution trace records scene entry, selected choices, direct Choice destinations, Storyboard route condition/fallback and priority, and terminal/error outcomes. The debugger is isolated from authored defaults and real save slots.
+
+Validation includes project-position schema tests, Chromium drag-and-reload persistence acceptance, and a simulated conditional Choice path through a direct destination. These checks are automated Chromium coverage, not manual cross-browser/device testing.
+
+
+### Next implementation step
+
+Continue branching work with debugger affordances for stepping backward, editing/replaying a scenario from a trace point, and validating graph reachability. Preserve Storyboard positions through project duplication/import/export and keep the layout editor independent of runtime route semantics.

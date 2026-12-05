@@ -434,3 +434,24 @@ h1,h2,h3,.brand strong,.brand span,.workspace-heading h1,.panel-header h2,.subse
 
 
 .route-test-state{margin-top:16px;padding-top:13px;border-top:1px solid #303849}.route-test-value-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:9px}.route-test-value-grid .field{margin:0}.route-test-value-grid input,.route-test-value-grid select{width:100%;min-width:0;padding:8px 9px;border:1px solid #394355;border-radius:7px;background:#202735;color:#e7ebf3;font:inherit;font-size:11px}
+
+
+/* Storyboard node layout persistence and interactive branch simulation. */
+.branch-debugger{margin-top:16px;padding:13px;border:1px solid var(--vnm-border);border-radius:5px;background:var(--vnm-panel-2)}
+.branch-debugger .route-editor-heading{margin-bottom:7px}
+.debug-current{display:flex;flex-direction:column;gap:4px;padding:10px;border:1px solid var(--vnm-border);border-radius:4px;background:var(--vnm-panel)}
+.debug-current strong{font-size:13px;color:#fff}
+.debug-current span{font-size:10px;color:var(--vnm-muted)}
+.debug-current p{margin:4px 0 0;color:#d4d8e1;font-size:11px;line-height:1.5}
+.debug-choice-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.debug-choice-list button:disabled{opacity:.42;cursor:not-allowed}
+.debug-state-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:10px}
+.debug-state-grid>div{display:flex;flex-direction:column;gap:4px;padding:9px;border:1px solid var(--vnm-border);border-radius:4px;background:var(--vnm-panel);font-size:10px;color:var(--vnm-muted)}
+.debug-state-grid strong{font-size:11px;color:#fff;margin-bottom:2px}
+.debug-advance{margin-top:10px}
+.debug-trace{display:grid;gap:6px;margin-top:12px;padding-top:10px;border-top:1px solid var(--vnm-border)}
+.debug-trace>strong{font-size:11px;color:#fff}
+.debug-trace>div{display:flex;align-items:flex-start;gap:8px;color:#d1d6e0;font-size:10px;line-height:1.45}
+.debug-trace>div>span{display:grid;place-items:center;flex:0 0 18px;height:18px;border-radius:3px;background:var(--vnm-panel-3);color:var(--vnm-muted);font-variant-numeric:tabular-nums}
+.graph-area .react-flow__node{cursor:grab}
+.graph-area .react-flow__node:active{cursor:grabbing}

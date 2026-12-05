@@ -371,6 +371,17 @@ try {
   const choiceCondition = page.getByLabel("Choice condition · Option one");
   await choiceCondition.fill("trust >= 5");
   assert.equal(await choiceCondition.inputValue(), "trust >= 5", "Choice availability conditions should be editable");
+  await page.getByLabel("Test variable · trust").fill("5");
+  await page.getByRole("button", { name: "Start simulation" }).click();
+  for (let attempt = 0; attempt < 10; attempt++) {
+    if (await page.getByRole("button", { name: "Choose: Option one" }).count()) break;
+    const advance = page.getByRole("button", { name: "Advance simulation" });
+    if (!(await advance.count()) || await advance.isDisabled()) break;
+    await advance.click();
+  }
+  await page.getByRole("button", { name: "Choose: Option one" }).click();
+  await page.getByRole("button", { name: "Advance simulation" }).click();
+  await page.locator(".debug-trace").getByText(/Route → Game Scene 2 · direct Choice: Option one/).waitFor();
   await page.waitForTimeout(800);
   assert.deepEqual(pageErrors, [], "the editor should not emit uncaught browser errors");
   console.log("Chromium acceptance passed: project recovery, layered visual authoring preview, ZIP round-trip of visual references, duplicate/delete media isolation, and offline restoration.");
