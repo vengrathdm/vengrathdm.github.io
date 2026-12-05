@@ -53,6 +53,18 @@ test("a selected Choice direct destination takes precedence over Storyboard conn
   assert.equal(result.sceneId,"empty");
   assert.equal(result.subsceneId,undefined);
 });
+test("a later selected Choice without a direct target defers back to Storyboard routing",()=>{
+  const direct=structuredClone(project);
+  direct.scenes[0].subscenes[1].options[0].targetSceneId="empty";
+  direct.scenes[0].subscenes.push(sub("later-choice","choice",[],[{id:"defer",text:"Use graph"}]));
+  direct.connections.push({id:"fallback",fromSceneId:"start",toSceneId:"goodbye",condition:"",priority:99,fallback:true});
+  const first=startRuntime(direct,"start");
+  const selectedFirst=selectRuntimeChoice(direct,first.state,"choice","yes");
+  const selectedLatest=selectRuntimeChoice(direct,selectedFirst,"later-choice","defer");
+  const result=advanceRuntime(direct,"start",2,selectedLatest);
+  assert.equal(result.kind,"scene");
+  assert.equal(result.sceneId,"goodbye");
+});
 test("a removed direct Choice destination fails explicitly instead of silently routing elsewhere",()=>{
   const direct=structuredClone(project);
   direct.scenes[0].subscenes[1].options[0].targetSceneId="missing";
