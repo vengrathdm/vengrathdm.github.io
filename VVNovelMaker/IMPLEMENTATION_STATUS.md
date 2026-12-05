@@ -348,3 +348,5 @@ The duplicate-project browser path also contained a legacy single-overlay wait. 
 ## CG placement and fit controls (2026-12-05)
 
 Sub-scene CG/event illustrations now support two authorable presentation properties: placement behind or in front of staged characters, and contain or cover fitting. These optional schemaVersion 1 fields default to foreground placement and contain fitting, preserving the existing presentation for legacy projects. The editor preview, runtime preview, standalone player, and portable ZIP player apply the same settings. The standalone/runtime character sprites now share a dedicated stage stacking context so a behind-character CG remains behind every authored character layer. Project validation rejects unsupported values; Chromium acceptance covers both placement choices, cover fitting, and ZIP round-trip playback.
+
+The CG browser run passed the CG-specific preview checks and reached the final offline-reload acceptance. That last assertion sampled the project title before the asynchronous IndexedDB restore completed; it now waits for the restored title, matching the existing online-reload check.

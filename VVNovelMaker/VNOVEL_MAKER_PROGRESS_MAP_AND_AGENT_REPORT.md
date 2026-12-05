@@ -850,3 +850,5 @@ The first Pages smoke run for the character-expression commit exposed an unrelat
 - Wrapped runtime and standalone sprites in a shared stage stacking context so behind-character CG reliably sits below all character layer values.
 - Extended project validation and Chromium acceptance to cover behind/foreground placement, cover fitting, and ZIP round-trip preservation.
 - Validation status: implementation and test updates committed; full CI and Pages deployment pending.
+
+- Stabilized the final offline-reload acceptance by waiting for the duplicated project title to be restored from local storage before asserting it; the prior failure sampled the initial starter-project title too early.

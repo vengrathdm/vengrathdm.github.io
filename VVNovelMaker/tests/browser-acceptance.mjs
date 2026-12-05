@@ -330,6 +330,7 @@ try {
   await context.setOffline(true);
   await page.reload();
   await page.getByRole("textbox", { name: "Project name" }).waitFor();
+  await page.waitForFunction(() => document.querySelector('[aria-label="Project name"]')?.value === "Browser Acceptance Project Copy");
   assert.equal(await page.getByRole("textbox", { name: "Project name" }).inputValue(), "Browser Acceptance Project Copy", "offline reload should restore the duplicated project title");
   assert.equal(await page.evaluate(() => navigator.onLine), false, "offline reload should run with the network disabled");
   await context.setOffline(false);
