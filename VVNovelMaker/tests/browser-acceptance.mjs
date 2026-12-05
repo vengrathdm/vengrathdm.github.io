@@ -150,7 +150,7 @@ try {
   await page.getByRole("button", { name: "Reset to project defaults" }).click();
   await page.locator(".route-flags label").filter({ hasText: "Enabled" }).locator("input").uncheck();
   assert.ok(await page.locator(".react-flow__edge").count() >= 1, "disabled routes should remain visible in the graph for editing");
-  assert.ok((await page.locator(".react-flow__edge").first().getAttribute("style"))?.includes("opacity"), "disabled routes should be visually de-emphasized");
+  assert.equal(await page.locator(".react-flow__edge-path").first().evaluate(element => getComputedStyle(element).opacity), "0.45", "disabled routes should be visually de-emphasized");
   await page.getByRole("button", { name: "Scene Builder" }).click();
 
   // Add a Sub-scene entry effect and verify the runtime applies it on entry.
