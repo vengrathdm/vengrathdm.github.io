@@ -11,10 +11,11 @@ async function compile(name) {
   const source = await readFile(new URL(name + ".ts", root), "utf8");
   const output = ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 } }).outputText
     .replaceAll('from "./project"', 'from "./project.mjs"')
+    .replaceAll('from "./condition-engine"', 'from "./condition-engine.mjs')
     .replaceAll('from "./zip-bundle"', 'from "./zip-bundle.mjs"');
   await writeFile(join(temp, name + ".mjs"), output);
 }
-await Promise.all(["project", "zip-bundle", "playable-bundle"].map(compile));
+await Promise.all(["condition-engine", "project", "zip-bundle", "playable-bundle"].map(compile));
 const { createStoredZip } = await import(pathToFileURL(join(temp, "zip-bundle.mjs")));
 const { readPlayableBundle } = await import(pathToFileURL(join(temp, "playable-bundle.mjs")));
 const project = { schemaVersion: 1, projectId: "portable-1", name: "Portable Test", scenes: [{ id: "scene-1", name: "Opening", subscenes: [{ id: "sub-1", type: "dialogue", title: "Start", speaker: "Narrator", text: "Hello", musicMode: "keep", options: [] }] }], characters: [], variables: [], assets: [{ id: "image-1", name: "tiny.png", path: "asset://image-1", extension: "png", category: "background" }], connections: [] };
