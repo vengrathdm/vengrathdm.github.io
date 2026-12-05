@@ -825,3 +825,10 @@ The first Pages smoke run for the character-expression commit exposed an unrelat
 - Adjusted standalone-player scene transitions to animate the stage container rather than overriding the sprite-level animation shorthand. Scene-level Fade, Dissolve, or Slide can now run concurrently with per-character Fade/Reveal/Rise.
 - Extended reduced-motion overrides to the standalone stage transition container and added Chromium assertions for the actual computed animation names in editor and portable playback, including suppression under reduced-motion emulation.
 - Validation status: follow-up implementation and acceptance assertions committed; full CI pending.
+
+
+### 2026-12-05 — Ordered foreground overlay layers
+- Replaced the order-ambiguous multi-select overlay authoring control with an explicit stack that adds, moves up/down, and removes assets; list order is bottom-to-top.
+- Applied overlay ordering consistently to editor and standalone/portable previews, with a dedicated z-index range above character sprites (including maximum authored sprite layers).
+- Extended Chromium acceptance to import two foreground assets, reorder them, and verify that editor and portable playback preserve both the selected order and foreground stacking.
+- Validation status: code and browser assertions committed; full CI and Pages deployment pending.

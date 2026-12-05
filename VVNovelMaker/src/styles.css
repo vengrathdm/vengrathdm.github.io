@@ -52,7 +52,7 @@
 .preview-sprite-image.position-center{left:50%;transform:translateX(-50%)}
 .preview-sprite-image.position-right{right:5%;transform:translateX(0)}
 .preview-cg-image{position:absolute;inset:38px 0 96px;width:100%;height:calc(100% - 134px);object-fit:contain;z-index:3;pointer-events:none}
-.preview-overlay-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:4;pointer-events:none}
+.preview-overlay-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:100;pointer-events:none}
 .transition-fade .preview-character-stage,.transition-fade .preview-cg-image,.transition-fade .preview-overlay-image{animation:vn-preview-fade .45s ease both}
 .transition-dissolve .preview-character-stage,.transition-dissolve .preview-cg-image,.transition-dissolve .preview-overlay-image{animation:vn-preview-dissolve .65s ease both}
 .transition-slide .preview-character-stage,.transition-slide .preview-cg-image,.transition-slide .preview-overlay-image{animation:vn-preview-slide .4s ease both}
@@ -417,3 +417,13 @@ h1,h2,h3,.brand strong,.brand span,.workspace-heading h1,.panel-header h2,.subse
 .scene-title-input{width:min(420px,70vw);max-width:100%;padding:2px 5px;margin-left:-5px;border:1px solid transparent;border-radius:3px;background:transparent;color:#fff;font:400 19px "Voltaire","Fira Sans",sans-serif}
 .scene-title-input:hover,.scene-title-input:focus{border-color:var(--vnm-border-strong);outline:none}
 .scene-heading-copy p{font:400 11px "Fira Sans",system-ui,sans-serif;color:var(--vnm-muted);margin:0}
+
+
+/* Authored overlay stack: list order controls back-to-front composition. */
+.overlay-layer-list{display:grid;gap:6px;margin:8px 0 12px;padding:8px;border:1px solid var(--vnm-border);border-radius:4px;background:var(--vnm-panel-2)}
+.overlay-layer-row{display:flex;align-items:center;gap:8px;min-width:0;padding:5px 7px;border:1px solid var(--vnm-border);border-radius:3px;background:var(--vnm-panel)}
+.overlay-layer-index{display:grid;place-items:center;flex:0 0 22px;height:22px;border-radius:3px;background:var(--vnm-panel-3);color:var(--vnm-muted);font-size:10px;font-variant-numeric:tabular-nums}
+.overlay-layer-row>strong{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;font-weight:500}
+.overlay-layer-actions{display:flex;gap:3px}
+.overlay-layer-actions .tiny-icon{width:25px;height:25px}
+.overlay-layer-actions .tiny-icon:disabled{opacity:.3;cursor:not-allowed}

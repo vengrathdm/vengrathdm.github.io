@@ -66,10 +66,14 @@ try {
 
   await page.getByRole("button", { name: "Asset Library" }).click();
   const png = join(temp, "tiny.png");
-  await writeFile(png, Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+j0ioAAAAASUVORK5CYII=", "base64"));
+  const pngFront = join(temp, "tiny-front.png");
+  const pngBytes = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+j0ioAAAAASUVORK5CYII=", "base64");
+  await writeFile(png, pngBytes);
+  await writeFile(pngFront, pngBytes);
   await page.getByRole("button", { name: "Import Assets" }).first().click();
-  await page.locator('input[type="file"][accept^="image/"]').setInputFiles(png);
+  await page.locator('input[type="file"][accept^="image/"]').setInputFiles([png, pngFront]);
   await page.locator(".asset-card").filter({ hasText: "tiny.png" }).waitFor();
+  await page.locator(".asset-card").filter({ hasText: "tiny-front.png" }).waitFor();
 
   // Define a reusable character expression and bind it to a sprite asset.
   await page.getByRole("button", { name: "Character Manager" }).click();
@@ -93,8 +97,12 @@ try {
   const cgSelect = page.locator(".form-scroll label.field").filter({ hasText: "CG / event illustration" }).locator("select");
   const tinyAssetId = await cgSelect.locator("option").nth(1).getAttribute("value");
   await cgSelect.selectOption(tinyAssetId);
-  const overlaySelect = page.locator(".form-scroll label.field").filter({ hasText: "Overlay images" }).locator("select");
-  await overlaySelect.selectOption([tinyAssetId]);
+  const overlaySelect = page.getByLabel("Add overlay image");
+  await overlaySelect.selectOption(tinyAssetId);
+  const frontAssetId = await overlaySelect.locator('option').filter({ hasText: "tiny-front.png" }).getAttribute("value");
+  await overlaySelect.selectOption(frontAssetId);
+  await page.getByRole("button", { name: "Move overlay tiny.png down" }).click();
+  assert.deepEqual(await page.locator(".overlay-layer-row strong").allTextContents(), ["tiny-front.png", "tiny.png"], "overlay stack controls should reorder layers from back to front");
   await page.locator(".form-scroll label.field").filter({ hasText: "Scene transition" }).locator("select").selectOption("fade");
   await page.waitForFunction(() => document.querySelectorAll(".preview-sprite-image").length === 2);
   await page.getByLabel("Layer order · Anna").first().fill("8");
@@ -109,7 +117,9 @@ try {
   assert.ok((await page.locator(".preview-sprite-image").first().getAttribute("class"))?.includes("stage-enter-reveal-left"), "the editor preview should apply the authored per-character entrance");
   assert.ok((await page.locator(".preview-sprite-image").first().evaluate(element => getComputedStyle(element).animationName)).includes("vn-stage-reveal-left"), "the editor preview should run the authored entrance animation");
   await page.locator(".preview-cg-image").waitFor();
-  await page.locator(".preview-overlay-image").waitFor();
+  await page.locator(".preview-overlay-image").nth(1).waitFor();
+  assert.deepEqual(await page.locator(".preview-overlay-image").evaluateAll(items => items.map(item => item.alt)), ["Scene overlay · tiny-front.png", "Scene overlay · tiny.png"], "editor preview should honor authored overlay order");
+  assert.equal(await page.locator(".preview-overlay-image").first().evaluate(element => getComputedStyle(element).zIndex), "100", "foreground overlays should render above staged character sprites");
   assert.ok((await page.locator(".vn-preview").getAttribute("class")).includes("transition-fade"), "Fade should be reflected in the live preview");
 
   // Add a second Sub-scene with the same transition; each entry must replay the transition.
@@ -183,8 +193,10 @@ try {
   assert.equal(await portablePage.locator(".standalone-game .preview-sprite-image").first().evaluate(element => getComputedStyle(element).animationName), "none", "reduced-motion preference should suppress character entrance animation");
   await portablePage.emulateMedia({ reducedMotion: "no-preference" });
   await portablePage.locator(".standalone-game .preview-cg-image").waitFor();
-  await portablePage.locator(".standalone-game .preview-overlay-image").waitFor();
-  await portablePage.locator(".standalone-notice").getByText(/Portable game loaded · 1 media file/).waitFor();
+  await portablePage.locator(".standalone-game .preview-overlay-image").nth(1).waitFor();
+  assert.deepEqual(await portablePage.locator(".standalone-game .preview-overlay-image").evaluateAll(items => items.map(item => item.alt)), ["tiny-front.png", "tiny.png"], "portable player should preserve the authored overlay stack order");
+  assert.equal(await portablePage.locator(".standalone-game .preview-overlay-image").first().evaluate(element => getComputedStyle(element).zIndex), "100", "portable overlays should render above staged character sprites");
+  await portablePage.locator(".standalone-notice").getByText(/Portable game loaded · 2 media files/).waitFor();
   await portablePage.getByRole("button", { name: "Skip text" }).waitFor();
   await portablePage.getByRole("button", { name: "Skip text" }).click();
   await portablePage.locator(".standalone-dialogue p").getByText("Recovery checkpoint content", { exact: true }).waitFor();
@@ -211,7 +223,7 @@ try {
   await secondPage.goto(origin);
   await secondPage.locator(".project-tree").waitFor();
   await secondPage.locator('input[type="file"][accept*=".zip"]').setInputFiles(zipPath);
-  await secondPage.locator(".save-state").getByText(/Project bundle imported with 1 asset/).waitFor();
+  await secondPage.locator(".save-state").getByText(/Project bundle imported with 2 assets/).waitFor();
   await secondPage.getByRole("button", { name: "Character Manager" }).click();
   const importedExpression = secondPage.locator(".character-profile").first().locator(".character-expression-row");
   assert.equal(await importedExpression.locator('input[aria-label="Expression name · Anna"]').inputValue(), "angry", "ZIP import should preserve named character expressions");

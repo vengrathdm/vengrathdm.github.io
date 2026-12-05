@@ -9,7 +9,7 @@ import { readPlayableBundle } from "./playable-bundle";
 import type { Subscene, VNovelProject } from "./types";
 
 type StageEntrance = "none" | "fade" | "reveal-left" | "reveal-right" | "rise";
-type Media = { background: string; cg: string; sprites: Array<{ id: string; name: string; url: string; position: "left" | "center" | "right"; layer: number; expression: string; entrance: StageEntrance }>; overlays: string[] };
+type Media = { background: string; cg: string; sprites: Array<{ id: string; name: string; url: string; position: "left" | "center" | "right"; layer: number; expression: string; entrance: StageEntrance }>; overlays: Array<{ id: string; name: string; url: string }> };
 const emptyMedia: Media = { background: "", cg: "", sprites: [], overlays: [] };
 
 
@@ -268,8 +268,8 @@ export default function StandalonePlayer({ projectId }: { projectId?: string }) 
         }));
         const legacySprite = stages.length === 0 ? await loadImage(subscene.characterAssetId) : "";
         if (legacySprite) sprites.push({ id: "legacy-stage", name: "Character", url: legacySprite, position: "center", layer: 0, expression: "neutral", entrance: "none" });
-        const overlays = await Promise.all((subscene.overlayAssetIds ?? []).map(loadImage));
-        if (!cancelled) setMedia({ background, cg, sprites: sprites.filter(item => item.url), overlays: overlays.filter(Boolean) });
+        const overlays = await Promise.all((subscene.overlayAssetIds ?? []).map(async id => ({ id, name: project.assets.find(asset => asset.id === id)?.name ?? "Missing overlay asset", url: await loadImage(id) })));
+        if (!cancelled) setMedia({ background, cg, sprites: sprites.filter(item => item.url), overlays: overlays.filter(item => item.url) });
       } catch (reason) {
         if (!cancelled) setNotice(`Some scene artwork could not be loaded: ${reason instanceof Error ? reason.message : "missing media"}`);
       }
@@ -385,7 +385,7 @@ export default function StandalonePlayer({ projectId }: { projectId?: string }) 
       <div key={subscene?.id ?? "empty"} className={`standalone-stage transition-${subscene?.transition ?? "cut"}`} style={backgroundStyle}>
         {media.sprites.map(sprite => <img key={sprite.id} className={`preview-sprite-image position-${sprite.position} stage-enter-${sprite.entrance}`} style={{ zIndex: sprite.layer }} src={sprite.url} alt={sprite.name} title={`${sprite.name} · ${sprite.expression}`}/>)}
         {media.cg && <img className="preview-cg-image" src={media.cg} alt="Scene illustration"/>}
-        {media.overlays.map((url,index) => <img key={url} className="preview-overlay-image" style={{ zIndex: 4 + index }} src={url} alt="Scene overlay"/>)}
+        {media.overlays.map((overlay,index) => <img key={overlay.id} className="preview-overlay-image" style={{ zIndex: 100 + index }} src={overlay.url} alt={overlay.name} title={overlay.name}/>)}
         <div className="standalone-dialogue"><strong>{subscene?.speaker || "Narrator"}</strong><p aria-label={dialogueText}>{dialogueCharacters.slice(0, visibleTextLength).join("")}</p>{!dialogueComplete && <button type="button" className="dialogue-skip" onClick={() => { if (dialogueTimerRef.current !== null) { window.clearInterval(dialogueTimerRef.current); dialogueTimerRef.current = null; } setVisibleTextLength(dialogueCharacters.length); }}>Skip text</button>}
           {subscene?.type === "choice" && <div className="player-choices">{subscene.options.map(option => <button key={option.id} disabled={Boolean(selectedChoice)} className={selectedChoice === option.id ? "selected-choice" : ""} onClick={() => choose(option.id)}>{option.text}</button>)}</div>}
         </div>
