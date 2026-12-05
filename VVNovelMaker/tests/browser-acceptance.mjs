@@ -346,6 +346,18 @@ try {
   assert.equal(await page.getByRole("textbox", { name: "Project name" }).inputValue(), "Browser Acceptance Project Copy", "offline reload should restore the duplicated project title");
   assert.equal(await page.evaluate(() => navigator.onLine), false, "offline reload should run with the network disabled");
   await context.setOffline(false);
+  // Choice options can route directly to a Game Scene or defer to Storyboard connections.
+  await page.getByRole("button", { name: "Storyboard" }).click();
+  await page.getByRole("button", { name: "Add Scene" }).click();
+  await page.locator(".project-tree .tree-item").first().click();
+  await page.locator(".sequence-footer").getByRole("button", { name: "Choice" }).click();
+  const choiceDestination = page.getByLabel("Choice destination · Option one");
+  await choiceDestination.selectOption({ label: "Game Scene 2" });
+  assert.equal(await choiceDestination.locator("option:checked").textContent(), "Game Scene 2", "Choice destination should bind to the selected Game Scene");
+  await choiceDestination.selectOption("");
+  assert.equal(await choiceDestination.inputValue(), "", "a Choice can defer to Storyboard connections");
+  await choiceDestination.selectOption({ label: "Game Scene 2" });
+  await page.waitForTimeout(800);
   assert.deepEqual(pageErrors, [], "the editor should not emit uncaught browser errors");
   console.log("Chromium acceptance passed: project recovery, layered visual authoring preview, ZIP round-trip of visual references, duplicate/delete media isolation, and offline restoration.");
 } finally {

@@ -350,3 +350,8 @@ The duplicate-project browser path also contained a legacy single-overlay wait. 
 Sub-scene CG/event illustrations now support two authorable presentation properties: placement behind or in front of staged characters, and contain or cover fitting. These optional schemaVersion 1 fields default to foreground placement and contain fitting, preserving the existing presentation for legacy projects. The editor preview, runtime preview, standalone player, and portable ZIP player apply the same settings. The standalone/runtime character sprites now share a dedicated stage stacking context so a behind-character CG remains behind every authored character layer. Project validation rejects unsupported values; Chromium acceptance covers both placement choices, cover fitting, and ZIP round-trip playback.
 
 The CG browser run passed the CG-specific preview checks and reached the final offline-reload acceptance. That last assertion sampled the project title before the asynchronous IndexedDB restore completed; it now waits for the restored title, matching the existing online-reload check.
+
+
+## Choice destination routing (2026-12-05)
+
+Choice options can now target a specific Game Scene directly or defer to the Storyboard route graph. At Game Scene completion, the most recently encountered selected Choice with a direct destination overrides graph routing for that playthrough; choices without a direct destination continue through the existing condition/priority/fallback resolver. Missing destination references are rejected by project validation. Runtime tests cover routing precedence and deleted destinations, and browser acceptance covers destination authoring and clearing the direct target.

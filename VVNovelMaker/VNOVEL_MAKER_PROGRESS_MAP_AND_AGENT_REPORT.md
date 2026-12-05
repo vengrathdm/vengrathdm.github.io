@@ -852,3 +852,5 @@ The first Pages smoke run for the character-expression commit exposed an unrelat
 - Validation status: implementation and test updates committed; full CI and Pages deployment pending.
 
 - Stabilized the final offline-reload acceptance by waiting for the duplicated project title to be restored from local storage before asserting it; the prior failure sampled the initial starter-project title too early.
+
+- Added direct Choice destination authoring and runtime routing; selected direct targets take precedence over Storyboard graph connections, while unassigned choices continue through condition/priority/fallback routing. Added cross-reference validation and runtime/browser coverage.
