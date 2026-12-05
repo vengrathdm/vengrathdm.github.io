@@ -440,22 +440,26 @@ export default function App() {
     setNotice("Project renamed");
   }
   async function duplicateSavedProject(projectId: string) {
-    const saved = await loadProjectById(projectId);
-    if (!saved || !isProject(saved)) {
-      setNotice("Could not duplicate that project because its saved data is invalid.");
-      return;
-    }
-    const now = new Date().toISOString();
-    const duplicateId = makeId();
-    const assetIdMap = new Map<string, string>();
-    const copiedAssets = await Promise.all(saved.assets.map(async asset => {
-      const blob = await getAssetBlob(asset.id, projectId);
-      if (!blob) throw new Error(`Cannot duplicate project: media file "${asset.name}" is missing.`);
-      const copiedId = makeId();
-      assetIdMap.set(asset.id, copiedId);
-      await saveAssetBlob(copiedId, blob, duplicateId);
-      return { ...asset, id: copiedId, path: `asset://${copiedId}` };
-    }));
+    try {
+      const saved = await loadProjectById(projectId);
+      if (!saved || !isProject(saved)) throw new Error("the saved project data is invalid");
+      // Verify every media record before writing any copies, so a partial source
+      // project cannot produce a duplicate with silently shared/broken assets.
+      const sourceAssets = await Promise.all(saved.assets.map(async asset => ({
+        asset,
+        blob: await getAssetBlob(asset.id, projectId)
+      })));
+      const missingAsset = sourceAssets.find(item => !item.blob);
+      if (missingAsset) throw new Error(`media file "${missingAsset.asset.name}" is missing`);
+      const now = new Date().toISOString();
+      const duplicateId = makeId();
+      const assetIdMap = new Map<string, string>();
+      const copiedAssets = await Promise.all(sourceAssets.map(async ({ asset, blob }) => {
+        const copiedId = makeId();
+        assetIdMap.set(asset.id, copiedId);
+        await saveAssetBlob(copiedId, blob!, duplicateId);
+        return { ...asset, id: copiedId, path: `asset://${copiedId}` };
+      }));
     const remapAsset = (assetId?: string) => assetId ? (assetIdMap.get(assetId) ?? assetId) : undefined;
     const duplicate = {
       ...saved,
@@ -486,9 +490,12 @@ export default function App() {
       createdAt: now,
       updatedAt: now
     };
-    await saveProjectLocally(duplicate);
-    await refreshProjectLibrary();
-    setNotice("Project duplicated with independent copies of available media");
+      await saveProjectLocally(duplicate);
+      await refreshProjectLibrary();
+      setNotice("Project duplicated with independent copies of its media");
+    } catch (error) {
+      setNotice(`Could not duplicate project: ${error instanceof Error ? error.message : "local storage is unavailable"}`);
+    }
   }
   async function removeSavedProject(projectId: string) {
     if (!window.confirm("Delete this project from this browser? This cannot be undone.")) return;
