@@ -102,6 +102,19 @@ function validateProjectShape(value: unknown): string | undefined {
     if (!requiredString(scene.id) || !requiredString(scene.name) || !Array.isArray(scene.subscenes)) return `${path} has invalid identity or Sub-scenes`;
     for (let j = 0; j < scene.subscenes.length; j++) { const issue = validateSubscene(scene.subscenes[j], `${path}.subscenes[${j}]`); if (issue) return issue; }
   }
+  const knownSceneIds = new Set(scenes.map(scene => (scene as Record<string, unknown>).id as string));
+  for (let i = 0; i < scenes.length; i++) {
+    const scene = scenes[i] as Record<string, unknown>;
+    const subscenes = scene.subscenes as unknown[];
+    for (let j = 0; j < subscenes.length; j++) {
+      const subscene = subscenes[j] as Record<string, unknown>;
+      const options = subscene.options as unknown[];
+      for (let k = 0; k < options.length; k++) {
+        const option = options[k] as Record<string, unknown>;
+        if (typeof option.targetSceneId === "string" && option.targetSceneId && !knownSceneIds.has(option.targetSceneId)) return "scenes[" + i + "].subscenes[" + j + "].options[" + k + "].targetSceneId references a missing Game Scene";
+      }
+    }
+  }
   for (let i = 0; i < characters.length; i++) {
     const character = characters[i], path = `characters[${i}]`;
     if (!record(character) || !requiredString(character.id) || !requiredString(character.name) || !finiteNumber(character.disposition) || typeof character.notes !== "string") return `${path} has invalid identity, disposition, or notes`;
