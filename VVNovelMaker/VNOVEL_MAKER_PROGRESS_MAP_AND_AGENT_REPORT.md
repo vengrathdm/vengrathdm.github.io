@@ -836,3 +836,5 @@ The first Pages smoke run for the character-expression commit exposed an unrelat
 - Kept the dialogue and choice interface above the new foreground overlay stack; browser acceptance checks this stacking boundary in editor and portable playback.
 
 - Corrected the runtime-preview browser assertion to expect the two-image overlay stack and verify order plus dialogue layering; the first failure was a stale single-element locator, not a product runtime error.
+
+- Corrected later theme/responsive CSS overrides that superseded the base dialogue z-index declarations; the effective stacking level for editor, runtime, and standalone dialogue windows is now 110.

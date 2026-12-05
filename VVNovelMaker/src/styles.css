@@ -60,7 +60,7 @@
 @keyframes vn-preview-dissolve{from{opacity:0;filter:blur(5px)}to{opacity:1;filter:blur(0)}}
 @keyframes vn-preview-slide{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:translateX(0)}}
 
-.dialogue-window{z-index:5}
+.dialogue-window{z-index:110}
 
 .route-help{margin:8px 0 14px;padding:10px 12px;border:1px solid #343d4d;border-radius:8px;color:#aab5c5;font-size:11px;line-height:1.55}
 .route-inspector{margin-top:16px;padding:16px;border:1px solid #303849;border-radius:12px;background:#171d28}
@@ -93,7 +93,7 @@
 .player-art .preview-sprite-image{z-index:1;bottom:0;height:100%;max-width:48%;object-fit:contain}
 .player-art .preview-cg-image{z-index:2;inset:0;width:100%;height:100%;object-fit:contain}
 .player-art .preview-overlay-image{z-index:3;inset:0;width:100%;height:100%;object-fit:cover}
-.player-dialogue{z-index:5;position:relative}
+.player-dialogue{z-index:110;position:relative}
 .player-stage.transition-fade .player-art{animation:vn-preview-fade .45s ease both}
 .player-stage.transition-dissolve .player-art{animation:vn-preview-dissolve .65s ease both}
 .player-stage.transition-slide .player-art{animation:vn-preview-slide .4s ease both}
@@ -274,7 +274,7 @@ h1,h2,h3,.brand strong,.brand span,.workspace-heading h1,.panel-header h2,.subse
 .player-stage{height:min(58vh,470px);min-height:300px;margin:14px;border-radius:4px;position:relative;overflow:hidden;background:#111;display:flex;flex-direction:column;justify-content:flex-end}
 .player-art{position:absolute;inset:0;display:grid;place-items:center;background-position:center;background-size:cover;background-repeat:no-repeat}
 .player-star{width:150px;height:250px;border-radius:45% 45% 5px 5px;background:#555;display:grid;place-items:center;color:#fff;font-size:40px;box-shadow:none}
-.player-dialogue{z-index:5;position:relative;margin:0 14px 14px;padding:15px;background:rgba(0,0,0,.9);border:1px solid #777;border-radius:4px;min-height:100px}
+.player-dialogue{z-index:110;position:relative;margin:0 14px 14px;padding:15px;background:rgba(0,0,0,.9);border:1px solid #777;border-radius:4px;min-height:100px}
 .player-dialogue strong{font-size:12px;color:#fff}
 .player-dialogue p{font-size:13px;line-height:1.55;margin:8px 0}
 .player-controls{display:flex;align-items:center;justify-content:space-between;padding:0 16px 14px;color:var(--vnm-muted);font-size:11px}
@@ -350,7 +350,7 @@ h1,h2,h3,.brand strong,.brand span,.workspace-heading h1,.panel-header h2,.subse
 .standalone-slot select{background:#000;border:1px solid var(--vnm-border-strong);border-radius:4px;color:#fff;padding:7px}
 .standalone-game{width:min(1120px,100%);margin:0 auto}
 .standalone-stage{height:min(68vh,680px);min-height:360px;position:relative;overflow:hidden;border:1px solid var(--vnm-border-strong);border-radius:5px;background:#111;background-position:center;background-size:cover;background-repeat:no-repeat;display:flex;align-items:flex-end}
-.standalone-dialogue{z-index:6;position:relative;width:calc(100% - 32px);margin:0 16px 16px;padding:17px;background:rgba(0,0,0,.9);border:1px solid #777;border-radius:4px;min-height:110px}
+.standalone-dialogue{z-index:110;position:relative;width:calc(100% - 32px);margin:0 16px 16px;padding:17px;background:rgba(0,0,0,.9);border:1px solid #777;border-radius:4px;min-height:110px}
 .standalone-dialogue>strong{font-size:12px;color:#fff}
 .standalone-dialogue p{font-size:14px;line-height:1.6;margin:9px 0;min-height:1.6em}
 .standalone-dialogue .dialogue-skip{position:absolute;top:8px;right:9px;border:1px solid var(--vnm-border-strong);border-radius:4px;padding:4px 7px;background:var(--vnm-panel-2);color:#fff;font:500 10px "Fira Sans",sans-serif;cursor:pointer}

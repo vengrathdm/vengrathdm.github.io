@@ -337,3 +337,5 @@ Scene Builder now provides an ordered overlay stack instead of relying on the br
 The overlay stack is intentionally placed between scene artwork and dialogue UI: dialogue windows retain a higher stacking level so foreground effects cannot obscure text or choices.
 
 The first browser acceptance run for ordered overlays exposed one stale single-element wait in the runtime-preview test. The assertion has been updated to wait for and verify both ordered overlays and their stacking relationship to the dialogue UI.
+
+The second browser run identified later responsive/theme CSS overrides that still assigned a lower z-index to the editor and runtime dialogue windows. Those final cascade rules are now raised above the overlay stack; the standalone dialogue rule is aligned as well. Browser acceptance checks the effective computed z-index values, not just the base declarations.
