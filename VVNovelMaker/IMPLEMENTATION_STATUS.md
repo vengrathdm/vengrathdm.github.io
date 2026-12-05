@@ -373,3 +373,11 @@ The Storyboard graph now uses controlled React Flow nodes. Authors can drag Game
 A Branch debugger has been added beneath the route evaluator. It starts the shared runtime at the selected Game Scene using the current temporary variable/disposition overrides, advances through Sub-scenes, evaluates Choice availability, applies selected Choice effects, and displays live variable/disposition values. Its execution trace records scene entry, selected choices, direct Choice destinations, Storyboard route condition/fallback and priority, and terminal/error outcomes. The debugger is isolated from authored defaults and real save slots.
 
 Validation includes project-position schema tests, Chromium drag-and-reload persistence acceptance, and a simulated conditional Choice path through a direct destination. These checks are automated Chromium coverage, not manual cross-browser/device testing.
+
+
+## Storyboard diagnostics and reversible debugger (2026-12-05)
+
+- Routing reachability now includes direct Choice destinations as well as enabled Storyboard connections. A scene reached through a direct Choice can make its downstream graph reachable; invalid direct Choice source/destination references are surfaced as routing errors.
+- Branch debugger now stores temporary checkpoints across simulation advances and Choice selections. Step back restores both the previous runtime state and its execution trace, enabling alternate-branch replay without mutating project defaults or real save slots.
+- Added automated routing tests for direct Choice reachability and invalid destination references.
+- Validation status: pending CI on the implementation commit. Manual cross-browser/device testing remains outstanding.

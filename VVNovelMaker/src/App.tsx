@@ -116,7 +116,9 @@ export default function App() {
   const [savedProjects, setSavedProjects] = useState<StoredProjectSummary[]>([]);
   const [storageUsage, setStorageUsage] = useState<{ usage?: number; quota?: number }>({});
   const [selectedConnectionId, setSelectedConnectionId] = useState("");
-  const [debugRun, setDebugRun] = useState<{ step: RuntimeStep; trace: string[] } | null>(null);
+  type DebugSnapshot = { step: RuntimeStep; trace: string[] };
+  type DebugRun = DebugSnapshot & { history: DebugSnapshot[] };
+  const [debugRun, setDebugRun] = useState<DebugRun | null>(null);
   const [nodes, setNodes, onNodesChange] = useNodesState([]);
   const [routeTestSceneId, setRouteTestSceneId] = useState(project.scenes[0].id);
   const [routeTestMessage, setRouteTestMessage] = useState("");
@@ -214,7 +216,12 @@ export default function App() {
   };
   const effectiveRouteTestSceneId = project.scenes.some(scene => scene.id === routeTestSceneId) ? routeTestSceneId : project.scenes[0]?.id ?? "";
 
-  const routingDiagnostics = validateRouting(project.scenes.map(scene => scene.id), project.connections, routingContext, project.scenes[0]?.id);
+  const directChoiceRoutes = project.scenes.flatMap(scene => scene.subscenes.flatMap(subscene =>
+    subscene.type === "choice" ? subscene.options.flatMap(option =>
+      option.targetSceneId ? [{ fromSceneId: scene.id, toSceneId: option.targetSceneId, optionId: option.id }] : []
+    ) : []
+  ));
+  const routingDiagnostics = validateRouting(project.scenes.map(scene => scene.id), project.connections, routingContext, project.scenes[0]?.id, directChoiceRoutes);
 
   // The graph is controlled so drag coordinates remain stable while editing.
   // Persist only after the drag ends; autosave then writes them with the project.
@@ -732,7 +739,8 @@ export default function App() {
     const step = startRuntime(project, effectiveRouteTestSceneId, initialState);
     const scene = step.kind === "scene" ? project.scenes.find(item => item.id === step.sceneId) : undefined;
     const subscene = step.kind === "scene" ? scene?.subscenes[step.subsceneIndex] : undefined;
-    setDebugRun({ step, trace: [step.kind === "scene" ? `Start → ${scene?.name ?? step.sceneId} / ${subscene?.title ?? "Opening"}` : step.kind === "end" ? "End Game" : `Stopped: ${step.message}`] });
+    const snapshot = { step, trace: [step.kind === "scene" ? `Start → ${scene?.name ?? step.sceneId} / ${subscene?.title ?? "Opening"}` : step.kind === "end" ? "End Game" : `Stopped: ${step.message}`] };
+    setDebugRun({ ...snapshot, history: [snapshot] });
   }
 
   function chooseDebugOption(optionId: string) {
@@ -740,10 +748,12 @@ export default function App() {
     try {
       const nextState = selectRuntimeChoice(project, debugStep.state, debugSubscene.id, optionId);
       const option = debugSubscene.options.find(item => item.id === optionId);
-      setDebugRun(current => current?.step.kind === "scene" ? {
-        step: { ...current.step, state: nextState },
-        trace: [...current.trace, `Choice → ${option?.text ?? optionId}`]
-      } : current);
+      setDebugRun(current => {
+        if (!current || current.step.kind !== "scene") return current;
+        const snapshot = { step: { ...current.step, state: nextState }, trace: [...current.trace, `Choice → ${option?.text ?? optionId}`] };
+        const history = [...current.history.slice(0, -1), snapshot];
+        return { ...snapshot, history };
+      });
     } catch (error) {
       setRouteTestMessage(error instanceof Error ? error.message : "Choice selection failed");
     }
@@ -772,7 +782,17 @@ export default function App() {
       const connection = project.connections.find(item => item.id === result.connectionId);
       trace.push(`End Game · ${connection?.fallback ? "Fallback" : connection?.condition || "Always"} · Priority ${connection?.priority ?? "?"}`);
     } else trace.push(`Stopped · ${result.message}`);
-    setDebugRun({ step: result, trace });
+    const snapshot = { step: result, trace };
+    setDebugRun(current => ({ ...snapshot, history: [...(current?.history ?? []), snapshot] }));
+  }
+
+  function stepBackBranchDebug() {
+    setDebugRun(current => {
+      if (!current || current.history.length < 2) return current;
+      const history = current.history.slice(0, -1);
+      const previous = history[history.length - 1];
+      return { ...previous, history };
+    });
   }
 
 
@@ -985,7 +1005,7 @@ export default function App() {
 
               <section className="branch-debugger" aria-label="Branch debugger">
                 <div className="route-editor-heading"><strong>Branch debugger</strong><button className="secondary-button" onClick={startBranchDebug}>Start simulation</button></div>
-                <p className="field-hint">Run the selected Game Scene with the temporary test-state overrides above. Advance dialogue, choose available options, and inspect every state change and route taken. This simulation never changes project defaults or a real save slot.</p>
+                <p className="field-hint">Run the selected Game Scene with the temporary test-state overrides above. Advance dialogue, choose available options, inspect state changes and routes, and step backward to replay an earlier decision. This simulation never changes project defaults or a real save slot.</p>
                 {debugStep && debugScene && debugSubscene ? <>
                   <div className="debug-current"><strong>{debugScene.name}</strong><span>{debugSubscene.title} · {debugStep.subsceneIndex + 1}/{debugScene.subscenes.length}</span><p>{debugSubscene.text || (debugSubscene.type === "choice" ? "Choose an available branch." : "No dialogue text.")}</p></div>
                   {debugSubscene.type === "choice" && <div className="debug-choice-list">
@@ -998,6 +1018,10 @@ export default function App() {
                   <div className="debug-state-grid">
                     <div><strong>Variables</strong>{project.variables.map(variable => <span key={variable.id}>{variable.name}: {String(debugStep.state.variables[variable.id] ?? variable.initialValue)}</span>)}</div>
                     <div><strong>Dispositions</strong>{project.characters.map(character => <span key={character.id}>{character.name}: {debugStep.state.dispositions[character.id] ?? character.disposition}</span>)}</div>
+                  </div>
+                  <div className="route-editor-heading">
+                    <button className="secondary-button" disabled={!debugRun || debugRun.history.length < 2} onClick={stepBackBranchDebug}>Step back</button>
+                    <span className="field-hint">Checkpoint {debugRun?.history.length ?? 1}</span>
                   </div>
                   <button className="play-button debug-advance" disabled={debugSubscene.type === "choice" && (debugChoiceAvailability?.kind === "error" || Boolean(debugChoiceAvailability?.kind === "ok" && debugChoiceAvailability.available.length && !debugSelectedOptionId))} onClick={advanceBranchDebug}>Advance simulation</button>
                 </> : debugRun && <p className="route-test-result">{debugRun.step.kind === "end" ? "Simulation reached End Game." : debugRun.step.kind === "stopped" ? debugRun.step.message : "Simulation stopped."}</p>}

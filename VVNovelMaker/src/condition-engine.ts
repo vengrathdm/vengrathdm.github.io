@@ -85,7 +85,8 @@ export function resolveSceneRoute(sceneId: string, connections: SceneConnection[
   return fallback.connection.toSceneId==="END" ? {kind:"end",connection:fallback.connection} : {kind:"route",connection:fallback.connection,destinationSceneId:fallback.connection.toSceneId};
 }
 export interface RoutingDiagnostic { severity:"error"|"warning"; sceneId?:string; connectionId?:string; message:string; }
-export function validateRouting(sceneIds:string[],connections:SceneConnection[],context:ConditionContext,startSceneId?:string):RoutingDiagnostic[] {
+export interface DirectChoiceRoute { fromSceneId:string; toSceneId:string; optionId?:string; }
+export function validateRouting(sceneIds:string[],connections:SceneConnection[],context:ConditionContext,startSceneId?:string,directChoiceRoutes:DirectChoiceRoute[]=[]):RoutingDiagnostic[] {
   const diagnostics:RoutingDiagnostic[]=[]; const known=new Set(sceneIds), ids=new Set<string>();
   for (const c of connections) {
     if (ids.has(c.id)) diagnostics.push({severity:"error",connectionId:c.id,message:"Duplicate connection ID"}); ids.add(c.id);
@@ -100,9 +101,23 @@ export function validateRouting(sceneIds:string[],connections:SceneConnection[],
     if (fallbacks.some(c=>c.condition.trim())) diagnostics.push({severity:"error",sceneId,message:"Fallback routes must have an empty condition"});
     if (!outgoing.length) diagnostics.push({severity:"warning",sceneId,message:"Scene has no enabled outgoing route"});
   }
+  for (const route of directChoiceRoutes) {
+    if (!known.has(route.fromSceneId)) diagnostics.push({severity:"error",sceneId:route.fromSceneId,message:"Direct Choice source scene does not exist"});
+    if (!known.has(route.toSceneId)) diagnostics.push({severity:"error",sceneId:route.fromSceneId,message:`Direct Choice destination "${route.toSceneId}" does not exist`});
+  }
   if (startSceneId&&known.has(startSceneId)) {
     const reachable=new Set<string>([startSceneId]), queue=[startSceneId];
-    while(queue.length) { const current=queue.shift()!; for(const c of connections) { if(c.fromSceneId!==current||c.enabled===false||c.toSceneId==="END"||!known.has(c.toSceneId)||reachable.has(c.toSceneId)) continue; reachable.add(c.toSceneId); queue.push(c.toSceneId); } }
+    const adjacency = [
+      ...connections.filter(c=>c.enabled!==false&&c.toSceneId!=="END").map(c=>({fromSceneId:c.fromSceneId,toSceneId:c.toSceneId as string})),
+      ...directChoiceRoutes.map(route=>({fromSceneId:route.fromSceneId,toSceneId:route.toSceneId}))
+    ];
+    while(queue.length) {
+      const current=queue.shift()!;
+      for(const route of adjacency) {
+        if(route.fromSceneId!==current||!known.has(route.toSceneId)||reachable.has(route.toSceneId)) continue;
+        reachable.add(route.toSceneId); queue.push(route.toSceneId);
+      }
+    }
     for(const id of sceneIds) if(!reachable.has(id)) diagnostics.push({severity:"warning",sceneId:id,message:"Scene is unreachable from the selected start scene"});
   }
   return diagnostics;

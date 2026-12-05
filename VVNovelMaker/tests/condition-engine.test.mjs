@@ -52,3 +52,22 @@ test("fallback conditions must be empty and validation reports structural issues
  assert.ok(diagnostics.some(x=>x.severity==="error"&&/destination does not exist/.test(x.message)));
  assert.ok(diagnostics.some(x=>x.severity==="error"&&/Fallback routes must/.test(x.message)));
 });
+
+
+test("reachability includes direct Choice destinations and their downstream routes",()=>{
+ const routes=[edge("continue","c","b","",1)];
+ const directChoices=[{fromSceneId:"a",toSceneId:"c",optionId:"go-c"}];
+ const diagnostics=validateRouting(["a","b","c","d"],routes,context,"a",directChoices);
+ assert.ok(!diagnostics.some(x=>x.sceneId==="b"&&/unreachable/.test(x.message)));
+ assert.ok(!diagnostics.some(x=>x.sceneId==="c"&&/unreachable/.test(x.message)));
+ assert.ok(diagnostics.some(x=>x.severity==="warning"&&x.sceneId==="d"&&/unreachable/.test(x.message)));
+});
+
+test("routing diagnostics report missing direct Choice sources and destinations",()=>{
+ const diagnostics=validateRouting(["a"],[],context,"a",[
+  {fromSceneId:"missing",toSceneId:"a"},
+  {fromSceneId:"a",toSceneId:"missing-target"}
+ ]);
+ assert.ok(diagnostics.some(x=>x.severity==="error"&&x.sceneId==="missing"&&/source scene does not exist/.test(x.message)));
+ assert.ok(diagnostics.some(x=>x.severity==="error"&&x.sceneId==="a"&&/destination/.test(x.message)));
+});

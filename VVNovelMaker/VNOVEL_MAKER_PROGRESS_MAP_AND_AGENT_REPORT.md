@@ -875,3 +875,11 @@ Validation includes project-position schema tests, Chromium drag-and-reload pers
 ### Next implementation step
 
 Continue branching work with debugger affordances for stepping backward, editing/replaying a scenario from a trace point, and validating graph reachability. Preserve Storyboard positions through project duplication/import/export and keep the layout editor independent of runtime route semantics.
+
+
+### 2026-12-05 — Storyboard reachability and reversible branch simulation
+- Extended routing diagnostics to include configured direct Choice destinations as graph edges. Reachability now traverses both enabled Storyboard connections and direct Choice targets, then continues through downstream routes; missing direct Choice sources/destinations are reported explicitly.
+- Added debugger checkpoints for every simulation advance and selected Choice. Authors can step backward to restore the prior runtime state and trace, then choose a different option or continue along another branch. Re-selecting a Choice replaces the current checkpoint instead of creating a misleading extra step.
+- The debugger history is temporary and isolated from project defaults and persistent preview save slots.
+- Added condition-engine tests for Choice-based reachability, downstream traversal, unreachable scenes, and missing direct Choice references.
+- Validation status: code and unit tests committed together; typecheck, production build, complete unit suites, Chromium acceptance, and Pages deployment pending CI.
