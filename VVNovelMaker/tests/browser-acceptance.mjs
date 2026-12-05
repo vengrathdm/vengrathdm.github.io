@@ -358,6 +358,11 @@ try {
   await choiceDestination.selectOption("");
   assert.equal(await choiceDestination.inputValue(), "", "a Choice can defer to Storyboard connections");
   await choiceDestination.selectOption({ label: "Game Scene 2" });
+  await page.getByRole("button", { name: "Storyboard" }).click();
+  const choiceGraphEdge = page.locator(".react-flow__edge").filter({ hasText: "Choice: Option one" });
+  await choiceGraphEdge.waitFor();
+  await choiceGraphEdge.locator(".react-flow__edge-path").click({ force: true });
+  await page.locator(".type-pill").getByText("choice", { exact: true }).waitFor();
   await page.waitForTimeout(800);
   assert.deepEqual(pageErrors, [], "the editor should not emit uncaught browser errors");
   console.log("Chromium acceptance passed: project recovery, layered visual authoring preview, ZIP round-trip of visual references, duplicate/delete media isolation, and offline restoration.");
