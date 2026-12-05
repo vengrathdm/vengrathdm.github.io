@@ -12,7 +12,7 @@ import { createStarterProject, isProject, makeId, validateProject } from "./proj
 import { createStoredZip, readStoredZip } from "./zip-bundle";
 import { resolveSceneRoute, validateRouting, type ConditionContext } from "./condition-engine";
 import { createConditionContext, initializeRuntimeState, type RuntimeState } from "./state-engine";
-import { advanceRuntime, selectRuntimeChoice, startRuntime } from "./runtime-engine";
+import { advanceRuntime, evaluateChoiceAvailability, selectRuntimeChoice, startRuntime } from "./runtime-engine";
 import { createRuntimeSnapshot, restoreRuntimeSnapshot } from "./runtime-snapshot";
 
 type Workspace = "scene" | "storyboard" | "characters" | "variables" | "assets";
@@ -703,6 +703,8 @@ export default function App() {
   const edges: Edge[] = [...connectionEdges, ...choiceEdges];
 
   const currentPlayback = activeScene?.subscenes[playIndex] ?? activeScene?.subscenes[0];
+  const previewChoiceAvailability = currentPlayback?.type === "choice" && runtimeState ? evaluateChoiceAvailability(project, currentPlayback, runtimeState) : undefined;
+  const previewChoiceOptions = previewChoiceAvailability?.kind === "ok" && currentPlayback?.type === "choice" ? currentPlayback.options.filter(option => previewChoiceAvailability.available.some(item => item.id === option.id) || selectedChoiceId === option.id) : [];
 
   return (
     <div className="app-shell">
@@ -819,8 +821,10 @@ export default function App() {
                     {activeSubscene.options.map((option, i) => <div className="option-row" key={option.id}>
                       <span className="option-index">{i + 1}</span><input aria-label={`Choice text · ${i + 1}`} value={option.text} onChange={e => updateSubscene(s => ({ ...s, options: s.options.map(o => o.id === option.id ? { ...o, text: e.target.value } : o) }))}/>
                       <label className="choice-destination"><span>Destination</span><select aria-label={`Choice destination · ${option.text || `Option ${i + 1}`}`} value={option.targetSceneId ?? ""} onChange={e => updateSubscene(s => ({ ...s, options: s.options.map(o => o.id === option.id ? { ...o, targetSceneId: e.target.value || undefined } : o) }))}><option value="">Use Storyboard routes</option>{project.scenes.map(scene => <option key={scene.id} value={scene.id}>{scene.name}</option>)}</select></label>
+                      <label className="choice-condition"><span>Available when</span><input aria-label={`Choice condition · ${option.text || `Option ${i + 1}`}`} placeholder="Always available" value={option.condition ?? ""} onChange={e => updateSubscene(s => ({ ...s, options: s.options.map(o => o.id === option.id ? { ...o, condition: e.target.value || undefined } : o) }))}/></label>
                       <button className="tiny-icon" aria-label={`Remove choice ${i + 1}`} onClick={() => updateSubscene(s => ({ ...s, options: s.options.filter(o => o.id !== option.id) }))}><X size={14}/></button>
                     </div>)}
+                    <p className="field-hint">Availability conditions use the same expression syntax as Storyboard routes, for example <code>trust &gt;= 5</code> or <code>disposition("anna") &gt; 60</code>. Options with false conditions are hidden during play.</p>
                     <button className="secondary-button" onClick={() => updateSubscene(s => ({ ...s, options: [...s.options, { id: makeId(), text: "New option" }] }))}><Plus size={14}/> Add option</button>
                     {activeSubscene.options.map(option => <div className="choice-effect-block" key={`choice-effects-${option.id}`}>{renderEffectEditor(option.effects ?? [], effects => updateSubscene(s => ({ ...s, options: s.options.map(item => item.id === option.id ? { ...item, effects } : item) })), `Effects · ${option.text || "Choice option"}`)}</div>)}
                   </>}
@@ -954,10 +958,10 @@ export default function App() {
               {previewOverlayUrls.map((overlay, index) => <img key={overlay.id} className="preview-overlay-image" style={{ zIndex: 100 + index }} src={overlay.url} alt={`Scene overlay · ${project.assets.find(asset => asset.id === overlay.id)?.name ?? "Missing asset"}`}/> )}
             </div>
             <div className="player-dialogue"><strong>{currentPlayback?.speaker || "Narrator"}</strong><p>{currentPlayback?.text || "This Sub-scene has no dialogue text."}</p>
-              {currentPlayback?.type === "choice" && <div className="player-choices">{currentPlayback.options.map(o => <button key={o.id} disabled={Boolean(selectedChoiceId)} className={selectedChoiceId === o.id ? "selected-choice" : ""} onClick={() => {
-                setRuntimeState(current => selectRuntimeChoice(project, current ?? initializeRuntimeState(project), currentPlayback.id, o.id));
-                setSelectedChoiceId(o.id); setNotice(`Selected: ${o.text} · state effects applied`);
-              }}>{o.text}</button>)}</div>}
+              {currentPlayback?.type === "choice" && <div className="player-choices">{previewChoiceAvailability?.kind === "error" ? <p className="choice-availability-error" role="alert">{previewChoiceAvailability.error}</p> : previewChoiceOptions.length ? previewChoiceOptions.map(o => <button key={o.id} disabled={Boolean(selectedChoiceId)} className={selectedChoiceId === o.id ? "selected-choice" : ""} onClick={() => {
+                try { setRuntimeState(current => selectRuntimeChoice(project, current ?? initializeRuntimeState(project), currentPlayback.id, o.id)); setSelectedChoiceId(o.id); setNotice(`Selected: ${o.text} · state effects applied`); }
+                catch (error) { setNotice(error instanceof Error ? error.message : "Choice selection failed"); }
+              }}>{o.text}</button>) : <p className="choice-unavailable-message">No choices are available under the current story state. Continue to proceed.</p>}</div>}
             </div>
           </div>
           <div className="player-runtime-state">
@@ -978,7 +982,7 @@ export default function App() {
               setNotice(result.kind === "end" ? "End Game route reached" : result.message);
               setPlaying(false);
             }
-          }} disabled={currentPlayback?.type === "choice" && !selectedChoiceId}>{playIndex + 1 >= (activeScene?.subscenes.length ?? 0) ? "Finish Game Scene" : "Continue"} <ChevronDown size={14}/></button></div>
+          }} disabled={currentPlayback?.type === "choice" && (previewChoiceAvailability?.kind === "error" || Boolean(previewChoiceOptions.length && !selectedChoiceId))}>{playIndex + 1 >= (activeScene?.subscenes.length ?? 0) ? "Finish Game Scene" : "Continue"} <ChevronDown size={14}/></button></div>
         </div>
       </div>}
     </div>

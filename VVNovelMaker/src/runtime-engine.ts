@@ -1,11 +1,30 @@
 import type { GameScene, VNovelProject } from "./types";
-import { resolveSceneRoute } from "./condition-engine";
+import { evaluateCondition, resolveSceneRoute } from "./condition-engine";
 import { applyStateEffects, createConditionContext, initializeRuntimeState, recordChoice, type RuntimeState } from "./state-engine";
+import type { ChoiceOption, Subscene } from "./types";
 
 export type RuntimeStep =
   | { kind: "scene"; sceneId: string; subsceneId?: string; subsceneIndex: number; state: RuntimeState }
   | { kind: "end"; state: RuntimeState; connectionId: string }
-  | { kind: "stopped"; state: RuntimeState; reason: "missing-scene" | "missing-destination" | "no-route" | "route-error"; message: string };
+  | { kind: "stopped"; state: RuntimeState; reason: "missing-scene" | "missing-destination" | "no-route" | "route-error" | "choice-required" | "choice-condition-error"; message: string };
+
+
+export type ChoiceAvailability =
+  | { kind: "ok"; available: ChoiceOption[]; unavailable: ChoiceOption[] }
+  | { kind: "error"; optionId: string; error: string };
+
+/** Evaluates each Choice option against the current story state without changing it. */
+export function evaluateChoiceAvailability(project: VNovelProject, subscene: Subscene, state: RuntimeState): ChoiceAvailability {
+  if (subscene.type !== "choice") return { kind: "ok", available: [], unavailable: [] };
+  const context = createConditionContext(project, state);
+  const available: ChoiceOption[] = [], unavailable: ChoiceOption[] = [];
+  for (const option of subscene.options) {
+    const result = evaluateCondition(option.condition ?? "", context);
+    if (!result.ok) return { kind: "error", optionId: option.id, error: result.error };
+    (result.value ? available : unavailable).push(option);
+  }
+  return { kind: "ok", available, unavailable };
+}
 
 function enterScene(project: VNovelProject, scene: GameScene, state: RuntimeState): RuntimeStep {
   const first = scene.subscenes[0];
@@ -34,6 +53,9 @@ export function selectRuntimeChoice(project: VNovelProject, state: RuntimeState,
   if (Object.prototype.hasOwnProperty.call(state.selectedChoices, subsceneId)) throw new Error("A Choice has already been selected for this Sub-scene");
   const option = subscene.options.find(item => item.id === optionId);
   if (!option) throw new Error("The selected Choice option does not exist");
+  const availability = evaluateChoiceAvailability(project, subscene, state);
+  if (availability.kind === "error") throw new Error(`Choice condition is invalid: ${availability.error}`);
+  if (!availability.available.some(item => item.id === optionId)) throw new Error("The selected Choice option is unavailable under the current story state");
   return recordChoice(applyStateEffects(state, option.effects, project), subsceneId, optionId);
 }
 
@@ -43,6 +65,12 @@ export function advanceRuntime(project: VNovelProject, sceneId: string, subscene
   if (!scene) return { kind: "stopped", state, reason: "missing-scene", message: "Current Game Scene no longer exists" };
   if (!Number.isInteger(subsceneIndex) || subsceneIndex < 0 || (scene.subscenes.length > 0 && subsceneIndex >= scene.subscenes.length)) {
     return { kind: "stopped", state, reason: "missing-scene", message: "Current Sub-scene position is invalid" };
+  }
+  const currentSubscene = scene.subscenes[subsceneIndex];
+  if (currentSubscene?.type === "choice" && !Object.prototype.hasOwnProperty.call(state.selectedChoices, currentSubscene.id)) {
+    const availability = evaluateChoiceAvailability(project, currentSubscene, state);
+    if (availability.kind === "error") return { kind: "stopped", state, reason: "choice-condition-error", message: `Choice condition is invalid: ${availability.error}` };
+    if (availability.available.length) return { kind: "stopped", state, reason: "choice-required", message: "Select an available Choice option before continuing" };
   }
   const nextIndex = subsceneIndex + 1;
   if (nextIndex < scene.subscenes.length) {

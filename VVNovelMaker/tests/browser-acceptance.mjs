@@ -368,6 +368,9 @@ try {
   await choiceGraphEdge.waitFor();
   await choiceGraphEdge.locator(".react-flow__edge-path").click({ force: true });
   await page.locator(".type-pill").getByText("choice", { exact: true }).waitFor();
+  const choiceCondition = page.getByLabel("Choice condition · Option one");
+  await choiceCondition.fill("trust >= 5");
+  assert.equal(await choiceCondition.inputValue(), "trust >= 5", "Choice availability conditions should be editable");
   await page.waitForTimeout(800);
   assert.deepEqual(pageErrors, [], "the editor should not emit uncaught browser errors");
   console.log("Chromium acceptance passed: project recovery, layered visual authoring preview, ZIP round-trip of visual references, duplicate/delete media isolation, and offline restoration.");

@@ -4,7 +4,10 @@ import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 const require=createRequire(import.meta.url),ts=require("typescript");
 const source=await readFile(new URL("../src/project.ts",import.meta.url),"utf8");
-const compiled=ts.transpileModule(source,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ES2022}}).outputText;
+const conditionSource=await readFile(new URL("../src/condition-engine.ts",import.meta.url),"utf8");
+const conditionCompiled=ts.transpileModule(conditionSource,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ES2022}}).outputText;
+const conditionUrl="data:text/javascript;base64,"+Buffer.from(conditionCompiled).toString("base64");
+const compiled=ts.transpileModule(source,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ES2022}}).outputText.replaceAll('"./condition-engine"',JSON.stringify(conditionUrl));
 const moduleUrl="data:text/javascript;base64,"+Buffer.from(compiled).toString("base64");
 const {validateProject,isProject}=await import(moduleUrl);
 const valid={
@@ -64,4 +67,15 @@ test("rejects invalid media staging, route metadata, and optional field types",(
   const badAsset=structuredClone(valid);
   badAsset.assets=[{id:"asset",name:"Image",path:"image.png",extension:"png",category:"executable"}];
   assert.match(validateProject(badAsset).error,/assets\[0\]/);
+});
+
+test("accepts valid Choice availability conditions and rejects invalid expressions",()=>{
+  const conditional=structuredClone(valid);
+  conditional.scenes[0].subscenes[0].type="choice";
+  conditional.scenes[0].subscenes[0].options=[{id:"option-1",text:"Continue",condition:"trust >= 3"}];
+  assert.equal(validateProject(conditional).ok,true);
+  conditional.scenes[0].subscenes[0].options[0].condition="missingVariable == true";
+  assert.match(validateProject(conditional).error,/options\[0\]\.condition is invalid/);
+  conditional.scenes[0].subscenes[0].options[0].condition="trust";
+  assert.match(validateProject(conditional).error,/condition must evaluate to a Boolean/);
 });

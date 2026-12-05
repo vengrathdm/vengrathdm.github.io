@@ -359,3 +359,8 @@ Choice options can now target a specific Game Scene directly or defer to the Sto
 The route evaluator also reports the matched condition (or fallback/unconditional route) and its priority in the result, while graph edge labels show the condition/fallback, destination, priority, and disabled state.
 
 Direct Choice destinations are now also rendered as distinct purple dotted edges in the Storyboard graph. Selecting one opens the corresponding Choice Sub-scene in Scene Builder, so direct branches are visible and navigable alongside ordinary condition/fallback connections.
+
+
+## Conditional Choice availability (2026-12-05)
+
+Choice options now support an optional availability condition using the same safe expression language as Storyboard routes. Conditions are evaluated against the current runtime variables and character dispositions, with empty conditions preserving the legacy always-available behavior. False conditions hide the option in both the editor runtime preview and standalone player. If every option is unavailable, the player explains that no options currently apply and allows the story to continue; otherwise a player must select one of the visible options before advancing. Runtime selection rechecks the condition against the current state, so hidden options cannot be selected through stale UI or direct runtime calls. Invalid expressions are surfaced as errors rather than silently treated as false. Project validation checks the expression against initial project state, and runtime tests cover state changes, invalid expressions, unavailable selections, and the no-options path. Chromium acceptance covers condition authoring.

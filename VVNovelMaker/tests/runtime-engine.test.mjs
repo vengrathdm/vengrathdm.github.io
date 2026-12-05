@@ -15,7 +15,7 @@ const runtimeUrl=await sourceModule("../src/runtime-engine.ts",{
   '"./condition-engine"':JSON.stringify(conditionUrl),
   '"./state-engine"':JSON.stringify(stateUrl)
 });
-const {startRuntime,selectRuntimeChoice,advanceRuntime}=await import(runtimeUrl);
+const {startRuntime,selectRuntimeChoice,advanceRuntime,evaluateChoiceAvailability}=await import(runtimeUrl);
 const effect=(id,targetId,operation,value)=>({id,targetType:"variable",targetId,operation,value});
 const sub=(id,type="dialogue",effects=[],options=[])=>({id,type,title:id,speaker:"Narrator",text:id,musicMode:"keep",effects,options});
 const scene=(id,subscenes)=>({id,name:id,subscenes});
@@ -88,18 +88,59 @@ test("returns explicit End Game, no-route, route-error, and missing-scene outcom
   const noRoute=advanceRuntime(project,"empty",0,startRuntime(project,"empty").state);
   assert.equal(noRoute.kind,"stopped"); if(noRoute.kind==="stopped") assert.equal(noRoute.reason,"no-route");
   const broken={...project,connections:[{id:"bad",fromSceneId:"start",toSceneId:"goodbye",condition:"missing == true",priority:1}]};
-  const invalid=advanceRuntime(broken,"start",1,startRuntime(broken,"start").state);
+  const initial=startRuntime(broken,"start");
+  const selected=selectRuntimeChoice(broken,initial.state,"choice","yes");
+  const invalid=advanceRuntime(broken,"start",1,selected);
   assert.equal(invalid.kind,"stopped"); if(invalid.kind==="stopped") assert.equal(invalid.reason,"route-error");
   const missing=advanceRuntime(project,"absent",0,startRuntime(project,"start").state);
   assert.equal(missing.kind,"stopped"); if(missing.kind==="stopped") assert.equal(missing.reason,"missing-scene");
 });
 test("routes into empty Game Scenes without inventing a Sub-scene",()=>{
   const emptyDestination={...project,connections:[{id:"empty-route",fromSceneId:"start",toSceneId:"empty",condition:"",priority:1,fallback:true}]};
-  const step=advanceRuntime(emptyDestination,"start",1,startRuntime(emptyDestination,"start").state);
+  const initial=startRuntime(emptyDestination,"start");
+  const selected=selectRuntimeChoice(emptyDestination,initial.state,"choice","yes");
+  const step=advanceRuntime(emptyDestination,"start",1,selected);
   assert.equal(step.kind,"scene"); assert.equal(step.sceneId,"empty"); assert.equal(step.subsceneId,undefined); assert.equal(step.subsceneIndex,0);
 });
 test("rejects invalid Sub-scene indices",()=>{
   const state=startRuntime(project,"start").state;
   const invalid=advanceRuntime(project,"start",9,state);
   assert.equal(invalid.kind,"stopped"); if(invalid.kind==="stopped") assert.equal(invalid.reason,"missing-scene");
+});
+
+test("Choice availability conditions hide unavailable options and update with runtime state",()=>{
+  const conditional=structuredClone(project);
+  conditional.scenes[0].subscenes[1].options[0].condition="trust >= 5";
+  conditional.scenes[0].subscenes[1].options[1].condition="met == false";
+  const first=startRuntime(conditional,"start");
+  const initial=evaluateChoiceAvailability(conditional,conditional.scenes[0].subscenes[1],first.state);
+  assert.equal(initial.kind,"ok");
+  if(initial.kind==="ok") assert.deepEqual(initial.available.map(option=>option.id),["no"]);
+  assert.throws(()=>selectRuntimeChoice(conditional,first.state,"choice","yes"),/unavailable/);
+  const raised={...first.state,variables:{...first.state.variables,trust:5}};
+  const after=evaluateChoiceAvailability(conditional,conditional.scenes[0].subscenes[1],raised);
+  assert.equal(after.kind,"ok");
+  if(after.kind==="ok") assert.deepEqual(after.available.map(option=>option.id),["yes","no"]);
+});
+test("a Choice with no available options can advance without a selection",()=>{
+  const conditional=structuredClone(project);
+  conditional.scenes[0].subscenes[1].options.forEach(option=>option.condition="false");
+  const first=startRuntime(conditional,"start");
+  const result=advanceRuntime(conditional,"start",1,first.state);
+  assert.equal(result.kind,"scene");
+  assert.equal(result.sceneId,"goodbye");
+});
+test("a Choice with available options cannot advance without selecting one",()=>{
+  const first=startRuntime(project,"start");
+  const result=advanceRuntime(project,"start",1,first.state);
+  assert.equal(result.kind,"stopped");
+  if(result.kind==="stopped") assert.equal(result.reason,"choice-required");
+});
+test("invalid Choice conditions fail explicitly in the evaluator and selection path",()=>{
+  const conditional=structuredClone(project);
+  conditional.scenes[0].subscenes[1].options[0].condition="missingVariable > 1";
+  const first=startRuntime(conditional,"start");
+  const result=evaluateChoiceAvailability(conditional,conditional.scenes[0].subscenes[1],first.state);
+  assert.equal(result.kind,"error");
+  assert.throws(()=>selectRuntimeChoice(conditional,first.state,"choice","yes"),/Unknown variable/);
 });

@@ -1,4 +1,5 @@
 import type { VNovelProject, GameScene, Subscene } from "./types";
+import { evaluateCondition } from "./condition-engine";
 
 export const makeId = () => crypto.randomUUID();
 
@@ -59,7 +60,7 @@ function validateStage(value: unknown, path: string): string | undefined {
 }
 function validateOption(value: unknown, path: string): string | undefined {
   if (!record(value)) return `${path} must be an object`;
-  if (!requiredString(value.id) || typeof value.text !== "string" || !optionalString(value.targetSceneId)) return `${path} has invalid identity, text, or target`;
+  if (!requiredString(value.id) || typeof value.text !== "string" || !optionalString(value.targetSceneId) || !optionalString(value.condition)) return `${path} has invalid identity, text, target, or availability condition`;
   if (value.effects !== undefined) {
     if (!Array.isArray(value.effects)) return `${path}.effects must be an array`;
     for (let i = 0; i < value.effects.length; i++) { const issue = validateEffect(value.effects[i], `${path}.effects[${i}]`); if (issue) return issue; }
@@ -135,6 +136,24 @@ function validateProjectShape(value: unknown): string | undefined {
       : variable.type === "boolean" ? typeof variable.initialValue === "boolean"
       : (variable.type === "text" || variable.type === "enum") ? typeof variable.initialValue === "string" : false;
     if (!valid) return `${path} has an invalid type or initialValue`;
+  }
+  const conditionContext = {
+    variables: Object.fromEntries(variables.map(item => { const variable = item as Record<string, unknown>; return [variable.name as string, variable.initialValue as number | boolean | string]; })),
+    dispositions: Object.fromEntries(characters.map(item => { const character = item as Record<string, unknown>; return [character.id as string, character.disposition as number]; }))
+  };
+  for (let i = 0; i < scenes.length; i++) {
+    const scene = scenes[i] as Record<string, unknown>;
+    for (let j = 0; j < (scene.subscenes as unknown[]).length; j++) {
+      const subscene = (scene.subscenes as unknown[])[j] as Record<string, unknown>;
+      if (subscene.type !== "choice") continue;
+      for (let k = 0; k < (subscene.options as unknown[]).length; k++) {
+        const option = (subscene.options as unknown[])[k] as Record<string, unknown>;
+        if (typeof option.condition !== "string" || !option.condition.trim()) continue;
+        const result = evaluateCondition(option.condition, conditionContext);
+        if (!result.ok) return `scenes[${i}].subscenes[${j}].options[${k}].condition is invalid: ${result.error}`;
+        if (typeof result.value !== "boolean") return `scenes[${i}].subscenes[${j}].options[${k}].condition must evaluate to a Boolean`;
+      }
+    }
   }
   for (let i = 0; i < assets.length; i++) {
     const asset = assets[i], path = `assets[${i}]`;

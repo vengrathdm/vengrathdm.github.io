@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ChevronRight, Download, RotateCcw, Save, Upload, X } from "lucide-react";
 import { getAssetBlob, loadProjectById, loadRuntimeSnapshotLocally, listRuntimeSaveSlots, saveRuntimeSnapshotLocally, type RuntimeSaveSlotSummary } from "./browser-storage";
-import { advanceRuntime, selectRuntimeChoice, startRuntime, type RuntimeStep } from "./runtime-engine";
+import { advanceRuntime, evaluateChoiceAvailability, selectRuntimeChoice, startRuntime, type RuntimeStep } from "./runtime-engine";
 import { createRuntimeSnapshot, restoreRuntimeSnapshot } from "./runtime-snapshot";
 import { isProject } from "./project";
 import { initializeRuntimeState, type RuntimeState } from "./state-engine";
@@ -201,6 +201,8 @@ export default function StandalonePlayer({ projectId }: { projectId?: string }) 
   const subscene: Subscene | undefined = scene?.subscenes[subsceneIndex];
   const currentState = runtimeState ?? (project ? initializeRuntimeState(project) : null);
   const selectedChoice = subscene ? currentState?.selectedChoices[subscene.id] ?? selectedChoiceId : "";
+  const choiceAvailability = subscene?.type === "choice" && currentState ? evaluateChoiceAvailability(project!, subscene, currentState) : undefined;
+  const visibleChoiceOptions = choiceAvailability?.kind === "ok" && subscene?.type === "choice" ? subscene.options.filter(option => choiceAvailability.available.some(item => item.id === option.id) || selectedChoice === option.id) : [];
   const dialogueText = subscene?.text || "Continue to progress the story.";
   const dialogueCharacters = Array.from(dialogueText);
   const dialogueComplete = visibleTextLength >= dialogueCharacters.length;
@@ -304,7 +306,7 @@ export default function StandalonePlayer({ projectId }: { projectId?: string }) 
   function advance() {
     if (!project || !scene || !currentState) return;
     if (!dialogueComplete) { setVisibleTextLength(dialogueCharacters.length); return; }
-    if (subscene?.type === "choice" && !selectedChoice) return;
+    if (subscene?.type === "choice" && (choiceAvailability?.kind === "error" || Boolean(visibleChoiceOptions.length && !selectedChoice))) return;
     try {
       const result: RuntimeStep = advanceRuntime(project, scene.id, subsceneIndex, currentState);
       setRuntimeState(result.state);
@@ -387,10 +389,10 @@ export default function StandalonePlayer({ projectId }: { projectId?: string }) 
         {media.cg && <img className="preview-cg-image" style={{ zIndex: subscene?.cgPlacement === "behind" ? 1 : 3, objectFit: subscene?.cgFit ?? "contain" }} src={media.cg} alt="Scene illustration"/>}
         {media.overlays.map((overlay,index) => <img key={overlay.id} className="preview-overlay-image" style={{ zIndex: 100 + index }} src={overlay.url} alt={overlay.name} title={overlay.name}/>)}
         <div className="standalone-dialogue"><strong>{subscene?.speaker || "Narrator"}</strong><p aria-label={dialogueText}>{dialogueCharacters.slice(0, visibleTextLength).join("")}</p>{!dialogueComplete && <button type="button" className="dialogue-skip" onClick={() => { if (dialogueTimerRef.current !== null) { window.clearInterval(dialogueTimerRef.current); dialogueTimerRef.current = null; } setVisibleTextLength(dialogueCharacters.length); }}>Skip text</button>}
-          {subscene?.type === "choice" && <div className="player-choices">{subscene.options.map(option => <button key={option.id} disabled={Boolean(selectedChoice)} className={selectedChoice === option.id ? "selected-choice" : ""} onClick={() => choose(option.id)}>{option.text}</button>)}</div>}
+          {subscene?.type === "choice" && <div className="player-choices">{choiceAvailability?.kind === "error" ? <p className="choice-availability-error" role="alert">{choiceAvailability.error}</p> : visibleChoiceOptions.length ? visibleChoiceOptions.map(option => <button key={option.id} disabled={Boolean(selectedChoice)} className={selectedChoice === option.id ? "selected-choice" : ""} onClick={() => choose(option.id)}>{option.text}</button>) : <p className="choice-unavailable-message">No choices are available under the current story state. Continue to proceed.</p>}</div>}
         </div>
       </div>
-      <div className="standalone-footer"><span>{scene?.name ?? "Game Scene"} · Sub-scene {subsceneIndex + 1} / {scene?.subscenes.length ?? 0}</span><button className="standalone-primary" onClick={advance} disabled={subscene?.type === "choice" && !selectedChoice}>Continue <ChevronRight size={15}/></button></div>
+      <div className="standalone-footer"><span>{scene?.name ?? "Game Scene"} · Sub-scene {subsceneIndex + 1} / {scene?.subscenes.length ?? 0}</span><button className="standalone-primary" onClick={advance} disabled={subscene?.type === "choice" && (choiceAvailability?.kind === "error" || Boolean(visibleChoiceOptions.length && !selectedChoice))}>Continue <ChevronRight size={15}/></button></div>
     </section>}
     <section className="standalone-state"><strong>Story state</strong>{project.variables.map(variable => <span key={variable.id}>{variable.name}: {String(currentState?.variables[variable.id] ?? variable.initialValue)}</span>)}{project.characters.map(character => <span key={character.id}>{character.name}: {currentState?.dispositions[character.id] ?? character.disposition}</span>)}</section>
     <footer className="standalone-notice" role="status">{notice}</footer>

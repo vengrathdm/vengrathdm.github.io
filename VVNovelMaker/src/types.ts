@@ -22,6 +22,8 @@ export interface ChoiceOption {
   text: string;
   /** Optional direct destination after the containing Game Scene completes. */
   targetSceneId?: string;
+  /** Optional condition controlling whether this option is offered; empty means always available. */
+  condition?: string;
   effects?: StateEffect[];
 }
 
