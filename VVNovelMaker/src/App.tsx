@@ -116,7 +116,7 @@ export default function App() {
   const [savedProjects, setSavedProjects] = useState<StoredProjectSummary[]>([]);
   const [storageUsage, setStorageUsage] = useState<{ usage?: number; quota?: number }>({});
   const [selectedConnectionId, setSelectedConnectionId] = useState("");
-  const [nodes, setNodes, onNodesChange] = useNodesState<Node>([]);
+  const [nodes, setNodes, onNodesChange] = useNodesState([]);
   const [routeTestSceneId, setRouteTestSceneId] = useState(project.scenes[0].id);
   const [routeTestMessage, setRouteTestMessage] = useState("");
   const [routeTestVariableValues, setRouteTestVariableValues] = useState<Record<string, number | boolean | string>>({});
