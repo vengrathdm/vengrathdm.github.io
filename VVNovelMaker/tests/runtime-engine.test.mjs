@@ -145,3 +145,13 @@ test("invalid Choice conditions fail explicitly in the evaluator and selection p
   assert.equal(result.kind,"error");
   assert.throws(()=>selectRuntimeChoice(conditional,first.state,"choice","yes"),/Unknown variable/);
 });
+
+
+test("branch debugger start state overrides are applied before scene entry effects",()=>{
+  const scenario=structuredClone(project);
+  scenario.scenes[0].subscenes[0].effects=[{id:"entry",targetType:"variable",targetId:"trust-id",operation:"add",value:2}];
+  const initial={variables:{trust:5},dispositions:{},selectedChoices:{}};
+  const step=startRuntime(scenario,"start",initial);
+  assert.equal(step.kind,"scene");
+  assert.equal(step.state.variables.trust,5);
+});

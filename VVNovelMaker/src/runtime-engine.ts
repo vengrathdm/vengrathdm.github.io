@@ -38,12 +38,12 @@ function enterScene(project: VNovelProject, scene: GameScene, state: RuntimeStat
 }
 
 /** Starts a story at a Game Scene and applies its first Sub-scene effects exactly once. */
-export function startRuntime(project: VNovelProject, sceneId: string): RuntimeStep {
+export function startRuntime(project: VNovelProject, sceneId: string, initialState: RuntimeState = initializeRuntimeState(project)): RuntimeStep {
   const scene = project.scenes.find(item => item.id === sceneId);
   if (!scene) {
-    return { kind: "stopped", state: initializeRuntimeState(project), reason: "missing-scene", message: "Starting Game Scene does not exist" };
+    return { kind: "stopped", state: initialState, reason: "missing-scene", message: "Starting Game Scene does not exist" };
   }
-  return enterScene(project, scene, initializeRuntimeState(project));
+  return enterScene(project, scene, initialState);
 }
 
 /** Applies a selected Choice's effects and records it for future conditions and saves. */
