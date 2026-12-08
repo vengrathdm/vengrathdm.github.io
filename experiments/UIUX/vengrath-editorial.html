@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Vengrath Editorial — UI Pattern Archive</title>
-<meta name="description" content="A tabbed archive of interactive UI patterns across nine focused collections, presented in an emerald-and-gold Art Deco interface."><meta name="theme-color" content="#08090b">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Forum&family=JetBrains+Mono:wght@400;500&family=Josefin+Sans:wght@300;400;500;600;700&family=Poiret+One&display=swap" rel="stylesheet">
+<meta name="description" content="A tabbed archive of interactive UI patterns in the Vengrath Editorial monochrome theme."><meta name="theme-color" content="#08090b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Voltaire&display=swap" rel="stylesheet">
 <style>
  :root{
   --bg:#040d0c;--card:#0d2420;--ink:#f2ead9;--mut:#8fa39b;
@@ -601,21 +601,24 @@ footer{padding:34px 20px 42px;border-top:1px solid rgba(212,175,99,.32);backgrou
 .other-file[aria-current="true"] .other-file-icon{border-color:#d4af63;background:rgba(212,175,99,.16);color:#f7ebd0}
 .other-file:focus-visible{outline:2px solid #ebd39f;outline-offset:3px}
 
-/* Vengrath Editorial — visual language adapted from the Vengrath homepage */
+/* Vengrath Editorial — strictly monochrome, using the homepage's Voltaire typography */
 :root{
- --bg:#0b0c0f;--card:#15171c;--ink:#f0f1f4;--mut:#a5a8ae;
- --a:#d9dce2;--b:#c8ccd4;--l:rgba(220,224,232,.2);
- --void:#08090b;--void-deep:#050608;--emerald:#242830;--gold:#e5e7eb;
+ --bg:#08090b;--card:#15171c;--ink:#f0f1f4;--mut:#a5a8ae;
+ --a:#e5e7eb;--b:#c8ccd4;--l:rgba(220,224,232,.2);
+ --void:#08090b;--void-deep:#050608;--emerald:#15171c;--gold:#e5e7eb;
+ --gold-bright:#f4f5f7;--gold-antique:#a5a8ae;
  color-scheme:dark;
 }
-html,body{background:#08090b;color:#f0f1f4}
+html,body{background:#08090b!important;color:#f0f1f4!important}
+body,body *{font-family:"Voltaire",sans-serif!important}
+code,kbd,pre,.eyebrow,.tab-count{font-family:"DM Mono",monospace!important}
 body{
- font-family:"Fira Sans Extra Condensed",sans-serif;
  background:
   radial-gradient(ellipse at 13% 18%,rgba(160,166,178,.12),transparent 34%),
   radial-gradient(ellipse at 83% 76%,rgba(125,133,148,.13),transparent 39%),
   radial-gradient(ellipse at 51% 48%,rgba(170,176,188,.09),transparent 52%),
-  linear-gradient(125deg,#07080a 0%,#17191e 48%,#090a0d 100%);
+  linear-gradient(125deg,#07080a 0%,#17191e 48%,#090a0d 100%)!important;
+ color:#f0f1f4!important
 }
 body::before{position:fixed;inset:0;z-index:0;content:"";pointer-events:none;opacity:.28;
  background:repeating-linear-gradient(118deg,transparent 0 83px,rgba(220,224,232,.045) 84px,transparent 86px 168px),
@@ -625,40 +628,41 @@ body::after{position:fixed;inset:0;z-index:0;content:"";pointer-events:none;opac
  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E")}
 header,main,footer{position:relative;z-index:1;max-width:1320px}
 header{padding:clamp(24px,4vw,48px) clamp(18px,3vw,40px) 18px;text-align:left;border-bottom:1px solid rgba(220,224,232,.16)}
-.eyebrow{font:500 .68rem "DM Mono",monospace;letter-spacing:.22em;color:#c5c9d1;text-transform:uppercase}
-h1,h2,.dock button{font-family:Voltaire,"Fira Sans Extra Condensed",sans-serif}
+.eyebrow{font-size:.68rem;letter-spacing:.22em;color:#c5c9d1;text-transform:uppercase}
+h1,h2,h3,.dock button{font-family:"Voltaire",sans-serif!important;font-weight:400}
 h1{font-size:clamp(2.8rem,7vw,5.6rem);letter-spacing:.14em;text-transform:uppercase;color:#f4f5f7;text-shadow:0 0 36px rgba(240,243,248,.12);margin:12px 0}
 header p{margin:0;max-width:700px;color:#a5a8ae;font-size:1rem}
 main{padding:24px clamp(18px,3vw,40px) 64px;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
-article{position:relative;border:1px solid rgba(220,224,232,.19);border-radius:3px;background:linear-gradient(145deg,rgba(29,31,37,.96),rgba(13,14,17,.98));padding:20px;box-shadow:0 14px 40px rgba(0,0,0,.2)}
+article{position:relative;border:1px solid rgba(220,224,232,.19)!important;border-radius:3px!important;background:linear-gradient(145deg,rgba(29,31,37,.96),rgba(13,14,17,.98))!important;padding:20px;box-shadow:0 14px 40px rgba(0,0,0,.2)}
 article::before{content:"";position:absolute;inset:7px;border:1px solid rgba(220,224,232,.045);pointer-events:none}
 h2{font-size:1.55rem;letter-spacing:.07em;color:#f1f2f5}
 p{color:#aeb2bb}
-.s{border:1px solid rgba(220,224,232,.18);border-radius:2px;background:linear-gradient(135deg,rgba(8,9,11,.85),rgba(34,37,44,.7))}
-button{border-radius:2px;background:rgba(220,224,232,.045);border-color:rgba(220,224,232,.3);color:#e7e9ed}
-button:hover,button:focus-visible{border-color:rgba(240,243,248,.72);background:rgba(220,224,232,.11);color:#fff}
+.s{border:1px solid rgba(220,224,232,.18)!important;border-radius:2px!important;background:linear-gradient(135deg,rgba(8,9,11,.85),rgba(34,37,44,.7))!important}
+button{border-radius:2px!important;background:rgba(220,224,232,.045)!important;border-color:rgba(220,224,232,.3)!important;color:#e7e9ed!important}
+button:hover,button:focus-visible{border-color:rgba(240,243,248,.72)!important;background:rgba(220,224,232,.11)!important;color:#fff!important}
 .p,.dock button:hover,.dock button:focus-visible,.dock button[aria-current=true],
 .gooey-blobs i,.morph-search button,.specimen-toast,.specimen-tabs button[aria-selected=true],
-.specimen-chip[aria-pressed=true],.specimen-progress i{background:#d9dce2!important;color:#111318!important;border-color:#d9dce2!important}
-.box{background:#c9cdd5;color:#111318}
+.specimen-chip[aria-pressed=true],.specimen-progress i{
+ background:#d9dce2!important;color:#111318!important;border-color:#d9dce2!important}
+.box{background:#c9cdd5!important;color:#111318!important}
 input:not([type=range]),textarea,select{border-radius:2px!important;background:#101216!important;border-color:rgba(220,224,232,.25)!important;color:#f0f1f4!important}
 input[type=range],input{accent-color:#d9dce2}
-footer{border-color:rgba(220,224,232,.16);color:#858b96}
-.dock button{border-radius:2px;background:#15171c}
+footer{border-color:rgba(220,224,232,.16)!important;color:#858b96}
+.dock button{border-radius:2px!important;background:#15171c!important}
 .wheel-shell,.gooey-pill,.specimen-menu-panel,.specimen-search,.morph-search,
 .specimen-toast,.specimen-modal,.specimen-tabs,.specimen-toggle,.specimen-chip,
-.specimen-accordion,.specimen-skeleton,.specimen-menu-panel,.other-popover-panel,
-.other-files,.pui-flow-panel,.pui-confirm-box,.pui-connection,.pui-undo-bar{
+.specimen-accordion,.specimen-skeleton,.other-popover-panel,.other-files,
+.pui-flow-panel,.pui-confirm-box,.pui-connection,.pui-undo-bar{
  border-radius:3px!important;background-color:#15171c!important;border-color:rgba(220,224,232,.22)!important;color:#eef0f4!important}
-.wheel-item[aria-selected=true],.dock-label strong,.specimen-stars button{color:#e3e6ec}
-.wheel-focus{border-color:rgba(220,224,232,.6);background:rgba(220,224,232,.07)}
+.wheel-item[aria-selected=true],.dock-label strong,.specimen-stars button{color:#e3e6ec!important}
+.wheel-focus{border-color:rgba(220,224,232,.6)!important;background:rgba(220,224,232,.07)!important}
 .specimen-tabs button[aria-selected=true],.specimen-chip[aria-pressed=true]{color:#111318!important}
 .specimen-toast{color:#111318!important}
-.specimen-modal{box-shadow:0 18px 45px rgba(0,0,0,.38)}
-.specimen-skeleton i{background:linear-gradient(90deg,#272b33,#171a20,#272b33);background-size:200% 100%}
-.other-link,.other-citation{color:#e3e6ec}
+.specimen-modal{box-shadow:0 18px 45px rgba(0,0,0,.38)!important}
+.specimen-skeleton i{background:linear-gradient(90deg,#272b33,#171a20,#272b33)!important;background-size:200% 100%}
+.other-link,.other-citation{color:#e3e6ec!important}
+:where(a,summary,small,label,strong,em,span,div){border-color:rgba(220,224,232,.2)}
 @media(max-width:520px){header,main{padding-left:16px;padding-right:16px}article{padding:16px}}
-
 </style></head><body>
 <header>
   <div class="eyebrow">V E N G R A T H</div>
