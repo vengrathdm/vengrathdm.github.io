@@ -817,6 +817,32 @@ footer{border-color:rgba(66,234,255,.22)!important;color:#8f9abc!important}
  main{grid-template-columns:1fr!important}
 }
 
+
+/* Navbar hard override: neutralize the original Arcane selected-tab treatment */
+.lab-tabs .archive-tab-radio:checked + .archive-tab-label,
+.lab-tabs input.archive-tab-radio:checked + label.archive-tab-label,
+.lab-tabs .archive-tab-radio:checked + .archive-tab-label:hover{
+ background:linear-gradient(110deg,#ff3ca6 0%,#ff7e45 100%)!important;
+ background-color:#ff3ca6!important;
+ border:1px solid #ff3ca6!important;
+ color:#100817!important;
+ box-shadow:0 0 24px rgba(255,60,166,.38),inset 0 0 0 1px rgba(255,255,255,.2)!important;
+}
+.lab-tabs .archive-tab-label{
+ background:#11152b!important;background-image:none!important;
+ border-color:rgba(66,234,255,.3)!important;color:#c5cce4!important;
+}
+.lab-tabs .archive-tab-label:hover{
+ background:#191a38!important;background-image:none!important;
+ border-color:#ff3ca6!important;color:#fff!important;
+}
+.lab-tabs .archive-tab-radio:checked + .archive-tab-label .tab-count{
+ background:rgba(16,8,23,.18)!important;color:#100817!important;
+}
+.lab-tabs .tab-count{
+ background:rgba(66,234,255,.12)!important;color:#42eaff!important;
+}
+
 </style></head><body>
 <header>
   <div class="eyebrow">V E N G R A T H</div>
