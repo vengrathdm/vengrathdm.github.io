@@ -700,36 +700,21 @@ header p,header .eyebrow{color:#f1e6cf}
 .archive-tab-label{counter-increment:act;background:repeating-linear-gradient(90deg,#f1e6cf 0 3px,#e6d8b8 3px 4px)!important;color:#2a0a10!important;border:0!important;box-shadow:0 6px 8px #000a;padding:6px 18px!important;border-radius:0 0 14px 14px!important;transition:transform .25s}
 .archive-tab-label::before{content:"Akt " counter(act,upper-roman);display:block;font:600 .6rem 'Josefin Sans';letter-spacing:.3em}
 .archive-tab-radio:checked+.archive-tab-label{background:#e0668a!important;transform:translateY(8px)}
-main{display:block;max-width:1040px;counter-reset:seat}
-.tab-panel{grid-template-columns:1fr!important;gap:42px!important}
-.tab-intro{grid-column:1/-1;text-align:center;color:#d8b878}
-article{display:grid;grid-template-columns:minmax(0,1fr) 290px;grid-template-rows:auto auto 1fr;padding:0;margin-bottom:38px;background:#f1e6cf;border-radius:0}
-article>.spec-display{grid-column:1;grid-row:1/4;padding:14px;min-width:0}
-article>.spec-name,article>.spec-try,article>.spec-use{grid-column:2;padding:10px 18px;border-left:3px dashed #8a6a2a}
-article>.spec-name{grid-row:1;background:#5a0f1e;border-image:none;border-bottom:0}
-article .spec-name h2{color:#f6e2b0}
-article>.spec-try{grid-row:2} article>.spec-use{grid-row:3;border-top:0}
-article .spec-use::before,article .spec-use::after{display:none}
-article .spec-use p::after{content:"|||| ||| | ||||| || |||  № " counter(seat);white-space:pre-wrap;text-align:center;color:#2a0a10;font-size:1rem}
-article .s{height:100%;min-height:320px;margin:0;border:10px solid #8a6a2a;border-image:linear-gradient(135deg,#8a6a2a,#f6e2b0,#8a6a2a) 1;background:radial-gradient(ellipse at 50% 0,#fff3c833,#0000 60%),radial-gradient(ellipse at 50% 100%,#6a1022,#150409 70%)}
 .s button{background:linear-gradient(#8a1830,#5a0f1e);color:#f6e2b0;border:3px double #d8b878;font-family:'Josefin Sans';letter-spacing:.08em}
 .s button:hover{box-shadow:0 0 16px #ffb43a}
 .s input:not([type=range],[type=checkbox],[type=radio]),.s textarea,.s select{background:#f1e6cf;color:#2a0a10;border:0;border-bottom:3px double #8a1830;border-radius:0}
 .s input{accent-color:#e0668a} .s table th{font-family:'Bodoni Moda';color:#f6e2b0}
-@media(max-width:760px){article{display:block}article>*{border-left:0!important}}
 @media(prefers-reduced-motion:reduce){header::before,header::after{animation:none}}
 
 html body main article{background:#f1e6cf!important;border:0!important;color:#2a0a10!important}
-html body main article::before,html body main article::after{display:none!important}
-html body main article .s{background:radial-gradient(ellipse at 50% 100%,#6a1022,#150409 70%)!important;border:10px solid #8a6a2a!important}
-html body main article .s button{background:linear-gradient(#8a1830,#5a0f1e)!important;border:3px double #d8b878!important;color:#f6e2b0!important}
+html body main article .s{background:radial-gradient(ellipse at 50% 100%,#6a1022,#150409 70%)!important}
 html body header{overflow:visible!important}
 html body header::before,html body header::after{content:""!important;display:block!important;position:absolute!important;inset:-18px!important;width:auto!important;height:auto!important;transform:none!important;background:radial-gradient(circle,#fff3c2 0 3px,#ffbf4a 4px 5px,#0000 7px) 0 0/28px 14px repeat-x,radial-gradient(circle,#fff3c2 0 3px,#ffbf4a 4px 5px,#0000 7px) 0 100%/28px 14px repeat-x,radial-gradient(circle,#fff3c2 0 3px,#ffbf4a 4px 5px,#0000 7px) 0 0/14px 28px repeat-y,radial-gradient(circle,#fff3c2 0 3px,#ffbf4a 4px 5px,#0000 7px) 100% 0/14px 28px repeat-y!important}
 html body header::after{opacity:.35;filter:brightness(1.8)}
 html body header p{margin:auto}
 html body::after{left:auto!important;right:0!important;top:0!important;bottom:0!important;height:auto!important;width:clamp(14px,4vw,58px)!important;opacity:1!important;background:repeating-linear-gradient(90deg,#2c050e,#8a1830 8px,#5a0e20 16px,#2c050e 26px)!important}
 html body::before{opacity:1!important;background:repeating-linear-gradient(90deg,#2c050e,#8a1830 8px,#5a0e20 16px,#2c050e 26px)!important}
-</style></head><body>
+html body main .s button:not([role=switch],.flip-card-scene,.audio-toggle),html body main .s input:not([type=range],[type=checkbox],[type=radio]),html body main .s textarea,html body main .s select,html body main .s [class*=menu] li,html body main .s [class*=toast],html body main .s [class*=popover],html body main .s [class*=dialog],html body main .s [class*=drawer],html body main .s [class*=tooltip],html body main .s [class*=chip],html body main .s [class*=island],html body main .s [class*=dropzone],html body main .s table,html body main .s details,html body main .s .box{background:repeating-linear-gradient(90deg,#f1e6cf 0 3px,#e6d8b8 3px 4px)!important;color:#2a0a10!important;border:0!important;border-radius:0 0 14px 14px!important;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%);font-family:'Josefin Sans',sans-serif!important;box-shadow:inset 0 -3px 0 #8a6a2a}html body main .s button[aria-pressed=true]:not(.flip-card-scene,.audio-toggle),html body main .s button[aria-selected=true],html body main .s button:hover:not(.flip-card-scene,.audio-toggle),html body main .s .flip-card-face,html body main .s [role=switch][aria-checked=true]{background:repeating-linear-gradient(90deg,#e0668a 0 3px,#d45a7e 3px 4px)!important;color:#2a0a10!important}html body main .s [class*=dialog] :is(p,h3,small,span),html body main .s [class*=popover] :is(p,small,span),html body main .s [class*=toast] :is(p,small,span),html body main .s [class*=drawer] :is(p,h3,a),html body main .s table :is(th,td){color:#2a0a10!important}</style></head><body>
 <header>
   <div class="eyebrow">Opéra des Ombres · Dementlieu</div>
   <h1>WZORCE ELEMENTÓW UI</h1>
