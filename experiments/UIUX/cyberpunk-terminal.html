@@ -834,6 +834,49 @@ input:not([type=range]):focus,textarea:focus,select:focus{color:#ffd400!importan
 .specimen-stars button[aria-pressed=true]:hover,.specimen-stars button[aria-pressed=true]:focus-visible{color:#000!important;background:#ffd400!important}
 .specimen-stars button:focus:not(:focus-visible){outline:none!important}
 .dynamic-island{box-sizing:border-box!important;min-height:58px!important;height:auto;max-height:none!important;padding:12px 17px!important;line-height:1.45!important;white-space:normal!important;overflow:visible!important;text-align:center!important}
+
+/* Cyberpunk interaction refinements: remove terminal prompt from icon/navigation controls. */
+.audio-dial .audio-toggle::before,
+.pui-page-buttons button::before,
+.radial-menu-trigger::before,.radial-menu-item::before,
+.folding-toolbar button::before,
+.morph-search button::before,
+.specimen-search button::before{
+  content:none!important;display:none!important;width:0!important;margin:0!important;padding:0!important
+}
+.audio-dial .audio-toggle{gap:0!important}
+.radial-menu-trigger,.radial-menu-item{display:inline-flex!important;align-items:center!important;justify-content:center!important}
+.folding-toolbar button{display:inline-flex!important;align-items:center!important;justify-content:center!important}
+.morph-search button{display:inline-grid!important;place-items:center!important;background:#ffd400!important;color:#000!important}
+.morph-search button:hover,.morph-search button:focus-visible{background:#ffd400!important;color:#000!important}
+.specimen-search button{display:inline-flex!important;align-items:center!important;justify-content:center!important;background:#ffd400!important;color:#000!important}
+.specimen-search button:hover,.specimen-search button:focus-visible{background:#ffd400!important;color:#000!important}
+
+/* Hold-to-confirm: yellow fill sweeps left-to-right; the overlaid label inverts only over the filled area. */
+button.hold-confirm,button.hold-confirm:hover,button.hold-confirm:focus-visible{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  min-width:200px!important;background:linear-gradient(90deg,#ffd400 0%,#ffd400 var(--hold-progress,0%),#000 var(--hold-progress,0%),#000 100%)!important;
+  color:#ffd400!important;border:1px solid #ffd400!important;text-align:center!important;
+  transition:none!important
+}
+button.hold-confirm::before{content:none!important;display:none!important}
+button.hold-confirm::after{
+  content:attr(data-label);position:absolute;inset:0;display:grid;place-items:center;
+  color:#000;pointer-events:none;clip-path:inset(0 calc(100% - var(--hold-progress,0%)) 0 0);
+  white-space:nowrap
+}
+button.hold-confirm[data-complete=true],button.hold-confirm[data-complete=true]:disabled{
+  background:#ffd400!important;color:#000!important
+}
+button.hold-confirm[data-complete=true]::after{content:none!important}
+
+/* Consistent terminal scrollbars across the page and nested specimen scrollers. */
+*{scrollbar-width:thin!important;scrollbar-color:#ffd400 #111!important}
+*::-webkit-scrollbar{width:9px!important;height:9px!important}
+*::-webkit-scrollbar-track{background:#111!important;border:1px solid rgba(255,212,0,.2)!important}
+*::-webkit-scrollbar-thumb{background:#ffd400!important;border:2px solid #111!important;border-radius:0!important}
+*::-webkit-scrollbar-thumb:hover{background:#fff06a!important}
+*::-webkit-scrollbar-corner{background:#111!important}
 </style></head><body>
 <header>
   <div class="eyebrow">V E N G R A T H</div>
@@ -923,7 +966,7 @@ function add(name,how,why,html,init){
     }catch(error){
       console.error('Specimen initializer failed:',name,error);
       a.dataset.initError='true';
-      if(name!=='Pagination'){
+      if(name!=='Pagination'&&name!=='Star rating'){
         const note=document.createElement('p');
         note.className='spec-init-note';
         note.textContent='Static specimen shown; its interactive behavior could not initialize.';
@@ -952,16 +995,16 @@ add('Section Transition','Choose a section to run the Matrix-style transition in
 
 add('Marquee ticker','Watch the text move from right to left. Pause it by hovering or focusing the strip.','Use for short announcements, rotating categories, or a brand motif. Keep essential information available as ordinary text elsewhere.','<div class="marquee" role="group" aria-label="Scrolling text sample"><div class="marquee-track"><span>DESIGN SYSTEMS</span><i>✦</i><span>INTERACTION PATTERNS</span><i>✦</i><span>MOTION STUDIES</span><i>✦</i><span>DESIGN SYSTEMS</span><i>✦</i><span>INTERACTION PATTERNS</span><i>✦</i><span>MOTION STUDIES</span><i>✦</i></div></div>',s=>{});
 
-add('Hold-to-confirm button','Press and hold for 1.2 seconds (or hold Space).','Replaces “Are you sure?” dialogs for risky but frequent actions.','<button style="min-width:200px">Hold to delete</button>',s=>{const b=$(s,'button');let n,t0;const stop=()=>{cancelAnimationFrame(n);n=0;b.style.background=''};const go=()=>{if(n)return;t0=performance.now();const f=t=>{const p=clamp((t-t0)/1200,0,1);b.style.background=`linear-gradient(90deg,var(--b) ${p*100}%,transparent 0)`;if(p<1)n=requestAnimationFrame(f);else b.textContent='Deleted'};n=requestAnimationFrame(f)};on(b,'pointerdown',go);on(b,'keydown',e=>e.key==' '&&go());['pointerup','pointerleave','keyup','blur'].forEach(t=>on(b,t,stop))});
+add('Hold-to-confirm button','Press and hold for 1.2 seconds (or hold Space).','Replaces “Are you sure?” dialogs for risky but frequent actions.','<button type="button" class="hold-confirm" data-label="Hold to delete" style="min-width:200px;--hold-progress:0%">Hold to delete</button>',s=>{const b=$(s,'.hold-confirm');let frame=0,start=0,active=false,done=false;const reset=()=>{if(frame)cancelAnimationFrame(frame);frame=0;active=false;b.style.setProperty('--hold-progress','0%')};const finish=()=>{reset();done=true;b.dataset.complete='true';b.dataset.label='Deleted';b.textContent='Deleted';b.disabled=true};const tick=now=>{if(!active||done)return;const p=clamp((now-start)/1200,0,1);b.style.setProperty('--hold-progress',(p*100)+'%');if(p>=1)finish();else frame=requestAnimationFrame(tick)};const begin=e=>{if(done||active)return;active=true;start=performance.now();if(e&&e.pointerId!==undefined&&b.setPointerCapture)try{b.setPointerCapture(e.pointerId)}catch(_){};frame=requestAnimationFrame(tick)};const cancel=()=>{if(!done)reset()};b.addEventListener('pointerdown',begin);['pointerup','pointercancel','lostpointercapture','pointerleave'].forEach(type=>b.addEventListener(type,cancel));b.addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat){e.preventDefault();begin()}});b.addEventListener('keyup',e=>{if(e.code==='Space'){e.preventDefault();cancel()}});b.addEventListener('blur',cancel)});
 
 add('Magnetic button','Move the pointer near the button.','For one primary action on a quiet screen. Keep the hit area stable.','<button class="p">Pull me</button>',s=>{const b=$(s,'button');b.style.transition='translate .15s';on(s,'pointermove',e=>{const[x,y,w,h]=at(s,e);b.style.translate=`${(x-w/2)*.35}px ${(y-h/2)*.35}px`});on(s,'pointerleave',()=>b.style.translate='')});
 
 
-add('Radial menu','Open the centre button, then choose.','Equal travel distance to every action. Best with 4 to 8 items.','<button class="p abs" aria-expanded="false">＋</button>',s=>{const m=$(s,'button'),items=['Copy','Share','Pin','Edit','Move','Hide'].map(t=>{const b=document.createElement('button');b.textContent=t;b.className='abs';b.style.cssText='transition:.35s;scale:0';s.prepend(b);on(b,'click',()=>{m.textContent=t;set(false)});return b});const set=o=>{m.setAttribute('aria-expanded',o);items.forEach((b,i)=>{const r=i*Math.PI/3;b.style.scale=o?1:0;b.style.visibility=o?'visible':'hidden';b.style.translate=o?`${Math.cos(r)*95}px ${Math.sin(r)*85}px`:'0px'})};set(false);on(m,'click',()=>set(m.getAttribute('aria-expanded')!='true'))});
+add('Radial menu','Open the centre button, then choose.','Equal travel distance to every action. Best with 4 to 8 items.','<button type="button" class="p abs radial-menu-trigger" aria-expanded="false">＋</button>',s=>{const m=$(s,'button'),items=['Copy','Share','Pin','Edit','Move','Hide'].map(t=>{const b=document.createElement('button');b.textContent=t;b.className='abs radial-menu-item';b.style.cssText='transition:.35s;scale:0';s.prepend(b);on(b,'click',()=>{m.textContent=t;set(false)});return b});const set=o=>{m.setAttribute('aria-expanded',o);items.forEach((b,i)=>{const r=i*Math.PI/3;b.style.scale=o?1:0;b.style.visibility=o?'visible':'hidden';b.style.translate=o?`${Math.cos(r)*95}px ${Math.sin(r)*85}px`:'0px'})};set(false);on(m,'click',()=>set(m.getAttribute('aria-expanded')!='true'))});
 
 
 
-add('Folding toolbar','Tap the current tool to unfold the group.','Replaces dropdowns; the chosen tool becomes the icon.','<div class="row"></div>',s=>{const r=$(s,'.row'),T=['✏️ Pen','🖌️ Brush','⬛ Shape','🔤 Text'];let c=0,open=false;const draw=()=>{r.innerHTML='';T.forEach((t,i)=>{if(!open&&i!=c)return;const b=document.createElement('button');b.textContent=t;if(i==c)b.className='p';b.onclick=()=>{c=i;open=!open;draw();$(r,'.p').focus()};r.append(b)})};draw()});
+add('Folding toolbar','Tap the current tool to unfold the group.','Replaces dropdowns; the chosen tool becomes the icon.','<div class="row folding-toolbar"></div>',s=>{const r=$(s,'.row'),T=['✏️ Pen','🖌️ Brush','⬛ Shape','🔤 Text'];let c=0,open=false;const draw=()=>{r.innerHTML='';T.forEach((t,i)=>{if(!open&&i!=c)return;const b=document.createElement('button');b.textContent=t;if(i==c)b.className='p';b.onclick=()=>{c=i;open=!open;draw();$(r,'.p').focus()};r.append(b)})};draw()});
 
 add('Dynamic island','Tap the pill.','One persistent home for live status: calls, uploads, timers.','<button class="abs dynamic-island" style="top:16px;width:130px;height:40px;border-radius:30px;transition:.5s cubic-bezier(.3,1.6,.5,1)">✦ Upload</button>',s=>{const b=$(s,'button');let o;b.onclick=()=>{o=!o;b.style.width=o?'90%':'130px';b.style.height=o?'132px':'40px';b.textContent=o?'portfolio.fig, 72% uploaded':'● Upload'}});
 
