@@ -7,18 +7,18 @@ header{position:absolute;z-index:5;top:0;left:0;right:0;display:flex;align-items
 .brand{font-size:13px;letter-spacing:.24em;text-transform:uppercase;font-weight:650}.brand span{color:var(--accent);font-weight:300}.count{margin-left:auto;color:var(--muted);font:12px ui-monospace,monospace}
 .stage{position:absolute;inset:78px 0 82px;display:grid;place-items:center;perspective:1800px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}.stage.grabbing{cursor:grabbing}
 .ring{position:relative;width:100%;height:100%;transform-style:preserve-3d}
-.card{position:absolute;left:50%;top:50%;width:min(58vw,72vh);height:min(78vh,68vw);transform-style:preserve-3d;transition:none;cursor:grab;will-change:transform;user-select:none;-webkit-user-select:none}
-.card .frame{position:absolute;inset:0;border:1px solid #ffffff45;border-radius:5px;background:#111722;overflow:hidden;box-shadow:0 24px 70px #000b;backface-visibility:hidden}
-.card img{width:100%;height:100%;object-fit:contain;background:#111722;display:block;opacity:1;pointer-events:none;-webkit-user-drag:none;user-select:none}
+.card{position:absolute;left:50%;top:50%;width:240px;height:320px;transform-style:preserve-3d;transition:none;cursor:grab;will-change:transform;user-select:none;-webkit-user-select:none}
+.card .frame{position:absolute;inset:0;border:0;border-radius:0;background:transparent;overflow:visible;box-shadow:none;backface-visibility:hidden}
+.card img{width:100%;height:100%;object-fit:contain;background:transparent;display:block;opacity:1;pointer-events:none;-webkit-user-drag:none;user-select:none}
 .card .caption{pointer-events:none;position:absolute;left:0;right:0;bottom:0;padding:38px 14px 14px;background:linear-gradient(transparent,#05070de8);font-size:12px;letter-spacing:.04em}
 .card .index{display:block;color:#aab8d4;font:10px ui-monospace,monospace;margin-bottom:5px}
-.card.active .frame{border-color:#b9d0ff99;box-shadow:0 30px 90px #000b,0 0 36px #8eafff25}
+.card.active .frame{border:0;box-shadow:none}
 .controls{position:absolute;z-index:4;bottom:28px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:22px}
 button{border:1px solid #ffffff35;background:#ffffff0b;color:var(--ink);padding:11px 16px;font:11px inherit;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}button:hover{background:#ffffff19;border-color:#a9c5ff88}
 #current{min-width:190px;text-align:center;color:#c7cede;font-size:12px}
 .hint{position:absolute;bottom:32px;right:34px;color:#777f92;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
 .modal{position:fixed;inset:0;z-index:20;background:#05070df2;display:none;place-items:center;padding:5vh 5vw}.modal.open{display:grid}.modal img{max-width:90vw;max-height:88vh;object-fit:contain}.close{position:absolute;top:20px;right:24px}
-@media(max-width:650px){header{padding:16px 18px}.stage{inset:66px 0 76px}.card{width:min(82vw,72vh);height:min(78vh,112vw)}.hint{display:none}.controls{bottom:14px;gap:10px}#current{min-width:120px;font-size:10px}}
+@media(max-width:650px){header{padding:16px 18px}.stage{inset:66px 0 76px}.hint{display:none}.controls{bottom:14px;gap:10px}#current{min-width:120px;font-size:10px}}
 </style></head><body>
 <header><div class="brand">INFINITE <span>METRO 3D</span> / GRAPHIC ARCHIVE</div><div class="count" id="count">01 / 20</div></header>
 <main class="stage" id="stage"><div class="ring" id="ring"></div></main>
@@ -28,7 +28,7 @@ button{border:1px solid #ffffff35;background:#ffffff0b;color:var(--ink);padding:
 const names=["Belle the Bloodhunter.png","Blood Angel.png","Dark Angel.png","Demon of Mysteries.jpg","Dunmer Female.png","Emily.jpg","Fokacelli.webp","Helena Bertz.png","Jerzy Pawlak.jpg","Kamil Waczynski.jpg","Kot.webp","Kroliczyslaw.webp","Maja Czarnewska.jpg","Maja w tarapatach.png","Naomi.png","Piesek Koperek.jpg","Prismatic Angel.png","Rina.png","The Vampire Me.png","Tyranny.png"],base='../../core/mypictures/';
 const ring=document.getElementById('ring'),stage=document.getElementById('stage');
 let position=0,velocity=0,dragging=false,lastX=0,lastTime=0,raf=0;
-const cards=names.map((name,i)=>{const el=document.createElement('article');el.className='card';el.innerHTML='<div class="frame"><img loading="lazy" draggable="false" alt=""><div class="caption"><span class="index">'+String(i+1).padStart(2,'0')+' / '+String(names.length).padStart(2,'0')+'</span><span></span></div></div>';const img=el.querySelector('img');img.src=base+encodeURIComponent(name).replace(/%2F/g,'/');img.alt=name;el.querySelector('.caption span:last-child').textContent=name;ring.appendChild(el);return el});
+const cards=names.map((name,i)=>{const el=document.createElement('article');el.className='card';el.innerHTML='<div class="frame"><img loading="lazy" draggable="false" alt=""><div class="caption"><span class="index">'+String(i+1).padStart(2,'0')+' / '+String(names.length).padStart(2,'0')+'</span><span></span></div></div>';const img=el.querySelector('img');img.src=base+encodeURIComponent(name).replace(/%2F/g,'/');img.alt=name;img.onload=()=>{const maxW=Math.min(stage.clientWidth*.68,stage.clientHeight*.92,1000),maxH=stage.clientHeight*.92;const ratio=img.naturalWidth/img.naturalHeight||.75;let w=maxW,h=w/ratio;if(h>maxH){h=maxH;w=h*ratio}el.style.width=w+'px';el.style.height=h+'px'};el.querySelector('.caption span:last-child').textContent=name;ring.appendChild(el);return el});
 function wrapIndex(v){return ((Math.round(v)%cards.length)+cards.length)%cards.length}
 function render(){
  const n=cards.length,step=360/n,r=Math.max(420,Math.min(900,Math.min(stage.clientWidth,stage.clientHeight)*.76));
