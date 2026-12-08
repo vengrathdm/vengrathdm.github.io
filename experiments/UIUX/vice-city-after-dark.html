@@ -413,12 +413,12 @@ body:has(#tab-others:checked) #panel-others{display:grid!important}
 /* Global archive search: shares the Morphing search bar interaction. */
 .lab-tabs{align-items:center}
 .archive-global-search{position:relative;display:flex;align-items:center;gap:8px;margin-left:10px;flex:0 0 auto}
-.archive-global-search .morph-search{width:42px;height:42px;padding:3px;border-color:rgba(212,175,99,.58);background:linear-gradient(145deg,#11132b,#071512)}
+.archive-global-search .morph-search{width:42px;height:42px;padding:3px;border-color:rgba(212,175,99,.58);background:linear-gradient(145deg,#11132b,#070817)}
 .archive-global-search .morph-search[data-open=true]{width:min(290px,calc(100vw - 42px))}
 .archive-global-search .morph-search button{width:32px;height:32px;flex-basis:32px;font-size:1.15rem}
 .archive-global-search .morph-search input{font-size:.84rem;color:var(--ink)}
 .archive-global-search .morph-search input::placeholder{color:#a8b1ce}
-.archive-search-status{position:absolute;top:calc(100% + 8px);right:0;white-space:nowrap;padding:5px 9px;border:1px solid rgba(212,175,99,.35);background:#071512;color:#ebd39f;font:500 .68rem "JetBrains Mono",monospace;letter-spacing:.04em;opacity:0;pointer-events:none;transition:opacity .2s}
+.archive-search-status{position:absolute;top:calc(100% + 8px);right:0;white-space:nowrap;padding:5px 9px;border:1px solid rgba(212,175,99,.35);background:#070817;color:#ebd39f;font:500 .68rem "JetBrains Mono",monospace;letter-spacing:.04em;opacity:0;pointer-events:none;transition:opacity .2s}
 .archive-global-search[data-active=true] .archive-search-status{opacity:1}
 body.archive-searching #lab-panels > .tab-panel{display:none!important}
 body.archive-searching #lab-panels > .tab-panel.archive-search-visible{display:grid!important}
@@ -541,7 +541,7 @@ article{
    Content, specimen markup, and interaction scripts remain unchanged.
    ====================================================================== */
 :root{color-scheme:dark}
-body{background:radial-gradient(ellipse at 50% -18%,rgba(255,60,166,.18),transparent 54%),linear-gradient(180deg,#071512 0%,#070817 46%,#03040d 100%);color:var(--ink);font-family:var(--font-ui,"Josefin Sans",sans-serif)}
+body{background:radial-gradient(ellipse at 50% -18%,rgba(255,60,166,.18),transparent 54%),linear-gradient(180deg,#070817 0%,#070817 46%,#03040d 100%);color:var(--ink);font-family:var(--font-ui,"Josefin Sans",sans-serif)}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.16;background:repeating-linear-gradient(90deg,transparent 0 79px,rgba(212,175,99,.07) 80px,transparent 81px),radial-gradient(ellipse at 50% 0%,transparent 30%,#000 100%)}
 header{position:relative;max-width:1240px;padding:clamp(58px,8vw,108px) 24px 42px;text-align:center;border-bottom:1px solid var(--gold-hairline,rgba(66,234,255,.32));overflow:hidden}
 header::before{content:"";position:absolute;left:50%;top:12px;width:min(560px,82vw);height:250px;transform:translateX(-50%);pointer-events:none;opacity:.32;background:repeating-conic-gradient(from -90deg at 50% 100%,transparent 0deg 7deg,rgba(212,175,99,.24) 7.2deg 7.45deg,transparent 7.7deg 14deg);mask-image:linear-gradient(to bottom,#000,transparent 92%)}
@@ -564,24 +564,24 @@ h2{color:#f4f4ff;font:400 1.5rem/1.2 "Forum","Cormorant Garamond",serif;letter-s
 article>p,article p{color:#aebbb3;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.04rem;line-height:1.5}
 .s{background:radial-gradient(ellipse at 50% 42%,rgba(66,234,255,.16),rgba(4,13,12,.94) 74%),#070817;border:1px solid rgba(212,175,99,.32);border-radius:1px;box-shadow:inset 0 0 0 5px rgba(212,175,99,.035),inset 0 0 38px rgba(0,0,0,.32)}
 button,input,textarea,select{font-family:"Josefin Sans",system-ui,sans-serif}
-button{border:1px solid rgba(212,175,99,.72);border-radius:2px;background:linear-gradient(145deg,#11132b,#081816);color:#f4f4ff;letter-spacing:.035em;box-shadow:inset 0 1px 0 rgba(247,235,208,.08);transition:transform .22s ease,border-color .22s ease,background .22s ease,box-shadow .22s ease}
+button{border:1px solid rgba(212,175,99,.72);border-radius:2px;background:linear-gradient(145deg,#11132b,#11132b);color:#f4f4ff;letter-spacing:.035em;box-shadow:inset 0 1px 0 rgba(247,235,208,.08);transition:transform .22s ease,border-color .22s ease,background .22s ease,box-shadow .22s ease}
 button:hover{border-color:#f4f4ff;background:linear-gradient(145deg,#161b3a,#11132b);box-shadow:0 5px 18px rgba(0,0,0,.28),0 0 14px rgba(212,175,99,.1);transform:translateY(-1px)}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #ebd39f;outline-offset:3px}
-button.p,.p{background:linear-gradient(135deg,#ff3ca6,#ff3ca6);border-color:#ebd39f;color:#071512;font-weight:600}
-input:not([type=range]),textarea,select{background:#071512!important;border:1px solid rgba(212,175,99,.4)!important;border-radius:2px!important;color:#f4f4ff!important}
+button.p,.p{background:linear-gradient(135deg,#ff3ca6,#ff3ca6);border-color:#ebd39f;color:#070817;font-weight:600}
+input:not([type=range]),textarea,select{background:#070817!important;border:1px solid rgba(212,175,99,.4)!important;border-radius:2px!important;color:#f4f4ff!important}
 input::placeholder,textarea::placeholder{color:#a8b1ce}
 input{accent-color:#ff3ca6}
-.box{background:linear-gradient(145deg,#161b3a,#081816);border:1px solid rgba(212,175,99,.6);border-radius:2px;color:#f4f4ff}
+.box{background:linear-gradient(145deg,#161b3a,#11132b);border:1px solid rgba(212,175,99,.6);border-radius:2px;color:#f4f4ff}
 footer{padding:34px 20px 42px;border-top:1px solid rgba(212,175,99,.32);background:linear-gradient(180deg,rgba(8,24,22,.55),#03040d);color:#a8b1ce;font:500 .7rem "Josefin Sans",sans-serif;letter-spacing:.2em;text-transform:uppercase}
 /* Restyle the many specimen-specific surfaces without changing their mechanics. */
-.wheel-shell,.gooey-pill,.specimen-menu-panel,.specimen-search,.morph-search,.specimen-modal,.specimen-command,.specimen-slide,.other-citation,.other-file,.other-popover-panel,.specimen-tabs,.specimen-accordion details,.pui-table-wrap,.pui-undo-item{background:linear-gradient(145deg,#11132b,#071512)!important;border-color:rgba(212,175,99,.42)!important;border-radius:2px!important;color:#f4f4ff}
+.wheel-shell,.gooey-pill,.specimen-menu-panel,.specimen-search,.morph-search,.specimen-modal,.specimen-command,.specimen-slide,.other-citation,.other-file,.other-popover-panel,.specimen-tabs,.specimen-accordion details,.pui-table-wrap,.pui-undo-item{background:linear-gradient(145deg,#11132b,#070817)!important;border-color:rgba(212,175,99,.42)!important;border-radius:2px!important;color:#f4f4ff}
 .wheel-item,.wheel-item[aria-selected=true],.other-control output{font-family:"Forum","Cormorant Garamond",serif}
 .wheel-item[aria-selected=true],.other-control output{color:#ebd39f}
-.gooey-blobs i,.specimen-toggle[aria-checked=true],.specimen-progress i,.specimen-chip[aria-pressed=true],.specimen-tabs button[aria-selected=true],.specimen-stepper b[data-active=true],.pui-undo-bar{background:linear-gradient(135deg,#ff3ca6,#ff3ca6)!important;color:#071512!important}
-.specimen-toggle{background:#17332e;border-color:#ff3ca6}
+.gooey-blobs i,.specimen-toggle[aria-checked=true],.specimen-progress i,.specimen-chip[aria-pressed=true],.specimen-tabs button[aria-selected=true],.specimen-stepper b[data-active=true],.pui-undo-bar{background:linear-gradient(135deg,#ff3ca6,#ff3ca6)!important;color:#070817!important}
+.specimen-toggle{background:#222747;border-color:#ff3ca6}
 .specimen-toggle i{background:#f4f4ff}
-.specimen-toast{background:linear-gradient(135deg,#161b3a,#081816);border-color:#ff3ca6;border-radius:2px;color:#f4f4ff}
-.specimen-tooltip span{background:#ebd39f;color:#071512;border:1px solid #ff3ca6;border-radius:2px}
+.specimen-toast{background:linear-gradient(135deg,#161b3a,#11132b);border-color:#ff3ca6;border-radius:2px;color:#f4f4ff}
+.specimen-tooltip span{background:#ebd39f;color:#070817;border:1px solid #ff3ca6;border-radius:2px}
 .specimen-breadcrumbs b,.other-link{color:#ebd39f}
 .specimen-accordion details{border:1px solid rgba(212,175,99,.36)!important}
 .specimen-accordion summary{color:#f4f4ff}
@@ -589,7 +589,7 @@ footer{padding:34px 20px 42px;border-top:1px solid rgba(212,175,99,.32);backgrou
 .specimen-password-meter i{background:#222747}
 .specimen-password-meter i[data-on=true]{background:#ff3ca6}
 .pui-table{color:#e7e0d1}.pui-table th{color:#ebd39f;background:#11132b}.pui-table td{border-color:rgba(212,175,99,.2)}
-.pui-undo-bar button{background:#f4f4ff;color:#071512}
+.pui-undo-bar button{background:#f4f4ff;color:#070817}
 ::selection{background:rgba(212,175,99,.35);color:#fffaf0}
 @media(max-width:620px){header{padding-top:54px}.lab-tabs{justify-content:flex-start}.lab-tabs .archive-tab-label{font-size:.72rem;padding:9px 12px}article{padding:18px 15px}}
 @media(prefers-reduced-motion:reduce){article,button,.lab-tabs .archive-tab-label{transition:none!important}}
@@ -865,6 +865,29 @@ button:hover{background:linear-gradient(145deg,#191a38,#11132b)!important}
  background-color:#ff3ca6!important;color:#100817!important;border-color:#ff3ca6!important;
 }
 
+
+/* Vice City specimen palette cleanup: remove inherited forest-green surfaces. */
+.specimen-accordion details{background:#11132b!important;border-color:rgba(66,234,255,.32)!important;color:#f4f4ff}
+.specimen-accordion summary{color:#f4f4ff!important}
+.specimen-accordion details p{color:#a8b1ce}
+.specimen-carousel .specimen-slide{background:linear-gradient(145deg,#161b3a,#11132b)!important;border-color:rgba(66,234,255,.42)!important;color:#f4f4ff}
+.specimen-carousel>button{background:#11132b!important;border-color:#ff3ca6!important;color:#f4f4ff!important}
+.specimen-carousel>button:hover{background:#ff3ca6!important;color:#070817!important}
+.pui-table-wrap{background:#11132b!important;border-color:rgba(66,234,255,.34)!important;color:#f4f4ff}
+.pui-table{background:transparent!important;color:#f4f4ff!important}
+.pui-table th{background:#161b3a!important;color:#42eaff!important}
+.pui-table td{background:#11132b!important;color:#f4f4ff!important;border-color:rgba(66,234,255,.2)!important}
+.pui-table th button,.pui-table-foot button{background:#11132b!important;border-color:rgba(255,60,166,.55)!important;color:#f4f4ff!important}
+.pui-table th button:hover,.pui-table-foot button:hover:not(:disabled){background:#ff3ca6!important;color:#070817!important}
+.pui-table input{accent-color:#ff3ca6}
+.specimen-command{background:linear-gradient(145deg,#161b3a,#11132b)!important;border-color:rgba(66,234,255,.42)!important;color:#f4f4ff}
+.specimen-command input{background:#070817!important;border-color:rgba(66,234,255,.4)!important;color:#f4f4ff!important}
+.specimen-command button{background:transparent!important;color:#f4f4ff!important}
+.specimen-command button:hover,.specimen-command button:focus-visible{background:rgba(255,60,166,.18)!important;color:#fff!important}
+.pui-undo-item{background:linear-gradient(145deg,#161b3a,#11132b)!important;border-color:rgba(66,234,255,.38)!important;color:#f4f4ff}
+.pui-undo-bar{background:linear-gradient(90deg,#ff3ca6,#b52e9c)!important;color:#070817!important}
+.pui-undo-bar button{background:#070817!important;border-color:#42eaff!important;color:#f4f4ff!important}
+.pui-undo-status{color:#a8b1ce}
 </style></head><body>
 <header>
   <div class="eyebrow">V E N G R A T H</div>
@@ -983,7 +1006,7 @@ add('ColumnFade section transition','Choose a section. Watch staggered vertical 
 
 add('Marquee ticker','Watch the text move from right to left. Pause it by hovering or focusing the strip.','Use for short announcements, rotating categories, or a brand motif. Keep essential information available as ordinary text elsewhere.','<div class="marquee" role="group" aria-label="Scrolling text sample"><div class="marquee-track"><span>DESIGN SYSTEMS</span><i>✦</i><span>INTERACTION PATTERNS</span><i>✦</i><span>MOTION STUDIES</span><i>✦</i><span>DESIGN SYSTEMS</span><i>✦</i><span>INTERACTION PATTERNS</span><i>✦</i><span>MOTION STUDIES</span><i>✦</i></div></div>',s=>{});
 
-add('Hold-to-confirm button','Press and hold for 1.2 seconds (or hold Space).','Replaces “Are you sure?” dialogs for risky but frequent actions.','<button style="min-width:200px">Hold to delete</button>',s=>{const b=$(s,'button');let n,t0;const stop=()=>{cancelAnimationFrame(n);n=0;b.style.background=''};const go=()=>{if(n)return;t0=performance.now();const f=t=>{const p=clamp((t-t0)/1200,0,1);b.style.background=`linear-gradient(90deg,var(--b) ${p*100}%,transparent 0)`;if(p<1)n=requestAnimationFrame(f);else b.textContent='Deleted'};n=requestAnimationFrame(f)};on(b,'pointerdown',go);on(b,'keydown',e=>e.key==' '&&go());['pointerup','pointerleave','keyup','blur'].forEach(t=>on(b,t,stop))});
+add('Hold-to-confirm button','Press and hold for 1.2 seconds (or hold Space).','Replaces “Are you sure?” dialogs for risky but frequent actions.','<button type="button" style="min-width:200px;touch-action:none" aria-label="Press and hold to delete">Hold to delete</button>',s=>{const b=$(s,'button');let frame=0,started=0,source='',completed=false;const reset=()=>{if(frame)cancelAnimationFrame(frame);frame=0;started=0;source='';b.style.background='';b.removeAttribute('data-holding')};const finish=()=>{if(completed)return;completed=true;reset();b.textContent='Deleted';b.disabled=true;b.setAttribute('aria-label','Item deleted')};const tick=now=>{const progress=clamp((now-started)/1200,0,1);b.style.background=`linear-gradient(90deg,var(--a) ${progress*100}%,var(--card) ${progress*100}%)`;b.dataset.holding='true';if(progress>=1)finish();else frame=requestAnimationFrame(tick)};const begin=kind=>{if(completed||frame)return;source=kind;started=performance.now();frame=requestAnimationFrame(tick)};const cancel=kind=>{if(!source||source!==kind)return;reset()};b.addEventListener('pointerdown',e=>{if(e.button!==0||!e.isPrimary)return;e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch{}begin('pointer')});b.addEventListener('pointerup',()=>cancel('pointer'));b.addEventListener('pointercancel',()=>cancel('pointer'));b.addEventListener('lostpointercapture',()=>cancel('pointer'));b.addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat){e.preventDefault();begin('keyboard')}});b.addEventListener('keyup',e=>{if(e.code==='Space'){e.preventDefault();cancel('keyboard')}});b.addEventListener('blur',()=>{if(source)reset()})});
 
 add('Magnetic button','Move the pointer near the button.','For one primary action on a quiet screen. Keep the hit area stable.','<button class="p">Pull me</button>',s=>{const b=$(s,'button');b.style.transition='translate .15s';on(s,'pointermove',e=>{const[x,y,w,h]=at(s,e);b.style.translate=`${(x-w/2)*.35}px ${(y-h/2)*.35}px`});on(s,'pointerleave',()=>b.style.translate='')});
 
