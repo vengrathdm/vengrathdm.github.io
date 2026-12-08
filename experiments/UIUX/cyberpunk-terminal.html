@@ -719,6 +719,38 @@ a{color:#ffd400!important}
 }
 @media(prefers-reduced-motion:reduce){body:after{display:none!important}}
 
+
+/* Restore the shared specimen card geometry; retain the terminal palette and type. */
+main#lab-panels{
+ display:block!important;max-width:1200px!important;margin:0 auto!important;
+ padding:26px 24px 72px!important;position:relative;z-index:1
+}
+#lab-panels > .tab-panel,
+#lab-panels > .tab-panel.archive-search-visible{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:20px!important;align-items:stretch!important;
+}
+#lab-panels > .tab-panel[hidden]{display:none!important}
+#lab-panels article{
+ min-width:0!important;box-sizing:border-box!important;
+ padding:20px!important;margin:0!important;overflow:hidden!important;
+ border:1px solid rgba(255,212,0,.32)!important;
+ border-bottom:1px solid rgba(255,212,0,.32)!important;
+ background:#000!important;border-radius:0!important;box-shadow:none!important;
+}
+#lab-panels article .s{
+ height:240px!important;min-height:0!important;padding:0!important;
+}
+@media(max-width:900px){
+ #lab-panels > .tab-panel,#lab-panels > .tab-panel.archive-search-visible{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:620px){
+ main#lab-panels{padding:18px 16px 52px!important}
+ #lab-panels > .tab-panel,#lab-panels > .tab-panel.archive-search-visible{grid-template-columns:minmax(0,1fr)!important}
+ #lab-panels article{padding:16px!important}
+ #lab-panels article .s{height:220px!important}
+}
+
 </style></head><body>
 <header>
   <div class="eyebrow">V E N G R A T H</div>
