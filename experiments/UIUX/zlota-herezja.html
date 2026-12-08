@@ -633,7 +633,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .gooey-options button:hover{color:#fff0b0}
 .hold-confirm{--hold-progress:0%;position:relative;isolation:isolate;overflow:hidden!important;border:1px solid #f6df8a!important;background:linear-gradient(90deg,#d4a73a 0%,#8f6414 0%)!important;color:#fff0b0!important;box-shadow:0 0 0 1px #8f6414,0 5px 16px #0008!important}
 .hold-confirm::before{content:"";position:absolute;z-index:-1;inset:0 auto 0 0;width:var(--hold-progress);background:linear-gradient(90deg,#d4a73a,#f6df8a 70%,#fff0b0);transition:none}
-.hold-confirm span{position:relative;z-index:1;mix-blend-mode:normal}
+.hold-confirm span{position:relative;z-index:1;background:linear-gradient(90deg,#1a0f0a 0 var(--hold-progress),#fff0b0 var(--hold-progress) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hold-confirm i{position:absolute;z-index:0;inset:0 auto 0 0;width:var(--hold-progress);background:linear-gradient(90deg,#f6df8a,#fff0b0);pointer-events:none}
 .hold-confirm.is-complete{background:#f6df8a!important;color:#1a0f0a!important;box-shadow:0 0 24px #d4a73a88!important}
 .hold-confirm:disabled{opacity:1;cursor:default}
