@@ -1,0 +1,370 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>UI Specimen Lab — Interactive UI/UX Patterns</title>
+<meta name="claude:search" content="An interactive catalog of 14 interactive UI elements for designers, each with a live demo and a short note on when to use it. Includes a radial menu, hold-to-confirm, dynamic island, swipe deck and fisheye dock.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&family=Poiret+One&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ece8d8;--card:#f8f4e6;--ink:#2a0f1a;--mut:#6b5560;
+  --a:#6e1530;--b:#c9a24d;--l:#d8cbb0;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]){
+    --bg:#1a0d14;--card:#2a1420;--ink:#f1e6cf;--mut:#b9a6a9;
+    --a:#a32850;--b:#d4ae5f;--l:#59404a;color-scheme:dark
+  }
+}
+:root[data-theme=dark]{
+  --bg:#1a0d14;--card:#2a1420;--ink:#f1e6cf;--mut:#b9a6a9;
+  --a:#a32850;--b:#d4ae5f;--l:#59404a;color-scheme:dark
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Jost,system-ui,sans-serif;overflow-x:hidden;-webkit-user-select:text;user-select:text}
+input,textarea{user-select:text;-webkit-user-select:text}
+header,main{max-width:1200px;margin:auto;padding:24px}
+header{padding-top:clamp(34px,7vw,76px);padding-bottom:18px;text-align:center}
+.eyebrow{color:var(--b);font-size:.76rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600}
+h1{font-family:'Poiret One',Jost,sans-serif;font-size:clamp(3rem,9vw,6.6rem);font-weight:400;line-height:.95;letter-spacing:.035em;margin:16px 0}
+header p{max-width:680px;margin:0 auto;color:var(--mut);font-size:1.04rem}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px;padding-top:24px;padding-bottom:72px}
+article{background:var(--card);border:1px solid color-mix(in srgb,var(--b) 52%,transparent);border-radius:18px;padding:20px;min-width:0;box-shadow:0 8px 26px #2a0f1a0a}
+h2{font-family:'Poiret One',Jost,sans-serif;margin:0;font-size:1.55rem;font-weight:600;letter-spacing:.015em}
+p{margin:5px 0;color:var(--mut);font-size:.94rem}
+.s{height:240px;margin:14px 0;border:1px dashed var(--l);border-radius:14px;display:grid;place-items:center;position:relative;overflow:hidden;background:color-mix(in srgb,var(--bg) 62%,var(--card))}
+button,input{font:inherit;color:inherit}
+button{background:var(--card);border:1px solid var(--b);border-radius:99px;padding:9px 18px;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+button:hover{border-color:var(--a)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--b);outline-offset:3px}
+.p{background:var(--a);color:#fbf1dc;border:1px solid var(--a)}
+.abs{position:absolute}
+.row{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+.box{width:220px;height:140px;border-radius:16px;display:grid;place-items:center;text-align:center;background:var(--a);color:#fbf1dc;padding:12px;font-weight:700}
+input{accent-color:var(--a)}
+input:not([type=range]){max-width:100%;border:1px solid var(--l);border-radius:9px;background:var(--card);padding:9px 12px}
+input[type=range]{accent-color:var(--a)}
+details{padding:9px;border-bottom:1px solid var(--l)}
+summary{cursor:pointer}
+footer{padding:22px;text-align:center;color:var(--mut);font-size:.85rem;border-top:1px solid var(--l)}
+@media(max-width:520px){header,main{padding-left:16px;padding-right:16px}article{padding:16px}.s{height:220px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+.dock{display:flex;justify-content:center;align-items:flex-end;gap:clamp(5px,1.8vw,12px);height:94px;padding:8px 2px 12px;overflow:visible}
+.dock button{flex:0 1 48px;width:clamp(38px,10vw,50px);aspect-ratio:1;border-radius:50%;padding:0;border:1px solid var(--b);background:var(--card);font:500 1.15rem 'Poiret One',Jost,sans-serif;transform:scale(var(--s,1));transform-origin:50% 100%;transition:transform .12s linear,background .2s,color .2s;min-width:0}
+.dock button:hover,.dock button:focus-visible,.dock button[aria-current=true]{background:var(--a);color:#fbf1dc}
+.dock-label{text-align:center;min-height:3.2em;margin:4px 0 0;color:var(--mut)}
+.dock-label strong{color:var(--ink);font-weight:600}
+.marquee{width:100%;overflow:hidden;white-space:nowrap;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;align-items:center;gap:18px;width:max-content;animation:specimen-marquee 18s linear infinite;color:var(--ink);font-size:.92rem;font-weight:600;letter-spacing:.14em}
+.marquee-track i{font-style:normal;color:var(--b);font-size:1.2rem}
+.marquee:hover .marquee-track,.marquee:focus-within .marquee-track{animation-play-state:paused}
+@keyframes specimen-marquee{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.marquee-track{animation:none;transform:none}}
+
+/* Wheel picker — parchment surface, brass rail and wine-colored thumb */
+.wheel-shell{position:relative;width:190px;height:174px;border:1px solid var(--l);border-radius:18px;background:var(--card);overflow:hidden;box-shadow:inset 0 1px 0 #ffffff80,0 5px 16px #2a0f1a0a}
+.wheel-list{height:100%;width:100%;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;scrollbar-width:thin;scrollbar-color:var(--a) color-mix(in srgb,var(--b) 18%,transparent);padding:68px 12px;outline-offset:-4px;text-align:center;mask-image:linear-gradient(to bottom,transparent 0%,#000 24%,#000 76%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 24%,#000 76%,transparent 100%)}
+.wheel-list::-webkit-scrollbar{width:7px}
+.wheel-list::-webkit-scrollbar-track{background:color-mix(in srgb,var(--b) 17%,transparent);border-radius:9px;margin:14px 0}
+.wheel-list::-webkit-scrollbar-thumb{background:var(--a);border:2px solid var(--card);border-radius:9px}
+.wheel-item{height:38px;display:flex;align-items:center;justify-content:center;gap:6px;scroll-snap-align:center;color:var(--mut);font:500 1.15rem 'Poiret One',Jost,sans-serif;transition:color .18s,opacity .18s}
+.wheel-item small{font:500 .68rem Jost,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.wheel-item[aria-selected=true]{color:var(--a);font-size:1.45rem;font-weight:700}
+.wheel-focus{position:absolute;pointer-events:none;left:12px;right:13px;top:50%;height:38px;transform:translateY(-50%);border-top:1px solid color-mix(in srgb,var(--b) 75%,transparent);border-bottom:1px solid color-mix(in srgb,var(--b) 75%,transparent);border-radius:8px;background:color-mix(in srgb,var(--b) 8%,transparent)}
+.gooey-pill{width:min(100%,310px);padding:5px;border:1px solid color-mix(in srgb,var(--b) 68%,var(--l));border-radius:999px;background:var(--card);box-shadow:0 5px 18px #2a0f1a12,inset 0 1px 0 #ffffff80}
+.gooey-track{position:relative;height:46px;border-radius:999px;isolation:isolate}
+.gooey-blobs{position:absolute;inset:0;filter:url(#goo-pill-filter);z-index:0;pointer-events:none}
+.gooey-blobs i{position:absolute;left:0;top:3px;width:calc(100% / 3);height:40px;border-radius:999px;background:var(--a);transition:left .34s cubic-bezier(.2,.72,.24,1),width .34s cubic-bezier(.2,.72,.24,1)}
+.gooey-blobs i+ i{transition:left .42s cubic-bezier(.2,.72,.24,1),width .42s ease;opacity:.72}
+.gooey-options{position:absolute;inset:0;display:flex;z-index:1;gap:0}
+.gooey-options button{flex:1;min-width:0;padding:0 8px;border:0;border-radius:999px;background:transparent;color:var(--mut);font-size:.9rem;font-weight:500;box-shadow:none}
+.gooey-options button:hover{border:0;color:var(--ink)}
+.gooey-options button[aria-pressed=true]{color:#fbf1dc;font-weight:600}
+.gooey-options button:focus-visible{outline:2px solid var(--b);outline-offset:-3px}
+
+/* Expanded specimen collection */
+.specimen-menu{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.specimen-menu-panel{display:none;min-width:190px;padding:12px;border:1px solid var(--b);border-radius:14px;background:var(--card);box-shadow:0 12px 28px #2a0f1a18}
+.specimen-menu-panel[data-open=true]{display:grid;gap:5px}
+.specimen-menu-panel a{padding:7px 10px;border-radius:8px;color:var(--ink);text-decoration:none}
+.specimen-menu-panel a:hover{background:color-mix(in srgb,var(--b) 20%,transparent)}
+.specimen-search{display:flex;align-items:center;gap:8px;width:min(100%,300px);padding:6px;border:1px solid var(--b);border-radius:999px;background:var(--card);transition:width .35s,box-shadow .25s}
+.specimen-search:focus-within{box-shadow:0 0 0 4px color-mix(in srgb,var(--b) 20%,transparent)}
+.specimen-search input{width:100%;min-width:0;border:0!important;outline:0;background:transparent!important}
+.specimen-search button{flex:0 0 auto;padding:7px 12px}
+.morph-search{width:48px;height:48px;display:flex;align-items:center;gap:8px;padding:5px;border:1px solid var(--b);border-radius:99px;background:var(--card);overflow:hidden;transition:width .4s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.morph-search[data-open=true]{width:min(100%,290px);box-shadow:0 7px 20px #2a0f1a16}
+.morph-search input{width:100%;min-width:0;opacity:0;border:0!important;padding:7px 2px!important;background:transparent!important;transition:opacity .2s}
+.morph-search[data-open=true] input{opacity:1}
+.morph-search button{width:36px;height:36px;flex:0 0 36px;padding:0;border:0;background:var(--a);color:#fbf1dc}
+.specimen-toast{padding:12px 16px;border:1px solid var(--b);border-radius:12px;background:var(--a);color:#fbf1dc;box-shadow:0 10px 24px #2a0f1a22}
+.specimen-modal{width:min(290px,90%);padding:20px;border:1px solid var(--b);border-radius:18px;background:var(--card);box-shadow:0 18px 45px #2a0f1a25;text-align:center}
+.specimen-tabs{display:flex;gap:4px;padding:5px;border:1px solid var(--l);border-radius:12px;background:var(--card)}
+.specimen-tabs button{flex:1;padding:8px 5px;border:0;border-radius:8px;background:transparent}
+.specimen-tabs button[aria-selected=true]{background:var(--a);color:#fbf1dc}
+.specimen-tab-content{max-width:260px;padding:12px;border-left:2px solid var(--b);text-align:left}
+.specimen-toggle{width:58px;height:32px;padding:3px;border:1px solid var(--b);border-radius:99px;background:var(--l);transition:background .2s}
+.specimen-toggle i{display:block;width:24px;height:24px;border-radius:50%;background:var(--card);box-shadow:0 2px 5px #0002;transition:translate .2s}
+.specimen-toggle[aria-checked=true]{background:var(--a)}
+.specimen-toggle[aria-checked=true] i{translate:26px 0}
+.specimen-progress{width:min(100%,260px);height:10px;border-radius:99px;background:var(--l);overflow:hidden}
+.specimen-progress i{display:block;width:0;height:100%;border-radius:99px;background:var(--a);transition:width .25s}
+.specimen-skeleton{width:230px;display:grid;gap:9px}
+.specimen-skeleton i{height:12px;border-radius:8px;background:linear-gradient(90deg,var(--l),var(--card),var(--l));background-size:200% 100%;animation:skeleton-shimmer 1.4s linear infinite}
+.specimen-skeleton i:first-child{width:55%;height:18px}
+@keyframes skeleton-shimmer{to{background-position:-200% 0}}
+.specimen-chip{padding:6px 12px;border:1px solid var(--b);border-radius:99px;background:var(--card);font-size:.88rem}
+.specimen-chip[aria-pressed=true]{background:var(--a);color:#fbf1dc}
+.specimen-stars button{padding:3px 5px;border:0;background:transparent;color:var(--b);font-size:1.7rem}
+.specimen-stars button[aria-pressed=true],.specimen-stars button[aria-pressed=true]~button{color:var(--b)}
+.specimen-accordion{width:min(100%,280px);text-align:left}
+.specimen-accordion details{border:1px solid var(--l);border-radius:10px;margin:5px 0;background:var(--card)}
+.specimen-accordion summary{padding:8px;color:var(--ink)}
+.specimen-accordion details p{padding:0 9px 8px}
+.specimen-command{width:min(100%,280px);padding:12px;border:1px solid var(--b);border-radius:14px;background:var(--card);box-shadow:0 10px 24px #2a0f1a12}
+.specimen-command input{width:100%;margin-bottom:8px}
+.specimen-command button{display:block;width:100%;margin:3px 0;text-align:left;border:0;border-radius:8px}
+.specimen-command button:hover{background:color-mix(in srgb,var(--b) 20%,transparent)}
+.specimen-breadcrumbs{display:flex;gap:7px;align-items:center;flex-wrap:wrap;font-size:.9rem}
+.specimen-breadcrumbs span{color:var(--mut)}
+.specimen-breadcrumbs b{color:var(--a);font-weight:600}
+.specimen-carousel{width:min(100%,270px);display:flex;align-items:center;gap:8px}
+.specimen-slide{flex:1;min-height:110px;display:grid;place-items:center;padding:12px;border:1px solid var(--b);border-radius:14px;background:var(--card);text-align:center}
+.specimen-stepper{display:flex;align-items:center;gap:7px}
+.specimen-stepper b{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--l);border-radius:50%;color:var(--mut)}
+.specimen-stepper b[data-active=true]{background:var(--a);border-color:var(--a);color:#fbf1dc}
+.specimen-tooltip{position:relative}
+.specimen-tooltip span{position:absolute;bottom:calc(100% + 10px);left:50%;translate:-50% 5px;padding:6px 9px;border-radius:7px;background:var(--ink);color:var(--card);font-size:.78rem;white-space:nowrap;opacity:0;pointer-events:none;transition:.2s}
+.specimen-tooltip:hover span,.specimen-tooltip:focus-within span{opacity:1;translate:-50% 0}
+.specimen-password{width:min(100%,260px);display:grid;gap:8px}
+.specimen-password input{width:100%}
+.specimen-password small{color:var(--mut)}
+.specimen-password-meter{display:flex;gap:4px}
+.specimen-password-meter i{height:5px;flex:1;border-radius:9px;background:var(--l)}
+.specimen-password-meter i[data-on=true]{background:var(--a)}
+
+
+
+
+/* Spatial category carousel — designed as a native specimen in the archive */
+.s:has(.spatial-carousel){height:300px;display:block;padding:0;overflow:hidden}
+.spatial-carousel,.spatial-carousel *{box-sizing:border-box}
+.spatial-carousel{height:100%;position:relative;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden;color:var(--ink);background:transparent;--scw:clamp(104px,19vw,132px);--sch:154px}
+.spatial-carousel .sc-head{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:12px 17px 0;gap:12px}
+.spatial-carousel .sc-kicker{font:600 8px Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.spatial-carousel .sc-heading{margin:2px 0 0;font:600 17px 'Poiret One',Jost,sans-serif;letter-spacing:.025em;color:#2a0f1a}
+.spatial-carousel .sc-index{font:500 9px Jost,sans-serif;letter-spacing:.12em;color:var(--mut);white-space:nowrap}
+.spatial-carousel .sc-stage{position:relative;min-height:0;overflow:hidden;touch-action:pan-y;cursor:grab;outline:none}
+.spatial-carousel .sc-stage.dragging{cursor:grabbing}
+.spatial-carousel .sc-stage:focus-visible{outline:2px solid #6e1530;outline-offset:-4px}
+.spatial-carousel .sc-perspective{position:absolute;inset:0;perspective:850px;perspective-origin:50% 48%;transform-style:preserve-3d}
+.spatial-carousel .sc-track{position:absolute;left:50%;top:51%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+.spatial-carousel .sc-card{position:absolute;left:calc(var(--scw)/-2);top:calc(var(--sch)/-2);width:var(--scw);height:var(--sch);padding:12px 11px 10px;border:1px solid color-mix(in srgb,var(--b) 58%,transparent);border-radius:5px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;color:var(--ink);overflow:hidden;backface-visibility:hidden;transform-style:preserve-3d;box-shadow:0 5px 13px #2a0f1a12;cursor:pointer;transition:box-shadow .2s,border-color .2s}
+.spatial-carousel .sc-card:before{content:"";position:absolute;inset:4px;border:1px solid #ffffff66;border-radius:2px;pointer-events:none}
+.spatial-carousel .sc-card:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#ffffff50,transparent 42%,#2a0f1a08);pointer-events:none}
+.spatial-carousel .sc-card[data-tone="wine"]{background:linear-gradient(145deg,#713047,#4d192b);color:#fff7e8;border-color:#8f5a60}
+.spatial-carousel .sc-card[data-tone="cream"]{background:linear-gradient(145deg,#f8f4e6,#e8dfca)}
+.spatial-carousel .sc-card[data-tone="gold"]{background:linear-gradient(145deg,#d8bd7c,#b99755)}
+.spatial-carousel .sc-card[data-tone="sage"]{background:linear-gradient(145deg,#c4c9ad,#9ba486)}
+.spatial-carousel .sc-card[data-tone="plum"]{background:linear-gradient(145deg,#a98a9e,#806579);color:#fff8ee}
+.spatial-carousel .sc-card .sc-card-top{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;font:600 8px Jost,sans-serif;letter-spacing:.15em;opacity:.8}
+.spatial-carousel .sc-card .sc-symbol{font:24px 'Poiret One',serif;line-height:1}
+.spatial-carousel .sc-card .sc-card-bottom{position:relative;z-index:1}
+.spatial-carousel .sc-card strong{display:block;font:600 19px 'Poiret One',Jost,sans-serif;letter-spacing:.025em;line-height:1;color:inherit}
+.spatial-carousel .sc-card small{display:block;margin-top:6px;font:400 8px Jost,sans-serif;line-height:1.35;opacity:.78;color:inherit}
+.spatial-carousel .sc-foot{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:0 16px 12px;gap:10px}
+.spatial-carousel .sc-current{min-width:0;display:flex;align-items:baseline;gap:7px;overflow:hidden}
+.spatial-carousel .sc-current b{font:600 10px Jost,sans-serif;letter-spacing:.12em;color:var(--b);white-space:nowrap}
+.spatial-carousel .sc-current span{font:400 9px Jost,sans-serif;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.spatial-carousel .sc-controls{display:flex;gap:5px;flex-shrink:0}
+.spatial-carousel .sc-controls button{width:26px;height:26px;padding:0;border:1px solid #9e8352;border-radius:50%;background:#f8f3e5;color:var(--b);font:16px Georgia;line-height:1}
+.spatial-carousel .sc-controls button:hover{background:var(--a);color:#fbf1dc}
+.spatial-carousel .sc-dots{position:absolute;left:50%;bottom:46px;transform:translateX(-50%);display:flex;gap:4px;z-index:6}
+.spatial-carousel .sc-dot{width:4px;height:4px;min-width:4px;padding:0;border:0;border-radius:50%;background:#b8a77e}
+.spatial-carousel .sc-dot[aria-current="true"]{width:14px;border-radius:4px;background:#6e1530}
+@media(max-width:520px){.s:has(.spatial-carousel){height:280px}.spatial-carousel{--scw:105px;--sch:145px}.spatial-carousel .sc-head{padding-left:14px;padding-right:14px}.spatial-carousel .sc-foot{padding-left:13px;padding-right:13px}.spatial-carousel .sc-current span{max-width:95px}}
+@media(prefers-reduced-motion:reduce){.spatial-carousel .sc-card{transition:none}}
+
+
+/* Dynamic island — museum palette, visual-only refinement */
+.dynamic-island{
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  padding:0 17px!important;min-height:40px;
+  background:linear-gradient(135deg,var(--a),#421526)!important;
+  color:#fbf1dc!important;border:1px solid var(--b)!important;
+  box-shadow:0 5px 14px #2a0f1a20,inset 0 1px 0 #ffffff30;
+  font:500 .82rem Jost,system-ui,sans-serif;
+  letter-spacing:.045em;
+}
+.dynamic-island::first-letter{color:var(--b)}
+.dynamic-island:focus-visible{outline:2px solid var(--b);outline-offset:4px}
+.s:has(.dynamic-island){background:color-mix(in srgb,var(--b) 7%,var(--card))}
+
+
+/* Consistent specimen-card anatomy: aligned sections across every card */
+main{align-items:stretch;grid-auto-rows:1fr}
+article{
+  height:100%;display:grid;grid-template-rows:58px 82px 268px 112px;
+  align-content:stretch;gap:0;box-sizing:border-box
+}
+.spec-name,.spec-try,.spec-display,.spec-use{
+  min-width:0;display:flex;align-items:center;box-sizing:border-box;
+  border-bottom:1px solid color-mix(in srgb,var(--b) 30%,transparent);
+  padding:10px 2px
+}
+.spec-name{justify-content:flex-start;padding-top:4px}
+.spec-name h2{line-height:1.12}
+.spec-try p,.spec-use p{margin:0;line-height:1.42}
+.spec-display{justify-content:center;padding:10px 0}
+.spec-display .s{width:100%;height:240px;min-height:0;margin:0}
+.spec-use{border-bottom:0;align-items:flex-start;padding-top:16px}
+@media(max-width:520px){
+  article{grid-template-rows:58px 88px 248px 120px}
+  .spec-display .s{height:220px}
+}
+
+</style></head><body>
+<header>
+  <div class="eyebrow">Interactive pattern library</div>
+  <h1>UI Specimen Lab</h1>
+  <p>14 interactive UI/UX specimens. Explore each pattern, test its behavior, and see where it can improve a product experience. Some are established patterns; others are speculative and should be validated before production.</p>
+</header><main></main>
+<script>
+const M=document.querySelector('main'),$=(e,q)=>e.querySelector(q),$$=(e,q)=>[...e.querySelectorAll(q)];
+const on=(e,t,f)=>e.addEventListener(t,f),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const drag=(e,move,up)=>{e.style.touchAction='none';let d;on(e,'pointerdown',v=>{d=v;e.setPointerCapture(v.pointerId)});on(e,'pointermove',v=>d&&move(v.clientX-d.clientX,v.clientY-d.clientY,v));on(e,'pointerup',v=>{d&&up&&up(v.clientX-d.clientX,v.clientY-d.clientY);d=null})};
+const at=(e,v)=>{const r=e.getBoundingClientRect();return[v.clientX-r.left,v.clientY-r.top,r.width,r.height]};
+function add(name,how,why,html,init){const a=document.createElement('article');a.innerHTML=`<section class="spec-name"><h2>${name}</h2></section><section class="spec-try"><p><b>Try:</b> ${how}</p></section><section class="spec-display"><div class="s">${html}</div></section><section class="spec-use"><p><b>Use it:</b> ${why}</p></section>`;M.append(a);init&&init($(a,'.s'))}
+add('Marquee ticker','Watch the text move from right to left. Pause it by hovering or focusing the strip.','Use for short announcements, rotating categories, or a brand motif. Keep essential information available as ordinary text elsewhere.','<div class="marquee" role="group" aria-label="Scrolling text sample"><div class="marquee-track"><span>DESIGN SYSTEMS</span><i>✦</i><span>INTERACTION PATTERNS</span><i>✦</i><span>MOTION STUDIES</span><i>✦</i><span>DESIGN SYSTEMS</span><i>✦</i><span>INTERACTION PATTERNS</span><i>✦</i><span>MOTION STUDIES</span><i>✦</i></div></div>',s=>{});
+
+add('Hold-to-confirm button','Press and hold for 1.2 seconds (or hold Space).','Replaces “Are you sure?” dialogs for risky but frequent actions.','<button style="min-width:200px">Hold to delete</button>',s=>{const b=$(s,'button');let n,t0;const stop=()=>{cancelAnimationFrame(n);n=0;b.style.background=''};const go=()=>{if(n)return;t0=performance.now();const f=t=>{const p=clamp((t-t0)/1200,0,1);b.style.background=`linear-gradient(90deg,var(--b) ${p*100}%,transparent 0)`;if(p<1)n=requestAnimationFrame(f);else b.textContent='Deleted'};n=requestAnimationFrame(f)};on(b,'pointerdown',go);on(b,'keydown',e=>e.key==' '&&go());['pointerup','pointerleave','keyup','blur'].forEach(t=>on(b,t,stop))});
+
+add('Magnetic button','Move the pointer near the button.','For one primary action on a quiet screen. Keep the hit area stable.','<button class="p">Pull me</button>',s=>{const b=$(s,'button');b.style.transition='translate .15s';on(s,'pointermove',e=>{const[x,y,w,h]=at(s,e);b.style.translate=`${(x-w/2)*.35}px ${(y-h/2)*.35}px`});on(s,'pointerleave',()=>b.style.translate='')});
+
+
+add('Radial menu','Open the centre button, then choose.','Equal travel distance to every action. Best with 4 to 8 items.','<button class="p abs" aria-expanded="false">＋</button>',s=>{const m=$(s,'button'),items=['Copy','Share','Pin','Edit','Move','Hide'].map(t=>{const b=document.createElement('button');b.textContent=t;b.className='abs';b.style.cssText='transition:.35s;scale:0';s.prepend(b);on(b,'click',()=>{m.textContent=t;set(false)});return b});const set=o=>{m.setAttribute('aria-expanded',o);items.forEach((b,i)=>{const r=i*Math.PI/3;b.style.scale=o?1:0;b.style.visibility=o?'visible':'hidden';b.style.translate=o?`${Math.cos(r)*95}px ${Math.sin(r)*85}px`:'0px'})};set(false);on(m,'click',()=>set(m.getAttribute('aria-expanded')!='true'))});
+
+
+
+add('Folding toolbar','Tap the current tool to unfold the group.','Replaces dropdowns; the chosen tool becomes the icon.','<div class="row"></div>',s=>{const r=$(s,'.row'),T=['✏️ Pen','🖌️ Brush','⬛ Shape','🔤 Text'];let c=0,open=false;const draw=()=>{r.innerHTML='';T.forEach((t,i)=>{if(!open&&i!=c)return;const b=document.createElement('button');b.textContent=t;if(i==c)b.className='p';b.onclick=()=>{c=i;open=!open;draw();$(r,'.p').focus()};r.append(b)})};draw()});
+
+add('Dynamic island','Tap the pill.','One persistent home for live status: calls, uploads, timers.','<button class="abs dynamic-island" style="top:16px;width:130px;height:40px;border-radius:30px;transition:.5s cubic-bezier(.3,1.6,.5,1)">✦ Upload</button>',s=>{const b=$(s,'button');let o;b.onclick=()=>{o=!o;b.style.width=o?'90%':'130px';b.style.height=o?'110px':'40px';b.textContent=o?'portfolio.fig, 72% uploaded':'● Upload'}});
+
+add('Button that becomes a form','Press Feedback.','Keeps context: the input grows from the trigger, no modal.','<button class="p">Feedback</button>',s=>{const f=()=>{s.innerHTML='<button class="p">Feedback</button>';$(s,'button').onclick=()=>{s.innerHTML='<div class="row"><input aria-label="Your feedback" placeholder="What felt odd?"><button class="p">Send</button><button>Cancel</button></div>';const[a,b]=$$(s,'button');$(s,'input').focus();a.onclick=()=>s.textContent='Thanks (demo, nothing is sent)';b.onclick=f}};f()});
+
+
+
+add('Tilt and glare card','Hover over the card.','Signals a collectible or premium object, such as a pass.','<div class="box">Member pass</div>',s=>{const c=$(s,'.box');on(s,'pointermove',e=>{const[x,y,w,h]=at(c,e);c.style.transform=`perspective(500px) rotateY(${clamp(x/w-.5,-.5,.5)*30}deg) rotateX(${clamp(.5-y/h,-.5,.5)*30}deg)`;c.style.background=`radial-gradient(circle at ${x}px ${y}px,var(--b),var(--a) 70%)`});on(s,'pointerleave',()=>c.style.transform='')});
+
+add('Compare wipe','Move the slider.','Before and after, versions, light and dark.','<div class="abs" style="inset:0;background:var(--l);display:grid;place-items:center;font-size:2.5rem">Before</div><div class="abs" style="inset:0;background:var(--a);color:var(--card);display:grid;place-items:center;font-size:2.5rem;clip-path:inset(0 0 0 50%)">After</div><input class="abs" type="range" aria-label="Comparison position" style="bottom:10px;width:90%">',s=>{on($(s,'input'),'input',e=>s.children[1].style.clipPath=`inset(0 0 0 ${e.target.value}%)`)});
+
+
+add('Fisheye dock','Move across the initials, or focus them with the keyboard. The label below changes with the active item.','A compact launcher or people/navigation index where proximity enlarges targets without relying on icons.','<div class="dock" aria-label="People and sections"></div><p class="dock-label" aria-live="polite">Hover or focus a circle to preview its label.</p>',s=>{const entries=[['A','About','Overview and introduction'],['W','Work','Selected projects and case studies'],['S','Services','What the team can help with'],['N','Notes','Articles and short observations'],['C','Contact','Ways to get in touch']];const dock=$(s,'.dock'),label=$(s,'.dock-label');dock.innerHTML=entries.map((v,i)=>`<button type="button" aria-label="${v[1]}">${v[0]}</button>`).join('');const buttons=$$(dock,'button');const activate=i=>{label.innerHTML=`<strong>${entries[i][1]}</strong><br>${entries[i][2]}`;buttons.forEach((b,j)=>b.setAttribute('aria-current',j===i?'true':'false'))};buttons.forEach((b,i)=>{on(b,'focus',()=>activate(i));on(b,'pointerenter',()=>activate(i));on(b,'click',()=>activate(i))});on(dock,'pointermove',e=>{if(e.pointerType==='touch')return;buttons.forEach(b=>{const r=b.getBoundingClientRect(),d=e.clientX-(r.left+r.width/2);b.style.setProperty('--s',1+.8*Math.exp(-d*d/9800))})});on(dock,'pointerleave',()=>buttons.forEach(b=>b.style.setProperty('--s',1)));});
+
+
+
+add('Wheel picker','Scroll the list or use the arrow keys to change the selected duration.','A tactile selector for short ordered sets. The centered value is emphasized while the scrollbar stays subtle and on-theme.','<div class="wheel-shell"><div class="wheel-list" tabindex="0" role="listbox" aria-label="Duration">'+[5,10,15,20,25,30,45,60].map((n,i)=>`<div class="wheel-item" role="option" aria-selected="${i===0?'true':'false'}">${n}<small>min</small></div>`).join('')+'</div><div class="wheel-focus" aria-hidden="true"></div></div>',s=>{const list=$(s,'.wheel-list'),items=$$(list,'.wheel-item');let frame=0;const update=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{const mid=list.getBoundingClientRect().top+list.clientHeight/2;let best=0,dist=Infinity;items.forEach((item,i)=>{const r=item.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-mid);if(d<dist){dist=d;best=i}});items.forEach((item,i)=>item.setAttribute('aria-selected',i===best?'true':'false'))})};on(list,'scroll',update);on(list,'keydown',e=>{if(!['ArrowDown','ArrowUp','Home','End'].includes(e.key))return;e.preventDefault();const current=items.findIndex(i=>i.getAttribute('aria-selected')==='true');const next=e.key==='Home'?0:e.key==='End'?items.length-1:clamp(current+(e.key==='ArrowDown'?1:-1),0,items.length-1);items[next].scrollIntoView({block:'center',behavior:'smooth'})});update()});
+
+
+add('Anchored popover','Press Details. Click outside to close.','Native top layer and light dismiss; anchored where supported.','<button popovertarget="po" style="anchor-name:--d">Details</button><div id="po" popover style="position-anchor:--d;border:1px solid var(--l);border-radius:14px;background:var(--card);color:var(--ink);padding:16px">No z-index battles.</div>',s=>{if(CSS.supports('position-area','top'))Object.assign($(s,'#po').style,{margin:'8px',inset:'auto',positionArea:'bottom'})});
+
+
+add('Gooey segmented control','Switch between Day, Week, and Month.','The leading blob spreads toward the new option first. A fraction of a second later, the trailing blob is pulled across, creating a brief stretch before the goo settles.','<svg width="0" height="0" class="abs" aria-hidden="true"><filter id="goo-pill-filter"><feGaussianBlur stdDeviation="9"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 18 -8"/></filter></svg><div class="gooey-pill"><div class="gooey-track"><div class="gooey-blobs"><i></i><i></i></div><div class="gooey-options" role="group" aria-label="View period"></div></div></div>',s=>{const track=$(s,'.gooey-track'),blobs=$$(s,'.gooey-blobs i'),options=$(s,'.gooey-options');let selected=0,settleTimer=null;const buttons=['Day','Week','Month'].map((t,n)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed',n===0?'true':'false');on(b,'click',()=>select(n));options.append(b);return b});function dimensions(n,spread=false){const b=buttons[n],w=b.offsetWidth*(spread?1.32:1);return {left:b.offsetLeft-(w-b.offsetWidth)/2,width:w}}function position(){const d=dimensions(selected);blobs.forEach(blob=>{blob.style.transition='none';blob.style.left=d.left+'px';blob.style.width=d.width+'px'});void track.offsetWidth;blobs.forEach(blob=>blob.style.removeProperty('transition'))}function select(n){if(n===selected)return;clearTimeout(settleTimer);selected=n;buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===n?'true':'false'));const spread=dimensions(n,true),settled=dimensions(n,false);blobs[0].style.left=spread.left+'px';blobs[0].style.width=spread.width+'px';settleTimer=setTimeout(()=>{blobs[1].style.left=settled.left+'px';blobs[1].style.width=settled.width+'px';blobs[0].style.left=settled.left+'px';blobs[0].style.width=settled.width+'px'},175)}requestAnimationFrame(position);on(window,'resize',position)});
+
+add('Proximity type','Move across the word.','Variable fonts as feedback, for headlines and not body text.','<div aria-label="Closer" style="font-size:4rem">'+[...'Closer'].map(c=>`<span aria-hidden="true" style="font-weight:300">${c}</span>`).join('')+'</div>',s=>{on(s,'pointermove',e=>$$(s,'span').forEach(c=>{const r=c.getBoundingClientRect();c.style.fontWeight=800-clamp(Math.abs(e.clientX-r.x-r.width/2)*5,0,500)}))});
+
+
+/* Additional popular UI patterns — appended; original specimens remain intact. */
+add('Hamburger navigation','Open and close the compact navigation menu. Choose a destination to update the preview.','Useful for compact layouts and secondary navigation. Keep the menu button labelled and expose its expanded state.','<div class="specimen-menu"><button class="p" aria-expanded="false" aria-controls="specimen-nav">☰ <span>Menu</span></button><nav id="specimen-nav" class="specimen-menu-panel" data-open="false"><a href="#overview">Overview</a><a href="#collections">Collections</a><a href="#exhibitions">Exhibitions</a><a href="#contact">Contact</a></nav><small aria-live="polite">Menu closed</small></div>',s=>{const b=$(s,'button'),nav=$(s,'nav'),status=$(s,'small');on(b,'click',()=>{const open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(open));nav.dataset.open=String(open);status.textContent=open?'Menu open':'Menu closed'});$$ (nav,'a').forEach(a=>on(a,'click',e=>{e.preventDefault();status.textContent=a.textContent+' selected';b.setAttribute('aria-expanded','false');nav.dataset.open='false'}))});
+
+add('Morphing search bar','Tap the search icon to expand the pill, type a query, then press Enter or close it.','A polished progressive-disclosure search affordance for headers with limited space.','<div class="morph-search" data-open="false"><button aria-label="Open search">⌕</button><input aria-label="Search query" placeholder="Search the collection…"><button class="close" aria-label="Close search" style="display:none">×</button></div>',s=>{const wrap=$(s,'.morph-search'),buttons=$$(wrap,'button'),input=$(wrap,'input');const open=()=>{wrap.dataset.open='true';buttons[1].style.display='block';input.focus()};const close=()=>{wrap.dataset.open='false';buttons[1].style.display='none';input.value='';buttons[0].focus()};on(buttons[0],'click',open);on(buttons[1],'click',close);on(input,'keydown',e=>{if(e.key==='Escape')close();if(e.key==='Enter')buttons[0].textContent='✓'})});
+
+add('Search bar with live suggestions','Type “gold”, “motion”, or “type” to filter the sample collection.','Use for searchable catalogs and command-like discovery. Suggestions should be keyboard accessible in production.','<div style="width:min(100%,290px);display:grid;gap:7px"><div class="specimen-search"><input aria-label="Search specimens" placeholder="Search specimens…"><button class="p">⌕</button></div><div class="suggestions" aria-live="polite" style="width:100%;text-align:left;color:var(--mut);font-size:.85rem">Try gold, motion, or type</div></div>',s=>{const input=$(s,'input'),out=$(s,'.suggestions'),items=['Gold foil buttons','Motion studies','Typography specimens','Search patterns','Navigation systems','Interactive cards'];const update=()=>{const q=input.value.toLowerCase();const found=items.filter(x=>x.toLowerCase().includes(q));out.textContent=q?(found.join(' · ')||'No matching specimens'):'Try gold, motion, or type'};on(input,'input',update);on($(s,'button'),'click',update)});
+
+add('Toast notification','Press Show notification. The message dismisses automatically or with its close control.','Use for lightweight feedback after an action. Do not rely on transient toasts for critical errors.','<div style="display:grid;gap:12px;justify-items:center"><button class="p">Show notification</button><div class="toast-slot" aria-live="polite"></div></div>',s=>{const slot=$(s,'.toast-slot');on($(s,'button'),'click',()=>{slot.innerHTML='<div class="specimen-toast" role="status">Saved to your collection <button aria-label="Dismiss" style="margin-left:8px;padding:2px 8px">×</button></div>';const toast=$(slot,'.specimen-toast');on($(toast,'button'),'click',()=>slot.replaceChildren());setTimeout(()=>{if(toast.isConnected)toast.remove()},3500)})});
+
+add('Modal dialog','Open the dialog, then close it with the button or backdrop.','Use for focused tasks that interrupt the current flow. Keep a clear title and a reliable close path.','<button class="p">Open dialog</button><div class="modal-layer" style="display:none;position:absolute;inset:0;background:#2a0f1a66;place-items:center;padding:12px"><div class="specimen-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><h2 id="modal-title">A closer look</h2><p>This is a focused dialog specimen.</p><button class="p">Close dialog</button></div></div>',s=>{const trigger=$(s,'button'),layer=$(s,'.modal-layer'),close=$(layer,'button');on(trigger,'click',()=>{layer.style.display='grid';close.focus()});on(close,'click',()=>{layer.style.display='none';trigger.focus()});on(layer,'click',e=>{if(e.target===layer)layer.style.display='none'})});
+
+add('Tabbed content','Switch between the three tabs to change the panel content.','Use tabs for peer-level views within the same context. Preserve clear selected-state semantics.','<div style="display:grid;gap:10px"><div class="specimen-tabs" role="tablist"><button role="tab" aria-selected="true">Details</button><button role="tab" aria-selected="false">History</button><button role="tab" aria-selected="false">Notes</button></div><div class="specimen-tab-content" role="tabpanel">Object details and metadata.</div></div>',s=>{const tabs=$$(s,'[role=tab]'),panel=$(s,'[role=tabpanel]'),copy=['Object details and metadata.','A short timeline of recent activity.','Curatorial notes and observations.'];tabs.forEach((b,i)=>on(b,'click',()=>{tabs.forEach((t,j)=>t.setAttribute('aria-selected',String(i===j)));panel.textContent=copy[i]}))});
+
+add('Toggle switch','Switch the setting on and off.','Use for immediate binary preferences. State changes should be reflected in the label or supporting text.','<div style="display:grid;gap:10px;justify-items:center"><button class="specimen-toggle" role="switch" aria-checked="false" aria-label="Enable display setting"><i></i></button><small aria-live="polite">Display setting: Off</small></div>',s=>{const b=$(s,'button'),label=$(s,'small');on(b,'click',()=>{const v=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',String(v));label.textContent='Display setting: '+(v?'On':'Off')})});
+
+add('Progress indicator','Advance the progress bar in 10% increments.','Use for uploads, multi-step tasks, or known-duration operations. Pair progress with a readable value.','<div style="display:grid;gap:12px;justify-items:center"><div class="specimen-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="30"><i style="width:30%"></i></div><strong class="progress-label">30%</strong><button class="p">Advance progress</button></div>',s=>{const bar=$(s,'.specimen-progress'),fill=$(bar,'i'),label=$(s,'.progress-label');let n=30;on($(s,'button'),'click',()=>{n=n>=100?0:Math.min(100,n+10);fill.style.width=n+'%';bar.setAttribute('aria-valuenow',n);label.textContent=n+'%'})});
+
+add('Skeleton loading state','Toggle the placeholder and loaded content.','Use while content is being fetched to communicate layout and reduce perceived waiting.','<div style="display:grid;gap:12px;justify-items:center"><div class="loading-state"><div class="specimen-skeleton"><i></i><i></i><i style="width:82%"></i><i style="width:64%"></i></div></div><button class="p">Reveal content</button></div>',s=>{const state=$(s,'.loading-state'),b=$(s,'button');let loaded=false;on(b,'click',()=>{loaded=!loaded;state.innerHTML=loaded?'<div class="box" style="height:100px">Exhibition overview</div>':'<div class="specimen-skeleton"><i></i><i></i><i style="width:82%"></i><i style="width:64%"></i></div>';b.textContent=loaded?'Show skeleton':'Reveal content'})});
+
+add('Filter chips','Select one or more filters to refine a sample collection.','Use for compact, discoverable filtering. Make selected state explicit and provide a way to clear filters.','<div style="display:flex;gap:7px;flex-wrap:wrap;justify-content:center"><button class="specimen-chip" aria-pressed="false">Painting</button><button class="specimen-chip" aria-pressed="true">Sculpture</button><button class="specimen-chip" aria-pressed="false">Prints</button><button class="specimen-chip" aria-pressed="false">Photography</button></div><small class="chip-status" aria-live="polite">1 filter selected</small>',s=>{const chips=$$(s,'.specimen-chip'),status=$(s,'.chip-status');chips.forEach(b=>on(b,'click',()=>{b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));status.textContent=chips.filter(c=>c.getAttribute('aria-pressed')==='true').length+' filters selected'}))});
+
+add('Accordion','Expand each section to reveal its content.','Use to progressively disclose supporting information. Keep headings concise and avoid hiding essential content.','<div class="specimen-accordion"><details open><summary>Overview</summary><p>A concise introduction to the collection.</p></details><details><summary>Materials</summary><p>Notes on the materials and methods.</p></details><details><summary>Provenance</summary><p>Context about origin and ownership.</p></details></div>',s=>{});
+
+add('Star rating','Choose a rating from one to five stars.','Use for feedback and evaluation. Always pair stars with a numeric or textual value for accessibility.','<div style="display:grid;gap:6px;justify-items:center"><div class="specimen-stars" role="group" aria-label="Rate this item">'+[1,2,3,4,5].map(n=>`<button aria-label="${n} stars" aria-pressed="${n===3?'true':'false'}">★</button>`).join('')+'</div><small class="rating-label" aria-live="polite">3 out of 5</small></div>',s=>{const stars=$$(s,'.specimen-stars button'),label=$(s,'.rating-label');stars.forEach((b,i)=>on(b,'click',()=>{stars.forEach((x,j)=>{x.textContent=j<=i?'★':'☆';x.setAttribute('aria-pressed',String(j===i))});label.textContent=(i+1)+' out of 5'}))});
+
+add('Command palette','Focus the field and type to filter available commands.','Use as a keyboard-first shortcut surface for power users. Include discoverable commands and clear focus management.','<div class="specimen-command"><input aria-label="Filter commands" placeholder="Type a command…"><div class="command-list"><button>＋ Create specimen</button><button>⌕ Search library</button><button>☆ View favourites</button><button>⚙ Open settings</button></div></div>',s=>{const input=$(s,'input'),items=$$(s,'.command-list button');on(input,'input',()=>items.forEach(b=>b.style.display=b.textContent.toLowerCase().includes(input.value.toLowerCase())?'block':'none'))});
+
+add('Breadcrumb navigation','Select a breadcrumb to move the current location preview.','Use to communicate hierarchy in deep information architectures. The current page should be visually distinct.','<div style="display:grid;gap:12px;justify-items:center"><nav class="specimen-breadcrumbs" aria-label="Breadcrumb"><button>Home</button><span>›</span><button>Gallery</button><span>›</span><b>Portraits</b></nav><small class="crumb-status" aria-live="polite">Current: Portraits</small></div>',s=>{const nav=$(s,'nav'),status=$(s,'.crumb-status');$$ (nav,'button').forEach(b=>on(b,'click',()=>{status.textContent='Current: '+b.textContent}))});
+
+add('Content carousel','Use the arrows to move through the three cards.','Use for related content where a preview of adjacent items is valuable. Keep controls visible and provide a non-swipe alternative.','<div class="specimen-carousel"><button aria-label="Previous slide">‹</button><div class="specimen-slide" aria-live="polite">01<br><strong>Origins</strong></div><button aria-label="Next slide">›</button></div>',s=>{const slides=['Origins','Form and function','New perspectives'],panel=$(s,'.specimen-slide'),buttons=$$(s,'button');let i=0;const draw=()=>panel.innerHTML=String(i+1).padStart(2,'0')+'<br><strong>'+slides[i]+'</strong>';on(buttons[0],'click',()=>{i=(i+slides.length-1)%slides.length;draw()});on(buttons[1],'click',()=>{i=(i+1)%slides.length;draw()})});
+
+add('Stepper / multi-step flow','Advance through the steps and watch the active marker change.','Use for longer forms and guided workflows. Show progress and allow review or backtracking where practical.','<div style="display:grid;gap:14px;justify-items:center"><div class="specimen-stepper"><b data-active="true">1</b><span>—</span><b>2</b><span>—</span><b>3</b></div><strong class="step-label">Step 1: Details</strong><button class="p">Next step</button></div>',s=>{const dots=$$(s,'.specimen-stepper b'),label=$(s,'.step-label');let i=0;on($(s,'button'),'click',()=>{i=(i+1)%3;dots.forEach((d,j)=>d.dataset.active=String(i===j));label.textContent=['Step 1: Details','Step 2: Review','Step 3: Complete'][i]})});
+
+add('Tooltip','Hover or focus the button to reveal its helper label.','Use for brief explanations of unfamiliar controls. Do not put essential instructions exclusively in a tooltip.','<div class="specimen-tooltip"><button class="p">Hover or focus me</button><span role="tooltip">A little contextual help</span></div>',s=>{});
+
+add('Password strength meter','Enter a sample password to see the strength estimate update.','Use as immediate guidance during account creation. Explain the criteria and avoid implying that a simple score guarantees security.','<div class="specimen-password"><input type="password" aria-label="Sample password" placeholder="Try a password"><div class="specimen-password-meter"><i></i><i></i><i></i><i></i></div><small aria-live="polite">Enter a password to test it</small></div>',s=>{const input=$(s,'input'),bars=$$(s,'.specimen-password-meter i'),label=$(s,'small');on(input,'input',()=>{const v=input.value;let score=0;if(v.length>=8)score++;if(/[A-Z]/.test(v)&&/[a-z]/.test(v))score++;if(/\d/.test(v))score++;if(/[^A-Za-z0-9]/.test(v))score++;bars.forEach((b,i)=>b.dataset.on=String(i<score));label.textContent=!v?'Enter a password to test it':['Very weak','Weak','Fair','Good','Strong'][score]})});
+
+
+
+
+add('Spatial category carousel','Drag the ring to rotate through the destinations. Use the arrows, dots, or left/right keys to move one step at a time; click any card to bring it to the front.','A spatial navigation pattern: a circular 3D carousel that turns a set of top-level categories into a browsable, tactile index. It works best for a small, memorable set of destinations in an editorial or discovery interface; pair it with a conventional list when the full information architecture must remain immediately scannable.','<div class="spatial-carousel"><div class="sc-head"><div><div class="sc-kicker">Navigation study / 03</div><div class="sc-heading">Choose a destination</div></div><div class="sc-index">01 — 12</div></div><div class="sc-stage" tabindex="0" role="group" aria-label="Spatial category carousel. Drag or use arrow keys to browse twelve categories."><div class="sc-perspective"><div class="sc-track"></div></div></div><div class="sc-dots" aria-label="Carousel position"></div><div class="sc-foot"><div class="sc-current" aria-live="polite"><b>DESIGN</b><span>Objects, spaces and visual systems</span></div><div class="sc-controls"><button type="button" class="sc-prev" aria-label="Previous category">‹</button><button type="button" class="sc-next" aria-label="Next category">›</button></div></div></div>',s=>{
+ const data=[
+  ['DESIGN','Objects, spaces and visual systems','◇','wine'],
+  ['CULTURE','Art, books and shared references','¶','cream'],
+  ['TRAVEL','Places, routes and new perspectives','↗','gold'],
+  ['MUSIC','Sound, rhythm and independent scenes','♪','plum'],
+  ['SCIENCE','Discovery, evidence and the unknown','✳','sage'],
+  ['PHOTO','Light, framing and visual stories','◉','cream'],
+  ['FOOD','Ingredients, craft and rituals','✧','gold'],
+  ['TECH','Tools, interfaces and invention','⌘','wine'],
+  ['NATURE','Living systems and open landscapes','❋','sage'],
+  ['CITY','Streets, structures and public life','⌖','plum'],
+  ['SPORT','Movement, play and competition','＋','cream'],
+  ['IDEAS','Essays, questions and new connections','?','gold']
+ ];
+ const root=s.querySelector('.spatial-carousel'),stage=root.querySelector('.sc-stage'),track=root.querySelector('.sc-track'),dots=root.querySelector('.sc-dots');
+ const current=root.querySelector('.sc-current'),indexLabel=root.querySelector('.sc-index'),N=data.length,STEP=360/N,R=235;
+ let rotation=0,target=0,dragging=false,pointer=null,startX=0,startRotation=0,lastX=0,lastTime=0,velocity=0,raf=0,active=0;
+ const cards=data.map((d,i)=>{
+  const el=document.createElement('button');el.type='button';el.className='sc-card';el.dataset.tone=d[3];el.setAttribute('aria-label',`Select ${d[0]}`);
+  el.innerHTML=`<span class="sc-card-top"><span>ARCHIVE / ${String(i+1).padStart(2,'0')}</span><span class="sc-symbol">${d[2]}</span></span><span class="sc-card-bottom"><strong>${d[0]}</strong><small>${d[1]}</small></span>`;
+  track.append(el);return el;
+ });
+ const dotEls=data.map((d,i)=>{const b=document.createElement('button');b.type='button';b.className='sc-dot';b.setAttribute('aria-label',`Go to ${d[0]}`);b.addEventListener('click',()=>go(i));dots.append(b);return b});
+ const norm=a=>((a+180)%360+360)%360-180,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ function nearest(a){let best=0,dist=Infinity;for(let i=0;i<N;i++){const d=Math.abs(norm(i*STEP+a));if(d<dist){dist=d;best=i}}return best}
+ function snap(i,from=rotation){const desired=-i*STEP;return desired+Math.round((from-desired)/360)*360}
+ function go(i){target=snap((i+N)%N);request();stage.focus({preventScroll:true})}
+ function render(){
+  let best=0,dist=Infinity;
+  cards.forEach((card,i)=>{
+   const angle=norm(i*STEP+rotation),rad=angle*Math.PI/180,x=Math.sin(rad)*R,z=Math.cos(rad)*R-R;
+   const depth=(z+R)/(2*R),scale=.69+depth*.31,opacity=.34+depth*.66,y=Math.sin(rad)*Math.sin(rad)*17;
+   card.style.transform=`translate3d(${x}px,${y}px,${z}px) rotateY(${clamp(angle*.24,-26,26)}deg) scale(${scale})`;
+   card.style.opacity=opacity.toFixed(2);card.style.zIndex=String(Math.round(100+z));card.style.pointerEvents=opacity<.4?'none':'auto';
+   if(Math.abs(angle)<dist){dist=Math.abs(angle);best=i}
+  });
+  active=best;current.querySelector('b').textContent=data[active][0];current.querySelector('span').textContent=data[active][1];
+  indexLabel.textContent=`${String(active+1).padStart(2,'0')} — ${String(N).padStart(2,'0')}`;
+  dotEls.forEach((d,i)=>d.setAttribute('aria-current',String(i===active)));
+ }
+ function request(){if(!raf)raf=requestAnimationFrame(frame)}
+ function frame(){raf=0;if(!dragging){const delta=target-rotation;rotation=Math.abs(delta)<.02?target:rotation+delta*.17}render();if(dragging||Math.abs(target-rotation)>.02)request()}
+ function down(e){if(e.button!==undefined&&e.button!==0)return;dragging=true;pointer=e.pointerId;startX=e.clientX;startRotation=rotation;lastX=e.clientX;lastTime=performance.now();velocity=0;stage.classList.add('dragging');stage.setPointerCapture(pointer);e.preventDefault()}
+ function move(e){if(!dragging||e.pointerId!==pointer)return;rotation=startRotation+(e.clientX-startX)*.22;target=rotation;const now=performance.now(),dt=Math.max(1,now-lastTime);velocity=(e.clientX-lastX)/dt;lastX=e.clientX;lastTime=now;render();e.preventDefault()}
+ function up(e){if(!dragging||e.pointerId!==pointer)return;dragging=false;stage.classList.remove('dragging');const projected=rotation+clamp(velocity*120,-110,110)*.22;target=snap(nearest(projected),projected);if(stage.hasPointerCapture(pointer))stage.releasePointerCapture(pointer);pointer=null;request()}
+ stage.addEventListener('pointerdown',down);stage.addEventListener('pointermove',move);stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
+ cards.forEach((card,i)=>card.addEventListener('click',()=>go(i)));
+ root.querySelector('.sc-prev').addEventListener('click',()=>go(active-1));root.querySelector('.sc-next').addEventListener('click',()=>go(active+1));
+ stage.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(active+(e.key==='ArrowLeft'?-1:1))}});
+ render();
+});
+
+</script></body></html>
