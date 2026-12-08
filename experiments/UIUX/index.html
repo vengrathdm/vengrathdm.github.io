@@ -570,6 +570,12 @@ footer{padding:34px 20px 42px;border-top:1px solid rgba(212,175,99,.32);backgrou
 @media(max-width:620px){header{padding-top:54px}.lab-tabs{justify-content:flex-start}.lab-tabs .archive-tab-label{font-size:.72rem;padding:9px 12px}article{padding:18px 15px}}
 @media(prefers-reduced-motion:reduce){article,button,.lab-tabs .archive-tab-label{transition:none!important}}
 
+/* Clearer selected state for the file navigation specimen. */
+.other-file{position:relative;transition:border-color .18s ease,background .18s ease,box-shadow .18s ease}
+.other-file[aria-current="true"]{border-color:#ebd39f!important;background:linear-gradient(110deg,rgba(212,175,99,.24),rgba(27,77,68,.72) 58%,rgba(7,21,18,.98))!important;box-shadow:inset 3px 0 0 #d4af63,inset 0 0 0 1px rgba(235,211,159,.28),0 0 15px rgba(212,175,99,.12);padding-right:34px}
+.other-file[aria-current="true"]::after{content:"✓";position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#ebd39f;font-size:.95rem;font-weight:700;text-shadow:0 0 10px rgba(212,175,99,.35)}
+.other-file[aria-current="true"] .other-file-icon{border-color:#d4af63;background:rgba(212,175,99,.16);color:#f7ebd0}
+.other-file:focus-visible{outline:2px solid #ebd39f;outline-offset:3px}
 </style></head><body>
 <header>
   <div class="eyebrow">Interactive pattern library</div>
@@ -661,7 +667,7 @@ add('Folding toolbar','Tap the current tool to unfold the group.','Replaces drop
 
 add('Dynamic island','Tap the pill.','One persistent home for live status: calls, uploads, timers.','<button class="abs dynamic-island" style="top:16px;width:130px;height:40px;border-radius:30px;transition:.5s cubic-bezier(.3,1.6,.5,1)">✦ Upload</button>',s=>{const b=$(s,'button');let o;b.onclick=()=>{o=!o;b.style.width=o?'90%':'130px';b.style.height=o?'110px':'40px';b.textContent=o?'portfolio.fig, 72% uploaded':'● Upload'}});
 
-add('Button that becomes a form','Press Feedback.','Keeps context: the input grows from the trigger, no modal.','<button class="p">Feedback</button>',s=>{const f=()=>{s.innerHTML='<button class="p">Feedback</button>';$(s,'button').onclick=()=>{s.innerHTML='<div class="row"><input aria-label="Your feedback" placeholder="What felt odd?"><button class="p">Send</button><button>Cancel</button></div>';const[a,b]=$$(s,'button');$(s,'input').focus();a.onclick=()=>s.textContent='Thanks (demo, nothing is sent)';b.onclick=f}};f()});
+add('Button that becomes a form','Press Feedback.','Keeps context: the input grows from the trigger, no modal.','<button class="p">Feedback</button>',s=>{const f=()=>{s.innerHTML='<button class="p">Feedback</button>';$(s,'button').onclick=()=>{s.innerHTML='<div style="width:100%;display:grid;grid-template-columns:minmax(0,1fr);gap:8px"><input aria-label="Your feedback" placeholder="What felt odd?" style="width:100%;min-width:0"><div style="display:flex;justify-content:flex-end;gap:8px"><button type="button">Cancel</button><button class="p" type="button">Send</button></div></div>';const buttons=$$(s,'button'),cancel=buttons[0],send=buttons[1];$(s,'input').focus();send.onclick=()=>s.textContent='Thanks (demo, nothing is sent)';cancel.onclick=f}};f()});
 
 
 
