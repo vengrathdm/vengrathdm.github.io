@@ -888,6 +888,24 @@ button:hover{background:linear-gradient(145deg,#191a38,#11132b)!important}
 .pui-undo-bar{background:linear-gradient(90deg,#ff3ca6,#b52e9c)!important;color:#070817!important}
 .pui-undo-bar button{background:#070817!important;border-color:#42eaff!important;color:#f4f4ff!important}
 .pui-undo-status{color:#a8b1ce}
+
+/* Restore the shared specimen gallery geometry; keep Vice City skin only. */
+main#lab-panels{display:block!important;max-width:1200px!important;margin:0 auto!important;padding:26px 24px 72px!important}
+#lab-panels > .tab-panel,
+#lab-panels > .tab-panel.archive-search-visible{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:20px!important;align-items:stretch!important;
+}
+#lab-panels > .tab-panel[hidden]{display:none!important}
+#lab-panels article{min-width:0!important;box-sizing:border-box!important}
+@media(max-width:900px){
+ #lab-panels > .tab-panel,#lab-panels > .tab-panel.archive-search-visible{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:620px){
+ main#lab-panels{padding:18px 16px 52px!important}
+ #lab-panels > .tab-panel,#lab-panels > .tab-panel.archive-search-visible{grid-template-columns:minmax(0,1fr)!important}
+}
+
 </style></head><body>
 <header>
   <div class="eyebrow">V E N G R A T H</div>
