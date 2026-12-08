@@ -410,6 +410,28 @@ body:has(#tab-others:checked) #panel-others{display:grid!important}
   main#lab-panels{padding:18px 16px 52px}
 }
 @media(prefers-reduced-motion:reduce){.lab-tabs .archive-tab-label{transition:none}}
+/* Global archive search: shares the Morphing search bar interaction. */
+.lab-tabs{align-items:center}
+.archive-global-search{position:relative;display:flex;align-items:center;gap:8px;margin-left:10px;flex:0 0 auto}
+.archive-global-search .morph-search{width:42px;height:42px;padding:3px;border-color:rgba(212,175,99,.58);background:linear-gradient(145deg,#102b26,#071512)}
+.archive-global-search .morph-search[data-open=true]{width:min(290px,calc(100vw - 42px))}
+.archive-global-search .morph-search button{width:32px;height:32px;flex-basis:32px;font-size:1.15rem}
+.archive-global-search .morph-search input{font-size:.84rem;color:var(--ink)}
+.archive-global-search .morph-search input::placeholder{color:#8fa39b}
+.archive-search-status{position:absolute;top:calc(100% + 8px);right:0;white-space:nowrap;padding:5px 9px;border:1px solid rgba(212,175,99,.35);background:#071512;color:#ebd39f;font:500 .68rem "JetBrains Mono",monospace;letter-spacing:.04em;opacity:0;pointer-events:none;transition:opacity .2s}
+.archive-global-search[data-active=true] .archive-search-status{opacity:1}
+body.archive-searching #lab-panels > .tab-panel{display:none!important}
+body.archive-searching #lab-panels > .tab-panel.archive-search-visible{display:grid!important}
+body.archive-searching #lab-panels article.archive-search-match{display:grid!important}
+body.archive-searching #lab-panels article:not(.archive-search-match){display:none!important}
+body.archive-searching #lab-panels .tab-intro{display:block}
+.archive-search-empty{grid-column:1/-1;padding:26px 16px;border:1px dashed rgba(212,175,99,.38);color:#aab8b0;text-align:center;font:italic 1.15rem "Cormorant Garamond",serif}
+@media(max-width:620px){
+ .archive-global-search{margin-left:auto}
+ .archive-global-search .morph-search[data-open=true]{width:min(250px,calc(100vw - 42px))}
+ .lab-tabs{gap:7px}
+}
+
 
 
 /* Display boxes: 50% taller than the original dimensions, with 5px internal padding */
@@ -580,18 +602,18 @@ footer{padding:34px 20px 42px;border-top:1px solid rgba(212,175,99,.32);backgrou
 .other-file:focus-visible{outline:2px solid #ebd39f;outline-offset:3px}
 </style></head><body>
 <header>
-  <div class="eyebrow">Interactive pattern library</div>
-  <h1>UI Pattern Archive</h1>
-  <p>Explore interactive interface patterns, grouped into nine focused collections. Choose a collection to view its specimens. The tab controls are native, keyboard-operable choices; only the selected section is displayed.</p>
+  <div class="eyebrow">V E N G R A T H</div>
+  <h1>WZORCE ELEMENTÓW UI</h1>
+  <p><em>Eksploruj interaktywne wzorce elementów UI, pogrupowanych w funkcjonalnych kategoriach.</em></p>
 </header>
 <nav class="lab-tabs" id="lab-tabs" role="tablist" aria-label="Specimen collections"></nav>
 <main id="lab-panels"></main>
 <script>
 const M=document.querySelector('#lab-panels'),$=(e,q)=>e.querySelector(q),$$=(e,q)=>[...e.querySelectorAll(q)];
 const on=(e,t,f)=>e.addEventListener(t,f),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const specimenGroups = {"actions-controls": ["Hold-to-confirm button", "Magnetic button", "Toggle switch", "Confirmation dialog", "Gooey segmented control", "Button", "Audio-control button"], "navigation": ["Fisheye dock", "Hamburger navigation", "Tabbed content", "Breadcrumb navigation", "Application sidebar navigation", "Right-side drawer", "Pagination", "Stepper / multi-step flow"], "menus": ["Radial menu", "Folding toolbar", "Command palette", "Mega menu", "Context menu"], "search-filter": ["Morphing search bar", "Search bar with live suggestions", "Filter chips", "Autocomplete field", "Multi-select dropdown"], "transitions": ["Compare wipe", "ColumnFade section transition"], "content-display": ["Marquee ticker", "Proximity type", "Tilt and glare card", "Sortable data table", "Modal dialog", "Anchored popover", "Spatial category carousel", "Accordion", "Content carousel", "Rotating infocard"], "data-collection": ["Wheel picker", "Star rating", "Password strength meter", "Date picker / calendar", "Button that becomes a form", "Inline form validation", "Multi-step form", "File upload dropzone"], "feedback-status": ["Dynamic island", "Toast notification", "Progress indicator", "Skeleton loading state", "Empty and error states", "Notification center", "Full-screen loading state", "Connection / offline status", "Undoable action", "Tooltip"], "others": ["Radio group", "Radio option", "Text input", "Textarea", "Slider", "Popover", "Link", "Cite", "File navigation list"]};
-const groupFor = {"Hold-to-confirm button": "actions-controls", "Magnetic button": "actions-controls", "Toggle switch": "actions-controls", "Confirmation dialog": "actions-controls", "Gooey segmented control": "actions-controls", "Button": "actions-controls", "Audio-control button": "actions-controls", "Fisheye dock": "navigation", "Hamburger navigation": "navigation", "Tabbed content": "navigation", "Breadcrumb navigation": "navigation", "Application sidebar navigation": "navigation", "Right-side drawer": "navigation", "Pagination": "navigation", "Stepper / multi-step flow": "navigation", "Radial menu": "menus", "Folding toolbar": "menus", "Command palette": "menus", "Mega menu": "menus", "Context menu": "menus", "Morphing search bar": "search-filter", "Search bar with live suggestions": "search-filter", "Filter chips": "search-filter", "Autocomplete field": "search-filter", "Multi-select dropdown": "search-filter", "Compare wipe": "transitions", "ColumnFade section transition": "transitions", "Marquee ticker": "content-display", "Proximity type": "content-display", "Tilt and glare card": "content-display", "Sortable data table": "content-display", "Modal dialog": "content-display", "Anchored popover": "content-display", "Spatial category carousel": "content-display", "Accordion": "content-display", "Content carousel": "content-display", "Rotating infocard": "content-display", "Wheel picker": "data-collection", "Star rating": "data-collection", "Password strength meter": "data-collection", "Date picker / calendar": "data-collection", "Button that becomes a form": "data-collection", "Inline form validation": "data-collection", "Multi-step form": "data-collection", "File upload dropzone": "data-collection", "Dynamic island": "feedback-status", "Toast notification": "feedback-status", "Progress indicator": "feedback-status", "Skeleton loading state": "feedback-status", "Empty and error states": "feedback-status", "Notification center": "feedback-status", "Full-screen loading state": "feedback-status", "Connection / offline status": "feedback-status", "Undoable action": "feedback-status", "Tooltip": "feedback-status", "Radio group": "others", "Radio option": "others", "Text input": "others", "Textarea": "others", "Slider": "others", "Popover": "others", "Link": "others", "Cite": "others", "File navigation list": "others"};
-const groupMeta = [["actions-controls", "Actions & Controls", "Trigger direct actions and manipulate interface controls."], ["navigation", "Navigation", "Move between destinations, sections, and views."], ["menus", "Menus", "Open contextual commands, options, and navigation choices."], ["search-filter", "Search & Filter", "Find, narrow, and refine information."], ["transitions", "Transitions", "Move between visual states and content with animated effects."], ["content-display", "Content Display", "Present, browse, compare, and organize information."], ["data-collection", "Data Collection", "Capture, validate, and structure user input."], ["feedback-status", "Feedback & Status", "Communicate system activity, outcomes, and recovery."], ["others", "Others", "Additional interface primitives and linked-content components."]];
+const specimenGroups = {"actions-controls": ["Hold-to-confirm button", "Magnetic button", "Toggle switch", "Confirmation dialog", "Gooey segmented control", "Button", "Audio-control button", "Radio group", "Slider"], "navigation": ["Fisheye dock", "Hamburger navigation", "Tabbed content", "Breadcrumb navigation", "Application sidebar navigation", "Right-side drawer", "Pagination", "Stepper / multi-step flow", "File navigation list"], "menus": ["Radial menu", "Folding toolbar", "Command palette", "Mega menu", "Context menu"], "search-filter": ["Morphing search bar", "Search bar with live suggestions", "Filter chips", "Autocomplete field", "Multi-select dropdown"], "transitions": ["Compare wipe", "ColumnFade section transition"], "content-display": ["Marquee ticker", "Proximity type", "Tilt and glare card", "Sortable data table", "Modal dialog", "Anchored popover", "Spatial category carousel", "Accordion", "Content carousel", "Rotating infocard", "Popover", "Link", "Cite"], "data-collection": ["Wheel picker", "Star rating", "Password strength meter", "Date picker / calendar", "Button that becomes a form", "Inline form validation", "Multi-step form", "File upload dropzone", "Text input", "Textarea"], "feedback-status": ["Dynamic island", "Toast notification", "Progress indicator", "Skeleton loading state", "Empty and error states", "Notification center", "Full-screen loading state", "Connection / offline status", "Undoable action", "Tooltip"], "actions-controls": ["Hold-to-confirm button", "Magnetic button", "Toggle switch", "Confirmation dialog", "Gooey segmented control", "Button", "Audio-control button", "Radio group", "Slider"]};
+const groupFor = {"Hold-to-confirm button": "actions-controls", "Magnetic button": "actions-controls", "Toggle switch": "actions-controls", "Confirmation dialog": "actions-controls", "Gooey segmented control": "actions-controls", "Button": "actions-controls", "Audio-control button": "actions-controls", "Fisheye dock": "navigation", "Hamburger navigation": "navigation", "Tabbed content": "navigation", "Breadcrumb navigation": "navigation", "Application sidebar navigation": "navigation", "Right-side drawer": "navigation", "Pagination": "navigation", "Stepper / multi-step flow": "navigation", "Radial menu": "menus", "Folding toolbar": "menus", "Command palette": "menus", "Mega menu": "menus", "Context menu": "menus", "Morphing search bar": "search-filter", "Search bar with live suggestions": "search-filter", "Filter chips": "search-filter", "Autocomplete field": "search-filter", "Multi-select dropdown": "search-filter", "Compare wipe": "transitions", "ColumnFade section transition": "transitions", "Marquee ticker": "content-display", "Proximity type": "content-display", "Tilt and glare card": "content-display", "Sortable data table": "content-display", "Modal dialog": "content-display", "Anchored popover": "content-display", "Spatial category carousel": "content-display", "Accordion": "content-display", "Content carousel": "content-display", "Rotating infocard": "content-display", "Wheel picker": "data-collection", "Star rating": "data-collection", "Password strength meter": "data-collection", "Date picker / calendar": "data-collection", "Button that becomes a form": "data-collection", "Inline form validation": "data-collection", "Multi-step form": "data-collection", "File upload dropzone": "data-collection", "Dynamic island": "feedback-status", "Toast notification": "feedback-status", "Progress indicator": "feedback-status", "Skeleton loading state": "feedback-status", "Empty and error states": "feedback-status", "Notification center": "feedback-status", "Full-screen loading state": "feedback-status", "Connection / offline status": "feedback-status", "Undoable action": "feedback-status", "Tooltip": "feedback-status", "Radio group": "actions-controls", "Text input": "data-collection", "Textarea": "data-collection", "Slider": "actions-controls", "Popover": "content-display", "Link": "content-display", "Cite": "content-display", "File navigation list": "navigation"};
+const groupMeta = [["actions-controls", "Actions & Controls", "Trigger direct actions and manipulate interface controls."], ["navigation", "Navigation", "Move between destinations, sections, and views."], ["menus", "Menus", "Open contextual commands, options, and navigation choices."], ["search-filter", "Search & Filter", "Find, narrow, and refine information."], ["transitions", "Transitions", "Move between visual states and content with animated effects."], ["content-display", "Content Display", "Present, browse, compare, and organize information."], ["data-collection", "Data Collection", "Capture, validate, and structure user input."], ["feedback-status", "Feedback & Status", "Communicate system activity, outcomes, and recovery."]];
 
 const tabList=document.querySelector('#lab-tabs');
 const panels={};
@@ -613,6 +635,46 @@ groupMeta.forEach(([id,label,description],index)=>{
   intro.innerHTML='<strong>'+label+'</strong> · '+description+' <span>('+specimenGroups[id].length+' specimens)</span>';
   panel.append(intro);M.append(panel);panels[id]=panel;
 });
+// One global search control sits alongside the category tabs.
+const searchDock=document.createElement('div');
+searchDock.className='archive-global-search';
+searchDock.innerHTML='<div class="morph-search" data-open="false"><button type="button" class="archive-search-open" aria-label="Open global search">⌕</button><input type="search" aria-label="Search all UI elements" placeholder="Search every element…" autocomplete="off"><button type="button" class="close" aria-label="Clear search and close" style="display:none">×</button></div><span class="archive-search-status" role="status" aria-live="polite"></span>';
+tabList.append(searchDock);
+const globalSearch=$(searchDock,'.morph-search'),globalSearchInput=$(searchDock,'input'),globalSearchButtons=$$(globalSearch,'button'),globalSearchStatus=$(searchDock,'.archive-search-status');
+const allSpecimenCards=()=>$$ (M,'article');
+const runGlobalSearch=()=>{
+  const query=globalSearchInput.value.trim().toLocaleLowerCase();
+  const active=!!query;
+  document.body.classList.toggle('archive-searching',active);
+  searchDock.dataset.active=String(active);
+  let count=0;
+  groupMeta.forEach(([id])=>{
+    const panel=panels[id];
+    $$(panel,'article').forEach(card=>{
+      const match=card.textContent.toLocaleLowerCase().includes(query);
+      card.classList.toggle('archive-search-match',active&&match);
+      if(active&&match)count++;
+    });
+    panel.classList.toggle('archive-search-visible',active&&count>0 && $$(panel,'article.archive-search-match').length>0);
+  });
+  let empty=$('.archive-search-empty',M);
+  if(active){
+    if(!empty){empty=document.createElement('div');empty.className='archive-search-empty';empty.textContent='No elements found. Try another search term.';M.append(empty)}
+    empty.hidden=count>0;
+    globalSearchStatus.textContent=count+' element'+(count===1?'':'s')+' found';
+  }else{
+    if(empty)empty.remove();
+    globalSearchStatus.textContent='';
+    allSpecimenCards().forEach(card=>card.classList.remove('archive-search-match'));
+    $$(M,'.tab-panel').forEach(panel=>panel.classList.remove('archive-search-visible'));
+  }
+};
+const openGlobalSearch=()=>{globalSearch.dataset.open='true';globalSearchButtons[1].style.display='block';globalSearchInput.focus()};
+const closeGlobalSearch=()=>{globalSearchInput.value='';runGlobalSearch();globalSearch.dataset.open='false';globalSearchButtons[1].style.display='none';globalSearchButtons[0].focus()};
+on(globalSearchButtons[0],'click',openGlobalSearch);
+on(globalSearchButtons[1],'click',closeGlobalSearch);
+on(globalSearchInput,'input',runGlobalSearch);
+on(globalSearchInput,'keydown',event=>{if(event.key==='Escape'){event.preventDefault();closeGlobalSearch()}});
 const drag=(e,move,up)=>{e.style.touchAction='none';let d;on(e,'pointerdown',v=>{d=v;e.setPointerCapture(v.pointerId)});on(e,'pointermove',v=>d&&move(v.clientX-d.clientX,v.clientY-d.clientY,v));on(e,'pointerup',v=>{d&&up&&up(v.clientX-d.clientX,v.clientY-d.clientY);d=null})};
 const at=(e,v)=>{const r=e.getBoundingClientRect();return[v.clientX-r.left,v.clientY-r.top,r.width,r.height]};
 function add(name,how,why,html,init){
@@ -832,10 +894,9 @@ add('Connection / offline status','Toggle the simulated connection to see how th
 add('Undoable action','Remove the sample item, then use Undo before the brief action window expires.','Use for reversible actions such as removing a list item or moving a card. Keep the undo affordance visible long enough to act and restore the original state without data loss.','<div class="pui-undo"><div class="pui-undo-item">Exhibition proposal <button type="button" class="pui-undo-remove">Remove</button></div><div class="pui-undo-bar" data-open="false" role="status"><span>Item removed</span><button type="button" class="pui-undo-action">Undo</button></div><small class="pui-undo-status" aria-live="polite">1 item in this list</small></div>',s=>{const item=$(s,'.pui-undo-item'),bar=$(s,'.pui-undo-bar'),status=$(s,'.pui-undo-status'),remove=$(s,'.pui-undo-remove'),undo=$(s,'.pui-undo-action');let timer=null;const restore=()=>{clearTimeout(timer);item.style.display='block';bar.dataset.open='false';status.textContent='1 item in this list'};remove.addEventListener('click',()=>{item.style.display='none';bar.dataset.open='true';status.textContent='0 items in this list';clearTimeout(timer);timer=setTimeout(()=>{bar.dataset.open='false';status.textContent='Removal completed'},5000)});undo.addEventListener('click',restore)});
 
 
-/* Others — native form primitives and linked-content components */
+/* Native form primitives and linked-content components */
 add('Radio group','Select one option. The selected choice is reflected in the status line.','Use when a user must choose exactly one option from a short, mutually exclusive set. Group related choices with a clear legend and make the full label clickable.','<div class="other-control"><fieldset><legend>Preferred format</legend><label class="choice"><input type="radio" name="format-group" value="Print" checked> Print edition</label><label class="choice"><input type="radio" name="format-group" value="Digital"> Digital edition</label><label class="choice"><input type="radio" name="format-group" value="Audio"> Audio edition</label></fieldset><div class="other-status" role="status" aria-live="polite">Selected: Print</div></div>',s=>{$$(s,'input[type=radio]').forEach(r=>r.addEventListener('change',()=>{$(s,'.other-status').textContent='Selected: '+r.value}))});
 
-add('Radio option','Choose the single radio option to change its state.','Use an individual radio control as part of a larger radio group. Radio options should share a name within their group, expose a visible checked state, and have an associated label.','<div class="other-control"><label class="choice"><input type="radio" name="single-radio-demo" value="selected"> Enable archival mode</label><div class="other-status" role="status" aria-live="polite">Option is not selected</div></div>',s=>{const r=$(s,'input'),status=$(s,'.other-status');r.addEventListener('change',()=>status.textContent=r.checked?'Archival mode selected':'Option is not selected')});
 
 add('Text input','Enter a short title. The character count updates as you type.','Use for concise, single-line values such as names, titles, search terms, and identifiers. Provide a persistent label, a useful placeholder only as supplementary guidance, and validation feedback when needed.','<div class="other-control"><label for="other-text-title">Collection title</label><input id="other-text-title" type="text" maxlength="48" placeholder="e.g. Field notes" value="Field notes"><div class="other-status" role="status" aria-live="polite">10 / 48 characters</div></div>',s=>{const i=$(s,'input'),status=$(s,'.other-status');i.addEventListener('input',()=>status.textContent=i.value.length+' / 48 characters')});
 
