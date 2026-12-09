@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#171820">
+  <meta name="description" content="A tiny private space for two people.">
+  <title>CoupleApp — little things, together</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="wordmark" href="./" aria-label="CoupleApp home"><span class="brand-mark">c<span>♥</span></span><span>closely<span class="wordmark-dot">.</span></span></a>
+      <div class="top-actions">
+        <span class="connection-pill" id="connection-status"><i></i><span>LOCAL PREVIEW</span></span>
+        <button class="icon-button" id="settings-button" aria-label="Settings" title="Settings">☷</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div>
+          <p class="eyebrow" id="date-label">YOUR LITTLE CORNER OF THE INTERNET</p>
+          <h1>Small things.<br><em>Big love.</em></h1>
+          <p class="intro-copy" id="greeting">A tiny space for the things that make someone's day.</p>
+        </div>
+        <div class="avatar-pair" aria-label="Two people">
+          <span id="avatar-a">Y</span><span id="avatar-b">J</span><b>♥</b>
+        </div>
+      </section>
+
+      <section class="pair-banner" id="pair-banner">
+        <div class="pair-icon">↗</div>
+        <div class="pair-copy"><strong>Make this your shared space</strong><span>Connect two devices to send little requests both ways.</span></div>
+        <button class="text-button" id="pair-button">Connect <span>→</span></button>
+      </section>
+
+      <section class="section-heading">
+        <div><p class="eyebrow">THE GOOD STUFF</p><h2>Your board <span id="message-count">03</span></h2></div>
+        <button class="new-button" id="new-message-button"><span>＋</span> New note</button>
+      </section>
+
+      <section class="message-list" id="message-list" aria-live="polite"></section>
+      <footer class="footer"><span>MADE FOR TWO, AND ONLY TWO.</span><span>closely <b>♥</b></span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="message-modal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-top"><span class="eyebrow">A LITTLE SOMETHING</span><button class="close-button" data-close="message-modal" aria-label="Close">×</button></div>
+      <h2 id="modal-title">Send a little note.</h2>
+      <form id="message-form">
+        <label for="message-title">TITLE</label>
+        <input id="message-title" name="title" maxlength="64" placeholder="BRING HER COFFEE" required>
+        <label for="message-body">THE DETAILS</label>
+        <textarea id="message-body" name="body" maxlength="500" rows="3" placeholder="Iced americano please. I'm so sleepy." required></textarea>
+        <div class="form-between"><label>MAKE IT FEEL LIKE YOU</label><span id="theme-name">PINK POP</span></div>
+        <div class="theme-picker" role="group" aria-label="Message colour">
+          <button type="button" class="theme-choice active" data-theme="pink" aria-label="Pink background, dark text"><span class="swatch swatch-pink"></span></button>
+          <button type="button" class="theme-choice" data-theme="blue" aria-label="Blue background, dark text"><span class="swatch swatch-blue"></span></button>
+          <button type="button" class="theme-choice" data-theme="yellow" aria-label="Yellow background, dark text"><span class="swatch swatch-yellow"></span></button>
+          <button type="button" class="theme-choice" data-theme="dark" aria-label="Black background, yellow text"><span class="swatch swatch-dark"></span></button>
+        </div>
+        <div class="live-preview" id="live-preview"><div class="preview-kicker">♥ <span id="preview-recipient">Jess</span> will appreciate this</div><strong id="preview-title">BRING HER COFFEE</strong><p id="preview-body">Iced americano please. I'm so sleepy.</p><span class="preview-from" id="preview-from">FROM YOU · JUST NOW</span></div>
+        <button class="submit-button" type="submit">Send the love <span>↗</span></button>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="pair-modal" hidden>
+    <section class="modal compact-modal" role="dialog" aria-modal="true" aria-labelledby="pair-title">
+      <div class="modal-top"><span class="eyebrow">JUST THE TWO OF YOU</span><button class="close-button" data-close="pair-modal" aria-label="Close">×</button></div>
+      <h2 id="pair-title">Make it a shared thing.</h2>
+      <p class="modal-description">Choose names, then create a private invite code on this device. The live two-phone connection will activate after Supabase is configured.</p>
+      <form id="pair-form">
+        <label for="your-name">YOUR NAME</label><input id="your-name" maxlength="24" placeholder="Your name" required>
+        <label for="their-name">THEIR NAME</label><input id="their-name" maxlength="24" placeholder="Jess" required>
+        <button class="submit-button" type="submit">Create invite code <span>↗</span></button>
+      </form>
+      <div class="invite-result" id="invite-result" hidden><span class="eyebrow">YOUR PREVIEW CODE</span><strong id="invite-code"></strong><button class="secondary-button" id="copy-code">Copy code</button><small>This preview code is stored on this device only. Connect Supabase for real pairing across phones.</small></div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="settings-modal" hidden>
+    <section class="modal compact-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="modal-top"><span class="eyebrow">YOUR SPACE</span><button class="close-button" data-close="settings-modal" aria-label="Close">×</button></div>
+      <h2 id="settings-title">A few little settings.</h2>
+      <label for="settings-your-name">YOUR NAME</label><input id="settings-your-name" maxlength="24">
+      <label for="settings-their-name">THEIR NAME</label><input id="settings-their-name" maxlength="24">
+      <button class="submit-button" id="save-settings">Save changes <span>✓</span></button>
+      <button class="danger-button" id="clear-demo">Clear local preview data</button>
+      <p class="settings-note">Push notifications and cross-device sync need a configured backend and an installed PWA. This preview stores notes only in this browser.</p>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
