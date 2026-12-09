@@ -8,13 +8,13 @@
   <style>
     * { box-sizing: border-box; }
     html, body { margin: 0; min-height: 100%; }
-    body { padding: clamp(12px, 2vw, 28px); background: #f1e8d0; }
-    #archive { width: 100%; max-width: 1440px; margin: 0 auto; }
-    .back-link { display: inline-block; margin: 0 0 14px; color: #5a3347; font: 600 14px/1.4 system-ui, sans-serif; }
+    body { margin: 0; background: #f1e8d0; }
+    #archive { width: 100%; min-height: 100vh; margin: 0 auto; }
+    .back-link { position: fixed; z-index: 200; right: 14px; bottom: 14px; padding: 8px 12px; border: 1px solid #5a3347; background: #f8f1de; color: #5a3347; font: 600 13px/1.4 system-ui, sans-serif; text-decoration: none; }
   </style>
 </head>
 <body>
-  <a class="back-link" href="./index.html">← Vengrath UI component gallery</a>
+  <a class="back-link" href="./index.html">← Component gallery</a>
   <div id="archive"></div>
   <script type="module">
     import { createFloweryGardenSpecimenArchive } from "../vengrathUI/vengrathUI.js";
