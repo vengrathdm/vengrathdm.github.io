@@ -155,3 +155,61 @@ export function createNotificationCenter({ title="Notifications", theme }={}) {
   rootEl.addNotification=message=>{text(message,"notification");const li=document.createElement("li");li.textContent=message;list.prepend(li);return li;};
   rootEl.clear=()=>list.replaceChildren();return rootEl;
 }
+
+export function createMagneticButton({ label, theme, onClick, strength=10 }={}) {
+  text(label,"label");fn(onClick,"onClick");if(!Number.isFinite(strength)||strength<0||strength>24)throw new RangeError("strength must be between 0 and 24.");
+  const button=root("button","ui-patterns-magnetic-button",theme);button.type="button";button.textContent=label;if(onClick)button.addEventListener("click",onClick);
+  button.addEventListener("pointermove",event=>{if(typeof matchMedia==="function"&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;const r=button.getBoundingClientRect();const x=(event.clientX-r.left)/r.width-.5,y=(event.clientY-r.top)/r.height-.5;button.style.transform="translate("+x*strength+"px,"+y*strength+"px)";});
+  button.addEventListener("pointerleave",()=>{button.style.transform="";});return button;
+}
+
+export function createDockNavigation({ items, theme, onSelect }={}) {
+  if(!Array.isArray(items)||!items.length)throw new TypeError("items must be a non-empty array.");fn(onSelect,"onSelect");
+  const nav=root("nav","ui-patterns-dock",theme);nav.setAttribute("aria-label","Primary navigation");
+  items.forEach((item,index)=>{text(item?.label,"item label");const b=document.createElement("button");b.type="button";b.textContent=item.icon||item.label;b.title=item.label;b.setAttribute("aria-label",item.label);b.setAttribute("aria-current",String(Boolean(item.current)));b.addEventListener("click",()=>{nav.querySelectorAll("button").forEach(x=>x.removeAttribute("aria-current"));b.setAttribute("aria-current","page");onSelect?.(item,index);});nav.append(b);});return nav;
+}
+
+export function createRadialMenu({ label="Open actions", items, theme }={}) {
+  text(label,"label");if(!Array.isArray(items)||!items.length||items.length>8)throw new TypeError("items must contain between one and eight actions.");
+  const wrap=root("div","ui-patterns-radial-menu",theme);const trigger=document.createElement("button");trigger.type="button";trigger.textContent=label;trigger.setAttribute("aria-expanded","false");const menu=document.createElement("div");menu.className="ui-patterns-radial-menu__items";menu.hidden=true;
+  items.forEach(item=>{text(item?.label,"item label");if(typeof item.action!=="function")throw new TypeError("Each radial item requires an action.");const b=document.createElement("button");b.type="button";b.textContent=item.label;b.addEventListener("click",()=>{item.action();menu.hidden=true;trigger.setAttribute("aria-expanded","false");trigger.focus();});menu.append(b);});
+  trigger.addEventListener("click",()=>{menu.hidden=!menu.hidden;trigger.setAttribute("aria-expanded",String(!menu.hidden));});wrap.append(trigger,menu);return wrap;
+}
+
+export function createToolbar({ items, theme, label="Toolbar" }={}) {
+  text(label,"label");if(!Array.isArray(items)||!items.length)throw new TypeError("items must be a non-empty array.");
+  const nav=root("nav","ui-patterns-toolbar",theme);nav.setAttribute("aria-label",label);
+  items.forEach(item=>{text(item?.label,"item label");if(typeof item.action!=="function")throw new TypeError("Each toolbar item requires an action.");const b=document.createElement("button");b.type="button";b.textContent=item.label;b.addEventListener("click",item.action);nav.append(b);});return nav;
+}
+
+export function createMegaMenu({ label="Explore", sections, theme }={}) {
+  text(label,"label");if(!Array.isArray(sections)||!sections.length)throw new TypeError("sections must be a non-empty array.");
+  const wrap=root("div","ui-patterns-mega-menu",theme);const trigger=document.createElement("button");trigger.type="button";trigger.textContent=label;trigger.setAttribute("aria-expanded","false");const panel=document.createElement("div");panel.className="ui-patterns-mega-menu__panel";panel.hidden=true;
+  sections.forEach(section=>{text(section?.title,"section title");const group=document.createElement("section");const h=document.createElement("h3");h.textContent=section.title;group.append(h);(section.items||[]).forEach(item=>{text(item?.label,"link label");const a=document.createElement("a");a.href=safeHref(item.href);a.textContent=item.label;group.append(a);});panel.append(group);});
+  trigger.addEventListener("click",()=>{panel.hidden=!panel.hidden;trigger.setAttribute("aria-expanded",String(!panel.hidden));});wrap.append(trigger,panel);return wrap;
+}
+
+export function createContextMenu({ label="More options", items, theme }={}) {
+  text(label,"label");if(!Array.isArray(items)||!items.length)throw new TypeError("items must be a non-empty array.");
+  const wrap=root("div","ui-patterns-context-menu",theme);const trigger=document.createElement("button");trigger.type="button";trigger.textContent=label;trigger.setAttribute("aria-expanded","false");const menu=document.createElement("div");menu.setAttribute("role","menu");menu.hidden=true;
+  items.forEach(item=>{text(item?.label,"item label");if(typeof item.action!=="function")throw new TypeError("Each context item requires an action.");const b=document.createElement("button");b.type="button";b.textContent=item.label;b.setAttribute("role","menuitem");b.addEventListener("click",()=>{item.action();menu.hidden=true;trigger.setAttribute("aria-expanded","false");});menu.append(b);});
+  trigger.addEventListener("contextmenu",event=>event.preventDefault());trigger.addEventListener("click",()=>{menu.hidden=!menu.hidden;trigger.setAttribute("aria-expanded",String(!menu.hidden));});wrap.addEventListener("keydown",event=>{if(event.key==="Escape"){menu.hidden=true;trigger.setAttribute("aria-expanded","false");trigger.focus();}});wrap.append(trigger,menu);return wrap;
+}
+
+export function createCompareSlider({ beforeSrc, afterSrc, beforeLabel="Before", afterLabel="After", value=50, theme }={}) {
+  text(beforeSrc,"beforeSrc");text(afterSrc,"afterSrc");if(!Number.isFinite(value)||value<0||value>100)throw new RangeError("value must be between 0 and 100.");
+  const wrap=root("div","ui-patterns-compare",theme);const before=document.createElement("img");before.src=safeHref(beforeSrc);before.alt=beforeLabel;const after=document.createElement("img");after.src=safeHref(afterSrc);after.alt=afterLabel;
+  const layer=document.createElement("div");layer.className="ui-patterns-compare__after";layer.append(after);const range=document.createElement("input");range.type="range";range.min="0";range.max="100";range.value=String(value);range.setAttribute("aria-label","Compare images");const update=()=>layer.style.clipPath="inset(0 0 0 "+range.value+"%)";range.addEventListener("input",update);wrap.append(before,layer,range);update();return wrap;
+}
+
+export function createFlipCard({ front, back, theme, label="Flip card" }={}) {
+  text(front,"front");text(back,"back");const button=root("button","ui-patterns-flip-card",theme);button.type="button";button.setAttribute("aria-pressed","false");button.setAttribute("aria-label",label);const frontEl=document.createElement("span");frontEl.className="ui-patterns-flip-card__front";frontEl.textContent=front;const backEl=document.createElement("span");backEl.className="ui-patterns-flip-card__back";backEl.textContent=back;button.append(frontEl,backEl);
+  button.addEventListener("click",()=>{const flipped=button.getAttribute("aria-pressed")!=="true";button.setAttribute("aria-pressed",String(flipped));});return button;
+}
+
+export function createInlineValidation({ label, value="", validator, theme, onValidChange }={}) {
+  text(label,"label");if(typeof validator!=="function")throw new TypeError("validator must be a function.");fn(onValidChange,"onValidChange");
+  const wrap=root("label","ui-patterns-inline-validation",theme);const caption=document.createElement("span");caption.textContent=label;const input=document.createElement("input");input.value=value;input.setAttribute("aria-label",label);const message=document.createElement("output");message.setAttribute("aria-live","polite");
+  input.addEventListener("input",()=>{const result=validator(input.value);const valid=result===true;input.setAttribute("aria-invalid",String(!valid));message.textContent=valid?"Looks good":typeof result==="string"?result:"Please check this value.";onValidChange?.(valid,input.value);});
+  wrap.append(caption,input,message);wrap.control=input;return wrap;
+}
