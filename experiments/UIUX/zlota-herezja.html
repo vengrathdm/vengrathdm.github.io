@@ -747,8 +747,8 @@ header p{
  margin-left:6px;padding:2px 5px;border:1px solid rgba(143,100,20,.55);
  background:rgba(3,10,34,.22);color:inherit;font:500 .62rem "JetBrains Mono",monospace;
 }
-main#lab-panels{max-width:1320px;margin:0 auto;padding:clamp(24px,4vw,48px) clamp(16px,3vw,36px) 88px}
-.tab-panel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:22px}
+main#lab-panels{max-width:1200px;margin:0 auto;padding:26px 24px 72px}
+.tab-panel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:20px}
 .tab-intro{
  grid-column:1/-1;position:relative;padding:10px 8px 19px;margin-bottom:2px;
  border:0;border-bottom:1px solid rgba(212,167,58,.45);
@@ -783,8 +783,9 @@ article::before{
  opacity:.8;
 }
 article::after{
- content:"✧";position:absolute;top:9px;right:13px;color:#f6df8a;
- font:1rem "Cinzel",serif;text-shadow:0 0 12px #f6df8a;pointer-events:none;
+ content:"";position:absolute;z-index:2;top:0;left:13px;right:13px;height:7px;pointer-events:none;
+ background:radial-gradient(circle at center,#fff8d8 0 1.15px,#f6df8a 1.5px,#d4a73a 2px,transparent 3px) 0 0/22px 7px repeat-x;
+ filter:drop-shadow(0 0 4px rgba(246,223,138,.9));opacity:.9;
 }
 article h2{
  padding:0 18px 11px 0;margin:0 0 5px;
@@ -904,7 +905,7 @@ footer::before{content:"✧  ✦  ❖  ✦  ✧";display:block;margin-bottom:14p
  .lab-tabs{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}
  .lab-tabs::before,.lab-tabs::after{display:none}
  .lab-tabs .archive-tab-label{white-space:nowrap;font-size:.66rem;padding:9px 11px}
- main#lab-panels{padding-left:14px;padding-right:14px}
+ main#lab-panels{padding:22px 14px 64px}
  .tab-panel{grid-template-columns:minmax(0,1fr);gap:17px}
  article{padding:20px 16px}
 }
