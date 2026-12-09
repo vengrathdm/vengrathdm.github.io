@@ -1,0 +1,110 @@
+# UI Pattern Gallery
+
+A modular, no-build UI specimen gallery. The production copy lives in this folder; the earlier source archive in `experiments/UIUX/` is intentionally left unchanged.
+
+Open `index.html` through an HTTP(S) server (GitHub Pages works). Native JavaScript modules are used, so direct `file://` opening is not a supported runtime.
+
+## Layout
+
+```text
+ui-patterns/
+├── index.html
+├── README.md
+├── css/
+│   └── gallery.css
+├── js/
+│   ├── gallery.js
+│   ├── theme-registry.js
+│   ├── theme-loader.js
+│   ├── theme-page.js
+│   ├── specimen-engine.js
+│   ├── specimen-bridge.js
+│   ├── engines/
+│   │   ├── base.js
+│   │   ├── cursed.js
+│   │   ├── cyberpunk.js
+│   │   ├── dwarven.js
+│   │   └── zlota.js
+│   └── theme-enhancements/
+│       └── [theme-specific modules]
+└── themes/
+    └── [one standalone HTML page per theme]
+```
+
+## Responsibilities
+
+`index.html` is a small document shell. It loads `css/gallery.css` and the `js/gallery.js` entry module.
+
+`gallery.js` builds the theme picker from `theme-registry.js`, creates and switches theme iframes, remembers the selected theme in the URL hash and local storage, and relays the selected specimen tab and search query between pages.
+
+`theme-registry.js` is the single source of truth for theme IDs, display names, child-page paths, and fallback navbar colors. Each `file` path is relative to this folder.
+
+`theme-loader.js` loads each theme's CSS in an isolated hidden iframe, inserts the exact Button specimen probe, reads its computed styles and interaction-state rules, and mirrors them onto the corresponding picker button. It applies the 1.5× picker scale after the specimen skin has been copied; keep this ordering intact.
+
+`specimen-engine.js` selects a source-compatible engine variant. The variants in `js/engines/` are separate because the original themes contain meaningful differences in specimen content or interaction implementations. They share the same mounting contract: each exports `mountSpecimens()`.
+
+`specimen-bridge.js` owns the shared parent/iframe protocol. `theme-page.js` mounts the selected specimen engine, loads an optional theme enhancement module, then connects the bridge.
+
+`js/theme-enhancements/` contains optional theme-specific behavior extracted from the extra inline scripts in selected source themes. These run after the specimen engine has rendered its DOM and before the parent bridge is connected.
+
+Theme HTML files contain their theme-specific document metadata and visual CSS. Their root element declares the engine variant and, where needed, the theme enhancement key. Theme-specific appearance remains in CSS rather than being moved into JavaScript.
+
+## Theme page contract
+
+A theme page is a complete HTML document and can be opened directly on the site. It must keep the shared archive DOM hooks expected by the engine: `#lab-tabs` for category controls and `#lab-panels` for specimen cards. It must load the shared page bootstrap:
+
+```html
+<html lang="en" data-engine-variant="base">
+...
+<script type="module" src="../js/theme-page.js"></script>
+</html>
+```
+
+The supported engine variants are `base`, `cursed`, `cyberpunk`, `dwarven`, and `zlota`. Select the variant matching the source behavior; do not choose one merely for its theme palette. If a theme has a supplemental enhancement module, add `data-theme-enhancement="theme-slug"` to the root element. The matching loader is explicitly registered in `theme-page.js`.
+
+The existing Button specimen markup remains part of the specimen catalogue:
+
+```html
+<div class="everyday-button-demo">
+  <button type="button" class="everyday-button">Save changes</button>
+  <small class="everyday-button-status" role="status" aria-live="polite">Ready</small>
+</div>
+```
+
+The `.everyday-button-demo .everyday-button` selector is a contract used by the theme-skin loader. Keep the wrapper, button class, and live status element stable. Theme CSS should define the actual default, hover, active, focus, and disabled states as appropriate. The gallery samples the actual specimen; do not create a separate approximation in the parent navbar.
+
+## Parent/child synchronization
+
+The child sends `archive:ready` with its selected tab and search query. The parent sends `archive:set` when it needs to synchronize a newly loaded child. The child sends `archive:state` after user changes. The shared bridge prevents parent-applied state from being echoed back as a user change.
+
+Keep the message names and payload fields stable on both sides. Messages are restricted to the same origin. If this protocol changes, update the parent controller and child bridge together.
+
+## Adding a theme
+
+Add the theme's standalone HTML under `themes/`. Ensure it uses the correct engine variant, keeps the required DOM hooks, Button specimen contract, and bridge bootstrap, and has any theme-specific styles or enhancement module in place.
+
+Then add one entry to the `THEMES` array in `js/theme-registry.js`:
+
+```js
+{
+  id: "my-theme",
+  name: "My Theme",
+  file: "themes/my-theme.html",
+  bar: "#111111",
+  text: "#eeeeee",
+  accent: "#d4af37",
+  onAccent: "#111111"
+}
+```
+
+Use a unique hash-safe ID and an exact relative path. The parent creates the picker button automatically and samples its visual skin from the child Button specimen. Do not manually add navbar button markup.
+
+## Adding specimen behavior
+
+Shared specimen markup, content, and initialization are in the selected engine module. When adding a shared specimen, update the engine variants deliberately and keep their catalogues aligned. For behavior needed by only one theme, prefer a small enhancement module under `js/theme-enhancements/` and register it in `theme-page.js`.
+
+Preserve the interaction contract of established specimens, especially the Gooey segmented control and hold-to-confirm/delete progress indicator. Theme CSS may restyle them but should not remove their behavior or visible feedback.
+
+## Verification
+
+Use an HTTP(S) server, then check the gallery picker, all theme switches, hash/local-storage restoration, synchronized tabs and search, Button skin transfer, and representative specimen interactions. Source-level syntax checks do not replace browser testing.
