@@ -25,7 +25,7 @@ function show(id) {
   }
   for (const [key, frame] of Object.entries(frames)) frame.classList.toggle("active", key === current);
   for (const [key, button] of Object.entries(buttons)) button.setAttribute("aria-pressed", String(key === current));
-  document.title = theme.name + " — UI Pattern Gallery";
+  document.title = theme.name + " — Wzorce elementów UI";
   sync(current);
   try {
     history.replaceState(null, "", "#" + current);
