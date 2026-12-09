@@ -179,7 +179,7 @@ async function applyButtonSpecimenSkin(theme) {
     let main=parsed.querySelector("main#lab-panels");
     if(!main){main=parsed.createElement("main");main.id="lab-panels";parsed.body.append(main);}
     const article=parsed.createElement("article");
-    article.innerHTML='<section class="spec-name"><h2>Button</h2></section><section class="spec-display"><div class="s"><div class="everyday-button-demo"><button type="button" class="everyday-button">Save changes</button><small class="everyday-button-status">Ready</small></div></div></section>';
+    article.innerHTML='<section class="spec-name"><h2>Button</h2></section><section class="spec-display"><div class="s"><div class="everyday-button-demo"><button type="button" class="everyday-button">Save changes</button><small class="everyday-button-status" role="status" aria-live="polite">Ready</small></div></div></section>';
     main.append(article);
 
     frame=document.createElement("iframe");
@@ -190,7 +190,7 @@ async function applyButtonSpecimenSkin(theme) {
     const doc=frame.contentDocument;
     const specimen=doc.querySelector('article .spec-name h2');
     const sample=specimen?.textContent.trim()==="Button"
-      ? specimen.closest("article")?.querySelector(".everyday-button-demo button")
+      ? specimen.closest("article")?.querySelector(".everyday-button-demo .everyday-button")
       : null;
     if(!sample) throw new Error("Exact Button specimen probe was not found");
     try{await doc.fonts.ready}catch(e){}
