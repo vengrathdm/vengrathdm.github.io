@@ -39,3 +39,10 @@ jobs:
       - name: Compare all reference specimens
         working-directory: lib/vengrathUI
         run: npm run test:reference
+      - name: Upload visual difference images
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: flowery-garden-parity-diffs
+          path: lib/vengrathUI/artifacts/
+          if-no-files-found: ignore
