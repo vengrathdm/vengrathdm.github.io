@@ -124,5 +124,168 @@ export function createButton(options = {}) {
   return element;
 }
 
+
+/**
+ * Create an accessible, keyboard-operable segmented control.
+ * @param {{options:string[], value?:string, theme?:string, ariaLabel?:string, onChange?:(value:string)=>void}} options
+ * @returns {HTMLDivElement}
+ */
+export function createSegmentedControl(options = {}) {
+  if (typeof document === "undefined") throw new Error("createSegmentedControl() requires a browser DOM.");
+  if (!Array.isArray(options.options) || options.options.length < 2 ||
+      options.options.some(value => typeof value !== "string" || !value.trim())) {
+    throw new TypeError("options.options must contain at least two non-empty strings.");
+  }
+  if (options.onChange !== undefined && typeof options.onChange !== "function") {
+    throw new TypeError("onChange must be a function.");
+  }
+  const theme = resolveTheme(options.theme);
+  const root = document.createElement("div");
+  root.className = "ui-patterns-segmented";
+  root.dataset.uiTheme = theme;
+  root.setAttribute("role", "group");
+  root.setAttribute("aria-label", options.ariaLabel || "Choose an option");
+  const buttons = options.options.map((label, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "ui-patterns-segmented__option";
+    button.textContent = label;
+    button.dataset.value = label;
+    button.setAttribute("aria-pressed", "false");
+    button.tabIndex = -1;
+    button.addEventListener("click", () => select(index, true));
+    root.append(button);
+    return button;
+  });
+  let selected = Math.max(0, options.options.indexOf(options.value));
+  function select(index, notify) {
+    selected = index;
+    buttons.forEach((button, i) => {
+      const active = i === selected;
+      button.setAttribute("aria-pressed", String(active));
+      button.tabIndex = active ? 0 : -1;
+    });
+    if (notify) options.onChange?.(options.options[selected]);
+  }
+  root.addEventListener("keydown", event => {
+    let next = selected;
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (selected + 1) % buttons.length;
+    else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (selected - 1 + buttons.length) % buttons.length;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = buttons.length - 1;
+    else return;
+    event.preventDefault();
+    select(next, true);
+    buttons[next].focus();
+  });
+  select(selected, false);
+  return root;
+}
+
+/**
+ * Create a hold-to-confirm action button.
+ * @param {{label?:string, confirmedLabel?:string, duration?:number, theme?:string, variant?:string, onConfirm?:()=>void}} options
+ * @returns {HTMLButtonElement}
+ */
+export function createHoldToConfirm(options = {}) {
+  if (typeof document === "undefined") throw new Error("createHoldToConfirm() requires a browser DOM.");
+  const duration = options.duration ?? 1200;
+  if (!Number.isFinite(duration) || duration < 250) throw new RangeError("duration must be at least 250 milliseconds.");
+  if (options.onConfirm !== undefined && typeof options.onConfirm !== "function") throw new TypeError("onConfirm must be a function.");
+  const button = createButton({
+    label: options.label || "Hold to confirm",
+    variant: options.variant || "danger",
+    theme: options.theme,
+    className: "ui-patterns-hold",
+    attributes: { "aria-describedby": "ui-patterns-hold-help" }
+  });
+  const help = document.createElement("span");
+  help.className = "ui-patterns-visually-hidden";
+  help.id = "ui-patterns-hold-help";
+  help.textContent = "Press and hold until the action is confirmed.";
+  const wrapper = document.createElement("span");
+  wrapper.className = "ui-patterns-hold-wrapper";
+  wrapper.append(button, help);
+  let frame = 0;
+  let started = 0;
+  let complete = false;
+  const cancel = () => {
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
+    started = 0;
+    if (!complete) button.style.setProperty("--ui-hold-progress", "0%");
+  };
+  const finish = () => {
+    frame = 0;
+    complete = true;
+    button.disabled = true;
+    button.textContent = options.confirmedLabel || "Confirmed";
+    button.style.setProperty("--ui-hold-progress", "100%");
+    options.onConfirm?.();
+  };
+  const tick = now => {
+    const progress = Math.min(1, (now - started) / duration);
+    button.style.setProperty("--ui-hold-progress", (progress * 100) + "%");
+    if (progress >= 1) finish();
+    else frame = requestAnimationFrame(tick);
+  };
+  const start = () => {
+    if (frame || complete || button.disabled) return;
+    started = performance.now();
+    frame = requestAnimationFrame(tick);
+  };
+  button.addEventListener("pointerdown", event => { if (event.button === 0) { button.setPointerCapture?.(event.pointerId); start(); } });
+  button.addEventListener("pointerup", cancel);
+  button.addEventListener("pointercancel", cancel);
+  button.addEventListener("lostpointercapture", cancel);
+  button.addEventListener("pointerleave", cancel);
+  button.addEventListener("keydown", event => {
+    if (event.code === "Space" || event.code === "Enter") { event.preventDefault(); start(); }
+  });
+  button.addEventListener("keyup", event => { if (event.code === "Space" || event.code === "Enter") cancel(); });
+  button.addEventListener("blur", cancel);
+  return wrapper;
+}
+
+/**
+ * Create an accessible volume dial and play/pause control.
+ * @param {{volume?:number, playing?:boolean, theme?:string, onVolumeChange?:(value:number)=>void, onPlayChange?:(playing:boolean)=>void}} options
+ * @returns {HTMLDivElement}
+ */
+export function createAudioControl(options = {}) {
+  if (typeof document === "undefined") throw new Error("createAudioControl() requires a browser DOM.");
+  let volume = Math.max(0, Math.min(100, Number(options.volume ?? 70)));
+  if (!Number.isFinite(volume)) throw new TypeError("volume must be a number from 0 to 100.");
+  let playing = Boolean(options.playing);
+  const root = document.createElement("div");
+  root.className = "ui-patterns-audio";
+  root.dataset.uiTheme = resolveTheme(options.theme);
+  const dial = document.createElement("div");
+  dial.className = "ui-patterns-audio__dial";
+  const slider = document.createElement("input");
+  slider.type = "range";
+  slider.min = "0"; slider.max = "100"; slider.step = "1";
+  slider.value = String(volume);
+  slider.setAttribute("aria-label", "Volume");
+  slider.className = "ui-patterns-audio__range";
+  const toggle = createButton({ label: playing ? "Pause" : "Play", variant: "secondary", theme: options.theme, className: "ui-patterns-audio__toggle", ariaLabel: playing ? "Pause audio" : "Play audio" });
+  toggle.setAttribute("aria-pressed", String(playing));
+  const readout = document.createElement("output");
+  readout.className = "ui-patterns-audio__readout";
+  const update = () => { slider.value = String(volume); readout.value = "Volume · " + volume + "%"; readout.textContent = readout.value; };
+  slider.addEventListener("input", () => { volume = Number(slider.value); update(); options.onVolumeChange?.(volume); });
+  toggle.addEventListener("click", () => {
+    playing = !playing;
+    toggle.textContent = playing ? "Pause" : "Play";
+    toggle.setAttribute("aria-label", playing ? "Pause audio" : "Play audio");
+    toggle.setAttribute("aria-pressed", String(playing));
+    options.onPlayChange?.(playing);
+  });
+  dial.append(slider);
+  root.append(dial, toggle, readout);
+  update();
+  return root;
+}
+
 export { THEMES };
 export const UI_PATTERNS_VERSION = "1.0.0";
