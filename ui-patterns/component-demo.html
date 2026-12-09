@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UI Patterns — Component API demo</title>
+  <link rel="stylesheet" href="./css/components.css">
+  <style>
+    body { margin: 0; padding: 2rem; color: #242424; background: #f5f3ee; font: 16px/1.5 system-ui, sans-serif; }
+    main { max-width: 900px; margin: 0 auto; }
+    .demo-grid { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin: 1.5rem 0 2.5rem; }
+    .demo-section { padding: 1rem 0; border-bottom: 1px solid #d8d4ca; }
+    code { padding: .15em .35em; background: #e9e5dc; border-radius: 3px; }
+    #status { min-height: 1.5em; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>UI Patterns component API</h1>
+    <p>These buttons are created independently of the specimen gallery and its iframe runtime.</p>
+    <section class="demo-section">
+      <h2>Variants</h2>
+      <div class="demo-grid" id="variants"></div>
+    </section>
+    <section class="demo-section">
+      <h2>Theme samples</h2>
+      <div class="demo-grid" id="themes"></div>
+    </section>
+    <section class="demo-section">
+      <h2>Sizes and states</h2>
+      <div class="demo-grid" id="sizes"></div>
+    </section>
+    <p id="status" role="status" aria-live="polite">Ready.</p>
+  </main>
+  <script type="module">
+    import { createButton } from "./index.js";
+
+    const variants = ["primary", "secondary", "outline", "ghost", "danger"];
+    const themes = ["arcane-dark-academia", "cyberpunk", "flowery-garden", "rich-art-deco", "vice-city-after-dark", "icespire-peak"];
+    const status = document.querySelector("#status");
+
+    for (const variant of variants) {
+      document.querySelector("#variants").append(createButton({
+        label: variant[0].toUpperCase() + variant.slice(1),
+        variant,
+        theme: "cyberpunk",
+        onClick: () => { status.textContent = variant + " button activated."; }
+      }));
+    }
+
+    for (const theme of themes) {
+      document.querySelector("#themes").append(createButton({
+        label: theme,
+        theme,
+        onClick: () => { status.textContent = theme + " theme button activated."; }
+      }));
+    }
+
+    document.querySelector("#sizes").append(
+      createButton({ label: "Small", size: "small", theme: "dwarven-runes" }),
+      createButton({ label: "Medium", size: "medium", theme: "dwarven-runes" }),
+      createButton({ label: "Large", size: "large", theme: "dwarven-runes" }),
+      createButton({ label: "Disabled", disabled: true, theme: "dwarven-runes" })
+    );
+  </script>
+</body>
+</html>
