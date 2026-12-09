@@ -5,7 +5,7 @@ const page = document.documentElement;
 const variant = page.dataset.engineVariant || "base";
 const enhancement = page.dataset.themeEnhancement;
 
-mountSpecimenEngine(variant);
+await mountSpecimenEngine(variant);
 
 const enhancements = {
   "belle-epoque-romana": () => import("./theme-enhancements/belle-epoque-romana.js"),

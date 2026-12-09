@@ -1,14 +1,15 @@
-import { mountSpecimens as mountBase } from "./engines/base.js";
-import { mountSpecimens as mountCursed } from "./engines/cursed.js";
-import { mountSpecimens as mountCyberpunk } from "./engines/cyberpunk.js";
-import { mountSpecimens as mountDwarven } from "./engines/dwarven.js";
-import { mountSpecimens as mountZlota } from "./engines/zlota.js";
+const engines = Object.freeze({
+  base: () => import("./engines/base.js"),
+  cursed: () => import("./engines/cursed.js"),
+  cyberpunk: () => import("./engines/cyberpunk.js"),
+  dwarven: () => import("./engines/dwarven.js"),
+  zlota: () => import("./engines/zlota.js")
+});
 
-const engines = Object.freeze({ base: mountBase, cursed: mountCursed, cyberpunk: mountCyberpunk, dwarven: mountDwarven, zlota: mountZlota });
-
-/** Mount the complete specimen catalogue and its interactions for one source-compatible variant. */
-export function mountSpecimenEngine(variant = "base") {
-  const mount = engines[variant];
-  if (!mount) throw new Error(`Unknown specimen engine variant: ${variant}`);
-  mount();
+/** Load only the source-compatible specimen engine needed by this theme. */
+export async function mountSpecimenEngine(variant = "base") {
+  const load = engines[variant];
+  if (!load) throw new Error(`Unknown specimen engine variant: ${variant}`);
+  const module = await load();
+  module.mountSpecimens();
 }
