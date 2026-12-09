@@ -39,7 +39,7 @@ This snippet illustrates token names only. Add the ID to every existing token gr
 
 ## Gallery integration (separate repository layer)
 
-If a theme should also appear in the Vengrath specimen gallery, implement its gallery page in the gallery's own theme directory and register it in the gallery's registry. Keep gallery HTML, iframe bridges, page bootstraps, and specimen engines outside `lib/vengrathUI/`. The gallery may load this package's stylesheet, but the package must not depend on the gallery.
+If a theme should also appear in the Vengrath specimen gallery, follow the exact HTML migration procedure in [the gallery theme migration guide](../../../ui-patterns/THEME-MIGRATION.md), then register the gallery page in the gallery's own registry. Keep gallery HTML, iframe bridges, page bootstraps, and specimen engines outside `lib/vengrathUI/`. The gallery may load this package's stylesheet, but the package must not depend on the gallery.
 
 ## Non-negotiable review checks
 
