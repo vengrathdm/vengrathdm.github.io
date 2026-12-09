@@ -97,6 +97,7 @@
       if (!(node instanceof Node)) throw new TypeError("A specimen factory did not return a DOM node.");
       themedNodes.add(node);
       node.dataset.uiTheme = activeTheme;
+      node.querySelectorAll?.("[data-ui-theme]").forEach(child => themedNodes.add(child));
       return node;
     }
 
