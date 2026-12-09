@@ -1,0 +1,41 @@
+name: Vengrath UI reference parity
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "lib/vengrathUI/**"
+      - "lib/vengrathUI-gallery/**"
+      - ".github/workflows/vengrath-ui-reference-parity.yml"
+  pull_request:
+    paths:
+      - "lib/vengrathUI/**"
+      - "lib/vengrathUI-gallery/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reference-parity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser test dependencies
+        working-directory: lib/vengrathUI
+        run: npm install --no-save playwright@1.56.1 pixelmatch@6.0.0 pngjs@7.0.0
+      - name: Install Chromium
+        working-directory: lib/vengrathUI
+        run: npx playwright install --with-deps chromium
+      - name: Run package validation
+        working-directory: lib/vengrathUI
+        run: npm run validate
+      - name: Compare all reference specimens
+        working-directory: lib/vengrathUI
+        run: npm run test:reference
