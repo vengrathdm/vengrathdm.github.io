@@ -10,6 +10,8 @@ const advancedSource = await read("js/advanced-components.js");
 const entry = await read("index.js");
 const componentCss = await read("css/components.css");
 const packageJson = JSON.parse(await read("package.json"));
+const apiReference = await read("API.md");
+const demo = await read("component-demo.html");
 
 const themes = [...registry.matchAll(/id:\s*"([^"]+)"[\s\S]*?file:\s*"([^"]+)"/g)]
   .map(([, id, file]) => ({ id, file }));
@@ -37,6 +39,8 @@ const unique = [...new Set(declared)];
 if (unique.length !== 59) throw new Error(`Expected 59 public component factories, found ${unique.length}.`);
 for (const name of unique) {
   if (!entry.includes(name)) throw new Error(`Factory ${name} is not referenced by the public entry point.`);
+  if (!apiReference.includes("`" + name + "`")) throw new Error(`Factory ${name} is missing from API.md.`);
+  if (!demo.includes(name + "(")) throw new Error(`Factory ${name} is missing from component-demo.html.`);
 }
 for (const file of ["index.js", "js/components.js", "js/advanced-components.js", "js/theme-registry.js", "css/components.css"]) {
   if (!packageJson.files.includes(file)) throw new Error(`Package files is missing ${file}.`);
