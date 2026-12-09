@@ -1,17 +1,20 @@
 {
-  "name": "@vengrath/ui-patterns",
+  "name": "vengrath-ui",
   "version": "1.0.0",
-  "description": "Framework-independent, themeable UI components and interactive specimens.",
+  "description": "Vengrath Interface Kit — framework-independent, themeable JavaScript UI components.",
   "type": "module",
   "sideEffects": [
     "**/*.css"
   ],
   "exports": {
-    ".": "./index.js",
+    ".": "./vengrathUI.js",
     "./styles.css": "./css/components.css",
-    "./themes": "./js/theme-registry.js"
+    "./themes": "./js/theme-registry.js",
+    "./global": "./vengrathUI.global.js"
   },
   "files": [
+    "vengrathUI.js",
+    "vengrathUI.global.js",
     "index.js",
     "README.md",
     "API.md",
@@ -26,5 +29,7 @@
   "engines": {
     "node": ">=18"
   },
-  "license": "UNLICENSED"
+  "license": "UNLICENSED",
+  "main": "./vengrathUI.js",
+  "module": "./vengrathUI.js"
 }
