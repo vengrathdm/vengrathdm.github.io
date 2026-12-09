@@ -19,6 +19,11 @@ ui-patterns/
 │   ├── theme-page.js
 │   ├── specimen-engine.js
 │   ├── specimen-bridge.js
+│   ├── specimens/
+│   │   ├── button.js
+│   │   ├── audio-control.js
+│   │   ├── gooey-tabs.js
+│   │   └── hold-to-confirm/
 │   ├── engines/
 │   │   ├── base.js
 │   │   ├── cursed.js
@@ -41,7 +46,9 @@ ui-patterns/
 
 `theme-loader.js` loads each theme's CSS in an isolated hidden iframe, inserts the exact Button specimen probe, reads its computed styles and interaction-state rules, and mirrors them onto the corresponding picker button. It applies the 1.5× picker scale after the specimen skin has been copied; keep this ordering intact.
 
-`specimen-engine.js` selects a source-compatible engine variant. The variants in `js/engines/` are separate because the original themes contain meaningful differences in specimen content or interaction implementations. They share the same mounting contract: each exports `mountSpecimens()`.
+`specimen-engine.js` dynamically imports only the source-compatible engine variant required by the selected theme. The variants in `js/engines/` remain separate because the source themes contain meaningful differences in specimen content or interaction implementations. They share the same mounting contract: each exports `mountSpecimens()`.
+
+The `js/specimens/` directory contains reusable registrations for shared interactive specimens. Each module exports a `register…(add)` function and receives the engine's card-registration function. The Button and audio-control registrations are shared by every engine. Gooey tabs use a shared registration, with a separate Cyberpunk variant where the source implementation differs. Hold-to-confirm is split into base, Cyberpunk, Dwarven, and Złota variants so the existing progress indicators and completion behavior remain intact.
 
 `specimen-bridge.js` owns the shared parent/iframe protocol. `theme-page.js` mounts the selected specimen engine, loads an optional theme enhancement module, then connects the bridge.
 

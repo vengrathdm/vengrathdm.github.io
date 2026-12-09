@@ -1,0 +1,4 @@
+/* Variant-specific hold-to-confirm behavior retained from the dwarven engine. */
+export function registerDwarven(add){
+  add('Hold-to-confirm button','Press and hold for 1.2 seconds (or hold Space).','Replaces “Are you sure?” dialogs for risky but frequent actions.','<button style="min-width:200px">Hold to delete</button>',s=>{const b=$(s,'button');b.classList.add('hold-btn');let n,t0;const stop=()=>{cancelAnimationFrame(n);n=0;b.style.setProperty('--p','0%')};const go=()=>{if(n)return;t0=performance.now();const f=t=>{const p=clamp((t-t0)/1200,0,1);b.style.setProperty('--p',p*100+'%');if(p<1)n=requestAnimationFrame(f);else b.textContent='Deleted'};n=requestAnimationFrame(f)};on(b,'pointerdown',go);on(b,'keydown',e=>e.key==' '&&go());['pointerup','pointerleave','keyup','blur'].forEach(t=>on(b,t,stop))})
+}

@@ -1,0 +1,4 @@
+/* Reusable specimen registration extracted from the original base engine. */
+export function registerBase(add){
+  add('Hold-to-confirm button','Press and hold for 1.2 seconds (or hold Space).','Replaces “Are you sure?” dialogs for risky but frequent actions.','<button style="min-width:200px">Hold to delete</button>',s=>{const b=$(s,'button');let n,t0;const stop=()=>{cancelAnimationFrame(n);n=0;b.style.background=''};const go=()=>{if(n)return;t0=performance.now();const f=t=>{const p=clamp((t-t0)/1200,0,1);b.style.background=`linear-gradient(90deg,var(--b) ${p*100}%,transparent 0)`;if(p<1)n=requestAnimationFrame(f);else b.textContent='Deleted'};n=requestAnimationFrame(f)};on(b,'pointerdown',go);on(b,'keydown',e=>e.key==' '&&go());['pointerup','pointerleave','keyup','blur'].forEach(t=>on(b,t,stop))})
+}
