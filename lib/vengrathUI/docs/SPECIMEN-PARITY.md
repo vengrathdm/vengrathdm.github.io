@@ -1,6 +1,6 @@
 # Flowery Garden specimen parity
 
-This matrix is derived from the `add(...)` registrations in the uploaded `flowery-garden.html` reference. The source registers **63 distinct specimens**. Every registered specimen now has a named factory in the Vengrath UI public API.
+This matrix is derived from the `add(...)` registrations in the uploaded `flowery-garden.html` reference. The source registers **63 distinct specimens**. The table below maps each reference concept to a reusable general-purpose factory; it is a semantic API map, not evidence of one-to-one DOM, visual, or behavioral parity. For source-level parity, use the dedicated `createFloweryGardenSpecimen()` or `createFloweryGardenSpecimenArchive()` renderer described below.
 
 | Reference specimen | Library factory |
 |---|---|
