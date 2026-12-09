@@ -177,6 +177,7 @@
       createMegaMenu({ theme, sections: [{ title: "Explore", items: [{ label: "Overview", href: "#" }, { label: "Components", href: "#" }] }, { title: "Resources", items: [{ label: "Documentation", href: "./README.md" }] }] }),
       createContextMenu({ theme, items: [{ label: "Inspect", action: () => { status.textContent = "Inspect selected."; } }, { label: "Duplicate", action: () => { status.textContent = "Duplicate selected."; } }] }),
       createFlipCard({ front: "Front face", back: "Back face", theme }),
+      createCompareSlider({ beforeSrc: "./assets/compare-before.svg", afterSrc: "./assets/compare-after.svg", theme }),
       createInlineValidation({ label: "Username", theme, validator: value => value.length >= 3 || "Use at least three characters." }),
       createCitation({ quote: "A reusable component should have one shared implementation.", source: "UI Patterns guide", href: "./README.md", theme }),
       createNotificationCenter({ title: "Recent notifications", theme })
