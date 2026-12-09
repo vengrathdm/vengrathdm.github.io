@@ -1,13 +1,15 @@
-name: UI Patterns validation
+name: Vengrath UI and gallery validation
 
 on:
   pull_request:
     paths:
+      - "lib/vengrathUI/**"
       - "ui-patterns/**"
       - ".github/workflows/ui-patterns-validation.yml"
   push:
     branches: [main]
     paths:
+      - "lib/vengrathUI/**"
       - "ui-patterns/**"
       - ".github/workflows/ui-patterns-validation.yml"
 
@@ -21,6 +23,8 @@ jobs:
           node-version: 22
       - name: Check JavaScript syntax
         run: |
-          find ui-patterns -name '*.js' -print0 | xargs -0 -n1 node --check
-      - name: Validate theme registry, theme page contracts, and component exports
-        run: node ui-patterns/scripts/validate.mjs
+          find lib/vengrathUI ui-patterns -name '*.js' -print0 | xargs -0 -n1 node --check
+      - name: Validate Vengrath UI package
+        run: npm --prefix lib/vengrathUI run validate
+      - name: Validate gallery theme pages
+        run: node ui-patterns/scripts/validate-gallery.mjs
