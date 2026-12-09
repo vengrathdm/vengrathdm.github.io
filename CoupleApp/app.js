@@ -114,7 +114,7 @@ $("pair-form").addEventListener("submit",async e=>{
   try{await ensureAuth();await createInvite(name);toast("Invite code created. Share it with your person.")}catch(err){toast(err.message||"Could not create invite")}
 });
 $("join-form").addEventListener("submit",async e=>{
-  e.preventDefault();const name=$("your-name").value.trim()||prompt("What should your person call you?")||"";const code=$("join-code").value.trim();if(!name||!code)return;
+  e.preventDefault();const name=$("join-name").value.trim();const code=$("join-code").value.trim();if(!name||!code)return;
   if(!supabase){toast("Configure Supabase to join a real shared space.");return}
   try{await ensureAuth();await joinInvite(name,code)}catch(err){toast(err.message||"Could not join this pair")}
 });
