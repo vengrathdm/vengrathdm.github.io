@@ -140,7 +140,7 @@ document.body.append(save, tabs, faq, progress, notice);
 
 All components use textContent for user-provided labels and messages rather than treating those values as HTML. For content slots that accept a Node, the supplied Node is inserted as-is; callers remain responsible for sanitizing any untrusted HTML before creating that Node.
 
-The component library is browser-DOM oriented and is not an SSR renderer. The 63 named patterns in the Flowery Garden reference archive are represented by dedicated factories or their direct library equivalents; the gallery includes the added archive-specific patterns so their interaction and theme treatments can be reviewed together. See [the specimen parity matrix](./SPECIMEN-PARITY.md). Pixel-level parity still requires browser visual-regression review at the target viewport sizes.
+The component library is browser-DOM oriented and is not an SSR renderer. The table in the [specimen parity matrix](./SPECIMEN-PARITY.md) maps archive concepts to reusable factories; it is not a claim that those general-purpose factories are pixel-identical. Use the source-faithful API below for the original specimen markup, styling, and interactions. Pixel-level parity still requires browser visual-regression review at the target viewport sizes.
 
 
 ## Source-faithful Flowery Garden specimens
