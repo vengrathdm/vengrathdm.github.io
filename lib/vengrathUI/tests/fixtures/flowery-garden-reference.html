@@ -984,17 +984,6 @@ const syncArchivePanels=()=>{
 tabInputs.forEach(input=>input.addEventListener('change',syncArchivePanels));
 syncArchivePanels();
 </script>
-<script>
-/* Decorative layer from Ogród Lutecji: medallion, pollen and bloom. Specimen code is untouched. */
-(() => {
-      const $ = (s, r = document) => r.querySelector(s);
-      const COLORS = ["#4f7d78", "#d9988a", "#c79a3f", "#8a9a6b", "#5a3347"];
-      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      function petals(n, rx, ry, fill, off, d0) {
-        let o = "";
-        for (let i = 0; i < n; i++) o += `<ellipse class="pt" cx="0" cy="${-ry}" rx="${rx}" ry="${ry}" fill="${fill}" fill-opacity=".92" stroke="#2c3b2e" stroke-width="1.5" style="--r:${(off + i * 360 / n).toFixed(1)}deg;--d:${d0 + i}"/>`;
-        return o;
-      }
-      function medallion() {
-        const tend = ["M20 560C120 540 170 440 240 380", "M580 560C480 530 430 450 370 390", "M30 40C110 70 180 150 230 230", "M575 55C500 90 430 150 380 230", "M300 600C290 540 310 480 300 420"]
-          .map(d => `<path class="tend" pathLength="1" d="${d}"/>`).join("");
+<script src="./flowery-garden-decoration.js"></script>
+<script src="./flowery-garden-bridge.js"></script>
+</body></html>
