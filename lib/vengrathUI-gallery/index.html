@@ -80,7 +80,9 @@
       createFileNavigation, createCitation, createNotificationCenter,
       createMagneticButton, createDockNavigation, createRadialMenu, createToolbar,
       createMegaMenu, createContextMenu, createCompareSlider, createFlipCard,
-      createInlineValidation
+      createInlineValidation, createColumnFadeTransition, createProximityType,
+      createMorphingSearch, createButtonForm, createSidebarNavigation,
+      createSpatialCarousel, createCalendar
     } from "../vengrathUI/vengrathUI.js";
 
     const gallery = document.querySelector("#gallery");
@@ -237,6 +239,19 @@
       afterSrc: "../vengrathUI/examples/assets/compare-after.svg",
       theme: activeTheme
     }));
+    specimen(contentSection, "ColumnFade transition", createColumnFadeTransition({ theme: activeTheme, sections: [
+      { label: "Overview", title: "The garden", description: "A considered introduction to the collection." },
+      { label: "Projects", title: "Selected work", description: "A changing view revealed through staggered columns." },
+      { label: "Contact", title: "Begin a conversation", description: "A clear destination after the transition." }
+    ] }));
+    specimen(contentSection, "Proximity typography", createProximityType({ text: "LUTECJA", theme: activeTheme }));
+    specimen(contentSection, "Spatial category carousel", createSpatialCarousel({ theme: activeTheme, items: [
+      { title: "Botanical", description: "Natural forms and color", symbol: "✿" },
+      { title: "Editorial", description: "Type and composition", symbol: "A" },
+      { title: "Motion", description: "Movement and response", symbol: "↗" },
+      { title: "Objects", description: "Tactile interfaces", symbol: "◇" },
+      { title: "Archive", description: "Patterns and references", symbol: "✦" }
+    ] }));
 
     const inputSection = section("Forms and data entry");
     specimen(inputSection, "Toggle switch", createToggleSwitch({ label: "Enable notifications", checked: true, theme: activeTheme, onChange: value => statusText("Notifications: " + value) }));
@@ -246,6 +261,9 @@
     specimen(inputSection, "Select", createSelect({ label: "Choose a view", options: ["List", "Grid", "Calendar"], theme: activeTheme }));
     specimen(inputSection, "Filter chips", createFilterChips({ options: ["Design", "Code", "Research"], theme: activeTheme, onChange: values => statusText("Filters: " + values.join(", ")) }));
     specimen(inputSection, "Search input", createSearchInput({ placeholder: "Search examples…", theme: activeTheme, onSearch: value => statusText("Search: " + value) }));
+    specimen(inputSection, "Morphing search", createMorphingSearch({ placeholder: "Search every specimen…", theme: activeTheme, onSearch: value => statusText("Morphing search: " + value) }));
+    specimen(inputSection, "Button that becomes a form", createButtonForm({ theme: activeTheme, onSubmit: value => statusText("Feedback submitted: " + value) }));
+    specimen(inputSection, "Calendar date picker", createCalendar({ theme: activeTheme, onChange: value => statusText("Date selected: " + value) }));
     specimen(inputSection, "Date input", createDateInput({ label: "Choose a date", theme: activeTheme }));
     specimen(inputSection, "Radio group", createRadioGroup({ label: "Density", options: ["Comfortable", "Compact"], value: "Comfortable", theme: activeTheme }));
     specimen(inputSection, "File dropzone", createFileDropzone({ label: "Choose or drop files", theme: activeTheme, onFiles: files => statusText(files.length + " file(s) selected.") }));
@@ -291,8 +309,13 @@
       { label: "Documents" }, { label: "Images" }, { label: "Archive" }
     ], theme: activeTheme, onSelect: item => statusText("Opened " + item.label) }));
     specimen(navigationSection, "Dock navigation", createDockNavigation({ theme: activeTheme, items: [
-      { label: "Home", icon: "⌂", current: true }, { label: "Search", icon: "⌕" }, { label: "Profile", icon: "◎" }
+      { label: "Home", icon: "⌂", current: true, description: "Overview and introduction" }, { label: "Search", icon: "⌕", description: "Find a specimen" }, { label: "Profile", icon: "◎", description: "Account and preferences" }
     ], onSelect: item => statusText("Navigation: " + item.label) }));
+    specimen(navigationSection, "Application sidebar", createSidebarNavigation({ theme: activeTheme, items: [
+      { label: "Overview", description: "A summary of the current workspace." },
+      { label: "Projects", description: "A focused view of active projects." },
+      { label: "Settings", description: "Workspace preferences and controls." }
+    ], onChange: item => statusText("Sidebar: " + item.label) }));
     specimen(navigationSection, "Radial menu", createRadialMenu({ theme: activeTheme, items: [
       { label: "Edit", action: () => statusText("Edit selected.") },
       { label: "Copy", action: () => statusText("Copy selected.") }
