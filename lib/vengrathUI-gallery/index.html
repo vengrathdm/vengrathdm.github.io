@@ -82,7 +82,8 @@
       createMegaMenu, createContextMenu, createCompareSlider, createFlipCard,
       createInlineValidation, createColumnFadeTransition, createProximityType,
       createMorphingSearch, createButtonForm, createSidebarNavigation,
-      createSpatialCarousel, createCalendar
+      createSpatialCarousel, createCalendar, createGooeySegmentedControl,
+      createHamburgerNavigation, createConfirmationDialog, createAnchoredPopover
     } from "../vengrathUI/vengrathUI.js";
 
     const gallery = document.querySelector("#gallery");
@@ -195,6 +196,10 @@
       options: ["Day", "Week", "Month"], value: "Week", theme: activeTheme, ariaLabel: "Calendar view",
       onChange: value => statusText("View changed to " + value + ".")
     }));
+    specimen(buttonSection, "Gooey segmented control", createGooeySegmentedControl({
+      options: ["Day", "Week", "Month"], value: "Week", theme: activeTheme,
+      onChange: value => statusText("Gooey view: " + value + ".")
+    }));
     specimen(buttonSection, "Hold to confirm", createHoldToConfirm({
       label: "Hold to confirm", theme: activeTheme, duration: 1200,
       onConfirm: () => statusText("Hold action confirmed.")
@@ -252,6 +257,9 @@
       { title: "Objects", description: "Tactile interfaces", symbol: "◇" },
       { title: "Archive", description: "Patterns and references", symbol: "✦" }
     ] }));
+    specimen(contentSection, "Anchored popover", createAnchoredPopover({ triggerLabel: "Details", content: "This content is anchored in the browser top layer.", theme: activeTheme }));
+    const confirmation = createConfirmationDialog({ title: "Confirm change", message: "This is a non-destructive demonstration.", theme: activeTheme, onConfirm: () => statusText("Confirmed."), onCancel: () => statusText("Cancelled.") });
+    specimen(contentSection, "Confirmation dialog", (() => { const wrap = document.createElement("div"); const open = createButton({ label: "Open confirmation", theme: activeTheme, onClick: () => confirmation.openDialog() }); wrap.append(open, confirmation); return wrap; })());
 
     const inputSection = section("Forms and data entry");
     specimen(inputSection, "Toggle switch", createToggleSwitch({ label: "Enable notifications", checked: true, theme: activeTheme, onChange: value => statusText("Notifications: " + value) }));
@@ -316,6 +324,11 @@
       { label: "Projects", description: "A focused view of active projects." },
       { label: "Settings", description: "Workspace preferences and controls." }
     ], onChange: item => statusText("Sidebar: " + item.label) }));
+    specimen(navigationSection, "Hamburger navigation", createHamburgerNavigation({ theme: activeTheme, items: [
+      { label: "Overview", description: "Overview of the workspace." },
+      { label: "Components", description: "Browse the component library." },
+      { label: "Resources", description: "Documentation and examples." }
+    ], onSelect: item => statusText("Destination: " + item.label) }));
     specimen(navigationSection, "Radial menu", createRadialMenu({ theme: activeTheme, items: [
       { label: "Edit", action: () => statusText("Edit selected.") },
       { label: "Copy", action: () => statusText("Copy selected.") }
