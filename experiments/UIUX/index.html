@@ -126,7 +126,7 @@ function readButtonRules(doc, themeId, sample) {
             .replace(/::(?:before|after)/gi, "")
             .replace(/:is\([^()]*\)/gi, "button")
             .replace(/:where\(([^()]*)\)/gi, (_, inner) => /button/i.test(inner) ? "button" : "")
-            .replace(/:hover|:active|:focus-visible|:focus/gi, "")
+            .replace(/:hover|:active|:focus-visible|:focus|:disabled/gi, "")
             .replace(/\[\s*aria-(?:pressed|selected)\s*=\s*["']?true["']?\s*\]/gi, "")
             .replace(/:not\([^()]*\)/gi, "");
           let matchesSample = false;
