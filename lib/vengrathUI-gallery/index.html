@@ -342,8 +342,10 @@
       { label: "Copy", action: () => statusText("Copy selected.") }
     ] }));
     specimen(navigationSection, "Toolbar", createToolbar({ theme: activeTheme, items: [
-      { label: "Bold", action: () => statusText("Bold toggled.") },
-      { label: "Italic", action: () => statusText("Italic toggled.") }
+      { label: "✏️ Pen", action: () => statusText("Pen selected.") },
+      { label: "🖌️ Brush", action: () => statusText("Brush selected.") },
+      { label: "⬛ Shape", action: () => statusText("Shape selected.") },
+      { label: "🔤 Text", action: () => statusText("Text selected.") }
     ] }));
     specimen(navigationSection, "Mega menu", createMegaMenu({ theme: activeTheme, sections: [
       { title: "Explore", items: [{ label: "Overview", href: "#top" }, { label: "Components", href: "#top" }] },
@@ -363,8 +365,8 @@
       return wrap;
     })());
     specimen(overlaySection, "Undo action", createUndoAction({
-      message: "Demo action completed", theme: activeTheme, duration: 8000,
-      onUndo: () => statusText("Action undone."), onCommit: () => statusText("Undo window elapsed.")
+      message: "Exhibition proposal", theme: activeTheme, duration: 5000,
+      onUndo: () => statusText("Item restored."), onCommit: () => statusText("Removal completed.")
     }));
     specimen(overlaySection, "Citation", createCitation({
       quote: "A well-documented specimen preserves its provenance and design rationale.",
