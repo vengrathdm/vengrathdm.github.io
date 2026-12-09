@@ -1,4 +1,4 @@
-# UI Patterns — Public API reference
+# Vengrath Interface Kit — Public API reference
 
 All factories are exported from `ui-patterns/index.js`. They create native DOM elements; include `css/components.css` once. The `theme` option accepts any canonical ID in `js/theme-registry.js`. Aliases include `cyberpunk`, `dwarven`, `editorial`, `art-deco`, `dark-academia`, `vice-city`, `snow-white`, `belle-epoque`, and `zlota`.
 
@@ -97,7 +97,7 @@ import {
   createAccordion,
   createToast,
   createProgress
-} from "./ui-patterns/index.js";
+} from "./ui-patterns/vengrathUI.js";
 
 const save = createButton({
   label: "Save changes",
