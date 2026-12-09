@@ -204,7 +204,7 @@
       onChange: value => statusText("Gooey view: " + value + ".")
     }));
     specimen(buttonSection, "Hold to confirm", createHoldToConfirm({
-      label: "Hold to confirm", theme: activeTheme, duration: 1200,
+      label: "Hold to delete", theme: activeTheme, duration: 1200,
       onConfirm: () => statusText("Hold action confirmed.")
     }));
     specimen(buttonSection, "Audio control", createAudioControl({
@@ -219,11 +219,11 @@
       { title: "First section", content: "Accordion content from the Vengrath UI factory." },
       { title: "Second section", content: "A second expandable panel." }
     ] }));
-    specimen(contentSection, "Progress", createProgress({ label: "Project completion", value: 62, theme: activeTheme }));
+    specimen(contentSection, "Progress", createProgress({ label: "", value: 30, interactive: true, theme: activeTheme }));
     specimen(contentSection, "Rating", createRating({ label: "Rate this specimen", value: 4, theme: activeTheme, onChange: value => statusText("Rating: " + value) }));
     specimen(contentSection, "Tooltip", createTooltip({ text: "Hover or focus me", content: "Tooltip content", theme: activeTheme }));
     specimen(contentSection, "Popover", createPopover({ triggerLabel: "Open popover", content: "Popover content", theme: activeTheme }));
-    specimen(contentSection, "Skeleton", createSkeleton({ lines: 3, theme: activeTheme }));
+    specimen(contentSection, "Skeleton", createSkeleton({ lines: 4, interactiveDemo: true, theme: activeTheme }));
     specimen(contentSection, "Empty state", createEmptyState({ title: "No results", description: "Try changing the filters.", theme: activeTheme }));
     specimen(contentSection, "Card", createCard({ title: "Example card", description: "A reusable content container.", theme: activeTheme }));
     specimen(contentSection, "Link", createLink({ label: "Example link", href: "#top", theme: activeTheme }));
@@ -239,7 +239,7 @@
     specimen(contentSection, "Marquee", createMarquee({ items: ["Vengrath UI", "Native DOM", "Reusable components"], theme: activeTheme }));
     specimen(contentSection, "Connection status", createConnectionStatus({ theme: activeTheme, interactive: true, online: true }));
     specimen(contentSection, "Loading state", createLoadingState({ label: "Generating report…", fullScreen: true, actionLabel: "Generate report", theme: activeTheme }));
-    specimen(contentSection, "Dynamic island", createDynamicIsland({ message: "All systems ready", theme: activeTheme }));
+    specimen(contentSection, "Dynamic island", createDynamicIsland({ message: "✦ Upload", expandedMessage: "portfolio.fig, 72% uploaded", compactMessage: "● Upload", theme: activeTheme }));
     specimen(contentSection, "Tilt card", createTiltCard({ title: "Member pass", theme: activeTheme }));
     specimen(contentSection, "Flip card", createFlipCard({ front: "✦", back: "Hello World!", theme: activeTheme }));
     specimen(contentSection, "Compare slider", createCompareSlider({ beforeLabel: "Before", afterLabel: "After", theme: activeTheme }));
@@ -309,12 +309,13 @@
       const wrap = document.createElement("div"); wrap.append(open, drawer); return wrap;
     })());
     specimen(navigationSection, "Command palette", (() => {
-      const palette = createCommandPalette({ theme: activeTheme, commands: [
-        { label: "Show status", action: () => statusText("Command selected.") },
-        { label: "Reset message", action: () => statusText("All components are interactive demonstrations.") }
+      const palette = createCommandPalette({ inline: true, theme: activeTheme, commands: [
+        { label: "＋ Create specimen", action: () => statusText("Create specimen selected.") },
+        { label: "⌕ Search library", action: () => statusText("Search library selected.") },
+        { label: "☆ View favourites", action: () => statusText("View favourites selected.") },
+        { label: "⚙ Open settings", action: () => statusText("Open settings selected.") }
       ] });
-      const open = createButton({ label: "Open command palette", theme: activeTheme, onClick: () => palette.openPalette() });
-      const wrap = document.createElement("div"); wrap.append(open, palette); return wrap;
+      return palette;
     })());
     specimen(navigationSection, "Menu", createMenu({ label: "More actions", theme: activeTheme, items: [
       { label: "Action one", action: () => statusText("Menu action one.") },
@@ -338,8 +339,12 @@
       { label: "Contact", href: "#contact" }
     ], onSelect: item => statusText("Destination: " + item.label) }));
     specimen(navigationSection, "Radial menu", createRadialMenu({ theme: activeTheme, items: [
+      { label: "Copy", action: () => statusText("Copy selected.") },
+      { label: "Share", action: () => statusText("Share selected.") },
+      { label: "Pin", action: () => statusText("Pin selected.") },
       { label: "Edit", action: () => statusText("Edit selected.") },
-      { label: "Copy", action: () => statusText("Copy selected.") }
+      { label: "Move", action: () => statusText("Move selected.") },
+      { label: "Hide", action: () => statusText("Hide selected.") }
     ] }));
     specimen(navigationSection, "Toolbar", createToolbar({ theme: activeTheme, items: [
       { label: "✏️ Pen", action: () => statusText("Pen selected.") },
