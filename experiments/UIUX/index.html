@@ -213,7 +213,7 @@ async function applyPickerSkin(theme) {
       const value = computed.getPropertyValue(property);
       if (value && value !== "normal") target.style.setProperty(property, value);
     }
-    const variableNames = new Set(source.match(/--[\\w-]+/g) || []);
+    const variableNames = new Set(source.match(/--[\w-]+/g) || []);
     for (const property of variableNames) {
       const value = computed.getPropertyValue(property);
       if (value) target.style.setProperty(property, value);
