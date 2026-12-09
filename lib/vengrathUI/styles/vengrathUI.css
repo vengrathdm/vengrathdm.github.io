@@ -1487,3 +1487,31 @@
 :where([data-ui-theme="flowery-garden"]) .ui-patterns-anchored-popover__panel {
   border:1px solid var(--ui-theme-ochre); border-radius:0 24px; background:var(--ui-theme-paper); color:var(--ui-theme-text);
 }
+
+/* Match the archive's per-specimen control geometry instead of inheriting the
+   shared pill treatment from the generic theme control rule. */
+:where([data-ui-theme="flowery-garden"]) .ui-patterns-button-form button,
+:where([data-ui-theme="flowery-garden"]) .ui-patterns-hamburger-navigation__panel button,
+:where([data-ui-theme="flowery-garden"]) .ui-patterns-confirmation-dialog__actions button,
+:where([data-ui-theme="flowery-garden"]) .ui-patterns-anchored-popover > button {
+  border:2px solid var(--ui-theme-text);
+  border-radius:0 18px;
+  background:var(--ui-theme-paper);
+  color:var(--ui-theme-text);
+}
+:where([data-ui-theme="flowery-garden"]) .ui-patterns-sidebar-navigation nav button {
+  border:0;
+  border-radius:8px;
+  padding:.45rem .5rem;
+  background:transparent;
+  color:var(--ui-theme-text);
+  text-align:left;
+}
+:where([data-ui-theme="flowery-garden"]) .ui-patterns-sidebar-navigation nav button[aria-current="page"] {
+  background:var(--ui-theme-accent);
+  color:var(--ui-theme-paper);
+}
+:where([data-ui-theme="flowery-garden"]) .ui-patterns-spatial-carousel__card {
+  border-radius:5px;
+  box-shadow:0 5px 13px rgba(44,59,46,.08);
+}
