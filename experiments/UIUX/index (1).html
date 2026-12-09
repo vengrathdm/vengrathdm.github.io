@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wzorce elementów UI — motywy</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
+  body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden; font: 15px/1.2 system-ui, sans-serif; }
+  nav {
+    display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+    gap: 8px; padding: 10px 14px; overflow: visible; flex: none;
+    background: #10131d; color: #e8eaf0; border-bottom: 1px solid #343b4b;
+  }
+  nav strong {
+    flex: 0 0 auto; align-self: center; font-size: 11px; letter-spacing: .18em;
+    text-transform: uppercase; margin: 0 8px 0 2px; color: #c4cad7; opacity: .8;
+  }
+  nav button {
+    flex: 0 0 auto; white-space: nowrap; font-family: inherit; font-size: 12px; line-height: 1.2; font-weight: 600;
+    color: var(--theme-text, #eee); background: var(--theme-bar, #222);
+    cursor: pointer; padding: 7px 12px; border: 1px solid var(--theme-accent, #888);
+    border-radius: 5px; box-shadow: inset 0 1px #ffffff18;
+    transition: filter .16s, transform .16s, box-shadow .16s;
+  }
+  nav button:hover { filter: brightness(1.18); transform: translateY(-1px); }
+  nav button[aria-pressed="true"] {
+    background: var(--theme-accent, #888); color: var(--theme-on-accent, #111);
+    border-color: var(--theme-accent, #888); font-weight: 800;
+    box-shadow: 0 0 0 1px var(--theme-accent, #888), 0 3px 12px #0006;
+  }
+  nav button:focus-visible { outline: 2px solid var(--theme-accent, #fff); outline-offset: 3px; }
+  main { position: relative; flex: 1; min-height: 0; }
+  iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; visibility: hidden; }
+  iframe.active { visibility: visible; }
+  @media (max-width: 520px) {
+    nav { justify-content: flex-start; gap: 6px; padding: 8px 9px; }
+    nav strong { flex-basis: 100%; margin: 0 0 2px 2px; }
+    nav button { font-size: 11px; padding: 7px 10px; }
+  }
+</style>
+</head>
+<body>
+<nav id="themes" aria-label="Motywy"><strong>Motyw</strong></nav>
+<main id="stage"></main>
+<script>
+/* ADD A NEW THEME HERE: put its HTML file next to this one and add one line. */
+const THEMES = [
+  { id: "arcane-dark-academia", name: "Arcane Dark Academia", file: "arcane-dark-academia.html", bar: "#020807", text: "#f2ead9", accent: "#d4af63", onAccent: "#071512" },
+  { id: "flowery-garden",       name: "Flowery Garden",       file: "flowery-garden.html",       bar: "#f8f1de", text: "#2c3b2e", accent: "#2c3b2e", onAccent: "#f8f1de" },
+  { id: "rich-art-deco",        name: "Rich Art Deco",        file: "rich-art-deco.html",        bar: "#0a0908", text: "#f6e3a1", accent: "#d9b45a", onAccent: "#0a0908" },
+  { id: "blood-red-snow-white", name: "Blood Red Snow White", file: "blood-red-snow-white.html", bar: "#080c1d", text: "#ebe6f4", accent: "#c2102f", onAccent: "#ffffff" } ,
+  { id: "vengrath-editorial", name: "Vengrath Editorial", file: "vengrath-editorial.html", bar: "#111318", text: "#f0f1f4", accent: "#d9dce2", onAccent: "#111318" },
+  { id: "vice-city-after-dark", name: "Vice City After Dark", file: "vice-city-after-dark.html", bar: "#080b1b", text: "#f4f4ff", accent: "#ff3ca6", onAccent: "#160b22" } ,
+  { id: "cyberpunk-terminal", name: "Cyberpunk Terminal", file: "cyberpunk-terminal.html", bar: "#000000", text: "#ffd400", accent: "#ffd400", onAccent: "#000000" },
+  { id: "odyssey", name: "Odyssey", file: "odyssey.html", bar: "#071c2b", text: "#f4eddb", accent: "#e4c078", onAccent: "#071c2b" },
+  { id: "opera-des-ombres", name: "Opéra des Ombres", file: "opera-des-ombres.html", bar: "#0b0507", text: "#f1e6cf", accent: "#d8b878", onAccent: "#2a0a10" },
+  { id: "ghoul-hour", name: "Ghoul Hour", file: "ghoul-hour.html", bar: "#09090d", text: "#f0f0f3", accent: "#c78be8", onAccent: "#09090d" },
+  { id: "bal-szeptanych-masek", name: "Bal Szeptanych Masek", file: "bal-szeptanych-masek.html", bar: "#fdf6ec", text: "#5a3f50", accent: "#b8566b", onAccent: "#fffaf3" },
+  { id: "lost-mine-of-phandelver", name: "Lost Mine of Phandelver", file: "lost-mine-of-phandelver.html", bar: "#0b0907", text: "#f3e6c8", accent: "#e8a43c", onAccent: "#0b0907" },
+  { id: "dwarven-runes", name: "Dwarven Runes", file: "dwarven-runes.html", bar: "#121418", text: "#ece6d8", accent: "#d9a441", onAccent: "#15130e" },
+  { id: "rise-of-the-drow", name: "Rise of the Drow", file: "rise-of-the-drow.html", bar: "#09070d", text: "#ece8f6", accent: "#9b5de5", onAccent: "#ffffff" },
+  { id: "icespire-peak", name: "Icespire Peak", file: "icespire-peak.html", bar: "#08131f", text: "#eef7fa", accent: "#a9dcec", onAccent: "#08131f" },
+  { id: "masks-of-nyarlathotep", name: "Masks of Nyarlathotep", file: "masks-of-nyarlathotep.html", bar: "#15120e", text: "#e8dcc0", accent: "#b3261e", onAccent: "#15120e" },
+  { id: "orient-express", name: "Horror w Orient Expresie", file: "orient-express.html", bar: "#0a1020", text: "#f3e5b8", accent: "#d9475a", onAccent: "#0a1020" },
+  { id: "curse-of-strahd", name: "Curse of Strahd", file: "curse-of-strahd.html", bar: "#0b070d", text: "#eadfcb", accent: "#c21f2e", onAccent: "#0b070d" },
+  { id: "zlota-herezja", name: "Złota Herezja", file: "zlota-herezja.html", bar: "#050d2b", text: "#f3e8c9", accent: "#d4a73a", onAccent: "#1a0f0a" }
+];
+
+const nav = document.getElementById("themes"), stage = document.getElementById("stage");
+const frames = {}, buttons = {}, ready = new Set();
+let state = { tab: null, query: "" }, current = null;
+
+const sync = id => { if (ready.has(id) && state.tab) frames[id].contentWindow.postMessage({ type: "archive:set", ...state }, "*"); };
+
+function show(id) {
+  const theme = THEMES.find(t => t.id === id) || THEMES[0];
+  current = theme.id;
+  if (!frames[current]) {               // load each theme only when first opened
+    const f = document.createElement("iframe");
+    f.title = theme.name; f.src = theme.file;
+    frames[current] = f; stage.append(f);
+  }
+  for (const [key, f] of Object.entries(frames)) f.classList.toggle("active", key === current);
+  for (const [key, b] of Object.entries(buttons)) b.setAttribute("aria-pressed", String(key === current));
+  document.title = theme.name + " — Wzorce elementów UI";
+  sync(current);
+  try { history.replaceState(null, "", "#" + current); localStorage.setItem("theme", current); } catch (e) {}
+}
+
+for (const t of THEMES) {
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = t.name; b.onclick = () => show(t.id);
+  b.style.setProperty("--theme-bar", t.bar);
+  b.style.setProperty("--theme-text", t.text);
+  b.style.setProperty("--theme-accent", t.accent);
+  b.style.setProperty("--theme-on-accent", t.onAccent);
+  b.setAttribute("aria-pressed", "false");
+  buttons[t.id] = b; nav.append(b);
+}
+
+addEventListener("message", e => {
+  const id = Object.keys(frames).find(key => frames[key].contentWindow === e.source);
+  if (!id) return;
+  if (e.data?.type === "archive:ready") {
+    ready.add(id);
+    if (!state.tab) state = { tab: e.data.tab, query: e.data.query };
+    else sync(id);
+  } else if (e.data?.type === "archive:state" && id === current) {
+    state = { tab: e.data.tab, query: e.data.query };
+  }
+});
+addEventListener("hashchange", () => show(location.hash.slice(1)));
+
+let saved = location.hash.slice(1);
+try { saved = saved || localStorage.getItem("theme"); } catch (e) {}
+show(saved);
+</script>
+</body>
+</html>
