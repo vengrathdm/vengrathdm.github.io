@@ -127,7 +127,10 @@ Use this selector shape (include every component root class listed below; keep t
   .ui-patterns-connection, .ui-patterns-loading, .ui-patterns-menu,
   .ui-patterns-autocomplete, .ui-patterns-multiselect, .ui-patterns-dynamic-island,
   .ui-patterns-tilt-card, .ui-patterns-file-navigation, .ui-patterns-citation,
-  .ui-patterns-notification-center
+  .ui-patterns-notification-center, .ui-patterns-magnetic-button,
+  .ui-patterns-dock, .ui-patterns-radial-menu, .ui-patterns-toolbar,
+  .ui-patterns-mega-menu, .ui-patterns-context-menu, .ui-patterns-compare,
+  .ui-patterns-flip-card, .ui-patterns-inline-validation
 )[data-ui-theme="my-new-theme"] {
   --ui-theme-accent: #d4af63;
   --ui-theme-on-accent: #071512;
