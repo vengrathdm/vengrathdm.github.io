@@ -9,9 +9,16 @@ Open `index.html` through an HTTP(S) server (GitHub Pages works). Native JavaScr
 ```text
 ui-patterns/
 ├── index.html
+├── index.js
+├── component-demo.html
 ├── README.md
+├── THEME-MIGRATION.md
+├── package.json
 ├── css/
-│   └── gallery.css
+│   ├── gallery.css
+│   ├── components.css
+│   └── themes/
+│       └── _template.css
 ├── js/
 │   ├── gallery.js
 │   ├── theme-registry.js
@@ -19,19 +26,11 @@ ui-patterns/
 │   ├── theme-page.js
 │   ├── specimen-engine.js
 │   ├── specimen-bridge.js
+│   ├── components.js
+│   ├── advanced-components.js
 │   ├── specimens/
-│   │   ├── button.js
-│   │   ├── audio-control.js
-│   │   ├── gooey-tabs.js
-│   │   └── hold-to-confirm/
 │   ├── engines/
-│   │   ├── base.js
-│   │   ├── cursed.js
-│   │   ├── cyberpunk.js
-│   │   ├── dwarven.js
-│   │   └── zlota.js
 │   └── theme-enhancements/
-│       └── [theme-specific modules]
 └── themes/
     └── [one standalone HTML page per theme]
 ```
@@ -202,3 +201,69 @@ document.body.append(
 ```
 
 `createSegmentedControl` supports arrow-key navigation, Home/End, focus management, and `aria-pressed` state. `createHoldToConfirm` requires a continuous pointer or Space/Enter hold and cancels its progress when the hold is released or interrupted. `createAudioControl` provides a native range slider and a separate play/pause state; it is a UI control only and does not create or play audio itself.
+
+
+## Public component catalogue
+
+The public entry point exports 50 native-DOM factories from one import path. Include `css/components.css` once; pass the canonical theme ID in each factory's `theme` option.
+
+| Area | Factories |
+|---|---|
+| Actions and controls | `createButton`, `createToggleSwitch`, `createSegmentedControl`, `createHoldToConfirm`, `createAudioControl`, `createRating`, `createSlider`, `createCheckbox`, `createRadioGroup` |
+| Navigation | `createTabs`, `createBreadcrumbs`, `createStepper`, `createPagination`, `createFileNavigation` |
+| Menus and overlays | `createModal`, `createDrawer`, `createPopover`, `createTooltip`, `createCommandPalette`, `createMenu` |
+| Search and data entry | `createSearchInput`, `createAutocomplete`, `createTextInput`, `createTextarea`, `createDateInput`, `createSelect`, `createMultiSelect`, `createFileDropzone`, `createFilterChips`, `createPasswordStrength`, `createMultiStepForm`, `createWheelPicker` |
+| Content and feedback | `createCard`, `createLink`, `createAccordion`, `createBadge`, `createProgress`, `createToast`, `createSkeleton`, `createEmptyState`, `createCarousel`, `createSortableTable`, `createMarquee`, `createUndoAction`, `createConnectionStatus`, `createLoadingState`, `createDynamicIsland`, `createTiltCard`, `createCitation`, `createNotificationCenter` |
+
+All factories return native DOM nodes. Form factories expose their underlying input as `.control` where applicable. Stateful controls expose callbacks or small imperative methods where documented in their JSDoc. The API does not include framework bindings, application data fetching, routing, or destructive side effects.
+
+Example:
+
+```js
+import {
+  createButton,
+  createTabs,
+  createAccordion,
+  createToast,
+  createProgress
+} from "./ui-patterns/index.js";
+
+const save = createButton({
+  label: "Save changes",
+  variant: "primary",
+  theme: "cyberpunk",
+  onClick: () => console.log("Save requested")
+});
+
+const tabs = createTabs({
+  theme: "cyberpunk",
+  tabs: [
+    { label: "Overview", content: "Overview content" },
+    { label: "Details", content: "Details content" }
+  ]
+});
+
+const faq = createAccordion({
+  theme: "cyberpunk",
+  items: [{ title: "How does it work?", content: "It uses native DOM." }]
+});
+
+const progress = createProgress({ label: "Upload", value: 45, theme: "cyberpunk" });
+const notice = createToast({ message: "Saved", tone: "success", theme: "cyberpunk" });
+
+document.body.append(save, tabs, faq, progress, notice);
+```
+
+The standalone [component demo](./component-demo.html) demonstrates the initial interaction patterns and representative catalogue factories. Keep it updated whenever new public factories are added. The advanced display factories are intentionally generic primitives; they do not attempt to reproduce every highly bespoke visual effect in the historical specimen HTML.
+
+## Strict theme migration policy
+
+**Do not migrate a theme by copying its full HTML into the library.** The source HTML is a visual and behavioral reference. Production theme HTML, theme token CSS, reusable component factories, and gallery registration are separate layers.
+
+The mandatory, exact process is documented in [THEME-MIGRATION.md](./THEME-MIGRATION.md). Follow it for every new theme. In summary, preserve the original experiment, create `themes/<theme-id>.html`, retain the `#lab-tabs` and `#lab-panels` hooks, load `../js/theme-page.js`, create `css/themes/<theme-id>.css` with the required `--ui-theme-*` tokens, add a registry entry whose `file` begins with `themes/`, and add the theme's tokens to `css/components.css`. A theme is incomplete until the browser verification checklist in that document passes.
+
+The registry's `file` paths are relative to the `ui-patterns/` directory, not relative to the theme HTML file. Example: `file: "themes/my-new-theme.html"`.
+
+## Component extraction policy
+
+When a specimen from a source theme is promoted into the public library, implement its DOM structure and interaction once as a public factory, export it from `index.js`, style it using scoped `.ui-patterns-*` selectors, document it, and add it to the demo. Gallery engine code should demonstrate or register that shared implementation rather than becoming a second competing implementation. Theme-specific enhancement modules are an exception for behavior that genuinely cannot be expressed as theme tokens or factory options.
