@@ -1860,3 +1860,83 @@
   background:color-mix(in srgb,var(--ui-theme-accent) 15%,var(--ui-theme-surface));
 }
 .ui-patterns-connection-demo__title { font-weight:700; }
+
+
+.ui-patterns-citation-marker[data-ui-theme="flowery-garden"] {
+  width:100%;
+  color:var(--ui-theme-text);
+}
+.ui-patterns-citation-marker[data-ui-theme="flowery-garden"] p {
+  margin:0;
+  line-height:1.55;
+}
+.ui-patterns-citation-marker__source {
+  display:inline;
+  margin-left:.2em;
+  color:var(--ui-theme-accent);
+  cursor:help;
+}
+.ui-patterns-citation-marker__source sup {
+  margin-right:.2em;
+  color:var(--ui-theme-ochre);
+  font-weight:700;
+}
+.ui-patterns-citation-marker__source a {
+  color:inherit;
+  text-decoration:underline;
+  text-decoration-color:var(--ui-theme-ochre);
+  text-underline-offset:2px;
+}
+.ui-patterns-citation-marker__status {
+  margin-top:.7rem;
+  color:var(--ui-theme-muted);
+  font-size:.8rem;
+}
+
+.ui-patterns-hamburger-navigation[data-ui-theme="flowery-garden"] {
+  display:grid;
+  justify-items:start;
+  gap:.65rem;
+  width:100%;
+}
+.ui-patterns-hamburger-navigation[data-ui-theme="flowery-garden"] .ui-patterns-hamburger-navigation__trigger {
+  display:flex;
+  align-items:center;
+  gap:.55rem;
+  padding:.65rem .9rem;
+  border:1px solid var(--ui-theme-border);
+  border-radius:999px;
+  background:var(--ui-theme-accent);
+  color:var(--ui-theme-on-accent);
+}
+.ui-patterns-hamburger-navigation[data-ui-theme="flowery-garden"] .ui-patterns-hamburger-navigation__panel {
+  display:grid;
+  gap:.25rem;
+  min-width:12rem;
+  padding:.55rem;
+  border:1px solid var(--ui-theme-border);
+  border-radius:12px;
+  background:var(--ui-theme-surface);
+  box-shadow:0 10px 24px rgba(44,59,46,.12);
+}
+.ui-patterns-hamburger-navigation[data-ui-theme="flowery-garden"] .ui-patterns-hamburger-navigation__panel[hidden] { display:none; }
+.ui-patterns-hamburger-navigation[data-ui-theme="flowery-garden"] .ui-patterns-hamburger-navigation__panel a,
+.ui-patterns-hamburger-navigation[data-ui-theme="flowery-garden"] .ui-patterns-hamburger-navigation__panel button {
+  display:block;
+  width:100%;
+  padding:.55rem .7rem;
+  border:0;
+  border-radius:7px;
+  background:transparent;
+  color:var(--ui-theme-text);
+  text-align:left;
+  text-decoration:none;
+}
+.ui-patterns-hamburger-navigation[data-ui-theme="flowery-garden"] .ui-patterns-hamburger-navigation__panel a:hover,
+.ui-patterns-hamburger-navigation[data-ui-theme="flowery-garden"] .ui-patterns-hamburger-navigation__panel button:hover {
+  background:color-mix(in srgb,var(--ui-theme-sage) 22%,transparent);
+}
+.ui-patterns-hamburger-navigation__status {
+  color:var(--ui-theme-muted);
+  font-size:.8rem;
+}
