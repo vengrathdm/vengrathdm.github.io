@@ -237,16 +237,12 @@
       rows: [{ name: "Ada", score: 9 }, { name: "Grace", score: 10 }], theme: activeTheme
     }));
     specimen(contentSection, "Marquee", createMarquee({ items: ["Vengrath UI", "Native DOM", "Reusable components"], theme: activeTheme }));
-    specimen(contentSection, "Connection status", createConnectionStatus({ theme: activeTheme }));
-    specimen(contentSection, "Loading state", createLoadingState({ label: "Loading state example", theme: activeTheme }));
+    specimen(contentSection, "Connection status", createConnectionStatus({ theme: activeTheme, interactive: true, online: true }));
+    specimen(contentSection, "Loading state", createLoadingState({ label: "Generating report…", fullScreen: true, actionLabel: "Generate report", theme: activeTheme }));
     specimen(contentSection, "Dynamic island", createDynamicIsland({ message: "All systems ready", theme: activeTheme }));
-    specimen(contentSection, "Tilt card", createTiltCard({ title: "Tilt card", content: "Move your pointer across this card.", theme: activeTheme }));
+    specimen(contentSection, "Tilt card", createTiltCard({ title: "Member pass", theme: activeTheme }));
     specimen(contentSection, "Flip card", createFlipCard({ front: "✦", back: "Hello World!", theme: activeTheme }));
-    specimen(contentSection, "Compare slider", createCompareSlider({
-      beforeSrc: "../vengrathUI/examples/assets/compare-before.svg",
-      afterSrc: "../vengrathUI/examples/assets/compare-after.svg",
-      theme: activeTheme
-    }));
+    specimen(contentSection, "Compare slider", createCompareSlider({ beforeLabel: "Before", afterLabel: "After", theme: activeTheme }));
     specimen(contentSection, "ColumnFade transition", createColumnFadeTransition({ theme: activeTheme, sections: [
       { label: "Overview", title: "OVERVIEW", description: "A quick orientation before entering the archive." },
       { label: "Archive", title: "ARCHIVE", description: "Browse the patterns and references collected here." },
