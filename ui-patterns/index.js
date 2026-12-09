@@ -197,15 +197,8 @@ export function createHoldToConfirm(options = {}) {
     variant: options.variant || "danger",
     theme: options.theme,
     className: "ui-patterns-hold",
-    attributes: { "aria-describedby": "ui-patterns-hold-help" }
+    title: "Press and hold until the action is confirmed."
   });
-  const help = document.createElement("span");
-  help.className = "ui-patterns-visually-hidden";
-  help.id = "ui-patterns-hold-help";
-  help.textContent = "Press and hold until the action is confirmed.";
-  const wrapper = document.createElement("span");
-  wrapper.className = "ui-patterns-hold-wrapper";
-  wrapper.append(button, help);
   let frame = 0;
   let started = 0;
   let complete = false;
@@ -244,7 +237,7 @@ export function createHoldToConfirm(options = {}) {
   });
   button.addEventListener("keyup", event => { if (event.code === "Space" || event.code === "Enter") cancel(); });
   button.addEventListener("blur", cancel);
-  return wrapper;
+  return button;
 }
 
 /**
