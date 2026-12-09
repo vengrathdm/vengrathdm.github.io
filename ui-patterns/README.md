@@ -1,4 +1,4 @@
-# UI Pattern Gallery
+# Vengrath Interface Kit
 
 A modular, no-build UI specimen gallery. The production copy lives in this folder; the earlier source archive in `experiments/UIUX/` is intentionally left unchanged.
 
@@ -124,14 +124,14 @@ Use an HTTP(S) server, then check the gallery picker, all theme switches, hash/l
 
 ## Public JavaScript component API
 
-The folder is also an installable/no-build JavaScript component package. The public entry point is `index.js`; it creates native DOM elements and does not depend on the gallery, an iframe, a framework, or a build step.
+The folder is also an installable/no-build JavaScript component package. The public entry point is `vengrathUI.js`; it creates native DOM elements and does not depend on the gallery, an iframe, a framework, or a build step.
 
 Load the component stylesheet once:
 
 ```html
 <link rel="stylesheet" href="./ui-patterns/css/components.css">
 <script type="module">
-  import { createButton } from "./ui-patterns/index.js";
+  import { createButton } from "./ui-patterns/vengrathUI.js";
 
   const button = createButton({
     variant: "primary",
@@ -144,7 +144,7 @@ Load the component stylesheet once:
 </script>
 ```
 
-For npm-style package use, the package metadata exposes the root module as `@vengrath/ui-patterns`, and the stylesheet as `@vengrath/ui-patterns/styles.css`. The package currently has no build step or runtime dependencies.
+For npm-style package use, the package metadata exposes the root module as `vengrath-ui`, and the stylesheet as `vengrath-ui/styles.css`. The package currently has no build step or runtime dependencies.
 
 ### createButton(options)
 
@@ -163,7 +163,7 @@ Returns an `HTMLButtonElement`. Supported options are:
 | `onClick` | click event callback | omitted |
 | `attributes` | object of additional HTML attributes | omitted |
 
-The short alias `cyberpunk` resolves to the registered `cyberpunk-terminal` theme. Other aliases are declared in `index.js`; every canonical theme ID is accepted directly. Unknown themes, variants, sizes and button types throw descriptive errors rather than silently falling back.
+The short alias `cyberpunk` resolves to the registered `cyberpunk-terminal` theme. Other aliases are declared in `vengrathUI.js`; every canonical theme ID is accepted directly. Unknown themes, variants, sizes and button types throw descriptive errors rather than silently falling back.
 
 Theme styling is deliberately component-scoped. The library stylesheet supplies a consistent semantic variant system and per-theme tokens; it does not import the large theme-page stylesheets, which are designed for complete specimen pages and would leak unrelated page styling into consuming applications. This first public component API is therefore a stable, usable foundation, not a claim that every gallery specimen has already been extracted as an independent factory.
 
@@ -184,7 +184,7 @@ import {
   createSegmentedControl,
   createHoldToConfirm,
   createAudioControl
-} from "./ui-patterns/index.js";
+} from "./ui-patterns/vengrathUI.js";
 
 document.body.append(
   createButton({ label: "Save changes", theme: "cyberpunk" }),
@@ -234,7 +234,7 @@ import {
   createAccordion,
   createToast,
   createProgress
-} from "./ui-patterns/index.js";
+} from "./ui-patterns/vengrathUI.js";
 
 const save = createButton({
   label: "Save changes",
@@ -274,4 +274,4 @@ The registry's `file` paths are relative to the `ui-patterns/` directory, not re
 
 ## Component extraction policy
 
-When a specimen from a source theme is promoted into the public library, implement its DOM structure and interaction once as a public factory, export it from `index.js`, style it using scoped `.ui-patterns-*` selectors, document it, and add it to the demo. Gallery engine code should demonstrate or register that shared implementation rather than becoming a second competing implementation. Theme-specific enhancement modules are an exception for behavior that genuinely cannot be expressed as theme tokens or factory options.
+When a specimen from a source theme is promoted into the public library, implement its DOM structure and interaction once as a public factory, export it from `vengrathUI.js`, style it using scoped `.ui-patterns-*` selectors, document it, and add it to the demo. Gallery engine code should demonstrate or register that shared implementation rather than becoming a second competing implementation. Theme-specific enhancement modules are an exception for behavior that genuinely cannot be expressed as theme tokens or factory options.
