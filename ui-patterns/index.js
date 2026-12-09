@@ -1,0 +1,306 @@
+/**
+ * Public entry point for the UI Patterns component library.
+ *
+ * Load css/components.css once in the consuming page. This module has no
+ * framework or runtime dependencies and creates native DOM elements.
+ */
+import { THEMES } from "./js/theme-registry.js";
+
+const THEME_ALIASES = Object.freeze({
+  cyberpunk: "cyberpunk-terminal",
+  dwarven: "dwarven-runes",
+  editorial: "vengrath-editorial",
+  "art-deco": "rich-art-deco",
+  "dark-academia": "arcane-dark-academia",
+  "vice-city": "vice-city-after-dark",
+  "snow-white": "blood-red-snow-white",
+  "belle-epoque": "belle-epoque-romana",
+  "orient-express": "orient-express",
+  "zlota": "zlota-herezja"
+});
+
+const THEME_IDS = new Set(THEMES.map(({ id }) => id));
+const BUTTON_VARIANTS = new Set(["primary", "secondary", "outline", "ghost", "danger"]);
+const BUTTON_SIZES = new Set(["small", "medium", "large"]);
+
+function resolveTheme(theme = "arcane-dark-academia") {
+  const resolved = THEME_ALIASES[theme] || theme;
+  if (!THEME_IDS.has(resolved)) {
+    throw new RangeError(
+      `Unknown UI Patterns theme "${theme}". Use a registered theme ID or supported alias.`
+    );
+  }
+  return resolved;
+}
+
+function applyAttributes(element, attributes) {
+  if (!attributes) return;
+  if (typeof attributes !== "object" || Array.isArray(attributes)) {
+    throw new TypeError("attributes must be an object of HTML attribute names and values.");
+  }
+  for (const [name, value] of Object.entries(attributes)) {
+    if (!/^[a-zA-Z_:][a-zA-Z0-9:._-]*$/.test(name) || /^on/i.test(name)) {
+      throw new TypeError(`Invalid or unsafe HTML attribute name: ${name}`);
+    }
+    if (value === null || value === undefined || value === false) continue;
+    if (value === true) element.setAttribute(name, "");
+    else element.setAttribute(name, String(value));
+  }
+}
+
+/**
+ * Create a themed native button.
+ *
+ * @param {object} options
+ * @param {string} options.label Visible button text.
+ * @param {"primary"|"secondary"|"outline"|"ghost"|"danger"} [options.variant="primary"]
+ * @param {string} [options.theme="arcane-dark-academia"] Registered theme ID or alias.
+ * @param {"small"|"medium"|"large"} [options.size="medium"]
+ * @param {boolean} [options.disabled=false]
+ * @param {string} [options.type="button"]
+ * @param {string} [options.className]
+ * @param {string} [options.id]
+ * @param {string} [options.title]
+ * @param {string} [options.ariaLabel]
+ * @param {(event: MouseEvent) => void} [options.onClick]
+ * @param {object} [options.attributes] Additional HTML attributes.
+ * @returns {HTMLButtonElement}
+ */
+export function createButton(options = {}) {
+  if (typeof document === "undefined" || typeof document.createElement !== "function") {
+    throw new Error("createButton() requires a browser DOM. Call it in a document context.");
+  }
+  if (!options || typeof options !== "object" || Array.isArray(options)) {
+    throw new TypeError("createButton() expects an options object.");
+  }
+
+  const {
+    label,
+    variant = "primary",
+    theme = "arcane-dark-academia",
+    size = "medium",
+    disabled = false,
+    type = "button",
+    className = "",
+    id,
+    title,
+    ariaLabel,
+    onClick,
+    attributes
+  } = options;
+
+  if (typeof label !== "string" || !label.trim()) {
+    throw new TypeError("createButton() requires a non-empty string label.");
+  }
+  if (!BUTTON_VARIANTS.has(variant)) {
+    throw new RangeError(`Unknown button variant "${variant}".`);
+  }
+  if (!BUTTON_SIZES.has(size)) {
+    throw new RangeError(`Unknown button size "${size}".`);
+  }
+  if (!["button", "submit", "reset"].includes(type)) {
+    throw new RangeError('Button type must be "button", "submit", or "reset".');
+  }
+  if (typeof onClick !== "undefined" && typeof onClick !== "function") {
+    throw new TypeError("onClick must be a function when provided.");
+  }
+
+  const element = document.createElement("button");
+  element.type = type;
+  element.textContent = label;
+  element.disabled = Boolean(disabled);
+  element.className = ["ui-patterns-button", className].filter(Boolean).join(" ");
+  element.dataset.uiComponent = "button";
+  element.dataset.uiVariant = variant;
+  element.dataset.uiSize = size;
+  element.dataset.uiTheme = resolveTheme(theme);
+
+  if (id) element.id = id;
+  if (title) element.title = title;
+  if (ariaLabel) element.setAttribute("aria-label", ariaLabel);
+  applyAttributes(element, attributes);
+  if (onClick) element.addEventListener("click", onClick);
+
+  return element;
+}
+
+
+/**
+ * Create an accessible, keyboard-operable segmented control.
+ * @param {{options:string[], value?:string, theme?:string, ariaLabel?:string, onChange?:(value:string)=>void}} options
+ * @returns {HTMLDivElement}
+ */
+export function createSegmentedControl(options = {}) {
+  if (typeof document === "undefined") throw new Error("createSegmentedControl() requires a browser DOM.");
+  if (!Array.isArray(options.options) || options.options.length < 2 ||
+      options.options.some(value => typeof value !== "string" || !value.trim())) {
+    throw new TypeError("options.options must contain at least two non-empty strings.");
+  }
+  if (options.onChange !== undefined && typeof options.onChange !== "function") {
+    throw new TypeError("onChange must be a function.");
+  }
+  const theme = resolveTheme(options.theme);
+  const root = document.createElement("div");
+  root.className = "ui-patterns-segmented";
+  root.dataset.uiTheme = theme;
+  root.setAttribute("role", "group");
+  root.setAttribute("aria-label", options.ariaLabel || "Choose an option");
+  const buttons = options.options.map((label, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "ui-patterns-segmented__option";
+    button.textContent = label;
+    button.dataset.value = label;
+    button.setAttribute("aria-pressed", "false");
+    button.tabIndex = -1;
+    button.addEventListener("click", () => select(index, true));
+    root.append(button);
+    return button;
+  });
+  let selected = Math.max(0, options.options.indexOf(options.value));
+  function select(index, notify) {
+    selected = index;
+    buttons.forEach((button, i) => {
+      const active = i === selected;
+      button.setAttribute("aria-pressed", String(active));
+      button.tabIndex = active ? 0 : -1;
+    });
+    if (notify) options.onChange?.(options.options[selected]);
+  }
+  root.addEventListener("keydown", event => {
+    let next = selected;
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (selected + 1) % buttons.length;
+    else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (selected - 1 + buttons.length) % buttons.length;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = buttons.length - 1;
+    else return;
+    event.preventDefault();
+    select(next, true);
+    buttons[next].focus();
+  });
+  select(selected, false);
+  return root;
+}
+
+/**
+ * Create a hold-to-confirm action button.
+ * @param {{label?:string, confirmedLabel?:string, duration?:number, theme?:string, variant?:string, onConfirm?:()=>void}} options
+ * @returns {HTMLButtonElement}
+ */
+export function createHoldToConfirm(options = {}) {
+  if (typeof document === "undefined") throw new Error("createHoldToConfirm() requires a browser DOM.");
+  const duration = options.duration ?? 1200;
+  if (!Number.isFinite(duration) || duration < 250) throw new RangeError("duration must be at least 250 milliseconds.");
+  if (options.onConfirm !== undefined && typeof options.onConfirm !== "function") throw new TypeError("onConfirm must be a function.");
+  const button = createButton({
+    label: options.label || "Hold to confirm",
+    variant: options.variant || "danger",
+    theme: options.theme,
+    className: "ui-patterns-hold",
+    title: "Press and hold until the action is confirmed."
+  });
+  let frame = 0;
+  let started = 0;
+  let complete = false;
+  const cancel = () => {
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
+    started = 0;
+    if (!complete) button.style.setProperty("--ui-hold-progress", "0%");
+  };
+  const finish = () => {
+    frame = 0;
+    complete = true;
+    button.disabled = true;
+    button.textContent = options.confirmedLabel || "Confirmed";
+    button.style.setProperty("--ui-hold-progress", "100%");
+    options.onConfirm?.();
+  };
+  const tick = now => {
+    const progress = Math.min(1, (now - started) / duration);
+    button.style.setProperty("--ui-hold-progress", (progress * 100) + "%");
+    if (progress >= 1) finish();
+    else frame = requestAnimationFrame(tick);
+  };
+  const start = () => {
+    if (frame || complete || button.disabled) return;
+    started = performance.now();
+    frame = requestAnimationFrame(tick);
+  };
+  button.addEventListener("pointerdown", event => { if (event.button === 0) { button.setPointerCapture?.(event.pointerId); start(); } });
+  button.addEventListener("pointerup", cancel);
+  button.addEventListener("pointercancel", cancel);
+  button.addEventListener("lostpointercapture", cancel);
+  button.addEventListener("pointerleave", cancel);
+  button.addEventListener("keydown", event => {
+    if (event.code === "Space" || event.code === "Enter") { event.preventDefault(); start(); }
+  });
+  button.addEventListener("keyup", event => { if (event.code === "Space" || event.code === "Enter") cancel(); });
+  button.addEventListener("blur", cancel);
+  return button;
+}
+
+/**
+ * Create an accessible volume dial and play/pause control.
+ * @param {{volume?:number, playing?:boolean, theme?:string, onVolumeChange?:(value:number)=>void, onPlayChange?:(playing:boolean)=>void}} options
+ * @returns {HTMLDivElement}
+ */
+export function createAudioControl(options = {}) {
+  if (typeof document === "undefined") throw new Error("createAudioControl() requires a browser DOM.");
+  let volume = Math.max(0, Math.min(100, Number(options.volume ?? 70)));
+  if (!Number.isFinite(volume)) throw new TypeError("volume must be a number from 0 to 100.");
+  let playing = Boolean(options.playing);
+  if (options.onVolumeChange !== undefined && typeof options.onVolumeChange !== "function") throw new TypeError("onVolumeChange must be a function.");
+  if (options.onPlayChange !== undefined && typeof options.onPlayChange !== "function") throw new TypeError("onPlayChange must be a function.");
+  const root = document.createElement("div");
+  root.className = "ui-patterns-audio";
+  root.dataset.uiTheme = resolveTheme(options.theme);
+  const dial = document.createElement("div");
+  dial.className = "ui-patterns-audio__dial";
+  const slider = document.createElement("input");
+  slider.type = "range";
+  slider.min = "0"; slider.max = "100"; slider.step = "1";
+  slider.value = String(volume);
+  slider.setAttribute("aria-label", "Volume");
+  slider.className = "ui-patterns-audio__range";
+  const toggle = createButton({ label: playing ? "Pause" : "Play", variant: "secondary", theme: options.theme, className: "ui-patterns-audio__toggle", ariaLabel: playing ? "Pause audio" : "Play audio" });
+  toggle.setAttribute("aria-pressed", String(playing));
+  const readout = document.createElement("output");
+  readout.className = "ui-patterns-audio__readout";
+  const update = () => { slider.value = String(volume); readout.value = "Volume · " + volume + "%"; readout.textContent = readout.value; };
+  slider.addEventListener("input", () => { volume = Number(slider.value); update(); options.onVolumeChange?.(volume); });
+  toggle.addEventListener("click", () => {
+    playing = !playing;
+    toggle.textContent = playing ? "Pause" : "Play";
+    toggle.setAttribute("aria-label", playing ? "Pause audio" : "Play audio");
+    toggle.setAttribute("aria-pressed", String(playing));
+    options.onPlayChange?.(playing);
+  });
+  dial.append(slider);
+  root.append(dial, toggle, readout);
+  update();
+  return root;
+}
+
+export { THEMES };
+export const UI_PATTERNS_VERSION = "1.0.0";
+
+export {
+  createBadge, createToggleSwitch, createAccordion, createModal, createToast,
+  createProgress, createRating, createTextInput, createTextarea, createCheckbox,
+  createSelect, createTooltip, createPopover, createSkeleton, createEmptyState,
+  createFilterChips, createPagination, createTabs, createBreadcrumbs, createStepper,
+  createSlider, createCard, createLink, createSearchInput, createDateInput,
+  createRadioGroup, createFileDropzone
+} from "./js/components.js";
+
+export {
+  createDrawer, createCommandPalette, createCarousel, createSortableTable,
+  createPasswordStrength, createMultiStepForm, createWheelPicker, createMarquee,
+  createUndoAction, createConnectionStatus, createLoadingState, createMenu,
+  createAutocomplete, createMultiSelect, createDynamicIsland, createTiltCard,
+  createFileNavigation, createCitation, createNotificationCenter,
+  createMagneticButton, createDockNavigation, createRadialMenu, createToolbar,
+  createMegaMenu, createContextMenu, createCompareSlider, createFlipCard,
+  createInlineValidation
+} from "./js/advanced-components.js";

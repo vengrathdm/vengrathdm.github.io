@@ -1,0 +1,30 @@
+{
+  "name": "@vengrath/ui-patterns",
+  "version": "1.0.0",
+  "description": "Framework-independent, themeable UI components and interactive specimens.",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./styles.css": "./css/components.css",
+    "./themes": "./js/theme-registry.js"
+  },
+  "files": [
+    "index.js",
+    "README.md",
+    "API.md",
+    "THEME-MIGRATION.md",
+    "js/theme-registry.js",
+    "js/components.js",
+    "js/advanced-components.js",
+    "css/components.css",
+    "css/themes/",
+    "themes/"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED"
+}

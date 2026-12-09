@@ -9,9 +9,22 @@ Open `index.html` through an HTTP(S) server (GitHub Pages works). Native JavaScr
 ```text
 ui-patterns/
 ├── index.html
+├── index.js
+├── component-demo.html
+├── assets/
+│   ├── compare-before.svg
+│   └── compare-after.svg
+├── scripts/
+│   └── validate.mjs
 ├── README.md
+├── API.md
+├── THEME-MIGRATION.md
+├── package.json
 ├── css/
-│   └── gallery.css
+│   ├── gallery.css
+│   ├── components.css
+│   └── themes/
+│       └── _template.css
 ├── js/
 │   ├── gallery.js
 │   ├── theme-registry.js
@@ -19,19 +32,11 @@ ui-patterns/
 │   ├── theme-page.js
 │   ├── specimen-engine.js
 │   ├── specimen-bridge.js
+│   ├── components.js
+│   ├── advanced-components.js
 │   ├── specimens/
-│   │   ├── button.js
-│   │   ├── audio-control.js
-│   │   ├── gooey-tabs.js
-│   │   └── hold-to-confirm/
 │   ├── engines/
-│   │   ├── base.js
-│   │   ├── cursed.js
-│   │   ├── cyberpunk.js
-│   │   ├── dwarven.js
-│   │   └── zlota.js
 │   └── theme-enhancements/
-│       └── [theme-specific modules]
 └── themes/
     └── [one standalone HTML page per theme]
 ```
@@ -115,3 +120,158 @@ Preserve the interaction contract of established specimens, especially the Gooey
 ## Verification
 
 Use an HTTP(S) server, then check the gallery picker, all theme switches, hash/local-storage restoration, synchronized tabs and search, Button skin transfer, and representative specimen interactions. Source-level syntax checks do not replace browser testing.
+
+
+## Public JavaScript component API
+
+The folder is also an installable/no-build JavaScript component package. The public entry point is `index.js`; it creates native DOM elements and does not depend on the gallery, an iframe, a framework, or a build step.
+
+Load the component stylesheet once:
+
+```html
+<link rel="stylesheet" href="./ui-patterns/css/components.css">
+<script type="module">
+  import { createButton } from "./ui-patterns/index.js";
+
+  const button = createButton({
+    variant: "primary",
+    theme: "cyberpunk",
+    label: "Save changes",
+    onClick: () => console.log("Saved")
+  });
+
+  document.body.append(button);
+</script>
+```
+
+For npm-style package use, the package metadata exposes the root module as `@vengrath/ui-patterns`, and the stylesheet as `@vengrath/ui-patterns/styles.css`. The package currently has no build step or runtime dependencies.
+
+### createButton(options)
+
+Returns an `HTMLButtonElement`. Supported options are:
+
+| Option | Values / type | Default |
+|---|---|---|
+| `label` | non-empty string | required |
+| `variant` | `primary`, `secondary`, `outline`, `ghost`, `danger` | `primary` |
+| `theme` | registered theme ID or alias | `arcane-dark-academia` |
+| `size` | `small`, `medium`, `large` | `medium` |
+| `disabled` | boolean | `false` |
+| `type` | `button`, `submit`, `reset` | `button` |
+| `className` | additional CSS class string | empty |
+| `id`, `title`, `ariaLabel` | strings | omitted |
+| `onClick` | click event callback | omitted |
+| `attributes` | object of additional HTML attributes | omitted |
+
+The short alias `cyberpunk` resolves to the registered `cyberpunk-terminal` theme. Other aliases are declared in `index.js`; every canonical theme ID is accepted directly. Unknown themes, variants, sizes and button types throw descriptive errors rather than silently falling back.
+
+Theme styling is deliberately component-scoped. The library stylesheet supplies a consistent semantic variant system and per-theme tokens; it does not import the large theme-page stylesheets, which are designed for complete specimen pages and would leak unrelated page styling into consuming applications. This first public component API is therefore a stable, usable foundation, not a claim that every gallery specimen has already been extracted as an independent factory.
+
+### Package development and limitations
+
+The package is browser-DOM oriented: call factories after a document exists. It is not currently an SSR renderer. The gallery remains available through `index.html`, independently of the public component entry point. Keep the two responsibilities separate: gallery engines preserve the original demonstrations, while public factories expose stable, independently consumable components.
+
+Before publishing to a package registry, replace the repository's `UNLICENSED` package license value with the intended license and decide whether the package should be published publicly.
+
+
+### Additional component factories
+
+The public entry point also exports `createSegmentedControl()`, `createHoldToConfirm()`, and `createAudioControl()`. They return native DOM elements and use the same registered theme names.
+
+```js
+import {
+  createButton,
+  createSegmentedControl,
+  createHoldToConfirm,
+  createAudioControl
+} from "./ui-patterns/index.js";
+
+document.body.append(
+  createButton({ label: "Save changes", theme: "cyberpunk" }),
+  createSegmentedControl({
+    options: ["Day", "Week", "Month"],
+    value: "Week",
+    onChange: value => console.log("View:", value)
+  }),
+  createHoldToConfirm({
+    label: "Hold to delete",
+    duration: 1200,
+    onConfirm: () => console.log("Confirmed")
+  }),
+  createAudioControl({
+    volume: 70,
+    onVolumeChange: value => console.log("Volume:", value),
+    onPlayChange: playing => console.log("Playing:", playing)
+  })
+);
+```
+
+`createSegmentedControl` supports arrow-key navigation, Home/End, focus management, and `aria-pressed` state. `createHoldToConfirm` requires a continuous pointer or Space/Enter hold and cancels its progress when the hold is released or interrupted. `createAudioControl` provides a native range slider and a separate play/pause state; it is a UI control only and does not create or play audio itself.
+
+
+A structural validator is provided at `ui-patterns/scripts/validate.mjs`. Run it from the repository root with `node ui-patterns/scripts/validate.mjs`; it checks all 22 theme registry paths, required theme-page hooks, component theme-token coverage, the 59 factory declarations, API documentation, demo coverage, and package contents. `.github/workflows/ui-patterns-validation.yml` also runs JavaScript syntax checks and this validator in GitHub Actions. This is a structural check, not a substitute for browser interaction or visual regression testing.
+
+## Public component catalogue
+
+The public entry point exports 59 native-DOM factories from one import path. Include `css/components.css` once; pass the canonical theme ID in each factory's `theme` option. Full signatures, required and optional parameters, return types, callbacks, and accessibility behavior are documented in the [Public API reference](./API.md).
+
+| Area | Factories |
+|---|---|
+| Actions and controls | `createButton`, `createMagneticButton`, `createToggleSwitch`, `createSegmentedControl`, `createHoldToConfirm`, `createAudioControl`, `createRating`, `createSlider`, `createCheckbox`, `createRadioGroup` |
+| Navigation | `createTabs`, `createBreadcrumbs`, `createStepper`, `createPagination`, `createFileNavigation`, `createDockNavigation` |
+| Menus and overlays | `createModal`, `createDrawer`, `createPopover`, `createTooltip`, `createCommandPalette`, `createMenu`, `createRadialMenu`, `createToolbar`, `createMegaMenu`, `createContextMenu` |
+| Search and data entry | `createSearchInput`, `createAutocomplete`, `createTextInput`, `createTextarea`, `createDateInput`, `createSelect`, `createMultiSelect`, `createFileDropzone`, `createFilterChips`, `createPasswordStrength`, `createMultiStepForm`, `createWheelPicker`, `createInlineValidation` |
+| Content and feedback | `createCard`, `createLink`, `createAccordion`, `createBadge`, `createProgress`, `createToast`, `createSkeleton`, `createEmptyState`, `createCarousel`, `createSortableTable`, `createMarquee`, `createUndoAction`, `createConnectionStatus`, `createLoadingState`, `createDynamicIsland`, `createTiltCard`, `createCitation`, `createNotificationCenter`, `createCompareSlider`, `createFlipCard` |
+
+All factories return native DOM nodes. Form factories expose their underlying input as `.control` where applicable. Stateful controls expose callbacks or small imperative methods where documented in their JSDoc. The API does not include framework bindings, application data fetching, routing, or destructive side effects.
+
+Example:
+
+```js
+import {
+  createButton,
+  createTabs,
+  createAccordion,
+  createToast,
+  createProgress
+} from "./ui-patterns/index.js";
+
+const save = createButton({
+  label: "Save changes",
+  variant: "primary",
+  theme: "cyberpunk",
+  onClick: () => console.log("Save requested")
+});
+
+const tabs = createTabs({
+  theme: "cyberpunk",
+  tabs: [
+    { label: "Overview", content: "Overview content" },
+    { label: "Details", content: "Details content" }
+  ]
+});
+
+const faq = createAccordion({
+  theme: "cyberpunk",
+  items: [{ title: "How does it work?", content: "It uses native DOM." }]
+});
+
+const progress = createProgress({ label: "Upload", value: 45, theme: "cyberpunk" });
+const notice = createToast({ message: "Saved", tone: "success", theme: "cyberpunk" });
+
+document.body.append(save, tabs, faq, progress, notice);
+```
+
+The standalone [component demo](./component-demo.html) demonstrates the initial interaction patterns and representative catalogue factories. Keep it updated whenever new public factories are added. The advanced display factories are intentionally generic primitives; they do not attempt to reproduce every highly bespoke visual effect in the historical specimen HTML.
+
+## Strict theme migration policy
+
+**Do not migrate a theme by copying its full HTML into the library.** The source HTML is a visual and behavioral reference. Production theme HTML, theme token CSS, reusable component factories, and gallery registration are separate layers.
+
+The mandatory, exact process is documented in [THEME-MIGRATION.md](./THEME-MIGRATION.md). Follow it for every new theme. In summary, preserve the original experiment, create `themes/<theme-id>.html`, retain the `#lab-tabs` and `#lab-panels` hooks, load `../js/theme-page.js`, create `css/themes/<theme-id>.css` with the required `--ui-theme-*` tokens, add a registry entry whose `file` begins with `themes/`, and add the theme's tokens to `css/components.css`. A theme is incomplete until the browser verification checklist in that document passes.
+
+The registry's `file` paths are relative to the `ui-patterns/` directory, not relative to the theme HTML file. Example: `file: "themes/my-new-theme.html"`.
+
+## Component extraction policy
+
+When a specimen from a source theme is promoted into the public library, implement its DOM structure and interaction once as a public factory, export it from `index.js`, style it using scoped `.ui-patterns-*` selectors, document it, and add it to the demo. Gallery engine code should demonstrate or register that shared implementation rather than becoming a second competing implementation. Theme-specific enhancement modules are an exception for behavior that genuinely cannot be expressed as theme tokens or factory options.

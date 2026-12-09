@@ -1,0 +1,215 @@
+import { THEMES } from "./theme-registry.js";
+const IDS = new Set(THEMES.map(theme => theme.id));
+const ALIASES = { cyberpunk:"cyberpunk-terminal", dwarven:"dwarven-runes", editorial:"vengrath-editorial", "art-deco":"rich-art-deco", "dark-academia":"arcane-dark-academia", "vice-city":"vice-city-after-dark", "snow-white":"blood-red-snow-white", "belle-epoque":"belle-epoque-romana", zlota:"zlota-herezja" };
+function root(tag, cls, theme) { const el=document.createElement(tag); el.className=cls; const id=ALIASES[theme]||theme||"arcane-dark-academia"; if(!IDS.has(id)) throw new RangeError("Unknown UI Patterns theme: "+id); el.dataset.uiTheme=id; return el; }
+function text(v,n) { if(typeof v!=="string"||!v.trim()) throw new TypeError(n+" must be a non-empty string."); return v; }
+function fn(v,n) { if(v!==undefined&&typeof v!=="function") throw new TypeError(n+" must be a function."); }
+function safeHref(v) { text(v,"href"); if(/^\s*(javascript|data|vbscript):/i.test(v)) throw new TypeError("href must not use an executable or data URL scheme."); return v; }
+
+export function createDrawer({ title, content, side="right", theme, onClose }={}) {
+  text(title,"title"); fn(onClose,"onClose"); if(!["left","right"].includes(side)) throw new RangeError("side must be left or right.");
+  const dialog=root("dialog","ui-patterns-drawer",theme); dialog.dataset.side=side;
+  const head=document.createElement("header"); const h=document.createElement("h2"); h.textContent=title;
+  const close=document.createElement("button"); close.type="button"; close.textContent="Close"; close.addEventListener("click",()=>dialog.close()); head.append(h,close);
+  const body=document.createElement("div"); body.className="ui-patterns-drawer__content"; if(content instanceof Node) body.append(content); else body.textContent=String(content??"");
+  dialog.append(head,body); dialog.addEventListener("close",()=>onClose?.()); dialog.openDrawer=()=>dialog.showModal(); return dialog;
+}
+
+export function createCommandPalette({ commands, placeholder="Type a command…", theme, onSelect }={}) {
+  if(!Array.isArray(commands)||!commands.length) throw new TypeError("commands must be a non-empty array."); fn(onSelect,"onSelect");
+  const dialog=root("dialog","ui-patterns-command-palette",theme);
+  const input=document.createElement("input"); input.type="search"; input.placeholder=placeholder; input.setAttribute("aria-label",placeholder);
+  const list=document.createElement("div"); list.setAttribute("role","listbox");
+  commands.forEach((command,index)=>{ text(command?.label,"command label"); if(typeof command.action!=="function") throw new TypeError("Each command requires an action function."); const button=document.createElement("button"); button.type="button"; button.textContent=command.label; button.setAttribute("role","option"); button.addEventListener("click",()=>{ command.action(); onSelect?.(command,index); dialog.close(); }); list.append(button); });
+  input.addEventListener("input",()=>{ const q=input.value.toLocaleLowerCase(); [...list.children].forEach((item,i)=>{ item.hidden=!commands[i].label.toLocaleLowerCase().includes(q); }); });
+  dialog.append(input,list); dialog.openPalette=()=>{dialog.showModal();input.value="";input.dispatchEvent(new Event("input"));input.focus();}; return dialog;
+}
+
+export function createCarousel({ items, initialIndex=0, label="Carousel", theme, onChange }={}) {
+  if(!Array.isArray(items)||!items.length) throw new TypeError("items must be a non-empty array."); fn(onChange,"onChange");
+  if(!Number.isInteger(initialIndex)||initialIndex<0||initialIndex>=items.length) throw new RangeError("initialIndex out of range.");
+  const wrap=root("section","ui-patterns-carousel",theme); wrap.setAttribute("aria-label",label);
+  const viewport=document.createElement("div"); viewport.className="ui-patterns-carousel__viewport";
+  const prev=document.createElement("button"); prev.type="button"; prev.textContent="Previous";
+  const next=document.createElement("button"); next.type="button"; next.textContent="Next";
+  const status=document.createElement("output"); status.setAttribute("aria-live","polite");
+  let index=initialIndex;
+  function render(){ viewport.replaceChildren(); const item=items[index]; if(item instanceof Node) viewport.append(item); else viewport.textContent=String(item); status.textContent=(index+1)+" of "+items.length; prev.disabled=index===0; next.disabled=index===items.length-1; }
+  prev.addEventListener("click",()=>{if(index>0){index--;render();onChange?.(index);}});
+  next.addEventListener("click",()=>{if(index<items.length-1){index++;render();onChange?.(index);}});
+  wrap.append(viewport,prev,status,next); render(); wrap.goTo=nextIndex=>{if(!Number.isInteger(nextIndex)||nextIndex<0||nextIndex>=items.length)throw new RangeError("carousel index out of range.");index=nextIndex;render();onChange?.(index);}; return wrap;
+}
+
+export function createSortableTable({ columns, rows, theme, caption="Sortable data" }={}) {
+  if(!Array.isArray(columns)||!columns.length||!Array.isArray(rows)) throw new TypeError("columns and rows arrays are required.");
+  const table=root("table","ui-patterns-table",theme); const cap=document.createElement("caption");cap.textContent=caption;table.append(cap);
+  const head=document.createElement("thead"),tr=document.createElement("tr");let sortKey=null,direction=1;const body=document.createElement("tbody");
+  columns.forEach(col=>{text(col?.key,"column key");text(col?.label,"column label");const th=document.createElement("th");const b=document.createElement("button");b.type="button";b.textContent=col.label;b.addEventListener("click",()=>{direction=sortKey===col.key?-direction:1;sortKey=col.key;render();});th.append(b);tr.append(th);});
+  head.append(tr);table.append(head,body);
+  function render(){body.replaceChildren();const data=[...rows];if(sortKey)data.sort((a,b)=>String(a[sortKey]??"").localeCompare(String(b[sortKey]??""),undefined,{numeric:true})*direction);data.forEach(row=>{const line=document.createElement("tr");columns.forEach(col=>{const td=document.createElement("td");td.textContent=String(row[col.key]??"");line.append(td);});body.append(line);});}
+  render();return table;
+}
+
+export function createPasswordStrength({ label="Password", theme, onStrength }={}) {
+  text(label,"label");fn(onStrength,"onStrength");
+  const wrap=root("div","ui-patterns-password",theme);const input=document.createElement("input");input.type="password";input.autocomplete="new-password";input.setAttribute("aria-label",label);
+  const meter=document.createElement("progress");meter.max=4;meter.value=0;meter.setAttribute("aria-label","Password strength");
+  const output=document.createElement("output");output.textContent="No password";
+  input.addEventListener("input",()=>{const v=input.value;let score=0;if(v.length>=8)score++;if(/[A-Z]/.test(v)&&/[a-z]/.test(v))score++;if(/\d/.test(v))score++;if(/[^A-Za-z0-9]/.test(v))score++;meter.value=score;output.textContent=["Very weak","Weak","Fair","Good","Strong"][score];onStrength?.({score,label:output.textContent});});
+  wrap.append(input,meter,output);wrap.control=input;return wrap;
+}
+
+export function createMultiStepForm({ steps, theme, onComplete, onStepChange }={}) {
+  if(!Array.isArray(steps)||!steps.length)throw new TypeError("steps must be a non-empty array.");fn(onComplete,"onComplete");fn(onStepChange,"onStepChange");
+  const rootEl=root("section","ui-patterns-multistep",theme);const title=document.createElement("h3"),content=document.createElement("div"),actions=document.createElement("div");actions.className="ui-patterns-multistep__actions";
+  const back=document.createElement("button");back.type="button";back.textContent="Back";const next=document.createElement("button");next.type="button";next.textContent="Next";
+  let index=0;
+  function render(){const step=steps[index];text(step?.title,"step title");title.textContent=step.title;content.replaceChildren();if(step.content instanceof Node)content.append(step.content);else content.textContent=String(step.content??"");back.disabled=index===0;next.textContent=index===steps.length-1?"Finish":"Next";}
+  back.addEventListener("click",()=>{if(index>0){index--;render();onStepChange?.(index);}});
+  next.addEventListener("click",()=>{if(index<steps.length-1){index++;render();onStepChange?.(index);}else onComplete?.();});
+  actions.append(back,next);rootEl.append(title,content,actions);render();rootEl.goTo=indexTo=>{if(!Number.isInteger(indexTo)||indexTo<0||indexTo>=steps.length)throw new RangeError("step index out of range.");index=indexTo;render();onStepChange?.(index);};return rootEl;
+}
+
+export function createWheelPicker({ options, value, label="Choose an option", theme, onChange }={}) {
+  if(!Array.isArray(options)||!options.length||options.some(x=>typeof x!=="string"))throw new TypeError("options must be a non-empty array of strings.");fn(onChange,"onChange");
+  const rootEl=root("label","ui-patterns-wheel",theme);const caption=document.createElement("span");caption.textContent=label;const select=document.createElement("select");select.setAttribute("aria-label",label);
+  options.forEach(item=>{const o=document.createElement("option");o.value=item;o.textContent=item;select.append(o);});if(value!==undefined)select.value=value;
+  select.addEventListener("change",()=>onChange?.(select.value));rootEl.append(caption,select);rootEl.control=select;return rootEl;
+}
+
+export function createMarquee({ items, separator=" • ", theme, pauseOnHover=true }={}) {
+  if(!Array.isArray(items)||!items.length)throw new TypeError("items must be a non-empty array of strings.");
+  const rootEl=root("div","ui-patterns-marquee",theme);rootEl.setAttribute("aria-label",items.join(", "));
+  const track=document.createElement("div");track.className="ui-patterns-marquee__track";const content=items.join(separator)+" "+separator+" "+items.join(separator);track.textContent=content;rootEl.append(track);
+  if(pauseOnHover)rootEl.addEventListener("mouseenter",()=>track.style.animationPlayState="paused");
+  if(pauseOnHover)rootEl.addEventListener("mouseleave",()=>track.style.animationPlayState="running");
+  return rootEl;
+}
+
+export function createUndoAction({ message="Action completed", undoLabel="Undo", duration=5000, theme, onUndo, onCommit }={}) {
+  text(message,"message");fn(onUndo,"onUndo");fn(onCommit,"onCommit");if(!Number.isFinite(duration)||duration<0)throw new RangeError("duration must be zero or positive.");
+  const rootEl=root("div","ui-patterns-undo",theme);const msg=document.createElement("span");msg.textContent=message;const undo=document.createElement("button");undo.type="button";undo.textContent=undoLabel;let timer=null,settled=false;
+  const commit=()=>{if(settled)return;settled=true;undo.disabled=true;onCommit?.();};
+  undo.addEventListener("click",()=>{if(settled)return;settled=true;clearTimeout(timer);rootEl.remove();onUndo?.();});
+  rootEl.append(msg,undo);rootEl.commit=commit;rootEl.start=()=>{if(timer)clearTimeout(timer);if(duration===0)commit();else timer=setTimeout(commit,duration);};rootEl.start();return rootEl;
+}
+
+export function createConnectionStatus({ online=typeof navigator!=="undefined"?navigator.onLine:true, theme, onChange }={}) {
+  fn(onChange,"onChange");const rootEl=root("span","ui-patterns-connection",theme);
+  const render=(value,notify=false)=>{rootEl.dataset.online=String(Boolean(value));rootEl.textContent=value?"Online":"Offline";if(notify)onChange?.(Boolean(value));};
+  const handleOnline=()=>render(true,true),handleOffline=()=>render(false,true);
+  render(Boolean(online));window.addEventListener("online",handleOnline);window.addEventListener("offline",handleOffline);
+  rootEl.destroy=()=>{window.removeEventListener("online",handleOnline);window.removeEventListener("offline",handleOffline);};return rootEl;
+}
+
+export function createLoadingState({ label="Loading", fullScreen=false, theme }={}) {
+  text(label,"label");const rootEl=root(fullScreen?"div":"section","ui-patterns-loading",theme);rootEl.dataset.fullScreen=String(Boolean(fullScreen));rootEl.setAttribute("role","status");rootEl.setAttribute("aria-live","polite");const spinner=document.createElement("span");spinner.setAttribute("aria-hidden","true");spinner.className="ui-patterns-loading__spinner";const msg=document.createElement("span");msg.textContent=label;rootEl.append(spinner,msg);return rootEl;
+}
+
+export function createMenu({ label="Actions", items, theme }={}) {
+  text(label,"label");if(!Array.isArray(items)||!items.length)throw new TypeError("items must be a non-empty array.");
+  const rootEl=root("div","ui-patterns-menu",theme);const trigger=document.createElement("button");trigger.type="button";trigger.textContent=label;trigger.setAttribute("aria-expanded","false");const menu=document.createElement("div");menu.setAttribute("role","menu");menu.hidden=true;
+  items.forEach(item=>{text(item?.label,"menu item label");if(typeof item.action!=="function")throw new TypeError("Each menu item requires an action.");const b=document.createElement("button");b.type="button";b.textContent=item.label;b.setAttribute("role","menuitem");b.addEventListener("click",()=>{item.action();menu.hidden=true;trigger.setAttribute("aria-expanded","false");trigger.focus();});menu.append(b);});
+  trigger.addEventListener("click",()=>{menu.hidden=!menu.hidden;trigger.setAttribute("aria-expanded",String(!menu.hidden));if(!menu.hidden)menu.querySelector("button")?.focus();});
+  rootEl.addEventListener("keydown",event=>{if(event.key==="Escape"){menu.hidden=true;trigger.setAttribute("aria-expanded","false");trigger.focus();}});rootEl.append(trigger,menu);return rootEl;
+}
+
+export function createAutocomplete({ label="Search", suggestions, value="", theme, onSelect }={}) {
+  text(label,"label");if(!Array.isArray(suggestions))throw new TypeError("suggestions must be an array.");fn(onSelect,"onSelect");
+  const rootEl=root("div","ui-patterns-autocomplete",theme);const input=document.createElement("input");input.type="search";input.value=value;input.setAttribute("aria-label",label);const list=document.createElement("ul");list.setAttribute("role","listbox");list.hidden=true;
+  function render(){list.replaceChildren();const matches=suggestions.filter(x=>String(x).toLocaleLowerCase().includes(input.value.toLocaleLowerCase())).slice(0,8);matches.forEach(item=>{const li=document.createElement("li");const b=document.createElement("button");b.type="button";b.textContent=item;b.setAttribute("role","option");b.addEventListener("click",()=>{input.value=item;list.hidden=true;onSelect?.(item);});li.append(b);list.append(li);});list.hidden=!matches.length||!input.value;}
+  input.addEventListener("input",render);input.addEventListener("focus",render);input.addEventListener("keydown",e=>{if(e.key==="Escape")list.hidden=true;});rootEl.append(input,list);rootEl.control=input;return rootEl;
+}
+
+export function createMultiSelect({ label="Choose options", options, selected=[], theme, onChange }={}) {
+  text(label,"label");if(!Array.isArray(options)||!options.length)throw new TypeError("options must be a non-empty array.");fn(onChange,"onChange");
+  const rootEl=root("fieldset","ui-patterns-multiselect",theme);const legend=document.createElement("legend");legend.textContent=label;rootEl.append(legend);const active=new Set(selected);
+  options.forEach(item=>{text(item,"option");const row=document.createElement("label");const input=document.createElement("input");input.type="checkbox";input.value=item;input.checked=active.has(item);input.addEventListener("change",()=>{if(input.checked)active.add(item);else active.delete(item);onChange?.([...active]);});const span=document.createElement("span");span.textContent=item;row.append(input,span);rootEl.append(row);});return rootEl;
+}
+
+export function createDynamicIsland({ message="Ready", tone="neutral", theme }={}) {
+  text(message,"message");const rootEl=root("div","ui-patterns-dynamic-island",theme);rootEl.dataset.tone=tone;rootEl.setAttribute("role","status");rootEl.setAttribute("aria-live","polite");rootEl.textContent=message;rootEl.setMessage=(next,nextTone=tone)=>{text(next,"message");rootEl.textContent=next;rootEl.dataset.tone=nextTone;};return rootEl;
+}
+
+export function createTiltCard({ title, content, intensity=8, theme }={}) {
+  text(title,"title");if(!Number.isFinite(intensity)||intensity<0||intensity>20)throw new RangeError("intensity must be between 0 and 20.");
+  const card=root("article","ui-patterns-tilt-card",theme);const h=document.createElement("h3");h.textContent=title;const body=document.createElement("div");if(content instanceof Node)body.append(content);else body.textContent=String(content??"");card.append(h,body);
+  card.addEventListener("pointermove",event=>{if(typeof matchMedia==="function"&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;const r=card.getBoundingClientRect();const x=(event.clientX-r.left)/r.width-.5,y=(event.clientY-r.top)/r.height-.5;card.style.transform="perspective(700px) rotateX("+(-y*intensity)+"deg) rotateY("+(x*intensity)+"deg)";});
+  card.addEventListener("pointerleave",()=>{card.style.transform="";});return card;
+}
+
+export function createFileNavigation({ items, theme, onSelect }={}) {
+  if(!Array.isArray(items)||!items.length)throw new TypeError("items must be a non-empty array.");fn(onSelect,"onSelect");
+  const rootEl=root("nav","ui-patterns-file-navigation",theme);rootEl.setAttribute("aria-label","File navigation");const list=document.createElement("ul");
+  items.forEach(item=>{text(item?.label,"item label");const li=document.createElement("li");const b=document.createElement("button");b.type="button";b.textContent=item.label;b.addEventListener("click",()=>onSelect?.(item));li.append(b);list.append(li);});rootEl.append(list);return rootEl;
+}
+
+export function createCitation({ quote, source, href, theme }={}) {
+  text(quote,"quote");text(source,"source");const rootEl=root("figure","ui-patterns-citation",theme);const block=document.createElement("blockquote");block.textContent=quote;const caption=document.createElement("figcaption");
+  if(href){const a=document.createElement("a");a.href=safeHref(href);a.textContent=source;caption.append(a);}else caption.textContent=source;
+  rootEl.append(block,caption);return rootEl;
+}
+
+export function createNotificationCenter({ title="Notifications", theme }={}) {
+  const rootEl=root("section","ui-patterns-notification-center",theme);const heading=document.createElement("h3");heading.textContent=title;const list=document.createElement("ul");rootEl.append(heading,list);
+  rootEl.addNotification=message=>{text(message,"notification");const li=document.createElement("li");li.textContent=message;list.prepend(li);return li;};
+  rootEl.clear=()=>list.replaceChildren();return rootEl;
+}
+
+export function createMagneticButton({ label, theme, onClick, strength=10 }={}) {
+  text(label,"label");fn(onClick,"onClick");if(!Number.isFinite(strength)||strength<0||strength>24)throw new RangeError("strength must be between 0 and 24.");
+  const button=root("button","ui-patterns-magnetic-button",theme);button.type="button";button.textContent=label;if(onClick)button.addEventListener("click",onClick);
+  button.addEventListener("pointermove",event=>{if(typeof matchMedia==="function"&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;const r=button.getBoundingClientRect();const x=(event.clientX-r.left)/r.width-.5,y=(event.clientY-r.top)/r.height-.5;button.style.transform="translate("+x*strength+"px,"+y*strength+"px)";});
+  button.addEventListener("pointerleave",()=>{button.style.transform="";});return button;
+}
+
+export function createDockNavigation({ items, theme, onSelect }={}) {
+  if(!Array.isArray(items)||!items.length)throw new TypeError("items must be a non-empty array.");fn(onSelect,"onSelect");
+  const nav=root("nav","ui-patterns-dock",theme);nav.setAttribute("aria-label","Primary navigation");
+  items.forEach((item,index)=>{text(item?.label,"item label");const b=document.createElement("button");b.type="button";b.textContent=item.icon||item.label;b.title=item.label;b.setAttribute("aria-label",item.label);b.setAttribute("aria-current",String(Boolean(item.current)));b.addEventListener("click",()=>{nav.querySelectorAll("button").forEach(x=>x.removeAttribute("aria-current"));b.setAttribute("aria-current","page");onSelect?.(item,index);});nav.append(b);});return nav;
+}
+
+export function createRadialMenu({ label="Open actions", items, theme }={}) {
+  text(label,"label");if(!Array.isArray(items)||!items.length||items.length>8)throw new TypeError("items must contain between one and eight actions.");
+  const wrap=root("div","ui-patterns-radial-menu",theme);const trigger=document.createElement("button");trigger.type="button";trigger.textContent=label;trigger.setAttribute("aria-expanded","false");const menu=document.createElement("div");menu.className="ui-patterns-radial-menu__items";menu.hidden=true;
+  items.forEach(item=>{text(item?.label,"item label");if(typeof item.action!=="function")throw new TypeError("Each radial item requires an action.");const b=document.createElement("button");b.type="button";b.textContent=item.label;b.addEventListener("click",()=>{item.action();menu.hidden=true;trigger.setAttribute("aria-expanded","false");trigger.focus();});menu.append(b);});
+  trigger.addEventListener("click",()=>{menu.hidden=!menu.hidden;trigger.setAttribute("aria-expanded",String(!menu.hidden));});wrap.append(trigger,menu);return wrap;
+}
+
+export function createToolbar({ items, theme, label="Toolbar" }={}) {
+  text(label,"label");if(!Array.isArray(items)||!items.length)throw new TypeError("items must be a non-empty array.");
+  const nav=root("nav","ui-patterns-toolbar",theme);nav.setAttribute("aria-label",label);
+  items.forEach(item=>{text(item?.label,"item label");if(typeof item.action!=="function")throw new TypeError("Each toolbar item requires an action.");const b=document.createElement("button");b.type="button";b.textContent=item.label;b.addEventListener("click",item.action);nav.append(b);});return nav;
+}
+
+export function createMegaMenu({ label="Explore", sections, theme }={}) {
+  text(label,"label");if(!Array.isArray(sections)||!sections.length)throw new TypeError("sections must be a non-empty array.");
+  const wrap=root("div","ui-patterns-mega-menu",theme);const trigger=document.createElement("button");trigger.type="button";trigger.textContent=label;trigger.setAttribute("aria-expanded","false");const panel=document.createElement("div");panel.className="ui-patterns-mega-menu__panel";panel.hidden=true;
+  sections.forEach(section=>{text(section?.title,"section title");const group=document.createElement("section");const h=document.createElement("h3");h.textContent=section.title;group.append(h);(section.items||[]).forEach(item=>{text(item?.label,"link label");const a=document.createElement("a");a.href=safeHref(item.href);a.textContent=item.label;group.append(a);});panel.append(group);});
+  trigger.addEventListener("click",()=>{panel.hidden=!panel.hidden;trigger.setAttribute("aria-expanded",String(!panel.hidden));});wrap.append(trigger,panel);return wrap;
+}
+
+export function createContextMenu({ label="More options", items, theme }={}) {
+  text(label,"label");if(!Array.isArray(items)||!items.length)throw new TypeError("items must be a non-empty array.");
+  const wrap=root("div","ui-patterns-context-menu",theme);const trigger=document.createElement("button");trigger.type="button";trigger.textContent=label;trigger.setAttribute("aria-expanded","false");const menu=document.createElement("div");menu.setAttribute("role","menu");menu.hidden=true;
+  items.forEach(item=>{text(item?.label,"item label");if(typeof item.action!=="function")throw new TypeError("Each context item requires an action.");const b=document.createElement("button");b.type="button";b.textContent=item.label;b.setAttribute("role","menuitem");b.addEventListener("click",()=>{item.action();menu.hidden=true;trigger.setAttribute("aria-expanded","false");});menu.append(b);});
+  trigger.addEventListener("contextmenu",event=>{event.preventDefault();menu.hidden=false;trigger.setAttribute("aria-expanded","true");});trigger.addEventListener("click",()=>{menu.hidden=!menu.hidden;trigger.setAttribute("aria-expanded",String(!menu.hidden));});wrap.addEventListener("keydown",event=>{if(event.key==="Escape"){menu.hidden=true;trigger.setAttribute("aria-expanded","false");trigger.focus();}});wrap.append(trigger,menu);return wrap;
+}
+
+export function createCompareSlider({ beforeSrc, afterSrc, beforeLabel="Before", afterLabel="After", value=50, theme }={}) {
+  text(beforeSrc,"beforeSrc");text(afterSrc,"afterSrc");if(!Number.isFinite(value)||value<0||value>100)throw new RangeError("value must be between 0 and 100.");
+  const wrap=root("div","ui-patterns-compare",theme);const before=document.createElement("img");before.src=safeHref(beforeSrc);before.alt=beforeLabel;const after=document.createElement("img");after.src=safeHref(afterSrc);after.alt=afterLabel;
+  const layer=document.createElement("div");layer.className="ui-patterns-compare__after";layer.append(after);const range=document.createElement("input");range.type="range";range.min="0";range.max="100";range.value=String(value);range.setAttribute("aria-label","Compare images");const update=()=>layer.style.clipPath="inset(0 0 0 "+range.value+"%)";range.addEventListener("input",update);wrap.append(before,layer,range);update();return wrap;
+}
+
+export function createFlipCard({ front, back, theme, label="Flip card" }={}) {
+  text(front,"front");text(back,"back");const button=root("button","ui-patterns-flip-card",theme);button.type="button";button.setAttribute("aria-pressed","false");button.setAttribute("aria-label",label);const frontEl=document.createElement("span");frontEl.className="ui-patterns-flip-card__front";frontEl.textContent=front;const backEl=document.createElement("span");backEl.className="ui-patterns-flip-card__back";backEl.textContent=back;button.append(frontEl,backEl);
+  button.addEventListener("click",()=>{const flipped=button.getAttribute("aria-pressed")!=="true";button.setAttribute("aria-pressed",String(flipped));});return button;
+}
+
+export function createInlineValidation({ label, value="", validator, theme, onValidChange }={}) {
+  text(label,"label");if(typeof validator!=="function")throw new TypeError("validator must be a function.");fn(onValidChange,"onValidChange");
+  const wrap=root("label","ui-patterns-inline-validation",theme);const caption=document.createElement("span");caption.textContent=label;const input=document.createElement("input");input.value=value;input.setAttribute("aria-label",label);const message=document.createElement("output");message.setAttribute("aria-live","polite");
+  input.addEventListener("input",()=>{const result=validator(input.value);const valid=result===true;input.setAttribute("aria-invalid",String(!valid));message.textContent=valid?"Looks good":typeof result==="string"?result:"Please check this value.";onValidChange?.(valid,input.value);});
+  wrap.append(caption,input,message);wrap.control=input;return wrap;
+}
