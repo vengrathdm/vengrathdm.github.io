@@ -39,8 +39,8 @@ function applyAttributes(element, attributes) {
     throw new TypeError("attributes must be an object of HTML attribute names and values.");
   }
   for (const [name, value] of Object.entries(attributes)) {
-    if (!/^[a-zA-Z_:][a-zA-Z0-9:._-]*$/.test(name)) {
-      throw new TypeError(`Invalid HTML attribute name: ${name}`);
+    if (!/^[a-zA-Z_:][a-zA-Z0-9:._-]*$/.test(name) || /^on/i.test(name)) {
+      throw new TypeError(`Invalid or unsafe HTML attribute name: ${name}`);
     }
     if (value === null || value === undefined || value === false) continue;
     if (value === true) element.setAttribute(name, "");
@@ -284,3 +284,20 @@ export function createAudioControl(options = {}) {
 
 export { THEMES };
 export const UI_PATTERNS_VERSION = "1.0.0";
+
+export {
+  createBadge, createToggleSwitch, createAccordion, createModal, createToast,
+  createProgress, createRating, createTextInput, createTextarea, createCheckbox,
+  createSelect, createTooltip, createPopover, createSkeleton, createEmptyState,
+  createFilterChips, createPagination, createTabs, createBreadcrumbs, createStepper,
+  createSlider, createCard, createLink, createSearchInput, createDateInput,
+  createRadioGroup, createFileDropzone
+} from "./js/components.js";
+
+export {
+  createDrawer, createCommandPalette, createCarousel, createSortableTable,
+  createPasswordStrength, createMultiStepForm, createWheelPicker, createMarquee,
+  createUndoAction, createConnectionStatus, createLoadingState, createMenu,
+  createAutocomplete, createMultiSelect, createDynamicIsland, createTiltCard,
+  createFileNavigation, createCitation, createNotificationCenter
+} from "./js/advanced-components.js";
