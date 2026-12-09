@@ -68,8 +68,14 @@ This matrix is derived from the `add(...)` registrations in the uploaded `flower
 | Cite | `createCitation` |
 | File navigation list | `createFileNavigation` |
 
-## Fidelity notes
+## Fidelity status
 
-The reusable factories reproduce the reference specimen's core interaction model and use the Flowery Garden component profile in `styles/vengrathUI.css`. Several patterns that previously had only approximate analogues now have dedicated factories: the circular audio dial, column-fade transition, button-to-form, proximity typography, morphing search, fisheye dock, wheel picker, gooey segmented control, spatial carousel, calendar, application sidebar, hamburger navigation, confirmation dialog, and native anchored popover.
+This matrix is a name-to-factory coverage map. It is **not proof of one-to-one visual or behavioral parity**. The first implementation pass incorrectly treated the existence of a factory as evidence that its rendered DOM, CSS, states, and interactions matched the reference. That was too broad a claim.
 
-The library factories use semantic native DOM, explicit accessible state, and callbacks rather than copying the archive's page-level tab/search shell. The interactive component gallery includes these factories for side-by-side theme review. This matrix establishes specimen coverage, not pixel-perfect screenshot certification; final visual sign-off still requires browser comparison at the reference viewport and responsive breakpoints.
+The latest parity pass has corrected several concrete mismatches and updated the gallery to use reference data: the two-sided rotating infocard, feedback button-to-form, proximity-weight typography, compare wipe, tilt/glare pass, simulated full-screen loading layer, offline toggle, inline citation marker, hamburger links, dynamic island, inline command palette, folding toolbar, undoable removal, four-section ColumnFade transition, five-item fisheye dock, twelve-category spatial carousel, eight-value wheel picker, and six-action radial menu.
+
+### Known outstanding differences
+
+The following reference behaviors still need direct implementation or a browser comparison before this matrix can be marked complete: the empty/error state toggle; sortable-table row selection and pagination; notification read/clear behavior; file-dropzone filename and size feedback; the context-menu surface positioning and dismissal behavior; the multi-step form's input and review states; the source calendar's initial selected date; and the exact tab, accordion, rating, filter-chip, and sidebar specimen data. The modal and right-side drawer also need comparison against the archive's in-card overlay behavior rather than assuming native dialog equivalence.
+
+The factories use native DOM and callbacks, but that architectural choice does not itself guarantee parity. A final sign-off requires comparing each of the 63 reference specimens at the same viewport, checking responsive layouts and reduced-motion behavior, and exercising every interactive state. No pixel-level or complete browser sign-off is claimed by this document.
