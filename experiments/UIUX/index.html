@@ -115,14 +115,23 @@ function splitSelectorList(selectorText) {
   return out;
 }
 
-function readButtonRules(doc, themeId) {
+function readButtonRules(doc, themeId, sample) {
   const scoped = `nav button[data-theme-id="${themeId}"]`;
   const output = [];
   const walk = (rules, wrappers = []) => {
     for (const rule of rules) {
       if (rule.selectorText && rule.style) {
         for (const selector of splitSelectorList(rule.selectorText)) {
-          if (!/^button(?:$|\s|:|\.|#|\[|>|\+|~)/i.test(selector)) continue;
+          const baseSelector = selector
+            .replace(/:where\(\s*:hover\s*\)/gi, "")
+            .replace(/:hover|:active|:focus-visible|:focus/gi, "")
+            .replace(/\[\s*aria-(?:pressed|selected)\s*=\s*["']?true["']?\s*\]/gi, "")
+            .replace(/::(?:before|after)/gi, "");
+          let matchesSample = false;
+          try { matchesSample = sample.matches(baseSelector); } catch (e) {}
+          if (!matchesSample) continue;
+          if (/:is\(|:where\(/i.test(selector) && !/^button/i.test(selector)) continue;
+
           const interactive = /:hover|:active|:focus|\[aria-(?:pressed|selected)=/i.test(selector);
           const declarations = Array.from({ length: rule.style.length }, (_, i) => {
             const property = rule.style[i];
@@ -130,7 +139,10 @@ function readButtonRules(doc, themeId) {
             const priority = rule.style.getPropertyPriority(property);
             return `${property}:${value}${priority || interactive ? " !important" : ""};`;
           }).join("");
-          const rewritten = selector.replace(/^button/i, scoped);
+          const buttonIndex = selector.lastIndexOf("button");
+          if (buttonIndex < 0) continue;
+          const suffix = selector.slice(buttonIndex + "button".length);
+          const rewritten = `${scoped}${suffix}`;
           const wrap = css => wrappers.reduceRight((inner, wrapper) => `${wrapper}{${inner}}`, css);
           output.push(wrap(`${rewritten}{${declarations}}`));
           if (/:hover/i.test(selector) && !selector.includes("::")) {
@@ -197,7 +209,7 @@ async function applyPickerSkin(theme) {
       if (property.startsWith("--")) target.style.setProperty(property, computed.getPropertyValue(property));
     }
 
-    const rules = readButtonRules(doc, theme.id);
+    const rules = readButtonRules(doc, theme.id, sample);
     if (rules) pickerSkinStyle.textContent += "\n" + rules;
     target.dataset.skinReady = "true";
   } catch (error) {
