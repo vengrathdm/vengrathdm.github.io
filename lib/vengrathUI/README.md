@@ -54,7 +54,7 @@ See [API reference](./docs/API.md), [63-specimen parity matrix](./docs/SPECIMEN-
 
 ```text
 lib/vengrathUI/
-├── components/       # Native-DOM component factories
+├── components/       # Native-DOM factories and source-faithful reference specimens
 ├── docs/             # API and theme contribution documentation
 ├── examples/         # Standalone interactive demo and local assets
 ├── scripts/          # Package validation
@@ -70,7 +70,7 @@ lib/vengrathUI/
 
 Factories return native DOM nodes and must be called in a browser document. Load `styles/vengrathUI.css` once. The package does not provide framework bindings, routing, application data fetching, or destructive side effects. Connect application behavior through callbacks.
 
-The password-strength meter is a simple client-side heuristic, not a security assessment. The multi-step form does not replace application-level validation. The audio control is a UI state control and does not play audio. The library is not an SSR renderer. The 63 named patterns in the Flowery Garden reference archive are covered by dedicated factories or direct library equivalents; see the [specimen parity matrix](./docs/SPECIMEN-PARITY.md). The gallery loads the reference fonts automatically. Applications that need the same typography should load Google Fonts Italiana and Cormorant Garamond; the component stylesheet supplies the corresponding font stacks and visual tokens. Pixel-level sign-off still requires browser screenshot review across the reference and responsive viewport sizes.
+The password-strength meter is a simple client-side heuristic, not a security assessment. The multi-step form does not replace application-level validation. The audio control is a UI state control and does not play audio. The library is not an SSR renderer. The 63 Flowery Garden reference specimens are available through `createFloweryGardenSpecimen()` and `createFloweryGardenSpecimenArchive()`, which preserve the source markup, specimen CSS, and interaction initializers. The general-purpose factories are separate reusable components and are not represented as pixel-identical replacements. See the [specimen parity matrix](./docs/SPECIMEN-PARITY.md). The gallery loads the reference fonts automatically. Applications that need the same typography should load Google Fonts Italiana and Cormorant Garamond; the component stylesheet supplies the corresponding font stacks and visual tokens. Pixel-level sign-off still requires browser screenshot review across the reference and responsive viewport sizes.
 
 ## Development
 
