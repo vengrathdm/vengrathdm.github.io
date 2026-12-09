@@ -48,18 +48,24 @@ alter table public.pair_invites enable row level security;
 alter table public.messages enable row level security;
 alter table public.push_subscriptions enable row level security;
 
+create or replace function public.is_pair_member(p_pair_id uuid,p_user_id uuid default auth.uid())
+returns boolean language sql stable security definer set search_path=public
+as $$ select exists(select 1 from public.pair_members where pair_id=p_pair_id and user_id=p_user_id); $$;
+revoke all on function public.is_pair_member(uuid,uuid) from public;
+grant execute on function public.is_pair_member(uuid,uuid) to authenticated;
+
 drop policy if exists "members can read own pair" on public.pairs;
 create policy "members can read own pair" on public.pairs for select to authenticated
-using (exists(select 1 from public.pair_members pm where pm.pair_id=id and pm.user_id=auth.uid()));
+using (public.is_pair_member(id,auth.uid()));
 drop policy if exists "members can read pair membership" on public.pair_members;
 create policy "members can read pair membership" on public.pair_members for select to authenticated
-using (exists(select 1 from public.pair_members mine where mine.pair_id=pair_id and mine.user_id=auth.uid()));
+using (public.is_pair_member(pair_id,auth.uid()));
 drop policy if exists "members can read messages" on public.messages;
 create policy "members can read messages" on public.messages for select to authenticated
-using (exists(select 1 from public.pair_members pm where pm.pair_id=messages.pair_id and pm.user_id=auth.uid()));
+using (public.is_pair_member(pair_id,auth.uid()));
 drop policy if exists "members can send messages as themselves" on public.messages;
 create policy "members can send messages as themselves" on public.messages for insert to authenticated
-with check (sender_id=auth.uid() and exists(select 1 from public.pair_members pm where pm.pair_id=messages.pair_id and pm.user_id=auth.uid()));
+with check (sender_id=auth.uid() and public.is_pair_member(pair_id,auth.uid()));
 drop policy if exists "users manage own push subscriptions" on public.push_subscriptions;
 create policy "users manage own push subscriptions" on public.push_subscriptions for all to authenticated
 using (user_id=auth.uid()) with check (user_id=auth.uid());
