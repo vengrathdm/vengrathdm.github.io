@@ -74,8 +74,18 @@ The password-strength meter is a simple client-side heuristic, not a security as
 
 ## Development
 
+Run the static API/theme checks:
+
 ```sh
 npm run validate
 ```
 
-Then serve the package over HTTP(S) and manually test the demo. Static validation does not replace browser, accessibility, responsive, or visual-regression testing.
+For source parity, install the browser-test dependencies and run the Chromium comparison against the checked-in original HTML fixture:
+
+```sh
+npm install --no-save playwright@1.56.1 pixelmatch@6.0.0 pngjs@7.0.0
+npx playwright install chromium
+npm run test:reference
+```
+
+The browser test checks all 63 specimens across eight categories, compares their initialized DOM and computed styles, performs screenshot diffs, and exercises representative interactions. The same test runs in the GitHub Actions workflow `.github/workflows/vengrath-ui-reference-parity.yml`. Static validation and browser parity checks do not replace manual accessibility and responsive review.
