@@ -1515,3 +1515,94 @@
   border-radius:5px;
   box-shadow:0 5px 13px rgba(44,59,46,.08);
 }
+
+/* Canonical Flowery Garden palette wins over the older per-theme defaults. */
+:is(.ui-patterns-button,
+.ui-patterns-segmented,
+.ui-patterns-audio,
+.ui-patterns-badge,
+.ui-patterns-toggle,
+.ui-patterns-accordion,
+.ui-patterns-modal,
+.ui-patterns-toast,
+.ui-patterns-progress,
+.ui-patterns-rating,
+.ui-patterns-field,
+.ui-patterns-checkbox,
+.ui-patterns-tooltip,
+.ui-patterns-popover,
+.ui-patterns-skeleton,
+.ui-patterns-empty-state,
+.ui-patterns-filter-chips,
+.ui-patterns-pagination,
+.ui-patterns-tabs,
+.ui-patterns-breadcrumbs,
+.ui-patterns-stepper,
+.ui-patterns-slider,
+.ui-patterns-card,
+.ui-patterns-link,
+.ui-patterns-dropzone,
+.ui-patterns-drawer,
+.ui-patterns-command-palette,
+.ui-patterns-carousel,
+.ui-patterns-table,
+.ui-patterns-password,
+.ui-patterns-multistep,
+.ui-patterns-wheel-picker,
+.ui-patterns-marquee,
+.ui-patterns-undo,
+.ui-patterns-connection,
+.ui-patterns-loading,
+.ui-patterns-menu,
+.ui-patterns-autocomplete,
+.ui-patterns-multiselect,
+.ui-patterns-dynamic-island,
+.ui-patterns-tilt-card,
+.ui-patterns-file-navigation,
+.ui-patterns-citation,
+.ui-patterns-notification-center,
+.ui-patterns-magnetic-button,
+.ui-patterns-dock,
+.ui-patterns-radial-menu,
+.ui-patterns-toolbar,
+.ui-patterns-mega-menu,
+.ui-patterns-context-menu,
+.ui-patterns-compare,
+.ui-patterns-flip-card,
+.ui-patterns-inline-validation,
+.ui-patterns-hold,
+.ui-patterns-search,
+.ui-patterns-radio-group,
+.ui-patterns-primary,
+.ui-patterns-columnfade,
+.ui-patterns-proximity-type,
+.ui-patterns-morph-search,
+.ui-patterns-button-form,
+.ui-patterns-sidebar-navigation,
+.ui-patterns-spatial-carousel,
+.ui-patterns-calendar,
+.ui-patterns-gooey-segmented,
+.ui-patterns-hamburger-navigation,
+.ui-patterns-confirmation-dialog,
+.ui-patterns-anchored-popover)[data-ui-theme="flowery-garden"] {
+  --ui-theme-accent:#5a3347;
+  --ui-theme-on-accent:#fbf1dc;
+  --ui-theme-text:#2c3b2e;
+  --ui-theme-surface:#f8f1de;
+  --ui-theme-border:rgba(44,59,46,.28);
+  --ui-theme-muted:#55604f;
+  --ui-theme-focus:#c79a3f;
+  --ui-theme-paper:#f1e8d0;
+  --ui-theme-sage:#8a9a6b;
+  --ui-theme-teal:#4f7d78;
+  --ui-theme-ochre:#c79a3f;
+  --ui-theme-rose:#d9988a;
+  --ui-button-radius:0 18px;
+  --ui-button-border-style:solid;
+  --ui-button-border-width:2px;
+  --ui-button-shadow:0 3px 0 rgba(44,59,46,.12);
+  --ui-button-texture:linear-gradient(145deg,rgba(255,255,255,.3),transparent 68%);
+  --ui-button-letter-spacing:.015em;
+  --ui-theme-font:"Cormorant Garamond",Georgia,serif;
+  --ui-theme-display-font:"Italiana","Didot",Georgia,serif;
+}
