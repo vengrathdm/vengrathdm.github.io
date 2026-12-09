@@ -170,11 +170,11 @@ Do not add an alias unless there is a clear, stable shorthand worth supporting. 
 
 When the source HTML contains a specimen that already corresponds to a public factory, use the factory in application code rather than copying the specimen's raw markup and event handlers. Current public factories include:
 
-- Actions and controls: `createButton`, `createToggleSwitch`, `createSegmentedControl`, `createHoldToConfirm`, `createAudioControl`, `createRating`, `createSlider`, `createCheckbox`, `createRadioGroup`.
-- Navigation: `createTabs`, `createBreadcrumbs`, `createStepper`, `createPagination`, `createFileNavigation`.
-- Menus and overlays: `createModal`, `createDrawer`, `createPopover`, `createTooltip`, `createCommandPalette`, `createMenu`.
-- Search and data entry: `createSearchInput`, `createAutocomplete`, `createTextInput`, `createTextarea`, `createDateInput`, `createSelect`, `createMultiSelect`, `createFileDropzone`, `createFilterChips`, `createPasswordStrength`, `createMultiStepForm`, `createWheelPicker`.
-- Content and feedback: `createCard`, `createLink`, `createAccordion`, `createBadge`, `createProgress`, `createToast`, `createSkeleton`, `createEmptyState`, `createCarousel`, `createSortableTable`, `createMarquee`, `createUndoAction`, `createConnectionStatus`, `createLoadingState`, `createDynamicIsland`, `createTiltCard`, `createCitation`, `createNotificationCenter`.
+- Actions and controls: `createButton`, `createMagneticButton`, `createToggleSwitch`, `createSegmentedControl`, `createHoldToConfirm`, `createAudioControl`, `createRating`, `createSlider`, `createCheckbox`, `createRadioGroup`.
+- Navigation: `createTabs`, `createBreadcrumbs`, `createStepper`, `createPagination`, `createFileNavigation`, `createDockNavigation`.
+- Menus and overlays: `createModal`, `createDrawer`, `createPopover`, `createTooltip`, `createCommandPalette`, `createMenu`, `createRadialMenu`, `createToolbar`, `createMegaMenu`, `createContextMenu`.
+- Search and data entry: `createSearchInput`, `createAutocomplete`, `createTextInput`, `createTextarea`, `createDateInput`, `createSelect`, `createMultiSelect`, `createFileDropzone`, `createFilterChips`, `createPasswordStrength`, `createMultiStepForm`, `createWheelPicker`, `createInlineValidation`.
+- Content and feedback: `createCard`, `createLink`, `createAccordion`, `createBadge`, `createProgress`, `createToast`, `createSkeleton`, `createEmptyState`, `createCarousel`, `createSortableTable`, `createMarquee`, `createUndoAction`, `createConnectionStatus`, `createLoadingState`, `createDynamicIsland`, `createTiltCard`, `createCitation`, `createNotificationCenter`, `createCompareSlider`, `createFlipCard`.
 
 Import factories from the public entry point, not from private gallery engine files:
 
@@ -217,7 +217,7 @@ A specimen factory MUST:
 9. Be documented in the public README with parameters, return type, callbacks, accessibility behavior, and a working example.
 10. Be included in the standalone component demo and tested in at least one light and one dark theme.
 
-Advanced public factories also include `createDrawer`, `createCommandPalette`, `createCarousel`, `createSortableTable`, `createPasswordStrength`, `createMultiStepForm`, `createWheelPicker`, `createMarquee`, `createUndoAction`, `createConnectionStatus`, `createLoadingState`, `createMenu`, `createAutocomplete`, `createMultiSelect`, `createDynamicIsland`, `createTiltCard`, `createFileNavigation`, `createCitation`, and `createNotificationCenter`. These are generic reusable controls, not exact reproductions of every bespoke animation or art-directed interaction in the source archive.\n\n## 7. Theme-specific enhancements: strict exception path
+Additional public factories also include `createDrawer`, `createCommandPalette`, `createCarousel`, `createSortableTable`, `createPasswordStrength`, `createMultiStepForm`, `createWheelPicker`, `createMarquee`, `createUndoAction`, `createConnectionStatus`, `createLoadingState`, `createMenu`, `createAutocomplete`, `createMultiSelect`, `createDynamicIsland`, `createTiltCard`, `createFileNavigation`, `createCitation`, `createNotificationCenter`, `createMagneticButton`, `createDockNavigation`, `createRadialMenu`, `createToolbar`, `createMegaMenu`, `createContextMenu`, `createCompareSlider`, `createFlipCard`, and `createInlineValidation`. These are generic reusable controls, not exact reproductions of every bespoke animation or art-directed interaction in the source archive.\n\n## 7. Theme-specific enhancements: strict exception path
 
 Use `js/theme-enhancements/<theme-id>.js` only when the theme needs behavior that cannot be expressed as appearance tokens or an existing public component option. This is an exception, not the default.
 
