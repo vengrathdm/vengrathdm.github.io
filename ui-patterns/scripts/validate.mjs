@@ -42,4 +42,8 @@ for (const file of ["index.js", "js/components.js", "js/advanced-components.js",
   if (!packageJson.files.includes(file)) throw new Error(`Package files is missing ${file}.`);
 }
 await read("THEME-MIGRATION.md");
+await read("API.md");
+const readme = await read("README.md");
+if (!readme.includes("./API.md") || !readme.includes("./THEME-MIGRATION.md")) throw new Error("README must link the API reference and strict theme migration guide.");
+for (const file of ["API.md", "THEME-MIGRATION.md"]) if (!packageJson.files.includes(file)) throw new Error(`Package files is missing ${file}.`);
 console.log(`UI Patterns validation passed: ${themes.length} themes, ${unique.length} factories, required theme hooks and package files present.`);
