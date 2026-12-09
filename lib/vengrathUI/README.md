@@ -70,7 +70,7 @@ lib/vengrathUI/
 
 Factories return native DOM nodes and must be called in a browser document. Load `styles/vengrathUI.css` once. The package does not provide framework bindings, routing, application data fetching, or destructive side effects. Connect application behavior through callbacks.
 
-The password-strength meter is a simple client-side heuristic, not a security assessment. The multi-step form does not replace application-level validation. The audio control is a UI state control and does not play audio. The library is not an SSR renderer. The 63 named patterns in the Flowery Garden reference archive are now covered by dedicated factories or direct library equivalents, and the interactive gallery includes the archive-specific additions. Pixel-level visual parity still needs browser screenshot review across the supported viewport sizes.
+The password-strength meter is a simple client-side heuristic, not a security assessment. The multi-step form does not replace application-level validation. The audio control is a UI state control and does not play audio. The library is not an SSR renderer. The 63 named patterns in the Flowery Garden reference archive are covered by dedicated factories or direct library equivalents; see the [specimen parity matrix](./docs/SPECIMEN-PARITY.md). The gallery loads the reference fonts automatically. Applications that need the same typography should load Google Fonts Italiana and Cormorant Garamond; the component stylesheet supplies the corresponding font stacks and visual tokens. Pixel-level sign-off still requires browser screenshot review across the reference and responsive viewport sizes.
 
 ## Development
 
