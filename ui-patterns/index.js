@@ -299,5 +299,8 @@ export {
   createPasswordStrength, createMultiStepForm, createWheelPicker, createMarquee,
   createUndoAction, createConnectionStatus, createLoadingState, createMenu,
   createAutocomplete, createMultiSelect, createDynamicIsland, createTiltCard,
-  createFileNavigation, createCitation, createNotificationCenter
+  createFileNavigation, createCitation, createNotificationCenter,
+  createMagneticButton, createDockNavigation, createRadialMenu, createToolbar,
+  createMegaMenu, createContextMenu, createCompareSlider, createFlipCard,
+  createInlineValidation
 } from "./js/advanced-components.js";
