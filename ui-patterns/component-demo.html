@@ -57,7 +57,10 @@
       createPasswordStrength, createMultiStepForm, createWheelPicker, createMarquee,
       createUndoAction, createConnectionStatus, createLoadingState, createMenu,
       createAutocomplete, createMultiSelect, createDynamicIsland, createTiltCard,
-      createFileNavigation, createCitation, createNotificationCenter
+      createFileNavigation, createCitation, createNotificationCenter,
+      createMagneticButton, createDockNavigation, createRadialMenu, createToolbar,
+      createMegaMenu, createContextMenu, createCompareSlider, createFlipCard,
+      createInlineValidation
     } from "./index.js";
 
     const variants = ["primary", "secondary", "outline", "ghost", "danger"];
@@ -167,6 +170,14 @@
       createDynamicIsland({ message: "All systems ready", theme }),
       createTiltCard({ title: "Tilt card", content: "Move your pointer across this card.", theme }),
       createFileNavigation({ items: [{ label: "Documents" }, { label: "Images" }, { label: "Archive" }], theme, onSelect: item => { status.textContent = "Opened " + item.label; } }),
+      createMagneticButton({ label: "Magnetic button", theme, onClick: () => { status.textContent = "Magnetic button activated."; } }),
+      createDockNavigation({ theme, items: [{ label: "Home", icon: "⌂", current: true }, { label: "Search", icon: "⌕" }, { label: "Profile", icon: "◎" }], onSelect: item => { status.textContent = "Navigation: " + item.label; } }),
+      createRadialMenu({ theme, items: [{ label: "Edit", action: () => { status.textContent = "Edit selected."; } }, { label: "Copy", action: () => { status.textContent = "Copy selected."; } }] }),
+      createToolbar({ theme, items: [{ label: "Bold", action: () => { status.textContent = "Bold toggled."; } }, { label: "Italic", action: () => { status.textContent = "Italic toggled."; } }] }),
+      createMegaMenu({ theme, sections: [{ title: "Explore", items: [{ label: "Overview", href: "#" }, { label: "Components", href: "#" }] }, { title: "Resources", items: [{ label: "Documentation", href: "./README.md" }] }] }),
+      createContextMenu({ theme, items: [{ label: "Inspect", action: () => { status.textContent = "Inspect selected."; } }, { label: "Duplicate", action: () => { status.textContent = "Duplicate selected."; } }] }),
+      createFlipCard({ front: "Front face", back: "Back face", theme }),
+      createInlineValidation({ label: "Username", theme, validator: value => value.length >= 3 || "Use at least three characters." }),
       createCitation({ quote: "A reusable component should have one shared implementation.", source: "UI Patterns guide", href: "./README.md", theme }),
       createNotificationCenter({ title: "Recent notifications", theme })
     );
