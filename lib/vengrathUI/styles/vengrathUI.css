@@ -1940,3 +1940,10 @@
   color:var(--ui-theme-muted);
   font-size:.8rem;
 }
+
+.ui-patterns-flip-card[data-ui-theme="flowery-garden"] .ui-patterns-flip-card__front,
+.ui-patterns-flip-card[data-ui-theme="flowery-garden"] .ui-patterns-flip-card__back { opacity:1; }
+.ui-patterns-compare[data-ui-theme="flowery-garden"] > .ui-patterns-compare__before {
+  background:var(--ui-theme-border);
+  color:var(--ui-theme-text);
+}
