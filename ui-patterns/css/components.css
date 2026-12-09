@@ -492,3 +492,15 @@
 .ui-patterns-inline-validation input[aria-invalid="true"] { border-color:var(--ui-theme-danger,#b3261e); }
 .ui-patterns-inline-validation output { min-height:1.2em; font-size:.8rem; }
 @media(prefers-reduced-motion:reduce) { .ui-patterns-magnetic-button,.ui-patterns-flip-card__front,.ui-patterns-flip-card__back { transition:none; } }
+
+.ui-patterns-radial-menu { position:relative; display:inline-block; min-width:2.5rem; min-height:2.5rem; }
+.ui-patterns-radial-menu__items { position:absolute; z-index:50; top:50%; left:50%; width:0; height:0; }
+.ui-patterns-radial-menu__items button { position:absolute; min-width:5rem; transform:translate(-50%,-50%); white-space:nowrap; }
+.ui-patterns-radial-menu__items button:nth-child(1) { transform:translate(-50%,-50%) translateY(-5rem); }
+.ui-patterns-radial-menu__items button:nth-child(2) { transform:translate(-50%,-50%) translate(4.5rem,-2.5rem); }
+.ui-patterns-radial-menu__items button:nth-child(3) { transform:translate(-50%,-50%) translateX(5rem); }
+.ui-patterns-radial-menu__items button:nth-child(4) { transform:translate(-50%,-50%) translate(4.5rem,2.5rem); }
+.ui-patterns-radial-menu__items button:nth-child(5) { transform:translate(-50%,-50%) translateY(5rem); }
+.ui-patterns-radial-menu__items button:nth-child(6) { transform:translate(-50%,-50%) translate(-4.5rem,2.5rem); }
+.ui-patterns-radial-menu__items button:nth-child(7) { transform:translate(-50%,-50%) translateX(-5rem); }
+.ui-patterns-radial-menu__items button:nth-child(8) { transform:translate(-50%,-50%) translate(-4.5rem,-2.5rem); }
