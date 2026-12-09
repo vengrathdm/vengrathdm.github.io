@@ -1,56 +1,85 @@
 # closely — CoupleApp
 
-A mobile-first PWA prototype for two people. Designed for GitHub Pages at:
+A mobile-first PWA for two people, hosted at https://vengrathdm.github.io/CoupleApp/.
 
-https://vengrathdm.github.io/CoupleApp/
+## Included in this repository
 
-## Current status
+- Responsive PWA interface and four message themes.
+- Supabase anonymous authentication.
+- One-time pair invite codes (24-hour expiry).
+- Shared message history and realtime delivery.
+- Row-level security for pair membership and messages.
+- Browser Web Push subscription UI and service-worker notification handling.
+- Supabase Edge Function for sending Web Push to the other member.
 
-The first commit is a **front-end preview**, not yet a live two-device messaging service. It includes:
-- responsive mobile-first interface;
-- four message colour themes;
-- title, body and automatically generated appreciation line;
-- local message history (browser localStorage);
-- pairing-code preview;
-- installable PWA shell and basic offline caching.
+## 1. Create and configure Supabase
 
-The pairing preview and messages are stored only in the current browser. They do not sync to another phone. Push notifications are not active yet.
+Create a project at https://supabase.com/dashboard. In **Authentication → Providers**, enable **Anonymous Sign-Ins**.
 
-## Deploy
+Open **SQL Editor** and run the complete file:
+`supabase/migrations/0001_initial_schema.sql`
 
-The repository is a GitHub Pages site. Commit this folder to the default branch and enable Pages for the repository if it is not already enabled. The app should be served at `/CoupleApp/`.
+This creates the tables, RLS policies and RPC functions. Do not disable RLS.
 
-## Production backend plan
+In **Project Settings → API**, copy the Project URL and the publishable/anon key. Put those two public values in `config.js`:
+- `SUPABASE_URL`
+- `SUPABASE_ANON_KEY`
 
-Use Supabase for anonymous identities, Postgres, Realtime and row-level security. Suggested tables:
-- `pairs`: one private space for exactly two members;
-- `pair_members`: the two auth users and display names;
-- `messages`: title, body, theme, sender and timestamps;
-- `devices`: push subscription / device registration.
+These are browser-side public values. Never put the `service_role` key in `config.js`, HTML, JavaScript or any public GitHub file.
 
-Before public use, implement:
-1. Anonymous Supabase Auth and persistent session recovery.
-2. Server-generated, single-use invite codes with expiry and attempt limits.
-3. RLS policies enforcing pair membership on every read/write.
-4. Realtime subscription scoped to the current pair.
-5. Web Push registration and server-side delivery (VAPID), including iOS Home Screen installation requirements.
-6. Delivery receipts, invalid-token cleanup, rate limits and data deletion.
+## 2. Configure Web Push
 
-**Important:** GitHub Pages is static hosting. It cannot run the database, secure invite-code generation, or push-delivery backend. Do not put Supabase service-role keys or VAPID private keys in browser code.
-
-## PWA notes
-
-- HTTPS is required for service workers and notifications.
-- On iPhone, users need a compatible iOS version and must add the PWA to the Home Screen before web push can be enabled.
-- On Android, installability and notification permission depend on the browser and OS.
-- A PWA is not an App Store / Play Store native binary. If store distribution is required later, consider Expo / React Native with the same Supabase backend.
-
-## Local development
-
-Serve this directory over HTTP (not by opening index.html as a file). For example:
+Generate a VAPID key pair on a trusted local machine:
 
 ```bash
-python3 -m http.server 8080
+npx web-push generate-vapid-keys
 ```
 
-Then visit http://localhost:8080/CoupleApp/ if serving from the repository root.
+Put only the **Public Key** in `config.js` as `VAPID_PUBLIC_KEY`.
+
+Set the private key and server credentials as Supabase Edge Function secrets (never commit them):
+
+```bash
+supabase secrets set VAPID_PUBLIC_KEY="YOUR_PUBLIC_KEY" VAPID_PRIVATE_KEY="YOUR_PRIVATE_KEY" VAPID_SUBJECT="mailto:you@example.com"
+supabase secrets set SUPABASE_URL="YOUR_PROJECT_URL" SUPABASE_ANON_KEY="YOUR_ANON_KEY" SUPABASE_SERVICE_ROLE_KEY="YOUR_SERVICE_ROLE_KEY"
+```
+
+Deploy the function from the repository root after linking the Supabase project:
+
+```bash
+supabase link --project-ref YOUR_PROJECT_REF
+supabase functions deploy send-web-push
+```
+
+The function verifies the caller, fetches the message from the database, finds the other member's subscriptions, and sends a push. Expired subscriptions (404/410) are removed.
+
+## 3. Deploy the site
+
+Commit the folder to the default branch and enable GitHub Pages for the repository. The app URL is `https://vengrathdm.github.io/CoupleApp/`.
+
+After changing `config.js`, allow GitHub Pages to redeploy. Open the URL over HTTPS.
+
+## 4. Pair two phones
+
+1. Open the app on phone A and enter both display names.
+2. Select **Create shared space** and share the generated invite code privately.
+3. Open the app on phone B, enter phone B's own name in the first name field and paste the invite code under **Join their space**.
+4. Both devices now use the same pair and message history.
+5. On each device, install/add the PWA to the Home Screen, then open Settings → **Enable push notifications**.
+
+The invite code is single-use and expires after 24 hours. Anonymous auth sessions are stored by the browser. Clearing site data or changing browser/device can lose that anonymous identity; there is no account recovery in this MVP.
+
+## Platform notes
+
+- **Android:** install the PWA in a supported browser and grant notification permission.
+- **iOS:** Web Push requires a compatible iOS version and the web app added to the Home Screen before requesting permission.
+- GitHub Pages is static hosting; Supabase provides the database, authentication, realtime and server-side push function.
+
+## Security notes / production checklist
+
+- Keep RLS enabled. The app is designed for exactly two members per pair.
+- The invite code is stored hashed in the database, is single-use and expires.
+- The public anon key is expected to be visible in browser code; RLS is the security boundary.
+- Keep service-role and VAPID private keys only in Supabase secrets.
+- Add rate limiting / abuse monitoring, user data deletion and account recovery before a wider public launch.
+- Test push delivery on real iOS and Android devices; browser/OS notification behavior varies.
