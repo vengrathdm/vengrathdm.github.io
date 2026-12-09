@@ -18,19 +18,83 @@
     text-transform: uppercase; margin: 0 8px 0 2px; color: #c4cad7; opacity: .8;
   }
   nav button {
-    flex: 0 0 auto; white-space: nowrap; font-family: inherit; font-size: 12px; line-height: 1.2; font-weight: 600;
-    color: var(--theme-text, #eee); background: var(--theme-bar, #222);
-    cursor: pointer; padding: 7px 12px; border: 1px solid var(--theme-accent, #888);
-    border-radius: 5px; box-shadow: inset 0 1px #ffffff18;
-    transition: filter .16s, transform .16s, box-shadow .16s;
+    flex: 0 0 auto; white-space: nowrap; cursor: pointer; line-height: 1.15;
+    padding: 9px 16px; border: 1px solid var(--theme-accent);
+    border-radius: 999px; background: var(--theme-bar); color: var(--theme-text);
+    font: 600 12px/1.15 Georgia, "Times New Roman", serif;
+    letter-spacing: .035em; text-shadow: 0 1px 2px #0005;
+    box-shadow: inset 0 1px 0 #ffffff18, 0 3px 10px #0005;
+    transition: transform .18s ease, background .18s ease, color .18s ease,
+      border-color .18s ease, box-shadow .18s ease, filter .18s ease;
   }
-  nav button:hover { filter: brightness(1.18); transform: translateY(-1px); }
+  nav button:hover, nav button:focus-visible {
+    background: var(--theme-accent); color: var(--theme-on-accent);
+    border-color: var(--theme-accent); transform: translateY(-1px);
+    box-shadow: 0 0 0 1px var(--theme-accent), 0 5px 16px #0007;
+  }
+  nav button:focus-visible { outline: 2px solid var(--theme-accent); outline-offset: 3px; }
   nav button[aria-pressed="true"] {
-    background: var(--theme-accent, #888); color: var(--theme-on-accent, #111);
-    border-color: var(--theme-accent, #888); font-weight: 800;
-    box-shadow: 0 0 0 1px var(--theme-accent, #888), 0 3px 12px #0006;
+    background: var(--theme-accent); color: var(--theme-on-accent);
+    border-color: var(--theme-accent); box-shadow: inset 0 1px 3px #0005, 0 0 0 1px var(--theme-accent);
   }
-  nav button:focus-visible { outline: 2px solid var(--theme-accent, #fff); outline-offset: 3px; }
+  nav button[data-theme-id="cyberpunk-terminal"] {
+    border-radius: 0; background: #000; color: #ffd400; border: 1px solid #ffd400;
+    font: 400 12px/1.15 "Courier New", monospace; letter-spacing: .12em;
+    text-transform: uppercase; text-shadow: 0 0 5px #ffd40055; box-shadow: none;
+  }
+  nav button[data-theme-id="cyberpunk-terminal"]:hover,
+  nav button[data-theme-id="cyberpunk-terminal"]:focus-visible,
+  nav button[data-theme-id="cyberpunk-terminal"][aria-pressed="true"] {
+    background: #ffd400; color: #000; box-shadow: 0 0 12px #ffd40066;
+  }
+  nav button[data-theme-id="vice-city-after-dark"] {
+    border-radius: 7px; border-color: #ff3ca6; color: #f4f4ff;
+    background: linear-gradient(135deg,#11132b,#24113a);
+    font: 700 12px/1.15 Arial,sans-serif; letter-spacing: .07em;
+    text-transform: uppercase; box-shadow: inset 0 0 0 1px #ff3ca633,0 0 12px #ff3ca633;
+  }
+  nav button[data-theme-id="vice-city-after-dark"]:hover,
+  nav button[data-theme-id="vice-city-after-dark"]:focus-visible,
+  nav button[data-theme-id="vice-city-after-dark"][aria-pressed="true"] {
+    background: linear-gradient(135deg,#ff3ca6,#ff9b54); color: #160b22;
+    box-shadow: 0 0 16px #ff3ca688;
+  }
+  nav button[data-theme-id="zlota-herezja"] {
+    border-radius: 4px; border: 1px solid #d4a73a; color: #f3e8c9;
+    background: linear-gradient(135deg,#050d2b,#18275a);
+    box-shadow: inset 0 0 0 2px #d4a73a22,0 3px 12px #0008;
+    font: 600 12px/1.15 Georgia,serif; letter-spacing: .06em;
+  }
+  nav button[data-theme-id="zlota-herezja"]:hover,
+  nav button[data-theme-id="zlota-herezja"]:focus-visible,
+  nav button[data-theme-id="zlota-herezja"][aria-pressed="true"] {
+    background: linear-gradient(135deg,#d4a73a,#f6df8a); color: #1a0f0a;
+  }
+  nav button[data-theme-id="bal-szeptanych-masek"] {
+    border-radius: 3px 14px 3px 14px; border-color: #b8566b;
+    background: linear-gradient(135deg,#fffaf3,#f3e3df); color: #5a3f50;
+    font: 600 13px/1.1 Georgia,serif; box-shadow: 0 2px 9px #5a3f5022;
+  }
+  nav button[data-theme-id="bal-szeptanych-masek"]:hover,
+  nav button[data-theme-id="bal-szeptanych-masek"]:focus-visible,
+  nav button[data-theme-id="bal-szeptanych-masek"][aria-pressed="true"] {
+    background: linear-gradient(135deg,#b8566b,#d68a91); color: #fffaf3;
+  }
+  nav button[data-theme-id="lost-mine-of-phandelver"],
+  nav button[data-theme-id="dwarven-runes"] {
+    border-radius: 3px; border-color: #c69a55;
+    background: linear-gradient(180deg,#302619,#17130e); color: #f3e6c8;
+    font: 600 12px/1.15 Georgia,serif; letter-spacing: .04em;
+    box-shadow: inset 0 0 0 1px #c69a5533,0 3px 8px #0008;
+  }
+  nav button[data-theme-id="lost-mine-of-phandelver"]:hover,
+  nav button[data-theme-id="lost-mine-of-phandelver"]:focus-visible,
+  nav button[data-theme-id="lost-mine-of-phandelver"][aria-pressed="true"],
+  nav button[data-theme-id="dwarven-runes"]:hover,
+  nav button[data-theme-id="dwarven-runes"]:focus-visible,
+  nav button[data-theme-id="dwarven-runes"][aria-pressed="true"] {
+    background: linear-gradient(180deg,#e8a43c,#b97825); color: #1c160e;
+  }
   main { position: relative; flex: 1; min-height: 0; }
   iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; visibility: hidden; }
   iframe.active { visibility: visible; }
@@ -90,7 +154,8 @@ function show(id) {
 
 for (const t of THEMES) {
   const b = document.createElement("button");
-  b.type = "button"; b.textContent = t.name; b.onclick = () => show(t.id);
+  b.type = "button"; b.textContent = t.name; b.dataset.themeId = t.id;
+  b.onclick = () => show(t.id);
   b.style.setProperty("--theme-bar", t.bar);
   b.style.setProperty("--theme-text", t.text);
   b.style.setProperty("--theme-accent", t.accent);
