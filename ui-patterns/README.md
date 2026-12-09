@@ -2,6 +2,19 @@
 
 A modular, no-build UI specimen gallery. The production copy lives in this folder; the earlier source archive in `experiments/UIUX/` is intentionally left unchanged.
 
+**Vengrath UI** is the short name of the **Vengrath Interface Kit**. The JavaScript package is `vengrath-ui`, with `vengrathUI.js` as its public ESM entry point and `VengrathUI` as its optional browser-global namespace.
+
+For applications that prefer a browser global, load `vengrathUI.global.js` as a module after including the component stylesheet:
+
+```html
+<link rel="stylesheet" href="./ui-patterns/css/components.css">
+<script type="module" src="./ui-patterns/vengrathUI.global.js"></script>
+<script>
+  const save = VengrathUI.createButton({ label: "Save changes", theme: "cyberpunk" });
+  document.body.append(save);
+</script>
+```
+
 Open `index.html` through an HTTP(S) server (GitHub Pages works). Native JavaScript modules are used, so direct `file://` opening is not a supported runtime.
 
 ## Layout
