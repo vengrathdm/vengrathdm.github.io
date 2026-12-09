@@ -164,6 +164,131 @@ for (const t of THEMES) {
   buttons[t.id] = b; nav.append(b);
 }
 
+
+/* Mirror the exact Button specimen. Specimens are created by the child page's
+   JavaScript, so build a script-free probe with the same Button specimen DOM. */
+const pickerSkinStyle = document.createElement("style");
+pickerSkinStyle.id = "picker-button-specimen-skins";
+document.head.append(pickerSkinStyle);
+const pickerFontLinks = new Set();
+
+function splitPickerSelectors(text) {
+  const parts=[]; let current="", round=0, square=0;
+  for (const ch of text) {
+    if(ch==="(") round++;
+    else if(ch===")") round--;
+    else if(ch==="[") square++;
+    else if(ch==="]") square--;
+    if(ch==="," && round===0 && square===0){parts.push(current.trim());current="";}
+    else current+=ch;
+  }
+  if(current.trim()) parts.push(current.trim());
+  return parts;
+}
+
+function collectButtonSpecimenStates(doc, themeId) {
+  const output=[];
+  const prefix=`nav button[data-theme-id="${themeId}"]`;
+  const walk=(rules,wrappers=[])=>{
+    for(const rule of rules){
+      if(rule.selectorText && rule.style){
+        for(const selector of splitPickerSelectors(rule.selectorText)){
+          if(!selector.includes(".everyday-button-demo") || !/\\bbutton\\b/i.test(selector)) continue;
+          const states=[];
+          if(/:hover/i.test(selector)) states.push(":hover");
+          if(/:active/i.test(selector)) states.push(":active");
+          if(/:focus-visible/i.test(selector)) states.push(":focus-visible");
+          else if(/:focus/i.test(selector)) states.push(":focus");
+          if(/:disabled/i.test(selector)) states.push(":disabled");
+          const pseudo=selector.match(/::(?:before|after)/i)?.[0] || "";
+          if(!states.length && !pseudo) continue;
+          const declarations=Array.from({length:rule.style.length},(_,i)=>{
+            const property=rule.style[i], value=rule.style.getPropertyValue(property);
+            return `${property}:${value} !important;`;
+          }).join("");
+          const wrap=css=>wrappers.reduceRight((inner,w)=>`${w}{${inner}}`,css);
+          for(const state of states.length?states:[""]){
+            output.push(wrap(`${prefix}${state}${pseudo}{${declarations}}`));
+            if(state===":hover" && !pseudo) output.push(wrap(`${prefix}[aria-pressed="true"]{${declarations}}`));
+          }
+        }
+      } else if(rule.cssRules){
+        const isSupports=rule.constructor?.name==="CSSSupportsRule";
+        const wrapper=rule.conditionText?`@${isSupports?"supports":"media"} ${rule.conditionText}`:null;
+        walk(rule.cssRules,wrapper?[...wrappers,wrapper]:wrappers);
+      }
+    }
+  };
+  for(const sheet of doc.styleSheets){try{walk(sheet.cssRules)}catch(e){}}
+  return output.join("\\n");
+}
+
+async function applyButtonSpecimenSkin(theme) {
+  let frame;
+  try {
+    const response=await fetch(theme.file,{cache:"force-cache"});
+    if(!response.ok) throw new Error("Could not load "+theme.file);
+    const source=await response.text();
+    const parsed=new DOMParser().parseFromString(source,"text/html");
+    parsed.querySelectorAll("script,iframe,video,audio,source").forEach(node=>node.remove());
+    const base=parsed.createElement("base");
+    base.href=new URL(theme.file,location.href).href;
+    parsed.head.prepend(base);
+
+    for(const link of parsed.querySelectorAll('link[rel="stylesheet"][href]')){
+      const href=link.href;
+      if(/fonts\\.(googleapis|gstatic)\\.com/i.test(href) && !pickerFontLinks.has(href)){
+        pickerFontLinks.add(href);
+        const fontLink=document.createElement("link");
+        fontLink.rel="stylesheet";fontLink.href=href;document.head.append(fontLink);
+      }
+    }
+
+    let main=parsed.querySelector("main#lab-panels");
+    if(!main){main=parsed.createElement("main");main.id="lab-panels";parsed.body.append(main);}
+    const article=parsed.createElement("article");
+    article.innerHTML='<section class="spec-name"><h2>Button</h2></section><section class="spec-display"><div class="s"><div class="everyday-button-demo"><button type="button" class="everyday-button">Save changes</button><small class="everyday-button-status">Ready</small></div></div></section>';
+    main.append(article);
+
+    frame=document.createElement("iframe");
+    frame.setAttribute("aria-hidden","true");frame.tabIndex=-1;
+    frame.style.cssText="position:fixed;left:-12000px;top:0;width:1200px;height:900px;border:0;visibility:hidden;pointer-events:none";
+    document.body.append(frame);
+    await new Promise((resolve,reject)=>{frame.onload=resolve;frame.onerror=reject;frame.srcdoc="<!doctype html>"+parsed.documentElement.outerHTML;});
+    const doc=frame.contentDocument;
+    const specimen=doc.querySelector('article .spec-name h2');
+    const sample=specimen?.textContent.trim()==="Button"
+      ? specimen.closest("article")?.querySelector(".everyday-button-demo button")
+      : null;
+    if(!sample) throw new Error("Exact Button specimen probe was not found");
+    try{await doc.fonts.ready}catch(e){}
+
+    const target=buttons[theme.id];
+    const computed=frame.contentWindow.getComputedStyle(sample);
+    for(let i=0;i<computed.length;i++){
+      const property=computed[i], value=computed.getPropertyValue(property);
+      if(value) target.style.setProperty(property,value);
+    }
+    const vars=new Set(source.match(/--[\\w-]+/g)||[]);
+    for(const property of vars){
+      const value=computed.getPropertyValue(property);
+      if(value) target.style.setProperty(property,value);
+    }
+    const stateCss=collectButtonSpecimenStates(doc,theme.id);
+    if(stateCss) pickerSkinStyle.textContent+="\\n"+stateCss;
+    target.dataset.skinReady="true";
+  } catch(error) {
+    console.warn("Could not mirror Button specimen for "+theme.id,error);
+  } finally {if(frame)frame.remove();}
+}
+
+async function loadButtonSpecimenSkins(){
+  for(let i=0;i<THEMES.length;i+=3){
+    await Promise.all(THEMES.slice(i,i+3).map(applyButtonSpecimenSkin));
+  }
+}
+loadButtonSpecimenSkins();
+
 addEventListener("message", e => {
   const id = Object.keys(frames).find(key => frames[key].contentWindow === e.source);
   if (!id) return;
