@@ -115,4 +115,19 @@ grant execute on function public.join_pair_by_code(text,text) to authenticated;
 grant select on public.pairs,public.pair_members,public.messages to authenticated;
 grant insert on public.messages to authenticated;
 grant select,insert,update,delete on public.push_subscriptions to authenticated;
-do $ begin\n  if not exists (select 1 from pg_publication_tables where pubname='supabase_realtime' and schemaname='public' and tablename='messages') then\n    alter publication supabase_realtime add table public.messages;\n  end if;\nend $;
+do $$
+begin
+  if not exists (
+    select 1 from pg_publication_tables
+    where pubname='supabase_realtime' and schemaname='public' and tablename='messages'
+  ) then
+    alter publication supabase_realtime add table public.messages;
+  end if;
+  if not exists (
+    select 1 from pg_publication_tables
+    where pubname='supabase_realtime' and schemaname='public' and tablename='pair_members'
+  ) then
+    alter publication supabase_realtime add table public.pair_members;
+  end if;
+end
+$$;
