@@ -200,7 +200,7 @@
       onChange: value => statusText("View changed to " + value + ".")
     }));
     specimen(buttonSection, "Gooey segmented control", createGooeySegmentedControl({
-      options: ["Day", "Week", "Month"], value: "Week", theme: activeTheme,
+      options: ["Day", "Week", "Month"], value: "Day", theme: activeTheme,
       onChange: value => statusText("Gooey view: " + value + ".")
     }));
     specimen(buttonSection, "Hold to confirm", createHoldToConfirm({
@@ -241,24 +241,32 @@
     specimen(contentSection, "Loading state", createLoadingState({ label: "Loading state example", theme: activeTheme }));
     specimen(contentSection, "Dynamic island", createDynamicIsland({ message: "All systems ready", theme: activeTheme }));
     specimen(contentSection, "Tilt card", createTiltCard({ title: "Tilt card", content: "Move your pointer across this card.", theme: activeTheme }));
-    specimen(contentSection, "Flip card", createFlipCard({ front: "Front face", back: "Back face", theme: activeTheme }));
+    specimen(contentSection, "Flip card", createFlipCard({ front: "✦", back: "Hello World!", theme: activeTheme }));
     specimen(contentSection, "Compare slider", createCompareSlider({
       beforeSrc: "../vengrathUI/examples/assets/compare-before.svg",
       afterSrc: "../vengrathUI/examples/assets/compare-after.svg",
       theme: activeTheme
     }));
     specimen(contentSection, "ColumnFade transition", createColumnFadeTransition({ theme: activeTheme, sections: [
-      { label: "Overview", title: "The garden", description: "A considered introduction to the collection." },
-      { label: "Projects", title: "Selected work", description: "A changing view revealed through staggered columns." },
-      { label: "Contact", title: "Begin a conversation", description: "A clear destination after the transition." }
+      { label: "Overview", title: "OVERVIEW", description: "A quick orientation before entering the archive." },
+      { label: "Archive", title: "ARCHIVE", description: "Browse the patterns and references collected here." },
+      { label: "Characters", title: "CHARACTERS", description: "Meet the figures and personalities in the collection." },
+      { label: "Map", title: "MAP", description: "Find your way through the archive." }
     ] }));
-    specimen(contentSection, "Proximity typography", createProximityType({ text: "LUTECJA", theme: activeTheme }));
+    specimen(contentSection, "Proximity typography", createProximityType({ text: "Closer", theme: activeTheme }));
     specimen(contentSection, "Spatial category carousel", createSpatialCarousel({ theme: activeTheme, items: [
-      { title: "Botanical", description: "Natural forms and color", symbol: "✿" },
-      { title: "Editorial", description: "Type and composition", symbol: "A" },
-      { title: "Motion", description: "Movement and response", symbol: "↗" },
-      { title: "Objects", description: "Tactile interfaces", symbol: "◇" },
-      { title: "Archive", description: "Patterns and references", symbol: "✦" }
+      { title: "DESIGN", description: "Objects, spaces and visual systems", symbol: "◇", tone: "wine", kicker: "01" },
+      { title: "CULTURE", description: "Art, books and shared references", symbol: "¶", tone: "cream", kicker: "02" },
+      { title: "TRAVEL", description: "Places, routes and new perspectives", symbol: "↗", tone: "gold", kicker: "03" },
+      { title: "MUSIC", description: "Sound, rhythm and independent scenes", symbol: "♪", tone: "plum", kicker: "04" },
+      { title: "SCIENCE", description: "Discovery, evidence and the unknown", symbol: "✳", tone: "sage", kicker: "05" },
+      { title: "PHOTO", description: "Light, framing and visual stories", symbol: "◉", tone: "cream", kicker: "06" },
+      { title: "FOOD", description: "Ingredients, craft and rituals", symbol: "✧", tone: "gold", kicker: "07" },
+      { title: "TECH", description: "Tools, interfaces and invention", symbol: "⌘", tone: "wine", kicker: "08" },
+      { title: "NATURE", description: "Living systems and open landscapes", symbol: "❋", tone: "sage", kicker: "09" },
+      { title: "CITY", description: "Streets, structures and public life", symbol: "⌖", tone: "plum", kicker: "10" },
+      { title: "SPORT", description: "Movement, play and competition", symbol: "＋", tone: "cream", kicker: "11" },
+      { title: "IDEAS", description: "Essays, questions and new connections", symbol: "?", tone: "gold", kicker: "12" }
     ] }));
     specimen(contentSection, "Anchored popover", createAnchoredPopover({ triggerLabel: "Details", content: "This content is anchored in the browser top layer.", theme: activeTheme }));
     const confirmation = createConfirmationDialog({ title: "Confirm change", message: "This is a non-destructive demonstration.", theme: activeTheme, onConfirm: () => statusText("Confirmed."), onCancel: () => statusText("Cancelled.") });
@@ -282,7 +290,7 @@
     specimen(inputSection, "Tabs", createTabs({ theme: activeTheme, tabs: [{ label: "One", content: "First tab content" }, { label: "Two", content: "Second tab content" }] }));
     specimen(inputSection, "Stepper", createStepper({ theme: activeTheme, steps: ["Details", "Review", "Done"], active: 1 }));
     specimen(inputSection, "Slider", createSlider({ label: "Intensity", value: 40, theme: activeTheme }));
-    specimen(inputSection, "Wheel picker", createWheelPicker({ options: ["Morning", "Afternoon", "Evening"], theme: activeTheme }));
+    specimen(inputSection, "Wheel picker", createWheelPicker({ options: ["5", "10", "15", "20", "25", "30", "45", "60"], value: "20", label: "Duration", theme: activeTheme }));
     specimen(inputSection, "Autocomplete", createAutocomplete({ suggestions: ["Arcane", "Cyberpunk", "Garden"], theme: activeTheme, onSelect: value => statusText("Selected " + value) }));
     specimen(inputSection, "Multi-select", createMultiSelect({ options: ["One", "Two", "Three"], theme: activeTheme, onChange: values => statusText("Selected: " + values.join(", ")) }));
     specimen(inputSection, "Password strength", createPasswordStrength({ theme: activeTheme, onStrength: result => statusText("Password strength: " + result.label) }));
@@ -320,7 +328,7 @@
       { label: "Documents" }, { label: "Images" }, { label: "Archive" }
     ], theme: activeTheme, onSelect: item => statusText("Opened " + item.label) }));
     specimen(navigationSection, "Dock navigation", createDockNavigation({ theme: activeTheme, items: [
-      { label: "Home", icon: "⌂", current: true, description: "Overview and introduction" }, { label: "Search", icon: "⌕", description: "Find a specimen" }, { label: "Profile", icon: "◎", description: "Account and preferences" }
+      { label: "About", icon: "A", current: true, description: "Overview and introduction" }, { label: "Work", icon: "W", description: "Selected projects and case studies" }, { label: "Services", icon: "S", description: "What the team can help with" }, { label: "Notes", icon: "N", description: "Articles and short observations" }, { label: "Contact", icon: "C", description: "Ways to get in touch" }
     ], onSelect: item => statusText("Navigation: " + item.label) }));
     specimen(navigationSection, "Application sidebar", createSidebarNavigation({ theme: activeTheme, items: [
       { label: "Overview", description: "A summary of the current workspace." },
