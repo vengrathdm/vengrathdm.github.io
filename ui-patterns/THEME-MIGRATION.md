@@ -217,7 +217,7 @@ A specimen factory MUST:
 6. Keep application actions outside the component. Expose callbacks such as `onChange`, `onConfirm`, or `onDismiss`; do not hardcode a real destructive operation or external side effect.
 7. Respect `prefers-reduced-motion` and never make animation the only way to understand state.
 8. Have styles scoped to its `.ui-patterns-<component>` class. Do not rely on the theme page's broad selectors such as `button { … }`.
-9. Be documented in the public README with parameters, return type, callbacks, accessibility behavior, and a working example.
+9. Be documented in `API.md` with parameters, return type, callbacks, accessibility behavior, and a working example; link the reference from `README.md`.
 10. Be included in the standalone component demo and tested in at least one light and one dark theme.
 
 Additional public factories also include `createDrawer`, `createCommandPalette`, `createCarousel`, `createSortableTable`, `createPasswordStrength`, `createMultiStepForm`, `createWheelPicker`, `createMarquee`, `createUndoAction`, `createConnectionStatus`, `createLoadingState`, `createMenu`, `createAutocomplete`, `createMultiSelect`, `createDynamicIsland`, `createTiltCard`, `createFileNavigation`, `createCitation`, `createNotificationCenter`, `createMagneticButton`, `createDockNavigation`, `createRadialMenu`, `createToolbar`, `createMegaMenu`, `createContextMenu`, `createCompareSlider`, `createFlipCard`, and `createInlineValidation`. These are generic reusable controls, not exact reproductions of every bespoke animation or art-directed interaction in the source archive.\n\n## 7. Theme-specific enhancements: strict exception path
