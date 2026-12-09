@@ -203,6 +203,8 @@ document.body.append(
 `createSegmentedControl` supports arrow-key navigation, Home/End, focus management, and `aria-pressed` state. `createHoldToConfirm` requires a continuous pointer or Space/Enter hold and cancels its progress when the hold is released or interrupted. `createAudioControl` provides a native range slider and a separate play/pause state; it is a UI control only and does not create or play audio itself.
 
 
+A structural validator is provided at `ui-patterns/scripts/validate.mjs`. Run it from the repository root with `node ui-patterns/scripts/validate.mjs`; it checks all 22 theme registry paths, required theme-page hooks, component theme-token coverage, the 50 factory declarations, and package contents. `.github/workflows/ui-patterns-validation.yml` also runs JavaScript syntax checks and this validator in GitHub Actions. This is a structural check, not a substitute for browser interaction or visual regression testing.
+
 ## Public component catalogue
 
 The public entry point exports 50 native-DOM factories from one import path. Include `css/components.css` once; pass the canonical theme ID in each factory's `theme` option.
