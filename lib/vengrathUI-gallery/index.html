@@ -332,9 +332,10 @@
       { label: "Settings", description: "Workspace preferences and controls." }
     ], onChange: item => statusText("Sidebar: " + item.label) }));
     specimen(navigationSection, "Hamburger navigation", createHamburgerNavigation({ theme: activeTheme, items: [
-      { label: "Overview", description: "Overview of the workspace." },
-      { label: "Components", description: "Browse the component library." },
-      { label: "Resources", description: "Documentation and examples." }
+      { label: "Overview", href: "#overview" },
+      { label: "Collections", href: "#collections" },
+      { label: "Exhibitions", href: "#exhibitions" },
+      { label: "Contact", href: "#contact" }
     ], onSelect: item => statusText("Destination: " + item.label) }));
     specimen(navigationSection, "Radial menu", createRadialMenu({ theme: activeTheme, items: [
       { label: "Edit", action: () => statusText("Edit selected.") },
@@ -366,8 +367,8 @@
       onUndo: () => statusText("Action undone."), onCommit: () => statusText("Undo window elapsed.")
     }));
     specimen(overlaySection, "Citation", createCitation({
-      quote: "A reusable component should have one shared implementation.",
-      source: "Vengrath UI guide", href: "../vengrathUI/README.md", theme: activeTheme
+      quote: "A well-documented specimen preserves its provenance and design rationale.",
+      source: "Interface Pattern Field Guide · 2025", variant: "marker", number: 1, theme: activeTheme
     }));
     specimen(overlaySection, "Notification center", createNotificationCenter({ title: "Recent notifications", theme: activeTheme }));
 
