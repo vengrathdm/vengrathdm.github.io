@@ -121,7 +121,7 @@ function collectButtonSpecimenStates(doc, themeId) {
     for(const rule of rules){
       if(rule.selectorText && rule.style){
         for(const selector of splitPickerSelectors(rule.selectorText)){
-          if(!selector.includes(".everyday-button-demo") || !/\\bbutton\\b/i.test(selector)) continue;
+          if(!selector.includes(".everyday-button-demo") || !selector.toLowerCase().includes("button")) continue;
           const states=[];
           if(/:hover/i.test(selector)) states.push(":hover");
           if(/:active/i.test(selector)) states.push(":active");
@@ -165,7 +165,7 @@ async function applyButtonSpecimenSkin(theme) {
 
     for(const link of parsed.querySelectorAll('link[rel="stylesheet"][href]')){
       const href=link.href;
-      if(/fonts.(googleapis|gstatic).com/i.test(href) && !pickerFontLinks.has(href)){
+      if((href.includes("fonts.googleapis.com") || href.includes("fonts.gstatic.com")) && !pickerFontLinks.has(href)){
         pickerFontLinks.add(href);
         const fontLink=document.createElement("link");
         fontLink.rel="stylesheet";fontLink.href=href;document.head.append(fontLink);
