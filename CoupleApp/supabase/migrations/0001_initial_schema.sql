@@ -81,7 +81,7 @@ begin
   v_pair := gen_random_uuid();
   insert into pairs(id) values(v_pair);
   insert into pair_members(pair_id,user_id,display_name) values(v_pair,auth.uid(),trim(p_display_name));
-  v_code := upper(encode(gen_random_bytes(5),'hex'));
+  v_code := upper(encode(gen_random_bytes(10),'hex'));
   v_hash := encode(digest(v_code,'sha256'),'hex');
   insert into pair_invites(pair_id,code_hash,created_by) values(v_pair,v_hash,auth.uid());
   return jsonb_build_object('pair_id',v_pair,'invite_code',v_code,'expires_at',now()+interval '24 hours');
@@ -115,4 +115,4 @@ grant execute on function public.join_pair_by_code(text,text) to authenticated;
 grant select on public.pairs,public.pair_members,public.messages to authenticated;
 grant insert on public.messages to authenticated;
 grant select,insert,update,delete on public.push_subscriptions to authenticated;
-alter publication supabase_realtime add table public.messages;
+do $ begin\n  if not exists (select 1 from pg_publication_tables where pubname='supabase_realtime' and schemaname='public' and tablename='messages') then\n    alter publication supabase_realtime add table public.messages;\n  end if;\nend $;
