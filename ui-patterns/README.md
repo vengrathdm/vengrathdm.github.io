@@ -8,8 +8,9 @@ For applications that prefer a browser global, load `vengrathUI.global.js` as a 
 
 ```html
 <link rel="stylesheet" href="./ui-patterns/css/components.css">
-<script type="module" src="./ui-patterns/vengrathUI.global.js"></script>
-<script>
+<script type="module">
+  import "./ui-patterns/vengrathUI.global.js";
+
   const save = VengrathUI.createButton({ label: "Save changes", theme: "cyberpunk" });
   document.body.append(save);
 </script>
