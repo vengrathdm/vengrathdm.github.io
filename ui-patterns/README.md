@@ -167,3 +167,38 @@ Theme styling is deliberately component-scoped. The library stylesheet supplies 
 The package is browser-DOM oriented: call factories after a document exists. It is not currently an SSR renderer. The gallery remains available through `index.html`, independently of the public component entry point. Keep the two responsibilities separate: gallery engines preserve the original demonstrations, while public factories expose stable, independently consumable components.
 
 Before publishing to a package registry, replace the repository's `UNLICENSED` package license value with the intended license and decide whether the package should be published publicly.
+
+
+### Additional component factories
+
+The public entry point also exports `createSegmentedControl()`, `createHoldToConfirm()`, and `createAudioControl()`. They return native DOM elements and use the same registered theme names.
+
+```js
+import {
+  createButton,
+  createSegmentedControl,
+  createHoldToConfirm,
+  createAudioControl
+} from "./ui-patterns/index.js";
+
+document.body.append(
+  createButton({ label: "Save changes", theme: "cyberpunk" }),
+  createSegmentedControl({
+    options: ["Day", "Week", "Month"],
+    value: "Week",
+    onChange: value => console.log("View:", value)
+  }),
+  createHoldToConfirm({
+    label: "Hold to delete",
+    duration: 1200,
+    onConfirm: () => console.log("Confirmed")
+  }),
+  createAudioControl({
+    volume: 70,
+    onVolumeChange: value => console.log("Volume:", value),
+    onPlayChange: playing => console.log("Playing:", playing)
+  })
+);
+```
+
+`createSegmentedControl` supports arrow-key navigation, Home/End, focus management, and `aria-pressed` state. `createHoldToConfirm` requires a continuous pointer or Space/Enter hold and cancels its progress when the hold is released or interrupted. `createAudioControl` provides a native range slider and a separate play/pause state; it is a UI control only and does not create or play audio itself.
