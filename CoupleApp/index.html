@@ -83,6 +83,12 @@
         <label for="their-name">THEIR NAME</label><input id="their-name" maxlength="24" placeholder="Jess" required>
         <button class="submit-button" type="submit">Create shared space <span>↗</span></button>
       </form>
+      <div class="join-divider"><span>OR JOIN AN EXISTING SPACE</span></div>
+      <form id="join-form">
+        <label for="join-name">YOUR NAME</label><input id="join-name" maxlength="24" placeholder="Your name" required>
+        <label for="join-code">INVITE CODE</label><input id="join-code" maxlength="32" placeholder="Paste their invite code" autocomplete="off" required>
+        <button class="secondary-button" type="submit">Join shared space →</button>
+      </form>
       <div class="invite-result" id="invite-result" hidden><span class="eyebrow">YOUR PREVIEW CODE</span><strong id="invite-code"></strong><button class="secondary-button" id="copy-code">Copy code</button><small>This preview code is stored on this device only. Connect Supabase for real pairing across phones.</small></div>
     </section>
   </div>
