@@ -1,91 +1,335 @@
 <!doctype html>
-<html lang="pl">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10131d">
-  <title>Vengrath UI — galeria wzorców</title>
-  <link rel="stylesheet" href="../ui-patterns/css/gallery.css">
+  <title>Vengrath UI — Component Gallery</title>
+  <link rel="stylesheet" href="../vengrathUI/styles/vengrathUI.css">
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: var(--gallery-page, #10131d); color: var(--gallery-ink, #f2ead9); }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: var(--gallery-page, #10131d); color: var(--gallery-ink, #f2ead9); transition: background .2s, color .2s; }
+    .gallery-top { position: sticky; z-index: 20; top: 0; padding: 1rem clamp(1rem, 3vw, 2.5rem); background: color-mix(in srgb, var(--gallery-surface, #171b22) 94%, transparent); border-bottom: 1px solid var(--gallery-border, #555); backdrop-filter: blur(16px); }
+    .gallery-top__inner { max-width: 1440px; margin: auto; }
+    .gallery-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; margin-bottom: .85rem; }
+    .gallery-heading h1 { margin: 0; font-size: clamp(1.15rem, 2vw, 1.65rem); letter-spacing: .02em; }
+    .gallery-heading p { margin: 0; color: var(--gallery-muted, #aaa); font-size: .85rem; }
+    #theme-picker { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; }
+    #theme-picker .ui-patterns-button { min-height: 2.2rem; padding: .5rem .72rem; font-size: .78rem; }
+    #theme-picker .ui-patterns-button[aria-pressed="true"] { outline: 2px solid var(--gallery-focus, currentColor); outline-offset: 2px; }
+    main { max-width: 1440px; margin: auto; padding: 2rem clamp(1rem, 3vw, 2.5rem) 5rem; }
+    .intro { max-width: 850px; margin: 0 0 2rem; color: var(--gallery-muted, #aaa); line-height: 1.65; }
+    .component-section { margin: 2.5rem 0; }
+    .component-section h2 { margin: 0 0 1rem; padding-bottom: .65rem; border-bottom: 1px solid var(--gallery-border, #555); font-size: 1.1rem; letter-spacing: .04em; }
+    .specimen-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 1rem; align-items: stretch; }
+    .specimen { min-width: 0; min-height: 190px; padding: 1rem; border: 1px solid var(--gallery-border, #555); border-radius: .7rem; background: var(--gallery-surface, #171b22); display: flex; flex-direction: column; gap: .9rem; }
+    .specimen h3 { margin: 0; font-size: .86rem; font-weight: 650; letter-spacing: .025em; }
+    .specimen__stage { min-width: 0; min-height: 118px; display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: .8rem; }
+    .specimen__stage > * { max-width: 100%; }
+    .specimen__stage .ui-patterns-field, .specimen__stage .ui-patterns-progress, .specimen__stage .ui-patterns-accordion, .specimen__stage .ui-patterns-empty-state, .specimen__stage .ui-patterns-card, .specimen__stage .ui-patterns-tabs, .specimen__stage .ui-patterns-table, .specimen__stage .ui-patterns-multistep, .specimen__stage .ui-patterns-password, .specimen__stage .ui-patterns-notification-center { width: 100%; }
+    .specimen__stage .ui-patterns-modal, .specimen__stage .ui-patterns-drawer, .specimen__stage .ui-patterns-command-palette { color: var(--gallery-ink, #f2ead9); }
+    .specimen__stage .ui-patterns-audio { flex-wrap: wrap; }
+    .specimen__stage .ui-patterns-toast { position: static; }
+    .specimen__stage .ui-patterns-skeleton { max-width: 240px; }
+    .specimen__stage .ui-patterns-marquee { width: 100%; }
+    .specimen__stage .ui-patterns-carousel { width: 100%; }
+    .specimen__stage .ui-patterns-table { display: block; overflow-x: auto; }
+    .specimen__stage .ui-patterns-dropzone { width: 100%; }
+    .specimen__stage .ui-patterns-card { min-height: 120px; }
+    .gallery-status { min-height: 1.4em; color: var(--gallery-muted, #aaa); font-size: .82rem; }
+    .theme-probe { position: fixed; left: -10000px; top: 0; visibility: hidden; }
+    @media (max-width: 600px) {
+      .gallery-top { position: static; }
+      .gallery-heading { align-items: flex-start; flex-direction: column; }
+      main { padding-top: 1.25rem; }
+      .specimen-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="gallery-top">
+    <div class="gallery-top__inner">
+      <div class="gallery-heading">
+        <h1>Vengrath UI — Component Gallery</h1>
+        <p id="theme-name" aria-live="polite">Theme: Arcane Dark Academia</p>
+      </div>
+      <nav id="theme-picker" aria-label="Change the theme for every component"></nav>
+    </div>
+  </header>
+  <main>
+    <p class="intro">Every specimen below is created by the public Vengrath UI factory API and styled by the library stylesheet. Select a theme above to apply it to the complete collection.</p>
+    <div id="gallery"></div>
+    <p id="status" class="gallery-status" role="status" aria-live="polite">All components are interactive demonstrations.</p>
+  </main>
+
   <script type="module">
-    import { THEMES } from "../ui-patterns/js/theme-registry.js";
-    import { loadButtonSpecimenSkins } from "../ui-patterns/js/theme-loader.js";
+    import {
+      THEMES, createButton, createSegmentedControl, createHoldToConfirm, createAudioControl,
+      createBadge, createToggleSwitch, createAccordion, createModal, createToast,
+      createProgress, createRating, createTextInput, createTextarea, createCheckbox,
+      createSelect, createTooltip, createPopover, createSkeleton, createEmptyState,
+      createFilterChips, createPagination, createTabs, createBreadcrumbs, createStepper,
+      createSlider, createCard, createLink, createSearchInput, createDateInput,
+      createRadioGroup, createFileDropzone,
+      createDrawer, createCommandPalette, createCarousel, createSortableTable,
+      createPasswordStrength, createMultiStepForm, createWheelPicker, createMarquee,
+      createUndoAction, createConnectionStatus, createLoadingState, createMenu,
+      createAutocomplete, createMultiSelect, createDynamicIsland, createTiltCard,
+      createFileNavigation, createCitation, createNotificationCenter,
+      createMagneticButton, createDockNavigation, createRadialMenu, createToolbar,
+      createMegaMenu, createContextMenu, createCompareSlider, createFlipCard,
+      createInlineValidation
+    } from "../vengrathUI/vengrathUI.js";
 
-    const nav = document.getElementById("themes");
-    const stage = document.getElementById("stage");
-    const frames = Object.create(null);
-    const buttons = Object.create(null);
-    const ready = new Set();
-    const galleryThemes = THEMES.map(theme => ({
-      ...theme,
-      file: "../ui-patterns/" + theme.file
-    }));
-    let state = { tab: null, query: "" };
-    let current = null;
+    const gallery = document.querySelector("#gallery");
+    const picker = document.querySelector("#theme-picker");
+    const status = document.querySelector("#status");
+    const themeName = document.querySelector("#theme-name");
+    const themedNodes = new Set();
+    const themeButtons = new Map();
+    let activeTheme = THEMES[0].id;
 
-    const sync = id => {
-      if (ready.has(id) && state.tab) {
-        frames[id].contentWindow.postMessage({ type: "archive:set", ...state }, window.location.origin);
+    function announce(message) { status.textContent = message; }
+
+    function register(node) {
+      if (!(node instanceof Node)) throw new TypeError("A specimen factory did not return a DOM node.");
+      themedNodes.add(node);
+      node.dataset.uiTheme = activeTheme;
+      return node;
+    }
+
+    function specimen(section, label, node) {
+      let target = section.querySelector(".specimen-grid");
+      if (!target) {
+        const heading = document.createElement("h2");
+        heading.textContent = section.dataset.title;
+        target = document.createElement("div");
+        target.className = "specimen-grid";
+        section.className = "component-section";
+        section.append(heading, target);
+        gallery.append(section);
       }
-    };
+      const card = document.createElement("article");
+      card.className = "specimen";
+      const title = document.createElement("h3");
+      title.textContent = label;
+      const stage = document.createElement("div");
+      stage.className = "specimen__stage";
+      stage.append(register(node));
+      card.append(title, stage);
+      target.append(card);
+    }
 
-    function show(id) {
-      const theme = galleryThemes.find(item => item.id === id) || galleryThemes[0];
-      current = theme.id;
-      if (!frames[current]) {
-        const frame = document.createElement("iframe");
-        frame.title = theme.name;
-        frame.src = theme.file;
-        frames[current] = frame;
-        stage.append(frame);
+    function section(title) {
+      const element = document.createElement("section");
+      element.dataset.title = title;
+      return element;
+    }
+
+    function setTheme(id) {
+      const selected = THEMES.find(theme => theme.id === id);
+      if (!selected) return;
+      activeTheme = selected.id;
+      for (const node of themedNodes) node.dataset.uiTheme = activeTheme;
+      for (const [themeId, button] of themeButtons) {
+        button.dataset.uiTheme = activeTheme;
+        button.setAttribute("aria-pressed", String(themeId === activeTheme));
       }
-      for (const [key, frame] of Object.entries(frames)) frame.classList.toggle("active", key === current);
-      for (const [key, button] of Object.entries(buttons)) button.setAttribute("aria-pressed", String(key === current));
-      document.title = theme.name + " — Vengrath UI";
-      sync(current);
+      const probe = createButton({ label: "Theme probe", theme: activeTheme, className: "theme-probe" });
+      document.body.append(probe);
+      const computed = getComputedStyle(probe);
+      const tokenMap = {
+        "--gallery-page": "--ui-theme-surface",
+        "--gallery-surface": "--ui-theme-surface",
+        "--gallery-ink": "--ui-theme-text",
+        "--gallery-muted": "--ui-theme-border",
+        "--gallery-border": "--ui-theme-border",
+        "--gallery-focus": "--ui-theme-focus"
+      };
+      for (const [target, source] of Object.entries(tokenMap)) {
+        const value = computed.getPropertyValue(source).trim();
+        if (value) document.documentElement.style.setProperty(target, value);
+      }
+      const accent = computed.getPropertyValue("--ui-theme-accent").trim();
+      if (accent) document.documentElement.style.setProperty("--gallery-accent", accent);
+      probe.remove();
+      themeName.textContent = "Theme: " + selected.name;
+      document.documentElement.dataset.uiTheme = activeTheme;
+      document.title = selected.name + " — Vengrath UI Component Gallery";
+      for (const [themeId, button] of themeButtons) button.setAttribute("aria-label", "Use " + THEMES.find(item => item.id === themeId).name);
       try {
-        history.replaceState(null, "", "#" + current);
-        localStorage.setItem("theme", current);
+        history.replaceState(null, "", "#" + activeTheme);
+        localStorage.setItem("vengrath-ui-gallery-theme", activeTheme);
       } catch {}
     }
 
-    for (const theme of galleryThemes) {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.textContent = theme.name;
-      button.dataset.themeId = theme.id;
-      button.addEventListener("click", () => show(theme.id));
-      button.style.setProperty("--theme-bar", theme.bar);
-      button.style.setProperty("--theme-text", theme.text);
-      button.style.setProperty("--theme-accent", theme.accent);
-      button.style.setProperty("--theme-on-accent", theme.onAccent);
+    for (const theme of THEMES) {
+      const button = createButton({
+        label: theme.name,
+        theme: activeTheme,
+        variant: "secondary",
+        size: "small",
+        ariaLabel: "Use " + theme.name,
+        onClick: () => setTheme(theme.id)
+      });
       button.setAttribute("aria-pressed", "false");
-      buttons[theme.id] = button;
-      nav.append(button);
+      themeButtons.set(theme.id, button);
+      picker.append(button);
     }
 
-    /* Mirror each theme's own Button specimen skin onto its navbar control. */
-    loadButtonSpecimenSkins(galleryThemes, buttons);
+    const statusText = value => announce(String(value));
+    let buttonSection = section("Actions and controls");
+    for (const variant of ["primary", "secondary", "outline", "ghost", "danger"]) {
+      specimen(buttonSection, "Button · " + variant, createButton({
+        label: variant[0].toUpperCase() + variant.slice(1), variant, theme: activeTheme,
+        onClick: () => statusText(variant + " button activated.")
+      }));
+    }
+    specimen(buttonSection, "Button · disabled", createButton({ label: "Disabled", disabled: true, theme: activeTheme }));
+    specimen(buttonSection, "Segmented control", createSegmentedControl({
+      options: ["Day", "Week", "Month"], value: "Week", theme: activeTheme, ariaLabel: "Calendar view",
+      onChange: value => statusText("View changed to " + value + ".")
+    }));
+    specimen(buttonSection, "Hold to confirm", createHoldToConfirm({
+      label: "Hold to confirm", theme: activeTheme, duration: 1200,
+      onConfirm: () => statusText("Hold action confirmed.")
+    }));
+    specimen(buttonSection, "Audio control", createAudioControl({
+      volume: 70, theme: activeTheme,
+      onVolumeChange: value => statusText("Volume: " + value + "%."),
+      onPlayChange: playing => statusText(playing ? "Playback state: playing (UI only)." : "Playback state: paused (UI only).")
+    }));
 
-    window.addEventListener("message", event => {
-      const id = Object.keys(frames).find(key => frames[key].contentWindow === event.source);
-      if (!id || event.origin !== window.location.origin) return;
-      if (event.data?.type === "archive:ready") {
-        ready.add(id);
-        if (!state.tab) state = { tab: event.data.tab, query: event.data.query };
-        else sync(id);
-      } else if (event.data?.type === "archive:state" && id === current) {
-        state = { tab: event.data.tab, query: event.data.query };
-      }
-    });
+    const contentSection = section("Content and feedback");
+    specimen(contentSection, "Badge", createBadge({ label: "New component", tone: "success", theme: activeTheme }));
+    specimen(contentSection, "Accordion", createAccordion({ theme: activeTheme, items: [
+      { title: "First section", content: "Accordion content from the Vengrath UI factory." },
+      { title: "Second section", content: "A second expandable panel." }
+    ] }));
+    specimen(contentSection, "Progress", createProgress({ label: "Project completion", value: 62, theme: activeTheme }));
+    specimen(contentSection, "Rating", createRating({ label: "Rate this specimen", value: 4, theme: activeTheme, onChange: value => statusText("Rating: " + value) }));
+    specimen(contentSection, "Tooltip", createTooltip({ text: "Hover or focus me", content: "Tooltip content", theme: activeTheme }));
+    specimen(contentSection, "Popover", createPopover({ triggerLabel: "Open popover", content: "Popover content", theme: activeTheme }));
+    specimen(contentSection, "Skeleton", createSkeleton({ lines: 3, theme: activeTheme }));
+    specimen(contentSection, "Empty state", createEmptyState({ title: "No results", description: "Try changing the filters.", theme: activeTheme }));
+    specimen(contentSection, "Card", createCard({ title: "Example card", description: "A reusable content container.", theme: activeTheme }));
+    specimen(contentSection, "Link", createLink({ label: "Example link", href: "#top", theme: activeTheme }));
+    specimen(contentSection, "Toast", createButton({ label: "Show toast", theme: activeTheme, onClick: () => {
+      const toast = createToast({ message: "This is a Vengrath UI toast.", tone: "success", theme: activeTheme, duration: 0 });
+      specimen(contentSection, "Toast notification (live)", toast);
+    }}));
+    specimen(contentSection, "Carousel", createCarousel({ items: ["First slide", "Second slide", "Third slide"], theme: activeTheme }));
+    specimen(contentSection, "Sortable table", createSortableTable({
+      columns: [{ key: "name", label: "Name" }, { key: "score", label: "Score" }],
+      rows: [{ name: "Ada", score: 9 }, { name: "Grace", score: 10 }], theme: activeTheme
+    }));
+    specimen(contentSection, "Marquee", createMarquee({ items: ["Vengrath UI", "Native DOM", "Reusable components"], theme: activeTheme }));
+    specimen(contentSection, "Connection status", createConnectionStatus({ theme: activeTheme }));
+    specimen(contentSection, "Loading state", createLoadingState({ label: "Loading state example", theme: activeTheme }));
+    specimen(contentSection, "Dynamic island", createDynamicIsland({ message: "All systems ready", theme: activeTheme }));
+    specimen(contentSection, "Tilt card", createTiltCard({ title: "Tilt card", content: "Move your pointer across this card.", theme: activeTheme }));
+    specimen(contentSection, "Flip card", createFlipCard({ front: "Front face", back: "Back face", theme: activeTheme }));
+    specimen(contentSection, "Compare slider", createCompareSlider({
+      beforeSrc: "../vengrathUI/examples/assets/compare-before.svg",
+      afterSrc: "../vengrathUI/examples/assets/compare-after.svg",
+      theme: activeTheme
+    }));
 
-    window.addEventListener("hashchange", () => show(location.hash.slice(1)));
-    let saved = location.hash.slice(1);
-    try { saved = saved || localStorage.getItem("theme"); } catch {}
-    show(saved);
+    const inputSection = section("Forms and data entry");
+    specimen(inputSection, "Toggle switch", createToggleSwitch({ label: "Enable notifications", checked: true, theme: activeTheme, onChange: value => statusText("Notifications: " + value) }));
+    specimen(inputSection, "Text input", createTextInput({ label: "Your name", placeholder: "Ada Lovelace", theme: activeTheme }));
+    specimen(inputSection, "Textarea", createTextarea({ label: "Notes", placeholder: "Write a note…", rows: 2, theme: activeTheme }));
+    specimen(inputSection, "Checkbox", createCheckbox({ label: "I agree", theme: activeTheme }));
+    specimen(inputSection, "Select", createSelect({ label: "Choose a view", options: ["List", "Grid", "Calendar"], theme: activeTheme }));
+    specimen(inputSection, "Filter chips", createFilterChips({ options: ["Design", "Code", "Research"], theme: activeTheme, onChange: values => statusText("Filters: " + values.join(", ")) }));
+    specimen(inputSection, "Search input", createSearchInput({ placeholder: "Search examples…", theme: activeTheme, onSearch: value => statusText("Search: " + value) }));
+    specimen(inputSection, "Date input", createDateInput({ label: "Choose a date", theme: activeTheme }));
+    specimen(inputSection, "Radio group", createRadioGroup({ label: "Density", options: ["Comfortable", "Compact"], value: "Comfortable", theme: activeTheme }));
+    specimen(inputSection, "File dropzone", createFileDropzone({ label: "Choose or drop files", theme: activeTheme, onFiles: files => statusText(files.length + " file(s) selected.") }));
+    specimen(inputSection, "Pagination", createPagination({ page: 2, pages: 5, theme: activeTheme, onChange: page => statusText("Page: " + page) }));
+    specimen(inputSection, "Tabs", createTabs({ theme: activeTheme, tabs: [{ label: "One", content: "First tab content" }, { label: "Two", content: "Second tab content" }] }));
+    specimen(inputSection, "Stepper", createStepper({ theme: activeTheme, steps: ["Details", "Review", "Done"], active: 1 }));
+    specimen(inputSection, "Slider", createSlider({ label: "Intensity", value: 40, theme: activeTheme }));
+    specimen(inputSection, "Wheel picker", createWheelPicker({ options: ["Morning", "Afternoon", "Evening"], theme: activeTheme }));
+    specimen(inputSection, "Autocomplete", createAutocomplete({ suggestions: ["Arcane", "Cyberpunk", "Garden"], theme: activeTheme, onSelect: value => statusText("Selected " + value) }));
+    specimen(inputSection, "Multi-select", createMultiSelect({ options: ["One", "Two", "Three"], theme: activeTheme, onChange: values => statusText("Selected: " + values.join(", ")) }));
+    specimen(inputSection, "Password strength", createPasswordStrength({ theme: activeTheme, onStrength: result => statusText("Password strength: " + result.label) }));
+    specimen(inputSection, "Multi-step form", createMultiStepForm({
+      theme: activeTheme, steps: [{ title: "Step one", content: "Enter details." }, { title: "Step two", content: "Review details." }],
+      onComplete: () => statusText("Form completed.")
+    }));
+    specimen(inputSection, "Inline validation", createInlineValidation({
+      label: "Username", theme: activeTheme,
+      validator: value => value.length >= 3 || "Use at least three characters."
+    }));
+
+    const navigationSection = section("Navigation and menus");
+    specimen(navigationSection, "Breadcrumbs", createBreadcrumbs({ theme: activeTheme, items: [
+      { label: "Home", href: "#top" }, { label: "Library", href: "#top" }, { label: "Current" }
+    ] }));
+    specimen(navigationSection, "Drawer", (() => {
+      const drawer = createDrawer({ title: "Navigation drawer", content: "Drawer content.", theme: activeTheme, onClose: () => statusText("Drawer closed.") });
+      const open = createButton({ label: "Open drawer", theme: activeTheme, onClick: () => drawer.showModal() });
+      const wrap = document.createElement("div"); wrap.append(open, drawer); return wrap;
+    })());
+    specimen(navigationSection, "Command palette", (() => {
+      const palette = createCommandPalette({ theme: activeTheme, commands: [
+        { label: "Show status", action: () => statusText("Command selected.") },
+        { label: "Reset message", action: () => statusText("All components are interactive demonstrations.") }
+      ] });
+      const open = createButton({ label: "Open command palette", theme: activeTheme, onClick: () => palette.openPalette() });
+      const wrap = document.createElement("div"); wrap.append(open, palette); return wrap;
+    })());
+    specimen(navigationSection, "Menu", createMenu({ label: "More actions", theme: activeTheme, items: [
+      { label: "Action one", action: () => statusText("Menu action one.") },
+      { label: "Action two", action: () => statusText("Menu action two.") }
+    ] }));
+    specimen(navigationSection, "File navigation", createFileNavigation({ items: [
+      { label: "Documents" }, { label: "Images" }, { label: "Archive" }
+    ], theme: activeTheme, onSelect: item => statusText("Opened " + item.label) }));
+    specimen(navigationSection, "Dock navigation", createDockNavigation({ theme: activeTheme, items: [
+      { label: "Home", icon: "⌂", current: true }, { label: "Search", icon: "⌕" }, { label: "Profile", icon: "◎" }
+    ], onSelect: item => statusText("Navigation: " + item.label) }));
+    specimen(navigationSection, "Radial menu", createRadialMenu({ theme: activeTheme, items: [
+      { label: "Edit", action: () => statusText("Edit selected.") },
+      { label: "Copy", action: () => statusText("Copy selected.") }
+    ] }));
+    specimen(navigationSection, "Toolbar", createToolbar({ theme: activeTheme, items: [
+      { label: "Bold", action: () => statusText("Bold toggled.") },
+      { label: "Italic", action: () => statusText("Italic toggled.") }
+    ] }));
+    specimen(navigationSection, "Mega menu", createMegaMenu({ theme: activeTheme, sections: [
+      { title: "Explore", items: [{ label: "Overview", href: "#top" }, { label: "Components", href: "#top" }] },
+      { title: "Resources", items: [{ label: "Library README", href: "../vengrathUI/README.md" }] }
+    ] }));
+    specimen(navigationSection, "Context menu", createContextMenu({ theme: activeTheme, items: [
+      { label: "Inspect", action: () => statusText("Inspect selected.") },
+      { label: "Duplicate", action: () => statusText("Duplicate selected.") }
+    ] }));
+    specimen(navigationSection, "Magnetic button", createMagneticButton({ label: "Magnetic button", theme: activeTheme, onClick: () => statusText("Magnetic button activated.") }));
+
+    const overlaySection = section("Dialogs and notifications");
+    const modal = createModal({ title: "Modal example", content: "This dialog uses the native HTML dialog element.", theme: activeTheme, onClose: () => statusText("Modal closed.") });
+    specimen(overlaySection, "Modal", (() => {
+      const wrap = document.createElement("div");
+      wrap.append(createButton({ label: "Open modal", theme: activeTheme, onClick: () => modal.showModal() }), modal);
+      return wrap;
+    })());
+    specimen(overlaySection, "Undo action", createUndoAction({
+      message: "Demo action completed", theme: activeTheme, duration: 8000,
+      onUndo: () => statusText("Action undone."), onCommit: () => statusText("Undo window elapsed.")
+    }));
+    specimen(overlaySection, "Citation", createCitation({
+      quote: "A reusable component should have one shared implementation.",
+      source: "Vengrath UI guide", href: "../vengrathUI/README.md", theme: activeTheme
+    }));
+    specimen(overlaySection, "Notification center", createNotificationCenter({ title: "Recent notifications", theme: activeTheme }));
+
+    let savedTheme = location.hash.slice(1);
+    try { savedTheme = savedTheme || localStorage.getItem("vengrath-ui-gallery-theme"); } catch {}
+    setTheme(savedTheme || THEMES[0].id);
   </script>
-</head>
-<body>
-  <nav id="themes" aria-label="Motywy"><strong>Motyw</strong></nav>
-  <main id="stage"></main>
 </body>
 </html>
