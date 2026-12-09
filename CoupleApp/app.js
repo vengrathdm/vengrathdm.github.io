@@ -57,14 +57,31 @@ async function loadPair(){
   if(messageError)throw messageError;
   state.messages=messages||[];save();render();setConnection("LIVE SYNC",true);
   if(realtimeChannel)await supabase.removeChannel(realtimeChannel);
-  realtimeChannel=supabase.channel("pair-"+state.pairId).on("postgres_changes",{event:"INSERT",schema:"public",table:"messages",filter:"pair_id=eq."+state.pairId},payload=>{
-    if(!state.messages.some(m=>m.id===payload.new.id)){state.messages.unshift(payload.new);render();if(payload.new.sender_id!==state.userId)toast("A little note from "+state.theirName+".")}
-  }).subscribe();
+  realtimeChannel=supabase.channel("pair-"+state.pairId)
+    .on("postgres_changes",{event:"INSERT",schema:"public",table:"messages",filter:"pair_id=eq."+state.pairId},payload=>{
+      if(!state.messages.some(m=>m.id===payload.new.id)){state.messages.unshift(payload.new);save();render();if(payload.new.sender_id!==state.userId)toast("A little note from "+state.theirName+".")}
+    })
+    .subscribe((status,error)=>{
+      console.info("Message realtime status:",status,error||"");
+      if(status==="SUBSCRIBED")setConnection("LIVE SYNC",true);
+      else if(status==="CHANNEL_ERROR"||status==="TIMED_OUT")setConnection("RECONNECTING",false);
+    });
+}
+async function syncMessages(){
+  if(!supabase||!state.online||!state.pairId||document.visibilityState==="hidden")return;
+  const {data,error}=await supabase.from("messages").select("*").eq("pair_id",state.pairId).order("created_at",{ascending:false}).limit(100);
+  if(error){console.warn("Message sync failed",error);return}
+  const known=new Set(state.messages.map(m=>m.id));
+  const incoming=(data||[]).filter(m=>!known.has(m.id));
+  if(incoming.length){state.messages=[...(data||[])];save();render()}
 }
 async function initBackend(){
   if(!supabase){setConnection("SETUP NEEDED");$("settings-note").textContent="Add your Supabase project URL and anon key in config.js, then run the SQL migration. Local preview mode is active.";render();return}
   try{setConnection("CONNECTING");await ensureAuth();await loadPair()}
   catch(e){console.error(e);setConnection("BACKEND ERROR");toast("Backend setup: "+(e.message||"check Supabase configuration"))}
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")syncMessages()});
+  window.addEventListener("focus",syncMessages);
+  window.setInterval(syncMessages,12000);
 }
 async function createInvite(displayName){
   const {data,error}=await supabase.rpc("create_pair_invite",{p_display_name:displayName});if(error)throw error;
@@ -102,7 +119,9 @@ $("message-form").addEventListener("submit",async e=>{
     if(state.online&&state.pairId){
       const {data,error}=await supabase.from("messages").insert({pair_id:state.pairId,sender_id:state.userId,title,body,theme:selectedTheme}).select().single();if(error)throw error;
       if(!state.messages.some(m=>m.id===data.id)){state.messages.unshift(data);render()}
-      supabase.functions.invoke("send-web-push",{body:{message_id:data.id}}).catch(err=>console.warn("Push dispatch failed",err));
+      const {data:pushResult,error:pushError}=await supabase.functions.invoke("send-web-push",{body:{message_id:data.id}});
+      if(pushError)console.warn("Push dispatch failed",pushError);
+      else if(!pushResult?.sent)console.info("No push subscription found for the other member. They need to enable push notifications on their device.");
     }else if(!configured){state.messages.push({id:crypto.randomUUID(),title,body,theme:selectedTheme,sender:"me",createdAt:new Date().toISOString()});save();render()}
     else throw new Error("Pair your account before sending a shared message.");
     closeModal("message-modal");toast("Your note is on the board.");
