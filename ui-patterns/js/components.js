@@ -22,7 +22,7 @@ function callback(value, name) {
 }
 function safeHref(value, name = "href") {
   requiredText(value, name);
-  if (/^\\s*(javascript|data|vbscript):/i.test(value)) throw new TypeError(name + " must not use an executable or data URL scheme.");
+  if (/^\s*(javascript|data|vbscript):/i.test(value)) throw new TypeError(name + " must not use an executable or data URL scheme.");
   return value;
 }
 
