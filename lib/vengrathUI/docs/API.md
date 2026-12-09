@@ -145,7 +145,7 @@ The component library is browser-DOM oriented and is not an SSR renderer. The ta
 
 ## Source-faithful Flowery Garden specimens
 
-The reference archive is also available as an exact specimen renderer. Its 63 specimen records preserve the supplied archive's original markup, specimen-specific CSS, initial content, and interaction initializers. The renderer isolates the reference stylesheet in a Shadow DOM root so the consuming page's component styles cannot flatten the specimens.
+The reference archive is also available as an exact specimen renderer. Its 63 specimen records preserve the supplied archive's original markup, specimen-specific CSS, initial content, and interaction initializers. The renderer isolates the reference stylesheet in a Shadow DOM root so the consuming page's component styles cannot flatten the specimens. The full archive factory also restores the eight category tabs, global search, medallion, pollen canvas, and tab-transition bloom from the source page.
 
 ```js
 import {
