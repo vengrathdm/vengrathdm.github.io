@@ -1,6 +1,6 @@
 # Vengrath Interface Kit
 
-**Vengrath UI** is a framework-independent, themeable JavaScript component library. It exposes 59 native-DOM factories for controls, navigation, menus, forms, content, and feedback patterns.
+**Vengrath UI** is a framework-independent, themeable JavaScript component library. It exposes 70 native-DOM factories for controls, navigation, menus, forms, content, and feedback patterns.
 
 - Package: `vengrath-ui`
 - ESM entry: `vengrathUI.js`
@@ -38,15 +38,15 @@ To expose the optional global namespace, import `vengrathUI.global.js` as a modu
 
 ## Public API
 
-All 59 factories are exported from `vengrathUI.js`. The `theme` option accepts any canonical ID in `themes/registry.js`; aliases include `cyberpunk`, `dwarven`, `editorial`, `art-deco`, `dark-academia`, `vice-city`, `snow-white`, `belle-epoque`, and `zlota`.
+All 70 factories are exported from `vengrathUI.js`. The `theme` option accepts any canonical ID in `themes/registry.js`; aliases include `cyberpunk`, `dwarven`, `editorial`, `art-deco`, `dark-academia`, `vice-city`, `snow-white`, `belle-epoque`, and `zlota`.
 
 | Area | Factories |
 |---|---|
-| Actions and controls | `createButton`, `createMagneticButton`, `createToggleSwitch`, `createSegmentedControl`, `createHoldToConfirm`, `createAudioControl`, `createRating`, `createSlider`, `createCheckbox`, `createRadioGroup` |
-| Navigation | `createTabs`, `createBreadcrumbs`, `createStepper`, `createPagination`, `createFileNavigation`, `createDockNavigation` |
-| Menus and overlays | `createModal`, `createDrawer`, `createPopover`, `createTooltip`, `createCommandPalette`, `createMenu`, `createRadialMenu`, `createToolbar`, `createMegaMenu`, `createContextMenu` |
-| Search and data entry | `createSearchInput`, `createAutocomplete`, `createTextInput`, `createTextarea`, `createDateInput`, `createSelect`, `createMultiSelect`, `createFileDropzone`, `createFilterChips`, `createPasswordStrength`, `createMultiStepForm`, `createWheelPicker`, `createInlineValidation` |
-| Content and feedback | `createCard`, `createLink`, `createAccordion`, `createBadge`, `createProgress`, `createToast`, `createSkeleton`, `createEmptyState`, `createCarousel`, `createSortableTable`, `createMarquee`, `createUndoAction`, `createConnectionStatus`, `createLoadingState`, `createDynamicIsland`, `createTiltCard`, `createCitation`, `createNotificationCenter`, `createCompareSlider`, `createFlipCard` |
+| Actions and controls | `createButton`, `createMagneticButton`, `createToggleSwitch`, `createSegmentedControl`, `createGooeySegmentedControl`, `createHoldToConfirm`, `createAudioControl`, `createRating`, `createSlider`, `createCheckbox`, `createRadioGroup` |
+| Navigation | `createTabs`, `createBreadcrumbs`, `createStepper`, `createPagination`, `createFileNavigation`, `createDockNavigation`, `createSidebarNavigation`, `createHamburgerNavigation`, `createSpatialCarousel` |
+| Menus and overlays | `createModal`, `createDrawer`, `createPopover`, `createAnchoredPopover`, `createConfirmationDialog`, `createTooltip`, `createCommandPalette`, `createMenu`, `createRadialMenu`, `createToolbar`, `createMegaMenu`, `createContextMenu` |
+| Search and data entry | `createSearchInput`, `createMorphingSearch`, `createAutocomplete`, `createTextInput`, `createTextarea`, `createButtonForm`, `createDateInput`, `createCalendar`, `createSelect`, `createMultiSelect`, `createFileDropzone`, `createFilterChips`, `createPasswordStrength`, `createMultiStepForm`, `createWheelPicker`, `createInlineValidation` |
+| Content and feedback | `createCard`, `createLink`, `createAccordion`, `createBadge`, `createProgress`, `createToast`, `createSkeleton`, `createEmptyState`, `createCarousel`, `createSortableTable`, `createMarquee`, `createUndoAction`, `createConnectionStatus`, `createLoadingState`, `createDynamicIsland`, `createTiltCard`, `createCitation`, `createNotificationCenter`, `createCompareSlider`, `createFlipCard`, `createColumnFadeTransition`, `createProximityType` |
 
 See [API reference](./docs/API.md), [theme contribution guide](./docs/THEME-MIGRATION.md), and the [interactive component demo](./examples/component-demo.html).
 
@@ -70,7 +70,7 @@ lib/vengrathUI/
 
 Factories return native DOM nodes and must be called in a browser document. Load `styles/vengrathUI.css` once. The package does not provide framework bindings, routing, application data fetching, or destructive side effects. Connect application behavior through callbacks.
 
-The password-strength meter is a simple client-side heuristic, not a security assessment. The multi-step form does not replace application-level validation. The audio control is a UI state control and does not play audio. The library is not an SSR renderer and does not claim exact visual parity with every art-directed gallery specimen.
+The password-strength meter is a simple client-side heuristic, not a security assessment. The multi-step form does not replace application-level validation. The audio control is a UI state control and does not play audio. The library is not an SSR renderer. The 64 named patterns in the Flowery Garden reference archive are now covered by dedicated factories or direct library equivalents, and the interactive gallery includes the archive-specific additions. Pixel-level visual parity still needs browser screenshot review across the supported viewport sizes.
 
 ## Development
 
