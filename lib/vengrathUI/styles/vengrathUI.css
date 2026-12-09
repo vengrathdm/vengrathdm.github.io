@@ -575,16 +575,7 @@
   color-scheme:light;
 }
 
-/* Shared paper-and-brass material across every component root. */
-:where([data-ui-theme="flowery-garden"]) {
-  border-color:color-mix(in srgb,var(--ui-theme-ochre) 52%,transparent);
-  background-color:var(--ui-theme-surface);
-  background-image:
-    linear-gradient(145deg,rgba(255,255,255,.22),transparent 56%),
-    radial-gradient(ellipse at 12% 8%,rgba(217,152,138,.10),transparent 52%),
-    radial-gradient(ellipse at 90% 82%,rgba(79,125,120,.08),transparent 54%);
-  box-shadow:0 8px 26px rgba(44,59,46,.08);
-}
+/* Component roots opt into their own paper, overlay, or transparent surface below. */
 :where([data-ui-theme="flowery-garden"]) :is(h1,h2,h3,h4,.ui-patterns-title) {
   color:var(--ui-theme-text);
   font-family:var(--ui-theme-display-font);
