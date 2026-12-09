@@ -88,6 +88,19 @@ Unless stated otherwise, callbacks are optional functions. Factory validation er
 | `createCompareSlider` | `beforeSrc`, `afterSrc` | `beforeLabel`, `afterLabel`, `value` (0–100), `theme` | `HTMLDivElement`; layered images and labelled native range control. |
 | `createFlipCard` | `front`, `back` | `label`, `theme` | `HTMLButtonElement`; toggles front/back content with `aria-pressed`. |
 
+
+| `createColumnFadeTransition` | `sections` ({`label`, `title`, `description`}[]; minimum 2 | `initialIndex`, `theme`, `onChange(index, section)` | `HTMLElement`; section tabs and a staggered 12-column reveal; exposes `.goTo(index)`. |
+| `createProximityType` | — | `text`, `maxScale` (1–2.5), `theme` | `HTMLDivElement`; pointer-proximity typography with a static keyboard/touch fallback. |
+| `createMorphingSearch` | — | `placeholder`, `label`, `theme`, `onSearch(value)` | `HTMLDivElement`; expands from a search icon to a search field; exposes `.open()` and `.close()`. |
+| `createButtonForm` | — | `label`, `placeholder`, `submitLabel`, `cancelLabel`, `theme`, `onSubmit(value)` | `HTMLDivElement`; primary action expands into a validated textarea form. |
+| `createSidebarNavigation` | `items` ({`label`, `description` or `content`}[]) | `activeIndex`, `theme`, `onChange(item, index)` | `HTMLDivElement`; compact sidebar with a live content preview. |
+| `createSpatialCarousel` | `items` ({`title` or `label`, optional `description`, `symbol`, `tone`}[]; minimum 3 | `initialIndex`, `label`, `theme`, `onChange(item, index)` | `HTMLElement` section; 3D category ring with pointer swipe, arrows, dots, and keyboard navigation; exposes `.goTo(index)`. |
+| `createCalendar` | — | `value`, `min`, `max`, `label`, `theme`, `onChange(isoDate, date)` | `HTMLElement` section; month-grid calendar with date bounds and previous/next navigation; exposes `.setValue(date)`. |
+| `createGooeySegmentedControl` | `options` (string[], minimum 2) | `value`, `label`, `theme`, `onChange(value)` | `HTMLDivElement`; animated gooey selector; exposes `.setValue(index)` and `.value`. |
+| `createHamburgerNavigation` | `items` ({`label`, optional `description`}[]) | `label`, `theme`, `onSelect(item, index)` | `HTMLDivElement`; collapsible navigation with Escape handling and a live destination preview. |
+| `createConfirmationDialog` | `message` | `title`, `confirmLabel`, `cancelLabel`, `theme`, `onConfirm()`, `onCancel()` | `HTMLDialogElement`; native modal confirmation with explicit outcomes; exposes `.openDialog()`. |
+| `createAnchoredPopover` | — | `triggerLabel`, `content`, `label`, `theme` | `HTMLDivElement`; browser top-layer popover anchored to its trigger, with a fallback for browsers without the Popover API. |
+
 ## Minimal example
 
 ```js
@@ -127,4 +140,4 @@ document.body.append(save, tabs, faq, progress, notice);
 
 All components use textContent for user-provided labels and messages rather than treating those values as HTML. For content slots that accept a Node, the supplied Node is inserted as-is; callers remain responsible for sanitizing any untrusted HTML before creating that Node.
 
-The component library is browser-DOM oriented. It is not an SSR renderer and does not promise one-to-one visual parity with every historical specimen. Use the gallery to compare the original themed demonstrations; use these factories as reusable application components.
+The component library is browser-DOM oriented and is not an SSR renderer. The 64 named patterns in the Flowery Garden reference archive are represented by dedicated factories or their direct library equivalents; the gallery includes the added archive-specific patterns so their interaction and theme treatments can be reviewed together. Pixel-level parity still requires browser visual-regression review at the target viewport sizes.
