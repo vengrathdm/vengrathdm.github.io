@@ -250,6 +250,8 @@ export function createAudioControl(options = {}) {
   let volume = Math.max(0, Math.min(100, Number(options.volume ?? 70)));
   if (!Number.isFinite(volume)) throw new TypeError("volume must be a number from 0 to 100.");
   let playing = Boolean(options.playing);
+  if (options.onVolumeChange !== undefined && typeof options.onVolumeChange !== "function") throw new TypeError("onVolumeChange must be a function.");
+  if (options.onPlayChange !== undefined && typeof options.onPlayChange !== "function") throw new TypeError("onPlayChange must be a function.");
   const root = document.createElement("div");
   root.className = "ui-patterns-audio";
   root.dataset.uiTheme = resolveTheme(options.theme);
