@@ -1,4 +1,4 @@
-const CACHE="closely-shell-v4";
+const CACHE="closely-shell-v5";
 const ASSETS=["./","./index.html","./styles.css","./app.js","./config.js","./manifest.webmanifest","./icon.svg"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS))));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("closely-shell-")&&k!==CACHE).map(k=>caches.delete(k))))));
@@ -10,7 +10,7 @@ self.addEventListener("fetch",event=>{
 self.addEventListener("push",event=>{
   let data={title:"A little note",body:"Someone sent you something.",url:"/CoupleApp/"};
   try{if(event.data)data={...data,...event.data.json()}}catch{}
-  event.waitUntil(self.registration.showNotification(data.title,{body:data.body,icon:"/CoupleApp/icon.svg",badge:"/CoupleApp/icon.svg",tag:"closely-message",renotify:true,data:{url:data.url}}));
+  event.waitUntil(self.registration.showNotification(data.title,{body:data.body,icon:"/CoupleApp/icon.svg",badge:"/CoupleApp/icon.svg",tag:"closely-"+(new URL(data.url||"/CoupleApp/",self.location.origin).searchParams.get("message")||Date.now()),renotify:true,vibrate:[200,100,200],data:{url:data.url}}));
 });
 self.addEventListener("notificationclick",event=>{
   event.notification.close();
