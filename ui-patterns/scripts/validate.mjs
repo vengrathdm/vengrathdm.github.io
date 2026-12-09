@@ -34,7 +34,7 @@ const declared = [
   ...[...entry.matchAll(/export function (create\w+)/g)].map(([, name]) => name)
 ];
 const unique = [...new Set(declared)];
-if (unique.length !== 50) throw new Error(`Expected 50 public component factories, found ${unique.length}.`);
+if (unique.length !== 59) throw new Error(`Expected 59 public component factories, found ${unique.length}.`);
 for (const name of unique) {
   if (!entry.includes(name)) throw new Error(`Factory ${name} is not referenced by the public entry point.`);
 }
