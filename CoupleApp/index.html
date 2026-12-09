@@ -77,11 +77,11 @@
     <section class="modal compact-modal" role="dialog" aria-modal="true" aria-labelledby="pair-title">
       <div class="modal-top"><span class="eyebrow">JUST THE TWO OF YOU</span><button class="close-button" data-close="pair-modal" aria-label="Close">×</button></div>
       <h2 id="pair-title">Make it a shared thing.</h2>
-      <p class="modal-description">Choose names, then create a private invite code on this device. The live two-phone connection will activate after Supabase is configured.</p>
+      <p class="modal-description">Create a secure invite on your phone, then enter that code on the other person’s phone. Both devices need the same shared space.</p>
       <form id="pair-form">
         <label for="your-name">YOUR NAME</label><input id="your-name" maxlength="24" placeholder="Your name" required>
         <label for="their-name">THEIR NAME</label><input id="their-name" maxlength="24" placeholder="Jess" required>
-        <button class="submit-button" type="submit">Create invite code <span>↗</span></button>
+        <button class="submit-button" type="submit">Create shared space <span>↗</span></button>
       </form>
       <div class="invite-result" id="invite-result" hidden><span class="eyebrow">YOUR PREVIEW CODE</span><strong id="invite-code"></strong><button class="secondary-button" id="copy-code">Copy code</button><small>This preview code is stored on this device only. Connect Supabase for real pairing across phones.</small></div>
     </section>
@@ -95,10 +95,10 @@
       <label for="settings-their-name">THEIR NAME</label><input id="settings-their-name" maxlength="24">
       <button class="submit-button" id="save-settings">Save changes <span>✓</span></button>
       <button class="danger-button" id="clear-demo">Clear local preview data</button>
-      <p class="settings-note">Push notifications and cross-device sync need a configured backend and an installed PWA. This preview stores notes only in this browser.</p>
+      <button class="secondary-button push-button" id="enable-push">Enable push notifications</button>\n      <p class="settings-note" id="settings-note">Connect Supabase to sync messages across devices. Push notifications require an installed PWA and notification permission.</p>
     </section>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="./app.js"></script>
+  <script src="./config.js"></script>\n  <script type="module" src="./app.js"></script>
 </body>
 </html>
