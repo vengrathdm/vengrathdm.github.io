@@ -12,6 +12,7 @@ ui-patterns/
 ├── index.js
 ├── component-demo.html
 ├── README.md
+├── API.md
 ├── THEME-MIGRATION.md
 ├── package.json
 ├── css/
@@ -207,7 +208,7 @@ A structural validator is provided at `ui-patterns/scripts/validate.mjs`. Run it
 
 ## Public component catalogue
 
-The public entry point exports 59 native-DOM factories from one import path. Include `css/components.css` once; pass the canonical theme ID in each factory's `theme` option.
+The public entry point exports 59 native-DOM factories from one import path. Include `css/components.css` once; pass the canonical theme ID in each factory's `theme` option. Full signatures, required and optional parameters, return types, callbacks, and accessibility behavior are documented in the [Public API reference](./API.md).
 
 | Area | Factories |
 |---|---|
