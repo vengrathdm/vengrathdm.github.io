@@ -2008,3 +2008,89 @@
   color:var(--ui-theme-muted);
   font-size:.8rem;
 }
+
+
+.ui-patterns-dynamic-island[data-ui-theme="flowery-garden"] {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:0;
+  padding:.55rem .9rem;
+  border:1px solid var(--ui-theme-border);
+  border-radius:30px;
+  background:var(--ui-theme-accent);
+  color:var(--ui-theme-on-accent);
+  box-shadow:0 6px 18px rgba(44,59,46,.14);
+  white-space:nowrap;
+  overflow:hidden;
+  transition:width .5s cubic-bezier(.3,1.6,.5,1),height .5s cubic-bezier(.3,1.6,.5,1);
+}
+
+.ui-patterns-command-palette--inline[data-ui-theme="flowery-garden"] {
+  display:grid;
+  gap:.7rem;
+  width:100%;
+  max-width:none;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:var(--ui-theme-text);
+}
+.ui-patterns-command-palette--inline[data-ui-theme="flowery-garden"] input {
+  box-sizing:border-box;
+  width:100%;
+  margin:0;
+  padding:.7rem .85rem;
+  border:1px solid var(--ui-theme-border);
+  border-radius:9px;
+  background:var(--ui-theme-paper);
+  color:var(--ui-theme-text);
+  font:inherit;
+}
+.ui-patterns-command-palette--inline[data-ui-theme="flowery-garden"] .ui-patterns-command-palette__list {
+  display:grid;
+  gap:.35rem;
+}
+.ui-patterns-command-palette--inline[data-ui-theme="flowery-garden"] [role="option"] {
+  width:100%;
+  padding:.55rem .7rem;
+  border:1px solid transparent;
+  border-radius:8px;
+  background:var(--ui-theme-surface);
+  color:var(--ui-theme-text);
+  text-align:left;
+}
+.ui-patterns-command-palette--inline[data-ui-theme="flowery-garden"] [role="option"]:hover {
+  border-color:var(--ui-theme-border);
+  background:color-mix(in srgb,var(--ui-theme-sage) 20%,var(--ui-theme-surface));
+}
+.ui-patterns-command-palette--inline[data-ui-theme="flowery-garden"] [role="option"][hidden] { display:none; }
+
+.ui-patterns-skeleton-demo[data-ui-theme="flowery-garden"] {
+  display:grid;
+  gap:12px;
+  justify-items:center;
+  width:100%;
+}
+.ui-patterns-skeleton-demo__state {
+  display:grid;
+  align-content:center;
+  gap:.6rem;
+  width:min(100%,260px);
+  min-height:100px;
+}
+.ui-patterns-skeleton-demo__state > [hidden] { display:none; }
+.ui-patterns-skeleton-demo__loaded {
+  display:grid;
+  place-items:center;
+  min-height:100px;
+  padding:1rem;
+  border:1px solid var(--ui-theme-border);
+  border-radius:12px;
+  background:var(--ui-theme-accent);
+  color:var(--ui-theme-on-accent);
+  font-weight:700;
+}
+.ui-patterns-skeleton-demo__state .ui-patterns-skeleton span { border-radius:6px; }
+.ui-patterns-progress[data-ui-theme="flowery-garden"] button { justify-self:center; }
