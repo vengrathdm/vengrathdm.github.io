@@ -4,7 +4,7 @@ const ALIASES = { cyberpunk:"cyberpunk-terminal", dwarven:"dwarven-runes", edito
 function root(tag, cls, theme) { const el=document.createElement(tag); el.className=cls; const id=ALIASES[theme]||theme||"arcane-dark-academia"; if(!IDS.has(id)) throw new RangeError("Unknown UI Patterns theme: "+id); el.dataset.uiTheme=id; return el; }
 function text(v,n) { if(typeof v!=="string"||!v.trim()) throw new TypeError(n+" must be a non-empty string."); return v; }
 function fn(v,n) { if(v!==undefined&&typeof v!=="function") throw new TypeError(n+" must be a function."); }
-function safeHref(v) { text(v,"href"); if(/^\\s*(javascript|data|vbscript):/i.test(v)) throw new TypeError("href must not use an executable or data URL scheme."); return v; }
+function safeHref(v) { text(v,"href"); if(/^\s*(javascript|data|vbscript):/i.test(v)) throw new TypeError("href must not use an executable or data URL scheme."); return v; }
 
 export function createDrawer({ title, content, side="right", theme, onClose }={}) {
   text(title,"title"); fn(onClose,"onClose"); if(!["left","right"].includes(side)) throw new RangeError("side must be left or right.");
