@@ -1,6 +1,6 @@
 # Vengrath Interface Kit — Public API reference
 
-All factories are exported from `ui-patterns/index.js`. They create native DOM elements; include `css/components.css` once. The `theme` option accepts any canonical ID in `js/theme-registry.js`. Aliases include `cyberpunk`, `dwarven`, `editorial`, `art-deco`, `dark-academia`, `vice-city`, `snow-white`, `belle-epoque`, and `zlota`.
+All factories are exported from `vengrathUI.js`. They create native DOM elements; include `styles/vengrathUI.css` once. The `theme` option accepts any canonical ID in `themes/registry.js`. Aliases include `cyberpunk`, `dwarven`, `editorial`, `art-deco`, `dark-academia`, `vice-city`, `snow-white`, `belle-epoque`, and `zlota`.
 
 Unless stated otherwise, callbacks are optional functions. Factory validation errors are thrown synchronously. Component factories do not perform application operations such as saving, deleting, routing, or fetching data; pass callbacks to connect those operations.
 
@@ -97,7 +97,7 @@ import {
   createAccordion,
   createToast,
   createProgress
-} from "./ui-patterns/vengrathUI.js";
+} from "./vengrathUI.js";
 
 const save = createButton({
   label: "Save changes",

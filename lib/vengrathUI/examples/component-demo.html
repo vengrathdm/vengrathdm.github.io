@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>UI Patterns — Component API demo</title>
-  <link rel="stylesheet" href="./css/components.css">
+  <title>Vengrath UI — Component API demo</title>
+  <link rel="stylesheet" href="../styles/vengrathUI.css">
   <style>
     body { margin: 0; padding: 2rem; color: #242424; background: #f5f3ee; font: 16px/1.5 system-ui, sans-serif; }
     main { max-width: 900px; margin: 0 auto; }
@@ -16,7 +16,7 @@
 </head>
 <body>
   <main>
-    <h1>UI Patterns component API</h1>
+    <h1>Vengrath UI component API</h1>
     <p>These buttons are created independently of the specimen gallery and its iframe runtime.</p>
     <section class="demo-section">
       <h2>Variants</h2>
@@ -160,7 +160,7 @@
       createPasswordStrength({ theme, onStrength: result => { status.textContent = "Password strength: " + result.label; } }),
       createMultiStepForm({ theme, steps: [{ title: "Step one", content: "Enter details." }, { title: "Step two", content: "Review details." }], onComplete: () => { status.textContent = "Form completed."; } }),
       createWheelPicker({ options: ["Morning", "Afternoon", "Evening"], theme }),
-      createMarquee({ items: ["UI Patterns", "Reusable components", "Themeable design"], theme }),
+      createMarquee({ items: ["Vengrath UI", "Reusable components", "Themeable design"], theme }),
       createUndoAction({ message: "Demo action completed", theme, duration: 8000, onUndo: () => { status.textContent = "Action undone."; }, onCommit: () => { status.textContent = "Undo window elapsed."; } }),
       createConnectionStatus({ theme }),
       createLoadingState({ label: "Loading state example", theme }),
@@ -174,12 +174,12 @@
       createDockNavigation({ theme, items: [{ label: "Home", icon: "⌂", current: true }, { label: "Search", icon: "⌕" }, { label: "Profile", icon: "◎" }], onSelect: item => { status.textContent = "Navigation: " + item.label; } }),
       createRadialMenu({ theme, items: [{ label: "Edit", action: () => { status.textContent = "Edit selected."; } }, { label: "Copy", action: () => { status.textContent = "Copy selected."; } }] }),
       createToolbar({ theme, items: [{ label: "Bold", action: () => { status.textContent = "Bold toggled."; } }, { label: "Italic", action: () => { status.textContent = "Italic toggled."; } }] }),
-      createMegaMenu({ theme, sections: [{ title: "Explore", items: [{ label: "Overview", href: "#" }, { label: "Components", href: "#" }] }, { title: "Resources", items: [{ label: "Documentation", href: "./README.md" }] }] }),
+      createMegaMenu({ theme, sections: [{ title: "Explore", items: [{ label: "Overview", href: "#" }, { label: "Components", href: "#" }] }, { title: "Resources", items: [{ label: "Documentation", href: "../README.md" }] }] }),
       createContextMenu({ theme, items: [{ label: "Inspect", action: () => { status.textContent = "Inspect selected."; } }, { label: "Duplicate", action: () => { status.textContent = "Duplicate selected."; } }] }),
       createFlipCard({ front: "Front face", back: "Back face", theme }),
       createCompareSlider({ beforeSrc: "./assets/compare-before.svg", afterSrc: "./assets/compare-after.svg", theme }),
       createInlineValidation({ label: "Username", theme, validator: value => value.length >= 3 || "Use at least three characters." }),
-      createCitation({ quote: "A reusable component should have one shared implementation.", source: "UI Patterns guide", href: "./README.md", theme }),
+      createCitation({ quote: "A reusable component should have one shared implementation.", source: "Vengrath UI guide", href: "../README.md", theme }),
       createNotificationCenter({ title: "Recent notifications", theme })
     );
     advanced.querySelector(".ui-patterns-notification-center")?.addNotification("Component catalogue loaded.");

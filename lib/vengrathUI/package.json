@@ -1,0 +1,35 @@
+{
+  "name": "vengrath-ui",
+  "version": "1.0.0",
+  "description": "Vengrath Interface Kit — framework-independent, themeable JavaScript UI components.",
+  "type": "module",
+  "main": "./vengrathUI.js",
+  "module": "./vengrathUI.js",
+  "exports": {
+    ".": "./vengrathUI.js",
+    "./styles.css": "./styles/vengrathUI.css",
+    "./themes": "./themes/registry.js",
+    "./global": "./vengrathUI.global.js"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "vengrathUI.js",
+    "vengrathUI.global.js",
+    "components/",
+    "themes/",
+    "styles/",
+    "docs/",
+    "examples/",
+    "scripts/",
+    "README.md"
+  ],
+  "scripts": {
+    "validate": "node ./scripts/validate.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED"
+}
