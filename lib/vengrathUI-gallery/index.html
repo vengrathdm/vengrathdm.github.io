@@ -138,18 +138,8 @@
         button.dataset.uiTheme = activeTheme;
         button.setAttribute("aria-pressed", String(themeId === activeTheme));
       }
-      const probe = createButton({ label: "Theme probe", theme: activeTheme, className: "theme-probe" });
-      document.body.append(probe);
-      const computed = getComputedStyle(probe);
-      const componentTokens = [
-        "--ui-theme-accent", "--ui-theme-on-accent", "--ui-theme-text",
-        "--ui-theme-surface", "--ui-theme-border", "--ui-theme-focus",
-        "--ui-button-radius", "--ui-button-letter-spacing"
-      ];
-      for (const property of componentTokens) {
-        const value = computed.getPropertyValue(property).trim();
-        if (value) themedNodes.forEach(node => node.style.setProperty(property, value));
-      }
+      // Let each library component resolve its own CSS theme profile.
+      // Do not copy one button's computed tokens onto every component.
       const tokenMap = {
         "--gallery-page": "--ui-theme-surface",
         "--gallery-surface": "--ui-theme-surface",
@@ -158,13 +148,14 @@
         "--gallery-border": "--ui-theme-border",
         "--gallery-focus": "--ui-theme-focus"
       };
+      const themeRoot = document.querySelector(".ui-patterns-button[data-ui-theme='" + activeTheme + "']");
+      const computed = themeRoot ? getComputedStyle(themeRoot) : null;
       for (const [target, source] of Object.entries(tokenMap)) {
-        const value = computed.getPropertyValue(source).trim();
+        const value = computed?.getPropertyValue(source).trim();
         if (value) document.documentElement.style.setProperty(target, value);
       }
-      const accent = computed.getPropertyValue("--ui-theme-accent").trim();
+      const accent = computed?.getPropertyValue("--ui-theme-accent").trim();
       if (accent) document.documentElement.style.setProperty("--gallery-accent", accent);
-      probe.remove();
       themeName.textContent = "Theme: " + selected.name;
       document.documentElement.dataset.uiTheme = activeTheme;
       document.title = selected.name + " — Vengrath UI Component Gallery";
