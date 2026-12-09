@@ -141,6 +141,15 @@
       const probe = createButton({ label: "Theme probe", theme: activeTheme, className: "theme-probe" });
       document.body.append(probe);
       const computed = getComputedStyle(probe);
+      const componentTokens = [
+        "--ui-theme-accent", "--ui-theme-on-accent", "--ui-theme-text",
+        "--ui-theme-surface", "--ui-theme-border", "--ui-theme-focus",
+        "--ui-button-radius", "--ui-button-letter-spacing"
+      ];
+      for (const property of componentTokens) {
+        const value = computed.getPropertyValue(property).trim();
+        if (value) themedNodes.forEach(node => node.style.setProperty(property, value));
+      }
       const tokenMap = {
         "--gallery-page": "--ui-theme-surface",
         "--gallery-surface": "--ui-theme-surface",
