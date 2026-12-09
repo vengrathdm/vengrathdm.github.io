@@ -27,7 +27,8 @@
     "README.md"
   ],
   "scripts": {
-    "validate": "node ./scripts/validate.mjs"
+    "validate": "node ./scripts/validate.mjs",
+    "test:reference": "node ./scripts/reference-parity.mjs"
   },
   "engines": {
     "node": ">=18"
