@@ -141,3 +141,25 @@ document.body.append(save, tabs, faq, progress, notice);
 All components use textContent for user-provided labels and messages rather than treating those values as HTML. For content slots that accept a Node, the supplied Node is inserted as-is; callers remain responsible for sanitizing any untrusted HTML before creating that Node.
 
 The component library is browser-DOM oriented and is not an SSR renderer. The 63 named patterns in the Flowery Garden reference archive are represented by dedicated factories or their direct library equivalents; the gallery includes the added archive-specific patterns so their interaction and theme treatments can be reviewed together. See [the specimen parity matrix](./SPECIMEN-PARITY.md). Pixel-level parity still requires browser visual-regression review at the target viewport sizes.
+
+
+## Source-faithful Flowery Garden specimens
+
+The reference archive is also available as an exact specimen renderer. Its 63 specimen records preserve the supplied archive's original markup, specimen-specific CSS, initial content, and interaction initializers. The renderer isolates the reference stylesheet in a Shadow DOM root so the consuming page's component styles cannot flatten the specimens.
+
+```js
+import {
+  FLOWERY_GARDEN_SPECIMEN_NAMES,
+  createFloweryGardenSpecimen,
+  createFloweryGardenSpecimenArchive
+} from "./vengrathUI.js";
+
+// Render one of the 63 reference specimens by its exact archive title.
+const specimen = createFloweryGardenSpecimen("Rotating infocard");
+
+// Render the complete archive with its eight category tabs and global search.
+const archive = createFloweryGardenSpecimenArchive();
+document.body.append(archive);
+```
+
+`FLOWERY_GARDEN_SPECIMEN_NAMES` is the canonical ordered list of source titles. The exact-reference renderer is intentionally fixed to the Flowery Garden visual language; the regular component factories remain the reusable, configurable API for other themes. The archive page's separate decorative medallion/background layer is not part of an individual specimen.
