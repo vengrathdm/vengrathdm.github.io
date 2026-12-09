@@ -122,31 +122,40 @@ function readButtonRules(doc, themeId, sample) {
     for (const rule of rules) {
       if (rule.selectorText && rule.style) {
         for (const selector of splitSelectorList(rule.selectorText)) {
-          const baseSelector = selector
-            .replace(/:where\(\s*:hover\s*\)/gi, "")
+          let baseSelector = selector
+            .replace(/::(?:before|after)/gi, "")
+            .replace(/:is\([^()]*\)/gi, "button")
+            .replace(/:where\(([^()]*)\)/gi, (_, inner) => /button/i.test(inner) ? "button" : "")
             .replace(/:hover|:active|:focus-visible|:focus/gi, "")
             .replace(/\[\s*aria-(?:pressed|selected)\s*=\s*["']?true["']?\s*\]/gi, "")
-            .replace(/::(?:before|after)/gi, "");
+            .replace(/:not\([^()]*\)/gi, "");
           let matchesSample = false;
           try { matchesSample = sample.matches(baseSelector); } catch (e) {}
           if (!matchesSample) continue;
-          if (/:is\(|:where\(/i.test(selector) && !/^button/i.test(selector)) continue;
 
-          const interactive = /:hover|:active|:focus|\[aria-(?:pressed|selected)=/i.test(selector);
+          const states = [];
+          if (/:hover/i.test(selector)) states.push(":hover");
+          if (/:active/i.test(selector)) states.push(":active");
+          if (/:focus-visible/i.test(selector)) states.push(":focus-visible");
+          else if (/:focus/i.test(selector)) states.push(":focus");
+          if (/\[\s*aria-pressed\s*=\s*["']?true["']?\s*\]/i.test(selector)) states.push('[aria-pressed="true"]');
+          if (/\[\s*aria-selected\s*=\s*["']?true["']?\s*\]/i.test(selector)) states.push('[aria-selected="true"]');
+          if (/:disabled/i.test(selector)) states.push(":disabled");
+          const pseudo = selector.match(/::(?:before|after)/gi)?.at(-1) || "";
+          if (!states.length && !pseudo) continue;
+
+          const interactive = states.length > 0;
           const declarations = Array.from({ length: rule.style.length }, (_, i) => {
             const property = rule.style[i];
             const value = rule.style.getPropertyValue(property);
             const priority = rule.style.getPropertyPriority(property);
             return `${property}:${value}${priority || interactive ? " !important" : ""};`;
           }).join("");
-          const buttonIndex = selector.lastIndexOf("button");
-          if (buttonIndex < 0) continue;
-          const suffix = selector.slice(buttonIndex + "button".length);
-          const rewritten = `${scoped}${suffix}`;
           const wrap = css => wrappers.reduceRight((inner, wrapper) => `${wrapper}{${inner}}`, css);
-          output.push(wrap(`${rewritten}{${declarations}}`));
-          if (/:hover/i.test(selector) && !selector.includes("::")) {
-            output.push(wrap(`${scoped}[aria-pressed="true"]{${declarations}}`));
+          for (const state of states.length ? states : [""]) {
+            const css = `${scoped}${state}${pseudo}{${declarations}}`;
+            output.push(wrap(css));
+            if (state === ":hover" && !pseudo) output.push(wrap(`${scoped}[aria-pressed="true"]{${declarations}}`));
           }
         }
       } else if (rule.cssRules) {
@@ -204,9 +213,10 @@ async function applyPickerSkin(theme) {
       const value = computed.getPropertyValue(property);
       if (value && value !== "normal") target.style.setProperty(property, value);
     }
-    for (let i = 0; i < computed.length; i++) {
-      const property = computed[i];
-      if (property.startsWith("--")) target.style.setProperty(property, computed.getPropertyValue(property));
+    const variableNames = new Set(source.match(/--[\\w-]+/g) || []);
+    for (const property of variableNames) {
+      const value = computed.getPropertyValue(property);
+      if (value) target.style.setProperty(property, value);
     }
 
     const rules = readButtonRules(doc, theme.id, sample);
