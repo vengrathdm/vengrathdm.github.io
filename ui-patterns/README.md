@@ -115,3 +115,55 @@ Preserve the interaction contract of established specimens, especially the Gooey
 ## Verification
 
 Use an HTTP(S) server, then check the gallery picker, all theme switches, hash/local-storage restoration, synchronized tabs and search, Button skin transfer, and representative specimen interactions. Source-level syntax checks do not replace browser testing.
+
+
+## Public JavaScript component API
+
+The folder is also an installable/no-build JavaScript component package. The public entry point is `index.js`; it creates native DOM elements and does not depend on the gallery, an iframe, a framework, or a build step.
+
+Load the component stylesheet once:
+
+```html
+<link rel="stylesheet" href="./ui-patterns/css/components.css">
+<script type="module">
+  import { createButton } from "./ui-patterns/index.js";
+
+  const button = createButton({
+    variant: "primary",
+    theme: "cyberpunk",
+    label: "Save changes",
+    onClick: () => console.log("Saved")
+  });
+
+  document.body.append(button);
+</script>
+```
+
+For npm-style package use, the package metadata exposes the root module as `@vengrath/ui-patterns`, and the stylesheet as `@vengrath/ui-patterns/styles.css`. The package currently has no build step or runtime dependencies.
+
+### createButton(options)
+
+Returns an `HTMLButtonElement`. Supported options are:
+
+| Option | Values / type | Default |
+|---|---|---|
+| `label` | non-empty string | required |
+| `variant` | `primary`, `secondary`, `outline`, `ghost`, `danger` | `primary` |
+| `theme` | registered theme ID or alias | `arcane-dark-academia` |
+| `size` | `small`, `medium`, `large` | `medium` |
+| `disabled` | boolean | `false` |
+| `type` | `button`, `submit`, `reset` | `button` |
+| `className` | additional CSS class string | empty |
+| `id`, `title`, `ariaLabel` | strings | omitted |
+| `onClick` | click event callback | omitted |
+| `attributes` | object of additional HTML attributes | omitted |
+
+The short alias `cyberpunk` resolves to the registered `cyberpunk-terminal` theme. Other aliases are declared in `index.js`; every canonical theme ID is accepted directly. Unknown themes, variants, sizes and button types throw descriptive errors rather than silently falling back.
+
+Theme styling is deliberately component-scoped. The library stylesheet supplies a consistent semantic variant system and per-theme tokens; it does not import the large theme-page stylesheets, which are designed for complete specimen pages and would leak unrelated page styling into consuming applications. This first public component API is therefore a stable, usable foundation, not a claim that every gallery specimen has already been extracted as an independent factory.
+
+### Package development and limitations
+
+The package is browser-DOM oriented: call factories after a document exists. It is not currently an SSR renderer. The gallery remains available through `index.html`, independently of the public component entry point. Keep the two responsibilities separate: gallery engines preserve the original demonstrations, while public factories expose stable, independently consumable components.
+
+Before publishing to a package registry, replace the repository's `UNLICENSED` package license value with the intended license and decide whether the package should be published publicly.
