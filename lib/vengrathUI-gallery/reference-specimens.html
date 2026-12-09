@@ -18,7 +18,9 @@
   <div id="archive"></div>
   <script type="module">
     import { createFloweryGardenSpecimenArchive } from "../vengrathUI/vengrathUI.js";
-    document.querySelector("#archive").append(createFloweryGardenSpecimenArchive());
+    const archive = createFloweryGardenSpecimenArchive();
+    document.querySelector("#archive").append(archive);
+    await archive.ready;
   </script>
 </body>
 </html>
