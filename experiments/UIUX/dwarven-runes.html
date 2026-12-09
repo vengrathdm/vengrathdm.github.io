@@ -653,6 +653,127 @@ html body main .s .gooey-pill{background:#121418!important;border:1px solid var(
 html body main .s .gooey-options button,html body main .s .gooey-options button:hover,html body main .s .gooey-options button[aria-pressed=true]{background:transparent!important;border:0!important;box-shadow:none!important;clip-path:none!important;color:var(--ink)!important}
 html body main .s .gooey-options button[aria-pressed=true]{color:#15130e!important}
 html body main .s .gooey-blobs i{background:var(--gold)!important}
+/* ===== SPECIMEN ELEMENTS: each control re-imagined in Drow iconography ===== */
+html body main .s{--hex:polygon(0 8px,8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px))}
+/* primary actions → faceted obsidian fangs */
+html body main .s :is(button.p,.everyday-button,.pui-primary,.pui-prim,.pui-confirm-open,.pui-drawer-open,.pui-load-start,.pui-connection-toggle,.pui-undo-remove,.pui-undo-action,.pui-multi-trigger,.pui-context-trigger,.pui-page-buttons button){border:0!important;border-radius:0!important;clip-path:polygon(0 8px,8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px))!important;padding:11px 26px!important;background:linear-gradient(#3a3f49,#1b1e24)!important;box-shadow:inset 0 0 0 1.5px #8a93a0!important;letter-spacing:.05em}
+html body main .s :is(button.p,.everyday-button,.pui-primary,.pui-confirm-open,.pui-load-start):hover{background:linear-gradient(#e8b957,#b07c1c)!important;box-shadow:inset 0 0 0 1.5px #f6d58e!important}
+/* toggle → web-strung switch with a spider for a knob */
+html body main .s .specimen-toggle{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M0 30h60M30 0v60' stroke='%238a93a0' stroke-opacity='.07' fill='none'/%3E%3Cpath d='M10 10l10 10M40 40l10 10' stroke='%23d9a441' stroke-opacity='.08'/%3E%3C/svg%3E") 0 0/40px,#140d20!important;border:1.5px solid #8a93a0!important;border-radius:3px 20px 3px 20px!important}
+html body main .s .specimen-toggle i{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 8h20c0 3-3 5-6 5h-2v3h4v3H6v-3h4v-3H8C5 13 2 11 2 8z' fill='%2315130e'/%3E%3C/svg%3E") center/24px no-repeat,radial-gradient(circle,#8a93a0 0 62%,#0000 64%)!important;border-radius:50%!important}
+html body main .s .specimen-toggle[aria-checked=true]{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M0 30h60M30 0v60' stroke='%238a93a0' stroke-opacity='.07' fill='none'/%3E%3Cpath d='M10 10l10 10M40 40l10 10' stroke='%23d9a441' stroke-opacity='.08'/%3E%3C/svg%3E") 0 0/40px,#b07c1c!important;border-color:#f6d58e!important}
+/* slider → silk thread, spider on a line */
+html body main .s input[type=range]{-webkit-appearance:none;appearance:none;background:none!important;height:34px;cursor:pointer}
+html body main .s input[type=range]::-webkit-slider-runnable-track{height:3px;background:repeating-linear-gradient(90deg,#8a93a0 0 9px,#0000 9px 12px);opacity:.8}
+html body main .s input[type=range]::-moz-range-track{height:3px;background:repeating-linear-gradient(90deg,#8a93a0 0 9px,#0000 9px 12px)}
+html body main .s input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-16px;border:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 8h20c0 3-3 5-6 5h-2v3h4v3H6v-3h4v-3H8C5 13 2 11 2 8z' fill='%2315130e'/%3E%3C/svg%3E") center/30px no-repeat,radial-gradient(circle,#8a93a0 0 11px,#0000 12px)}
+html body main .s input[type=range]::-moz-range-thumb{width:34px;height:34px;border:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 8h20c0 3-3 5-6 5h-2v3h4v3H6v-3h4v-3H8C5 13 2 11 2 8z' fill='%2315130e'/%3E%3C/svg%3E") center/30px no-repeat,radial-gradient(circle,#8a93a0 0 11px,#0000 12px)}
+/* radio / checkbox → Lolth's eye (diamond) and pointed shield */
+html body main .s input[type=radio],html body main .s input[type=checkbox]{-webkit-appearance:none;appearance:none;width:22px;height:22px;margin:0 8px 0 0;vertical-align:middle;flex:none;cursor:pointer;background:radial-gradient(circle,#1b1e24 0 52%,#8a93a0 54%)!important;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+html body main .s input[type=radio]:checked{background:radial-gradient(ellipse 22% 55%,#0e1013 0 60%,#0000 62%),radial-gradient(circle,#d9a441 0 40%,#1b1e24 42% 52%,#8a93a0 54%)!important}
+html body main .s input[type=checkbox]{clip-path:polygon(0 0,100% 0,100% 62%,50% 100%,0 62%)}
+html body main .s input[type=checkbox]:checked{background:radial-gradient(circle at 50% 42%,#d9a441 0 38%,#1b1e24 40% 52%,#8a93a0 54%)!important}
+/* progress → hex bar of fangs; stepper → web nodes; pager → diamonds */
+html body main .s .specimen-progress{height:18px;background:#0e1013!important;clip-path:polygon(0 50%,10px 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,10px 100%);border:0!important;box-shadow:inset 0 0 0 1.5px #5a606c}
+html body main .s .specimen-progress i{clip-path:polygon(0 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,0 100%)}
+html body main .s .specimen-stepper{display:flex;align-items:center;gap:0}
+html body main .s .specimen-stepper b{width:38px;height:42px;display:grid;place-items:center;clip-path:polygon(0 8px,8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px));background:#2e323a!important;color:#ece6d8!important;border:0!important;border-radius:0!important;font:400 .9rem Cinzel,serif}
+html body main .s .specimen-stepper b[data-active=true]{background:linear-gradient(#e8b957,#b07c1c)!important;color:#15130e!important}
+html body main .s .specimen-stepper span{width:34px;height:1px;background:repeating-linear-gradient(90deg,#8a93a0 0 5px,#0000 5px 8px);color:#0000;overflow:hidden}
+/* breadcrumbs → chevron plates; tabs → gothic points; chips → fangs */
+html body main .s .specimen-breadcrumbs{display:flex;align-items:center}
+html body main .s .specimen-breadcrumbs span{display:none}
+html body main .s .specimen-breadcrumbs :is(button,b){clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%,12px 50%)!important;border:0!important;border-radius:0!important;padding:9px 22px 9px 26px!important;margin-left:-8px;background:#262a32!important;color:#ece6d8!important;font:400 .82rem Cinzel,serif}
+html body main .s .specimen-breadcrumbs b{background:linear-gradient(#e8b957,#b07c1c)!important;color:#15130e!important}
+html body main .s .specimen-tabs{display:flex;gap:2px;border-bottom:2px solid #8a93a0}
+html body main .s .specimen-tabs button{clip-path:polygon(0 100%,10% 0,90% 0,100% 100%)!important;border:0!important;border-radius:0!important;padding:10px 22px 8px!important;background:#22262d!important;color:#d9d2c0!important;box-shadow:none!important;font:400 .82rem Cinzel,serif!important}
+html body main .s .specimen-tabs button[aria-selected=true]{background:linear-gradient(#e8b957,#b07c1c)!important;color:#15130e!important}
+html body main .s .specimen-chip{clip-path:polygon(0 8px,8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px))!important;border:0!important;border-radius:0!important;padding:8px 22px!important;background:#262a32!important;box-shadow:inset 0 0 0 1.5px #5a606c!important;font:400 .8rem Cinzel,serif!important}
+html body main .s .specimen-chip[aria-pressed=true]{background:linear-gradient(#e8b957,#b07c1c)!important;color:#15130e!important}
+html body main .s .specimen-chip[aria-pressed=true]::before{content:"✦ "}
+html body main .s .pui-page-buttons button{padding:9px 16px!important;min-width:40px;clip-path:polygon(0 8px,8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px))!important}
+html body main .s .pui-page-buttons button[aria-current=page]{background:linear-gradient(#e8b957,#b07c1c)!important;color:#15130e!important}
+/* accordion → silk-ruled scroll with turning web-star markers */
+html body main .s .specimen-accordion{width:100%}
+html body main .s .specimen-accordion details{background:none!important;clip-path:none!important;border:0!important;border-top:1px solid #5a606c!important;color:var(--ink)!important;border-radius:0!important}
+html body main .s .specimen-accordion summary{list-style:none;cursor:pointer;padding:11px 4px;font:400 .95rem Cinzel,serif;color:#ece6d8;display:flex;align-items:center;gap:10px}
+html body main .s .specimen-accordion summary::-webkit-details-marker{display:none}
+html body main .s .specimen-accordion summary::before{content:"✦";color:#d9a441;transition:transform .3s}
+html body main .s .specimen-accordion details[open] summary::before{transform:rotate(135deg)}
+html body main .s .specimen-accordion p{color:#c9c2b0!important;margin:0 0 12px 26px;padding-left:12px;border-left:2px solid #5a606c}
+/* stars → silver spider-eyes */
+html body main .s .specimen-stars button{background:none!important;border:0!important;clip-path:none!important;box-shadow:none!important;font-size:2rem!important;padding:0 4px!important;color:#d9a441!important;transition:transform .15s}
+html body main .s .specimen-stars button:hover{transform:rotate(-12deg) scale(1.2);background:none!important;color:#15130e!important}
+/* dock → hex sigils; wheel → arched window with silk rules */
+html body main .s .dock button{clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%)!important;border:0!important;border-radius:0!important;background:radial-gradient(circle,#2e323a 0 60%,#8a93a0 62%)!important;box-shadow:none!important;font:400 1.1rem Cinzel,serif!important}
+html body main .s .dock button:is(:hover,:focus-visible,[aria-current=true]){background:radial-gradient(circle,#e8b957 0 62%,#f6d58e 64%)!important;color:#15130e!important}
+html body main .s .wheel-shell{border-radius:95px 95px 6px 6px!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M0 30h60M30 0v60' stroke='%238a93a0' stroke-opacity='.07' fill='none'/%3E%3Cpath d='M10 10l10 10M40 40l10 10' stroke='%23d9a441' stroke-opacity='.08'/%3E%3C/svg%3E"),linear-gradient(#1b1230,#101215)!important;border:1.5px solid #8a93a0!important}
+html body main .s .wheel-focus{border-radius:0!important;border-color:#8a93a0!important;background:#d9a44133!important;clip-path:polygon(0 50%,8px 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,8px 100%)}
+html body main .s .wheel-item{font-family:Cinzel,serif!important}
+/* command / menus / dropdowns → dark notched folios with ruled rows */
+html body main .s :is(.command-list,.pui-context-menu,.pui-mega-panel,.specimen-menu-panel,.pui-multi-menu,.pui-auto-list){background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M0 30h60M30 0v60' stroke='%238a93a0' stroke-opacity='.07' fill='none'/%3E%3Cpath d='M10 10l10 10M40 40l10 10' stroke='%23d9a441' stroke-opacity='.08'/%3E%3C/svg%3E") 0 0/80px,linear-gradient(#22262d,#101215)!important;border:0!important;border-radius:0!important;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);box-shadow:inset 0 0 0 1.5px #5a606c;color:var(--ink)!important}
+html body main .s :is(.command-list button,.pui-context-menu button,.pui-multi-menu label,.pui-auto-list [role=option],.specimen-menu-panel a,.pui-mega-panel a,.pui-notice button){background:none!important;border:0!important;border-radius:0!important;clip-path:none!important;box-shadow:none!important;border-left:3px solid #0000!important;text-align:left;color:#ece6d8!important;font:400 .88rem Crimson Pro,serif!important}
+html body main .s :is(.command-list button,.pui-context-menu button,.pui-multi-menu label,.pui-auto-list [role=option],.specimen-menu-panel a,.pui-mega-panel a):hover{background:#d9a44122!important;border-left-color:#d9a441!important;color:#15130e!important}
+html body main .s .pui-mega-panel b{color:#d9a441;font:400 .8rem Cinzel,serif;letter-spacing:.12em;text-transform:uppercase}
+/* tooltip → speech-blade;  toast → swallowtail banner;  modal/confirm → Gothic arch */
+html body main .s .specimen-tooltip [role=tooltip]{background:#d4cdbd!important;color:#1a1612!important;clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),55% calc(100% - 9px),50% 100%,45% calc(100% - 9px),0 calc(100% - 9px));padding:8px 14px 16px!important;border:0!important;border-radius:0!important;font:400 .85rem Crimson Pro,serif}
+html body main .s .specimen-toast{clip-path:polygon(0 0,100% 0,calc(100% - 16px) 50%,100% 100%,0 100%)!important;padding:12px 30px 12px 16px!important;border-left:5px solid #b07c1c!important}
+html body main .s :is(.specimen-modal,.pui-confirm-box){background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M0 30h60M30 0v60' stroke='%238a93a0' stroke-opacity='.07' fill='none'/%3E%3Cpath d='M10 10l10 10M40 40l10 10' stroke='%23d9a441' stroke-opacity='.08'/%3E%3C/svg%3E") 0 0/90px,linear-gradient(#262a32,#101215)!important;color:var(--ink)!important;border:0!important;border-radius:70px 70px 4px 4px/46px 46px 4px 4px!important;box-shadow:inset 0 0 0 2px #8a93a0!important;padding-top:34px!important;text-align:center}
+html body main .s :is(.specimen-modal,.pui-confirm-box) :is(h2,h3,p,strong){color:#ece6d8!important;font-family:Cinzel,serif}
+html body main .s :is(.specimen-modal,.pui-confirm-box) p{font-family:Crimson Pro,serif;color:#c9c2b0!important}
+html body main .s #po{border-radius:2px 24px 2px 24px!important;border:1.5px solid #8a93a0!important;background:#1b1e24!important}
+html body main .s .specimen-skeleton i{clip-path:polygon(0 50%,8px 0,100% 0,calc(100% - 8px) 100%,8px 100%)!important;border-radius:0!important;background:repeating-linear-gradient(100deg,#2e323a 0 14px,#454a54 15px 17px)!important}
+/* house-crest tilt card + flip card + upload web-frame */
+html body main .s .box{clip-path:polygon(0 0,100% 0,100% 62%,50% 100%,0 62%)!important;border:0!important;border-radius:0!important;width:170px;height:190px;padding-bottom:30px;font:400 1.1rem Cinzel,serif;color:#15130e!important;text-shadow:0 1px 3px #000}
+html body main .s .flip-card-face{border-radius:4px 44px 4px 44px!important;clip-path:none!important;border:1.5px solid #8a93a0!important}
+html body main .s .flip-card-front{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M0 30h60M30 0v60' stroke='%238a93a0' stroke-opacity='.07' fill='none'/%3E%3Cpath d='M10 10l10 10M40 40l10 10' stroke='%23d9a441' stroke-opacity='.08'/%3E%3C/svg%3E") 0 0/60px,radial-gradient(circle,#3a3f49,#101215)!important;color:#d9a441!important}
+html body main .s .flip-card-back{background:linear-gradient(#d4cdbd,#8a93a0)!important;color:#1a1612!important}
+html body main .s .flip-graphic{font-size:3.4rem}
+html body main .s .pui-upload{border:2px dashed #8a93a0!important;border-radius:4px 34px 4px 34px!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M0 30h60M30 0v60' stroke='%238a93a0' stroke-opacity='.07' fill='none'/%3E%3Cpath d='M10 10l10 10M40 40l10 10' stroke='%23d9a441' stroke-opacity='.08'/%3E%3C/svg%3E") 0 0/70px!important;padding:18px}
+html body main .s .audio-track{stroke:#2e323a!important}html body main .s .audio-progress{stroke:#d9a441!important}
+html body main .s .marquee{border-block:1px solid #5a606c;padding:9px 0}html body main .s .marquee-track{font-family:Cinzel,serif;color:#ece6d8}html body main .s .marquee-track i{color:#d9a441}
+/* data/status chrome */
+html body main .s .pui-unread{width:11px;height:11px;flex:none;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);background:#d9a441!important;border-radius:0!important}
+html body main .s .pui-notice{border-bottom:1px solid #3a3f48;background:none!important;clip-path:none!important}
+html body main .s .pui-sidebar aside button{border:0!important;border-radius:0!important;clip-path:none!important;background:none!important;box-shadow:none!important;text-align:left;border-left:3px solid #0000!important;font:400 .85rem Cinzel,serif!important}
+html body main .s .pui-sidebar aside button[aria-current=true]{background:linear-gradient(90deg,#d9a44166,#0000)!important;border-left-color:#d9a441!important;color:#15130e!important}
+html body main .s .pui-flow-track{display:flex;gap:4px}html body main .s .pui-flow-track i{height:10px;flex:1;background:#2e323a;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}html body main .s .pui-flow-track i[data-done=true]{background:#d9a441}
+html body main .s .pui-connection-status{clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);padding:6px 20px;background:#1d2a1a!important;color:#9af0a8!important}
+html body main .s .pui-connection-status[data-online=false]{background:#3a1a14!important;color:#ff9aa5!important}
+html body main .s .pui-state-icon{font-size:2.6rem;color:#d9a441}
+html body main .s .pui-cal-grid button{clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)!important;border:0!important;border-radius:0!important;padding:6px 0!important;min-width:0}
+
+/* Dwarven forms: stone blocks, battlements, anvils, rune diamonds */
+html body main .s :is(button.p,.everyday-button,.pui-primary,.pui-confirm-open,.pui-drawer-open,.pui-load-start,.pui-connection-toggle,.pui-undo-remove,.pui-undo-action,.pui-multi-trigger,.pui-context-trigger){background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M0 30h60M30 0v60' stroke='%238a93a0' stroke-opacity='.07' fill='none'/%3E%3Cpath d='M10 10l10 10M40 40l10 10' stroke='%23d9a441' stroke-opacity='.08'/%3E%3C/svg%3E"),linear-gradient(#3e434e,#1c1f25)!important;text-transform:uppercase;font-size:.78rem!important}
+html body main .s .specimen-toggle{border-radius:2px!important}
+html body main .s .specimen-toggle i{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 8h20c0 3-3 5-6 5h-2v3h4v3H6v-3h4v-3H8C5 13 2 11 2 8z' fill='%2315130e'/%3E%3C/svg%3E") center/20px no-repeat,#d9a441!important;border-radius:2px!important}
+html body main .s input[type=range]::-webkit-slider-runnable-track{height:8px;background:radial-gradient(circle,#8a93a0 0 1.6px,#0000 2.2px) 0 50%/10px 8px repeat-x;opacity:1}
+html body main .s input[type=range]::-moz-range-track{height:8px;background:radial-gradient(circle,#8a93a0 0 1.6px,#0000 2.2px) 0 50%/10px 8px repeat-x}
+html body main .s input[type=range]::-webkit-slider-thumb{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1l9 11-9 11L3 12z' fill='%23d9a441' stroke='%2315130e' stroke-width='1.5'/%3E%3Cpath d='M12 7l4 5-4 5-4-5z' fill='%2315130e'/%3E%3C/svg%3E") center/28px no-repeat;margin-top:-13px}
+html body main .s input[type=range]::-moz-range-thumb{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1l9 11-9 11L3 12z' fill='%23d9a441' stroke='%2315130e' stroke-width='1.5'/%3E%3Cpath d='M12 7l4 5-4 5-4-5z' fill='%2315130e'/%3E%3C/svg%3E") center/28px no-repeat}
+html body main .s input[type=radio],html body main .s input[type=checkbox]{clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
+html body main .s input[type=radio]:checked,html body main .s input[type=checkbox]:checked{background:radial-gradient(circle,#d9a441 0 34%,#1b1e24 36% 54%,#8a93a0 56%)!important}
+html body main .s .specimen-progress{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)!important;height:16px;box-shadow:inset 0 0 0 1.5px #8a93a0}
+html body main .s .specimen-progress i{clip-path:none!important}
+html body main .s .specimen-breadcrumbs :is(button,b){clip-path:polygon(0 0,calc(100% - 10px) 0,calc(100% - 10px) 28%,100% 28%,100% 72%,calc(100% - 10px) 72%,calc(100% - 10px) 100%,0 100%)!important;padding:9px 24px 9px 14px!important;margin-left:-2px}
+html body main .s .specimen-tabs button{clip-path:polygon(0 100%,0 34%,9px 34%,9px 0,calc(100% - 9px) 0,calc(100% - 9px) 34%,100% 34%,100% 100%)!important;padding:12px 22px 8px!important}
+html body main .s .dock button{clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)!important;background:radial-gradient(circle,#2e323a 0 64%,#8a93a0 66%)!important}
+html body main .s .dock button:is(:hover,:focus-visible,[aria-current=true]){background:radial-gradient(circle,#e8b957 0 64%,#f6d58e 66%)!important;color:#15130e!important}
+html body main .s .wheel-shell{border-radius:0!important;clip-path:polygon(0 16px,16px 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%);border:0!important;box-shadow:inset 0 0 0 1.5px #8a93a0}
+html body main .s .wheel-focus{clip-path:none!important;border-color:#d9a441!important;background:#d9a44122!important}
+html body main .s :is(.specimen-modal,.pui-confirm-box){border-radius:0!important;clip-path:polygon(0 18px,18px 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%);padding-top:28px!important}
+html body main .s .specimen-toast{clip-path:polygon(14px 0,100% 0,100% 100%,14px 100%,0 50%)!important;padding:12px 16px 12px 28px!important;border-left:0!important;border-right:5px solid #b07c1c!important}
+html body main .s .specimen-skeleton i{clip-path:none!important;border-radius:0!important}
+html body main .s .box{clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%)!important;height:200px;padding-bottom:40px}
+html body main .s .flip-card-face{border-radius:2px!important}
+html body main .s .flip-card-front{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M0 30h60M30 0v60' stroke='%238a93a0' stroke-opacity='.07' fill='none'/%3E%3Cpath d='M10 10l10 10M40 40l10 10' stroke='%23d9a441' stroke-opacity='.08'/%3E%3C/svg%3E"),linear-gradient(#3e434e,#17191e)!important;color:#d9a441!important}
+html body main .s .flip-card-back{background:linear-gradient(#d4cdbd,#b9b2a0)!important}
+html body main .s .pui-upload{border-radius:0!important;border-color:#d9a441!important}
+html body main .s .pui-cal-grid button{clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)!important}
+html body main .s .pui-unread{clip-path:none!important;background:#d9a441!important}
+html body main .s .pui-flow-track i{clip-path:none!important}
+html body main .s .specimen-stepper b{clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
+
 @media(max-width:520px){html body main article{padding-left:14px;padding-right:14px}}
 </style></head><body>
 <header id="hero">
