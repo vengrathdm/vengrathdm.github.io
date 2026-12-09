@@ -1,0 +1,26 @@
+name: UI Patterns validation
+
+on:
+  pull_request:
+    paths:
+      - "ui-patterns/**"
+      - ".github/workflows/ui-patterns-validation.yml"
+  push:
+    branches: [main]
+    paths:
+      - "ui-patterns/**"
+      - ".github/workflows/ui-patterns-validation.yml"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          find ui-patterns -name '*.js' -print0 | xargs -0 -n1 node --check
+      - name: Validate theme registry, theme page contracts, and component exports
+        run: node ui-patterns/scripts/validate.mjs
