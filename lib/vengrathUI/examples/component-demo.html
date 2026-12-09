@@ -60,7 +60,10 @@
       createFileNavigation, createCitation, createNotificationCenter,
       createMagneticButton, createDockNavigation, createRadialMenu, createToolbar,
       createMegaMenu, createContextMenu, createCompareSlider, createFlipCard,
-      createInlineValidation
+      createInlineValidation, createColumnFadeTransition, createProximityType,
+      createMorphingSearch, createButtonForm, createSidebarNavigation,
+      createSpatialCarousel, createCalendar, createGooeySegmentedControl,
+      createHamburgerNavigation, createConfirmationDialog, createAnchoredPopover
     } from "../vengrathUI.js";
 
     const variants = ["primary", "secondary", "outline", "ghost", "danger"];
@@ -180,7 +183,34 @@
       createCompareSlider({ beforeSrc: "./assets/compare-before.svg", afterSrc: "./assets/compare-after.svg", theme }),
       createInlineValidation({ label: "Username", theme, validator: value => value.length >= 3 || "Use at least three characters." }),
       createCitation({ quote: "A reusable component should have one shared implementation.", source: "Vengrath UI guide", href: "../README.md", theme }),
-      createNotificationCenter({ title: "Recent notifications", theme })
+      createNotificationCenter({ title: "Recent notifications", theme }),
+      createColumnFadeTransition({ theme, sections: [
+        { label: "Overview", title: "The garden", description: "An introduction to the collection." },
+        { label: "Projects", title: "Selected work", description: "A new section revealed by the column transition." }
+      ] }),
+      createProximityType({ text: "LUTECJA", theme }),
+      createMorphingSearch({ placeholder: "Search the library…", theme, onSearch: value => { status.textContent = "Search: " + value; } }),
+      createButtonForm({ theme, onSubmit: value => { status.textContent = "Feedback: " + value; } }),
+      createSidebarNavigation({ theme, items: [
+        { label: "Overview", description: "Workspace overview." },
+        { label: "Projects", description: "Current projects." },
+        { label: "Settings", description: "Workspace settings." }
+      ] }),
+      createSpatialCarousel({ theme, items: [
+        { title: "Botanical", description: "Natural forms", symbol: "✿" },
+        { title: "Editorial", description: "Type and layout", symbol: "A" },
+        { title: "Motion", description: "Movement", symbol: "↗" },
+        { title: "Objects", description: "Tactile interfaces", symbol: "◇" }
+      ] }),
+      createCalendar({ theme, onChange: value => { status.textContent = "Date: " + value; } }),
+      createGooeySegmentedControl({ options: ["Day", "Week", "Month"], value: "Week", theme }),
+      createHamburgerNavigation({ theme, items: [{ label: "Overview" }, { label: "Projects" }, { label: "Settings" }] }),
+      (() => {
+        const dialog = createConfirmationDialog({ title: "Confirm example", message: "This action is only a demo.", theme, onConfirm: () => { status.textContent = "Confirmed."; } });
+        const button = createButton({ label: "Open confirmation", theme, onClick: () => dialog.openDialog() });
+        const group = document.createElement("div"); group.append(button, dialog); return group;
+      })(),
+      createAnchoredPopover({ triggerLabel: "Details", content: "Anchored popover content.", theme })
     );
     advanced.querySelector(".ui-patterns-notification-center")?.addNotification("Component catalogue loaded.");
   </script>
