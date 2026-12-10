@@ -1,17 +1,27 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vengrath UI — every component, any theme</title>
+<title>Vengrath UI — every component, bare presentation</title>
 <style>
   body{margin:0;padding:24px;font:15px/1.4 system-ui,sans-serif;background:#1b1d24;color:#e8eaf0}
-  select{font:inherit;padding:6px 10px;margin-bottom:20px}
+  #status{min-height:1.4em;color:#aeb6c6;font-size:13px}
   #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px;align-items:start}
+  #grid vengrath-ui{display:block;width:100%;--vui-max-width:100%}
 </style></head><body>
-<label>Theme <select id="t"></select></label>
+<h1>Vengrath UI — bare components</h1>
+<p id="status" role="status" aria-live="polite">Loading components…</p>
 <div id="grid"></div>
 <script src="../dist/vengrathUI.js"></script>
 <script>
-  const sel = document.getElementById('t');
-  VengrathUI.themes.forEach(t => sel.add(new Option(t.name, t.id)));
-  VengrathUI.mountAll('#grid');               // follows the global default theme
-  sel.onchange = () => VengrathUI.setTheme(sel.value); // re-themes all 63 live
+(async () => {
+  const status = document.getElementById('status');
+  VengrathUI.config({fonts:false, defaultTheme:'flowery-garden'});
+  const elements = VengrathUI.mountAll('#grid');
+  await Promise.all(elements.map(el => el.ready));
+  const ready = elements.filter(el => el.stage && el.shadowRoot.querySelector('body.vui-bare')).length;
+  status.textContent = `${ready} of ${elements.length} components loaded · Flowery Garden · bare presentation`;
+  if (ready !== elements.length) throw new Error('Some components did not finish rendering. Check the browser console.');
+})().catch(error => {
+  document.getElementById('status').textContent = 'Demo failed to load: ' + error.message;
+  console.error(error);
+});
 </script></body></html>
