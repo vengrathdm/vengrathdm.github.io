@@ -9,7 +9,7 @@
 | Custom element | `<vengrath-ui>` |
 | Gallery element | `<vengrath-gallery>` |
 
-Vengrath UI contains **63 interactive component specimens and 23 visual themes**. Each specimen is packaged as a Shadow-DOM web component. Themes share the same component catalogue and change the visual language, not the available component set.
+Vengrath UI contains **63 interactive component specimens and 25 visual themes**. Each specimen is packaged as a Shadow-DOM web component. Themes share the same component catalogue and change the visual language, not the available component set.
 
 ## Quick start
 
