@@ -26,7 +26,9 @@ export function captureSpecimens(engine){
   const start = lines.findIndex(l => l.includes('/* Core action and content specimens'));
   const end = lines.findIndex(l => l.includes('/* Final archive integrity pass'));
   const head = lines.slice(0, 7).join('\n'); // M,$,$$,on,clamp,specimenGroups,groupFor
-  const meta = lines.find(l => l.startsWith('const groupMeta'));
+  const metaStart = engine.indexOf('const groupMeta');
+  const metaEnd = engine.indexOf(';', metaStart) + 1;
+  const meta = engine.slice(metaStart, metaEnd);
   const declarations = engine.slice(engine.indexOf('const specimenGroups'), engine.indexOf('const groupMeta'));
   const body = lines.slice(start, end).join('\n');
   const captured = [];
