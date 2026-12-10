@@ -59,7 +59,7 @@ Components can be addressed by display name, slug, or id. The catalogues are exp
 | `demo/index.html`, `demo/embed.html`, `bare-library.html` | Archive, embed, and bare-library demonstrations. |
 | `test/parity.py` | Screenshot comparison of original theme pages against the generated gallery. |
 
-The original theme HTML inputs are build inputs, not the generated CSS in `dist/`. The generator reads them from `VUI_SRC`, which defaults to `/mnt/user-data/uploads/`. That directory must contain `index.html` and the original theme HTML files when building. The repository's `dist/` is the published output; do not treat an edited generated CSS file as the source of truth.
+The original theme HTML inputs are build inputs, not the generated CSS in `dist/`. The generator reads them from `VUI_SRC`, which defaults to `../experiments/UIUX/` relative to this package. That directory contains `index.html` and the original theme HTML files, including Orient Express. Override `VUI_SRC` only when intentionally building from a different complete source collection. The repository's `dist/` is generated output; do not treat an edited generated CSS file as the source of truth.
 
 ## Elements and API
 
@@ -76,12 +76,12 @@ The original theme HTML inputs are build inputs, not the generated CSS in `dist/
 
 ### 1. Locate the authoritative inputs
 
-The build reads the original theme source directory specified by `VUI_SRC` (default: `/mnt/user-data/uploads/`). It expects:
+The build reads the original theme source directory specified by `VUI_SRC` (default: `../experiments/UIUX/`, relative to this package). It expects:
 
 - `index.html`: the source theme catalogue. Its `const THEMES = [...]` array defines theme ids, display names, and palette metadata.
 - One standalone HTML file per theme, named to match the catalogue entry's `file` field (normally `<theme-id>.html`).
 
-The original HTML inputs are not currently represented as a complete editable source collection inside this package. Before implementing a theme, locate the actual `VUI_SRC` directory and inspect its `index.html` and representative source pages. Do not invent a replacement catalogue or assume a generated file in `dist/` is the original source.
+The complete original HTML source collection is maintained in `experiments/UIUX/` at the repository root. Its `index.html` is the authoritative catalogue, and each theme page is a standalone source input. Before implementing a theme, inspect that catalogue and a representative source page. Do not invent a replacement catalogue or treat generated files in `dist/` as source.
 
 ### 2. Add the theme source page and catalogue entry
 

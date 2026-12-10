@@ -1,0 +1,57 @@
+name: Build Vengrath UI distribution
+
+on:
+  push:
+    branches:
+      - feat/orient-express-vengrath-ui
+    paths:
+      - "vengrath-ui/**"
+      - "experiments/UIUX/**"
+      - ".github/workflows/vengrath-ui-build.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: vengrath-ui
+    steps:
+      - name: Check out branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: vengrath-ui/package-lock.json
+      - name: Install build dependencies
+        run: npm ci
+      - name: Generate the complete theme distribution
+        run: npm run build
+      - name: Verify Orient Express and the shared component catalogue
+        run: |
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const manifest = JSON.parse(fs.readFileSync("dist/manifest.json", "utf8"));
+            if (!manifest.themes.some(theme => theme.id === "orient-express")) throw new Error("Orient Express missing from generated manifest");
+            if (manifest.missingThemes?.length) throw new Error("Missing theme sources: " + manifest.missingThemes.join(", "));
+            if (manifest.components.length !== 63) throw new Error("Expected 63 components, found " + manifest.components.length);
+            if (!fs.existsSync("dist/themes/orient-express.css")) throw new Error("Orient Express CSS was not generated");
+            console.log("Verified", manifest.themes.length, "themes and", manifest.components.length, "components.");
+          '
+      - name: Commit generated distribution
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dist/
+          if git diff --cached --quiet; then
+            echo "Generated distribution is already up to date."
+          else
+            git commit -m "build(vengrath-ui): generate Orient Express theme [skip ci]"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi

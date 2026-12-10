@@ -1,5 +1,5 @@
 // Builds dist/ from the original theme HTML files.
-//   node build/build.mjs            (reads themes from $VUI_SRC, default /mnt/user-data/uploads/)
+//   node build/build.mjs            (reads themes from $VUI_SRC, default ../experiments/UIUX/)
 import fs from 'fs';
 import path from 'path';
 import vm from 'vm';
