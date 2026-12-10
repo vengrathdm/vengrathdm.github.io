@@ -77,4 +77,4 @@ python -m http.server 8000
 
 Open `http://localhost:8000/bare-library.html`. The page starts with Flowery Garden and lets you switch among the 19 included themes, search components, and filter by category.
 
-Note: the library documents `bare` as a best-effort mode. It removes the outer specimen/card chrome; it does not promise to remove decorative elements that are part of an individual component's own design.
+Note: the bare presentation is best-effort. It removes the outer specimen/card chrome; it does not promise to remove decorative elements that are part of an individual component's own design.
