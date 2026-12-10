@@ -1,27 +1,85 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vengrath UI — every component, bare presentation</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vengrath UI — component and theme explorer</title>
 <style>
-  body{margin:0;padding:24px;font:15px/1.4 system-ui,sans-serif;background:#1b1d24;color:#e8eaf0}
-  #status{min-height:1.4em;color:#aeb6c6;font-size:13px}
-  #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px;align-items:start}
+  :root{color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;padding:24px;font:15px/1.5 system-ui,sans-serif;background:#1b1d24;color:#e8eaf0}
+  header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:18px;margin:0 0 22px}
+  h1{font-size:clamp(1.45rem,3vw,2rem);margin:0}
+  .intro{color:#aeb6c6;margin:6px 0 0}
+  .controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+  label{font-size:13px;color:#c6ccda}
+  select{min-width:min(280px,80vw);padding:10px 38px 10px 12px;border:1px solid #596174;border-radius:8px;background:#282c37;color:#f5f6fa;font:inherit}
+  #status{min-height:1.5em;margin:0 0 18px;color:#aeb6c6;font-size:13px}
+  #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:20px;align-items:start}
   #grid vengrath-ui{display:block;width:100%;--vui-max-width:100%}
-</style></head><body>
-<h1>Vengrath UI — bare components</h1>
-<p id="status" role="status" aria-live="polite">Loading components…</p>
+  @media(max-width:600px){body{padding:16px}header{align-items:stretch}.controls{width:100%}.controls label{width:100%}select{width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Vengrath UI — component explorer</h1>
+    <p class="intro">All 63 components, rendered in the selected theme with bare presentation.</p>
+  </div>
+  <div class="controls">
+    <label for="theme-select">Visual style</label>
+    <select id="theme-select" disabled aria-describedby="status">
+      <option>Loading themes…</option>
+    </select>
+  </div>
+</header>
+<p id="status" role="status" aria-live="polite">Loading Vengrath UI…</p>
 <div id="grid"></div>
 <script src="../dist/vengrathUI.js"></script>
 <script>
 (async () => {
   const status = document.getElementById('status');
+  const picker = document.getElementById('theme-select');
+  if (!window.VengrathUI) throw new Error('VengrathUI runtime not found. Check that ../dist/vengrathUI.js is published.');
+  const themes = VengrathUI.themes || [];
+  if (!themes.length) throw new Error('The runtime did not expose its theme catalogue.');
+
   VengrathUI.config({fonts:false, defaultTheme:'flowery-garden'});
+  const initialTheme = themes.find(theme => theme.id === 'flowery-garden') || themes[0];
+  themes.forEach(theme => {
+    const option = document.createElement('option');
+    option.value = theme.id;
+    option.textContent = theme.name;
+    picker.append(option);
+  });
+  picker.value = initialTheme.id;
+
   const elements = VengrathUI.mountAll('#grid');
-  await Promise.all(elements.map(el => el.ready));
-  const ready = elements.filter(el => el.stage && el.shadowRoot.querySelector('body.vui-bare')).length;
-  status.textContent = `${ready} of ${elements.length} components loaded · Flowery Garden · bare presentation`;
-  if (ready !== elements.length) throw new Error('Some components did not finish rendering. Check the browser console.');
+  await Promise.all([VengrathUI.load(initialTheme.id), ...elements.map(el => el.ready)]);
+  status.textContent = elements.length + ' components · ' + themes.length + ' available styles · ' + initialTheme.name + ' · bare presentation';
+  picker.disabled = false;
+
+  picker.addEventListener('change', async () => {
+    const theme = themes.find(item => item.id === picker.value);
+    if (!theme) return;
+    picker.disabled = true;
+    status.textContent = 'Loading ' + theme.name + '…';
+    try {
+      await VengrathUI.load(theme.id);
+      VengrathUI.setTheme(theme.id);
+      await Promise.all(elements.map(el => el.ready));
+      status.textContent = elements.length + ' components · ' + themes.length + ' available styles · ' + theme.name + ' · bare presentation';
+    } catch (error) {
+      status.textContent = 'Could not load ' + theme.name + ': ' + error.message;
+      console.error(error);
+    } finally {
+      picker.disabled = false;
+    }
+  });
 })().catch(error => {
   document.getElementById('status').textContent = 'Demo failed to load: ' + error.message;
   console.error(error);
 });
-</script></body></html>
+</script>
+</body>
+</html>
