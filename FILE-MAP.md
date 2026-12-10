@@ -1,0 +1,1870 @@
+# Vengrath — Repository File Map
+
+> **Purpose:** Navigation index for developers, AI assistants, code agents, search systems and other crawlers.
+> **Repository:** [vengrathdm/vengrathdm.github.io](https://github.com/vengrathdm/vengrathdm.github.io)
+> **Published site:** [https://vengrathdm.github.io/](https://vengrathdm.github.io/)
+> **Branch mapped:** `main`
+> **Snapshot date:** 2026-12-10
+> **Inventory:** 1,710 Git tree entries (264 directories and 1446 files). GitHub reported the recursive tree as complete, not truncated.
+
+This file is a structural index, not a substitute for reading source files. Treat the current repository contents as authoritative if this snapshot becomes stale. Start with the root [README](./README.md) for project conventions and deployment behavior, then inspect the local README or entry point for the relevant project.
+
+## Repository at a glance
+
+Vengrath is a GitHub Pages site containing a main discovery/home page, shared site data and assets, fantasy campaign pages and archives, interactive maps and notes, UI/component libraries, standalone browser tools, and application source projects. The root README describes the deployment workflow and shared-asset conventions.
+
+## Key entry points
+
+| Purpose | Path |
+|---|---|
+| Public home page | [`index.html`](./index.html) |
+| Home page JavaScript module | [`home.js`](./home.js) |
+| Home page styles | [`home.css`](./home.css) |
+| Main project and deployment guide | [`README.md`](./README.md) |
+| Canonical home-page card registry | [`core/data/site-pages.json`](./core/data/site-pages.json) |
+| Canonical character data | [`core/data/characters.json`](./core/data/characters.json) |
+| Canonical achievement data | [`core/data/achievements.json`](./core/data/achievements.json) |
+| Shared site assets and utilities | [`core/`](./core/) |
+| Vengrath UI library | [`vengrath-ui/`](./vengrath-ui/) |
+| UI pattern reference collection | [`ui-patterns/`](./ui-patterns/) |
+| Novel authoring application | [`VVNovelMaker/`](./VVNovelMaker/) |
+| Couple application | [`CoupleApp/`](./CoupleApp/) |
+| GitHub Pages build/deploy workflow | [`.github/workflows/pages.yml`](./.github/workflows/pages.yml) |
+| Pages build/assembly scripts | [`scripts/`](./scripts/) |
+
+## Top-level directory inventory
+
+Counts include descendants under each top-level path. Byte totals are omitted here because GitHub-reported repository sizes include large binary/media assets and do not indicate deployed-site size.
+
+| Top-level path | Contents / navigation hint | Files |
+|---|---|---:|
+| [`.github/`](./.github/) | GitHub Actions workflows and repository automation configuration. | 7 files |
+| [`CoupleApp/`](./CoupleApp/) | Couple-focused web application and Supabase backend functions/migrations. | 13 files |
+| [`VVNovelMaker/`](./VVNovelMaker/) | Visual novel authoring application, including Electron wrapper, React/TypeScript source, runtime engines and tests. | 38 files |
+| [`adventure-of-arcane-collapse/`](./adventure-of-arcane-collapse/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 6 files |
+| [`arcanum/`](./arcanum/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 27 files |
+| [`assault-on-castle-blackrose/`](./assault-on-castle-blackrose/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 6 files |
+| [`barber-of-silverymoon/`](./barber-of-silverymoon/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 6 files |
+| [`blood-red-snow-white/`](./blood-red-snow-white/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 23 files |
+| [`cemetery-of-dragons/`](./cemetery-of-dragons/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 6 files |
+| [`charactermancer/`](./charactermancer/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 11 files |
+| [`core/`](./core/) | Shared site infrastructure: canonical JSON data, artwork, portraits, templates, vendor assets and common utilities. | 438 files |
+| [`curse-of-strahd-muppet-show/`](./curse-of-strahd-muppet-show/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 27 files |
+| [`curse-of-strahd/`](./curse-of-strahd/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 8 files |
+| [`descent-into-avernus/`](./descent-into-avernus/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 6 files |
+| [`desktop-tools/`](./desktop-tools/) | Desktop application/tooling sources. | 6 files |
+| [`dom-malowanych-luster/`](./dom-malowanych-luster/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 6 files |
+| [`draft-templates/`](./draft-templates/) | Draft page and campaign design templates. | 21 files |
+| [`dragon-of-dampen-depths/`](./dragon-of-dampen-depths/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 6 files |
+| [`dragon-of-icespire-peak/`](./dragon-of-icespire-peak/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 6 files |
+| [`drakkenheim/`](./drakkenheim/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 24 files |
+| [`dungeons-of-drakkenheim/`](./dungeons-of-drakkenheim/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 39 files |
+| [`echtra-lore/`](./echtra-lore/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 12 files |
+| [`echtra-midst-the-sidhe/`](./echtra-midst-the-sidhe/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 8 files |
+| [`echtra-zima-irgaeli/`](./echtra-zima-irgaeli/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 9 files |
+| [`experiments/`](./experiments/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 26 files |
+| [`forge-of-fury/`](./forge-of-fury/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 6 files |
+| [`ghoul-hour/`](./ghoul-hour/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 7 files |
+| [`gold-for-fools-and-princes/`](./gold-for-fools-and-princes/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 7 files |
+| [`hand-of-glory/`](./hand-of-glory/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 7 files |
+| [`heartwellwiki/`](./heartwellwiki/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 61 files |
+| [`heroes-of-baldurs-gate/`](./heroes-of-baldurs-gate/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 6 files |
+| [`heroes-of-drakkenheim/`](./heroes-of-drakkenheim/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 8 files |
+| [`hof/`](./hof/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 14 files |
+| [`home/`](./home/) | Home-page-specific catalog, rendering and interaction modules. | 4 files |
+| [`irensberg/`](./irensberg/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 21 files |
+| [`ksiazeta-heartwell/`](./ksiazeta-heartwell/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 37 files |
+| [`ku-chwale-tyra/`](./ku-chwale-tyra/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 6 files |
+| [`legends-of-barovia/`](./legends-of-barovia/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 69 files |
+| [`lost-mine-of-phandelver/`](./lost-mine-of-phandelver/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 6 files |
+| [`lulupdfprep/`](./lulupdfprep/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 1 files |
+| [`mayhem-in-earthspur-mines/`](./mayhem-in-earthspur-mines/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 6 files |
+| [`menaces-of-gloomforest-legacy/`](./menaces-of-gloomforest-legacy/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 6 files |
+| [`menaces-of-gloomforest/`](./menaces-of-gloomforest/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 7 files |
+| [`menaces-of-irensberg/`](./menaces-of-irensberg/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 8 files |
+| [`mythic-odyssey-of-the-dragonlords/`](./mythic-odyssey-of-the-dragonlords/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 9 files |
+| [`neverwinter-intrygi-polnocnego-wybrzeza-mieczy/`](./neverwinter-intrygi-polnocnego-wybrzeza-mieczy/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 6 files |
+| [`odyssey/`](./odyssey/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 90 files |
+| [`playlist-transcriber/`](./playlist-transcriber/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 6 files |
+| [`raiders-of-the-serpent-sea/`](./raiders-of-the-serpent-sea/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 3 files |
+| [`red-hand-of-doom/`](./red-hand-of-doom/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 6 files |
+| [`rime-of-the-frostmaiden/`](./rime-of-the-frostmaiden/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 7 files |
+| [`rise-of-the-drow/`](./rise-of-the-drow/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 3 files |
+| [`rise-of-tiamat/`](./rise-of-tiamat/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 7 files |
+| [`samotnie-przeciw-jednosci/`](./samotnie-przeciw-jednosci/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 7 files |
+| [`sands-of-doom/`](./sands-of-doom/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 8 files |
+| [`scripts/`](./scripts/) | Build and repository automation scripts. | 4 files |
+| [`shadow-of-the-sword-coast/`](./shadow-of-the-sword-coast/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 6 files |
+| [`shards-of-the-past/`](./shards-of-the-past/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 8 files |
+| [`sons-of-azalin/`](./sons-of-azalin/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 8 files |
+| [`supabase/`](./supabase/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 9 files |
+| [`swiatynia-pierwotnego-zla/`](./swiatynia-pierwotnego-zla/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 27 files |
+| [`the-dragon-and-the-kraken/`](./the-dragon-and-the-kraken/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 6 files |
+| [`the-dragons-due/`](./the-dragons-due/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 23 files |
+| [`the-sunless-citadel/`](./the-sunless-citadel/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 6 files |
+| [`tomb-of-annihilation/`](./tomb-of-annihilation/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 10 files |
+| [`trouble-below-the-mountains-of-ash/`](./trouble-below-the-mountains-of-ash/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 6 files |
+| [`turn-back-the-endless-night/`](./turn-back-the-endless-night/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 6 files |
+| [`turn-of-fortunes-wheel/`](./turn-of-fortunes-wheel/) | Standalone project, campaign, archive, tool, or themed content collection; see its local README, index.html, manifest.json, and content.json where present. | 9 files |
+| [`ui-patterns/`](./ui-patterns/) | UI pattern library, reference examples and validation-related assets. | 57 files |
+| [`vengrath-ui/`](./vengrath-ui/) | Vengrath UI component library, themes, demos, source and distribution files. | 29 files |
+
+## Important architecture and conventions
+
+### Publishing model
+
+The root README states that GitHub Pages is assembled by the `Publish Vengrath site` workflow. The workflow invokes `scripts/build-pages.mjs`, creates a temporary `dist/` artifact, audits local references and the campaign registry, then deploys through GitHub Actions. The generated `dist/` and `build-reports/` directories are ignored by Git. Check the workflow and build script before changing deployment behavior.
+
+### Shared data and assets
+
+- `core/data/site-pages.json` is the canonical home-page card registry.
+- `core/data/characters.json` and `core/data/achievements.json` are canonical character and achievement datasets.
+- `core/graphics/` contains shared graphics, icons and artwork.
+- `core/portraits/` contains shared character portraits.
+- `core/templates/` contains reusable scripts and presentation utilities.
+- Campaign-specific markup, CSS, JavaScript and media should generally remain inside that campaign's root-level slug directory. Put assets in `core/` only when they are genuinely shared.
+
+### Public page convention
+
+The root README describes lowercase, kebab-case root-level directories as public slugs. A directory with an `index.html` generally maps to `/<slug>/`. Add a record to `core/data/site-pages.json` when a page should appear on the home page. Verify local links against the published root-level slug paths.
+
+### Heartwell campaign
+
+The root README identifies `ksiazeta-heartwell/index.html` as the main Książęta Heartwell campaign page. Its six views are sections of one page, linked with fragments including `#page-overview`, `#page-factions`, `#page-case`, `#page-sessions`, `#page-map` and `#page-relationships`. Related character profiles and map tools are separate pages under the same slug.
+
+### GitHub automation
+
+Workflow definitions are under `.github/workflows/`. The root README describes the Pages publishing workflow and an allow-listed relationship-data update workflow. Read each workflow before invoking or modifying automation. Do not assume every repository directory is included in the public Pages artifact; the build workflow deliberately excludes repository-only sources such as desktop application sources.
+
+## Complete repository tree
+
+The following is a snapshot of every path returned by GitHub's recursive Git Trees API for `main`. File sizes help distinguish source files from larger media/data assets. Binary files are listed but not reproduced.
+
+```text
+vengrathdm.github.io/
+- .github/
+  - workflows/
+    - pages.yml (2.1 KB)
+    - playlist-transcriber-desktop.yml (2.4 KB)
+    - playlist-transcriber-windows.yml (1.8 KB)
+    - ui-patterns-validation.yml (840 B)
+    - update-relationships.yml (3.2 KB)
+    - vengrath-ui-reference-parity.yml (1.4 KB)
+    - vnovel-maker.yml (1.1 KB)
+- adventure-of-arcane-collapse/
+  - app.js (8.0 KB)
+  - content.json (1.9 KB)
+  - index.html (2.1 KB)
+  - manifest.json (373 B)
+  - styles.css (12.3 KB)
+  - theme.json (874 B)
+- arcanum/
+  - Mapa/
+    - config/
+      - editor.json (300 B)
+      - layers.json (369 B)
+      - map.json (614 B)
+    - css/
+      - map.css (30.0 KB)
+    - data/
+      - regions.json (3.9 KB)
+    - js/
+      - app.js (52.4 KB)
+      - config-loader.js (736 B)
+      - data-schema.js (1.4 KB)
+      - storage.js (437 B)
+    - index.html (9.8 KB)
+    - map.svg (5.5 KB)
+  - Notatki/
+    - data/
+      - relationships.json (759 B)
+    - res/
+      - background.webp (288.1 KB)
+    - app.js (60.4 KB)
+    - index.html (11.0 KB)
+    - styles.css (26.7 KB)
+  - record-player/
+    - 001-Slady-na-stalowym-szlaku.json (1.7 KB)
+    - 002-Warsztat-bez-mistrza.json (1.7 KB)
+    - 003-Magia-w-epoce-maszyn.json (1.7 KB)
+    - record-player.js (7.9 KB)
+  - res/
+    - background.gif (1.94 MB)
+    - MORPHEUS.TTF (66.0 KB)
+    - MORPHEUS2.TTF (66.4 KB)
+  - content.json (2.0 KB)
+  - index.html (40.1 KB)
+  - manifest.json (451 B)
+  - theme.json (610 B)
+- assault-on-castle-blackrose/
+  - app.js (8.0 KB)
+  - content.json (1.8 KB)
+  - index.html (2.0 KB)
+  - manifest.json (369 B)
+  - styles.css (12.3 KB)
+  - theme.json (873 B)
+- barber-of-silverymoon/
+  - app.js (13.9 KB)
+  - content.json (2.5 KB)
+  - index.html (3.7 KB)
+  - manifest.json (428 B)
+  - styles.css (13.7 KB)
+  - theme.json (773 B)
+- blood-red-snow-white/
+  - Mapa/
+    - config/
+      - editor.json (300 B)
+      - layers.json (369 B)
+      - map.json (638 B)
+    - css/
+      - map.css (32.5 KB)
+    - data/
+      - regions.json (58 B)
+    - js/
+      - app.js (52.5 KB)
+      - config-loader.js (736 B)
+      - data-schema.js (1.4 KB)
+      - storage.js (437 B)
+    - index.html (10.1 KB)
+    - map.jpg (122.5 KB)
+  - Notatki/
+    - data/
+      - relationships.json (170 B)
+    - app.js (60.5 KB)
+    - index.html (11.0 KB)
+    - README.md (4.5 KB)
+    - styles.css (23.9 KB)
+  - res/
+    - BRSW.mp3 (5.71 MB)
+  - app.js (15.7 KB)
+  - content.json (5.4 KB)
+  - index.html (30.4 KB)
+  - manifest.json (444 B)
+  - styles.css (25.4 KB)
+  - theme.json (907 B)
+- cemetery-of-dragons/
+  - app.js (7.9 KB)
+  - content.json (1.8 KB)
+  - index.html (2.0 KB)
+  - manifest.json (337 B)
+  - styles.css (12.3 KB)
+  - theme.json (865 B)
+- charactermancer/
+  - app.js (10 B)
+  - atmosphere.css (1.5 KB)
+  - data.js (24.6 KB)
+  - events.js (11.3 KB)
+  - index.html (1.2 KB)
+  - navigation.css (2.0 KB)
+  - racial-choices.js (8.7 KB)
+  - render.js (18.0 KB)
+  - rules.js (5.0 KB)
+  - state.js (408 B)
+  - styles.css (27.8 KB)
+- core/
+  - cursor/
+    - assets/
+      - heartwell-diamond.svg (235 B)
+      - red-hand.svg (376 B)
+    - cursor.css (3.0 KB)
+    - cursor.js (5.2 KB)
+    - README.md (825 B)
+  - data/
+    - achievements.json (4.9 KB)
+    - characters.json (159.9 KB)
+    - site-pages.json (22.4 KB)
+  - graphics/
+    - favicon/
+      - favicon.ico (63.8 KB)
+      - mg-logo.png (63.8 KB)
+    - voronoi/
+      - adventure-of-arcane-collapse.webp (110.5 KB)
+      - arcanum.webp (340.1 KB)
+      - assault-on-castle-blackrose.webp (164.2 KB)
+      - barber-of-silverymoon.webp (229.9 KB)
+      - blood-red-snow-white.webp (113.3 KB)
+      - cemetary-of-dragons.webp (143.7 KB)
+      - charactermancer.webp (355.3 KB)
+      - charactermancer2.webp (110.1 KB)
+      - curse-of-strahd-muppets-musical.webp (86.5 KB)
+      - curse-of-strahd.webp (160.2 KB)
+      - descent-into-avernus.webp (109.5 KB)
+      - dom-malowanych-luster.webp (193.3 KB)
+      - dragon-and-the-kraken.webp (191.6 KB)
+      - dragon-of-dampen-depths.webp (102.1 KB)
+      - dragon-of-icespire-peak.webp (133.5 KB)
+      - drakkenheim.webp (73.6 KB)
+      - dungeons-of-drakkenheim.webp (93.1 KB)
+      - echtra-jesien-irgaeli.webp (150.8 KB)
+      - echtra-lato-irgaeli.webp (132.5 KB)
+      - echtra-midst-the-sidhe.webp (144.0 KB)
+      - echtra-wiosna-irgaeli.webp (122.3 KB)
+      - echtra-zima-irgaeli.webp (217.1 KB)
+      - forge-of-fury.webp (117.3 KB)
+      - ghoul-hour.webp (215.6 KB)
+      - Gold-for-Fools-and-Princes.webp (87.5 KB)
+      - hand-of-glory.webp (62.9 KB)
+      - heartwell-wiki.webp (156.7 KB)
+      - heroes-of-baldurs-gate.webp (183.2 KB)
+      - heroes-of-drakkenheim.webp (83.0 KB)
+      - klatwa-strahda.webp (173.7 KB)
+      - ksiazeta-heartwell.webp (141.7 KB)
+      - KuChwaleTyra.webp (200.5 KB)
+      - legends-of-barovia.webp (72.0 KB)
+      - lost-mine-of-phandelver.webp (179.9 KB)
+      - LuluPDFTrimmer.webp (49.1 KB)
+      - LuluPDFTrimmer2.webp (48.2 KB)
+      - maski-nyarlotepa.webp (154.2 KB)
+      - mayhem-in-earthspur-mines.webp (138.3 KB)
+      - menaces-of-gloomforest-legacy.webp (82.1 KB)
+      - menaces-of-gloomforest.webp (135.0 KB)
+      - mences-of-irensberg.webp (171.9 KB)
+      - mg-logo.webp (19.9 KB)
+      - mythic-odyssey-of-the-dragonlords.webp (105.0 KB)
+      - neverwinter.webp (345.6 KB)
+      - odyssey-of-the-dragonlords.webp (476.6 KB)
+      - raiders-of-the-serpent-sea.webp (308.5 KB)
+      - red-hand-of-doom.webp (198.9 KB)
+      - rime-of-the-frostmaiden.webp (70.6 KB)
+      - rise-of-the-drow.webp (89.8 KB)
+      - rise-of-tiamat.webp (148.1 KB)
+      - sala-chwaly.webp (132.4 KB)
+      - samotnie-przeciw-jednosci.webp (115.3 KB)
+      - sands-of-doom.webp (161.2 KB)
+      - shadow-of-the-sword-coast.webp (143.3 KB)
+      - shards-of-the-past.webp (144.6 KB)
+      - sons-of-azalin.webp (96.5 KB)
+      - temple-of-elemental-evil.webp (126.9 KB)
+      - the-dragons-due.webp (200.0 KB)
+      - the-sunless-citadel.webp (166.8 KB)
+      - tomb-of-annihilation.webp (141.7 KB)
+      - trouble-beneath-the-mountains-of-ash.webp (114.5 KB)
+      - turn-back-the-endless-night.webp (105.3 KB)
+      - turn-of-fortunes-wheel.webp (149.6 KB)
+      - vengrath-transcriber.svg (2.9 KB)
+      - vengrath-transcriber.webp (70.3 KB)
+  - mypictures/
+    - Belle the Bloodhunter.png (841.8 KB)
+    - Blood Angel.png (681.1 KB)
+    - Dark Angel.png (741.1 KB)
+    - Demon of Mysteries.jpg (1.23 MB)
+    - Dunmer Female.png (140.4 KB)
+    - Emily.jpg (620.5 KB)
+    - Fokacelli.webp (32.0 KB)
+    - Helena Bertz.png (452.5 KB)
+    - Jerzy Pawlak.jpg (137.3 KB)
+    - Kamil Waczynski.jpg (736.2 KB)
+    - Kot.webp (113.1 KB)
+    - Kroliczyslaw.webp (54.3 KB)
+    - Maja Czarnewska.jpg (528.6 KB)
+    - Maja w tarapatach.png (1.07 MB)
+    - Naomi.png (549.9 KB)
+    - Piesek Koperek.jpg (240.9 KB)
+    - Prismatic Angel.png (936.4 KB)
+    - Rina.png (655.5 KB)
+    - The Vampire Me.png (508.8 KB)
+    - Tyranny.png (5.82 MB)
+  - portraits/
+    - char-0001.webp (69.1 KB)
+    - char-0002.webp (97.9 KB)
+    - char-0003.webp (19.6 KB)
+    - char-0004.webp (30.5 KB)
+    - char-0005.webp (213.1 KB)
+    - char-0006.webp (27.8 KB)
+    - char-0007.webp (9.7 KB)
+    - char-0008.webp (30.9 KB)
+    - char-0009.webp (95.3 KB)
+    - char-0010.webp (67.1 KB)
+    - char-0011.webp (18.5 KB)
+    - char-0012.webp (24.6 KB)
+    - char-0013.webp (12.2 KB)
+    - char-0014.webp (19.1 KB)
+    - char-0015.webp (36.3 KB)
+    - char-0016.webp (26.5 KB)
+    - char-0017.webp (19.8 KB)
+    - char-0018.webp (38.3 KB)
+    - char-0019.webp (9.4 KB)
+    - char-0020.webp (34.8 KB)
+    - char-0021.webp (15.0 KB)
+    - char-0022.webp (27.8 KB)
+    - char-0023.webp (66.9 KB)
+    - char-0024.webp (26.0 KB)
+    - char-0025.webp (75.4 KB)
+    - char-0026.webp (41.4 KB)
+    - char-0027.webp (31.5 KB)
+    - char-0028.webp (262.8 KB)
+    - char-0029.webp (17.4 KB)
+    - char-0030.webp (75.2 KB)
+    - char-0031.webp (76.6 KB)
+    - char-0032.webp (33.4 KB)
+    - char-0033.webp (8.2 KB)
+    - char-0034.webp (49.6 KB)
+    - char-0035.webp (132.8 KB)
+    - char-0036.webp (160.4 KB)
+    - char-0037.webp (223.9 KB)
+    - char-0038.webp (64.2 KB)
+    - char-0039.webp (17.8 KB)
+    - char-0040.webp (81.7 KB)
+    - char-0041.webp (29.8 KB)
+    - char-0042.webp (89.3 KB)
+    - char-0043.webp (26.0 KB)
+    - char-0044.webp (164.7 KB)
+    - char-0045.webp (24.3 KB)
+    - char-0046.webp (100.4 KB)
+    - char-0047.webp (83.8 KB)
+    - char-0048.webp (62.1 KB)
+    - char-0049.webp (34.5 KB)
+    - char-0050.webp (18.3 KB)
+    - char-0051.webp (36.5 KB)
+    - char-0052.webp (91.4 KB)
+    - char-0053.webp (51.0 KB)
+    - char-0054.webp (27.5 KB)
+    - char-0055.webp (213.3 KB)
+    - char-0056.webp (53.3 KB)
+    - char-0057.webp (225.7 KB)
+    - char-0058.webp (190.6 KB)
+    - char-0059.webp (57.0 KB)
+    - char-0060.webp (43.6 KB)
+    - char-0061.webp (4.8 KB)
+    - char-0062.webp (5.2 KB)
+    - char-0063.webp (6.2 KB)
+    - char-0064.webp (34.4 KB)
+    - char-0065.webp (51.6 KB)
+    - char-0066.webp (21.6 KB)
+    - char-0067.webp (37.5 KB)
+    - char-0068.webp (12.3 KB)
+    - char-0069.webp (10.4 KB)
+    - char-0070.webp (243.0 KB)
+    - char-0071.webp (127.4 KB)
+    - char-0072.webp (44.8 KB)
+    - char-0073.webp (51.9 KB)
+    - char-0074.webp (1.99 MB)
+    - char-0075.webp (231.2 KB)
+    - char-0076.webp (87.3 KB)
+    - char-0077.webp (11.7 KB)
+    - char-0078.webp (29.4 KB)
+    - char-0079.webp (16.0 KB)
+    - char-0080.webp (11.8 KB)
+    - char-0081.webp (46.0 KB)
+    - char-0082.webp (53.6 KB)
+    - char-0083.webp (42.1 KB)
+    - char-0084.webp (32.2 KB)
+    - char-0085.webp (269.3 KB)
+    - char-0086.webp (239.6 KB)
+    - char-0087.webp (165.8 KB)
+    - char-0088.webp (90.6 KB)
+    - char-0089.webp (153.9 KB)
+    - char-0090.webp (2.09 MB)
+    - char-0091.webp (142.4 KB)
+    - char-0092.webp (28.3 KB)
+    - char-0093.webp (80.5 KB)
+    - char-0094.webp (42.1 KB)
+    - char-0095.webp (35.0 KB)
+    - char-0096.webp (45.1 KB)
+    - char-0097.webp (13.4 KB)
+    - char-0098.webp (47.1 KB)
+    - char-0099.webp (43.6 KB)
+    - char-0100.webp (53.3 KB)
+    - char-0101.webp (35.6 KB)
+    - char-0102.webp (34.2 KB)
+    - char-0103.webp (86.0 KB)
+    - char-0104.webp (47.4 KB)
+    - char-0105.webp (49.3 KB)
+    - char-0106.webp (17.9 KB)
+    - char-0107.webp (15.5 KB)
+    - char-0108.webp (16.6 KB)
+    - char-0109.webp (30.4 KB)
+    - char-0110.webp (29.0 KB)
+    - char-0111.webp (31.6 KB)
+    - char-0112.webp (91.1 KB)
+    - char-0113.webp (74.9 KB)
+    - char-0114.webp (77.4 KB)
+    - char-0115.webp (30.5 KB)
+    - char-0116.webp (7.9 KB)
+    - char-0117.webp (39.1 KB)
+    - char-0118.webp (9.5 KB)
+    - char-0119.webp (11.6 KB)
+    - char-0120.webp (37.4 KB)
+    - char-0121.webp (107.3 KB)
+    - char-0122.webp (58.1 KB)
+    - char-0123.webp (771.4 KB)
+    - char-0124.webp (29.1 KB)
+    - char-0125.webp (38.6 KB)
+    - char-0126.webp (73.2 KB)
+    - char-0127.webp (41.9 KB)
+    - char-0128.webp (12.7 KB)
+    - char-0129.webp (24.1 KB)
+    - char-0130.webp (67.3 KB)
+    - char-0131.webp (19.7 KB)
+    - char-0132.webp (36.0 KB)
+    - char-0133.webp (64.9 KB)
+    - char-0134.webp (89.1 KB)
+    - char-0135.webp (128.1 KB)
+    - char-0136.webp (102.5 KB)
+    - char-0137.webp (91.4 KB)
+    - char-0138.webp (32.6 KB)
+    - char-0139.webp (13.4 KB)
+    - char-0140.webp (106.7 KB)
+    - char-0141.webp (12.0 KB)
+    - char-0142.webp (34.1 KB)
+    - char-0143.webp (48.4 KB)
+    - char-0144.webp (119.9 KB)
+    - char-0145.webp (8.1 KB)
+    - char-0146.webp (53.4 KB)
+    - char-0147.webp (13.3 KB)
+    - char-0148.webp (113.2 KB)
+    - char-0149.webp (57.8 KB)
+    - char-0150.webp (37.0 KB)
+    - char-0151.webp (7.8 KB)
+    - char-0152.webp (33.9 KB)
+    - char-0153.webp (21.9 KB)
+    - char-0154.webp (18.7 KB)
+    - char-0155.webp (19.4 KB)
+    - char-0156.webp (13.4 KB)
+    - char-0157.webp (9.3 KB)
+    - char-0158.webp (6.1 KB)
+    - char-0159.webp (14.9 KB)
+    - char-0160.webp (23.8 KB)
+    - char-0161.webp (5.3 KB)
+    - char-0162.webp (19.6 KB)
+    - char-0163.webp (18.1 KB)
+    - char-0164.webp (17.2 KB)
+    - char-0165.webp (58.1 KB)
+    - char-0166.webp (4.6 KB)
+    - char-0167.webp (5.3 KB)
+    - char-0168.webp (5.6 KB)
+    - char-0169.webp (8.1 KB)
+    - char-0170.webp (13.1 KB)
+    - char-0171.webp (11.6 KB)
+    - char-0172.webp (20.1 KB)
+    - char-0173.webp (32.5 KB)
+    - char-0174.webp (25.3 KB)
+    - char-0175.webp (29.1 KB)
+    - char-0176.webp (22.4 KB)
+    - char-0177.webp (15.1 KB)
+    - char-0178.webp (23.7 KB)
+    - char-0179.webp (26.3 KB)
+    - char-0180.webp (30.3 KB)
+    - char-0181.webp (23.6 KB)
+    - char-0182.webp (28.7 KB)
+    - char-0183.webp (30.5 KB)
+    - char-0184.webp (52.9 KB)
+    - char-0185.webp (16.5 KB)
+    - char-0186.webp (19.1 KB)
+    - char-0187.webp (24.9 KB)
+    - char-0188.webp (79.6 KB)
+    - char-0189.webp (51.9 KB)
+    - char-0190.webp (22.5 KB)
+    - char-0191.webp (44.9 KB)
+    - char-0192.webp (15.1 KB)
+    - char-0193.webp (8.8 KB)
+    - char-0194.webp (79.0 KB)
+    - char-0195.webp (141.7 KB)
+    - char-0196.webp (71.3 KB)
+    - char-0197.webp (13.4 KB)
+    - char-0198.webp (13.0 KB)
+    - char-0199.webp (94.6 KB)
+    - char-0200.webp (35.7 KB)
+    - char-0201.webp (62.9 KB)
+    - char-0202.webp (76.3 KB)
+    - char-0203.webp (58.6 KB)
+    - char-0204.webp (25.5 KB)
+    - char-0205.webp (17.2 KB)
+    - char-0206.webp (24.3 KB)
+    - char-0207.webp (51.2 KB)
+    - char-0208.webp (36.8 KB)
+    - char-0209.webp (74.9 KB)
+    - char-0210.webp (45.0 KB)
+    - char-0211.webp (102.7 KB)
+    - char-0212.webp (15.0 KB)
+    - char-0213.webp (14.5 KB)
+    - char-0214.webp (29.6 KB)
+    - char-0215.webp (21.4 KB)
+    - char-0216.webp (57.8 KB)
+    - char-0217.webp (42.8 KB)
+    - char-0218.webp (11.4 KB)
+    - char-0219.webp (15.4 KB)
+    - char-0220.webp (100.3 KB)
+    - char-0221.webp (146.8 KB)
+    - char-0222.webp (10.7 KB)
+    - char-0223.webp (17.4 KB)
+    - char-0224.webp (59.6 KB)
+    - char-0225.webp (51.4 KB)
+    - char-0226.webp (39.1 KB)
+    - char-0227.webp (21.4 KB)
+    - char-0228.webp (66.3 KB)
+    - char-0229.webp (11.9 KB)
+    - char-0230.webp (170.8 KB)
+    - char-0231.webp (28.0 KB)
+    - char-0232.webp (150.6 KB)
+    - char-0233.webp (6.1 KB)
+    - char-0234.webp (226.0 KB)
+    - char-0235.webp (89.8 KB)
+    - char-0236.webp (8.8 KB)
+    - char-0237.webp (57.2 KB)
+    - char-0238.webp (18.0 KB)
+    - char-0239.webp (69.2 KB)
+    - char-0240.webp (36.8 KB)
+    - char-0241.webp (184.6 KB)
+    - char-0242.webp (26.7 KB)
+    - char-0243.webp (15.6 KB)
+    - char-0244.webp (161.5 KB)
+    - char-0245.webp (155.5 KB)
+    - char-0246.webp (137.0 KB)
+    - char-0247.webp (213.8 KB)
+    - char-0248.webp (8.6 KB)
+    - char-0249.webp (137.1 KB)
+    - char-0250.webp (18.1 KB)
+    - char-0251.webp (18.4 KB)
+    - char-0252.webp (13.6 KB)
+    - char-0253.webp (21.1 KB)
+    - char-0254.webp (51.7 KB)
+    - char-0255.webp (9.2 KB)
+    - char-0256.webp (14.3 KB)
+    - char-0257.webp (28.5 KB)
+    - char-0258.webp (19.5 KB)
+    - char-0259.webp (20.2 KB)
+    - char-0260.webp (36.0 KB)
+    - char-0261.webp (5.2 KB)
+    - char-0262.webp (50.8 KB)
+    - char-0263.webp (30.9 KB)
+    - char-0264.webp (33.2 KB)
+    - char-0265.webp (87.1 KB)
+    - char-0266.webp (197.3 KB)
+    - char-0267.webp (771.4 KB)
+    - char-0268.webp (138.2 KB)
+    - char-0269.webp (58.1 KB)
+    - char-0270.webp (82.6 KB)
+    - char-0271.webp (68.9 KB)
+    - char-0272.webp (103.3 KB)
+    - char-0273.webp (85.7 KB)
+    - char-0274.webp (88.0 KB)
+    - char-0275.webp (155.7 KB)
+    - char-0276.webp (95.0 KB)
+    - char-0277.webp (33.7 KB)
+    - char-0279.webp (109.7 KB)
+    - char-0280.webp (132.6 KB)
+    - char-0281.webp (113.3 KB)
+    - char-0282.webp (124.1 KB)
+    - char-0283.webp (162.7 KB)
+    - char-0284.webp (62.5 KB)
+    - char-0285.webp (127.3 KB)
+    - char-0286.webp (239.8 KB)
+    - char-0287.webp (175.8 KB)
+    - char-0288.webp (97.0 KB)
+    - char-0289.webp (168.6 KB)
+    - char-0290.webp (119.5 KB)
+    - char-0291.webp (2.22 MB)
+    - char-0292.webp (75.0 KB)
+    - char-0293.webp (115.2 KB)
+    - char-0294.webp (85.7 KB)
+    - char-0295.webp (63.1 KB)
+    - char-0296.webp (30.6 KB)
+    - char-0297.webp (101.6 KB)
+    - char-0298.webp (105.8 KB)
+    - char-278.webp (121.9 KB)
+    - placeholder_ref.webp (652.2 KB)
+    - unknown0001.webp (44.5 KB)
+  - templates/
+    - AudioPlayer/
+      - AudioPlayer.js (2.5 KB)
+    - AudioPlayerButton/
+      - AudioPlayerButton.css (857 B)
+      - AudioPlayerButton.js (2.2 KB)
+    - CampaignPage/
+      - CampaignPage.js (1.5 KB)
+      - CampaignStartup.css (1.1 KB)
+    - CharacterCard/
+      - Achievements/
+        - Achievements.css (240 B)
+        - Achievements.js (418 B)
+      - CharacterCard.css (2.0 KB)
+      - CharacterCard.js (2.8 KB)
+    - CharacterGallery/
+      - CharacterGallery.css (245 B)
+      - CharacterGallery.js (1.3 KB)
+      - CharacterRepository.js (617 B)
+    - Chronicle/
+      - ChronicleRecord/
+        - ChronicleRecord.css (4.6 KB)
+        - ChronicleRecord.js (3.9 KB)
+      - PlayRecordingButton/
+        - PlayRecordingButton.css (590 B)
+        - PlayRecordingButton.js (600 B)
+      - Chronicle.css (238 B)
+      - Chronicle.js (347 B)
+    - HomeButton/
+      - HomeButton.css (600 B)
+      - HomeButton.js (452 B)
+    - Record-Player/
+      - README.md (1.6 KB)
+      - Recorder.html (3.4 KB)
+      - sessiondataentry.json (1.4 KB)
+    - SubpageHero/
+      - SubpageHero.css (1.3 KB)
+      - SubpageHero.js (2.5 KB)
+    - SubpageNavbar/
+      - NavbarButton/
+        - NavbarButton.css (504 B)
+        - NavbarButton.js (672 B)
+      - SubpageNavbar.css (1.1 KB)
+      - SubpageNavbar.js (2.1 KB)
+    - YouTubeInlinePlayer/
+      - YouTubeInlinePlayer.js (4.1 KB)
+    - YouTubePlaylistButton/
+      - YouTubePlaylistButton.css (659 B)
+      - YouTubePlaylistButton.js (514 B)
+  - vendor/
+    - leaflet/
+      - images/
+        - layers-2x.png (1.2 KB)
+        - layers.png (696 B)
+        - marker-icon-2x.png (2.4 KB)
+        - marker-icon.png (1.4 KB)
+        - marker-shadow.png (618 B)
+      - leaflet.css (13.8 KB)
+      - leaflet.js (144.1 KB)
+      - LICENSE (1.3 KB)
+    - d3-delaunay-6.0.4.min.js (18.6 KB)
+    - D3-DELAUNAY-LICENSE.txt (757 B)
+    - load-d3-delaunay.js (705 B)
+- CoupleApp/
+  - supabase/
+    - .temp/
+      - cli-latest (6 B)
+      - linked-project.json (144 B)
+    - functions/
+      - send-web-push/
+        - index.ts (2.8 KB)
+    - migrations/
+      - 0001_initial_schema.sql (7.1 KB)
+      - 0002_unpair.sql (2.1 KB)
+  - app.js (14.7 KB)
+  - config.js (436 B)
+  - icon.svg (314 B)
+  - index.html (7.6 KB)
+  - manifest.webmanifest (714 B)
+  - README.md (3.9 KB)
+  - styles.css (9.9 KB)
+  - sw.js (1.7 KB)
+- curse-of-strahd/
+  - res/
+    - audio/
+      - curse-of-strahd.mp3 (2.22 MB)
+  - app.js (13.4 KB)
+  - chronicle.json (11.3 KB)
+  - content.json (1.4 KB)
+  - index.html (4.1 KB)
+  - manifest.json (380 B)
+  - styles.css (21.9 KB)
+  - theme.json (875 B)
+- curse-of-strahd-muppet-show/
+  - res/
+    - graphics/
+      - portraits/
+        - AbbotTheRabbit-TheAboot.webp (143.5 KB)
+        - AbbyCadabby-MadameEva.webp (178.0 KB)
+        - Beaker-Escher.webp (80.1 KB)
+        - BeanBunny-Doru.webp (105.2 KB)
+        - BigMeanCarl-IzekStrazni.webp (159.4 KB)
+        - BigYellowBird-VargasVallakovich.webp (138.2 KB)
+        - CookieMonster-MordenkainenTheMadMage.webp (111.1 KB)
+        - CountvonCount-RudolphVanRichten.webp (175.1 KB)
+        - DrBunsenHoneydew-ViktorVallakovich.webp (107.8 KB)
+        - Elmo-Blinsky.webp (165.6 KB)
+        - Ernie-FatherLucjanPetrovich.webp (127.2 KB)
+        - Ernie-IsmarkKolyanovich.webp (134.8 KB)
+        - FozzieBear-Rahadin.webp (115.2 KB)
+        - Grundgetta-MadMary.webp (214.8 KB)
+        - Kermit-StrahdVonZarovich.webp (66.5 KB)
+        - Marjory the Trash Heap-Exethanter.webp (205.9 KB)
+        - MissMousey-Arabella.webp (150.5 KB)
+        - MissPiggy-IreenaKolyana.webp (126.6 KB)
+        - PepetheKingPrawn-Arrigal.webp (143.6 KB)
+        - Poogy-Vasilka.webp (171.5 KB)
+        - SherlockHemlock-KasimirVellikov.webp (118.8 KB)
+        - Taminella-LudmillaVillsevic.webp (57.5 KB)
+        - TheSwedishChef-TheAbbot.webp (142.2 KB)
+  - index.html (43.4 KB)
+  - muppet.css (16.1 KB)
+  - muppet.js (1.4 KB)
+  - README.md (377 B)
+- descent-into-avernus/
+  - app.js (21.3 KB)
+  - content.json (7.3 KB)
+  - index.html (2.5 KB)
+  - manifest.json (294 B)
+  - styles.css (24.2 KB)
+  - theme.json (789 B)
+- desktop-tools/
+  - playlist-transcriber-desktop/
+    - desktop.py (11.9 KB)
+    - engine.py (8.6 KB)
+    - install-deps.ps1 (16.2 KB)
+    - installer.iss (1.6 KB)
+    - README-PL.md (2.5 KB)
+    - requirements.txt (43 B)
+- dom-malowanych-luster/
+  - app.js (8.0 KB)
+  - content.json (1.9 KB)
+  - index.html (2.1 KB)
+  - manifest.json (345 B)
+  - styles.css (12.3 KB)
+  - theme.json (867 B)
+- draft-templates/
+  - aurelia-ostatni-seans.html (34.0 KB)
+  - bal-szeptanych-masek.html (32.4 KB)
+  - blood-red-snow-white.html (31.7 KB)
+  - drakkenheim.html (38.1 KB)
+  - dziewiec-ogonow.html (32.1 KB)
+  - horror-w-orient-expresie.html (63.2 KB)
+  - index.html (17.5 KB)
+  - jedwab-glebin.html (38.9 KB)
+  - kampania-heroes-of-baldurs-gate.html (32.4 KB)
+  - kampania-klatwa-strahda-musical.html (47.3 KB)
+  - kampania-lost-mine-of-phandelver.html (36.3 KB)
+  - kampania-menaces-of-gloomforest.html (61.8 KB)
+  - kampania-opera-des-ombres-dementlieu.html (45.0 KB)
+  - kampania-siodmy-wedrowiec.html (54.2 KB)
+  - klatwa-strahda.html (41.2 KB)
+  - ogrod-lutecji.html (36.0 KB)
+  - panteon-zero.html (21.0 KB)
+  - shards-of-the-past.html (39.8 KB)
+  - sons-of-azalin.html (42.0 KB)
+  - syndykat-aurum.html (25.2 KB)
+  - zlota-herezja-bizancjum.html (48.5 KB)
+- dragon-of-dampen-depths/
+  - app.js (19.5 KB)
+  - content.json (3.8 KB)
+  - index.html (5.0 KB)
+  - manifest.json (366 B)
+  - styles.css (25.4 KB)
+  - theme.json (883 B)
+- dragon-of-icespire-peak/
+  - app.js (9.4 KB)
+  - content.json (1.7 KB)
+  - index.html (3.7 KB)
+  - manifest.json (328 B)
+  - styles.css (20.8 KB)
+  - theme.json (883 B)
+- drakkenheim/
+  - Mapa/
+    - config/
+      - editor.json (300 B)
+      - layers.json (369 B)
+      - map.json (611 B)
+    - css/
+      - map.css (45.5 KB)
+    - data/
+      - regions.json (253 B)
+    - js/
+      - app.js (52.4 KB)
+      - config-loader.js (736 B)
+      - data-schema.js (1.4 KB)
+      - storage.js (437 B)
+    - index.html (9.8 KB)
+    - map.png (14.98 MB)
+  - Notatki/
+    - data/
+      - relationships.json (480 B)
+    - res/
+      - background.webp (288.1 KB)
+    - app.js (60.4 KB)
+    - index.html (10.9 KB)
+    - styles.css (24.4 KB)
+  - res/
+    - audio/
+      - Drakkenheim.mp3 (2.14 MB)
+  - app.js (16.2 KB)
+  - chronicle.json (9.3 KB)
+  - content.json (1.6 KB)
+  - index.html (36.8 KB)
+  - manifest.json (406 B)
+  - styles.css (24.4 KB)
+  - theme.json (898 B)
+- dungeons-of-drakkenheim/
+  - Mapa/
+    - config/
+      - editor.json (300 B)
+      - layers.json (369 B)
+      - map.json (674 B)
+    - css/
+      - map.css (28.3 KB)
+    - data/
+      - regions.json (308 B)
+    - js/
+      - app.js (53.1 KB)
+      - config-loader.js (736 B)
+      - data-schema.js (1.4 KB)
+      - storage.js (437 B)
+    - index.html (9.7 KB)
+    - map.png (14.98 MB)
+  - Notatki/
+    - data/
+      - relationships.json (158 B)
+    - app.js (62.5 KB)
+    - index.html (10.9 KB)
+    - styles.css (21.5 KB)
+  - res/
+    - audio/
+      - Drakkenheim.mp3 (2.14 MB)
+    - graphics/
+      - background.webp (16.0 KB)
+      - brylka.webp (60.6 KB)
+      - kronika.webp (139.2 KB)
+      - mapa.webp (149.7 KB)
+      - notatki.webp (135.1 KB)
+      - postaci.webp (172.6 KB)
+      - status.webp (139.1 KB)
+    - Drakkenheim_Display.ttf (85.7 KB)
+  - src/
+    - app.js (3.9 KB)
+    - audio.js (2.0 KB)
+    - character-cards.js (2.3 KB)
+    - chronicle.js (1.4 KB)
+    - crystal-framing.js (7.2 KB)
+    - dom.js (114 B)
+    - embedded-workspaces.js (223 B)
+    - navigation.js (2.1 KB)
+    - overview.js (1.0 KB)
+  - chronicle.json (11.0 KB)
+  - content.json (2.2 KB)
+  - index.html (5.6 KB)
+  - manifest.json (515 B)
+  - styles.css (27.5 KB)
+  - theme.json (910 B)
+- echtra-lore/
+  - articles/
+    - comairle.html (1.4 KB)
+    - cuilfeorna.html (664 B)
+    - index.json (8.8 KB)
+    - irgaela.html (1.1 KB)
+    - kultura-i-tradycje.html (996 B)
+    - ludzie-i-plemiona.html (784 B)
+    - miejsca-i-regiony.html (1.0 KB)
+    - miejsca-mocy-i-swiete-miejsca.html (874 B)
+    - samhain.html (823 B)
+  - index.html (3.0 KB)
+  - lore-wiki.css (10.3 KB)
+  - lore.js (6.0 KB)
+- echtra-midst-the-sidhe/
+  - res/
+    - audio/
+      - Morrigan.mp3 (3.77 MB)
+  - app.js (19.4 KB)
+  - chronicle.json (24.5 KB)
+  - content.json (6.9 KB)
+  - index.html (9.1 KB)
+  - manifest.json (601 B)
+  - styles.css (31.2 KB)
+  - theme.json (995 B)
+- echtra-zima-irgaeli/
+  - res/
+    - audio/
+      - Morrigan.mp3 (3.53 MB)
+    - graphics/
+      - archive-illustration.jpg (640.6 KB)
+  - app.js (18.7 KB)
+  - chronicle.json (4.4 KB)
+  - content.json (2.0 KB)
+  - index.html (4.2 KB)
+  - manifest.json (457 B)
+  - styles.css (30.0 KB)
+  - theme.json (992 B)
+- experiments/
+  - experiment1/
+    - index.html (7.9 KB)
+  - experiment2/
+    - index.html (7.6 KB)
+  - UIUX/
+    - arcane-dark-academia.html (136.3 KB)
+    - bal-szeptanych-masek.html (144.8 KB)
+    - belle-epoque-romana.html (140.6 KB)
+    - blood-red-snow-white.html (163.6 KB)
+    - curse-of-strahd.html (148.7 KB)
+    - cyberpunk-terminal.html (159.0 KB)
+    - dwarven-runes.html (167.2 KB)
+    - flowery-garden.html (138.8 KB)
+    - ghoul-hour.html (726.1 KB)
+    - icespire-peak.html (150.5 KB)
+    - index.html (13.3 KB)
+    - lost-mine-of-phandelver.html (173.9 KB)
+    - masks-of-nyarlathotep.html (147.4 KB)
+    - modular-rack.html (167.2 KB)
+    - odyssey.html (624.5 KB)
+    - opera-des-ombres.html (148.9 KB)
+    - orbital-wall.html (143.6 KB)
+    - orient-express.html (148.0 KB)
+    - README.md (9.0 KB)
+    - rich-art-deco.html (148.9 KB)
+    - rise-of-the-drow.html (169.5 KB)
+    - vengrath-editorial.html (141.3 KB)
+    - vice-city-after-dark.html (142.9 KB)
+    - zlota-herezja.html (156.1 KB)
+- forge-of-fury/
+  - app.js (8.8 KB)
+  - content.json (1.5 KB)
+  - index.html (3.3 KB)
+  - manifest.json (249 B)
+  - styles.css (20.0 KB)
+  - theme.json (873 B)
+- ghoul-hour/
+  - res/
+    - hero.jpg (352.2 KB)
+  - app.js (14.3 KB)
+  - content.json (3.7 KB)
+  - index.html (42.7 KB)
+  - manifest.json (301 B)
+  - styles.css (20.1 KB)
+  - theme.json (544 B)
+- gold-for-fools-and-princes/
+  - res/
+    - graphics/
+      - Gold-for-Fools-and-Princes.jpg (89.2 KB)
+  - app.js (8.9 KB)
+  - content.json (1.7 KB)
+  - index.html (3.7 KB)
+  - manifest.json (301 B)
+  - styles.css (20.5 KB)
+  - theme.json (886 B)
+- hand-of-glory/
+  - res/
+    - hero-image.jpg (22.2 KB)
+  - app.js (17.4 KB)
+  - content.json (3.9 KB)
+  - index.html (2.8 KB)
+  - manifest.json (365 B)
+  - styles.css (24.5 KB)
+  - theme.json (969 B)
+- heartwellwiki/
+  - articles/
+    - apetoria.html (3.7 KB)
+    - apteka.html (15.5 KB)
+    - ashcroftowie.html (4.5 KB)
+    - bestia.html (5.6 KB)
+    - constable.html (2.0 KB)
+    - cyrk-zmyslow.html (4.3 KB)
+    - czerwone-fartuchy.html (4.6 KB)
+    - dom-falcone.html (7.7 KB)
+    - dom-kurogane.html (7.1 KB)
+    - dom-reyes.html (7.4 KB)
+    - dom-snow.html (6.7 KB)
+    - drobne.html (4.9 KB)
+    - drowse.html (2.6 KB)
+    - erozja.html (1.9 KB)
+    - gabinet-ciszy.html (11.8 KB)
+    - helena.html (2.1 KB)
+    - index.json (1.1 KB)
+    - isadora.html (6.4 KB)
+    - javert.html (4.6 KB)
+    - kartel-drowse.html (6.4 KB)
+    - kolekcja.html (8.0 KB)
+    - korona.html (1.9 KB)
+    - kosciol-jasnego.html (4.4 KB)
+    - koszty-zycia.html (19.7 KB)
+    - mapa-heartwell.html (29.0 KB)
+    - marchetti.html (9.3 KB)
+    - marshal.html (1.9 KB)
+    - matthias.html (4.1 KB)
+    - melina.html (7.2 KB)
+    - namiar.html (8.2 KB)
+    - nienazwani.html (4.4 KB)
+    - ocaleni.html (4.5 KB)
+    - okultysta.html (5.4 KB)
+    - opatrunek.html (1.5 KB)
+    - ossuary.html (7.7 KB)
+    - palazzo-marchetti.html (6.6 KB)
+    - paralizator.html (2.0 KB)
+    - pawilon.html (7.7 KB)
+    - percival.html (10.6 KB)
+    - prowadzenie.html (3.2 KB)
+    - religia.html (4.0 KB)
+    - role-frakcji.html (6.4 KB)
+    - sabine.html (2.0 KB)
+    - salon-aurelii.html (11.8 KB)
+    - senatorium.html (5.1 KB)
+    - soulhevn.html (6.1 KB)
+    - street-rat.html (2.4 KB)
+    - struktura.html (4.2 KB)
+    - strzykawka.html (3.0 KB)
+    - suszarnia.html (12.6 KB)
+    - szalony-pacjent.html (5.5 KB)
+    - szpital.html (37.7 KB)
+    - technologia.html (4.8 KB)
+    - vivienne.html (4.8 KB)
+    - w-skrocie.html (6.9 KB)
+    - wisielcze.html (1.6 KB)
+    - zabraniec.html (1.5 KB)
+    - zalazek.html (3.1 KB)
+  - css/
+    - heartwell.css (25.1 KB)
+  - app.js (11.7 KB)
+  - index.html (3.5 KB)
+- heroes-of-baldurs-gate/
+  - app.js (15.2 KB)
+  - content.json (2.3 KB)
+  - index.html (4.4 KB)
+  - manifest.json (366 B)
+  - styles.css (24.0 KB)
+  - theme.json (882 B)
+- heroes-of-drakkenheim/
+  - res/
+    - audio/
+      - Drakkenheim.mp3 (2.14 MB)
+    - graphics/
+      - archive-image.jpg (179.2 KB)
+  - app.js (17.5 KB)
+  - content.json (2.1 KB)
+  - index.html (4.6 KB)
+  - manifest.json (540 B)
+  - styles.css (29.6 KB)
+  - theme.json (908 B)
+- hof/
+  - lab/
+    - voronoi/
+      - app.js (13.6 KB)
+      - index.html (2.2 KB)
+      - styles.css (9.0 KB)
+  - achievements.css (3.0 KB)
+  - achievements.html (2.8 KB)
+  - achievements.js (2.1 KB)
+  - app.js (18.2 KB)
+  - content.json (133 B)
+  - hof.css (37.2 KB)
+  - hof.js (9.2 KB)
+  - index.html (4.3 KB)
+  - manifest.json (103 B)
+  - styles.css (40.3 KB)
+  - theme.json (343 B)
+- home/
+  - catalog.js (5.1 KB)
+  - context-menu.js (4.4 KB)
+  - prefetch.js (5.5 KB)
+  - voronoi.js (6.9 KB)
+- irensberg/
+  - Mapa/
+    - config/
+      - editor.json (300 B)
+      - layers.json (369 B)
+      - map.json (616 B)
+    - css/
+      - map.css (45.4 KB)
+    - data/
+      - regions.json (258 B)
+    - js/
+      - app.js (52.4 KB)
+      - config-loader.js (736 B)
+      - data-schema.js (1.4 KB)
+      - storage.js (437 B)
+    - index.html (9.7 KB)
+    - map.jpg (1.40 MB)
+  - Notatki/
+    - data/
+      - relationships.json (487 B)
+    - res/
+      - background.webp (288.1 KB)
+    - app.js (60.4 KB)
+    - index.html (10.9 KB)
+    - styles.css (24.4 KB)
+  - res/
+    - audio/
+      - menaces-of-irensberg.mp3 (1.22 MB)
+    - images/
+      - paper-background.webp (864 B)
+  - chronicle.json (7.3 KB)
+  - content.json (2.6 KB)
+  - index.html (60.4 KB)
+- ksiazeta-heartwell/
+  - HeartwellMap/
+    - config/
+      - editor.json (300 B)
+      - layers.json (369 B)
+      - map.json (617 B)
+    - css/
+      - map.css (26.4 KB)
+    - data/
+      - regions.json (18.5 KB)
+    - js/
+      - app.js (52.4 KB)
+      - config-loader.js (736 B)
+      - data-schema.js (1.4 KB)
+      - storage.js (437 B)
+    - index.html (9.9 KB)
+    - map.jpg (1.40 MB)
+  - HeartwellRelationshipMap/
+    - data/
+      - relationships.json (24.3 KB)
+    - res/
+      - background.webp (288.1 KB)
+    - app.js (60.4 KB)
+    - index.html (10.8 KB)
+    - README.md (4.5 KB)
+    - styles.css (19.6 KB)
+  - player-characters/
+    - polter-von-geist.html (43.4 KB)
+  - postaci/
+    - alderik-erikson.html (44.5 KB)
+    - delilah-brooke.html (33.2 KB)
+    - james-blackwood.html (34.3 KB)
+    - polter-von-geist.html (38.6 KB)
+  - res/
+    - audio/
+      - heartwell-theme.mp3 (2.22 MB)
+    - graphics/
+      - SessionThumbnail/
+        - HeartwellS001.webp (259.3 KB)
+        - HeartwellS002.webp (175.0 KB)
+      - Character_1.png (1.04 MB)
+      - hero-image.jpg (313.7 KB)
+    - portraits/
+      - Alderik-Erikson.webp (43.6 KB)
+      - Delilah-Brooke.webp (42.9 KB)
+      - James-Blackwood.webp (27.3 KB)
+      - polter-player.jpg (149.6 KB)
+      - Polter-von-Geist.webp (26.1 KB)
+  - heartwell-cursor.css (80 B)
+  - heartwell-session-links.css (1.1 KB)
+  - heartwell.css (84.0 KB)
+  - heartwell.js (6.6 KB)
+  - index.html (41.6 KB)
+- ku-chwale-tyra/
+  - app.js (15.1 KB)
+  - content.json (3.8 KB)
+  - index.html (4.2 KB)
+  - manifest.json (303 B)
+  - styles.css (27.5 KB)
+  - theme.json (872 B)
+- legends-of-barovia/
+  - res/
+    - audio/
+      - into-the-mists.mp3 (2.04 MB)
+    - graphics/
+      - hero-image.jpg (267.5 KB)
+      - legends-of-barovia.jpg (334.3 KB)
+      - Map-Of-Barovia.jpeg (13.26 MB)
+  - Wątki-w-Barovii/
+    - data/
+      - res/
+        - AnastrasyaToken.png (1.48 MB)
+        - Bella_Hag_token.webp (34.0 KB)
+        - Blinsky_token.webp (31.5 KB)
+        - Bray_Martikov_token.webp (31.5 KB)
+        - Brom_Martikov_token.webp (33.5 KB)
+        - Damira.png (198.3 KB)
+        - Danika_Martikov_token.webp (33.3 KB)
+        - Donavich_token.webp (33.9 KB)
+        - Doru_token.webp (29.5 KB)
+        - Ernst_Larnak_token.webp (30.9 KB)
+        - Freedric_von_Zipher_token.webp (36.9 KB)
+        - Gunther_token.webp (34.3 KB)
+        - Haliq_token.webp (33.1 KB)
+        - Henrik_van_der_Voort_token.webp (35.6 KB)
+        - Hildigard_Vollump_token_2.webp (38.8 KB)
+        - Horic_Ginch_token.webp (32.7 KB)
+        - Ireena_token.webp (32.7 KB)
+        - Ismark_token.webp (41.0 KB)
+        - Izek_Strazni_token.webp (31.5 KB)
+        - Karl_Wachter_token.webp (34.5 KB)
+        - Konik_Haflinger_token.webp (35.9 KB)
+        - Lady_Fiona_Wachter_token.webp (31.8 KB)
+        - Lucjan_Petrovich_token.webp (32.0 KB)
+        - Ludmila_Villsevic.png (2.28 MB)
+        - Luekher.png (1.72 MB)
+        - Luvash_token.webp (36.6 KB)
+        - Lydia_Petrovna_token.webp (35.0 KB)
+        - Mad_Mary_token.webp (33.7 KB)
+        - Madam_Eve_token.webp (37.0 KB)
+        - miliwoj_token.webp (31.5 KB)
+        - Morgantha_Hag_2_token.webp (37.1 KB)
+        - Nikolai_Wachter_token.webp (33.9 KB)
+        - Offalia_Hag_token.webp (35.5 KB)
+        - Pchełka.png (69.9 KB)
+        - Pela.png (1.71 MB)
+        - Petra_token.webp (34.6 KB)
+        - Rahadin_token.webp (35.2 KB)
+        - Rictavio_young_disguise_token.webp (33.3 KB)
+        - Sergei_von_Zarovich.webp (34.9 KB)
+        - Skran_Ragnar_token.webp (37.3 KB)
+        - Stella_Wachter_token.webp (38.2 KB)
+        - StrahdToken.png (1.71 MB)
+        - Toad_token.webp (31.5 KB)
+        - Urwin_Martikov_token.webp (35.1 KB)
+        - Vallaki.png (820.7 KB)
+        - Vargas_Vallakovich_token.webp (39.3 KB)
+        - Vasili_von_Holtz_token.webp (29.4 KB)
+        - Victor_Vallakovich_token.webp (32.1 KB)
+        - Wayland_the_Blacksmith_token.webp (38.2 KB)
+        - William Herrington Token.webp (737.9 KB)
+        - wioska_Barovia.png (125.8 KB)
+        - Yeska_token.webp (31.6 KB)
+        - ZamekRavenloft.png (923.1 KB)
+        - Zella_Ragnar_token.webp (30.7 KB)
+      - relationships.json (98.3 KB)
+    - app.js (60.3 KB)
+    - index.html (10.8 KB)
+    - README.md (707 B)
+    - styles.css (22.2 KB)
+  - app.js (20.1 KB)
+  - content.json (12.8 KB)
+  - index.html (42.9 KB)
+  - manifest.json (532 B)
+  - styles.css (26.8 KB)
+  - theme.json (809 B)
+- lost-mine-of-phandelver/
+  - app.js (13.9 KB)
+  - content.json (1.8 KB)
+  - index.html (4.0 KB)
+  - manifest.json (438 B)
+  - styles.css (27.6 KB)
+  - theme.json (883 B)
+- lulupdfprep/
+  - index.html (39.4 KB)
+- mayhem-in-earthspur-mines/
+  - app.js (15.4 KB)
+  - content.json (3.1 KB)
+  - index.html (5.0 KB)
+  - manifest.json (376 B)
+  - styles.css (25.3 KB)
+  - theme.json (885 B)
+- menaces-of-gloomforest/
+  - app.js (11.9 KB)
+  - chronicle.json (4.0 KB)
+  - content.json (1.6 KB)
+  - index.html (2.8 KB)
+  - manifest.json (431 B)
+  - styles.css (24.0 KB)
+  - theme.json (977 B)
+- menaces-of-gloomforest-legacy/
+  - app.js (11.0 KB)
+  - content.json (2.8 KB)
+  - index.html (2.5 KB)
+  - manifest.json (349 B)
+  - styles.css (24.3 KB)
+  - theme.json (984 B)
+- menaces-of-irensberg/
+  - res/
+    - audio/
+      - menaces-of-irensberg.mp3 (1.22 MB)
+  - app.js (19.9 KB)
+  - chronicle.json (7.3 KB)
+  - content.json (2.6 KB)
+  - index.html (435 B)
+  - manifest.json (389 B)
+  - styles.css (18.7 KB)
+  - theme.json (771 B)
+- mythic-odyssey-of-the-dragonlords/
+  - res/
+    - audio/
+      - mythic-odyssey-of-the-dragonlords.mp3 (1.79 MB)
+    - graphics/
+      - sky.jpg (48.7 KB)
+  - app.js (18.5 KB)
+  - chronicle.json (10.0 KB)
+  - content.json (2.0 KB)
+  - index.html (4.1 KB)
+  - manifest.json (656 B)
+  - styles.css (22.7 KB)
+  - theme.json (588 B)
+- neverwinter-intrygi-polnocnego-wybrzeza-mieczy/
+  - app.js (14.4 KB)
+  - content.json (2.2 KB)
+  - index.html (4.3 KB)
+  - manifest.json (581 B)
+  - styles.css (20.0 KB)
+  - theme.json (545 B)
+- odyssey/
+  - Mapa/
+    - config/
+      - editor.json (300 B)
+      - layers.json (369 B)
+      - map.json (653 B)
+    - css/
+      - map.css (28.4 KB)
+    - data/
+      - regions.json (4.8 KB)
+    - js/
+      - app.js (52.9 KB)
+      - config-loader.js (736 B)
+      - data-schema.js (1.4 KB)
+      - storage.js (437 B)
+    - index.html (9.7 KB)
+    - map.webp (697.3 KB)
+    - map2.webp (711.1 KB)
+  - Notatki/
+    - data/
+      - relationships.json (79.8 KB)
+    - res/
+      - background.webp (167.3 KB)
+    - app.js (62.5 KB)
+    - index.html (10.9 KB)
+    - styles.css (21.4 KB)
+  - record-player/
+    - 001-scene-boar.svg (3.5 KB)
+    - 001-scene-offering.svg (2.9 KB)
+    - 001-scene-tavern.svg (3.3 KB)
+    - 001-Wielki-Dzik.json (3.1 KB)
+    - 002-Bohaterowie-Wyroczni.json (3.5 KB)
+    - 003-Pythor-brak-dzwieku.json (3.5 KB)
+    - 004-Anora-i-Skradziony-Rog.json (3.5 KB)
+    - 005-Zamchlona-Swiatynia-i-Przysiega-dla-Demetrii.json (3.5 KB)
+    - 006-Zbyt-Dobra-Aktorka-i-Wkroczenie-na-Telamok.json (3.5 KB)
+    - 007-Grobowiec-Xandera-Huoratha.json (3.4 KB)
+    - 008-Krol-Kruul-i-Gra-w-Zagadki.json (3.5 KB)
+    - 009-Kuroliszki-i-Strazniczka-Kuzni.json (3.5 KB)
+    - 010-Wezwani-Przez-Krola.json (3.6 KB)
+    - 011-Wezwani-Przez-Krolowa.json (3.5 KB)
+    - 012-Mytros-i-Boreas.json (3.5 KB)
+    - 013-Lutherianie.json (3.5 KB)
+    - 014-Z-Pomoca-Anorze.json (3.5 KB)
+    - 015-Po-Ultrosa.json (3.5 KB)
+    - 016-Pani-Kapitan.json (3.5 KB)
+    - 017-Mroczne-Sprawy-Mytros.json (3.6 KB)
+    - 018-W-Pytorze.json (3.4 KB)
+    - 019-Mowcie-Moim-Jezykiem.json (3.5 KB)
+    - 020-Aesopa-Smazone-Oliwki-i-Kurczak.json (3.5 KB)
+    - 021-Bohaterowie-Nuggetsow-na-Olimpiadzie.json (3.5 KB)
+    - 022-Igrzyska-z-Wlosami-na-Klatce.json (3.4 KB)
+    - 023-Rydwany-Kyrry.json (3.4 KB)
+    - 024-Nocne-Niebo-i-Embarkion.json (3.5 KB)
+    - 025-Zlote-Serce-Thylei.json (3.5 KB)
+    - 026-Wyspa-Yonder.json (3.4 KB)
+    - 027-Czesci-Antykihery.json (3.4 KB)
+    - 028-Wyspa-Losow.json (3.4 KB)
+    - 029-Powrot-do-Mytros.json (3.5 KB)
+    - 030-McMytros-brak-dzwieku.json (1.2 KB)
+    - 031-Uwolniony-Estor.json (3.4 KB)
+    - 032-Wiedzma-Lotosu.json (3.5 KB)
+    - 033-Wiezi-i-Opowiesci.json (3.4 KB)
+    - 034-Themis.json (3.4 KB)
+    - 035-Themis.json (3.4 KB)
+    - 036-Wyspa-Ognia.json (3.4 KB)
+    - 037-Hyc-do-Wulkanu.json (3.4 KB)
+    - 038-Zguba-Tytanow.json (3.4 KB)
+    - 039-Gniew-Pana-Sztormow.json (3.5 KB)
+    - 040-Bij-Mnie-Po-Mordzie.json (3.4 KB)
+    - 041-Klify-Indygo.json (3.4 KB)
+    - 042-Ogrod-Heliosa.json (3.4 KB)
+    - 043-Gniazdo-Rocow.json (3.5 KB)
+    - 044-Wyspa-Czasu.json (3.4 KB)
+    - 045-Glod.json (3.4 KB)
+    - 046-Paszcza-Typhona.json (3.4 KB)
+    - 047-Najbardziej-Meskie-Miasto.json (3.4 KB)
+    - 048-Hexia.json (3.4 KB)
+    - 049-Leze-Hexii.json (3.4 KB)
+    - 050-Wyspa-Wygnancow.json (3.4 KB)
+    - 051-Podziemne-Morze.json (3.4 KB)
+    - 052-Szklana-Pulapka.json (3.4 KB)
+    - 053-Hypnos-Tron-Snow.json (3.6 KB)
+    - 054-Lutheria-Pani-Koszmarow.json (4.5 KB)
+    - 055-Madrosc-Sydona.json (3.5 KB)
+    - 056-Koniec-Sydona.json (3.5 KB)
+    - 057-Bitwa-o-Mytros.json (5.7 KB)
+    - record-player.js (7.8 KB)
+  - res/
+    - Autography.otf (54.6 KB)
+    - background.webp (1.79 MB)
+    - gasdrifo.otf (62.8 KB)
+    - Greek-Freak-Polish.ttf (12.5 KB)
+    - kyrah.webp (166.8 KB)
+    - odyssey.mp3 (1.77 MB)
+  - chronicle-records.json (257.7 KB)
+  - chronicle.json (18.4 KB)
+  - content.json (21.4 KB)
+  - index.html (46.5 KB)
+  - manifest.json (484 B)
+  - theme.json (648 B)
+- playlist-transcriber/
+  - windows/
+    - .gitignore (70 B)
+    - engine.py (13.3 KB)
+    - install-deps.ps1 (6.8 KB)
+    - installer.iss (1.5 KB)
+  - index.html (25.6 KB)
+  - README-PL.md (1.6 KB)
+- raiders-of-the-serpent-sea/
+  - index.html (3.8 KB)
+  - raiders.css (16.4 KB)
+  - raiders.js (10.3 KB)
+- red-hand-of-doom/
+  - app.js (9.0 KB)
+  - content.json (3.2 KB)
+  - index.html (5.4 KB)
+  - manifest.json (278 B)
+  - styles.css (16.2 KB)
+  - theme.json (402 B)
+- rime-of-the-frostmaiden/
+  - app.js (15.0 KB)
+  - chronicle.json (3.6 KB)
+  - content.json (1.9 KB)
+  - index.html (4.1 KB)
+  - manifest.json (438 B)
+  - styles.css (20.0 KB)
+  - theme.json (557 B)
+- rise-of-the-drow/
+  - drow.css (11.6 KB)
+  - drow.js (9.8 KB)
+  - index.html (3.8 KB)
+- rise-of-tiamat/
+  - app.js (14.6 KB)
+  - chronicle.json (3.8 KB)
+  - content.json (1.3 KB)
+  - index.html (4.1 KB)
+  - manifest.json (379 B)
+  - styles.css (20.2 KB)
+  - theme.json (778 B)
+- samotnie-przeciw-jednosci/
+  - res/
+    - hero-image.jpg (293.8 KB)
+  - app.js (17.4 KB)
+  - content.json (3.5 KB)
+  - index.html (2.6 KB)
+  - manifest.json (374 B)
+  - styles.css (24.5 KB)
+  - theme.json (981 B)
+- sands-of-doom/
+  - res/
+    - audio/
+      - Sands-Of-Doom.mp3 (2.73 MB)
+  - app.js (21.8 KB)
+  - chronicle.json (3.8 KB)
+  - content.json (2.0 KB)
+  - index.html (34.8 KB)
+  - manifest.json (393 B)
+  - styles.css (26.8 KB)
+  - theme.json (840 B)
+- scripts/
+  - build-pages.mjs (4.2 KB)
+  - check-pages-references.mjs (9.2 KB)
+  - smoke-pages.mjs (4.8 KB)
+  - validate-site-pages.mjs (7.7 KB)
+- shadow-of-the-sword-coast/
+  - app.js (9.9 KB)
+  - content.json (2.2 KB)
+  - index.html (4.0 KB)
+  - manifest.json (440 B)
+  - styles.css (27.8 KB)
+  - theme.json (885 B)
+- shards-of-the-past/
+  - res/
+    - audio/
+      - SotP.mp3 (3.98 MB)
+  - app.js (18.0 KB)
+  - chronicle.json (4.0 KB)
+  - content.json (3.3 KB)
+  - index.html (7.0 KB)
+  - manifest.json (449 B)
+  - styles.css (17.8 KB)
+  - theme.json (881 B)
+- sons-of-azalin/
+  - res/
+    - audio/
+      - Darkon.mp3 (4.75 MB)
+  - app.js (18.6 KB)
+  - chronicle.json (2.6 KB)
+  - content.json (1.5 KB)
+  - index.html (4.2 KB)
+  - manifest.json (416 B)
+  - styles.css (29.5 KB)
+  - theme.json (901 B)
+- supabase/
+  - .temp/
+    - cli-latest (6 B)
+    - gotrue-version (8 B)
+    - linked-project.json (144 B)
+    - pooler-url (92 B)
+    - postgres-version (11 B)
+    - project-ref (20 B)
+    - rest-version (5 B)
+    - storage-migration (32 B)
+    - storage-version (18 B)
+- swiatynia-pierwotnego-zla/
+  - Mapa/
+    - config/
+      - editor.json (300 B)
+      - layers.json (369 B)
+      - map.json (624 B)
+    - css/
+      - map.css (27.7 KB)
+    - data/
+      - regions.json (3.2 KB)
+    - js/
+      - app.js (52.4 KB)
+      - config-loader.js (736 B)
+      - data-schema.js (1.4 KB)
+      - storage.js (437 B)
+    - index.html (9.8 KB)
+    - map.svg (5.5 KB)
+  - Notatki/
+    - data/
+      - relationships.json (12.7 KB)
+    - res/
+      - background.webp (288.1 KB)
+    - app.js (60.5 KB)
+    - index.html (11.0 KB)
+    - styles.css (20.7 KB)
+  - record-player/
+    - 001-Droga-do-Hommlet.json (1.8 KB)
+    - 002-Cien-nad-Moathouse.json (1.8 KB)
+    - 003-Szepty-spod-kurhanu.json (1.8 KB)
+    - record-player.js (7.9 KB)
+  - res/
+    - background.mp4 (5.52 MB)
+    - Moria_DF.TTF (57.2 KB)
+    - Moria_DFold.TTF (56.6 KB)
+  - content.json (2.0 KB)
+  - index.html (35.3 KB)
+  - manifest.json (534 B)
+  - theme.json (610 B)
+- the-dragon-and-the-kraken/
+  - app.js (8.0 KB)
+  - content.json (1.9 KB)
+  - index.html (2.1 KB)
+  - manifest.json (361 B)
+  - styles.css (12.3 KB)
+  - theme.json (867 B)
+- the-dragons-due/
+  - Mapa-Relacji/
+    - data/
+      - res/
+        - Captain Joryn Hael.webp (80.8 KB)
+        - Corwin Harnwick.webp (62.5 KB)
+        - Dorrik Vane.webp (61.6 KB)
+        - Mother Hessa Bram.webp (55.4 KB)
+        - Orlic Dane.webp (67.3 KB)
+        - Orsun Dathe.webp (86.4 KB)
+        - Pell Ostrander.webp (61.1 KB)
+        - Sabra Quill.webp (60.7 KB)
+        - Tavi Greenmantle.webp (68.2 KB)
+        - Tessaly Harnwick.webp (59.7 KB)
+      - relationships.json (21.6 KB)
+    - app.js (60.5 KB)
+    - index.html (11.9 KB)
+    - README.md (1.2 KB)
+    - styles.css (19.6 KB)
+  - res/
+    - audio/
+      - TheDragonsDue.mp3 (2.15 MB)
+    - graphics/
+      - hero-image.webp (84.2 KB)
+  - app.js (13.5 KB)
+  - content.json (6.7 KB)
+  - index.html (38.9 KB)
+  - manifest.json (565 B)
+  - the-dragons-due.css (117.0 KB)
+  - theme.json (619 B)
+- the-sunless-citadel/
+  - app.js (14.4 KB)
+  - content.json (1.7 KB)
+  - index.html (4.1 KB)
+  - manifest.json (346 B)
+  - styles.css (20.0 KB)
+  - theme.json (553 B)
+- tomb-of-annihilation/
+  - res/
+    - audio/
+      - tomb-of-annihilation.mp3 (2.59 MB)
+    - graphics/
+      - hero-image.jpg (107.1 KB)
+      - tomb-of-annihilation-voronoi.webp (1.90 MB)
+  - app.js (14.5 KB)
+  - chronicle.json (11.2 KB)
+  - content.json (2.2 KB)
+  - index.html (8.6 KB)
+  - manifest.json (353 B)
+  - styles.css (14.2 KB)
+  - theme.json (813 B)
+- trouble-below-the-mountains-of-ash/
+  - app.js (7.9 KB)
+  - content.json (1.9 KB)
+  - index.html (2.1 KB)
+  - manifest.json (397 B)
+  - styles.css (12.3 KB)
+  - theme.json (882 B)
+- turn-back-the-endless-night/
+  - app.js (15.7 KB)
+  - content.json (3.5 KB)
+  - index.html (5.0 KB)
+  - manifest.json (386 B)
+  - styles.css (25.4 KB)
+  - theme.json (887 B)
+- turn-of-fortunes-wheel/
+  - res/
+    - audio/
+      - turn-of-the-wheel.mp3 (2.30 MB)
+    - graphics/
+      - ModronMarch.webp (232.3 KB)
+  - app.js (18.1 KB)
+  - chronicle.json (4.0 KB)
+  - content.json (1.9 KB)
+  - index.html (37.6 KB)
+  - manifest.json (396 B)
+  - styles.css (33.2 KB)
+  - theme.json (774 B)
+- ui-patterns/
+  - css/
+    - themes/
+      - _template.css (683 B)
+    - gallery.css (1.3 KB)
+  - js/
+    - engines/
+      - base.js (75.4 KB)
+      - cursed.js (75.4 KB)
+      - cyberpunk.js (76.4 KB)
+      - dwarven.js (75.4 KB)
+      - zlota.js (75.4 KB)
+    - specimens/
+      - hold-to-confirm/
+        - base.js (816 B)
+        - cyberpunk.js (1.5 KB)
+        - dwarven.js (821 B)
+        - zlota.js (1.7 KB)
+      - audio-control.js (3.1 KB)
+      - button.js (792 B)
+      - gooey-tabs-cyberpunk.js (2.4 KB)
+      - gooey-tabs.js (2.0 KB)
+    - theme-enhancements/
+      - belle-epoque-romana.js (1.7 KB)
+      - blood-red-snow-white.js (4.6 KB)
+      - dwarven-runes.js (1.5 KB)
+      - flowery-garden.js (3.9 KB)
+      - lost-mine-of-phandelver.js (1.5 KB)
+      - modular-rack.js (1.5 KB)
+      - orbital-wall.js (774 B)
+      - rich-art-deco.js (5.1 KB)
+      - rise-of-the-drow.js (1.5 KB)
+      - vice-city-after-dark.js (1.2 KB)
+    - gallery.js (2.6 KB)
+    - specimen-bridge.js (1.5 KB)
+    - specimen-engine.js (582 B)
+    - theme-loader.js (6.4 KB)
+    - theme-page.js (1.3 KB)
+    - theme-registry.js (3.7 KB)
+  - scripts/
+    - validate-gallery.mjs (1.3 KB)
+  - themes/
+    - arcane-dark-academia.html (53.9 KB)
+    - bal-szeptanych-masek.html (62.3 KB)
+    - belle-epoque-romana.html (56.6 KB)
+    - blood-red-snow-white.html (76.7 KB)
+    - curse-of-strahd.html (66.2 KB)
+    - cyberpunk-terminal.html (74.5 KB)
+    - dwarven-runes.html (84.0 KB)
+    - flowery-garden.html (52.6 KB)
+    - ghoul-hour.html (643.6 KB)
+    - icespire-peak.html (68.0 KB)
+    - lost-mine-of-phandelver.html (90.9 KB)
+    - masks-of-nyarlathotep.html (65.0 KB)
+    - modular-rack.html (83.6 KB)
+    - odyssey.html (542.0 KB)
+    - opera-des-ombres.html (66.4 KB)
+    - orbital-wall.html (60.5 KB)
+    - orient-express.html (65.5 KB)
+    - rich-art-deco.html (61.4 KB)
+    - rise-of-the-drow.html (86.6 KB)
+    - vengrath-editorial.html (58.8 KB)
+    - vice-city-after-dark.html (59.4 KB)
+    - zlota-herezja.html (72.7 KB)
+  - index.html (460 B)
+  - README.md (750 B)
+  - THEME-MIGRATION.md (9.0 KB)
+- vengrath-ui/
+  - build/
+    - build.mjs (8.5 KB)
+    - css.mjs (1.9 KB)
+    - cssscan.mjs (1.3 KB)
+    - extract.mjs (2.6 KB)
+    - patches.mjs (1.1 KB)
+    - peek.mjs (518 B)
+    - probe.mjs (524 B)
+    - probe2.mjs (1.1 KB)
+    - probe3.mjs (1.3 KB)
+    - probe4.mjs (492 B)
+  - demo/
+    - components.html (902 B)
+    - embed.html (1.2 KB)
+    - index.html (434 B)
+  - src/
+    - vengrathUI.src.js (36.4 KB)
+  - test/
+    - api.py (2.4 KB)
+    - blank.html (187 B)
+    - dbg.py (1.7 KB)
+    - demos.py (1.2 KB)
+    - embed.py (1.1 KB)
+    - m.py (1.3 KB)
+    - m2.py (1.3 KB)
+    - one.py (1.5 KB)
+    - orig_check.py (787 B)
+    - parity.py (3.5 KB)
+    - smoke.py (2.0 KB)
+  - bare-library.html (4.3 KB)
+  - package-lock.json (7.3 KB)
+  - package.json (1020 B)
+  - README.md (5.3 KB)
+- VVNovelMaker/
+  - electron/
+    - main.ts (2.3 KB)
+    - preload.ts (355 B)
+    - tsconfig.json (304 B)
+  - public/
+    - icon.svg (254 B)
+    - manifest.webmanifest (358 B)
+    - sw.js (1.2 KB)
+  - src/
+    - App.tsx (97.8 KB)
+    - browser-storage.ts (14.7 KB)
+    - condition-engine.ts (10.3 KB)
+    - main.tsx (790 B)
+    - playable-bundle.ts (3.9 KB)
+    - project.ts (12.8 KB)
+    - runtime-engine.ts (6.4 KB)
+    - runtime-snapshot.ts (5.7 KB)
+    - StandalonePlayer.tsx (25.6 KB)
+    - state-engine.ts (3.2 KB)
+    - styles.css (52.6 KB)
+    - types.ts (3.5 KB)
+    - vite-env.d.ts (38 B)
+    - zip-bundle.ts (8.7 KB)
+  - tests/
+    - browser-acceptance.mjs (33.5 KB)
+    - condition-engine.test.mjs (5.0 KB)
+    - playable-bundle.test.mjs (4.7 KB)
+    - project-validation.test.mjs (6.0 KB)
+    - runtime-engine.test.mjs (10.2 KB)
+    - runtime-snapshot.test.mjs (4.4 KB)
+    - state-engine.test.mjs (3.3 KB)
+    - zip-bundle.test.mjs (4.3 KB)
+  - .gitignore (60 B)
+  - IMPLEMENTATION_STATUS.md (52.9 KB)
+  - index.html (846 B)
+  - package-lock.json (272.3 KB)
+  - package.json (1.3 KB)
+  - README.md (4.7 KB)
+  - tsconfig.json (539 B)
+  - tsconfig.node.json (223 B)
+  - vite.config.ts (241 B)
+  - VNOVEL_MAKER_PROGRESS_MAP_AND_AGENT_REPORT.md (106.0 KB)
+- .editorconfig (274 B)
+- .gitignore (227 B)
+- .nojekyll (0 B)
+- favicon.ico (63.8 KB)
+- home.css (15.8 KB)
+- home.js (9.1 KB)
+- index.html (4.1 KB)
+- README.md (4.2 KB)
+```
+
+## AI and crawler guidance
+
+1. Read this file first for repository navigation, then read the root README and the local README before making assumptions about a subproject.
+2. Prefer canonical data files over duplicated labels or generated presentation markup.
+3. Treat each top-level campaign/tool directory as its own bounded project unless its code explicitly imports shared `core/` resources.
+4. Do not infer that every repository file is publicly deployed. The Pages build script determines what enters the published artifact.
+5. Check the current `main` tree before relying on this snapshot; update this file whenever significant paths are added, removed or reorganized.
+6. Respect licenses and attribution notices found in individual directories and assets.
+
+## Related discovery files
+
+- [Root README](./README.md) — project overview, architecture conventions and deployment instructions.
+- [GitHub Pages workflow](./.github/workflows/pages.yml) — publishing pipeline.
+- [Home page registry](./core/data/site-pages.json) — registered home page entries.
