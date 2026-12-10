@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vengrath UI — every component, any theme</title>
+<style>
+  body{margin:0;padding:24px;font:15px/1.4 system-ui,sans-serif;background:#1b1d24;color:#e8eaf0}
+  select{font:inherit;padding:6px 10px;margin-bottom:20px}
+  #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px;align-items:start}
+</style></head><body>
+<label>Theme <select id="t"></select></label>
+<div id="grid"></div>
+<script src="../dist/vengrathUI.js"></script>
+<script>
+  const sel = document.getElementById('t');
+  VengrathUI.themes.forEach(t => sel.add(new Option(t.name, t.id)));
+  VengrathUI.mountAll('#grid');               // follows the global default theme
+  sel.onchange = () => VengrathUI.setTheme(sel.value); // re-themes all 63 live
+</script></body></html>

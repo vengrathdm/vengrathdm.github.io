@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vengrath UI — Bare component library</title>
+<style>
+:root{color-scheme:dark;--bg:#141512;--fg:#eeeee4;--muted:#a5a696;--line:#393b30;--accent:#d9f58a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:26px clamp(18px,4vw,54px) 20px;border-bottom:1px solid var(--line);display:flex;align-items:end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+h1{font-size:clamp(24px,3vw,36px);line-height:1.1;margin:0 0 7px;font-weight:600;letter-spacing:-.04em}
+header p{margin:0;color:var(--muted);font-size:13px}
+.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+input,select{background:#20221c;color:var(--fg);border:1px solid #4b4d40;border-radius:4px;padding:10px 12px;font:inherit;min-width:170px}
+main{padding:24px clamp(18px,4vw,54px) 70px}
+.meta{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:24px}
+#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));column-gap:34px;row-gap:42px;align-items:start}
+.item{min-width:0;display:flex;flex-direction:column;align-items:stretch}
+.item[hidden]{display:none}
+.item h2{font-size:12px;line-height:1.4;font-weight:600;color:#c9cbb9;letter-spacing:.08em;text-transform:uppercase;margin:0 0 15px;padding-bottom:8px;border-bottom:1px solid #303228}
+.item vengrath-ui{display:block;width:100%;max-width:100%;--vui-max-width:100%}
+.empty{color:var(--muted);padding:30px 0}
+@media(max-width:600px){header{align-items:stretch}.controls{width:100%}.controls>*{flex:1;min-width:0}#grid{grid-template-columns:minmax(0,1fr);row-gap:34px}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Vengrath UI / Bare library</h1><p>Original interactive elements, without their gallery case chrome.</p></div>
+  <div class="controls">
+    <input id="search" type="search" placeholder="Find an element…" aria-label="Find an element">
+    <select id="group" aria-label="Filter by category"><option value="">All categories</option></select>
+    <select id="theme" aria-label="Choose theme"></select>
+  </div>
+</header>
+<main>
+  <div class="meta"><span id="count">Loading components…</span><span>19 available themes · 63 components</span></div>
+  <div id="grid"></div>
+  <p id="empty" class="empty" hidden>No components match this filter.</p>
+</main>
+<script src="dist/vengrathUI.js"></script>
+<script>
+(() => {
+  const grid = document.getElementById('grid');
+  const search = document.getElementById('search');
+  const group = document.getElementById('group');
+  const theme = document.getElementById('theme');
+  const count = document.getElementById('count');
+  const empty = document.getElementById('empty');
+
+  // Bare is the library's own chrome-free mounting mode; no component internals are rewritten.
+  VengrathUI.config({ defaultTheme: 'flowery-garden', defaultMode: 'bare' });
+
+  const groups = VengrathUI.groups;
+  groups.forEach(g => group.add(new Option(g.label, g.id)));
+  VengrathUI.themes.forEach(t => theme.add(new Option(t.name, t.id)));
+  theme.value = 'flowery-garden';
+
+  const entries = VengrathUI.components.map(c => {
+    const item = document.createElement('section');
+    item.className = 'item';
+    item.dataset.name = (c.name + ' ' + c.id).toLowerCase();
+    item.dataset.group = c.group;
+    const label = document.createElement('h2');
+    label.textContent = c.name;
+    item.append(label);
+    VengrathUI.mount(item, c.id, { mode: 'bare' });
+    grid.append(item);
+    return item;
+  });
+
+  function filter() {
+    const q = search.value.trim().toLowerCase();
+    const g = group.value;
+    let visible = 0;
+    entries.forEach(item => {
+      const show = (!q || item.dataset.name.includes(q)) && (!g || item.dataset.group === g);
+      item.hidden = !show;
+      if (show) visible++;
+    });
+    count.textContent = visible + ' / ' + entries.length + ' elements shown';
+    empty.hidden = visible !== 0;
+  }
+  search.addEventListener('input', filter);
+  group.addEventListener('change', filter);
+  theme.addEventListener('change', () => VengrathUI.setTheme(theme.value));
+  filter();
+})();
+</script>
+</body>
+</html>
