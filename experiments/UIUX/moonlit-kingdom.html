@@ -998,3 +998,95 @@ const syncArchivePanels=()=>{
     const selected=!!input&&input.checked;
     panel.hidden=!selected;
     if(input){
+      input.setAttribute('aria-controls',panel.id);
+      input.setAttribute('aria-checked',String(selected));
+    }
+    panel.setAttribute('aria-hidden',String(!selected));
+    const actual=panel.querySelectorAll(':scope > article').length;
+    const tabLabel=tabList.querySelector('label[for="tab-'+id+'"]');
+    const count=tabLabel&&tabLabel.querySelector('.tab-count');
+    if(count)count.textContent=String(actual);
+    const intro=panel.querySelector('.tab-intro span');
+    if(intro)intro.textContent='('+actual+' specimens)';
+    if(actual!==specimenGroups[id].length){
+      console.error('Archive count mismatch:',label,'expected',specimenGroups[id].length,'rendered',actual);
+    }
+  });
+};
+tabInputs.forEach(input=>input.addEventListener('change',syncArchivePanels));
+syncArchivePanels();
+
+</script>
+<script>
+/* Decorative layer for Hallownest & Pharloom: drifting soul motes + a void iris between categories. Specimen code is untouched. */
+(() => {
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const cv = document.getElementById("motes"), cx = cv.getContext("2d");
+  let W = 0, H = 0, run = false, vis = true;
+  const fit = () => { const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); cv.width = r.width * d; cv.height = r.height * d; cx.setTransform(d, 0, 0, d, 0, 0); W = r.width; H = r.height; };
+  const spawn = y => ({ x: Math.random() * W, y: y == null ? H + 10 : y, r: Math.random() * 1.8 + .5, v: Math.random() * .35 + .08, s: Math.random() * 6.28, w: Math.random() * .014 + .004, a: Math.random() * .5 + .15, ash: Math.random() < .25 });
+  fit(); addEventListener("resize", fit);
+  const P = Array.from({ length: 80 }, () => spawn(Math.random() * H));
+  const draw = () => {
+    cx.clearRect(0, 0, W, H);
+    for (const p of P) { cx.shadowColor = p.ash ? "#e7e4d8" : "#8fe3ff"; cx.shadowBlur = p.ash ? 3 : 10; cx.fillStyle = p.ash ? "rgba(231,228,216," + p.a * .7 + ")" : "rgba(143,227,255," + p.a + ")"; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 7); cx.fill(); }
+  };
+  const step = () => { for (const p of P) { p.y += p.ash ? p.v * .6 : -p.v; p.s += p.w; p.x += Math.sin(p.s) * .4; p.a -= .0005; if (p.y < -10 || p.y > H + 14 || p.a <= 0) { Object.assign(p, spawn()); if (p.ash) p.y = -10; } } };
+  const loop = () => { if (run) return; run = true; const f = () => { if (!vis) { run = false; return; } step(); draw(); requestAnimationFrame(f); }; f(); };
+  draw();
+  if (!still) { new IntersectionObserver(e => { vis = e[0].isIntersecting; if (vis) loop(); }).observe(cv); loop(); }
+
+  /* Void iris: darkness opens from the clicked tab, the category swaps while it is covered, then it fades. */
+  const nav = document.getElementById("lab-tabs"), vd = document.createElement("div");
+  vd.className = "void"; vd.setAttribute("aria-hidden", "true"); document.body.append(vd);
+  const radios = [...nav.querySelectorAll(".archive-tab-radio")]; let busy = false;
+  const toTop = () => { const m = document.getElementById("lab-panels"); if (m.getBoundingClientRect().top < 64) m.scrollIntoView({ behavior: "instant", block: "start" }); };
+  radios.forEach(r => {
+    const lab = r.nextElementSibling;
+    r.addEventListener("change", toTop);
+    lab.addEventListener("click", e => {
+      if (still || r.checked) return;
+      e.preventDefault(); if (busy) return;
+      busy = true;
+      vd.style.setProperty("--x", e.clientX + "px"); vd.style.setProperty("--y", e.clientY + "px");
+      vd.className = "void go";
+      setTimeout(() => { r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); }, 420);
+      setTimeout(() => { vd.className = "void"; busy = false; }, 1000);
+    });
+  });
+})();
+
+</script>
+<script>
+
+/* Theme-switcher bridge: shares the open category and search with the parent index.html. Inert when opened on its own. */
+(() => {
+  if (window.parent === window) return;
+  const radios = () => [...document.querySelectorAll('.archive-tab-radio')];
+  const box = document.querySelector('.archive-global-search .morph-search');
+  const input = box.querySelector('input');
+  const send = type => parent.postMessage({ type, tab: radios().find(r => r.checked)?.value, query: input.value }, '*');
+  let applying = false;
+  addEventListener('message', e => {
+    if (e.source !== parent || e.data?.type !== 'archive:set') return;
+    applying = true;
+    const radio = radios().find(r => r.value === e.data.tab);
+    if (radio && !radio.checked) { radio.checked = true; radio.dispatchEvent(new Event('change', { bubbles: true })); }
+    const query = e.data.query || '';
+    if (input.value !== query) {
+      input.value = query;
+      box.dataset.open = String(!!query);
+      box.querySelector('.close').style.display = query ? 'block' : 'none';
+      input.dispatchEvent(new Event('input'));
+    }
+    applying = false;
+  });
+  const report = () => { if (!applying) send('archive:state'); };
+  document.addEventListener('change', e => { if (e.target.matches('.archive-tab-radio')) report(); });
+  input.addEventListener('input', report);
+  box.querySelector('.close').addEventListener('click', () => setTimeout(report));
+  send('archive:ready');
+})();
+
+</script>
+</body></html>
