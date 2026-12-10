@@ -136,6 +136,22 @@ footer{position:relative;z-index:5;text-align:center;padding:10px 0 30px}footer 
 .thread-foot{text-align:right;margin:14px 0 0}
 @media(max-width:900px){.headlinks{justify-content:flex-end}.headlinks a{font-size:10px;padding:6px 8px}}
 @media(max-width:560px){header .row{align-items:flex-start;gap:8px;flex-direction:column}.headlinks{justify-content:flex-start}.thread-frame{height:78vh;min-height:600px}}
+
+/* Hero before/after comparison slider */
+.hero .art{--compare:50%;isolation:isolate}
+.hero .art #heroimg{z-index:0}
+.hero-compare{position:absolute;inset:0;z-index:1;overflow:hidden;clip-path:inset(0 calc(100% - var(--compare)) 0 0);pointer-events:none}
+.hero .art .hero-compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;transform:none;filter:saturate(1.08) contrast(1.05)}
+.compare-divider{position:absolute;z-index:3;top:0;bottom:0;left:var(--compare);width:2px;transform:translateX(-1px);background:var(--gold2);box-shadow:0 0 12px rgba(0,0,0,.9);pointer-events:none}
+.compare-divider span{position:absolute;left:50%;top:50%;width:42px;height:42px;transform:translate(-50%,-50%);border:2px solid var(--gold2);border-radius:50%;background:rgba(10,14,32,.88);box-shadow:0 2px 12px #000}
+.compare-divider span::before,.compare-divider span::after{content:"";position:absolute;top:50%;width:8px;height:8px;border-top:2px solid var(--cream);border-right:2px solid var(--cream)}
+.compare-divider span::before{left:9px;transform:translateY(-50%) rotate(-135deg)}
+.compare-divider span::after{right:9px;transform:translateY(-50%) rotate(45deg)}
+.compare-range{position:absolute;inset:0;z-index:4;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.compare-range:focus-visible{opacity:.01;outline:3px solid var(--gold2);outline-offset:-6px}
+@media(max-width:900px){.hero .art{min-height:100svh}}
+@media(prefers-reduced-motion:reduce){.compare-divider,.hero-compare{transition:none}}
+
 /* Cursor styles are centralized in /core/cursor/cursor.css. */
 
 /* ===== aktualizacja oprawy: pełnoekranowy hero i ilustracje ===== */
@@ -166,7 +182,7 @@ footer{position:relative;z-index:5;text-align:center;padding:10px 0 30px}footer 
       <h1><small>Curse of Strahd —</small>Legends<br>of <b>Barovia</b></h1>
       <p class="lead">Kraina, która nie chce wypuścić swoich gości. Stara klątwa, nowe legendy, dawne miejsca i historia, która pod powierzchnią gotyckiej grozy okazuje się znacznie większa niż sam zamek.</p>
       <button class="btn" data-go="postaci">Poznaj drużynę</button><button class="btn g" data-go="kronika">Czytaj kronikę</button></div>
-    <div class="art" id="art"><div class="halo"></div><img id="heroimg" alt="Czworo bohaterów kampanii: mężczyzna z przepaską na oku, kobieta z rudymi włosami, blondynka i młody człowiek w kamizelce"></div></div>
+    <div class="art" id="art"><div class="halo"></div><img id="heroimg" alt="Widok przed zmianą"><div class="hero-compare" id="heroCompare"><img id="heroimg2" src="/legends-of-barovia/res/graphics/hero-image2.jpg" alt="Widok po zmianie"></div><div class="compare-divider" id="compareDivider" aria-hidden="true"><span></span></div><input class="compare-range" id="compareRange" type="range" min="0" max="100" value="50" aria-label="Przesuń suwak, aby porównać ilustracje przed i po"></div></div>
   <div class="emb"></div>
   <div class="wrap">
     <div class="two">
@@ -229,6 +245,9 @@ const HERO="/legends-of-barovia/res/graphics/hero-image.jpg";
 const HERO_URL="/legends-of-barovia/res/graphics/hero-image.jpg";
 const PORT=n=>`/core/portraits/char-000${n}.webp`;
 const hi=$('#heroimg');hi.src=HERO;hi.onerror=()=>{hi.onerror=null;hi.src=HERO_URL};
+const compareRange=$('#compareRange'),compareArt=$('#art');
+function setCompare(value){const v=Math.max(0,Math.min(100,Number(value)));compareArt.style.setProperty('--compare',v+'%');compareRange.value=v}
+compareRange.addEventListener('input',e=>setCompare(e.target.value));setCompare(50);
 
 /* ===== haft ludowy ===== */
 function embURI(a='#765b55',b='#9a897d'){const s=`<svg xmlns="http://www.w3.org/2000/svg" width="32" height="20" viewBox="0 0 32 20"><path d="M0 10h32" stroke="${b}" stroke-opacity=".65" stroke-width=".8"/><path d="M16 4l5 6-5 6-5-6z" fill="none" stroke="${a}" stroke-width=".9"/><path d="M16 7l2.5 3-2.5 3-2.5-3z" fill="${b}" fill-opacity=".7"/><path d="M0 5h5M27 5h5M0 15h5M27 15h5" stroke="${b}" stroke-opacity=".45" stroke-width=".7"/></svg>`;return `url("data:image/svg+xml,${encodeURIComponent(s)}")`}
