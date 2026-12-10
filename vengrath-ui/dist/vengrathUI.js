@@ -538,6 +538,13 @@ const FIX_CSS = [
   'body.vui-bare .spec-name,body.vui-bare .spec-try,body.vui-bare .spec-use{display:none!important}',
   'body.vui-bare article{background:none!important;border:0!important;padding:0!important;box-shadow:none!important;outline:0!important;clip-path:none!important;filter:none!important;min-height:0!important}',
   'body.vui-bare article::before,body.vui-bare article::after{display:none!important}',
+  /* High-specificity theme selectors can otherwise reintroduce page chrome on the bare specimen surface. */
+  ':host body.vui-bare:not(.vui-page){background:transparent!important;background-image:none!important}',
+  ':host body.vui-bare:not(.vui-page)::before,:host body.vui-bare:not(.vui-page)::after{content:none!important;display:none!important}',
+  ':host body.vui-bare main{background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important}',
+  ':host body.vui-bare main article{background:transparent!important;background-image:none!important;border:0!important;padding:0!important;box-shadow:none!important;outline:0!important;clip-path:none!important;filter:none!important;min-height:0!important}',
+  ':host body.vui-bare main article::before,:host body.vui-bare main article::after{content:none!important;display:none!important}',
+  ':host body.vui-bare main .s{background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;outline:0!important;border-radius:0!important;padding:0!important;margin:0!important}',
   'body.vui-bare article{display:block!important;grid-template-rows:none!important;grid-template-areas:none!important}',
   'body.vui-bare .spec-display{grid-area:auto!important;grid-row:auto!important;grid-column:auto!important}',
   'body.vui-bare .spec-display{padding:0!important;margin:0!important}',
