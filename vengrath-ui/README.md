@@ -9,7 +9,7 @@
 | Custom element | `<vengrath-ui>` |
 | Gallery element | `<vengrath-gallery>` |
 
-Vengrath UI contains **63 interactive component specimens and 19 visual themes**. Each specimen is packaged as a Shadow-DOM web component. Themes share the same component catalogue and change the visual language, not the available component set.
+Vengrath UI contains **63 interactive component specimens and 22 visual themes**. Each specimen is packaged as a Shadow-DOM web component. Themes share the same component catalogue and change the visual language, not the available component set.
 
 ## Quick start
 
@@ -59,7 +59,7 @@ Components can be addressed by display name, slug, or id. The catalogues are exp
 | `demo/index.html`, `demo/embed.html`, `bare-library.html` | Archive, embed, and bare-library demonstrations. |
 | `test/parity.py` | Screenshot comparison of original theme pages against the generated gallery. |
 
-The original theme HTML inputs are build inputs, not the generated CSS in `dist/`. The generator reads them from `VUI_SRC`, which defaults to `/mnt/user-data/uploads/`. That directory must contain `index.html` and the original theme HTML files when building. The repository's `dist/` is the published output; do not treat an edited generated CSS file as the source of truth.
+The original theme HTML inputs are build inputs, not the generated CSS in `dist/`. The generator reads them from `VUI_SRC`, which defaults to `../experiments/UIUX/` relative to this package. That directory contains `index.html` and the original theme HTML files, including Orient Express. Override `VUI_SRC` only when intentionally building from a different complete source collection. The repository's `dist/` is generated output; do not treat an edited generated CSS file as the source of truth.
 
 ## Elements and API
 
@@ -76,12 +76,12 @@ The original theme HTML inputs are build inputs, not the generated CSS in `dist/
 
 ### 1. Locate the authoritative inputs
 
-The build reads the original theme source directory specified by `VUI_SRC` (default: `/mnt/user-data/uploads/`). It expects:
+The build reads the original theme source directory specified by `VUI_SRC` (default: `../experiments/UIUX/`, relative to this package). It expects:
 
 - `index.html`: the source theme catalogue. Its `const THEMES = [...]` array defines theme ids, display names, and palette metadata.
 - One standalone HTML file per theme, named to match the catalogue entry's `file` field (normally `<theme-id>.html`).
 
-The original HTML inputs are not currently represented as a complete editable source collection inside this package. Before implementing a theme, locate the actual `VUI_SRC` directory and inspect its `index.html` and representative source pages. Do not invent a replacement catalogue or assume a generated file in `dist/` is the original source.
+The complete original HTML source collection is maintained in `experiments/UIUX/` at the repository root. Its `index.html` is the authoritative catalogue, and each theme page is a standalone source input. Before implementing a theme, inspect that catalogue and a representative source page. Do not invent a replacement catalogue or treat generated files in `dist/` as source.
 
 ### 2. Add the theme source page and catalogue entry
 
@@ -186,7 +186,7 @@ From the package directory, install the build dependencies and run the generator
 
 ```bash
 npm install
-VUI_SRC=/path/to/original-theme-sources node build/build.mjs
+VUI_SRC=/path/to/original-theme-sources node build/build.mjs  # optional; defaults to ../experiments/UIUX/
 ```
 
 The build should emit the new theme in `dist/manifest.json`, a CSS file at `dist/themes/my-new-theme.css`, and updated runtime variants. The standard runtime loads the separate CSS file; the bundle variants inline all theme CSS. Publish the updated runtime **and** the complete `dist/themes/` directory together. Publishing only the JavaScript or only the new CSS is insufficient.
@@ -222,7 +222,7 @@ The specimen markup and initialisers are captured from the original theme engine
 
 ## Themes currently included
 
-The generated manifest currently contains these 19 themes:
+The generated manifest contains these 22 themes:
 
 - Arcane Dark Academia (`arcane-dark-academia`)
 - Flowery Garden (`flowery-garden`)
@@ -243,8 +243,11 @@ The generated manifest currently contains these 19 themes:
 - Orbital Wall (`orbital-wall`)
 - Modular Rack (`modular-rack`)
 - Rise of the Drow (`rise-of-the-drow`)
+- Orient Express (`orient-express`)
+- Curse of Strahd (`curse-of-strahd`)
+- Złota Herezja (`zlota-herezja`)
 
-The source catalogue also references `orient-express`, `curse-of-strahd`, and `zlota-herezja`, but their original HTML inputs were not present when the current manifest was generated. They are not included in the 19 built themes.
+The source catalogue and original HTML inputs are maintained together in `experiments/UIUX/`; all 22 catalogue entries are available to the build.
 
 ## Demos
 

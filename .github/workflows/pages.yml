@@ -28,6 +28,14 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
+      - name: Install Vengrath UI dependencies
+        working-directory: vengrath-ui
+        run: npm ci
+
+      - name: Build Vengrath UI from the repository theme sources
+        working-directory: vengrath-ui
+        run: npm run build
+
       - name: Install VNovel Maker dependencies
         working-directory: VVNovelMaker
         run: npm ci

@@ -1,5 +1,5 @@
 // Builds dist/ from the original theme HTML files.
-//   node build/build.mjs            (reads themes from $VUI_SRC, default /mnt/user-data/uploads/)
+//   node build/build.mjs            (reads themes from $VUI_SRC, default ../experiments/UIUX/)
 import fs from 'fs';
 import path from 'path';
 import vm from 'vm';
@@ -13,8 +13,12 @@ const patchLog = [];
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
 const DIST = path.join(ROOT, 'dist');
+// Keep the checked-in public TypeScript declarations; this generator owns runtime assets, not the API typings.
+const declarationPath = path.join(DIST, 'vengrathUI.d.ts');
+const declarations = fs.existsSync(declarationPath) ? fs.readFileSync(declarationPath, 'utf8') : null;
 fs.rmSync(DIST, { recursive: true, force: true });
 fs.mkdirSync(path.join(DIST, 'themes'), { recursive: true });
+if (declarations !== null) fs.writeFileSync(declarationPath, declarations);
 
 /* 1. theme list + metadata come from the original index.html (single source of truth) */
 const indexHtml = fs.readFileSync(SRC + 'index.html', 'utf8');

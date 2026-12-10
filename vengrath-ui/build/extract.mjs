@@ -1,7 +1,9 @@
 // Extracts specimen definitions, theme CSS, chrome and metadata from the original HTML themes.
 import fs from 'fs';
 import vm from 'vm';
-export const SRC = process.env.VUI_SRC || '/mnt/user-data/uploads/';
+import path from 'path';
+import { fileURLToPath } from 'url';
+export const SRC = process.env.VUI_SRC || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../experiments/UIUX') + path.sep;
 
 export function readTheme(file){
   const html = fs.readFileSync(SRC + file, 'utf8');
