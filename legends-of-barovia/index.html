@@ -43,6 +43,7 @@ h1,h2,h3{font-family:var(--disp);margin:0;font-weight:700}
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(300px,.85fr) 1.35fr;align-items:center;gap:0;min-height:calc(100vh - 80px);padding:30px 0 30px 5vw;position:relative}
 .hero .tx{position:relative;z-index:5;padding-right:20px}
+.hero .tx{-webkit-user-select:none;user-select:none}
 .hero h1{font-size:clamp(50px,7.4vw,118px);line-height:.88;color:var(--gold2);text-shadow:0 4px 0 #000,0 0 50px rgba(211,166,74,.35);margin:14px 0 18px}
 .hero h1 small{display:block;font:italic 400 .4em var(--disp);color:var(--cream);margin:4px 0 6px;letter-spacing:.2em}
 .hero h1 b{color:var(--red);text-shadow:0 4px 0 #000,0 0 50px rgba(193,39,45,.5)}
@@ -178,7 +179,7 @@ footer{position:relative;z-index:5;text-align:center;padding:10px 0 30px}footer 
 
 <!-- INTRO -->
 <section class="pane on" id="intro" aria-label="Intro">
-  <div class="hero"><div class="tx"><div class="k">Ravenloft · Barovia · Akta kampanii 02</div>
+  <div class="hero"><div class="tx"><div class="k">Ravenloft · Barovia</div>
       <h1><small>Curse of Strahd —</small>Legends<br>of <b>Barovia</b></h1>
       <p class="lead">Kraina, która nie chce wypuścić swoich gości. Stara klątwa, nowe legendy, dawne miejsca i historia, która pod powierzchnią gotyckiej grozy okazuje się znacznie większa niż sam zamek.</p>
       <button class="btn" data-go="postaci">Poznaj drużynę</button><button class="btn g" data-go="kronika">Czytaj kronikę</button></div>
