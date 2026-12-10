@@ -15,8 +15,8 @@
   label{font-size:13px;color:#c6ccda}
   select{min-width:min(280px,80vw);padding:10px 38px 10px 12px;border:1px solid #596174;border-radius:8px;background:#282c37;color:#f5f6fa;font:inherit}
   #status{min-height:1.5em;margin:0 0 18px;color:#aeb6c6;font-size:13px}
-  #grid{display:block;width:100%}
-  #grid vengrath-gallery{display:block;width:100%}
+  #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:20px;align-items:start}
+  #grid vengrath-ui{display:block;width:100%;--vui-max-width:100%}
   @media(max-width:600px){body{padding:16px}header{align-items:stretch}.controls{width:100%}.controls label{width:100%}select{width:100%}}
 </style>
 </head>
@@ -24,7 +24,7 @@
 <header>
   <div>
     <h1>Vengrath UI — component explorer</h1>
-    <p class="intro">The complete theme archive, including its original hero, category tabs, search, and interactive specimens.</p>
+    <p class="intro">All 63 components, rendered in the selected theme with bare presentation.</p>
   </div>
   <div class="controls">
     <label for="theme-select">Visual style</label>
@@ -44,7 +44,7 @@
   const themes = VengrathUI.themes || [];
   if (!themes.length) throw new Error('The runtime did not expose its theme catalogue.');
 
-  VengrathUI.config({fonts:true, defaultTheme:'orient-express'});
+  VengrathUI.config({fonts:false, defaultTheme:'orient-express'});
   const initialTheme = themes.find(theme => theme.id === 'orient-express') || themes[0];
   themes.forEach(theme => {
     const option = document.createElement('option');
@@ -54,9 +54,9 @@
   });
   picker.value = initialTheme.id;
 
-  const gallery = VengrathUI.gallery('#grid');
-  await Promise.all([VengrathUI.load(initialTheme.id), gallery.ready]);
-  status.textContent = 'Full archive · ' + themes.length + ' available styles · ' + initialTheme.name;
+  const elements = VengrathUI.mountAll('#grid');
+  await Promise.all([VengrathUI.load(initialTheme.id), ...elements.map(el => el.ready)]);
+  status.textContent = elements.length + ' components · ' + themes.length + ' available styles · ' + initialTheme.name + ' · bare presentation';
   picker.disabled = false;
 
   picker.addEventListener('change', async () => {
@@ -67,8 +67,8 @@
     try {
       await VengrathUI.load(theme.id);
       VengrathUI.setTheme(theme.id);
-      await gallery.ready;
-      status.textContent = 'Full archive · ' + themes.length + ' available styles · ' + theme.name;
+      await Promise.all(elements.map(el => el.ready));
+      status.textContent = elements.length + ' components · ' + themes.length + ' available styles · ' + theme.name + ' · bare presentation';
     } catch (error) {
       status.textContent = 'Could not load ' + theme.name + ': ' + error.message;
       console.error(error);
