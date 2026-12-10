@@ -34,79 +34,106 @@ Vengrath is a GitHub Pages site containing a main discovery/home page, shared si
 
 ## Top-level directory inventory
 
-Counts include descendants under each top-level path. They describe the Git repository, not the deployed Pages artifact.
+The repository is grouped below by functional category. File counts include all descendants under each top-level path; they describe the Git repository, not the deployed Pages artifact. Category placement is a navigation aid, not a strict architectural boundary.
 
-| Top-level path | Contents / navigation hint | Files |
+### Site infrastructure & publishing
+
+| Directory | Contents / navigation hint | Files |
 |---|---|---:|
-| [`.github/`](./.github/) | GitHub Actions workflows and repository automation configuration. | 7 files |
-| [`CoupleApp/`](./CoupleApp/) | Couple-focused web application and Supabase backend functions/migrations. | 13 files |
-| [`VVNovelMaker/`](./VVNovelMaker/) | Visual novel authoring application, including Electron wrapper, React/TypeScript source, runtime engines and tests. | 38 files |
-| [`adventure-of-arcane-collapse/`](./adventure-of-arcane-collapse/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 6 files |
-| [`arcanum/`](./arcanum/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 27 files |
-| [`assault-on-castle-blackrose/`](./assault-on-castle-blackrose/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 6 files |
-| [`barber-of-silverymoon/`](./barber-of-silverymoon/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 6 files |
-| [`blood-red-snow-white/`](./blood-red-snow-white/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 23 files |
-| [`cemetery-of-dragons/`](./cemetery-of-dragons/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 6 files |
-| [`charactermancer/`](./charactermancer/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 11 files |
-| [`core/`](./core/) | Shared site infrastructure: canonical data, graphics, portraits, templates, vendor assets and common utilities. | 438 files |
-| [`curse-of-strahd-muppet-show/`](./curse-of-strahd-muppet-show/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 27 files |
-| [`curse-of-strahd/`](./curse-of-strahd/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 8 files |
-| [`descent-into-avernus/`](./descent-into-avernus/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 6 files |
-| [`desktop-tools/`](./desktop-tools/) | Desktop application and tooling sources. | 6 files |
-| [`dom-malowanych-luster/`](./dom-malowanych-luster/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 6 files |
-| [`draft-templates/`](./draft-templates/) | Draft page and campaign design templates. | 21 files |
-| [`dragon-of-dampen-depths/`](./dragon-of-dampen-depths/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 6 files |
-| [`dragon-of-icespire-peak/`](./dragon-of-icespire-peak/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 6 files |
-| [`drakkenheim/`](./drakkenheim/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 24 files |
-| [`dungeons-of-drakkenheim/`](./dungeons-of-drakkenheim/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 39 files |
-| [`echtra-lore/`](./echtra-lore/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 12 files |
-| [`echtra-midst-the-sidhe/`](./echtra-midst-the-sidhe/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 8 files |
-| [`echtra-zima-irgaeli/`](./echtra-zima-irgaeli/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 9 files |
-| [`experiments/`](./experiments/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 26 files |
-| [`forge-of-fury/`](./forge-of-fury/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 6 files |
-| [`ghoul-hour/`](./ghoul-hour/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 7 files |
-| [`gold-for-fools-and-princes/`](./gold-for-fools-and-princes/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 7 files |
-| [`hand-of-glory/`](./hand-of-glory/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 7 files |
-| [`heartwellwiki/`](./heartwellwiki/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 61 files |
-| [`heroes-of-baldurs-gate/`](./heroes-of-baldurs-gate/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 6 files |
-| [`heroes-of-drakkenheim/`](./heroes-of-drakkenheim/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 8 files |
-| [`hof/`](./hof/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 14 files |
-| [`home/`](./home/) | Home-page-specific catalog, rendering and interaction modules. | 4 files |
-| [`irensberg/`](./irensberg/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 21 files |
-| [`ksiazeta-heartwell/`](./ksiazeta-heartwell/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 37 files |
-| [`ku-chwale-tyra/`](./ku-chwale-tyra/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 6 files |
-| [`legends-of-barovia/`](./legends-of-barovia/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 69 files |
-| [`lost-mine-of-phandelver/`](./lost-mine-of-phandelver/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 6 files |
-| [`lulupdfprep/`](./lulupdfprep/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 1 files |
-| [`mayhem-in-earthspur-mines/`](./mayhem-in-earthspur-mines/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 6 files |
-| [`menaces-of-gloomforest-legacy/`](./menaces-of-gloomforest-legacy/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 6 files |
-| [`menaces-of-gloomforest/`](./menaces-of-gloomforest/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 7 files |
-| [`menaces-of-irensberg/`](./menaces-of-irensberg/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 8 files |
-| [`mythic-odyssey-of-the-dragonlords/`](./mythic-odyssey-of-the-dragonlords/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 9 files |
-| [`neverwinter-intrygi-polnocnego-wybrzeza-mieczy/`](./neverwinter-intrygi-polnocnego-wybrzeza-mieczy/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 6 files |
-| [`odyssey/`](./odyssey/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 90 files |
-| [`playlist-transcriber/`](./playlist-transcriber/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 6 files |
-| [`raiders-of-the-serpent-sea/`](./raiders-of-the-serpent-sea/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 3 files |
-| [`red-hand-of-doom/`](./red-hand-of-doom/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 6 files |
-| [`rime-of-the-frostmaiden/`](./rime-of-the-frostmaiden/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 7 files |
-| [`rise-of-the-drow/`](./rise-of-the-drow/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 3 files |
-| [`rise-of-tiamat/`](./rise-of-tiamat/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 7 files |
-| [`samotnie-przeciw-jednosci/`](./samotnie-przeciw-jednosci/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 7 files |
-| [`sands-of-doom/`](./sands-of-doom/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 8 files |
-| [`scripts/`](./scripts/) | Build and repository automation scripts. | 4 files |
-| [`shadow-of-the-sword-coast/`](./shadow-of-the-sword-coast/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 6 files |
-| [`shards-of-the-past/`](./shards-of-the-past/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 8 files |
-| [`sons-of-azalin/`](./sons-of-azalin/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 8 files |
-| [`supabase/`](./supabase/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 9 files |
-| [`swiatynia-pierwotnego-zla/`](./swiatynia-pierwotnego-zla/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 27 files |
-| [`the-dragon-and-the-kraken/`](./the-dragon-and-the-kraken/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 6 files |
-| [`the-dragons-due/`](./the-dragons-due/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 23 files |
-| [`the-sunless-citadel/`](./the-sunless-citadel/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 6 files |
-| [`tomb-of-annihilation/`](./tomb-of-annihilation/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 10 files |
-| [`trouble-below-the-mountains-of-ash/`](./trouble-below-the-mountains-of-ash/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 6 files |
-| [`turn-back-the-endless-night/`](./turn-back-the-endless-night/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 6 files |
-| [`turn-of-fortunes-wheel/`](./turn-of-fortunes-wheel/) | Standalone campaign, archive, tool, or themed content collection; inspect its local README, index.html, manifest.json or content.json where present. | 9 files |
-| [`vengrath-ui/`](./vengrath-ui/) | Completed Vengrath UI component library: source, build tooling, demos, themes, tests and bare-library gallery. | 29 files |
+| [`.github/`](./.github/) | GitHub Actions workflows and repository automation configuration. | 7 |
+| [`core/`](./core/) | Shared site infrastructure: canonical data, graphics, portraits, templates, vendor assets and common utilities. | 438 |
+| [`home/`](./home/) | Home-page-specific catalog, rendering and interaction modules. | 4 |
+| [`scripts/`](./scripts/) | Build and repository automation scripts. | 4 |
+
+### Applications & standalone tools
+
+| Directory | Contents / navigation hint | Files |
+|---|---|---:|
+| [`CoupleApp/`](./CoupleApp/) | Couple-focused web application and Supabase backend functions/migrations. | 13 |
+| [`VVNovelMaker/`](./VVNovelMaker/) | Visual novel authoring application, including Electron wrapper, React/TypeScript source, runtime engines and tests. | 38 |
+| [`charactermancer/`](./charactermancer/) | Character-building and character-management tool. | 11 |
+| [`desktop-tools/`](./desktop-tools/) | Desktop application and tooling sources. | 6 |
+| [`lulupdfprep/`](./lulupdfprep/) | PDF preparation utility. | 1 |
+| [`playlist-transcriber/`](./playlist-transcriber/) | Playlist transcription tool. | 6 |
+| [`supabase/`](./supabase/) | Supabase configuration, migrations and backend-related project files. | 9 |
+| [`experiments/`](./experiments/) | Experimental pages, prototypes and exploratory implementations. | 26 |
+
+### UI library & design resources
+
+| Directory | Contents / navigation hint | Files |
+|---|---|---:|
+| [`vengrath-ui/`](./vengrath-ui/) | Completed Vengrath UI component library: source, build tooling, demos, themes, tests and bare-library gallery. | 29 |
+| [`draft-templates/`](./draft-templates/) | Draft page and campaign design templates. | 21 |
+
+### Campaigns, adventures & settings
+
+| Directory | Contents / navigation hint | Files |
+|---|---|---:|
+| [`adventure-of-arcane-collapse/`](./adventure-of-arcane-collapse/) | Campaign/adventure project. | 6 |
+| [`assault-on-castle-blackrose/`](./assault-on-castle-blackrose/) | Campaign/adventure project. | 6 |
+| [`barber-of-silverymoon/`](./barber-of-silverymoon/) | Campaign/adventure project. | 6 |
+| [`blood-red-snow-white/`](./blood-red-snow-white/) | Campaign/adventure project. | 23 |
+| [`cemetery-of-dragons/`](./cemetery-of-dragons/) | Campaign/adventure project. | 6 |
+| [`curse-of-strahd/`](./curse-of-strahd/) | Campaign/adventure project. | 8 |
+| [`descent-into-avernus/`](./descent-into-avernus/) | Campaign/adventure project. | 6 |
+| [`dom-malowanych-luster/`](./dom-malowanych-luster/) | Campaign/adventure project. | 6 |
+| [`dragon-of-dampen-depths/`](./dragon-of-dampen-depths/) | Campaign/adventure project. | 6 |
+| [`dragon-of-icespire-peak/`](./dragon-of-icespire-peak/) | Campaign/adventure project. | 6 |
+| [`drakkenheim/`](./drakkenheim/) | Campaign/adventure project. | 24 |
+| [`dungeons-of-drakkenheim/`](./dungeons-of-drakkenheim/) | Campaign/adventure project. | 39 |
+| [`forge-of-fury/`](./forge-of-fury/) | Campaign/adventure project. | 6 |
+| [`ghoul-hour/`](./ghoul-hour/) | Campaign/adventure project. | 7 |
+| [`gold-for-fools-and-princes/`](./gold-for-fools-and-princes/) | Campaign/adventure project. | 7 |
+| [`hand-of-glory/`](./hand-of-glory/) | Campaign/adventure project. | 7 |
+| [`heroes-of-baldurs-gate/`](./heroes-of-baldurs-gate/) | Campaign/adventure project. | 6 |
+| [`heroes-of-drakkenheim/`](./heroes-of-drakkenheim/) | Campaign/adventure project. | 8 |
+| [`hof/`](./hof/) | Campaign/adventure project or campaign collection. | 14 |
+| [`irensberg/`](./irensberg/) | Campaign/adventure setting project. | 21 |
+| [`ksiazeta-heartwell/`](./ksiazeta-heartwell/) | Książęta Heartwell campaign site and related character/map pages. | 37 |
+| [`ku-chwale-tyra/`](./ku-chwale-tyra/) | Campaign/adventure project. | 6 |
+| [`legends-of-barovia/`](./legends-of-barovia/) | Campaign/adventure project. | 69 |
+| [`lost-mine-of-phandelver/`](./lost-mine-of-phandelver/) | Campaign/adventure project. | 6 |
+| [`mayhem-in-earthspur-mines/`](./mayhem-in-earthspur-mines/) | Campaign/adventure project. | 6 |
+| [`menaces-of-gloomforest/`](./menaces-of-gloomforest/) | Campaign/adventure project. | 7 |
+| [`menaces-of-irensberg/`](./menaces-of-irensberg/) | Campaign/adventure project. | 8 |
+| [`mythic-odyssey-of-the-dragonlords/`](./mythic-odyssey-of-the-dragonlords/) | Campaign/adventure project. | 9 |
+| [`neverwinter-intrygi-polnocnego-wybrzeza-mieczy/`](./neverwinter-intrygi-polnocnego-wybrzeza-mieczy/) | Campaign/adventure project. | 6 |
+| [`odyssey/`](./odyssey/) | Campaign/adventure project or campaign collection. | 90 |
+| [`raiders-of-the-serpent-sea/`](./raiders-of-the-serpent-sea/) | Campaign/adventure project. | 3 |
+| [`red-hand-of-doom/`](./red-hand-of-doom/) | Campaign/adventure project. | 6 |
+| [`rime-of-the-frostmaiden/`](./rime-of-the-frostmaiden/) | Campaign/adventure project. | 7 |
+| [`rise-of-the-drow/`](./rise-of-the-drow/) | Campaign/adventure project. | 3 |
+| [`rise-of-tiamat/`](./rise-of-tiamat/) | Campaign/adventure project. | 7 |
+| [`samotnie-przeciw-jednosci/`](./samotnie-przeciw-jednosci/) | Campaign/adventure project. | 7 |
+| [`sands-of-doom/`](./sands-of-doom/) | Campaign/adventure project. | 8 |
+| [`shadow-of-the-sword-coast/`](./shadow-of-the-sword-coast/) | Campaign/adventure project. | 6 |
+| [`shards-of-the-past/`](./shards-of-the-past/) | Campaign/adventure project. | 8 |
+| [`sons-of-azalin/`](./sons-of-azalin/) | Campaign/adventure project. | 8 |
+| [`swiatynia-pierwotnego-zla/`](./swiatynia-pierwotnego-zla/) | Campaign/adventure project. | 27 |
+| [`the-dragon-and-the-kraken/`](./the-dragon-and-the-kraken/) | Campaign/adventure project. | 6 |
+| [`the-dragons-due/`](./the-dragons-due/) | Campaign/adventure project. | 23 |
+| [`the-sunless-citadel/`](./the-sunless-citadel/) | Campaign/adventure project. | 6 |
+| [`tomb-of-annihilation/`](./tomb-of-annihilation/) | Campaign/adventure project. | 10 |
+| [`trouble-below-the-mountains-of-ash/`](./trouble-below-the-mountains-of-ash/) | Campaign/adventure project. | 6 |
+| [`turn-back-the-endless-night/`](./turn-back-the-endless-night/) | Campaign/adventure project. | 6 |
+| [`turn-of-fortunes-wheel/`](./turn-of-fortunes-wheel/) | Campaign/adventure project. | 9 |
+
+### Lore, wikis & reference collections
+
+| Directory | Contents / navigation hint | Files |
+|---|---|---:|
+| [`arcanum/`](./arcanum/) | Lore and reference collection. | 27 |
+| [`echtra-lore/`](./echtra-lore/) | Lore and worldbuilding reference material. | 12 |
+| [`echtra-midst-the-sidhe/`](./echtra-midst-the-sidhe/) | Lore/worldbuilding project. | 8 |
+| [`echtra-zima-irgaeli/`](./echtra-zima-irgaeli/) | Lore/worldbuilding project. | 9 |
+| [`heartwellwiki/`](./heartwellwiki/) | Heartwell wiki and reference collection. | 61 |
+
+### Adaptations, archives & legacy projects
+
+| Directory | Contents / navigation hint | Files |
+|---|---|---:|
+| [`curse-of-strahd-muppet-show/`](./curse-of-strahd-muppet-show/) | Themed adaptation of the Curse of Strahd campaign. | 27 |
+| [`menaces-of-gloomforest-legacy/`](./menaces-of-gloomforest-legacy/) | Legacy version/archive of the Menaces of Gloomforest project. | 6 |
 
 ## Important architecture and conventions
 
