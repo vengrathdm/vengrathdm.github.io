@@ -997,3 +997,89 @@ const syncArchivePanels=()=>{
       input.setAttribute('aria-checked',String(selected));
     }
     panel.setAttribute('aria-hidden',String(!selected));
+    const actual=panel.querySelectorAll(':scope > article').length;
+    const tabLabel=tabList.querySelector('label[for="tab-'+id+'"]');
+    const count=tabLabel&&tabLabel.querySelector('.tab-count');
+    if(count)count.textContent=String(actual);
+    const intro=panel.querySelector('.tab-intro span');
+    if(intro)intro.textContent='('+actual+' specimens)';
+    if(actual!==specimenGroups[id].length){
+      console.error('Archive count mismatch:',label,'expected',specimenGroups[id].length,'rendered',actual);
+    }
+  });
+};
+tabInputs.forEach(input=>input.addEventListener('change',syncArchivePanels));
+syncArchivePanels();
+
+</script>
+<script>
+/* Decorative layer for Hyborian Metal: rising embers + blood-red blade wipe between categories. Specimen code is untouched. */
+(() => {
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const cv = document.getElementById("embers"), cx = cv.getContext("2d");
+  let W = 0, H = 0, run = false, vis = true;
+  const fit = () => { const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); cv.width = r.width * d; cv.height = r.height * d; cx.setTransform(d, 0, 0, d, 0, 0); W = r.width; H = r.height; };
+  const spawn = y => ({ x: Math.random() * W, y: y == null ? H + 10 : y, r: Math.random() * 2 + .6, v: Math.random() * .7 + .25, s: Math.random() * 6.28, w: Math.random() * .02 + .006, a: Math.random() * .6 + .3 });
+  fit(); addEventListener("resize", fit);
+  const P = Array.from({ length: 70 }, () => spawn(Math.random() * H));
+  const draw = () => {
+    cx.clearRect(0, 0, W, H); cx.shadowColor = "#ff6a1f"; cx.shadowBlur = 8;
+    for (const p of P) { cx.beginPath(); cx.fillStyle = "rgba(255," + (120 + p.r * 30 | 0) + ",40," + p.a + ")"; cx.arc(p.x, p.y, p.r, 0, 7); cx.fill(); }
+  };
+  const step = () => { for (const p of P) { p.y -= p.v; p.s += p.w; p.x += Math.sin(p.s) * .5; p.a -= .0008; if (p.y < -10 || p.a <= 0) Object.assign(p, spawn()); } };
+  const loop = () => { if (run) return; run = true; const f = () => { if (!vis) { run = false; return; } step(); draw(); requestAnimationFrame(f); }; f(); };
+  draw();
+  if (!still) { new IntersectionObserver(e => { vis = e[0].isIntersecting; if (vis) loop(); }).observe(cv); loop(); }
+
+  /* Blade wipe: a blood-red slash sweeps across, the category swaps while the screen is covered. */
+  const nav = document.getElementById("lab-tabs"), sl = document.createElement("div");
+  sl.className = "slash"; sl.setAttribute("aria-hidden", "true"); document.body.append(sl);
+  const radios = [...nav.querySelectorAll(".archive-tab-radio")]; let busy = false;
+  const toTop = () => { const m = document.getElementById("lab-panels"); if (m.getBoundingClientRect().top < 64) m.scrollIntoView({ behavior: "instant", block: "start" }); };
+  radios.forEach(r => {
+    const lab = r.nextElementSibling;
+    r.addEventListener("change", toTop);
+    lab.addEventListener("click", e => {
+      if (still || r.checked) return;
+      e.preventDefault(); if (busy) return;
+      busy = true; sl.className = "slash go";
+      setTimeout(() => { r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); }, 430);
+      setTimeout(() => { sl.className = "slash"; busy = false; }, 900);
+    });
+  });
+})();
+
+</script>
+<script>
+
+/* Theme-switcher bridge: shares the open category and search with the parent index.html. Inert when opened on its own. */
+(() => {
+  if (window.parent === window) return;
+  const radios = () => [...document.querySelectorAll('.archive-tab-radio')];
+  const box = document.querySelector('.archive-global-search .morph-search');
+  const input = box.querySelector('input');
+  const send = type => parent.postMessage({ type, tab: radios().find(r => r.checked)?.value, query: input.value }, '*');
+  let applying = false;
+  addEventListener('message', e => {
+    if (e.source !== parent || e.data?.type !== 'archive:set') return;
+    applying = true;
+    const radio = radios().find(r => r.value === e.data.tab);
+    if (radio && !radio.checked) { radio.checked = true; radio.dispatchEvent(new Event('change', { bubbles: true })); }
+    const query = e.data.query || '';
+    if (input.value !== query) {
+      input.value = query;
+      box.dataset.open = String(!!query);
+      box.querySelector('.close').style.display = query ? 'block' : 'none';
+      input.dispatchEvent(new Event('input'));
+    }
+    applying = false;
+  });
+  const report = () => { if (!applying) send('archive:state'); };
+  document.addEventListener('change', e => { if (e.target.matches('.archive-tab-radio')) report(); });
+  input.addEventListener('input', report);
+  box.querySelector('.close').addEventListener('click', () => setTimeout(report));
+  send('archive:ready');
+})();
+
+</script>
+</body></html>
