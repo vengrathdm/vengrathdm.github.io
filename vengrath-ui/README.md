@@ -15,7 +15,7 @@
 ```html
 <script src="dist/vengrathUI.js"></script>            <!-- themes load lazily from dist/themes/ -->
 <vengrath-ui component="Button" theme="rich-art-deco"></vengrath-ui>
-<vengrath-ui component="slider"  theme="flowery-garden" mode="stage"></vengrath-ui>
+<vengrath-ui component="slider"  theme="flowery-garden"></vengrath-ui>
 ```
 
 ```js
@@ -42,10 +42,10 @@ Components are addressed by name, slug or id (`"Hold-to-confirm button"`, `hold-
 
 ## Elements & API
 
-* `<vengrath-ui component theme mode height page>` — one specimen. `mode`: `card` (default, exact original card), `stage` (just the demo stage), `bare` (stage without chrome; best-effort). `el.ready`, `el.stage`, `el.card`. Width: set CSS `width`, or `--vui-max-width` (default 420px).
+* `<vengrath-ui component theme height page>` — one specimen, always rendered in its bare form. `el.ready` and `el.stage` (the interactive component root). Width: set CSS `width`, or `--vui-max-width` (default 420px).
 * `<vengrath-gallery theme tab query chrome>` — full page. Events: `vui-state` `{tab, query}`.
 * `<vengrath-theme-picker>` / `<vengrath-archive>` — the index.html switcher; each button is rendered by that theme's own Button CSS.
-* `VengrathUI.config({ themeBase, defaultTheme, fonts, hashLinks, defaultMode })`.
+* `VengrathUI.config({ themeBase, defaultTheme, fonts, hashLinks })`.
 * Timers, `rAF` and `window` listeners created by a specimen are scoped to it and cleaned up when the element is removed.
 
 ## How 1:1 parity is achieved (and verified)
@@ -59,7 +59,7 @@ Components are addressed by name, slug or id (`"Hold-to-confirm button"`, `hold-
 1. **Two latent bugs fixed** (they exist in your source pages and the pages hide the failure): *Pagination* (every theme) called `$$()` without its scope, so it never became interactive; *Star rating* in `cyberpunk-terminal` used `$` where `$$` was needed. See `build/patches.mjs`.
 2. The pages' final "integrity pass" crashes on a bad `$$('#lab-tabs …')` call, so panels were never marked `hidden`/`aria-*`; the library runs it (visually identical, better a11y).
 3. `href="#…"` links inside specimens never change the host page URL (`config({hashLinks:'allow'})` to disable).
-4. Embed modes (`card/stage/bare`) drop the theme's page background/overlays unless `page` is set.
+4. Single-component embeds always use the bare presentation and omit the theme page background/overlays unless `page` is set.
 5. Site-relative hero images (`/core/graphics/...`) are omitted.
 
 ## Not included
@@ -69,7 +69,7 @@ Components are addressed by name, slug or id (`"Hold-to-confirm button"`, `hold-
 
 ## Bare library (without gallery case wrappers)
 
-Open `bare-library.html` through a local HTTP server to browse all 63 components in `mode="bare"`. This uses the library's own chrome-free rendering mode and does not rewrite the component markup or theme CSS. The gallery's labels and grid are host-page layout only; the original specimens are mounted directly inside each item.
+Open `bare-library.html` through a local HTTP server to browse all 63 components in the library's only single-component presentation. It uses the library's chrome-free rendering and does not rewrite the component markup or theme CSS. The gallery's labels and grid are host-page layout only; the original specimens are mounted directly inside each item.
 
 ```bash
 python -m http.server 8000
