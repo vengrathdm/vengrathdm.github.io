@@ -9,7 +9,7 @@
 | Custom element | `<vengrath-ui>` |
 | Gallery element | `<vengrath-gallery>` |
 
-Vengrath UI contains **63 interactive component specimens and 19 visual themes**. Each specimen is packaged as a Shadow-DOM web component. Themes share the same component catalogue and change the visual language, not the available component set.
+Vengrath UI contains **63 interactive component specimens and 22 visual themes**. Each specimen is packaged as a Shadow-DOM web component. Themes share the same component catalogue and change the visual language, not the available component set.
 
 ## Quick start
 
@@ -186,7 +186,7 @@ From the package directory, install the build dependencies and run the generator
 
 ```bash
 npm install
-VUI_SRC=/path/to/original-theme-sources node build/build.mjs
+VUI_SRC=/path/to/original-theme-sources node build/build.mjs  # optional; defaults to ../experiments/UIUX/
 ```
 
 The build should emit the new theme in `dist/manifest.json`, a CSS file at `dist/themes/my-new-theme.css`, and updated runtime variants. The standard runtime loads the separate CSS file; the bundle variants inline all theme CSS. Publish the updated runtime **and** the complete `dist/themes/` directory together. Publishing only the JavaScript or only the new CSS is insufficient.
@@ -222,7 +222,7 @@ The specimen markup and initialisers are captured from the original theme engine
 
 ## Themes currently included
 
-The generated manifest currently contains these 19 themes:
+The generated manifest contains these 22 themes:
 
 - Arcane Dark Academia (`arcane-dark-academia`)
 - Flowery Garden (`flowery-garden`)
@@ -243,8 +243,11 @@ The generated manifest currently contains these 19 themes:
 - Orbital Wall (`orbital-wall`)
 - Modular Rack (`modular-rack`)
 - Rise of the Drow (`rise-of-the-drow`)
+- Orient Express (`orient-express`)
+- Curse of Strahd (`curse-of-strahd`)
+- Złota Herezja (`zlota-herezja`)
 
-The source catalogue also references `orient-express`, `curse-of-strahd`, and `zlota-herezja`, but their original HTML inputs were not present when the current manifest was generated. They are not included in the 19 built themes.
+The source catalogue and original HTML inputs are maintained together in `experiments/UIUX/`; all 22 catalogue entries are available to the build.
 
 ## Demos
 

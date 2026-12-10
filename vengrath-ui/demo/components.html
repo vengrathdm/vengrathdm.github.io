@@ -44,8 +44,8 @@
   const themes = VengrathUI.themes || [];
   if (!themes.length) throw new Error('The runtime did not expose its theme catalogue.');
 
-  VengrathUI.config({fonts:false, defaultTheme:'flowery-garden'});
-  const initialTheme = themes.find(theme => theme.id === 'flowery-garden') || themes[0];
+  VengrathUI.config({fonts:false, defaultTheme:'orient-express'});
+  const initialTheme = themes.find(theme => theme.id === 'orient-express') || themes[0];
   themes.forEach(theme => {
     const option = document.createElement('option');
     option.value = theme.id;
