@@ -1,7 +1,7 @@
 // Fixes for latent bugs found in the ORIGINAL theme pages (the originals hide these failures by
 // special-casing the "init failed" note). Each patch must match exactly once or the build fails.
 export const PATCHES = [
-  { name: 'Pagination', from: "buttons=$$('.pui-page-buttons button')", to: "buttons=$$(s,'.pui-page-buttons button')",
+  { name: 'Pagination', onlyIfMatches: true, from: "buttons=$$('.pui-page-buttons button')", to: "buttons=$$(s,'.pui-page-buttons button')",
     why: 'originals call $$() without the scope element, so Pagination never became interactive in any theme' },
   { name: 'Star rating', from: "stars=$(s,'.specimen-stars button')", to: "stars=$$(s,'.specimen-stars button')", onlyIfMatches: true,
     why: 'cyberpunk-terminal uses $ (single element) where $$ (list) is required, so the ratings never responded' },
