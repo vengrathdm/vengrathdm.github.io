@@ -4,77 +4,254 @@
 |---|---|
 | Full name | **Vengrath Interface Kit** |
 | Short name | **Vengrath UI** |
-| JavaScript entry point | `vengrathUI.js` |
 | Package name | `vengrath-ui` |
-| Global browser namespace | `VengrathUI` |
+| Browser namespace | `VengrathUI` |
+| Custom element | `<vengrath-ui>` |
+| Gallery element | `<vengrath-gallery>` |
 
-63 interactive UI specimens × 19 themes, extracted 1:1 from your theme pages and packaged as Shadow-DOM web components, so they can be dropped onto any page without style leakage in either direction.
+Vengrath UI contains **63 interactive component specimens and 19 visual themes**. Each specimen is packaged as a Shadow-DOM web component. Themes share the same component catalogue and change the visual language, not the available component set.
 
 ## Quick start
 
+Serve the files over HTTP(S), then include the runtime and a component:
+
 ```html
-<script src="dist/vengrathUI.js"></script>            <!-- themes load lazily from dist/themes/ -->
+<script src="dist/vengrathUI.js"></script>
 <vengrath-ui component="Button" theme="rich-art-deco"></vengrath-ui>
-<vengrath-ui component="slider"  theme="flowery-garden"></vengrath-ui>
+<vengrath-ui component="slider" theme="flowery-garden"></vengrath-ui>
 ```
+
+The standard runtime loads theme CSS lazily from `dist/themes/<theme-id>.css`. The self-contained bundle has all theme CSS inlined:
+
+```html
+<script src="dist/vengrathUI.bundle.js"></script>
+```
+
+The JavaScript API can mount components and galleries programmatically:
 
 ```js
 VengrathUI.mount('#target', 'hold-to-confirm-button', { theme: 'cyberpunk-terminal' });
-VengrathUI.setTheme('odyssey');            // re-themes every element that doesn't pin its own theme
+VengrathUI.setTheme('odyssey'); // changes elements that do not pin their own theme
 VengrathUI.mountAll('#grid', { group: 'navigation' });
-VengrathUI.gallery(document.body, { theme: 'ghoul-hour' });   // the full themed page (hero, tabs, search, all 63)
-VengrathUI.archive(document.body);                            // replacement for index.html (picker + gallery)
+VengrathUI.gallery(document.body, { theme: 'ghoul-hour' });
+VengrathUI.archive(document.body);
 ```
 
-Components are addressed by name, slug or id (`"Hold-to-confirm button"`, `hold-to-confirm-button`). `VengrathUI.components`, `.themes`, `.groups` list everything.
+Components can be addressed by display name, slug, or id. The catalogues are exposed as `VengrathUI.components`, `VengrathUI.themes`, and `VengrathUI.groups`.
 
-## Files
+## Repository layout and generated files
 
-| File | Use |
+| Path | Purpose |
 |---|---|
-| `dist/vengrathUI.js` (+ `.min.js`) | UMD/global/CommonJS/AMD core (~210 KB). Fetches `dist/themes/<id>.css` on demand (needs http/https; falls back to `<link>` on `file://`). |
-| `dist/vengrathUI.esm.js` | Same, as an ES module. |
-| `dist/vengrathUI.bundle.js` (+ `.min`, `.esm`) | Self-contained single file with all 19 themes inlined (~2.5 MB). |
-| `dist/themes/*.css` | Shadow-ready theme stylesheets (`odyssey.doc.css` holds its `@font-face` rules). |
-| `dist/vengrathUI.d.ts` | TypeScript types. |
-| `demo/` | `index.html` (archive), `components.html` (all 63, live theme switch), `embed.html` (hostile host page). |
-| `build/`, `src/` | Generator: re-reads the original theme HTML and rebuilds `dist/` (`npm i && node build/build.mjs`, source dir via `VUI_SRC=/path/`). |
+| `src/vengrathUI.src.js` | Runtime source template. Shared rendering, Shadow DOM isolation, theme loading, and bare-mode rules live here. |
+| `build/build.mjs` | Generator. Reads original theme HTML inputs, captures specimens, transforms CSS, and emits the distribution files. |
+| `build/extract.mjs` | Reads the original theme HTML, extracts scripts/styles/metadata, and captures specimen definitions from the engine script. |
+| `build/css.mjs` | Converts page CSS for Shadow DOM: `html`/`:root` become `:host`, `body` remains a real shadow-root body, rem units are pinned, and document-only at-rules are separated. |
+| `build/patches.mjs` | Small, exact-match repairs for known bugs in the original specimen initialisers. |
+| `dist/vengrathUI.js` | Standard UMD runtime; loads theme CSS on demand. |
+| `dist/vengrathUI.esm.js` | ES module runtime. |
+| `dist/vengrathUI.bundle.js` | Self-contained UMD runtime with theme CSS embedded. |
+| `dist/vengrathUI.bundle.esm.js` | Self-contained ES module runtime. |
+| `dist/themes/<id>.css` | Generated Shadow-DOM stylesheet for each theme. |
+| `dist/manifest.json` | Generated theme and component catalogue. |
+| `dist/vengrathUI.d.ts` | TypeScript declarations. |
+| `demo/components.html` | All 63 components with a live selector for all themes. |
+| `demo/index.html`, `demo/embed.html`, `bare-library.html` | Archive, embed, and bare-library demonstrations. |
+| `test/parity.py` | Screenshot comparison of original theme pages against the generated gallery. |
 
-## Elements & API
+The original theme HTML inputs are build inputs, not the generated CSS in `dist/`. The generator reads them from `VUI_SRC`, which defaults to `/mnt/user-data/uploads/`. That directory must contain `index.html` and the original theme HTML files when building. The repository's `dist/` is the published output; do not treat an edited generated CSS file as the source of truth.
 
-* `<vengrath-ui component theme height page>` — one specimen, always rendered in its bare form. `el.ready` and `el.stage` (the interactive component root). Width: set CSS `width`, or `--vui-max-width` (default 420px).
-* `<vengrath-gallery theme tab query chrome>` — full page. Events: `vui-state` `{tab, query}`.
-* `<vengrath-theme-picker>` / `<vengrath-archive>` — the index.html switcher; each button is rendered by that theme's own Button CSS.
-* `VengrathUI.config({ themeBase, defaultTheme, fonts, hashLinks })`.
-* Timers, `rAF` and `window` listeners created by a specimen are scoped to it and cleaned up when the element is removed.
+## Elements and API
 
-## How 1:1 parity is achieved (and verified)
+- `<vengrath-ui component theme height page>` mounts one specimen. Single-component embeds use the **bare presentation** by default. `el.ready` resolves when rendering is complete; `el.stage` returns the interactive specimen root. Set CSS `width` or `--vui-max-width` (default 420px) to control width. The `page` attribute opts into page-level theme decoration where supported.
+- `<vengrath-gallery theme tab query chrome>` renders the full themed page. It emits `vui-state` with `{tab, query}`.
+- `<vengrath-theme-picker>` and `<vengrath-archive>` provide the theme/index experience.
+- `VengrathUI.config({ themeBase, defaultTheme, fonts, hashLinks })` configures theme asset loading, default theme, font loading, and in-specimen hash links.
+- `VengrathUI.load(themeId)` loads a theme's assets. `VengrathUI.setTheme(themeId)` changes the global default for elements that follow it.
+- Timers, animation frames, and window listeners created by specimen initialisers are scoped to the mounted element and cleaned up when it is removed.
 
-* The specimen markup and initialisers are the original code, captured by executing each page's script (4 engine variants → 1 base + per-theme overrides).
-* Theme CSS is the original CSS: `html/:root → :host`, a real `<body>` element is kept inside the shadow root (so selectors and specificity are unchanged), and `rem` units are pinned (`--vui-rem`) so a host page's root font-size cannot change the design.
-* `test/parity.py` screenshots every card of every theme in the original page vs. the library: identical or sub-pixel text anti-aliasing differences only.
+## Adding a new theme — instructions for an AI developer
 
-## Deliberate differences from the originals
+**A theme is not complete unless it supports every component in the shared 63-component catalogue.** Do not create a theme that styles only a landing page, a handful of showcase elements, or a subset of the components. The same 63 specimens must remain available and usable under every theme. A new theme changes their appearance and may provide theme-specific markup/initialiser overrides, but it must not silently omit components.
 
-1. **Two latent bugs fixed** (they exist in your source pages and the pages hide the failure): *Pagination* (every theme) called `$$()` without its scope, so it never became interactive; *Star rating* in `cyberpunk-terminal` used `$` where `$$` was needed. See `build/patches.mjs`.
-2. The pages' final "integrity pass" crashes on a bad `$$('#lab-tabs …')` call, so panels were never marked `hidden`/`aria-*`; the library runs it (visually identical, better a11y).
-3. `href="#…"` links inside specimens never change the host page URL (`config({hashLinks:'allow'})` to disable).
-4. Single-component embeds always use the bare presentation and omit the theme page background/overlays unless `page` is set.
-5. Site-relative hero images (`/core/graphics/...`) are omitted.
+### 1. Locate the authoritative inputs
 
-## Not included
+The build reads the original theme source directory specified by `VUI_SRC` (default: `/mnt/user-data/uploads/`). It expects:
 
-`orient-express`, `curse-of-strahd` and `zlota-herezja` are listed in your index.html but their HTML files were not provided. Put them next to the others and run `node build/build.mjs` — they are picked up automatically.
+- `index.html`: the source theme catalogue. Its `const THEMES = [...]` array defines theme ids, display names, and palette metadata.
+- One standalone HTML file per theme, named to match the catalogue entry's `file` field (normally `<theme-id>.html`).
 
+The original HTML inputs are not currently represented as a complete editable source collection inside this package. Before implementing a theme, locate the actual `VUI_SRC` directory and inspect its `index.html` and representative source pages. Do not invent a replacement catalogue or assume a generated file in `dist/` is the original source.
 
-## Bare library (without gallery case wrappers)
+### 2. Add the theme source page and catalogue entry
 
-Open `bare-library.html` through a local HTTP server to browse all 63 components in the library's only single-component presentation. It uses the library's chrome-free rendering and does not rewrite the component markup or theme CSS. The gallery's labels and grid are host-page layout only; the original specimens are mounted directly inside each item.
+Create a new source page, for example `my-new-theme.html`, and add a corresponding entry to the `THEMES` array in the source `index.html`. Use a stable lowercase kebab-case id, such as `my-new-theme`; the HTML filename must match the catalogue's `file` value. Supply the theme's display name and palette metadata (`bar`, `text`, `accent`, `onAccent`) in the same shape as existing entries.
+
+The generator also discovers extra HTML files in the source directory, but relying on that fallback gives the theme generic metadata. Add the catalogue entry explicitly so the theme is named and represented consistently.
+
+### 3. Implement all 63 specimens in the new source page
+
+Use an existing complete theme page as the structural template. Preserve the engine script's specimen catalogue and ordering. The base capture is currently taken from `rich-art-deco.html`; other themes are compared against that base by specimen position and name. The new page must therefore define the **same 63 specimens**, in the same order, with compatible group metadata.
+
+The current catalogue is:
+
+1. Button
+2. Rotating infocard
+3. Audio-control button
+4. ColumnFade section transition
+5. Marquee ticker
+6. Hold-to-confirm button
+7. Magnetic button
+8. Radial menu
+9. Folding toolbar
+10. Dynamic island
+11. Button that becomes a form
+12. Tilt and glare card
+13. Compare wipe
+14. Fisheye dock
+15. Wheel picker
+16. Anchored popover
+17. Gooey segmented control
+18. Proximity type
+19. Hamburger navigation
+20. Morphing search bar
+21. Search bar with live suggestions
+22. Toast notification
+23. Modal dialog
+24. Tabbed content
+25. Toggle switch
+26. Progress indicator
+27. Skeleton loading state
+28. Filter chips
+29. Accordion
+30. Star rating
+31. Command palette
+32. Breadcrumb navigation
+33. Content carousel
+34. Stepper / multi-step flow
+35. Tooltip
+36. Password strength meter
+37. Spatial category carousel
+38. Date picker / calendar
+39. File upload dropzone
+40. Inline form validation
+41. Empty and error states
+42. Sortable data table
+43. Notification center
+44. Application sidebar navigation
+45. Mega menu
+46. Right-side drawer
+47. Multi-select dropdown
+48. Autocomplete field
+49. Multi-step form
+50. Pagination
+51. Context menu
+52. Confirmation dialog
+53. Full-screen loading state
+54. Connection / offline status
+55. Undoable action
+56. Radio group
+57. Text input
+58. Textarea
+59. Slider
+60. Popover
+61. Link
+62. Cite
+63. File navigation list
+
+Each specimen must have its corresponding `add(name, how, why, html, init)` definition: a meaningful preview, concise usage guidance, a description, and a working initializer wherever the specimen is interactive. Do not copy only the CSS or page chrome and assume that creates the components. Preserve the specimen names and group assignments; the generator uses these to build the shared catalogue and to compare theme overrides.
+
+A theme may intentionally change a specimen's HTML or initializer, but those changes must be deliberate and complete. Keep the same underlying component purpose, interaction contract, accessibility behavior, and component identity. Avoid changing the catalogue order, names, or group metadata just to make the new theme fit.
+
+### 4. Design the theme CSS for the full catalogue
+
+Style the entire set of 63 specimens, not just the page shell. Inspect the class names and markup in the existing source pages and make sure every component has a coherent treatment in the new theme. Include the common primitives as well as each component-specific structure: typography, surfaces, borders, controls, focus states, selected/disabled states, feedback states, overlays, responsive behavior, and reduced-motion behavior.
+
+Theme CSS is transformed by `build/css.mjs` and inserted into each component's Shadow DOM. Follow the existing CSS conventions:
+
+- Use `:root` or `html` for theme tokens; the build converts these to `:host`.
+- `body` is a real element inside the shadow root. Its styles are scoped to that shadow tree, not the host page.
+- Keep reusable design tokens on `:host` (for example background, foreground, muted text, accent, border, and surface variables).
+- Use the existing specimen class names and selectors. Do not rename classes unless you also update the corresponding specimen markup and initialiser consistently.
+- Keep component-specific surfaces intentional. A card, modal, menu, tooltip, input, or carousel may need its own visible surface even though the single-component embed is bare.
+- Do not let page-level backgrounds, fixed overlays, decorative rails, or page frames appear behind every individual bare component. Bare mode suppresses page chrome; use component-scoped elements for decoration that belongs to a specimen.
+- Provide visible keyboard focus, readable contrast, usable disabled/selected states, and reduced-motion handling.
+- Avoid global selectors or fixed-position decorations that escape the specimen's intended surface. Remember that theme CSS is applied separately inside each mounted component's shadow root.
+
+The generator writes the transformed CSS to `dist/themes/my-new-theme.css`. Do not hand-edit that generated file as the permanent implementation; edit the source theme HTML's stylesheet and rebuild.
+
+### 5. Build and verify
+
+From the package directory, install the build dependencies and run the generator with the source directory set:
+
+```bash
+npm install
+VUI_SRC=/path/to/original-theme-sources node build/build.mjs
+```
+
+The build should emit the new theme in `dist/manifest.json`, a CSS file at `dist/themes/my-new-theme.css`, and updated runtime variants. The standard runtime loads the separate CSS file; the bundle variants inline all theme CSS. Publish the updated runtime **and** the complete `dist/themes/` directory together. Publishing only the JavaScript or only the new CSS is insufficient.
+
+Then verify all of the following:
+
+1. `dist/manifest.json` lists the new theme and still lists all 63 components.
+2. The new theme renders all 63 components in `demo/components.html`; switch to it using the visual-style selector.
+3. Exercise every interactive specimen, including keyboard interaction, validation, open/close states, selected states, and responsive layouts where applicable.
+4. Check single-component bare embeds as well as the full gallery. Bare embeds must not inherit page backgrounds or page-frame decorations, while intentional component surfaces remain.
+5. Run the screenshot parity suite against the original source pages where available: `python test/parity.py my-new-theme`. Review visual differences rather than accepting a successful build alone.
+6. Check browser console/network errors and verify the theme CSS, fonts, and any required assets load from the published paths.
+
+A theme should not be considered finished until all 63 specimens have been reviewed in the new theme. A successful build only proves that the generator could parse and emit the files; it does not prove complete visual coverage or working interactions.
+
+### 6. Keep the source and generated runtime in sync
+
+The generator assembles the runtime from `src/vengrathUI.src.js`. Shared runtime behavior and bare-mode fixes belong in that source template. If you change the runtime source, rebuild the distribution rather than making an isolated edit to `dist/vengrathUI.js`. Commit the source changes, the generated runtime files, the new theme CSS, and the updated manifest together.
+
+## How visual parity works
+
+The specimen markup and initialisers are captured from the original theme engine scripts. The first theme (`rich-art-deco.html`) is the base catalogue; the other themes store differences as per-theme overrides. Theme CSS is transformed for Shadow DOM: `html`/`:root` become `:host`, a real `body` element remains inside the shadow root, and `rem` units are pinned so the host page's root font size cannot change the design.
+
+`test/parity.py` compares screenshots of the original pages against the generated gallery. This is a visual regression check, not a substitute for testing component behavior.
+
+## Deliberate differences from the original pages
+
+1. Two latent initializer bugs are repaired: Pagination used `$$()` without its scope, and Star rating in Cyberpunk Terminal used `$` where `$$` was required. See `build/patches.mjs`.
+2. The original pages' final integrity pass contains a bad `$$('#lab-tabs …')` call. The library handles the panel state itself.
+3. In-specimen `href="#…"` links do not change the host page URL by default; configure `hashLinks: 'allow'` to permit them.
+4. Single-component embeds use the bare presentation and suppress page-level theme backgrounds/overlays unless the `page` attribute is set. Component-level surfaces remain part of the component design.
+5. Site-relative hero images (for example `/core/graphics/...`) are omitted.
+
+## Themes currently included
+
+The generated manifest currently contains these 19 themes:
+
+- Arcane Dark Academia (`arcane-dark-academia`)
+- Flowery Garden (`flowery-garden`)
+- Rich Art Deco (`rich-art-deco`)
+- Blood Red Snow White (`blood-red-snow-white`)
+- Vengrath Editorial (`vengrath-editorial`)
+- Vice City After Dark (`vice-city-after-dark`)
+- Cyberpunk Terminal (`cyberpunk-terminal`)
+- Odyssey (`odyssey`)
+- Opéra des Ombres (`opera-des-ombres`)
+- Ghoul Hour (`ghoul-hour`)
+- Bal Szeptanych Masek (`bal-szeptanych-masek`)
+- Lost Mine of Phandelver (`lost-mine-of-phandelver`)
+- Dwarven Runes (`dwarven-runes`)
+- Icespire Peak (`icespire-peak`)
+- Masks of Nyarlathotep (`masks-of-nyarlathotep`)
+- Belle Époque Romana (`belle-epoque-romana`)
+- Orbital Wall (`orbital-wall`)
+- Modular Rack (`modular-rack`)
+- Rise of the Drow (`rise-of-the-drow`)
+
+The source catalogue also references `orient-express`, `curse-of-strahd`, and `zlota-herezja`, but their original HTML inputs were not present when the current manifest was generated. They are not included in the 19 built themes.
+
+## Demos
+
+Run a local HTTP server from the package directory:
 
 ```bash
 python -m http.server 8000
 ```
 
-Open `http://localhost:8000/bare-library.html`. The page starts with Flowery Garden and lets you switch among the 19 included themes, search components, and filter by category.
-
-Note: the bare presentation is best-effort. It removes the outer specimen/card chrome; it does not promise to remove decorative elements that are part of an individual component's own design.
+Open `http://localhost:8000/demo/components.html` for the all-component theme explorer, `http://localhost:8000/demo/index.html` for the archive, or `http://localhost:8000/bare-library.html` for the bare component catalogue. The component explorer starts with Flowery Garden and allows switching among the themes in the runtime catalogue.
