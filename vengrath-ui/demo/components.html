@@ -15,9 +15,6 @@
   label{font-size:13px;color:#c6ccda}
   select{min-width:min(280px,80vw);padding:10px 38px 10px 12px;border:1px solid #596174;border-radius:8px;background:#282c37;color:#f5f6fa;font:inherit}
   #status{min-height:1.5em;margin:0 0 18px;color:#aeb6c6;font-size:13px}
-  .theme-previews{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 14px;padding:12px 14px;border:1px solid #41495b;border-radius:10px;background:#222632;color:#c6ccda;font-size:13px}
-  .theme-previews a{color:#e5c4d2;text-decoration:underline;text-underline-offset:3px}
-  .theme-previews a:hover{color:#fff}
   #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:20px;align-items:start}
   #grid vengrath-ui{display:block;width:100%;--vui-max-width:100%}
   @media(max-width:600px){body{padding:16px}header{align-items:stretch}.controls{width:100%}.controls label{width:100%}select{width:100%}}
@@ -36,11 +33,6 @@
     </select>
   </div>
 </header>
-<nav class="theme-previews" aria-label="Standalone theme previews">
-  <strong>New theme previews:</strong>
-  <a href="../../experiments/UIUX/void-and-silk.html">Void &amp; Silk</a>
-  <a href="../../experiments/UIUX/moonlit-kingdom.html">Moonlit Kingdom</a>
-</nav>
 <p id="status" role="status" aria-live="polite">Loading Vengrath UI…</p>
 <div id="grid"></div>
 <script src="../dist/vengrathUI.js"></script>
