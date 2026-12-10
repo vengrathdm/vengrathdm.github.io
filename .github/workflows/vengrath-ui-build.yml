@@ -3,6 +3,7 @@ name: Build Vengrath UI distribution
 on:
   push:
     branches:
+      - main
       - feat/orient-express-vengrath-ui
     paths:
       - "vengrath-ui/**"
@@ -38,10 +39,13 @@ jobs:
           node --input-type=module -e '
             import fs from "node:fs";
             const manifest = JSON.parse(fs.readFileSync("dist/manifest.json", "utf8"));
-            if (!manifest.themes.some(theme => theme.id === "orient-express")) throw new Error("Orient Express missing from generated manifest");
+            for (const id of ["orient-express", "void-and-silk", "moonlit-kingdom"]) {
+              if (!manifest.themes.some(theme => theme.id === id)) throw new Error(id + " missing from generated manifest");
+              if (!fs.existsSync(`dist/themes/${id}.css`)) throw new Error(id + " CSS was not generated");
+            }
             if (manifest.missingThemes?.length) throw new Error("Missing theme sources: " + manifest.missingThemes.join(", "));
             if (manifest.components.length !== 63) throw new Error("Expected 63 components, found " + manifest.components.length);
-            if (!fs.existsSync("dist/themes/orient-express.css")) throw new Error("Orient Express CSS was not generated");
+
             if (!fs.existsSync("dist/vengrathUI.d.ts")) throw new Error("TypeScript declarations were lost during generation");
             console.log("Verified", manifest.themes.length, "themes and", manifest.components.length, "components.");
           '
@@ -53,6 +57,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "Generated distribution is already up to date."
           else
-            git commit -m "build(vengrath-ui): generate Orient Express theme [skip ci]"
+            git commit -m "build(vengrath-ui): regenerate theme distribution [skip ci]"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
