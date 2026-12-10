@@ -48,8 +48,8 @@ main{padding:24px clamp(18px,4vw,54px) 70px}
   const count = document.getElementById('count');
   const empty = document.getElementById('empty');
 
-  // Bare is the library's own chrome-free mounting mode; no component internals are rewritten.
-  VengrathUI.config({ defaultTheme: 'flowery-garden', defaultMode: 'bare' });
+  // Single-component embeds are always bare; no component internals are rewritten.
+  VengrathUI.config({ defaultTheme: 'flowery-garden' });
 
   const groups = VengrathUI.groups;
   groups.forEach(g => group.add(new Option(g.label, g.id)));
@@ -64,7 +64,7 @@ main{padding:24px clamp(18px,4vw,54px) 70px}
     const label = document.createElement('h2');
     label.textContent = c.name;
     item.append(label);
-    VengrathUI.mount(item, c.id, { mode: 'bare' });
+    VengrathUI.mount(item, c.id);
     grid.append(item);
     return item;
   });
