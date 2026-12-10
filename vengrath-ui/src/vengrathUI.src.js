@@ -21,7 +21,6 @@ const cfg = {
   defaultTheme: THEMES.length ? THEMES[0].id : null,
   fonts: true,          // inject the Google Fonts <link> each theme needs into <head>
   hashLinks: 'block',   // 'block': in-specimen href="#…" links never change the host page URL; 'allow': leave them alone
-  defaultMode: 'card',
 };
 const THEME_BY_ID = Object.fromEntries(THEMES.map(t => [t.id, t]));
 const listeners = new Set(); // elements following the global default theme
@@ -44,7 +43,7 @@ const specsFor = theme => SPEC.map(b => specFor(theme, b));
 
 /* ───────────────────────── theme CSS / fonts ───────────────────────── */
 const BASE_CSS = ':host{all:initial;display:block;--vui-rem:16px;-webkit-text-size-adjust:100%}:host([hidden]){display:none}'
-  + ':host([component]:not([mode=stage]):not([mode=bare])){max-width:var(--vui-max-width,420px)}';
+  + ':host([component]){max-width:var(--vui-max-width,420px)}';
 /* Inherited properties that would otherwise leak in from the host page (host rules like `*{letter-spacing:…}` beat :host rules).
    Declared on <body> first, so any theme `body{…}` rule (later in the cascade, same specificity) still wins — 1:1 with the original page. */
 const ISOLATE_CSS = 'body{letter-spacing:initial;word-spacing:initial;text-transform:initial;text-indent:initial;text-align:initial;text-align-last:initial;text-shadow:initial;white-space:initial;line-height:initial;font:initial;color:initial;direction:initial;cursor:initial;visibility:initial;hyphens:initial;word-break:initial;overflow-wrap:initial;list-style:initial;quotes:initial;tab-size:initial;font-kerning:initial;text-rendering:initial;font-feature-settings:initial;font-variation-settings:initial;writing-mode:initial;text-orientation:initial;-webkit-text-size-adjust:100%;-webkit-font-smoothing:initial;-webkit-text-fill-color:initial;caret-color:initial;accent-color:initial;color-scheme:initial}';
@@ -59,12 +58,11 @@ const FIX_CSS = [
   'body.vui-embed #lab-panels>.tab-panel{gap:0!important;padding:0!important;margin:0!important;grid-template-columns:minmax(0,1fr)!important;column-count:1!important;columns:auto!important}',
   'body.vui-embed #lab-panels>.tab-panel>article{grid-column:1/-1!important;width:auto!important;max-width:none!important;margin:0!important}',
   ':host([component]:not([page])){background:transparent!important}',
-  'body.vui-stage .spec-name,body.vui-stage .spec-try,body.vui-stage .spec-use{display:none!important}',
   'body.vui-bare .spec-name,body.vui-bare .spec-try,body.vui-bare .spec-use{display:none!important}',
   'body.vui-bare article{background:none!important;border:0!important;padding:0!important;box-shadow:none!important;outline:0!important;clip-path:none!important;filter:none!important;min-height:0!important}',
   'body.vui-bare article::before,body.vui-bare article::after{display:none!important}',
-  'body.vui-stage article,body.vui-bare article{display:block!important;grid-template-rows:none!important;grid-template-areas:none!important}',
-  'body.vui-stage .spec-display,body.vui-bare .spec-display{grid-area:auto!important;grid-row:auto!important;grid-column:auto!important}',
+  'body.vui-bare article{display:block!important;grid-template-rows:none!important;grid-template-areas:none!important}',
+  'body.vui-bare .spec-display{grid-area:auto!important;grid-row:auto!important;grid-column:auto!important}',
   'body.vui-bare .spec-display{padding:0!important;margin:0!important}',
   'body.vui-bare .s{border:0!important;background:none!important;box-shadow:none!important;margin:0!important}',
   /* theme-picker chips: keep every ancestor selector matching, but remove all of the page's boxes (id repeated to out-rank any theme rule) */
@@ -205,17 +203,15 @@ const BaseEl = typeof HTMLElement === 'undefined' ? class {} : HTMLElement;
 let uid = 0;
 
 class VengrathElement extends BaseEl {
-  static get observedAttributes() { return ['component', 'theme', 'mode', 'height', 'page']; }
+  static get observedAttributes() { return ['component', 'theme', 'height', 'page']; }
   constructor() { super(); this._shadow = this.attachShadow({ mode: 'open' }); this._token = 0; this._scope = null; this.ready = Promise.resolve(this); }
   connectedCallback() { if (!this.hasAttribute('theme')) listeners.add(this); wireOnce(this); this._render(); }
   disconnectedCallback() { listeners.delete(this); this._teardown(); }
   attributeChangedCallback(n, o, v) { if (this.isConnected && o !== v) this._render(); }
   get theme() { return this.getAttribute('theme') || cfg.defaultTheme; } set theme(v) { v == null ? this.removeAttribute('theme') : this.setAttribute('theme', v); }
   get component() { return this.getAttribute('component'); } set component(v) { this.setAttribute('component', v); }
-  get mode() { return this.getAttribute('mode') || cfg.defaultMode; } set mode(v) { this.setAttribute('mode', v); }
   /** The specimen's interactive stage (`.s`) — query inside it to read state or attach your own listeners. */
   get stage() { return this._shadow.querySelector('.s'); }
-  get card() { return this._shadow.querySelector('article'); }
   _teardown() { if (this._scope) { this._scope.destroy(); this._scope = null; } }
   _render() {
     const token = ++this._token;
@@ -231,8 +227,7 @@ class VengrathElement extends BaseEl {
       shadow.replaceChildren();
       await applyStyles(shadow, loaded);
       if (token !== this._token) return this;
-      const mode = ['card', 'stage', 'bare'].includes(this.mode) ? this.mode : 'card';
-      const body = makeBody('vui-embed vui-' + mode + (this.hasAttribute('page') ? ' vui-page' : ''));
+      const body = makeBody('vui-embed vui-bare' + (this.hasAttribute('page') ? ' vui-page' : ''));
       const gid = sp.group;
       body.innerHTML = `<div hidden aria-hidden="true"><input type="radio" class="archive-tab-radio" name="archive-section" id="tab-${gid}" value="${gid}" checked></div><main id="lab-panels"><section class="tab-panel" id="panel-${gid}" aria-label="${(GROUPS.find(g => g[0] === gid) || [])[1] || ''}"></section></main>`;
       shadow.append(body);
@@ -476,11 +471,12 @@ const VengrathUI = {
   themes: THEMES.map(t => ({ id: t.id, name: t.name, bar: t.bar, text: t.text, accent: t.accent, onAccent: t.onAccent, fonts: (t.fonts || []).slice(), title: t.title, description: t.description })),
   groups: GROUPS.map(([id, label, description]) => ({ id, label, description, components: COMPONENTS.filter(c => c.group === id).map(c => c.id) })),
   components: COMPONENTS,
-  /** Change global options: themeBase, defaultTheme, fonts, hashLinks ('block'|'allow'), defaultMode ('card'|'stage'|'bare'). */
+  /** Change global options: themeBase, defaultTheme, fonts, hashLinks ('block'|'allow'). */
   config(opts) {
     if (!opts) return Object.assign({}, cfg);
     if (opts.defaultTheme) getTheme(opts.defaultTheme);
-    const prev = cfg.defaultTheme; Object.assign(cfg, opts);
+    const prev = cfg.defaultTheme;
+    ['themeBase', 'defaultTheme', 'fonts', 'hashLinks'].forEach(key => { if (key in opts) cfg[key] = opts[key]; });
     if (cfg.themeBase && !/\/$/.test(cfg.themeBase)) cfg.themeBase += '/';
     if (cfg.defaultTheme !== prev) listeners.forEach(el => el._render());
     return Object.assign({}, cfg);
@@ -498,7 +494,6 @@ const VengrathUI = {
     const el = document.createElement('vengrath-ui');
     el.setAttribute('component', findSpec(name).id);
     if (opts.theme) el.setAttribute('theme', opts.theme);
-    if (opts.mode) el.setAttribute('mode', opts.mode);
     if (opts.height != null) el.setAttribute('height', opts.height);
     if (opts.page) el.setAttribute('page', '');
     if (opts.className) el.className = opts.className;
