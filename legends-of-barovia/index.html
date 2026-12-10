@@ -199,7 +199,7 @@ footer{position:relative;z-index:5;text-align:center;padding:10px 0 30px}footer 
 </section>
 
 <!-- KRONIKA -->
-<section class="pane" id="kronika" aria-label="Kronika"><div class="sh"><div class="k">Kronika drużyny · 15 sesji</div><h2>Kronika</h2><div class="emb"></div><p>Chronologia kampanii, notatki i nagrania sesji.</p></div>
+<section class="pane" id="kronika" aria-label="Kronika"><div class="sh"><div class="k">Kronika drużyny · 17 sesji</div><h2>Kronika</h2><div class="emb"></div><p>Chronologia kampanii, notatki i nagrania sesji.</p></div>
   <div class="tools"><label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg><input id="q" type="search" placeholder="Szukaj w kronice: Strahd, Irina, Vallaki…" aria-label="Szukaj w kronice"></label><div class="cnt" id="cnt"></div></div>
   <div class="stitch" id="stitch"></div><div id="acts"></div><div style="height:110px"></div></section>
 
@@ -211,7 +211,7 @@ footer{position:relative;z-index:5;text-align:center;padding:10px 0 30px}footer 
 <section class="pane" id="status" aria-label="Status"><div class="sh"><div class="k">Stan kampanii</div><h2>Status</h2><div class="emb"></div></div>
   <div class="wrap" style="padding-top:30px"><div class="stg">
     <div class="pnl rv"><div class="act2"><i></i>KAMPANIA AKTYWNA</div><h2 id="lastt" style="font-size:clamp(28px,3.4vw,40px)"></h2>
-      <div class="big"><div><b data-n="15">0</b><span>SESJI</span></div><div><b id="alive">0</b><span>ŻYWYCH</span></div><div><b data-n="1">0</b><span>POLEGŁY</span></div><div><b data-n="4">0</b><span>POZIOM+</span></div></div>
+      <div class="big"><div><b data-n="17">0</b><span>SESJI</span></div><div><b id="alive">0</b><span>ŻYWYCH</span></div><div><b data-n="1">0</b><span>POLEGŁY</span></div><div><b data-n="5">0</b><span>POZIOM+</span></div></div>
       <div class="k" style="margin-bottom:6px">Otwarte wątki</div><ul class="thr" id="thr"></ul></div>
     <div class="pnl rv"><div class="k" style="margin-bottom:8px">Drużyna</div><ul class="ros" id="ros"></ul>
       <div class="play"><button class="pb" id="pb" aria-label="Odtwórz motyw przewodni"><svg viewBox="0 0 24 24" id="pi"><path d="M7 4v16l13-8z"/></svg></button><div style="flex:1"><div class="pt">MOTYW PRZEWODNI<b>Into the Mists</b></div></div></div><canvas id="eq" width="500" height="70"></canvas></div>
@@ -297,7 +297,7 @@ SE.forEach(s=>{const b=document.createElement('button');b.dataset.n=s[0];b.style
 $('#q').addEventListener('input',render);render();
 
 /* ===== status ===== */
-const THR=[['Eskorta Iriny do Vallakii','Jej pochodzenie to wciąż niewyjaśniona zagadka (S2, S5).','#c1272d'],['Zaginione kości Świętego Andrala','Ukryty grób pod posadzką krypty; tropy: Bluto, Nikolaj i Carl (S11–12).','#2f6bb8'],['Izek i demoniczna ręka','Jego obsesja na punkcie Iriny wyszła na jaw w sklepie Blinskiego (S10–11).','#7a4390'],['Plan Rictavia','Zamierza zaatakować obóz Vistani; wspomina Rudolfa van Richtena (S13).','#1f7a52'],['Pierścień z pszczołą','Znaleziony w ubraniu pozostawionym przez Strahda (S7).','#d3a64a'],['Zadanie z winem','Dla Eliasza od Petry (S7) i problemy z dostawami u burmistrza (S10).','#d2692c']];
+const THR=[['Wampirze pomioty w Vallaki','Atak został niemal odparty; dwa pomioty uciekły i nadal ukrywają się gdzieś w mieście (S16–17).','#c1272d'],['Wiedźmy ze Starego Kościogrucha','Trzy wiedźmy z młyna i ich dawne porachunki z drużyną pozostają nierozwiązanym zagrożeniem (S8–10, S13–14).','#7a4390'],['Izek Strazni i demoniczna ręka','Obsesja Izeka na punkcie Iriny wyszła na jaw w sklepie Blinskiego; po śledztwie w sprawie Yeleny aresztował Horica Gincha (S10–11, S15).','#7a4390'],['Plan Rictavia','Rictavio zamierza zaatakować obóz Vistani; wspomina Rudolfa van Richtena (S13–14).','#1f7a52'],['Pierścień z pszczołą','Magiczny pierścień znaleziony w ubraniu pozostawionym przez Strahda; jego przeznaczenie pozostaje nieznane (S7).','#d3a64a'],['Champagne du le Stomp dla Petry','Drużyna ma zdobyć dla Petry rzadkie, stare wino, o które poprosił ją Eliasz (S7).','#d2692c'],['Dostawy wina do Vallaki','Przywrócenie regularnych dostaw z Czarodzieja Win — osobne zlecenie związane z problemami miasta (S10).','#d2692c'],['Milwoj i chłopiec','Kości św. Andrala wróciły już na miejsce; pozostaje bezpiecznie odprowadzić chłopca do Milwoja (S16–17).','#2f6bb8']];
 function stat(){const l=SE[SE.length-1];$('#lastt').textContent='Ostatnio: S'+String(l[0]).padStart(2,'0')+' · '+l[1];
  if(!$('#thr').children.length){$('#thr').innerHTML=THR.map(t=>`<li style="--c:${t[2]}"><b>${t[0]}</b><small>${t[1]}</small></li>`).join('');
   $('#ros').innerHTML=CH.map(c=>`<li class="${c.st==='Martwa'?'dead':''}" style="--bc:${BC[c.st]}"><div class="av" style="background-image:url(${PORT(c.n)})"></div><div><b>${c.name}</b><small>${c.cl.join(' / ')} · ${c.race}</small></div><em>${c.st.toUpperCase()}</em></li>`).join('')}
