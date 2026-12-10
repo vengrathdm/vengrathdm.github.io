@@ -12,10 +12,11 @@ with sync_playwright() as p:
     pg.add_script_tag(content=f"import V from '{U}/dist/vengrathUI.esm.js'; window.V=V; window.esmLoaded=true;",type='module'); pg.wait_for_function('window.esmLoaded')
     print('esm api:',pg.evaluate("[V.version,V.themes.length,V.components.length,V.groups.length]"))
     pg.evaluate("V.config({fonts:false});window.el=V.mount(document.body,'pagination',{theme:'dwarven-runes'});el.ready"); pg.wait_for_timeout(700)
+    assert pg.evaluate("({mode:el.mode ?? null,card:el.card ?? null,bare:el.shadowRoot.querySelector('body').classList.contains('vui-bare')})") == {'mode': None, 'card': None, 'bare': True}
     pg.locator('vengrath-ui .pui-page-buttons button').nth(1).click(); pg.wait_for_timeout(200)
     print('pagination after click:',pg.evaluate("el.stage.innerText.replace(/\\s+/g,' ').slice(0,80)"))
     pg.evaluate("el.theme='rich-art-deco';el.ready"); pg.wait_for_timeout(600)
-    print('retheme ok',pg.evaluate("el.theme+' '+!!el.card"))
+    print('retheme ok',pg.evaluate("el.theme+' '+!!el.stage"))
     pg.evaluate("el.remove()"); pg.wait_for_timeout(200)
     pg.evaluate("V.setTheme('opera-des-ombres');window.a=V.mount(document.body,'slider');a.ready"); pg.wait_for_timeout(700); print('default theme follows setTheme:',pg.evaluate("a.theme"))
     pg.evaluate("V.setTheme('ghoul-hour')"); pg.wait_for_timeout(1200); print('re-themed via global:',pg.evaluate("a.shadowRoot.adoptedStyleSheets.length"))
