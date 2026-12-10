@@ -1,0 +1,404 @@
+{
+  "name": "vengrath-ui",
+  "version": "1.0.0",
+  "themes": [
+    {
+      "id": "arcane-dark-academia",
+      "name": "Arcane Dark Academia"
+    },
+    {
+      "id": "flowery-garden",
+      "name": "Flowery Garden"
+    },
+    {
+      "id": "rich-art-deco",
+      "name": "Rich Art Deco"
+    },
+    {
+      "id": "blood-red-snow-white",
+      "name": "Blood Red Snow White"
+    },
+    {
+      "id": "vengrath-editorial",
+      "name": "Vengrath Editorial"
+    },
+    {
+      "id": "vice-city-after-dark",
+      "name": "Vice City After Dark"
+    },
+    {
+      "id": "cyberpunk-terminal",
+      "name": "Cyberpunk Terminal"
+    },
+    {
+      "id": "odyssey",
+      "name": "Odyssey"
+    },
+    {
+      "id": "opera-des-ombres",
+      "name": "Opéra des Ombres"
+    },
+    {
+      "id": "ghoul-hour",
+      "name": "Ghoul Hour"
+    },
+    {
+      "id": "bal-szeptanych-masek",
+      "name": "Bal Szeptanych Masek"
+    },
+    {
+      "id": "lost-mine-of-phandelver",
+      "name": "Lost Mine of Phandelver"
+    },
+    {
+      "id": "dwarven-runes",
+      "name": "Dwarven Runes"
+    },
+    {
+      "id": "icespire-peak",
+      "name": "Icespire Peak"
+    },
+    {
+      "id": "masks-of-nyarlathotep",
+      "name": "Masks of Nyarlathotep"
+    },
+    {
+      "id": "belle-epoque-romana",
+      "name": "Belle Époque Romana"
+    },
+    {
+      "id": "orbital-wall",
+      "name": "Orbital Wall"
+    },
+    {
+      "id": "modular-rack",
+      "name": "Modular Rack"
+    },
+    {
+      "id": "rise-of-the-drow",
+      "name": "Rise of the Drow"
+    }
+  ],
+  "missingThemes": [
+    "orient-express",
+    "curse-of-strahd",
+    "zlota-herezja"
+  ],
+  "components": [
+    {
+      "id": "button",
+      "name": "Button",
+      "group": "actions-controls"
+    },
+    {
+      "id": "rotating-infocard",
+      "name": "Rotating infocard",
+      "group": "content-display"
+    },
+    {
+      "id": "audio-control-button",
+      "name": "Audio-control button",
+      "group": "actions-controls"
+    },
+    {
+      "id": "columnfade-section-transition",
+      "name": "ColumnFade section transition",
+      "group": "transitions"
+    },
+    {
+      "id": "marquee-ticker",
+      "name": "Marquee ticker",
+      "group": "content-display"
+    },
+    {
+      "id": "hold-to-confirm-button",
+      "name": "Hold-to-confirm button",
+      "group": "actions-controls"
+    },
+    {
+      "id": "magnetic-button",
+      "name": "Magnetic button",
+      "group": "actions-controls"
+    },
+    {
+      "id": "radial-menu",
+      "name": "Radial menu",
+      "group": "menus"
+    },
+    {
+      "id": "folding-toolbar",
+      "name": "Folding toolbar",
+      "group": "menus"
+    },
+    {
+      "id": "dynamic-island",
+      "name": "Dynamic island",
+      "group": "feedback-status"
+    },
+    {
+      "id": "button-that-becomes-a-form",
+      "name": "Button that becomes a form",
+      "group": "data-collection"
+    },
+    {
+      "id": "tilt-and-glare-card",
+      "name": "Tilt and glare card",
+      "group": "content-display"
+    },
+    {
+      "id": "compare-wipe",
+      "name": "Compare wipe",
+      "group": "transitions"
+    },
+    {
+      "id": "fisheye-dock",
+      "name": "Fisheye dock",
+      "group": "navigation"
+    },
+    {
+      "id": "wheel-picker",
+      "name": "Wheel picker",
+      "group": "data-collection"
+    },
+    {
+      "id": "anchored-popover",
+      "name": "Anchored popover",
+      "group": "content-display"
+    },
+    {
+      "id": "gooey-segmented-control",
+      "name": "Gooey segmented control",
+      "group": "actions-controls"
+    },
+    {
+      "id": "proximity-type",
+      "name": "Proximity type",
+      "group": "content-display"
+    },
+    {
+      "id": "hamburger-navigation",
+      "name": "Hamburger navigation",
+      "group": "navigation"
+    },
+    {
+      "id": "morphing-search-bar",
+      "name": "Morphing search bar",
+      "group": "search-filter"
+    },
+    {
+      "id": "search-bar-with-live-suggestions",
+      "name": "Search bar with live suggestions",
+      "group": "search-filter"
+    },
+    {
+      "id": "toast-notification",
+      "name": "Toast notification",
+      "group": "feedback-status"
+    },
+    {
+      "id": "modal-dialog",
+      "name": "Modal dialog",
+      "group": "content-display"
+    },
+    {
+      "id": "tabbed-content",
+      "name": "Tabbed content",
+      "group": "navigation"
+    },
+    {
+      "id": "toggle-switch",
+      "name": "Toggle switch",
+      "group": "actions-controls"
+    },
+    {
+      "id": "progress-indicator",
+      "name": "Progress indicator",
+      "group": "feedback-status"
+    },
+    {
+      "id": "skeleton-loading-state",
+      "name": "Skeleton loading state",
+      "group": "feedback-status"
+    },
+    {
+      "id": "filter-chips",
+      "name": "Filter chips",
+      "group": "search-filter"
+    },
+    {
+      "id": "accordion",
+      "name": "Accordion",
+      "group": "content-display"
+    },
+    {
+      "id": "star-rating",
+      "name": "Star rating",
+      "group": "data-collection"
+    },
+    {
+      "id": "command-palette",
+      "name": "Command palette",
+      "group": "menus"
+    },
+    {
+      "id": "breadcrumb-navigation",
+      "name": "Breadcrumb navigation",
+      "group": "navigation"
+    },
+    {
+      "id": "content-carousel",
+      "name": "Content carousel",
+      "group": "content-display"
+    },
+    {
+      "id": "stepper-multi-step-flow",
+      "name": "Stepper / multi-step flow",
+      "group": "navigation"
+    },
+    {
+      "id": "tooltip",
+      "name": "Tooltip",
+      "group": "feedback-status"
+    },
+    {
+      "id": "password-strength-meter",
+      "name": "Password strength meter",
+      "group": "data-collection"
+    },
+    {
+      "id": "spatial-category-carousel",
+      "name": "Spatial category carousel",
+      "group": "content-display"
+    },
+    {
+      "id": "date-picker-calendar",
+      "name": "Date picker / calendar",
+      "group": "data-collection"
+    },
+    {
+      "id": "file-upload-dropzone",
+      "name": "File upload dropzone",
+      "group": "data-collection"
+    },
+    {
+      "id": "inline-form-validation",
+      "name": "Inline form validation",
+      "group": "data-collection"
+    },
+    {
+      "id": "empty-and-error-states",
+      "name": "Empty and error states",
+      "group": "feedback-status"
+    },
+    {
+      "id": "sortable-data-table",
+      "name": "Sortable data table",
+      "group": "content-display"
+    },
+    {
+      "id": "notification-center",
+      "name": "Notification center",
+      "group": "feedback-status"
+    },
+    {
+      "id": "application-sidebar-navigation",
+      "name": "Application sidebar navigation",
+      "group": "navigation"
+    },
+    {
+      "id": "mega-menu",
+      "name": "Mega menu",
+      "group": "menus"
+    },
+    {
+      "id": "right-side-drawer",
+      "name": "Right-side drawer",
+      "group": "navigation"
+    },
+    {
+      "id": "multi-select-dropdown",
+      "name": "Multi-select dropdown",
+      "group": "search-filter"
+    },
+    {
+      "id": "autocomplete-field",
+      "name": "Autocomplete field",
+      "group": "search-filter"
+    },
+    {
+      "id": "multi-step-form",
+      "name": "Multi-step form",
+      "group": "data-collection"
+    },
+    {
+      "id": "pagination",
+      "name": "Pagination",
+      "group": "navigation"
+    },
+    {
+      "id": "context-menu",
+      "name": "Context menu",
+      "group": "menus"
+    },
+    {
+      "id": "confirmation-dialog",
+      "name": "Confirmation dialog",
+      "group": "actions-controls"
+    },
+    {
+      "id": "full-screen-loading-state",
+      "name": "Full-screen loading state",
+      "group": "feedback-status"
+    },
+    {
+      "id": "connection-offline-status",
+      "name": "Connection / offline status",
+      "group": "feedback-status"
+    },
+    {
+      "id": "undoable-action",
+      "name": "Undoable action",
+      "group": "feedback-status"
+    },
+    {
+      "id": "radio-group",
+      "name": "Radio group",
+      "group": "actions-controls"
+    },
+    {
+      "id": "text-input",
+      "name": "Text input",
+      "group": "data-collection"
+    },
+    {
+      "id": "textarea",
+      "name": "Textarea",
+      "group": "data-collection"
+    },
+    {
+      "id": "slider",
+      "name": "Slider",
+      "group": "actions-controls"
+    },
+    {
+      "id": "popover",
+      "name": "Popover",
+      "group": "content-display"
+    },
+    {
+      "id": "link",
+      "name": "Link",
+      "group": "content-display"
+    },
+    {
+      "id": "cite",
+      "name": "Cite",
+      "group": "content-display"
+    },
+    {
+      "id": "file-navigation-list",
+      "name": "File navigation list",
+      "group": "navigation"
+    }
+  ]
+}
