@@ -9,7 +9,7 @@
 | Custom element | `<vengrath-ui>` |
 | Gallery element | `<vengrath-gallery>` |
 
-Vengrath UI contains **63 interactive component specimens and 22 visual themes**. Each specimen is packaged as a Shadow-DOM web component. Themes share the same component catalogue and change the visual language, not the available component set.
+Vengrath UI contains **63 interactive component specimens and 23 visual themes**. Each specimen is packaged as a Shadow-DOM web component. Themes share the same component catalogue and change the visual language, not the available component set.
 
 ## Quick start
 
@@ -59,7 +59,7 @@ Components can be addressed by display name, slug, or id. The catalogues are exp
 | `demo/index.html`, `demo/embed.html`, `bare-library.html` | Archive, embed, and bare-library demonstrations. |
 | `test/parity.py` | Screenshot comparison of original theme pages against the generated gallery. |
 
-The original theme HTML inputs are build inputs, not the generated CSS in `dist/`. The generator reads them from `VUI_SRC`, which defaults to `../experiments/UIUX/` relative to this package. That directory contains `index.html` and the original theme HTML files, including Orient Express. Override `VUI_SRC` only when intentionally building from a different complete source collection. The repository's `dist/` is generated output; do not treat an edited generated CSS file as the source of truth.
+The original theme HTML inputs are build inputs, not the generated CSS in `dist/`. The generator reads them from `VUI_SRC`, which defaults to `../experiments/UIUX/` relative to this package. That directory contains `index.html` and the original theme HTML files, including Orient Express and Hyborian Metal. Override `VUI_SRC` only when intentionally building from a different complete source collection. The repository's `dist/` is generated output; do not treat an edited generated CSS file as the source of truth.
 
 ## Elements and API
 
