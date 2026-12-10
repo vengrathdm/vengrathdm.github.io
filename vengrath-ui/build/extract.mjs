@@ -27,6 +27,7 @@ export function captureSpecimens(engine){
   const end = lines.findIndex(l => l.includes('/* Final archive integrity pass'));
   const head = lines.slice(0, 7).join('\n'); // M,$,$$,on,clamp,specimenGroups,groupFor
   const meta = lines.find(l => l.startsWith('const groupMeta'));
+  const declarations = engine.slice(engine.indexOf('const specimenGroups'), engine.indexOf('const groupMeta'));
   const body = lines.slice(start, end).join('\n');
   const captured = [];
   const sandbox = {
@@ -36,7 +37,7 @@ export function captureSpecimens(engine){
   };
   const code = `
     const M=null,$=()=>null,$$=()=>[],on=()=>{},clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-    ${lines.slice(3, 5).join('\n')}
+    ${declarations}
     ${meta}
     const add=(name,how,why,html,init)=>__cap(name,how,why,html,init);
     ${body}
