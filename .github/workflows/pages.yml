@@ -4,6 +4,20 @@ on:
   push:
     branches:
       - main
+    # The Pages assembler copies nearly all repository content, so keep a broad
+    # source filter while excluding tooling and files that cannot affect the site.
+    # Re-include this workflow so changes to the deployment pipeline are tested.
+    paths:
+      - '**'
+      - '!.github/**'
+      - '!desktop-tools/**'
+      - '!build-reports/**'
+      - '!dist/**'
+      - '!README.md'
+      - '!FILE-MAP.md'
+      - '!.editorconfig'
+      - '!.gitignore'
+      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 concurrency:
@@ -24,6 +38,10 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            vengrath-ui/package-lock.json
+            VVNovelMaker/package-lock.json
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
