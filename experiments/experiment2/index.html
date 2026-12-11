@@ -100,6 +100,7 @@
 </head>
 <body>
 <main class="app">
+  <audio id="background-music" src="./music.mp3" autoplay loop preload="auto"></audio>
   <div class="stage" id="stage" aria-label="Animated Christmas logic kinetic typography">
     <section class="scene s1 active" data-start="0" data-end="4">
       <span class="line l1"><span>Mariah Carey</span> <span class="red">does not want</span></span>
@@ -147,6 +148,23 @@
     showScene(current);
     requestAnimationFrame(tick);
   }
+
+  const music = document.getElementById('background-music');
+  music.loop = true;
+
+  // Audible autoplay is subject to the browser's autoplay policy.
+  const startMusic = () => {
+    const attempt = music.play();
+    if (attempt && typeof attempt.catch === 'function') {
+      attempt.catch(() => {
+        // Most browsers require a user gesture before allowing audible playback.
+      });
+    }
+  };
+
+  startMusic();
+  window.addEventListener('pointerdown', startMusic, { once: true });
+  window.addEventListener('keydown', startMusic, { once: true });
 
   showScene(0);
   requestAnimationFrame(tick);
