@@ -1,6 +1,33 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vengrath UI — Chronicle component</title>
-<style>:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;padding:24px;background:#1b1d24;color:#e8eaf0;font:15px/1.5 system-ui,sans-serif}header{max-width:1100px;margin:0 auto 20px;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}h1{font-size:clamp(1.5rem,4vw,2.3rem);margin:0}.intro{max-width:680px;color:#aeb6c6;margin:8px 0 0}label{display:grid;gap:6px;color:#c6ccda;font-size:13px}select{font:inherit;color:#f5f6fa;background:#282c37;border:1px solid #596174;border-radius:8px;padding:10px 12px;min-width:min(300px,80vw)}main{max-width:1100px;margin:auto}.hint{color:#aeb6c6;font-size:12px;margin:16px 0}@media(max-width:600px){body{padding:14px}header{align-items:stretch}select{width:100%}}</style></head>
-<body><header><div><h1>Chronicle / Kronika</h1><p class="intro">A persistent session archive with five distinct presentation systems. Switch the theme to compare structure, not merely color.</p></div><label>Presentation<select id="theme"><option value="legends-of-barovia">Legends of Barovia — stitched archive</option><option value="ghoul-hour">Ghoul Hour — night-watch thread</option><option value="ksiazeta-heartwell">Książęta Heartwell — case reports</option><option value="odyssey">Odyssey — voyage log</option><option value="blood-red-snow-white">Blood Red Snow White — broken mirror</option></select></label></header>
-<main><vengrath-chronicle id="chronicle" campaign="vengrath-chronicle-demo" title="Kronika" subtitle="Session archive · notes · recordings"></vengrath-chronicle><p class="hint">Entries are stored locally in this browser under this demo campaign. Export JSON to back up or move the archive.</p></main>
-<script src="../src/chronicle.js"></script><script>const c=document.getElementById('chronicle'),p=document.getElementById('theme');p.addEventListener('change',()=>c.setAttribute('theme',p.value));c.setAttribute('theme',p.value);</script></body></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vengrath UI — Chronicle / Kronika</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#11141b;color:#e8eaf0;font:15px/1.55 system-ui,sans-serif}
+.site-head{padding:42px 24px 34px;background:radial-gradient(ellipse at 50% 0,#29344b,#11141b 70%);border-bottom:1px solid #ffffff20}.site-head>div,.campaigns{max-width:1180px;margin:auto}.eyebrow{font:700 11px system-ui;letter-spacing:.24em;color:#d3a64a}.site-head h1{font:600 clamp(2.2rem,6vw,4.6rem)/.98 Georgia,serif;margin:10px 0;color:#f0e5cf}.site-head p{max-width:720px;color:#b8c2ce;margin:12px 0 0}.campaigns{padding:28px 20px 90px;display:grid;gap:46px}.campaign{min-width:0}.campaign-head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 12px}.campaign-head h2{font:600 clamp(1.35rem,3vw,2rem) Georgia,serif;margin:4px 0;color:#f0e5cf}.campaign-head p{margin:0;color:#9da8b9;font-size:13px}.loading{padding:26px;border:1px dashed #647086;color:#aeb6c6}.error{color:#ff9b9b}.site-foot{padding:28px;text-align:center;border-top:1px solid #ffffff20;color:#778196;font-size:11px;letter-spacing:.16em}
+@media(min-width:900px){.campaigns{gap:64px}.campaign-head{margin-bottom:18px}}
+</style></head>
+<body>
+<header class="site-head"><div><div class="eyebrow">VENGRATH UI · COMPONENT SPECIMEN</div><h1>Chronicle / Kronika</h1><p>A reusable session archive engine, rendered through five campaign-specific visual and interaction systems. These are separate compositions, not a palette selector: each archive keeps its own chronology, information hierarchy, and campaign records.</p></div></header>
+<main class="campaigns" id="campaigns"><div class="loading" id="loading">Loading the five source archives…</div></main>
+<footer class="site-foot">VENGRATH UI · CHRONICLE ENGINE · LOCAL BROWSER STORAGE</footer>
+<script src="../src/chronicle.js"></script>
+<script>
+(async()=>{
+ const root=document.getElementById('campaigns'),loading=document.getElementById('loading');
+ const get=async path=>{const r=await fetch(path);if(!r.ok)throw Error('Could not load '+path+' ('+r.status+')');return r.json()};
+ const campaign=(id,title,sub,theme,entries)=>{const section=document.createElement('section');section.className='campaign';const head=document.createElement('header');head.className='campaign-head';head.innerHTML='<div><div class="eyebrow">'+id.replaceAll('-',' ').toUpperCase()+'</div><h2>'+title+'</h2><p>'+sub+'</p></div>';const el=document.createElement('vengrath-chronicle');el.setAttribute('campaign',id);el.setAttribute('theme',theme);el.setAttribute('title',title);el.setAttribute('subtitle',sub);el.setAttribute('entries',JSON.stringify(entries));section.append(head,el);root.append(section)};
+ try{
+  const [barovia,ghoul,blood,odyssey,odysseyRecords,heartwellHtml]=await Promise.all([
+   get('/legends-of-barovia/content.json'),get('/ghoul-hour/content.json'),get('/blood-red-snow-white/content.json'),get('/odyssey/chronicle.json'),get('/odyssey/chronicle-records.json'),fetch('/ksiazeta-heartwell/').then(r=>r.text())
+  ]);
+  loading.remove();
+  campaign('legends-of-barovia','Legends of Barovia','Stitched acts · ribbon index · expandable session folios','legends-of-barovia',barovia.chronicle.sessions.map(s=>({number:String(s.sessionNumber).padStart(2,'0'),title:s.title,summary:s.description,recordings:(s.recordings||[]).map((r,i)=>({label:'Nagranie'+((s.recordings||[]).length>1?' '+(i+1):''),url:r.url}))})));
+  campaign('ghoul-hour','Ghoul Hour','Night-watch thread · clock-face session markers · expandable entries','ghoul-hour',ghoul.chronicle.sessions.map(s=>({number:String(s.sessionNumber).padStart(2,'0'),title:s.title,summary:s.description,recordings:s.recordings||[]})));
+  const doc=new DOMParser().parseFromString(heartwellHtml,'text/html');
+  const reports=[...doc.querySelectorAll('#campaignNotes .report-entry')].map(e=>({number:e.querySelector('.num')?.textContent.trim()||'',title:e.querySelector('.report-head h3')?.textContent.trim()||'Raport',date:e.querySelector('.date')?.textContent.trim()||'',summary:[...e.querySelectorAll('.report-body-inner > p')].map(p=>p.textContent.trim()).join('\n\n'),thumbnail:e.querySelector('.session-thumbnail img')?.getAttribute('src')?new URL(e.querySelector('.session-thumbnail img').getAttribute('src'),location.origin).href:'',recordings:[...e.querySelectorAll('.session-youtube')].map(a=>({label:'YOUTUBE',url:a.href}))}));
+  campaign('ksiazeta-heartwell','Książęta Heartwell','Formal case register · dated reports · YouTube evidence links','ksiazeta-heartwell',reports);
+  const recMap=new Map((odysseyRecords.sessions||[]).map(s=>[String(s.sessionNumber),s]));
+  campaign('odyssey','Odyssey','Narrative voyage log · ordered session seals · individual recap files','odyssey',odyssey.sessions.map(s=>{const r=recMap.get(String(s.sessionNumber))||{};return {number:String(s.sessionNumber).padStart(2,'0'),title:s.title,summary:r.teaser||s.description,notes:r.summary||'',recordings:s.recordings||[]}}));
+  campaign('blood-red-snow-white','Blood Red Snow White','Five broken-glass chapters · selectable mirror shards · story panel','blood-red-snow-white',blood.chronicle.sessions.map(s=>({number:s.sessionNumber,title:s.title,summary:s.description,recordings:s.recordings||[]})));
+ }catch(e){loading.classList.add('error');loading.textContent='Archive loading failed: '+e.message;console.error(e)}
+})();
+</script></body></html>
