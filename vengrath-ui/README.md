@@ -258,3 +258,20 @@ python -m http.server 8000
 ```
 
 Open `http://localhost:8000/demo/components.html` for the all-component theme explorer, `http://localhost:8000/demo/index.html` for the archive, or `http://localhost:8000/bare-library.html` for the bare component catalogue. The component explorer starts with Flowery Garden and allows switching among the themes in the runtime catalogue.
+
+
+## Chronicle / Kronika — session archive
+
+Chronicle is an optional standalone custom element, separate from the 63-specimen gallery catalogue:
+
+```html
+<script src="src/chronicle.js"></script>
+<vengrath-chronicle campaign="my-campaign" theme="ghoul-hour"
+  title="Kronika" subtitle="Session archive · notes · recordings"></vengrath-chronicle>
+```
+
+The five presentation templates are `legends-of-barovia`, `ghoul-hour`, `ksiazeta-heartwell`, `odyssey`, and `blood-red-snow-white`. They implement different information architectures: searchable stitched archive, clock-marked thread, case-report ledger, voyage log, and broken-mirror selector.
+
+Each campaign identifier has an independent browser-local archive. Chronicle supports session creation, editing and deletion; number, title, date, chapter, location, summary, full notes, tags and recording URLs; live search and tag filters; and JSON import/export. The element exposes `archive`, `addSession(data)`, `updateSession(id, data)`, `deleteSession(id)`, `exportJSON()`, and `importJSON(value)`, and emits `chronicle-ready`. Storage is local to the current browser and does not synchronize between devices.
+
+Open `demo/chronicle.html` to try it. Entries persist under the demo campaign key. The component is intentionally standalone and does not alter the shared 63-component catalogue or its 25-theme build parity requirements.
