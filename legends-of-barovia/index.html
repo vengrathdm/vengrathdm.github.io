@@ -26,7 +26,7 @@ nav button{all:unset;cursor:pointer;width:64px;height:122px;background:var(--c);
  clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 22px),0 100%);transition:height .6s cubic-bezier(.2,.9,.2,1),filter .3s;position:relative;box-shadow:0 8px 14px #000;filter:brightness(.72)}
 nav button::before{content:"";position:absolute;left:6px;right:6px;top:0;bottom:24px;border-left:1.5px dashed rgba(241,232,212,.55);border-right:1.5px dashed rgba(241,232,212,.55)}
 nav button span{writing-mode:vertical-rl;font:700 14px var(--sc);letter-spacing:.28em;color:var(--cream);text-shadow:0 1px 2px #000;margin-bottom:22px;text-transform:uppercase}
-nav button:hover{filter:brightness(1.05)}nav button.on{filter:brightness(1.15) drop-shadow(0 0 12px var(--c))}
+nav button:hover{filter:brightness(1.05)}nav button.on{height:144px;filter:brightness(1.15) drop-shadow(0 0 12px var(--c))}
 nav button:focus-visible{outline:3px solid var(--cream);outline-offset:-4px}
 /* ribbon wipe */
 #rw{position:fixed;inset:0;z-index:100;pointer-events:none;display:flex;overflow:hidden}
@@ -124,7 +124,7 @@ mark{background:var(--gold);color:var(--ink);padding:0 2px}.none{text-align:cent
 .pt{font:700 12px var(--sc);letter-spacing:.3em;color:var(--gold)}.pt b{display:block;font:700 28px var(--disp);color:var(--cream);letter-spacing:0}#eq{width:100%;height:70px;display:block;margin-top:6px}
 footer{position:relative;z-index:5;text-align:center;padding:10px 0 30px}footer div{font:700 11px var(--sc);letter-spacing:.5em;color:#6f6e90;padding-top:16px}
 @media(max-width:900px){
- header .row{padding:8px 14px}.logo{font-size:19px}nav{right:6px;gap:4px}nav button{width:46px;height:92px}nav button span{font-size:11px;letter-spacing:.14em;margin-bottom:18px}
+ header .row{padding:8px 14px}.logo{font-size:19px}nav{right:6px;gap:4px}nav button{width:46px;height:92px}nav button.on{height:92px}nav button span{font-size:11px;letter-spacing:.14em;margin-bottom:18px}
  .hero{grid-template-columns:1fr;padding:30px 18px;min-height:0}.art{order:-1;margin:0 -18px}
  .two,.stg{grid-template-columns:1fr}.pnl{padding:50px 24px}.sp{grid-template-columns:1fr}.sp .pi{min-height:300px}.sp .pi::after{background:linear-gradient(transparent 60%,#0d1226)}.sp .t{padding:50px 24px 40px}.big{grid-template-columns:repeat(2,1fr)}.ah h3{white-space:normal}.ah::before,.ah::after{display:none}.ah{justify-content:center}.sg{grid-template-columns:1fr}.pane{padding-top:6px}
 }
