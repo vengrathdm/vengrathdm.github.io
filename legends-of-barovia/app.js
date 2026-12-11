@@ -1032,7 +1032,7 @@ async function initialize() {
 
     mountAudioPlayerButton(player,
      audioColor,
-     { autoplay: false });
+     { autoplay: true });
 
 
   }
