@@ -147,5 +147,5 @@ for (const [f, code] of Object.entries(outputs)) {
 }
 fs.writeFileSync(path.join(DIST, 'manifest.json'), J({ name: pkg.name, version: pkg.version, themes: themes.map(t => ({ id: t.id, name: t.name })), missingThemes: missing.map(m => m.id), components: SPEC.map(s => ({ id: s.id, name: s.name, group: s.group })) }, null, 2));
 console.log('patched:', patchLog.length, 'initializers');
-console.log(`built ${themes.length} themes, ${SPEC.length} specimens, ${ALT_INIT.length} alt inits; missing source files: ${missing.map(m => m.file).join(', ') || 'none'}`);
+console.log(`built ${themes.length} themes, ${SPEC.length} specimens, ${ALT_INIT.length} alt inits; missing source files: ${missing.map(m => m.id).join(', ') || 'none'}`);
 for (const f of fs.readdirSync(DIST).filter(f => f.endsWith('.js'))) console.log(f.padEnd(28), (fs.statSync(path.join(DIST, f)).size / 1024).toFixed(0) + ' KB');
