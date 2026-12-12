@@ -2,20 +2,50 @@
   "name": "vengrath-ui",
   "version": "1.0.0",
   "description": "Vengrath Interface Kit — 63 interactive UI specimens in 25 themes, as drop-in Shadow-DOM web components.",
-  "keywords": ["ui", "web-components", "shadow-dom", "themes", "design-system", "vengrath"],
+  "keywords": [
+    "ui",
+    "web-components",
+    "shadow-dom",
+    "themes",
+    "design-system",
+    "vengrath"
+  ],
   "main": "dist/vengrathUI.js",
   "module": "dist/vengrathUI.esm.js",
   "unpkg": "dist/vengrathUI.min.js",
   "jsdelivr": "dist/vengrathUI.min.js",
   "types": "dist/vengrathUI.d.ts",
   "exports": {
-    ".": { "types": "./dist/vengrathUI.d.ts", "import": "./dist/vengrathUI.esm.js", "require": "./dist/vengrathUI.js" },
-    "./bundle": { "types": "./dist/vengrathUI.d.ts", "import": "./dist/vengrathUI.bundle.esm.js", "require": "./dist/vengrathUI.bundle.js" },
-    "./themes/*": "./dist/themes/*"
+    ".": {
+      "types": "./dist/vengrathUI.d.ts",
+      "import": "./dist/vengrathUI.esm.js",
+      "require": "./dist/vengrathUI.js"
+    },
+    "./bundle": {
+      "types": "./dist/vengrathUI.d.ts",
+      "import": "./dist/vengrathUI.bundle.esm.js",
+      "require": "./dist/vengrathUI.bundle.js"
+    },
+    "./themes/*": "./themes/*"
   },
-  "files": ["dist", "src", "build", "demo", "README.md"],
+  "files": [
+    "dist",
+    "src",
+    "core",
+    "themes",
+    "build",
+    "demo",
+    "examples",
+    "README.md"
+  ],
   "sideEffects": true,
-  "scripts": { "build": "node build/build.mjs" },
+  "scripts": {
+    "build": "node build/build.mjs"
+  },
   "license": "UNLICENSED",
-  "devDependencies": { "postcss": "^8", "postcss-selector-parser": "^7", "terser": "^5" }
+  "devDependencies": {
+    "postcss": "^8",
+    "postcss-selector-parser": "^7",
+    "terser": "^5"
+  }
 }
