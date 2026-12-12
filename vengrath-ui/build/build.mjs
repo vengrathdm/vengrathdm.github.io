@@ -1,7 +1,7 @@
 // Builds distribution bundles from the self-contained theme modules in ../themes/.
 import fs from 'fs';
 import path from 'path';
-import { fileURLToPath } from 'url';
+import { fileURLToPath, pathToFileURL } from 'url';
 import { minify } from 'terser';
 import { captureSpecimens } from './extract.mjs';
 import { transformCss, remizeHtml } from './css.mjs';
@@ -15,7 +15,7 @@ const DIST = path.join(ROOT, 'dist');
 const declarationPath = path.join(DIST, 'vengrathUI.d.ts');
 const declarations = fs.existsSync(declarationPath) ? fs.readFileSync(declarationPath, 'utf8') : null;
 fs.rmSync(DIST, { recursive: true, force: true });
-
+fs.mkdirSync(DIST, { recursive: true });
 if (declarations !== null) fs.writeFileSync(declarationPath, declarations);
 
 /* 1. Theme catalogue and implementations live entirely in ../themes/. */
@@ -26,7 +26,7 @@ const themeData = new Map();
 for (const item of meta) {
   const file = path.join(THEMES_DIR, item.entry);
   if (!fs.existsSync(file)) throw new Error('Missing theme module: ' + item.entry);
-  const loaded = await import(new URL('file://' + file));
+  const loaded = await import(pathToFileURL(file).href);
   themeData.set(item.id, loaded.default);
 }
 const present = meta;
@@ -49,12 +49,12 @@ const themes = [], chromeOut = {}, inline = {}, inlineDoc = {};
 for (const m of present) {
   const t = themeData.get(m.id), cap = captureSpecimens(t.scripts[0]);
   applyPatches(cap.captured, m.id, patchLog);
-  if (cap.captured.length !== base.captured.length) throw new Error(m.file + ': specimen count differs');
-  if (JSON.stringify(cap.groupMeta) !== JSON.stringify(base.groupMeta)) throw new Error(m.file + ': group meta differs');
+  if (cap.captured.length !== base.captured.length) throw new Error(m.id + ': specimen count differs');
+  if (JSON.stringify(cap.groupMeta) !== JSON.stringify(base.groupMeta)) throw new Error(m.id + ': group meta differs');
   const ov = {};
   cap.captured.forEach((c, i) => {
     const b = base.captured[i];
-    if (cap.groupFor[c.name] !== base.groupFor[b.name]) throw new Error(m.file + ': group changed for ' + c.name);
+    if (cap.groupFor[c.name] !== base.groupFor[b.name]) throw new Error(m.id + ': group changed for ' + c.name);
     const a = {};
     if (c.name !== b.name) a.name = c.name;
     if (c.how !== b.how) a.how = c.how;
