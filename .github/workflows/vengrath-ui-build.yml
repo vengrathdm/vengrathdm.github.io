@@ -55,6 +55,18 @@ jobs:
             if (!fs.existsSync("dist/vengrathUI.d.ts")) throw new Error("TypeScript declarations were lost during generation");
             console.log("Verified", manifest.themes.length, "themes and", manifest.components.length, "components.");
           '
+      - name: Set up Python for browser smoke tests
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Playwright and Chromium
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Smoke-test every theme in both runtime builds
+        run: |
+          python test/smoke.py bundle
+          python test/smoke.py lean
       - name: Commit generated distribution
         run: |
           git config user.name "github-actions[bot]"
