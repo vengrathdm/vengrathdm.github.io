@@ -1,5 +1,9 @@
 name: Build Vengrath UI distribution
 
+concurrency:
+  group: vengrath-ui-build-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
     branches:
@@ -60,5 +64,6 @@ jobs:
             echo "Generated distribution is already up to date."
           else
             git commit -m "build(vengrath-ui): regenerate theme distribution [skip ci]"
+            git pull --rebase origin "$GITHUB_REF_NAME"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
