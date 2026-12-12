@@ -95,7 +95,7 @@ for (const m of present) {
 
   // site-relative <img> assets (e.g. /core/graphics/…) only exist on the author's site; the originals remove them on error anyway
   const chromeHtml = t.chromeHtml.replace(/<img\b[^>]*\bsrc="\/[^"]*"[^>]*>/g, '');
-  themes.push({ id: m.id, name: m.name, bar: m.bar, text: m.text, accent: m.accent, onAccent: m.onAccent, fonts: t.fonts, title: t.title, description: t.description, themeColor: t.themeColor, ov, quiet, doc: hasDoc, chrome: { html: chromeHtml } });
+  themes.push({ id: m.id, name: m.name, bar: t.bar, text: t.text, accent: t.accent, onAccent: t.onAccent, fonts: t.fonts, title: t.title, description: t.description, themeColor: t.themeColor, ov, quiet, doc: hasDoc, chrome: { html: chromeHtml } });
 }
 
 /* 3. emit the data section */
