@@ -35,3 +35,4 @@ with sync_playwright() as p:
         pg.close()
     b.close()
 print('failures',bad)
+sys.exit(1 if bad else 0)
