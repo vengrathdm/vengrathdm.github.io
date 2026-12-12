@@ -115,7 +115,13 @@ const dataBundle = dataParts.concat(['const INLINE_CSS = ' + J(inline) + ';', 'c
 
 /* 4. assemble the runtime in each flavour */
 const helpers = base.helpers;
-const tpl = fs.readFileSync(path.join(ROOT, 'src/vengrathUI.src.js'), 'utf8');
+const core = path.join(ROOT, 'core');
+const readModule = name => fs.readFileSync(path.join(core, name), 'utf8');
+const tpl = readModule('library.js')
+  .replace('@@UTILS@@', () => readModule('utils/dom.js'))
+  .replace('@@CONFIG@@', () => readModule('config.js'))
+  .replace('@@REGISTRY@@', () => readModule('registry.js'))
+  .replace('@@LIFECYCLE@@', () => readModule('lifecycle.js'));
 const fill = (data, scriptUrl, exportBlock) => tpl
   .replace(/@@VERSION@@/g, pkg.version).replace('@@THEME_COUNT@@', String(themes.length))
   .replace('@@SCRIPT_URL@@', () => scriptUrl).replace('@@HELPERS@@', () => helpers).replace('@@DATA@@', () => data).replace('@@EXPORT@@', () => exportBlock);
