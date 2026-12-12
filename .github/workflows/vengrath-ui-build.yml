@@ -5,9 +5,9 @@ on:
     branches:
       - main
       - feat/orient-express-vengrath-ui
+      - refactor/vengrath-ui-self-contained
     paths:
       - "vengrath-ui/**"
-      - "experiments/UIUX/**"
       - ".github/workflows/vengrath-ui-build.yml"
 
 permissions:
@@ -32,7 +32,7 @@ jobs:
           cache-dependency-path: vengrath-ui/package-lock.json
       - name: Install build dependencies
         run: npm ci
-      - name: Generate the complete theme distribution
+      - name: Generate the self-contained theme distribution
         run: npm run build
       - name: Verify Orient Express and the shared component catalogue
         run: |
@@ -41,8 +41,10 @@ jobs:
             const manifest = JSON.parse(fs.readFileSync("dist/manifest.json", "utf8"));
             for (const id of ["orient-express", "void-and-silk", "moonlit-kingdom"]) {
               if (!manifest.themes.some(theme => theme.id === id)) throw new Error(id + " missing from generated manifest");
-              if (!fs.existsSync(`dist/themes/${id}.css`)) throw new Error(id + " CSS was not generated");
+              if (!fs.existsSync("dist/vengrathUI.js")) throw new Error("Runtime bundle was not generated");
             }
+            if (manifest.themes.length !== 25) throw new Error("Expected 25 themes, found " + manifest.themes.length);
+            if (fs.existsSync("dist/themes")) throw new Error("Unexpected duplicate per-theme CSS output directory");
             if (manifest.missingThemes?.length) throw new Error("Missing theme sources: " + manifest.missingThemes.join(", "));
             if (manifest.components.length !== 63) throw new Error("Expected 63 components, found " + manifest.components.length);
 
