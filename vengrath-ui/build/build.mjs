@@ -1,11 +1,9 @@
-// Builds dist/ from the original theme HTML files.
-//   node build/build.mjs            (reads themes from $VUI_SRC, default ../experiments/UIUX/)
+// Builds distribution bundles from the self-contained theme modules in ../themes/.
 import fs from 'fs';
 import path from 'path';
-import vm from 'vm';
 import { fileURLToPath } from 'url';
 import { minify } from 'terser';
-import { readTheme, captureSpecimens, SRC } from './extract.mjs';
+import { captureSpecimens } from './extract.mjs';
 import { transformCss, remizeHtml } from './css.mjs';
 import { applyPatches } from './patches.mjs';
 const patchLog = [];
@@ -17,21 +15,28 @@ const DIST = path.join(ROOT, 'dist');
 const declarationPath = path.join(DIST, 'vengrathUI.d.ts');
 const declarations = fs.existsSync(declarationPath) ? fs.readFileSync(declarationPath, 'utf8') : null;
 fs.rmSync(DIST, { recursive: true, force: true });
-fs.mkdirSync(path.join(DIST, 'themes'), { recursive: true });
+
 if (declarations !== null) fs.writeFileSync(declarationPath, declarations);
 
-/* 1. theme list + metadata come from the original index.html (single source of truth) */
-const indexHtml = fs.readFileSync(SRC + 'index.html', 'utf8');
-const arr = indexHtml.match(/const THEMES = (\[[\s\S]*?\n\]);/)[1];
-const meta = vm.runInNewContext(arr);
-const extras = fs.readdirSync(SRC).filter(f => f.endsWith('.html') && f !== 'index.html' && !meta.some(m => m.file === f));
-extras.forEach(f => meta.push({ id: f.replace(/\.html$/, ''), name: f.replace(/\.html$/, '').replace(/-/g, ' '), file: f, bar: '#111', text: '#eee', accent: '#ccc', onAccent: '#111' }));
-const present = meta.filter(m => fs.existsSync(SRC + m.file)), missing = meta.filter(m => !fs.existsSync(SRC + m.file));
+/* 1. Theme catalogue and implementations live entirely in ../themes/. */
+const THEMES_DIR = path.join(ROOT, 'themes');
+const catalogue = JSON.parse(fs.readFileSync(path.join(THEMES_DIR, 'manifest.json'), 'utf8'));
+const meta = catalogue.themes;
+const themeData = new Map();
+for (const item of meta) {
+  const file = path.join(THEMES_DIR, item.entry);
+  if (!fs.existsSync(file)) throw new Error('Missing theme module: ' + item.entry);
+  const loaded = await import(new URL('file://' + file));
+  themeData.set(item.id, loaded.default);
+}
+const present = meta;
+const missing = [];
 
-/* 2. capture specimens for every theme; the first theme is the base, others store only their differences */
-const BASE_FILE = 'rich-art-deco.html';
-const baseT = readTheme(BASE_FILE), base = captureSpecimens(baseT.scripts[0]);
+/* 2. Capture specimens for every theme; the first theme is the shared baseline. */
+const BASE_FILE = 'rich-art-deco';
+const baseT = themeData.get(BASE_FILE), base = captureSpecimens(baseT.scripts[0]);
 applyPatches(base.captured, BASE_FILE, patchLog);
+
 const slug = s => String(s).toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 const WRAP8 = '(window,document,requestAnimationFrame,cancelAnimationFrame,setTimeout,clearTimeout,setInterval,clearInterval)=>(';
 const WRAP10 = '(window,document,requestAnimationFrame,cancelAnimationFrame,setTimeout,clearTimeout,setInterval,clearInterval,addEventListener,removeEventListener)=>{';
@@ -42,8 +47,8 @@ const ALT = {}, ALT_INIT = [], altInitIdx = new Map();
 const altKey = new Map();
 const themes = [], chromeOut = {}, inline = {}, inlineDoc = {};
 for (const m of present) {
-  const t = readTheme(m.file), cap = captureSpecimens(t.scripts[0]);
-  applyPatches(cap.captured, m.file, patchLog);
+  const t = themeData.get(m.id), cap = captureSpecimens(t.scripts[0]);
+  applyPatches(cap.captured, m.id, patchLog);
   if (cap.captured.length !== base.captured.length) throw new Error(m.file + ': specimen count differs');
   if (JSON.stringify(cap.groupMeta) !== JSON.stringify(base.groupMeta)) throw new Error(m.file + ': group meta differs');
   const ov = {};
@@ -69,10 +74,9 @@ for (const m of present) {
 
   // CSS
   const css = transformCss(t.styles.join('\n'));
-  fs.writeFileSync(path.join(DIST, 'themes', m.id + '.css'), css.shadow);
   inline[m.id] = css.shadow;
   const hasDoc = css.doc.trim().length > 0;
-  if (hasDoc) { fs.writeFileSync(path.join(DIST, 'themes', m.id + '.doc.css'), css.doc); inlineDoc[m.id] = css.doc; }
+  if (hasDoc) inlineDoc[m.id] = css.doc;
 
   // page chrome: markup + decoration scripts (everything except the theme-switcher bridge)
   const chromeScripts = t.scripts.slice(1).filter(s => !/Theme-switcher bridge/.test(s));
@@ -106,7 +110,7 @@ const dataParts = [
   'const THEMES = ' + J(themes) + ';',
   'const CHROME = {\n' + Object.entries(chromeOut).map(([k, v]) => J(k) + ': [' + v.join(',\n') + ']').join(',\n') + '\n};',
 ];
-const dataLean = dataParts.concat(['const INLINE_CSS = {};', 'const INLINE_DOC_CSS = {};']).join('\n');
+const dataLean = dataParts.concat(['const INLINE_CSS = ' + J(inline) + ';', 'const INLINE_DOC_CSS = ' + J(inlineDoc) + ';']).join('\n');
 const dataBundle = dataParts.concat(['const INLINE_CSS = ' + J(inline) + ';', 'const INLINE_DOC_CSS = ' + J(inlineDoc) + ';']).join('\n');
 
 /* 4. assemble the runtime in each flavour */
