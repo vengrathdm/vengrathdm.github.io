@@ -47,7 +47,7 @@ jobs:
               if (!manifest.themes.some(theme => theme.id === id)) throw new Error(id + " missing from generated manifest");
               if (!fs.existsSync("dist/vengrathUI.js")) throw new Error("Runtime bundle was not generated");
             }
-            if (manifest.themes.length !== 25) throw new Error("Expected 25 themes, found " + manifest.themes.length);
+            if (manifest.themes.length !== 31) throw new Error("Expected 31 themes, found " + manifest.themes.length);
             if (fs.existsSync("dist/themes")) throw new Error("Unexpected duplicate per-theme CSS output directory");
             if (manifest.missingThemes?.length) throw new Error("Missing theme sources: " + manifest.missingThemes.join(", "));
             if (manifest.components.length !== 63) throw new Error("Expected 63 components, found " + manifest.components.length);
