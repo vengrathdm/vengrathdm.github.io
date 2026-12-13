@@ -1,133 +1,253 @@
 <!doctype html>
 <html lang="pl">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="Bohaterowie Wrót Baldura — sześć postaci, sześć dziedzictw i jedno miasto, w którym przeszłość potrafi upomnieć się o każdego."
-    />
-    <meta name="theme-color" content="#0d1016" />
-    <title>Bohaterowie Wrót Baldura — Vengrath</title>
-    <link rel="preload" as="image" href="/core/graphics/voronoi/heroes-of-baldurs-gate.webp" fetchpriority="high" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@400;500;600;700&amp;family=Voltaire&amp;family=Brygada+1918:wght@400;500;600;700&amp;display=swap"
-    />
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    <link rel="stylesheet" href="./styles.css" />
-    
-  </head>
-  <body class="hobg-page campaign-startup-loading heroes-of-baldurs-gate-page">
-    <header
-      class="subpage-hero"
-      id="campaign-hero"
-      style="--hero-background: url('/core/graphics/voronoi/heroes-of-baldurs-gate.webp')"
-    >
-      <div class="subpage-hero__copy">
-        <p class="hobg-hero-kicker">
-          D&amp;D · KRONIKA PRZYGODY
-        </p>
-        <h1>
-          Bohaterowie Wrót
-          <br />
-          <em class="hobg-hero-title-accent">Baldura</em>
-        </h1>
-        <p class="hobg-hero-lead">
-          Sześć postaci, sześć dziedzictw i jedno miasto, w którym przeszłość potrafi upomnieć się o
-          każdego.
-        </p>
-      </div>
-    </header>
-    <main class="hobg-content" aria-busy="true">
-      <section class="hobg-panel" id="campaign" data-page-section="campaign">
-        <section class="hobg-card">
-          <div class="hobg-card-title">
-            <span>01</span><strong>AKTA KAMPANII</strong>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Bohaterowie Wrót Baldura — Vengrath</title>
+  <meta name="description" content="Bohaterowie Wrót Baldura — sześć postaci, trzy dziedzictwa i krótka, nagle przerwana kronika w cieniu Bramy." />
+  <meta name="theme-color" content="#121010" />
+  <link rel="preload" as="image" href="./res/graphics/hero-baldurs-gate.jpg" fetchpriority="high" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&amp;family=Brygada+1918:ital,wght@0,400;0,600;0,700;1,400&amp;family=Fira+Sans+Extra+Condensed:wght@400;500;600;700&amp;display=swap" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="hobg-body">
+  <canvas id="inkCanvas" aria-hidden="true"></canvas>
+
+  <div id="inkTransition" class="ink-transition" aria-hidden="true">
+    <span style="--ink-stripe:#c41e16;--k:0"></span>
+    <span style="--ink-stripe:#121010;--k:1"></span>
+    <span style="--ink-stripe:#f7f3ea;--k:2"></span>
+    <span style="--ink-stripe:#18b8a4;--k:3"></span>
+  </div>
+
+  <header class="ink-nav" id="inkNav">
+    <div class="ink-nav__left">
+      <a class="vengrath-home" href="/" aria-label="Vengrath — strona główna">
+        <img src="/core/graphics/favicon/favicon.ico" alt="" />
+        <span>VENGRATH</span>
+      </a>
+      <span class="ink-nav__stamp">WRÓT BALDURA · ARCHIWUM</span>
+      <button type="button" class="ambient-toggle" id="ambientToggle" aria-pressed="false" title="Włącz nastrojowe tło dźwiękowe">
+        <span class="ambient-toggle__dot" aria-hidden="true"></span>
+        <span>Atmosfera</span>
+      </button>
+    </div>
+
+    <nav class="ink-nav__tabs" id="navTabs" aria-label="Sekcje kampanii Bohaterowie Wrót Baldura">
+      <button type="button" class="nav-tab" data-go="intro" data-accent="#c41e16" aria-current="page">Intro</button>
+      <button type="button" class="nav-tab" data-go="postaci" data-accent="#18b8a4">Postaci</button>
+      <button type="button" class="nav-tab" data-go="kronika" data-accent="#de6e2b">Kronika</button>
+    </nav>
+  </header>
+
+  <main id="mainContent">
+    <!-- 01. INTRO -->
+    <section class="bg-section is-active" id="intro" data-page-section="intro" aria-label="Intro">
+      <div class="hero-stage" id="heroStage">
+        <img class="hero-art" src="./res/graphics/hero-baldurs-gate.jpg" alt="Bohaterowie Wrót Baldura na tle białego smoka, cynobru i turkusowego płomienia" />
+        <div class="hero-scrim" aria-hidden="true"></div>
+
+        <button type="button" class="hero-clean-toggle" id="heroCleanToggle" aria-pressed="false">
+          Podgląd pełnej grafiki
+        </button>
+
+        <div class="hero-panel" id="heroPanel">
+          <div class="hero-panel__top">
+            <img class="hero-seal" src="./res/graphics/gate-seal.svg" alt="" aria-hidden="true" />
+            <p class="hero-kicker" id="heroKicker"></p>
           </div>
-          <div class="hobg-card-body">
-            <div class="hobg-intro-grid">
-              <article class="hobg-paper">
-                <div class="hobg-section-mark">O KAMPANII</div>
-                <h2 id="intro-title"></h2>
-                <div id="intro-copy"></div>
-              </article>
-              <aside class="hobg-dossier" aria-label="Dossier kampanii">
-                <div class="hobg-dossier-label">DOSSIER</div>
-                <div id="campaign-dossier"></div>
-              </aside>
+          <h1>
+            <span id="heroLine1">Bohaterowie</span>
+            <em id="heroLine2">Wrót Baldura</em>
+          </h1>
+          <p class="hero-lead" id="heroLead"></p>
+          <div class="hero-actions">
+            <button type="button" class="btn-ink" data-go="postaci">Poznaj sześcioro bohaterów</button>
+            <button type="button" class="btn-ink btn-ink--teal" data-go="kronika">Otwórz kronikę</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-wrap">
+        <div class="ink-divider" aria-hidden="true">
+          <img src="./res/graphics/ink-splash-divider.svg" alt="" />
+        </div>
+
+        <div class="intro-grid">
+          <article class="ink-card ink-card--bone cornered">
+            <img class="ink-corner tl" src="./res/graphics/ink-corner-mark.svg" alt="" aria-hidden="true" />
+            <img class="ink-corner br" src="./res/graphics/ink-corner-mark.svg" alt="" aria-hidden="true" />
+            <img class="dragon-bg" src="./res/graphics/dragon-watermark.svg" alt="" aria-hidden="true" />
+            <div class="section-eyebrow">01 · AKTA KAMPANII</div>
+            <h2 id="introTitle"></h2>
+            <div class="dropcap-copy" id="introCopy"></div>
+          </article>
+
+          <aside class="ink-card dossier-card cornered" aria-label="Dossier kampanii">
+            <img class="ink-corner tl" src="./res/graphics/ink-corner-mark.svg" alt="" aria-hidden="true" />
+            <div class="dossier-card__head">
+              <span>DOSSIER · ARCHIWUM</span>
+              <span class="dossier-stamp">PRZERWANA</span>
+            </div>
+            <div id="introDossier"></div>
+          </aside>
+        </div>
+
+        <div class="ink-divider" aria-hidden="true">
+          <img src="./res/graphics/ink-splash-divider.svg" alt="" />
+        </div>
+
+        <section class="legacies-section ink-card cornered" aria-label="Trzy Dziedzictwa Wrót Baldura">
+          <img class="ink-corner tl" src="./res/graphics/ink-corner-mark.svg" alt="" aria-hidden="true" />
+          <img class="ink-corner tr" src="./res/graphics/ink-corner-mark.svg" alt="" aria-hidden="true" />
+          <div class="legacies-head">
+            <div class="section-eyebrow">SEKRETY PRZESZŁOŚCI</div>
+            <h2>Trzy Dziedzictwa</h2>
+            <p>Wybierz jedno z trzech kanonicznych dziedzictw zapisanych w historii tej drużyny.</p>
+          </div>
+
+          <div class="legacies-stage">
+            <div class="legacies-tabs" id="legaciesTabs" role="tablist" aria-label="Lista dziedzictw"></div>
+            <article class="legacy-detail" id="legacyDetail" role="tabpanel" aria-live="polite"></article>
+          </div>
+        </section>
+
+        <section class="fragments-section" aria-label="Zachowane fragmenty z archiwum">
+          <div class="section-eyebrow">OKRUCHY ZAPISKÓW</div>
+          <h2>Zachowane Fragmenty z Archiwum</h2>
+          <div class="fragments-grid" id="fragmentsGrid"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- 02. POSTACI -->
+    <section class="bg-section" id="postaci" data-page-section="postaci" aria-label="Postaci" hidden>
+      <div class="bg-wrap">
+        <header class="section-header">
+          <div class="section-eyebrow" id="charactersKicker"></div>
+          <h2 id="charactersTitle"></h2>
+          <p id="charactersDescription"></p>
+          <div class="ink-divider ink-divider--compact" aria-hidden="true">
+            <img src="./res/graphics/ink-splash-divider.svg" alt="" />
+          </div>
+        </header>
+
+        <div class="roster-toolbar">
+          <div class="status-filters" id="statusFilters" role="group" aria-label="Filtruj bohaterów według statusu"></div>
+          <div class="roster-summary" id="rosterSummary"></div>
+        </div>
+
+        <div class="party-gallery" id="partyGallery"></div>
+      </div>
+    </section>
+
+    <!-- 03. KRONIKA -->
+    <section class="bg-section" id="kronika" data-page-section="kronika" aria-label="Kronika" hidden>
+      <div class="bg-wrap">
+        <header class="section-header">
+          <div class="section-eyebrow" id="chronicleKicker"></div>
+          <h2 id="chronicleTitle"></h2>
+          <p id="chronicleDescription"></p>
+          <div class="chronicle-header-actions">
+            <a class="btn-ink" id="chroniclePlaylistLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Otwórz playlistę YouTube ↗</a>
+            <button type="button" class="btn-ink btn-ink--teal" id="toggleArchivistBtn" aria-expanded="false">Tryb Archiwisty (Dodaj zapis lub nagranie)</button>
+          </div>
+        </header>
+
+        <section class="ink-card archivist-panel" id="archivistPanel" hidden>
+          <div class="archivist-panel__head">
+            <div>
+              <div class="section-eyebrow">UZUPEŁNIANIE ARCHIWUM</div>
+              <h3>Tryb Archiwisty</h3>
+              <p>Dodawaj nowe rekordy sesji, rozdziały, tagi z kategoriami (Miejsce, Postać, Frakcja, Artefakt, Wątek) oraz jeden lub wiele linków YouTube na sesję. Zmiany zapisują się lokalnie i można je wyeksportować.</p>
+            </div>
+            <div class="archivist-panel__actions">
+              <button type="button" class="btn-ink btn-ink--sm" id="exportChronicleBtn">Eksportuj JSON</button>
+              <button type="button" class="btn-ink btn-ink--ghost btn-ink--sm" id="resetChronicleBtn">Przywróć oryginał</button>
+            </div>
+          </div>
+
+          <div class="archivist-forms">
+            <form id="archivistSessionForm" class="archivist-form">
+              <h4>Dodaj nową sesję do kroniki</h4>
+              <div class="archivist-row">
+                <label>Numer sesji<input id="archNewNum" type="number" min="1" value="1" required /></label>
+                <label>Rozdział<select id="archNewChapter"></select></label>
+                <label>Tytuł sesji<input id="archNewTitle" type="text" maxlength="100" placeholder="np. Spotkanie w Elfiej Pieśni" required /></label>
+                <label>Opis<textarea id="archNewDesc" rows="3" placeholder="Krótki opis wydarzeń sesji…"></textarea></label>
+                <label>Link YouTube (opcjonalnie)<input id="archNewYt" type="url" placeholder="https://www.youtube.com/watch?v=..." /></label>
+                <button type="submit" class="btn-ink btn-ink--sm">Dodaj sesję</button>
+              </div>
+            </form>
+
+            <div class="archivist-side-stack">
+              <form id="archivistTagForm" class="archivist-form">
+                <h4>Dodaj tag do istniejącej sesji</h4>
+                <div class="archivist-row">
+                  <label>Sesja<select id="archSessionSelect"></select></label>
+                  <label>Kategoria tagu<select id="archTagCategory"></select></label>
+                  <label>Nazwa tagu<input id="archTagLabel" type="text" maxlength="60" placeholder="np. Kagain lub Zhentarimowie" required /></label>
+                  <button type="submit" class="btn-ink btn-ink--sm">Dodaj tag</button>
+                </div>
+              </form>
+
+              <form id="archivistExtraYtForm" class="archivist-form">
+                <h4>Dołącz kolejne nagranie YT do sesji</h4>
+                <div class="archivist-row">
+                  <label>Sesja<select id="archYtSessionSelect"></select></label>
+                  <label>Link YouTube<input id="archExtraYtUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." required /></label>
+                  <button type="submit" class="btn-ink btn-ink--sm btn-ink--teal">Dołącz nagranie</button>
+                </div>
+              </form>
             </div>
           </div>
         </section>
-        <section class="hobg-party">
-          <div class="hobg-party-copy">
-            <div class="hobg-section-mark">ZAPIS</div>
-            <h2 id="party-title"></h2>
-            <p id="party-description" hidden></p>
-          </div>
-          <figure class="hobg-party-image">
-            <img
-              id="party-image"
-              alt="Vera — Bohaterowie Wrót Baldura"
-              loading="lazy"
-            />
-          </figure>
-        </section>
-        <section class="hobg-archive" aria-label="Zapis archiwalny">
-          <div class="hobg-archive-heading">
-            <div class="hobg-section-mark">ZACHOWANE AKTA</div>
-            <h2>Fragmenty z archiwum</h2>
-          </div>
-          <div id="campaign-archive" class="hobg-archive-grid"></div>
-        </section>
-      </section>
 
-      <section
-        class="hobg-panel"
-        id="characters"
-        data-page-section="characters"
-        hidden
-      >
-        <section class="hobg-section">
-          <div class="hobg-section-mark" id="characters-kicker"></div>
-          <h2 id="characters-title"></h2>
-          <p id="characters-description" hidden></p>
-          <div id="character-gallery" aria-live="polite"></div>
+        <section class="chronicle-controls ink-card" id="chronicleControls" hidden>
+          <div class="chronicle-search-row">
+            <label class="chronicle-search">
+              <span class="sr-only">Szukaj w kronice</span>
+              <input id="chronicleSearch" type="search" placeholder="Szukaj po tytule, opisie lub tagu…" />
+            </label>
+            <div class="chronicle-counter" id="chronicleCounter"></div>
+            <button type="button" class="btn-ink btn-ink--ghost btn-ink--sm" id="clearChronicleFilters" hidden>Wyczyść filtry</button>
+          </div>
+          <div class="chapter-pills" id="chapterPills" role="group" aria-label="Filtruj według rozdziału"></div>
+          <div class="tag-filter-dock">
+            <div class="tag-category-tabs" id="tagCategoryTabs" role="group" aria-label="Kategorie tagów"></div>
+            <div class="tag-cloud" id="tagCloud" aria-label="Lista tagów"></div>
+          </div>
         </section>
-      </section>
 
-      <section
-        class="hobg-panel"
-        id="chronicle"
-        data-page-section="chronicle"
-        hidden
-      >
-        <section class="hobg-section">
-          <div class="hobg-section-mark" id="chronicle-kicker"></div>
-          <h2 id="chronicle-title"></h2>
-          <p id="chronicle-description"></p>
-          <div id="chronicle-records"></div>
-        </section>
-      </section>
-    </main>
-    <footer class="hobg-footer">
-      <span id="footer-title">VENGRATH · BOHATEROWIE WRÓT BALDURA</span>
-      <a href="#campaign-hero">POWRÓT NA GÓRĘ ↑</a>
-    </footer>
-    <script type="module" src="./app.js"></script>
-  </body>
+        <div id="chronicleList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ink-footer">
+    <span>VENGRATH · BOHATEROWIE WRÓT BALDURA · ARCHIWUM PRZERWANEJ KAMPANII</span>
+    <a href="#mainContent" id="backToTop">POWRÓT NA GÓRĘ ↑</a>
+  </footer>
+
+  <dialog id="characterModal" class="character-modal" aria-labelledby="modalCharName">
+    <div class="character-modal__card ink-card cornered">
+      <button type="button" class="character-modal__close" id="closeCharModal" aria-label="Zamknij kartę postaci">×</button>
+      <div class="character-modal__portrait">
+        <img id="modalCharImg" src="" alt="" />
+        <span class="character-modal__status" id="modalCharStatus"></span>
+      </div>
+      <div class="character-modal__body">
+        <div class="section-eyebrow" id="modalCharMeta"></div>
+        <h2 id="modalCharName"></h2>
+        <div class="character-modal__tags" id="modalCharTags"></div>
+        <div class="character-modal__achievements" id="modalCharAchievements"></div>
+        <div class="character-modal__history" id="modalCharHistory"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
 </html>

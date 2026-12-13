@@ -1,69 +1,84 @@
 {
   "campaign": {
     "title": "Bohaterowie Wrót Baldura",
-    "heroFirstLine": "Bohaterowie Wrót",
-    "heroSecondLine": "Baldura",
-    "kicker": "D&D · KRONIKA PRZYGODY",
-    "lead": "Sześć postaci, sześć dziedzictw i jedno miasto, w którym przeszłość potrafi upomnieć się o każdego.",
-    "introTitle": "Bohaterowie Wrót Baldura",
+    "heroFirstLine": "Bohaterowie",
+    "heroSecondLine": "Wrót Baldura",
+    "kicker": "D&D 5E · ARCHIWUM PRZERWANEJ KAMPANII · FORGOTTEN REALMS",
+    "lead": "Sześć postaci, trzy mroczne dziedzictwa i miasto kupców, najemników oraz dawnych grzechów — gdzie historia potrafiła upomnieć się o bohaterów szybciej, niż zdążyła się w pełni rozwinąć.",
+    "introTitle": "Krótka, brutalna historia w cieniu Bramy",
     "introParagraphs": [
-      "Sześć postaci, sześć dziedzictw i jedno miasto, w którym przeszłość potrafi upomnieć się o każdego.",
-      "Heroes of Baldur's Gate to przygoda Arcanum Worlds osadzona w Forgotten Realms. Ta strona zapisuje konkretną kampanię Vengrath.",
-      "Każdy wpis łączy postać z Sali Chwały, gracza oraz wskazany przez Ciebie premade background."
+      "Bohaterowie Wrót Baldura (Heroes of Baldur's Gate) to kampania osadzona w realiach Wybrzeża Mieczy i Zapomnianych Krain według przygody Arcanum Worlds. Jej siłą napędową były nie zwykłe zlecenia, lecz sekretne dziedzictwa zapisane we krwi i przeszłości poszczególnych postaci.",
+      "Rozgrywka okazała się jednak niezwykle krótka i zakończyła się gwałtownie: czworo z sześciorga bohaterów poległo, jedna postać porzuciła szlak, a jedna wycofała się z dalszej drogi. Zachowane zapiski dokumentują jedynie punkt wyjścia oraz najostrzejsze ślady tamtych wydarzeń.",
+      "Niniejsza strona gromadzi komplet zachowanych akt: prezentację sześciu postaci z Sali Chwały, zestaw trzech przypisanych im dziedzictw, okruchy archiwum oraz otwartą strukturę kroniki na wypadek odnalezienia dodatkowych zapisków."
     ],
     "dossier": [
+      { "label": "MODUŁ", "value": "Heroes of Baldur's Gate (Arcanum Worlds)" },
+      { "label": "MIEJSCE AKCJI", "value": "Wrota Baldura · Wybrzeże Mieczy" },
+      { "label": "BOHATEROWIE", "value": "6 postaci (4 poległe, 1 porzucona, 1 wycofana)" },
+      { "label": "ZACHOWANE NAGRANIA", "value": "0 (kampania przerwana nagle)" },
+      { "label": "ODZNACZENIA", "value": "1 (Ten, Który Nie Powinien Przeżyć)" },
+      { "label": "STATUS ARCHIWUM", "value": "KAMPANIA ZAMKNIĘTA / PRZERWANA" }
+    ],
+    "legacies": [
       {
-        "label": "MATERIAŁY",
-        "value": "6"
+        "id": "smok",
+        "code": "DZIEDZICTWO I",
+        "title": "Odrodzony Zielony Smok",
+        "original": "Reincarnated Green Dragon",
+        "accent": "#18b8a4",
+        "badge": "SMOCZA DUSZA",
+        "summary": "Starożytna świadomość zielonego smoka zaklęta na nowo w śmiertelnym ciele. Dawny drapieżny instynkt i pamięć dawnych krzywd zderzają się tu z ograniczoną, kruchą postacią wędrowca."
       },
       {
-        "label": "NAGRANIA",
-        "value": "0"
+        "id": "klon",
+        "code": "DZIEDZICTWO II",
+        "title": "Przebudzony Klon",
+        "original": "The Awakened Clone",
+        "accent": "#f7f3ea",
+        "badge": "OBUDZONA TOŻSAMOŚĆ",
+        "summary": "Istota powołana do życia przez tajemną sztukę powielenia, która przebudziła się bez gotowego planu swojego stwórcy — zmuszona odkryć, czy jest cieniem oryginału, czy kimś zupełnie własnym."
       },
       {
-        "label": "ŹRÓDŁO",
-        "value": "ZAPIS"
-      },
-      {
-        "label": "STATUS",
-        "value": "ZAPIS"
+        "id": "bhaal",
+        "code": "DZIEDZICTWO III",
+        "title": "Dziecię Bhaala",
+        "original": "Child of Bhaal",
+        "accent": "#c41e16",
+        "badge": "KREW BOGA MORDU",
+        "summary": "Mroczna iskra po dawnym Bogu Mordu, dzielona w tej kampanii przez dwoje rodzeństwa — Kyle'a i Kylie Dewgrasów. W cieniu Zhentarimów i płatnych ostrzy ciężar krwi szybko upomniał się o cenę."
       }
     ],
-    "partyTitle": "Miasto, dziedzictwo i sześć historii.",
-    "partyDescription": "",
-    "partyImage": "/core/portraits/char-0109.webp",
-    "archiveSections": [
+    "archiveFragments": [
+      {
+        "number": "01",
+        "tag": "DRUŻYNA",
+        "title": "Sześć losów w jednym mieście",
+        "description": "Vera, Verai, Kyle Dewgras, Kylie Dewgras, Saev oraz Aerion — sześcioro bohaterów połączonych tajemnicami przeszłości w murach Wrót Baldura."
+      },
       {
         "number": "02",
-        "title": "Miasto, dziedzictwo i sześć historii.",
-        "description": "Przebudzony klon."
+        "tag": "DZIEDZICTWO BHAALA",
+        "title": "Rodzeństwo Dewgrasów",
+        "description": "Kyle i Kylie Dewgrasowie dzielili wspólne brzemię krwi Bhaala; oboje przypłacili udział w wyprawie życiem."
       },
       {
         "number": "03",
-        "title": "Dziedzictwa",
-        "description": "Dwoje rodzeństwa dzielących dziedzictwo Bhaala."
+        "tag": "ZAPIS WALKI",
+        "title": "Kagain i Zhentarimowie",
+        "description": "Jedna z zachowanych notatek wprost odnotowuje śmierć bohaterki z ręki Kagaina — najemnika działającego na usługach Zhentarimów."
       },
       {
         "number": "04",
-        "title": "Reincarnated Green Dragon",
-        "description": ""
-      },
-      {
-        "number": "05",
-        "title": "The Awakened Clone",
-        "description": ""
-      },
-      {
-        "number": "06",
-        "title": "Child of Bhaal",
-        "description": "Poległa z ręki Kagaina, najemnika na usługach Zhentarimów."
+        "tag": "OCALENIE SAEVA",
+        "title": "Ten, Który Nie Powinien Przeżyć",
+        "description": "Saev jako jedyny z drużyny zdobył odznaczenie za przetrwanie sytuacji, w której śmierć wydawała się nieunikniona, zanim ostatecznie porzucił dalszy szlak."
       }
     ]
   },
   "characters": {
-    "kicker": "AKTA / MATERIAŁY",
-    "title": "Postacie i grafiki",
-    "description": "",
+    "kicker": "AKTA DRUŻYNY · 02",
+    "title": "Sześć Postaci Wrót Baldura",
+    "description": "Kompletna lista bohaterów z Sali Chwały, którzy wkroczyli w mrok Wrót Baldura. Kliknij wybraną kartę, aby otworzyć pełne akta z danymi gracza, statusem i odznaczeniem.",
     "characterIds": [
       "char-0109",
       "char-0220",
@@ -71,13 +86,49 @@
       "char-0111",
       "char-0108",
       "char-0107"
-    ]
+    ],
+    "notes": {
+      "char-0109": "Druidka związana z zapisem otwarcia kampanii; poległa podczas krótkiej, burzliwej wyprawy.",
+      "char-0220": "Czarodziejka wspierająca drużynę wiedzą tajemną; poległa w toku kampanii.",
+      "char-0110": "Bard z rodu Dewgrasów, dzielący ze swoją siostrą Kylie dziedzictwo Dziecięcia Bhaala; poległ.",
+      "char-0111": "Łotrzyca z rodu Dewgrasów, dzieląca ze swoim bratem Kyle'em dziedzictwo Dziecięcia Bhaala; poległa.",
+      "char-0108": "Łotr odznaczony tytułem „Ten, Który Nie Powinien Przeżyć” — przetrwał śmiertelne zagrożenie, po czym porzucił dalszą wyprawę.",
+      "char-0107": "Wojownik zamykający skład drużyny; jako jedyny wycofał się z kampanii przed jej końcem."
+    },
+    "classTranslations": {
+      "Fighter": "Wojownik",
+      "Rogue": "Łotr",
+      "Druid": "Druid",
+      "Bard": "Bard",
+      "Wizard": "Czarodziej"
+    },
+    "raceTranslations": {
+      "Human": "Człowiek",
+      "Elf": "Elf",
+      "Half-Elf": "Półelf"
+    }
   },
   "chronicle": {
-    "kicker": "AKTA / KRONIKA",
-    "title": "Nagrania",
-    "description": "Na stronie źródłowej nie zachowano linków do nagrań.",
+    "kicker": "ARCHIWUM PRZERWANEJ KAMPANII · 03",
+    "title": "Kronika Wyprawy",
+    "description": "Kampania Bohaterowie Wrót Baldura była bardzo krótka i zakończyła się nagle, dlatego ze źródłowego archiwum nie zachowały się nagrania sesji. Poniżej działa pełny silnik kroniki i Tryb Archiwisty na wypadek dopisania odnalezionych zapisków lub linków wideo.",
     "playlistUrl": "",
+    "tagCategories": [
+      { "id": "miejsce", "label": "Miejsca", "glyph": "⌖", "color": "#18b8a4" },
+      { "id": "postac", "label": "Postaci i BN", "glyph": "♙", "color": "#f7f3ea" },
+      { "id": "frakcja", "label": "Frakcje", "glyph": "⚑", "color": "#c41e16" },
+      { "id": "przedmiot", "label": "Artefakty", "glyph": "✧", "color": "#de6e2b" },
+      { "id": "watek", "label": "Wątki", "glyph": "◈", "color": "#29d9c3" }
+    ],
+    "chapters": [
+      {
+        "id": "akt-1",
+        "number": "I",
+        "title": "Akt I — Cienie Wrót Baldura",
+        "subtitle": "Początek wyprawy, dziedzictwa i starcie ze Zhentarimami",
+        "color": "#c41e16"
+      }
+    ],
     "sessions": []
   }
 }
