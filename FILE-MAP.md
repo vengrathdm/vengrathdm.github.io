@@ -5,9 +5,9 @@
 > **Published site:** [https://vengrathdm.github.io/](https://vengrathdm.github.io/)
 > **Branch mapped:** `main`
 > **Snapshot date:** 2026-12-10
-> **Inventory:** 1,644 Git tree entries (254 directories and 1390 files). GitHub reported the recursive tree as complete, not truncated.
+> **Inventory at snapshot time:** 1,644 Git tree entries (254 directories and 1390 files). This is a dated snapshot and may not match the current checkout.
 
-This is a structural snapshot, not a substitute for reading source files. The current repository is authoritative if this map becomes stale. Start with [README.md](./README.md) for project conventions and deployment behavior, then inspect the local README or entry point for the relevant project.
+This is a structural snapshot, not a substitute for reading source files. For current root-level organization and page placement conventions, start with [README.md](./README.md). The current repository is authoritative if this snapshot becomes stale; inspect the local README or entry point for the relevant project.
 
 ## Repository at a glance
 
@@ -162,9 +162,9 @@ The root README identifies `ksiazeta-heartwell/index.html` as the main Książę
 
 Workflow definitions are under `.github/workflows/`. Read each workflow before invoking or modifying automation. Do not assume every repository directory is included in the public Pages artifact; the build script determines what is published and deliberately excludes repository-only sources such as desktop application sources.
 
-## Complete repository tree
+## Repository tree snapshot
 
-Snapshot of every path returned by GitHub's recursive Git Trees API for `main`. File sizes are GitHub-reported sizes; binary files are listed but not reproduced.
+Snapshot of paths returned by GitHub's recursive Git Trees API for `main` on 2026-12-10. File sizes are GitHub-reported sizes; binary files are listed but not reproduced.
 
 ```text
 vengrathdm.github.io/

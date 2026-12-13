@@ -4,24 +4,35 @@ Vengrath is a static website published with GitHub Pages at <https://vengrathdm.
 
 ## Repository map
 
+Root-level page folders are intentional: GitHub Pages serves a folder such as
+`the-dragons-due/` at `/the-dragons-due/`. Grouping those folders under a new
+`campaigns/` or `tools/` directory would change their URLs unless the build adds
+an explicit path-mapping layer. Use this map to understand the root without
+changing the URL layout:
+
 ```text
 .
-├── index.html                 # Home page
-├── home.js                    # Home page entry point
-├── home.css                   # Home page presentation
-├── home/                      # Home-only catalog, rendering, and interaction modules
-├── core/                       # Shared data, graphics, cursor, and site utilities
-│   ├── data/                   # Canonical site, character, and achievement data
-│   ├── graphics/               # Home cards, icons, and shared artwork
-│   ├── portraits/              # Character portraits
-│   ├── templates/              # Reusable scripts and presentation utilities
-│   └── vendor/leaflet/         # Shared Leaflet files used by campaign maps
-├── <slug>/                     # Public campaigns, tools, and archives
-├── draft-templates/            # Draft campaign page designs
-├── desktop-tools/              # Windows desktop application source
-├── scripts/                    # GitHub Pages artifact assembly
-└── .github/workflows/          # Website publishing and automation
+├── index.html, home.js, home.css  # Home page shell and presentation
+├── home/                          # Home page catalog and rendering modules
+├── core/                          # Shared site data, assets, templates, utilities
+├── <page-slug>/                   # Campaigns, lore, archives, maps, and browser tools
+├── vengrath-ui/                   # UI library source, build, and demos
+├── VVNovelMaker/                  # Novel authoring application source
+├── CoupleApp/, supabase/          # Couple application and its backend project
+├── desktop-tools/                 # Windows desktop application sources
+├── experiments/                   # Prototypes and exploratory pages
+├── scripts/                       # Site assembly and repository automation
+├── .github/workflows/             # Build, deployment, and automation workflows
+├── README.md                      # Project conventions and deployment guide
+└── FILE-MAP.md                    # Detailed repository navigation index
 ```
+
+The root-level page folders are grouped by purpose in [FILE-MAP.md](./FILE-MAP.md),
+whose detailed tree is a dated snapshot. This README describes the current
+organizational conventions; the page registry and current files determine what
+is active. `core/data/site-pages.json` controls which entries appear in the home
+catalog. Its `visibility` field only controls catalog visibility; it does not
+make a copied file private.
 
 The Pages build injects one shared cursor runtime on every HTML page: Heartwell is the default, and Red Hand opts into its own cursor with `data-cursor-theme="red-hand"` on `<body>`.
 
