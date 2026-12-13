@@ -1,7 +1,7 @@
 /* Self-contained VengrathUI theme source. CSS, component scripts and page markup are kept together. */
 export default {
-  "id": "curse-of-strahd",
-  "name": "Curse of Strahd",
+  "id": "classy-pink",
+  "name": "Classy Pink",
   "bar": "#09060d",
   "text": "#ece3d6",
   "accent": "#c4203c",
