@@ -1,49 +1,220 @@
 {
   "campaign": {
-    "title": "RISE OF TIAMAT",
-    "kicker": "D&D · KRONIKA PRZYGODY · TYRANNY OF DRAGONS",
-    "lead": "Kult Smoka gromadzi siły, by sprowadzić Tiamat do świata śmiertelników. Stawką nie jest już los jednej krainy, lecz przyszłość całego Faerûnu.",
-    "introTitle": "Powstrzymać powrót Tiamat.",
+    "kicker": "D&D 5E · KRONIKA KAMPANII · TYRANNY OF DRAGONS",
+    "titleTop": "Rise of",
+    "titleAccent": "Tiamat",
+    "lead": "Kult Smoka zgromadził skarby, armie najemników i pięć prastarych Masek Smoków, by otworzyć w Studni Smoków bramę do Dziewięciu Piekieł. Naprzeciw pięciogłowej Królowej stanęła drużyna bohaterów oraz krucha koalicja Wybrzeża Mieczy.",
+    "introTitle": "Katedra Pięciu Koron i ostatnia linia obrony Faerûnu",
     "introParagraphs": [
-      "Rise of Tiamat jest drugą częścią Tyranny of Dragons. Kampania skupia się na przygotowaniach do konfrontacji z Kultem Smoka i próbie powstrzymania kataklizmicznego powrotu Tiamat.",
-      "Kampania została przez nas ukończona. Poniżej znajdują się materiały z tej rozgrywki."
+      "Rise of Tiamat stanowi kulminacyjny akt sagi Tyranny of Dragons. Po upadku podniebnej fortecy i rozbiciu pierwszych szlaków zaopatrzeniowych Kultu Smoka ciężar wojny przeniósł się z traktów na komnaty Rady Waterdeep oraz na najdalsze rubieże Północy — od lodowych grzbietów Morza Ruchomego Lodu aż po wulkaniczną kalderę Studni Smoków.",
+      "Kampania została przez naszą drużynę rozegrana i zakończona pełnym triumfem. W czternastu sesjach bohaterowie zdobywali sojuszników, odbierali kultystom relikty Proroctwa Smoków i ostatecznie pokrzyżowali rytuał przyzwania Pięciogłowej Królowej.",
+      "Niniejsze archiwum gromadzi kompletny zapis wyprawy: sylwetki czwórki postaci, czternasto-odcinkową kronikę z nagraniami i tagowaniem wątków, interaktywną mapę Wybrzeża Mieczy z wyznaczonymi szlakami, sieć powiązań między stronnictwami oraz kompendium wiedzy dla graczy."
     ],
     "dossier": [
-      [
-        "SAGA",
-        "Tyranny of Dragons"
-      ],
-      [
-        "ZAGROŻENIE",
-        "Kult Smoka"
-      ],
-      [
-        "STAWKA",
-        "Powrót Tiamat"
-      ],
-      [
-        "MATERIAŁY",
-        "0"
-      ],
-      [
-        "NAGRANIA",
-        "14"
-      ],
-      [
-        "STATUS",
-        "KAMPANIA UKOŃCZONA"
-      ]
+      ["SAGA", "Tyranny of Dragons"],
+      ["TEATR DZIAŁAŃ", "Wybrzeże Mieczy i Góry Zachodu Słońca"],
+      ["GŁÓWNY WRÓG", "Kult Smoka i Czerwoni Magowie z Thay"],
+      ["DRUŻYNA", "Ryuji · Bronn · Arson · Nasir Shatterbow"],
+      ["NAGRANIA SESJI", "14 zapisów wideo (4 rozdziały)"],
+      ["STATUS KAMPANII", "KAMPANIA UKOŃCZONA — ZWYCIĘSTWO"]
+    ],
+    "masks": [
+      {
+        "id": "czerwona",
+        "name": "Czerwona Maska Smoka",
+        "aspect": "Ogień i Najwyższa Władza",
+        "bearer": "Severin Silrajin",
+        "color": "#d63b2f",
+        "glow": "rgba(214, 59, 47, 0.35)",
+        "domain": "Studnia Smoków · Góry Zachodu Słońca",
+        "summary": "Pierwsza z odnalezionych Masek, którą Severin Silrajin przypieczętował odrodzenie Kultu Smoka. Uosabia niepohamowany żar i autorytet nad żywymi smokami chromatycznymi.",
+        "status": "Neutralizowana podczas finału"
+      },
+      {
+        "id": "czarna",
+        "name": "Czarna Maska Smoka",
+        "aspect": "Kwas, Rozkład i Zdrada",
+        "bearer": "Rezmir (Nosicielka Purpury)",
+        "color": "#8b799e",
+        "glow": "rgba(139, 121, 158, 0.35)",
+        "domain": "Moczar Umarłych · Zamek Naerytar",
+        "summary": "Zdobiona rogiem i czarnym szkłem relikwia skrywająca moc kwaśnego oddechu oraz widzenia w magicznej ciemności. Przez długi czas kierowała konwojami skarbów Kultu.",
+        "status": "Odbita z rąk Kultu"
+      },
+      {
+        "id": "biala",
+        "name": "Biała Maska Smoka",
+        "aspect": "Mróz i Pierwotna Furia",
+        "bearer": "Varram Biały",
+        "color": "#cde4f2",
+        "glow": "rgba(205, 228, 242, 0.32)",
+        "domain": "Grobowiec Dideriusa · Wzgórza Węży",
+        "summary": "Wyrzeźbiona z kości i wiecznego lodu maska utracona w podziemiach starożytnego maga Dideriusa. Jej trop zaprowadził wysłanników Rady w głąb krainy yuan-ti.",
+        "status": "Przechwycona w Wężowych Wzgórzach"
+      },
+      {
+        "id": "zielona",
+        "name": "Zielona Maska Smoka",
+        "aspect": "Jad, Mgła i Intryga",
+        "bearer": "Neronvain (Wygnany Książę)",
+        "color": "#3f9959",
+        "glow": "rgba(63, 153, 89, 0.35)",
+        "domain": "Mglisty Las · Kryjówka Chuth",
+        "summary": "Relikwia skażona jadem i szeptem zdrady wśród leśnych elfów. Łączyła Nosiciela Purpury ze starym zielonym smokiem Chuthem pustoszącym osady Mglistego Lasu.",
+        "status": "Zniszczono wpływ nad Mglistym Lasem"
+      },
+      {
+        "id": "niebieska",
+        "name": "Niebieska Maska Smoka",
+        "aspect": "Błyskawica i Złudzenie",
+        "bearer": "Galvan Błękitny",
+        "color": "#3c7ed6",
+        "glow": "rgba(60, 126, 214, 0.35)",
+        "domain": "Wieża Xonthala · Złote Pola",
+        "summary": "Powierzona błękitnemu Nosicielowi Purpury i strzeżona w labiryncie Wieży Xonthala, gdzie magia iluzji i burzowych żywiołaków miała zmylić szpiegów Rady Waterdeep.",
+        "status": "Rozbita w labiryncie Xonthala"
+      }
+    ],
+    "pillars": [
+      {
+        "number": "01",
+        "tag": "DYPLOMACJA",
+        "title": "Rada Waterdeep",
+        "text": "Każda decyzja drużyny ważyła na szali sojuszu Harfiarzy, Zakonu Rękawicy, Szmaragdowej Enklawy, Lordowskiego Przymierza i Zhentarimu."
+      },
+      {
+        "number": "02",
+        "tag": "ZWIAD I ŁOWY",
+        "title": "Polowanie na Maski",
+        "text": "Od lodowych tuneli Oyaviggatonu po mroczne korytarze Grobowca Dideriusa — bez rozbicia Nosicieli Purpury brama Pięciu Smoków pozostałaby otwarta."
+      },
+      {
+        "number": "03",
+        "tag": "SOJUSZ",
+        "title": "Rada Metalicznych Smoków",
+        "text": "Przekonanie prastarych złotych, srebrnych i spiżowych smoków na czele z Protantherem zadecydowało o równowadze sił na niebie nad Studnią Smoków."
+      },
+      {
+        "number": "04",
+        "tag": "FINAŁ",
+        "title": "Katedra Tiamat",
+        "text": "Szturm na wulkaniczną kalderę i przerwanie rytuału Czerwonych Magów z Thay zwieńczyły kampanię tytułem Pogromców Smoków i Bogobójców."
+      }
     ]
   },
   "characters": {
-    "kicker": "AKTA / 02",
+    "kicker": "AKTA DRUŻYNY · 02",
     "title": "Bohaterowie Tyranny of Dragons",
-    "description": "Cztery postacie, które stanęły przeciwko Kultowi Smoka. Karty korzystają ze wspólnego katalogu postaci.",
+    "description": "Cztery postacie, które stanęły na pierwszej linii frontu przeciwko Kultowi Smoka. Kliknij wybraną kartę, aby otworzyć pełne dossier, historię oraz zdobyte odznaczenia.",
     "characterIds": [
       "char-0085",
       "char-0086",
       "char-0142",
       "char-0258"
+    ],
+    "roles": {
+      "char-0085": "Pakt ze Smoczym Żarem · Szlak Cienia",
+      "char-0086": "Krasnoludzki Bastion · Pierwsza Linia",
+      "char-0142": "Żywioł Ognia · Weteran Wybrzeża Mieczy",
+      "char-0258": "Łowca Północy · Zwiadowca z Neverwinter"
+    },
+    "classTranslations": {
+      "Warlock": "Czarnoksiężnik",
+      "Fighter": "Wojownik",
+      "Druid": "Druid",
+      "Ranger": "Łowca"
+    },
+    "raceTranslations": {
+      "Elf": "Elf",
+      "Dwarf": "Krasnolud",
+      "Genasi": "Genasi"
+    }
+  },
+  "status": {
+    "kicker": "BILANS WOJNY SMOKÓW · 07",
+    "title": "Status Kampanii",
+    "bannerLabel": "ARCHIWUM ZWYCIĘSTWA",
+    "bannerHeadline": "Rytuał w Studni Smoków został złamany",
+    "bannerText": "Koalicja Wybrzeża Mieczy utrzymała front u stóp Gór Zachodu Słońca, a drużyna wkroczyła do samej Katedry Tiamat, powstrzymując manifestację Królowej Złych Smoków przed pełnym wkroczeniem do Faerûnu.",
+    "metrics": [
+      { "value": 14, "label": "Rozegranych sesji" },
+      { "value": 4, "label": "Bohaterów w aktach" },
+      { "value": 5, "label": "Zabezpieczonych Masek" },
+      { "value": 4, "label": "Rozdziały sagi" }
+    ],
+    "coalition": [
+      {
+        "name": "Lordowskie Przymierze",
+        "leader": "Laeral Silverhand i Dagult Neverember",
+        "power": 92,
+        "status": "Pełna mobilizacja garnizonów",
+        "color": "#d6a756"
+      },
+      {
+        "name": "Harfiarze",
+        "leader": "Remallia Haventree",
+        "power": 88,
+        "status": "Sieć wywiadu i teleportacji",
+        "color": "#3c7ed6"
+      },
+      {
+        "name": "Zakon Rękawicy",
+        "leader": "Ontharr Frume",
+        "power": 90,
+        "status": "Szturmowa awangarda paladynów",
+        "color": "#d63b2f"
+      },
+      {
+        "name": "Szmaragdowa Enklawa",
+        "leader": "Delaan Winterhound",
+        "power": 82,
+        "status": "Zwiad leśny i osłona natury",
+        "color": "#3f9959"
+      },
+      {
+        "name": "Rada Metalicznych Smoków",
+        "leader": "Protanther, Tazmikella i Otaaryliakkarnos",
+        "power": 95,
+        "status": "Powietrzne wsparcie nad Studnią",
+        "color": "#f0cb78"
+      },
+      {
+        "name": "Czarodzieje Bractwa Tajemnic i Zhentarim",
+        "leader": "Rian Nightshade i Maccath Karmazynowa",
+        "power": 74,
+        "status": "Warunkowe wsparcie magiczne",
+        "color": "#8b799e"
+      }
+    ],
+    "arcs": [
+      {
+        "id": "rozdzial-1",
+        "number": "I",
+        "title": "Zwołanie Rady Waterdeep",
+        "sessions": "Sesje 01–04",
+        "summary": "Pierwsze obrady skłóconych mocarstw Wybrzeża Mieczy i rozpoznanie zagrożenia na północy."
+      },
+      {
+        "id": "rozdzial-2",
+        "number": "II",
+        "title": "Śladami Masek i Draakhornu",
+        "sessions": "Sesje 05–09",
+        "summary": "Wyprawa na Morze Ruchomego Lodu, trop Białej Maski oraz starcia z ukrytymi komórkami Kultu."
+      },
+      {
+        "id": "rozdzial-3",
+        "number": "III",
+        "title": "Krucha Koalicja Północy",
+        "sessions": "Sesje 10–12",
+        "summary": "Zabezpieczanie Mglistego Lasu, rozmowy ze smokami metalicznymi i uderzenie w zaplecze Czerwonych Magów."
+      },
+      {
+        "id": "rozdzial-4",
+        "number": "IV",
+        "title": "Oblężenie Studni Smoków",
+        "sessions": "Sesje 13–14",
+        "summary": "Decydujący marsz na wulkaniczną kalderę, złamanie rytuału przyzwania i triumf w Katedrze Tiamat."
+      }
     ]
   }
 }

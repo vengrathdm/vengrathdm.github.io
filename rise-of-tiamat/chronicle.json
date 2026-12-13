@@ -1,147 +1,250 @@
 {
   "playlistUrl": "https://www.youtube.com/playlist?list=PL-Lm83myvu0iz9O9RL33Hj8bInGf89VFD",
-  "kicker": "AKTA / KRONIKA",
-  "title": "Nagrania",
-  "description": "Nagrania kolejnych sesji kampanii Rise of Tiamat.",
+  "kicker": "ARCHIWUM SESJI · 03",
+  "title": "Kronika Wyprawy",
+  "description": "Kompletny zapis czternastu sesji kampanii Rise of Tiamat pogrupowany w cztery rozdziały. Filtruj wpisy według rozdziału, wyszukuj hasła lub wybieraj tagi miejsc, postaci, frakcji i artefaktów.",
+  "tagCategories": [
+    { "id": "miejsce", "label": "Miejsca", "icon": "⌖", "color": "#d6a756" },
+    { "id": "postac", "label": "Postaci i BN", "icon": "♙", "color": "#7bb6e8" },
+    { "id": "frakcja", "label": "Frakcje", "icon": "⚑", "color": "#d65d4f" },
+    { "id": "przedmiot", "label": "Artefakty", "icon": "✧", "color": "#c78fe0" },
+    { "id": "watek", "label": "Wątki", "icon": "◈", "color": "#6ec284" }
+  ],
+  "chapters": [
+    {
+      "id": "rozdzial-1",
+      "number": "I",
+      "title": "Rozdział I — Zwołanie Rady Waterdeep",
+      "subtitle": "Sesje 01–04 · Polityka sojuszy i pierwsze tropy Kultu",
+      "color": "#d6a756"
+    },
+    {
+      "id": "rozdzial-2",
+      "number": "II",
+      "title": "Rozdział II — Lód Północy i Ślad Masek",
+      "subtitle": "Sesje 05–09 · Morze Ruchomego Lodu, Oyaviggaton i Grobowiec Dideriusa",
+      "color": "#3c7ed6"
+    },
+    {
+      "id": "rozdzial-3",
+      "number": "III",
+      "title": "Rozdział III — Sojusze i Odbicie Reliktów",
+      "subtitle": "Sesje 10–12 · Mglisty Las, Rada Smoków i Wieża Xonthala",
+      "color": "#3f9959"
+    },
+    {
+      "id": "rozdzial-4",
+      "number": "IV",
+      "title": "Rozdział IV — Studnia Smoków",
+      "subtitle": "Sesje 13–14 · Szturm koalicji i finał w Katedrze Tiamat",
+      "color": "#d63b2f"
+    }
+  ],
   "sessions": [
     {
       "sessionNumber": 1,
-      "title": "Rise of Tiamat - S1",
-      "description": "Nagranie 1. sesji kampanii Rise of Tiamat.",
+      "chapterId": "rozdzial-1",
+      "title": "Rise of Tiamat — Sesja 01",
+      "description": "Nagranie 1. sesji kampanii Rise of Tiamat — otwarcie obrad w Waterdeep oraz pierwsze zadania zlecone bohaterom na początku kontrofensywy przeciw Kultowi Smoka.",
+      "tags": [
+        { "category": "miejsce", "label": "Waterdeep" },
+        { "category": "frakcja", "label": "Rada Waterdeep" },
+        { "category": "frakcja", "label": "Kult Smoka" },
+        { "category": "postac", "label": "Laeral Silverhand" }
+      ],
       "recordings": [
-        {
-          "url": "https://www.youtube.com/watch?v=N31F0SVglB8"
-        }
+        { "url": "https://www.youtube.com/watch?v=N31F0SVglB8" }
       ]
     },
     {
       "sessionNumber": 2,
-      "title": "Rise of Tiamat - S2",
-      "description": "Nagranie 2. sesji kampanii Rise of Tiamat.",
+      "chapterId": "rozdzial-1",
+      "title": "Rise of Tiamat — Sesja 02",
+      "description": "Nagranie 2. sesji kampanii Rise of Tiamat — dalsze przygotowania drużyny i rozpoznanie sieci wpływów Kultu wzdłuż Wybrzeża Mieczy.",
+      "tags": [
+        { "category": "miejsce", "label": "Waterdeep" },
+        { "category": "frakcja", "label": "Harfiarze" },
+        { "category": "watek", "label": "Zew Draakhornu" }
+      ],
       "recordings": [
-        {
-          "url": "https://www.youtube.com/watch?v=YgZVNLqoRJ8"
-        }
+        { "url": "https://www.youtube.com/watch?v=YgZVNLqoRJ8" }
       ]
     },
     {
       "sessionNumber": 3,
-      "title": "Rise of Tiamat - S3",
-      "description": "Nagranie 3. sesji kampanii Rise of Tiamat.",
+      "chapterId": "rozdzial-1",
+      "title": "Rise of Tiamat — Sesja 03",
+      "description": "Nagranie 3. sesji kampanii Rise of Tiamat — kolejne kroki wyprawy, gromadzenie informacji o Nosicielach Purpury oraz pierwsze starcia z agentami wroga.",
+      "tags": [
+        { "category": "miejsce", "label": "Neverwinter" },
+        { "category": "frakcja", "label": "Lordowskie Przymierze" },
+        { "category": "watek", "label": "Nosiciele Purpury" }
+      ],
       "recordings": [
-        {
-          "url": "https://www.youtube.com/watch?v=UP0fSV96OyQ"
-        }
+        { "url": "https://www.youtube.com/watch?v=UP0fSV96OyQ" }
       ]
     },
     {
       "sessionNumber": 4,
-      "title": "Rise of Tiamat - S4",
-      "description": "Nagranie 4. sesji kampanii Rise of Tiamat.",
+      "chapterId": "rozdzial-1",
+      "title": "Rise of Tiamat — Sesja 04",
+      "description": "Nagranie 4. sesji kampanii Rise of Tiamat — zamknięcie pierwszego etapu działań dyplomatycznych i wyruszenie na północny szlak.",
+      "tags": [
+        { "category": "miejsce", "label": "Luskan" },
+        { "category": "frakcja", "label": "Bractwo Tajemnic" },
+        { "category": "postac", "label": "Dagult Neverember" }
+      ],
       "recordings": [
-        {
-          "url": "https://www.youtube.com/watch?v=iEttRycPQLE"
-        }
+        { "url": "https://www.youtube.com/watch?v=iEttRycPQLE" }
       ]
     },
     {
       "sessionNumber": 5,
-      "title": "Rise of Tiamat - S5",
-      "description": "Nagranie 5. sesji kampanii Rise of Tiamat.",
+      "chapterId": "rozdzial-2",
+      "title": "Rise of Tiamat — Sesja 05",
+      "description": "Nagranie 5. sesji kampanii Rise of Tiamat — wyprawa w lodowe wody Morza Ruchomego Lodu śladem zaginionej badaczki Bractwa Tajemnic i legowiska Arauthatora.",
+      "tags": [
+        { "category": "miejsce", "label": "Morze Ruchomego Lodu" },
+        { "category": "miejsce", "label": "Oyaviggaton" },
+        { "category": "postac", "label": "Maccath Karmazynowa" },
+        { "category": "przedmiot", "label": "Draakhorn" }
+      ],
       "recordings": [
-        {
-          "url": "https://www.youtube.com/watch?v=gAI5-Pbg7Ic"
-        }
+        { "url": "https://www.youtube.com/watch?v=gAI5-Pbg7Ic" }
       ]
     },
     {
       "sessionNumber": 6,
-      "title": "Rise of Tiamat - S6",
-      "description": "Nagranie 6. sesji kampanii Rise of Tiamat.",
+      "chapterId": "rozdzial-2",
+      "title": "Rise of Tiamat — Sesja 06",
+      "description": "Nagranie 6. sesji kampanii Rise of Tiamat — konfrontacja pod lodową górą Oyaviggatonu i odzyskanie wiedzy o działaniu Draakhornu.",
+      "tags": [
+        { "category": "miejsce", "label": "Oyaviggaton" },
+        { "category": "postac", "label": "Arauthator" },
+        { "category": "przedmiot", "label": "Draakhorn" },
+        { "category": "watek", "label": "Zew Draakhornu" }
+      ],
       "recordings": [
-        {
-          "url": "https://www.youtube.com/watch?v=JIqW1Y_SRxI"
-        }
+        { "url": "https://www.youtube.com/watch?v=JIqW1Y_SRxI" }
       ]
     },
     {
       "sessionNumber": 7,
-      "title": "Rise of Tiamat - S7",
-      "description": "Nagranie 7. sesji kampanii Rise of Tiamat.",
+      "chapterId": "rozdzial-2",
+      "title": "Rise of Tiamat — Sesja 07",
+      "description": "Nagranie 7. sesji kampanii Rise of Tiamat — pościg za Varramem Białym i wyprawa ku Wzgórzom Węży w poszukiwaniu Białej Maski Smoka.",
+      "tags": [
+        { "category": "miejsce", "label": "Grobowiec Dideriusa" },
+        { "category": "postac", "label": "Varram Biały" },
+        { "category": "przedmiot", "label": "Biała Maska Smoka" }
+      ],
       "recordings": [
-        {
-          "url": "https://www.youtube.com/watch?v=xOQg97ostX0"
-        }
+        { "url": "https://www.youtube.com/watch?v=xOQg97ostX0" }
       ]
     },
     {
       "sessionNumber": 8,
-      "title": "Rise of Tiamat - S8",
-      "description": "Nagranie 8. sesji kampanii Rise of Tiamat.",
+      "chapterId": "rozdzial-2",
+      "title": "Rise of Tiamat — Sesja 08",
+      "description": "Nagranie 8. sesji kampanii Rise of Tiamat — zejście do ruin Grobowca Dideriusa i rozstrzygnięcie sprawy Białej Maski oraz szpiegów Kultu.",
+      "tags": [
+        { "category": "miejsce", "label": "Grobowiec Dideriusa" },
+        { "category": "przedmiot", "label": "Biała Maska Smoka" },
+        { "category": "watek", "label": "Polowanie na Maski" }
+      ],
       "recordings": [
-        {
-          "url": "https://www.youtube.com/watch?v=fUvImCRxygw"
-        }
+        { "url": "https://www.youtube.com/watch?v=fUvImCRxygw" }
       ]
     },
     {
       "sessionNumber": 9,
-      "title": "Rise of Tiamat - S9",
-      "description": "Nagranie 9. sesji kampanii Rise of Tiamat.",
+      "chapterId": "rozdzial-2",
+      "title": "Rise of Tiamat — Sesja 09",
+      "description": "Nagranie 9. sesji kampanii Rise of Tiamat — powrót z raportem przed Radę Waterdeep i odparcie odwetowych ataków Kultu Smoka.",
+      "tags": [
+        { "category": "miejsce", "label": "Waterdeep" },
+        { "category": "frakcja", "label": "Rada Waterdeep" },
+        { "category": "frakcja", "label": "Zakon Rękawicy" },
+        { "category": "postac", "label": "Ontharr Frume" }
+      ],
       "recordings": [
-        {
-          "url": "https://www.youtube.com/watch?v=Ox_0LK1v8ew"
-        }
+        { "url": "https://www.youtube.com/watch?v=Ox_0LK1v8ew" }
       ]
     },
     {
       "sessionNumber": 10,
-      "title": "Rise of Tiamat - S10",
-      "description": "Nagranie 10. sesji kampanii Rise of Tiamat.",
+      "chapterId": "rozdzial-3",
+      "title": "Rise of Tiamat — Sesja 10",
+      "description": "Nagranie 10. sesji kampanii Rise of Tiamat — ekspedycja do Mglistego Lasu, badanie ataków zielonego smoka Chutha i trop Neronvaina.",
+      "tags": [
+        { "category": "miejsce", "label": "Mglisty Las" },
+        { "category": "postac", "label": "Neronvain" },
+        { "category": "przedmiot", "label": "Zielona Maska Smoka" },
+        { "category": "frakcja", "label": "Szmaragdowa Enklawa" }
+      ],
       "recordings": [
-        {
-          "url": "https://www.youtube.com/watch?v=olT-xpPN6ZA"
-        }
+        { "url": "https://www.youtube.com/watch?v=olT-xpPN6ZA" }
       ]
     },
     {
       "sessionNumber": 11,
-      "title": "Rise of Tiamat - S11",
-      "description": "Nagranie 11. sesji kampanii Rise of Tiamat.",
+      "chapterId": "rozdzial-3",
+      "title": "Rise of Tiamat — Sesja 11",
+      "description": "Nagranie 11. sesji kampanii Rise of Tiamat — poselstwo do Rady Metalicznych Smoków oraz starcie z siłami Czerwonych Magów sprzymierzonych z Kultem.",
+      "tags": [
+        { "category": "frakcja", "label": "Rada Metalicznych Smoków" },
+        { "category": "frakcja", "label": "Czerwoni Magowie z Thay" },
+        { "category": "postac", "label": "Protanther" },
+        { "category": "postac", "label": "Rath Modar" }
+      ],
       "recordings": [
-        {
-          "url": "https://www.youtube.com/watch?v=4d1K84S9x1E"
-        }
+        { "url": "https://www.youtube.com/watch?v=4d1K84S9x1E" }
       ]
     },
     {
       "sessionNumber": 12,
-      "title": "Rise of Tiamat - S12",
-      "description": "Nagranie 12. sesji kampanii Rise of Tiamat.",
+      "chapterId": "rozdzial-3",
+      "title": "Rise of Tiamat — Sesja 12",
+      "description": "Nagranie 12. sesji kampanii Rise of Tiamat — misja w Wieży Xonthala, pokonanie strażników labiryntu i przygotowanie ostatecznej ofensywy.",
+      "tags": [
+        { "category": "miejsce", "label": "Wieża Xonthala" },
+        { "category": "postac", "label": "Galvan Błękitny" },
+        { "category": "przedmiot", "label": "Niebieska Maska Smoka" },
+        { "category": "watek", "label": "Polowanie na Maski" }
+      ],
       "recordings": [
-        {
-          "url": "https://www.youtube.com/watch?v=OwPmSWvs7Yg"
-        }
+        { "url": "https://www.youtube.com/watch?v=OwPmSWvs7Yg" }
       ]
     },
     {
       "sessionNumber": 13,
-      "title": "Rise of Tiamat - S13",
-      "description": "Nagranie 13. sesji kampanii Rise of Tiamat.",
+      "chapterId": "rozdzial-4",
+      "title": "Rise of Tiamat — Sesja 13",
+      "description": "Nagranie 13. sesji kampanii Rise of Tiamat — wymarsz zjednoczonych armii ku Górom Zachodu Słońca i przełamanie zewnętrznych fortyfikacji Studni Smoków.",
+      "tags": [
+        { "category": "miejsce", "label": "Studnia Smoków" },
+        { "category": "frakcja", "label": "Rada Waterdeep" },
+        { "category": "frakcja", "label": "Rada Metalicznych Smoków" },
+        { "category": "watek", "label": "Oblężenie Studni Smoków" }
+      ],
       "recordings": [
-        {
-          "url": "https://www.youtube.com/watch?v=SqzeG_KcRFk"
-        }
+        { "url": "https://www.youtube.com/watch?v=SqzeG_KcRFk" }
       ]
     },
     {
       "sessionNumber": 14,
-      "title": "Rise of Tiamat - S14",
-      "description": "Nagranie 14. sesji kampanii Rise of Tiamat.",
+      "chapterId": "rozdzial-4",
+      "title": "Rise of Tiamat — Sesja 14 (Finał)",
+      "description": "Nagranie 14. sesji kampanii Rise of Tiamat — wedarcie do wulkanicznej Katedry Tiamat, starcie z Severinem i Czerwonymi Magami oraz powstrzymanie powrotu Królowej Smoków.",
+      "tags": [
+        { "category": "miejsce", "label": "Studnia Smoków" },
+        { "category": "postac", "label": "Severin Silrajin" },
+        { "category": "postac", "label": "Tiamat" },
+        { "category": "przedmiot", "label": "Maska Smoczej Królowej" },
+        { "category": "watek", "label": "Finał w Katedrze Tiamat" }
+      ],
       "recordings": [
-        {
-          "url": "https://www.youtube.com/watch?v=E0AiIMhe3cQ"
-        }
+        { "url": "https://www.youtube.com/watch?v=E0AiIMhe3cQ" }
       ]
     }
   ]

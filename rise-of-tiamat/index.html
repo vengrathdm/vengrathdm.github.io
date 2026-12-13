@@ -1,110 +1,366 @@
 <!doctype html>
 <html lang="pl">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="Kult Smoka gromadzi siły, by sprowadzić Tiamat do świata śmiertelników. Stawką jest przyszłość całego Faerûnu."
-    />
-    <meta name="theme-color" content="#100b0b" />
-    <title>Rise of Tiamat — Vengrath</title>
-    <link rel="preload" as="image" href="/core/graphics/voronoi/rise-of-tiamat.webp" fetchpriority="high" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@400;500;600;700&amp;family=Voltaire&amp;family=Brygada+1918:wght@400;500;600;700&amp;display=swap"
-    />
-    <link rel="stylesheet" href="./styles.css" />
-    </head>
-  <body class="rise-of-tiamat-page campaign-startup-loading">
-    <header
-      class="subpage-hero rot-hero"
-      id="campaign-hero"
-      style="--hero-background: url('/core/graphics/voronoi/rise-of-tiamat.webp')"
-    >
-      <div class="subpage-hero__copy">
-        <p class="rot-hero-kicker">
-          D&amp;D · KRONIKA PRZYGODY · TYRANNY OF DRAGONS
-        </p>
-        <h1>
-          Rise of
-          <br />
-          <em class="rot-hero-title-accent">Tiamat</em>
-        </h1>
-        <p class="rot-hero-lead">
-          Kult Smoka gromadzi siły, by sprowadzić Tiamat do świata śmiertelników. Stawką nie jest już
-          los jednej krainy, lecz przyszłość całego Faerûnu.
-        </p>
-        <div class="rot-hero-seal" aria-hidden="true">
-          <span>VENGRATH CHRONICLE</span><strong>TYRANNY</strong><small>OF DRAGONS</small>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Rise of Tiamat — Kronika Kampanii · Vengrath</title>
+  <meta name="description" content="Rise of Tiamat — kronika kampanii D&amp;D 5e na Wybrzeżu Mieczy. Bohaterowie, czternaście sesji wideo, interaktywna mapa Wybrzeża Mieczy, sieć powiązań i kompendium wiedzy." />
+  <meta name="theme-color" content="#0a0708" />
+  <link rel="preload" as="image" href="./res/graphics/hero-tiamat.jpg" fetchpriority="high" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&amp;family=Cinzel:wght@500;700;800&amp;family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&amp;family=Fira+Sans+Extra+Condensed:wght@400;500;600;700&amp;display=swap" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="rot-body">
+  <canvas id="embers" aria-hidden="true"></canvas>
+
+  <div id="scale-transition" class="scale-transition" aria-hidden="true">
+    <span style="--blade-color:#d63b2f;--k:0"></span>
+    <span style="--blade-color:#3c7ed6;--k:1"></span>
+    <span style="--blade-color:#3f9959;--k:2"></span>
+    <span style="--blade-color:#7b6e87;--k:3"></span>
+    <span style="--blade-color:#cde4f2;--k:4"></span>
+  </div>
+
+  <header class="imperial-nav" id="imperialNav">
+    <div class="imperial-nav__left">
+      <a class="vengrath-home" href="/" aria-label="Vengrath — strona główna">
+        <img src="/core/graphics/favicon/favicon.ico" alt="" />
+        <span>VENGRATH</span>
+      </a>
+      <a class="yt-playlist-pill" id="navPlaylist" href="https://www.youtube.com/playlist?list=PL-Lm83myvu0iz9O9RL33Hj8bInGf89VFD" target="_blank" rel="noopener noreferrer">
+        <span>YouTube</span>
+        <small>Playlista ↗</small>
+      </a>
+      <button type="button" class="ambient-toggle" id="ambientToggle" aria-pressed="false" title="Włącz nastrojowy pomruk Studni Smoków">
+        <span class="ambient-toggle__dot" aria-hidden="true"></span>
+        <span>Atmosfera</span>
+      </button>
+    </div>
+
+    <nav class="imperial-nav__tabs" id="navTabs" aria-label="Sekcje kampanii Rise of Tiamat">
+      <button type="button" class="nav-tab" data-go="intro" data-accent="#d6a756" aria-current="page">Intro</button>
+      <button type="button" class="nav-tab" data-go="postaci" data-accent="#f0cb78">Postaci</button>
+      <button type="button" class="nav-tab" data-go="kronika" data-accent="#d63b2f">Kronika</button>
+      <button type="button" class="nav-tab" data-go="mapa" data-accent="#3c7ed6">Mapa</button>
+      <button type="button" class="nav-tab" data-go="notatki" data-accent="#c78fe0">Notatki</button>
+      <button type="button" class="nav-tab" data-go="lore" data-accent="#3f9959">Lore</button>
+      <button type="button" class="nav-tab" data-go="status" data-accent="#cde4f2">Status</button>
+    </nav>
+  </header>
+
+  <main id="mainContent">
+    <!-- 01. INTRO -->
+    <section class="rot-section is-active" id="intro" data-page-section="intro" aria-label="Intro">
+      <div class="hero-stage" id="heroStage">
+        <div class="hero-art" id="heroCompareBox">
+          <img class="hero-art__base" src="./res/graphics/hero-tiamat.jpg" alt="Studnia Smoków — pięć smoków chromatycznych nad wulkaniczną kalderą" />
+          <div class="hero-art__compare" id="heroCompareLayer">
+            <img src="/core/graphics/voronoi/rise-of-tiamat.webp" alt="Archiwalna mozaika pięciu masek i głów Tiamat" />
+          </div>
+          <div class="hero-compare-divider" id="heroCompareDivider" aria-hidden="true"><span></span></div>
+          <input class="hero-compare-range" id="heroCompareRange" type="range" min="0" max="100" value="0" aria-label="Porównaj ilustrację Studni Smoków z archiwalną mozaiką kampanii" />
+        </div>
+
+        <div class="hero-vignette" aria-hidden="true"></div>
+
+        <div class="hero-copy">
+          <div class="hero-crest-wrap">
+            <img class="hero-crest" src="./res/graphics/ui-dragon-crest.jpg" alt="" />
+          </div>
+          <p class="hero-kicker" id="heroKicker">D&amp;D 5E · KRONIKA KAMPANII · TYRANNY OF DRAGONS</p>
+          <h1 id="heroHeading">
+            <span>Rise of</span>
+            <em class="title-gold">Tiamat</em>
+          </h1>
+          <p class="hero-lead" id="heroLead"></p>
+          <div class="hero-actions">
+            <button type="button" class="btn-imperial" data-go="postaci">Poznaj bohaterów</button>
+            <button type="button" class="btn-imperial btn-imperial--ghost" data-go="kronika">Otwórz kronikę</button>
+            <button type="button" class="btn-imperial btn-imperial--ghost" data-go="mapa">Mapa Wybrzeża Mieczy</button>
+          </div>
+          <p class="hero-compare-hint">Przesuń suwak na krawędzi ekranu, aby porównać panoramę Studni Smoków z mozaiką archiwalną.</p>
         </div>
       </div>
-    </header>
-    <main class="rot-content" aria-busy="true">
-      <section class="rot-tab-panel" id="campaign" data-page-section="campaign">
-        <section class="rot-card">
-          <div class="rot-card-title">
-            <span>01</span><strong>AKTA KAMPANII</strong>
+
+      <div class="rot-wrap">
+        <div class="intro-grid">
+          <article class="imperial-card ornament-box">
+            <img class="corner-ornament tl" src="./res/graphics/ui-frame-corner.jpg" alt="" aria-hidden="true" />
+            <img class="corner-ornament tr" src="./res/graphics/ui-frame-corner.jpg" alt="" aria-hidden="true" />
+            <img class="corner-ornament bl" src="./res/graphics/ui-frame-corner.jpg" alt="" aria-hidden="true" />
+            <img class="corner-ornament br" src="./res/graphics/ui-frame-corner.jpg" alt="" aria-hidden="true" />
+            <div class="section-eyebrow">01 · AKTA KAMPANII</div>
+            <h2 id="introTitle"></h2>
+            <div class="dropcap-copy" id="introCopy"></div>
+          </article>
+
+          <aside class="imperial-card dossier-panel ornament-box" aria-label="Dossier kampanii">
+            <img class="corner-ornament tl" src="./res/graphics/ui-frame-corner.jpg" alt="" aria-hidden="true" />
+            <img class="corner-ornament br" src="./res/graphics/ui-frame-corner.jpg" alt="" aria-hidden="true" />
+            <div class="dossier-panel__head">DOSSIER / TYRANNY OF DRAGONS</div>
+            <div id="introDossier"></div>
+          </aside>
+        </div>
+
+        <div class="gold-divider" aria-hidden="true"><span>✦</span></div>
+
+        <section class="masks-sanctum imperial-card ornament-box" aria-label="Krąg Pięciu Masek Smoków">
+          <img class="corner-ornament tl" src="./res/graphics/ui-frame-corner.jpg" alt="" aria-hidden="true" />
+          <img class="corner-ornament tr" src="./res/graphics/ui-frame-corner.jpg" alt="" aria-hidden="true" />
+          <div class="masks-sanctum__head">
+            <div class="section-eyebrow">KRĄG CHROMATYCZNEJ KORONY</div>
+            <h2>Pięć Masek Smoków</h2>
+            <p>Wybierz jedną z pięciu pieczęci na kręgu rytualnym, aby zbadać aspekt żywiołu, Nosiciela Purpury i los relikwii.</p>
           </div>
-          <div class="rot-card-body">
-            <div class="rot-intro-grid">
-              <article class="rot-paper">
-                <div class="rot-section-mark">O KAMPANII</div>
-                <h2 id="campaign-intro-title"></h2>
-                <div id="campaign-intro-copy"></div>
-              </article>
-              <aside class="rot-dossier" aria-label="Dossier kampanii">
-                <div class="rot-dossier-label">
-                  DOSSIER / TYRANNY OF DRAGONS
-                </div>
-                <div id="campaign-dossier"></div>
-              </aside>
+          <div class="masks-stage">
+            <div class="masks-wheel-wrap">
+              <svg id="masksWheel" viewBox="0 0 520 520" role="group" aria-label="Interaktywny krąg pięciu masek smoków"></svg>
+            </div>
+            <article class="mask-detail" id="maskDetail" aria-live="polite"></article>
+          </div>
+        </section>
+
+        <section class="pillars-section" aria-label="Cztery Filary Ofensywy">
+          <div class="section-eyebrow">STRATEGIA KOALICJI</div>
+          <h2>Cztery Filary Ofensywy</h2>
+          <div class="pillars-grid" id="pillarsGrid"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- 02. POSTACI -->
+    <section class="rot-section" id="postaci" data-page-section="postaci" aria-label="Postaci" hidden>
+      <div class="rot-wrap">
+        <header class="section-header">
+          <div class="section-eyebrow" id="charactersKicker"></div>
+          <h2 id="charactersTitle"></h2>
+          <p id="charactersDescription"></p>
+          <div class="gold-divider" aria-hidden="true"><span>⚔</span></div>
+        </header>
+
+        <div class="party-gallery" id="partyGallery"></div>
+      </div>
+    </section>
+
+    <!-- 03. KRONIKA -->
+    <section class="rot-section" id="kronika" data-page-section="kronika" aria-label="Kronika" hidden>
+      <div class="rot-wrap">
+        <header class="section-header">
+          <div class="section-eyebrow" id="chronicleKicker">ARCHIWUM SESJI · 03</div>
+          <h2 id="chronicleTitle">Kronika Wyprawy</h2>
+          <p id="chronicleDescription"></p>
+          <div class="chronicle-header-actions">
+            <a class="btn-imperial" id="chroniclePlaylistLink" href="#" target="_blank" rel="noopener noreferrer">Otwórz playlistę YouTube ↗</a>
+            <button type="button" class="btn-imperial btn-imperial--ghost" id="toggleArchivistBtn" aria-expanded="false">Tryb Archiwisty (Tagi i Rozdziały)</button>
+          </div>
+        </header>
+
+        <section class="imperial-card archivist-panel" id="archivistPanel" hidden>
+          <div class="archivist-panel__head">
+            <div>
+              <div class="section-eyebrow">ZARZĄDZANIE ARCHIWUM SESJI</div>
+              <h3>Tryb Archiwisty</h3>
+              <p>Przypisuj sesje do rozdziałów, dodawaj tagi z kategoriami (Miejsce, Postać, Frakcja, Artefakt, Wątek) oraz dołączaj dodatkowe części nagrań YouTube. Zmiany zapisują się lokalnie i można je wyeksportować do pliku <code>chronicle.json</code>.</p>
+            </div>
+            <div class="archivist-panel__actions">
+              <button type="button" class="btn-imperial btn-imperial--sm" id="exportChronicleBtn">Eksportuj chronicle.json</button>
+              <button type="button" class="btn-imperial btn-imperial--ghost btn-imperial--sm" id="resetChronicleBtn">Przywróć oryginał</button>
             </div>
           </div>
+
+          <div class="archivist-forms">
+            <form id="archivistTagForm" class="archivist-form">
+              <h4>Dodaj tag do sesji</h4>
+              <div class="archivist-row">
+                <label>Sesja<select id="archSessionSelect"></select></label>
+                <label>Kategoria tagu<select id="archTagCategory"></select></label>
+                <label>Nazwa tagu<input id="archTagLabel" type="text" maxlength="60" placeholder="np. Rezmir lub Zamek Naerytar" required /></label>
+                <button type="submit" class="btn-imperial btn-imperial--sm">Dodaj tag</button>
+              </div>
+            </form>
+
+            <form id="archivistChapterForm" class="archivist-form">
+              <h4>Przypisz rozdział lub dodaj kolejne nagranie YT</h4>
+              <div class="archivist-row">
+                <label>Sesja<select id="archMetaSessionSelect"></select></label>
+                <label>Rozdział<select id="archChapterSelect"></select></label>
+                <label>Dodatkowy link YouTube (opcjonalnie)<input id="archExtraYtUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." /></label>
+                <button type="submit" class="btn-imperial btn-imperial--sm">Zapisz zmiany sesji</button>
+              </div>
+            </form>
+          </div>
         </section>
-      </section>
-      <section
-        class="rot-tab-panel rot-characters-panel"
-        id="characters"
-        data-page-section="characters"
-        hidden
-      >
-        <section class="rot-section rot-character-intro">
-          <div class="rot-section-mark" id="characters-kicker"></div>
-          <h2 id="characters-title"></h2>
-          <p id="characters-description"></p>
+
+        <section class="chronicle-controls imperial-card">
+          <div class="chronicle-search-row">
+            <label class="chronicle-search">
+              <span class="sr-only">Szukaj w kronice</span>
+              <input id="chronicleSearch" type="search" placeholder="Szukaj po tytule, opisie lub nazwie tagu (np. Waterdeep, Draakhorn)…" />
+            </label>
+            <div class="chronicle-counter" id="chronicleCounter"></div>
+            <button type="button" class="btn-imperial btn-imperial--ghost btn-imperial--sm" id="clearChronicleFilters" hidden>Wyczyść filtry</button>
+          </div>
+
+          <div class="chapter-pills" id="chapterPills" role="group" aria-label="Filtruj według rozdziału"></div>
+
+          <div class="session-jump-strip" id="sessionJumpStrip" aria-label="Szybki skok do sesji"></div>
+
+          <div class="tag-filter-dock">
+            <div class="tag-category-tabs" id="tagCategoryTabs" role="group" aria-label="Kategorie tagów"></div>
+            <div class="tag-cloud" id="tagCloud" aria-label="Lista tagów"></div>
+          </div>
         </section>
-        <section class="rot-section">
-          <div id="tiamat-character-gallery"></div>
+
+        <div id="chronicleList" class="chronicle-chapters"></div>
+      </div>
+    </section>
+
+    <!-- 04. MAPA -->
+    <section class="rot-section" id="mapa" data-page-section="mapa" aria-label="Mapa" hidden>
+      <div class="rot-wrap rot-wrap--wide">
+        <header class="section-header">
+          <div class="section-eyebrow">KARTOGRAFIA WYBRZEŻA MIECZY · 04</div>
+          <h2>Mapa Świata Kampanii</h2>
+          <p>Interaktywny atlas Wybrzeża Mieczy w Leaflet.js z siatką hexów, warstwami wpływów, znacznikami lokacji oraz trasowaniem szlaków wspomaganym przez ELK.js.</p>
+        </header>
+
+        <div class="module-shell imperial-card ornament-box">
+          <img class="corner-ornament tl" src="./res/graphics/ui-frame-corner.jpg" alt="" aria-hidden="true" />
+          <img class="corner-ornament tr" src="./res/graphics/ui-frame-corner.jpg" alt="" aria-hidden="true" />
+          <div class="module-shell__frame">
+            <iframe id="mapaFrame" data-src="./Mapa/" title="Interaktywna mapa Wybrzeża Mieczy — Rise of Tiamat" allowfullscreen></iframe>
+          </div>
+          <div class="module-shell__footer">
+            <span>Obsługuje warstwy polityczne, geograficzne, szlaki ELK oraz edytor hexów i znaczników.</span>
+            <a class="btn-imperial btn-imperial--sm" href="./Mapa/" target="_blank" rel="noopener noreferrer">Otwórz Mapę w osobnym oknie ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. NOTATKI -->
+    <section class="rot-section" id="notatki" data-page-section="notatki" aria-label="Notatki" hidden>
+      <div class="rot-wrap rot-wrap--wide">
+        <header class="section-header">
+          <div class="section-eyebrow">REJESTR POWIĄZAŃ · 05</div>
+          <h2>Notatki i Sieć Relacji</h2>
+          <p>Graf połączeń między bohaterami, stronnictwami, artefaktami i miejscami Wybrzeża Mieczy z automatycznym rozmieszczaniem ELK.js i edytorem rekordów.</p>
+        </header>
+
+        <div class="module-shell imperial-card ornament-box">
+          <img class="corner-ornament tl" src="./res/graphics/ui-frame-corner.jpg" alt="" aria-hidden="true" />
+          <img class="corner-ornament tr" src="./res/graphics/ui-frame-corner.jpg" alt="" aria-hidden="true" />
+          <div class="module-shell__frame">
+            <iframe id="notatkiFrame" data-src="./Notatki/" title="Mapa powiązań kampanii Rise of Tiamat" allowfullscreen></iframe>
+          </div>
+          <div class="module-shell__footer">
+            <span>Kliknij dowolny węzeł lub relację, aby otworzyć kartę rekordu. Przeciągnij węzeł na inny, aby utworzyć powiązanie.</span>
+            <a class="btn-imperial btn-imperial--sm" href="./Notatki/" target="_blank" rel="noopener noreferrer">Otwórz Notatki w osobnym oknie ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. LORE -->
+    <section class="rot-section" id="lore" data-page-section="lore" aria-label="Lore" hidden>
+      <div class="rot-wrap rot-wrap--wide">
+        <header class="section-header">
+          <div class="section-eyebrow">KOMPENDIUM GRACZA · 06</div>
+          <h2>Lore i Archiwum Wiedzy</h2>
+          <p>Jawne materiały wywiadowcze Rady Waterdeep: historie frakcji, kronika Kultu Smoka, wiedza o smokach oraz opisy regionów dostępne dla graczy.</p>
+        </header>
+
+        <div class="lore-console imperial-card">
+          <aside class="lore-rail" aria-label="Kategorie kompendium">
+            <label class="lore-search-box">
+              <span class="sr-only">Szukaj w kompendium Lore</span>
+              <input id="loreSearch" type="search" placeholder="Szukaj w kompendium (/)…" autocomplete="off" />
+            </label>
+            <div class="lore-categories" id="loreCategories"></div>
+            <p class="lore-rail-hint">Naciśnij <code>/</code>, aby szukać · kliknij wpis, aby otworzyć artykuł.</p>
+          </aside>
+
+          <section class="lore-index" aria-label="Spis haseł">
+            <div class="lore-index__head">
+              <span>SPIS HASEŁ</span>
+              <strong id="loreCount">0</strong>
+            </div>
+            <ul class="lore-index__list" id="loreIndexList"></ul>
+          </section>
+
+          <article class="lore-sheet" id="loreSheet" aria-live="polite"></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07. STATUS -->
+    <section class="rot-section" id="status" data-page-section="status" aria-label="Status" hidden>
+      <div class="rot-wrap">
+        <header class="section-header">
+          <div class="section-eyebrow" id="statusKicker">BILANS WOJNY SMOKÓW · 07</div>
+          <h2 id="statusTitle">Status Kampanii</h2>
+        </header>
+
+        <section class="victory-banner imperial-card ornament-box">
+          <img class="corner-ornament tl" src="./res/graphics/ui-frame-corner.jpg" alt="" aria-hidden="true" />
+          <img class="corner-ornament tr" src="./res/graphics/ui-frame-corner.jpg" alt="" aria-hidden="true" />
+          <div class="victory-badge"><i></i><span id="statusBannerLabel">ARCHIWUM ZWYCIĘSTWA</span></div>
+          <h3 id="statusBannerHeadline"></h3>
+          <p id="statusBannerText"></p>
+          <div class="status-metrics" id="statusMetrics"></div>
         </section>
-      </section>
-      <section
-        class="rot-tab-panel rot-chronicle-panel"
-        id="chronicle"
-        data-page-section="chronicle"
-        hidden
-      >
-        <section class="rot-section">
-          <div class="rot-section-mark">AKTA / KRONIKA</div>
-          <h2>Nagrania</h2>
-          <p>Materiały wideo powiązane z tą rozgrywką.</p>
-          <a
-            class="rot-playlist-link"
-            id="chronicle-playlist"
-            target="_blank"
-            rel="noopener noreferrer"
-            >Otwórz playlistę kampanii ↗</a
-          >
-          <div id="chronicle-records" class="chronicle"></div>
+
+        <div class="status-grid">
+          <section class="imperial-card status-panel">
+            <div class="section-eyebrow">SIŁY RADY WATERDEEP</div>
+            <h3>Bilans Koalicji</h3>
+            <div class="coalition-list" id="coalitionList"></div>
+          </section>
+
+          <section class="imperial-card status-panel">
+            <div class="section-eyebrow">BOHATEROWIE SAGI</div>
+            <h3>Skład Drużyny</h3>
+            <ul class="status-roster" id="statusRoster"></ul>
+          </section>
+        </div>
+
+        <section class="imperial-card status-panel status-arcs-panel">
+          <div class="section-eyebrow">PRZEBIEG KAMPANII</div>
+          <h3>Ukończone Rozdziały</h3>
+          <div class="arcs-grid" id="statusArcs"></div>
         </section>
-      </section>
-    </main>
-    <footer class="rot-footer">
-      <span>VENGRATH · RISE OF TIAMAT</span
-      ><a href="#campaign-hero">POWRÓT NA GÓRĘ ↑</a>
-    </footer>
-    <script type="module" src="./app.js"></script>
-  </body>
+      </div>
+    </section>
+  </main>
+
+  <footer class="imperial-footer">
+    <span>VENGRATH · KRONIKA RISE OF TIAMAT · TYRANNY OF DRAGONS</span>
+    <a href="#mainContent" id="backToTop">POWRÓT NA GÓRĘ ↑</a>
+  </footer>
+
+  <dialog id="characterModal" class="character-modal" aria-labelledby="modalCharName">
+    <div class="character-modal__card imperial-card ornament-box">
+      <button type="button" class="character-modal__close" id="closeCharModal" aria-label="Zamknij kartę postaci">×</button>
+      <div class="character-modal__portrait">
+        <img id="modalCharImg" src="" alt="" />
+        <span class="character-modal__status" id="modalCharStatus"></span>
+      </div>
+      <div class="character-modal__body">
+        <div class="section-eyebrow" id="modalCharMeta"></div>
+        <h2 id="modalCharName"></h2>
+        <p class="character-modal__role" id="modalCharRole"></p>
+        <div class="character-modal__tags" id="modalCharTags"></div>
+        <div class="character-modal__achievements" id="modalCharAchievements"></div>
+        <div class="character-modal__history" id="modalCharHistory"></div>
+        <div class="character-modal__actions">
+          <button type="button" class="btn-imperial btn-imperial--sm" id="modalCharToNotes">Znajdź w Sieci Powiązań</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
 </html>

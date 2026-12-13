@@ -1,0 +1,595 @@
+{
+  "categories": [
+    "Frakcje i Rada",
+    "Kult Smoka",
+    "Smoki i Proroctwa",
+    "Artefakty i Relikty",
+    "Krainy Wybrzeża Mieczy"
+  ],
+  "entries": [
+    {
+      "id": "rada-waterdeep",
+      "code": "LORE-01",
+      "title": "Rada Waterdeep",
+      "subtitle": "Bezprecedensowy sojusz mocarstw Północy przeciwko Kultowi Smoka",
+      "category": "Frakcje i Rada",
+      "accent": "#d6a756",
+      "banner": "./res/graphics/lore-banner-council.jpg",
+      "quote": "Gdy niebo płonie oddechem pięciu barw, nawet stare spory Lordów i Zhentów muszą ustąpić miejsca wspólnym mapom wojennym.",
+      "facts": [
+        [
+          "Siedziba obrad",
+          "Pałac Piergeirona, Waterdeep"
+        ],
+        [
+          "Przewodniczący",
+          "Dagult Neverember, następnie Laeral Silverhand"
+        ],
+        [
+          "Główne stronnictwa",
+          "Lordowskie Przymierze, Harfiarze, Zakon Rękawicy, Szmaragdowa Enklawa, Zhentarim"
+        ],
+        [
+          "Rola drużyny",
+          "Główny korpus dyplomatyczno-uderzeniowy Rady"
+        ]
+      ],
+      "paragraphs": [
+        "W odpowiedzi na bezprecedensową aktywność Kultu Smoka wzdłuż całego Wybrzeża Mieczy w Waterdeep zwołano Radę — tajne forum przywódców miast-państw, zakonów i sieci szpiegowskich. Choć delegaci rzadko zgadzają się co do metod, każdy z nich rozumie, że powrót Tiamat oznacza koniec dotychczasowego ładu w Faerûnie.",
+        "Obrady nie są jedynie formalnością. Każda decyzja zwiadowcza i polityczna podejmowana przez bohaterów w terenie wpływa na gotowość armii, dostawy machin oblężniczych oraz lojalność poszczególnych frakcji przed decydującym marszem na Studnię Smoków."
+      ],
+      "relatedIds": [
+        "lordowskie-przymierze",
+        "harfiarze",
+        "zakon-rekawicy",
+        "wieza-xonthala"
+      ],
+      "crossLink": {
+        "section": "mapa",
+        "query": "Waterdeep"
+      }
+    },
+    {
+      "id": "lordowskie-przymierze",
+      "code": "LORE-02",
+      "title": "Lordowskie Przymierze",
+      "subtitle": "Konfederacja wolnych miast handlowych Wybrzeża Mieczy",
+      "category": "Frakcje i Rada",
+      "accent": "#d6a756",
+      "quote": "Bezpieczeństwo szlaków i potęga murów to jedyny język, który rozumieją zarówno piraci, jak i smoki.",
+      "facts": [
+        [
+          "Kluczowe miasta",
+          "Waterdeep, Neverwinter, Wrota Baldura, Silverymoon"
+        ],
+        [
+          "Przedstawiciele",
+          "Laeral Silverhand, Dagult Neverember, Ulder Ravengard"
+        ],
+        [
+          "Siła zbrojna",
+          "Zawodowe garnizony, flota wojenna, ciężka piechota"
+        ]
+      ],
+      "paragraphs": [
+        "Lordowskie Przymierze dysponuje największą regularną siłą zbrojną na Wybrzeżu Mieczy, ale utrzymanie jej w jedności wymaga nieustannej dyplomacji. Zmiana na stanowisku Otwartego Lorda Waterdeep — z pragmatycznego Dagulta Neverembera na potężną arcymaginię Laeral Silverhand — nadała koalicji nowego impetu.",
+        "Przymierze oczekuje od swoich wysłanników ochrony cywilnych miast oraz dowodów, że skarby zrabowane przez Kult nie zostaną roztrwonione."
+      ],
+      "relatedIds": [
+        "rada-waterdeep",
+        "waterdeep-neverwinter"
+      ],
+      "crossLink": {
+        "section": "notatki",
+        "query": "Lordowskie Przymierze"
+      }
+    },
+    {
+      "id": "harfiarze",
+      "code": "LORE-03",
+      "title": "Harfiarze",
+      "subtitle": "Cicha sieć zwiadowców, bardów i badaczy tajemnej wiedzy",
+      "category": "Frakcje i Rada",
+      "accent": "#3c7ed6",
+      "quote": "Prawda ukryta w popiołach archiwum potrafi złamać armię szybciej niż szarża kawalerii.",
+      "facts": [
+        [
+          "Przedstawiciel w Radzie",
+          "Remallia Haventree"
+        ],
+        [
+          "Specjalizacja",
+          "Wywiad, infiltracja, magia teleportacji"
+        ],
+        [
+          "Priorytet",
+          "Neutralizacja Draakhornu i odzyskanie wiedzy o rytuale"
+        ]
+      ],
+      "paragraphs": [
+        "Harfiarze działają w cieniu wielkiej polityki, łącząc uczonych, szpiegów i wędrownych bardów. W trakcie wojny z Kultem Smoka to właśnie ich sieć jako pierwsza powiązała zaginięcie Bractwa Tajemnic z wezwaniem Draakhornu na dalekiej północy.",
+        "Ich zasługą są szybkie przerzuty zwiadowców oraz stała wymiana meldunków między oddalonymi o setki mil bastionami koalicji."
+      ],
+      "relatedIds": [
+        "rada-waterdeep",
+        "oyaviggaton",
+        "draakhorn"
+      ],
+      "crossLink": {
+        "section": "notatki",
+        "query": "Harfiarze"
+      }
+    },
+    {
+      "id": "zakon-rekawicy",
+      "code": "LORE-04",
+      "title": "Zakon Rękawicy i Szmaragdowa Enklawa",
+      "subtitle": "Miecz wiary i strażnicy równowagi dzikiej przyrody",
+      "category": "Frakcje i Rada",
+      "accent": "#3f9959",
+      "quote": "Tam, gdzie żelazo zakonników spotyka prastary głos puszczy, zło nie znajdzie schronienia.",
+      "facts": [
+        [
+          "Zakon Rękawicy",
+          "Ontharr Frume — paladyni Tyra, Torma i Helma"
+        ],
+        [
+          "Szmaragdowa Enklawa",
+          "Delaan Winterhound — druidzi i łowcy Północy"
+        ],
+        [
+          "Wspólny cel",
+          "Oczyszczenie Mglistego Lasu i bezpośredni szturm"
+        ]
+      ],
+      "paragraphs": [
+        "Zakon Rękawicy dostarcza koalicji nieugiętych paladynów, kapłanów i rycerzy gotowych zginąć na pierwszej linii. Ontharr Frume traktuje walkę ze smokami jak świętą krucjatę, w której honor nie pozwala na żadne układy z Kultem.",
+        "Szmaragdowa Enklawa strzeże natomiast równowagi poza murami miast. Kiedy zielony smok Chuth zaczął pustoszyć Mglisty Las, druidzi i zwiadowcy Enklawy wytyczyli ścieżki przez przeklęte bory i wsparli drużynę w odnalezieniu leża bestii."
+      ],
+      "relatedIds": [
+        "rada-waterdeep",
+        "grobowiec-dideriusa",
+        "czerwoni-magowie"
+      ],
+      "crossLink": {
+        "section": "kronika",
+        "query": "Mglisty Las"
+      }
+    },
+    {
+      "id": "kult-smoka",
+      "code": "LORE-05",
+      "title": "Kult Smoka i Nosiciele Purpury",
+      "subtitle": "Od czcicieli drakoliczów po fanatycznych heroldów Tiamat",
+      "category": "Kult Smoka",
+      "accent": "#d63b2f",
+      "banner": "/core/graphics/voronoi/rise-of-tiamat.webp",
+      "quote": "Dawni mistrzowie wierzyli w śmierć i nieśmiertelne kości. Nowy Kult ujrzał prawdę: to żywe smoki chromatyczne odziedziczą ten świat.",
+      "facts": [
+        [
+          "Przywódca",
+          "Severin Silrajin (Czerwony Nosiciel Purpury)"
+        ],
+        [
+          "Struktura",
+          "Pięciu Nosicieli Purpury, wyznawcy, najemnicy i koboldy"
+        ],
+        [
+          "Baza główna",
+          "Studnia Smoków w Górach Zachodu Słońca"
+        ]
+      ],
+      "paragraphs": [
+        "Przez stulecia Kult Smoka szukał potęgi w przemianie smoków w nieumarłych drakoliczów. Wszystko zmieniło się, gdy młody charyzmatyczny wizjoner Severin Silrajin na nowo odczytał Proroctwa Smoków i odnalazł Czerwoną Maskę Smoka. Pod jego wodzą organizacja odrzuciła kult śmierci na rzecz żywej potęgi Królowej Smoków.",
+        "Kult gromadzi niezliczone skarby — niezbędne do opłacenia przyzwania i zaspokojenia chciwości smoków wszystkich pięciu barw — oraz werbuje wygnańców, bandytów i fanatyków pod sztandarami Pięciu Nosicieli Purpury."
+      ],
+      "relatedIds": [
+        "severin-silrajin",
+        "maski-smokow",
+        "czerwoni-magowie",
+        "wieza-xonthala"
+      ],
+      "crossLink": {
+        "section": "notatki",
+        "query": "Kult Smoka"
+      }
+    },
+    {
+      "id": "severin-silrajin",
+      "code": "LORE-06",
+      "title": "Severin Silrajin",
+      "subtitle": "Najwyższy Nosiciel Purpury i architekt rytuału powrotu",
+      "category": "Kult Smoka",
+      "accent": "#d63b2f",
+      "quote": "Nie jesteśmy sługami minionej chwały. Jesteśmy pochodnią, która zapali nowe panowanie smoków.",
+      "facts": [
+        [
+          "Tytuł",
+          "Czerwony Nosiciel Purpury"
+        ],
+        [
+          "Artefakt",
+          "Czerwona Maska Smoka / Maska Smoczej Królowej"
+        ],
+        [
+          "Sprzymierzeńcy",
+          "Rath Modar i odłam Czerwonych Magów"
+        ]
+      ],
+      "paragraphs": [
+        "Severin Silrajin zyskał posłuch nawet u starych, dumnych czerwonych smoków dzięki niezwykłej sile woli i wiedzy zawartej w ukrytych zwojach Kultu. To on przekonał wygnanych czarodziejów z Thay, by użyczyli swojej magii przywołania w zamian za obietnicę obalenia Szass Tama.",
+        "W chwili kulminacji rytuału w Katedrze Tiamat Severin dzierżył zjednoczoną Maskę Smoczej Królowej, kierując mocą pięciu barw prosto w serce wulkanicznej Studni Smoków."
+      ],
+      "relatedIds": [
+        "kult-smoka",
+        "maski-smokow",
+        "wieza-xonthala"
+      ],
+      "crossLink": {
+        "section": "notatki",
+        "query": "Severin Silrajin"
+      }
+    },
+    {
+      "id": "czerwoni-magowie",
+      "code": "LORE-07",
+      "title": "Czerwoni Magowie z Thay (Odłam Ratha Modara)",
+      "subtitle": "Wygnani mistrzowie przywołania szukający broni przeciwko liszowi",
+      "category": "Kult Smoka",
+      "accent": "#b82927",
+      "quote": "Szass Tam włada martwymi. My sprowadzimy żywy ogień, który spopieli jego trony.",
+      "facts": [
+        [
+          "Przywódca odłamu",
+          "Rath Modar (Mistrz Iluzji)"
+        ],
+        [
+          "Cel sojuszu",
+          "Wsparcie magiczne rytuału w zamian za pomoc przeciw Szass Tamowi"
+        ],
+        [
+          "Kluczowa rola",
+          "Konstrukcja kręgów przyzwania w Studni Smoków"
+        ]
+      ],
+      "paragraphs": [
+        "Choć większość Thay podlega nieumarłemu Szass Tamowi, zbuntowana frakcja Czerwonych Magów pod wodzą Ratha Modara zawarła pakt z Kultem Smoka. Bez ich mistrzostwa w magii przywołania i kręgach ofiarnych Katedra Tiamat nigdy nie zdołałaby otworzyć wyrwy między planami.",
+        "Ich obecność w Wieży Xonthala i w samej Studni Smoków stanowiła jedno z najgroźniejszych wyzwań magicznych dla całej koalicji."
+      ],
+      "relatedIds": [
+        "kult-smoka",
+        "severin-silrajin",
+        "wieza-xonthala"
+      ],
+      "crossLink": {
+        "section": "notatki",
+        "query": "Rath Modar"
+      }
+    },
+    {
+      "id": "nosiciele-purpury",
+      "code": "LORE-08",
+      "title": "Pięciu Nosicieli Purpury",
+      "subtitle": "Namiestnicy pięciu chromatycznych skrzydeł Kultu",
+      "category": "Kult Smoka",
+      "accent": "#8b799e",
+      "quote": "Każdy kolor ma własnego herolda, własny jad i własną cenę krwi.",
+      "facts": [
+        [
+          "Czerwony",
+          "Severin Silrajin"
+        ],
+        [
+          "Czarna",
+          "Rezmir (półsmoczyca)"
+        ],
+        [
+          "Biały",
+          "Varram Biały"
+        ],
+        [
+          "Zielony i Niebieski",
+          "Neronvain oraz Galvan Błękitny"
+        ]
+      ],
+      "paragraphs": [
+        "Wewnętrzny krąg Kultu Smoka tworzą Nosiciele Purpury — pięcioro dowódców, z których każdy odpowiada za jeden rodzaj smoków chromatycznych i jedną z Masek Smoków. Każde z nich działa na innym krańcu Wybrzeża Mieczy, realizując osobne gałęzie planu.",
+        "Uderzenie kolejno w bazy Varrama w Grobowcu Dideriusa, Neronvaina w Mglistym Lesie oraz Galvana w Wieży Xonthala systematycznie pozbawiło Kult zaplecza przed ostateczną bitwą."
+      ],
+      "relatedIds": [
+        "maski-smokow",
+        "grobowiec-dideriusa",
+        "wieza-xonthala"
+      ],
+      "crossLink": {
+        "section": "intro"
+      }
+    },
+    {
+      "id": "tiamat-krolowa-smokow",
+      "code": "LORE-09",
+      "title": "Tiamat, Królowa Złych Smoków",
+      "subtitle": "Pięciogłowa bogini chciwości, furii i dominacji uwięziona w Avernusie",
+      "category": "Smoki i Proroctwa",
+      "accent": "#d63b2f",
+      "quote": "Pięć głów, pięć oddechów i jeden wyrok dla każdego królestwa śmiertelników.",
+      "facts": [
+        [
+          "Plan pochodzenia",
+          "Avernus (Pierwszy Krąg Dziewięciu Piekieł)"
+        ],
+        [
+          "Aspekty",
+          "Czerwony, Niebieski, Zielony, Czarny i Biały"
+        ],
+        [
+          "Warunek powrotu",
+          "Wielki Skarbiec, ofiary i rytuał Pięciu Masek"
+        ]
+      ],
+      "paragraphs": [
+        "Tiamat jest pierwotną patronką smoków chromatycznych, uosabiającą bezgraniczną pychę, chciwość i wolę dominacji. Wygnana na pierwszy poziom Dziewięciu Piekieł, od tysiącleci wyczekuje szczeliny wystarczająco potężnej, by przenieść swoją fizyczną formę z powrotem na Materialny Plan.",
+        "Jej obecność nawet na progu portalu w Katedrze Tiamat potrafi rozbudzić smoczą furię na całym kontynencie — jednak dzięki determinacji bohaterów jej manifestacja została zduszona w zarodku."
+      ],
+      "relatedIds": [
+        "rada-metalicznych-smokow",
+        "wieza-xonthala",
+        "maski-smokow"
+      ],
+      "crossLink": {
+        "section": "status"
+      }
+    },
+    {
+      "id": "rada-metalicznych-smokow",
+      "code": "LORE-10",
+      "title": "Rada Metalicznych Smoków",
+      "subtitle": "Starożytne smoki złote, srebrne i spiżowe decydujące o losie wojny",
+      "category": "Smoki i Proroctwa",
+      "accent": "#f0cb78",
+      "quote": "Śmiertelnicy żyją krócej niż mrugnięcie smoczego oka, lecz ich odwaga potrafi zawstydzić najstarsze skrzydła.",
+      "facts": [
+        [
+          "Przewodniczący",
+          "Protanther (Prastary Złoty Smok)"
+        ],
+        [
+          "Członkowie",
+          "Otaaryliakkarnos, Tazmikella, Nymmurh, Ileuthra"
+        ],
+        [
+          "Stawka rozmów",
+          "Udział metalicznych smoków w bitwie o Studnię Smoków"
+        ]
+      ],
+      "paragraphs": [
+        "Przez wieki metaliczne smoki niechętnie mieszały się w wojny śmiertelników, pamiętając dawne zdrady i zbrodnie królestw. Dopiero donośny dźwięk Draakhornu oraz świadectwo bohaterów zmusiły Najwyższą Radę na czele ze złotym smokiem Protantherem do wysłuchania poselstwa Rady Waterdeep.",
+        "Uzyskanie przychylności Rady wymagało nie tylko dyplomacji, ale i szczerej gotowości do zadośćuczynienia za dawne krzywdy wobec smoczego rodu. Gdy złote i srebrne smoki w końcu wzbiły się nad Góry Zachodu Słońca, niebo nad Studnią Smoków przestało należeć wyłącznie do Kultu."
+      ],
+      "relatedIds": [
+        "rada-waterdeep",
+        "tiamat-krolowa-smokow",
+        "draakhorn"
+      ],
+      "crossLink": {
+        "section": "kronika",
+        "query": "Rada Metalicznych Smoków"
+      }
+    },
+    {
+      "id": "maski-smokow",
+      "code": "LORE-11",
+      "title": "Maski Smoków i Maska Smoczej Królowej",
+      "subtitle": "Pięć chromatycznych relikwii splatających się w jedną koronę przyzwania",
+      "category": "Artefakty i Relikty",
+      "accent": "#c78fe0",
+      "banner": "/core/graphics/voronoi/rise-of-tiamat.webp",
+      "quote": "Osobno każda Maska jest berłem nad jednym kolorem. Razem stają się kluczem do bramy Dziewięciu Piekieł.",
+      "facts": [
+        [
+          "Liczba relikwii",
+          "5 (Czerwona, Niebieska, Zielona, Czarna, Biała)"
+        ],
+        [
+          "Połączona forma",
+          "Maska Smoczej Królowej"
+        ],
+        [
+          "Właściwości",
+          "Odporności żywiołów, smoczy wzrok i kontrola nad smokami"
+        ]
+      ],
+      "paragraphs": [
+        "Każda z Pięciu Masek została wykuta przed wiekami z myślą o zjednoczeniu darów poszczególnych ras smoków chromatycznych. Nosiciel zyskuje ochronę przed przypisanym żywiołem, wyostrzone zmysły i nadrzędny autorytet wobec pomniejszych bestii tego rodzaju.",
+        "Zebranie wszystkich pięciu relikwii pozwala połączyć je w Maskę Smoczej Królowej — artefakt o mocy zdolnej ukierunkować energię rytuału w Studni Smoków. Nawet jedna brakująca lub uszkodzona Maska osłabia ostateczną manifestację Tiamat."
+      ],
+      "relatedIds": [
+        "severin-silrajin",
+        "nosiciele-purpury",
+        "wieza-xonthala"
+      ],
+      "crossLink": {
+        "section": "intro"
+      }
+    },
+    {
+      "id": "draakhorn",
+      "code": "LORE-12",
+      "title": "Draakhorn",
+      "subtitle": "Prastary róg z kości czerwonego smoka wzywający skrzydła z krańców świata",
+      "category": "Artefakty i Relikty",
+      "accent": "#3c7ed6",
+      "quote": "Jego tonu nie słychać uszami — drży w szpiku kości każdej bestii o łuskowatym sercu.",
+      "facts": [
+        [
+          "Materiał",
+          "Kość pradawnego czerwonego smoka Ephelomon"
+        ],
+        [
+          "Ostatnia znana pozycja",
+          "Morze Ruchomego Lodu — Oyaviggaton"
+        ],
+        [
+          "Efekt",
+          "Niepokój wszystkich smoków w całym Faerûnie"
+        ]
+      ],
+      "paragraphs": [
+        "Draakhorn to relikt z czasów wojen między gigantami a smokami. Jego potężny, niski dźwięk rozchodzi się na tysiące mil, budząc niespokojny zew krwi zarówno w smokach chromatycznych, jak i metalicznych.",
+        "Odnalezienie informacji o Draakhornie w lodowych jaskiniach pod Oyaviggatonem pozwoliło Radzie Waterdeep zrozumieć, dlaczego smoki z całego kontynentu zaczęły gromadzić się w jednym miejscu na wschodzie."
+      ],
+      "relatedIds": [
+        "oyaviggaton",
+        "harfiarze",
+        "rada-metalicznych-smokow"
+      ],
+      "crossLink": {
+        "section": "kronika",
+        "query": "Draakhorn"
+      }
+    },
+    {
+      "id": "waterdeep-neverwinter",
+      "code": "LORE-13",
+      "title": "Waterdeep i Neverwinter",
+      "subtitle": "Metropolie Wybrzeża Mieczy będące zapleczem całej ofensywy",
+      "category": "Krainy Wybrzeża Mieczy",
+      "accent": "#d6a756",
+      "quote": "Miasto Wspaniałości utrzymuje Radę przy życiu, a Klejnot Północy strzeże drogi ku lodowym morzom.",
+      "facts": [
+        [
+          "Waterdeep",
+          "Siedziba Rady i centralny węzeł logistyczny"
+        ],
+        [
+          "Neverwinter",
+          "Port zaopatrzeniowy w drodze na daleką Północ"
+        ],
+        [
+          "Luskan",
+          "Wyprawa morska ku Morzu Ruchomego Lodu"
+        ]
+      ],
+      "paragraphs": [
+        "Waterdeep — Miasto Wspaniałości — stało się sercem oporu przeciwko Kultowi Smoka. To z tutejszych portów i bram wyprawiano ekspedycje na wszystkie fronty, a podziemne i naziemne patrole nieustannie tropiły skrytobójców Kultu próbujących zastraszyć delegatów Rady.",
+        "Dalej na północ, odbudowywany Neverwinter oraz portowe Luskan stanowiły bramy do najtrudniejszych etapów wyprawy na Morze Ruchomego Lodu."
+      ],
+      "relatedIds": [
+        "rada-waterdeep",
+        "lordowskie-przymierze",
+        "oyaviggaton"
+      ],
+      "crossLink": {
+        "section": "mapa",
+        "query": "Waterdeep"
+      }
+    },
+    {
+      "id": "oyaviggaton",
+      "code": "LORE-14",
+      "title": "Morze Ruchomego Lodu i Oyaviggaton",
+      "subtitle": "Lodowa twierdza białego smoka Arauthatora — Starej Białej Śmierci",
+      "category": "Krainy Wybrzeża Mieczy",
+      "accent": "#cde4f2",
+      "quote": "Pod kopułą z wiecznego lodu nie rządzą królowie, lecz zęby i pamięć białego smoka.",
+      "facts": [
+        [
+          "Region",
+          "Morze Ruchomego Lodu (północny zachód)"
+        ],
+        [
+          "Władca góry lodowej",
+          "Arauthator (Stara Biała Śmierć)"
+        ],
+        [
+          "Cel wyprawy",
+          "Ocalenie Maccath Karmazynowej i wiedza o Draakhornie"
+        ]
+      ],
+      "paragraphs": [
+        "Wśród dryfujących lodowców dalekiej północy ukryta jest ogromna góra lodowa Oyaviggaton, wydrążona przez pokolenia niewolników i lodowych łowców na rozkaz białego smoka Arauthatora.",
+        "Drużyna dotarła do zamarzniętych sal pod lodem, aby odnaleźć zaginioną czarodziejkę Maccath Karmazynową oraz księgi skradzione z Bractwa Tajemnic — kluczowe dla zrozumienia natury Draakhornu."
+      ],
+      "relatedIds": [
+        "draakhorn",
+        "waterdeep-neverwinter"
+      ],
+      "crossLink": {
+        "section": "mapa",
+        "query": "Oyaviggaton"
+      }
+    },
+    {
+      "id": "grobowiec-dideriusa",
+      "code": "LORE-15",
+      "title": "Grobowiec Dideriusa i Mglisty Las",
+      "subtitle": "Zatracone krypty Wzgórz Węży oraz starożytne bory elfów",
+      "category": "Krainy Wybrzeża Mieczy",
+      "accent": "#3f9959",
+      "quote": "Kamień krypty pamięta wróżby dawnych magów, a korzenie puszczy pamiętają krew zatrutą przez smoczy jad.",
+      "facts": [
+        [
+          "Grobowiec Dideriusa",
+          "Wzgórza Węży — trop Varrama Białego i Białej Maski"
+        ],
+        [
+          "Mglisty Las",
+          "Kryjówka Chutha i Neronvaina"
+        ],
+        [
+          "Główne zagrożenia",
+          "Yuan-ti, pułapki iluzji, leśni wygnańcy"
+        ]
+      ],
+      "paragraphs": [
+        "W poszukiwaniu skradzionej Białej Maski Smoka Varram Biały udał się do zapomnianej nekropolii wielkiego wieszcza Dideriusa w Wzgórzach Węży, wpadając prosto w sidła wyznawców węży yuan-ti. Przejęcie inicjatywy w tych podziemiach kosztowało Kult jedną z najważniejszych relikwii.",
+        "Równie ważna była wyprawa do Mglistego Lasu, gdzie elficki wygnaniec Neronvain kierował atakami zielonego smoka Chutha na tamtejsze społeczności."
+      ],
+      "relatedIds": [
+        "nosiciele-purpury",
+        "zakon-rekawicy",
+        "wieza-xonthala"
+      ],
+      "crossLink": {
+        "section": "mapa",
+        "query": "Grobowiec Dideriusa"
+      }
+    },
+    {
+      "id": "wieza-xonthala",
+      "code": "LORE-16",
+      "title": "Wieża Xonthala i Studnia Smoków",
+      "subtitle": "Od iluzorycznego labiryntu po wulkaniczną katedrę ostatecznego starcia",
+      "category": "Krainy Wybrzeża Mieczy",
+      "accent": "#d63b2f",
+      "quote": "Najpierw trzeba przejść przez zagadkę magii czasu, by móc stanąć na skraju kaldery, gdzie rodzi się ogień.",
+      "facts": [
+        [
+          "Wieża Xonthala",
+          "Południowo-zachodni kraniec Gór Greypeak"
+        ],
+        [
+          "Studnia Smoków",
+          "Wulkaniczny krater na wschód od Gór Zachodu Słońca"
+        ],
+        [
+          "Finał",
+          "Bitwa wojsk koalicji i zstąpienie do Katedry Tiamat"
+        ]
+      ],
+      "paragraphs": [
+        "Wieża dawnego arcymaga Xonthala skrywała nie tylko zdradliwe ogrody iluzji, ale także tajemnicę Niebieskiej Maski Smoka i rozłam wśród samych kultystów.",
+        "Wszystkie drogi kampanii zbiegły się jednak w jednym punkcie na mapie: Studni Smoków — prastarym cmentarzysku smoków przemienionym w twierdzę z obsydianu i lawy. To tam armie Lordowskiego Przymierza, Harfiarzy, Zakonu Rękawicy i Metalicznych Smoków związały siły Kultu, otwierając czwórce bohaterów drogę do serca Katedry Tiamat."
+      ],
+      "relatedIds": [
+        "czerwoni-magowie",
+        "severin-silrajin",
+        "tiamat-krolowa-smokow"
+      ],
+      "crossLink": {
+        "section": "mapa",
+        "query": "Studnia Smoków"
+      }
+    }
+  ]
+}

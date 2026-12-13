@@ -43,6 +43,7 @@ jobs:
               "drakkenheim/Notatki/data/relationships.json",
               "dungeons-of-drakkenheim/Notatki/data/relationships.json",
               "blood-red-snow-white/Notatki/data/relationships.json",
+              "rise-of-tiamat/Notatki/data/relationships.json",
           }
           target_path = os.environ.get("TARGET_PATH", "")
           if target_path not in allowed_targets:

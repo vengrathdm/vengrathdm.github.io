@@ -1,0 +1,79 @@
+name: Update map data
+
+on:
+  repository_dispatch:
+    types: [update_map_data]
+
+permissions:
+  actions: write
+  contents: write
+
+concurrency:
+  group: update-map-data
+  cancel-in-progress: false
+
+jobs:
+  update-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Validate and write JSON
+        env:
+          MAP_B64: ${{ github.event.client_payload.map_b64 }}
+          TARGET_PATH: ${{ github.event.client_payload.target_path || 'rise-of-tiamat/Mapa/data/regions.json' }}
+        run: |
+          python3 - <<'PY'
+          import base64
+          import json
+          import os
+          from pathlib import Path
+
+          allowed_targets = {
+              "rise-of-tiamat/Mapa/data/regions.json",
+          }
+          target_path = os.environ.get("TARGET_PATH", "")
+          if target_path not in allowed_targets:
+              raise SystemExit("Target path is not allowed")
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env_file:
+              env_file.write(f"TARGET_PATH={target_path}\n")
+
+          encoded = os.environ.get("MAP_B64", "")
+          if not encoded:
+              raise SystemExit("Missing map data payload")
+          try:
+              raw = base64.b64decode(encoded, validate=True)
+              parsed = json.loads(raw)
+          except Exception as exc:
+              raise SystemExit(f"Invalid map data: {exc}")
+
+          if not isinstance(parsed, dict):
+              raise SystemExit("Expected a JSON object")
+          regions = parsed.get("regions")
+          if not isinstance(regions, dict) or not isinstance(regions.get("political"), list) or not isinstance(regions.get("geographical"), list):
+              raise SystemExit("JSON must contain regions.political and regions.geographical arrays")
+          if not isinstance(parsed.get("markers"), list):
+              raise SystemExit("JSON must contain markers array")
+
+          target = Path(target_path)
+          target.parent.mkdir(parents=True, exist_ok=True)
+          target.write_text(json.dumps(parsed, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          PY
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$TARGET_PATH"
+          if git diff --cached --quiet; then
+            echo "No data changes to commit."
+            exit 0
+          fi
+          git commit -m "Update map overlay data"
+          git push origin HEAD:main
+          gh workflow run pages.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}

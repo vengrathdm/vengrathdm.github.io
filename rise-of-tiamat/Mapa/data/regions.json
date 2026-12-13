@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "metadata": {
+    "id": "rise-of-tiamat",
+    "name": "Wybrzeże Mieczy — Rise of Tiamat",
+    "mapId": "rise-of-tiamat-map",
+    "updatedAt": "2026-12-13"
+  },
+  "regions": {
+    "political": [
+      {
+        "id": "reg-rada-waterdeep",
+        "name": "Strefa Wpływów Rady Waterdeep",
+        "color": "#d6a756",
+        "description": "Główny pas miast-państw Lordowskiego Przymierza — od murów Waterdeep aż po porty Neverwinter i Luskanu, stanowiący zaplecze całej kontrofensywy.",
+        "fillStyle": "tint",
+        "hexes": [
+          "A1:1608", "A1:1708", "A1:1609", "A1:1709", "A1:1610", "A1:1710",
+          "A1:1611", "A1:1711", "A1:1612", "A1:1712", "A1:1812", "A1:1713",
+          "A1:1718", "A1:1818", "A1:1619", "A1:1719", "A1:1819", "A1:1919",
+          "A1:1720", "A1:1820", "A1:1920", "A1:1821", "A1:1921"
+        ]
+      },
+      {
+        "id": "reg-studnia-smokow",
+        "name": "Domena Kultu Smoka — Studnia Smoków",
+        "color": "#d63b2f",
+        "description": "Obszar kontrolowany przez siły Severina Silrajina, Czerwonych Magów z Thay oraz chromatyczne skrzydła w Górach Zachodu Słońca.",
+        "fillStyle": "hatch",
+        "hexes": [
+          "A1:4023", "A1:4123", "A1:4223", "A1:4323",
+          "A1:4024", "A1:4124", "A1:4224", "A1:4324", "A1:4424",
+          "A1:4025", "A1:4125", "A1:4225", "A1:4325", "A1:4425",
+          "A1:4126", "A1:4226", "A1:4326"
+        ]
+      }
+    ],
+    "geographical": [
+      {
+        "id": "geo-morze-lodu",
+        "name": "Morze Ruchomego Lodu",
+        "color": "#7bb6e8",
+        "description": "Zamarznięte północno-zachodnie wody pełne dryfujących gór lodowych oraz lodowego bastionu Oyaviggaton.",
+        "fillStyle": "tint",
+        "hexes": [
+          "A1:0503", "A1:0603", "A1:0703", "A1:0803", "A1:0903",
+          "A1:0504", "A1:0604", "A1:0704", "A1:0804", "A1:0904",
+          "A1:0505", "A1:0605", "A1:0705", "A1:0805", "A1:0905",
+          "A1:0606", "A1:0706", "A1:0806"
+        ]
+      },
+      {
+        "id": "geo-moczar-umarlych",
+        "name": "Moczar Umarłych",
+        "color": "#5d8a78",
+        "description": "Rozległe nadmorskie bagna między Neverwinter a Waterdeep, gdzie Kult ukrywał część szlaków kontrabandy skarbu.",
+        "fillStyle": "tint",
+        "hexes": [
+          "A1:1514", "A1:1614", "A1:1515", "A1:1615", "A1:1715", "A1:1616"
+        ]
+      },
+      {
+        "id": "geo-mglisty-las",
+        "name": "Mglisty Las",
+        "color": "#3f9959",
+        "description": "Prastary las elfów nękany przez zielonego smoka Chutha i wygnanego księcia Neronvaina.",
+        "fillStyle": "tint",
+        "hexes": [
+          "A1:2321", "A1:2421", "A1:2521", "A1:2621",
+          "A1:2322", "A1:2422", "A1:2522", "A1:2622",
+          "A1:2423", "A1:2523", "A1:2623"
+        ]
+      }
+    ]
+  },
+  "markers": [
+    {
+      "id": "pin-waterdeep",
+      "name": "Waterdeep",
+      "style": "settlement",
+      "color": "#d6a756",
+      "description": "Miasto Wspaniałości i siedziba Rady Waterdeep. Punkt zborny koalicji Lordowskiego Przymierza, Harfiarzy i Zakonu Rękawicy.",
+      "hex": "A1:1719"
+    },
+    {
+      "id": "pin-neverwinter",
+      "name": "Neverwinter",
+      "style": "settlement",
+      "color": "#e5c57f",
+      "description": "Klejnot Północy odbudowywany pod rządami Dagulta Neverembera. Główny port zaopatrzeniowy przed wyprawami na północ.",
+      "hex": "A1:1612"
+    },
+    {
+      "id": "pin-luskan",
+      "name": "Luskan",
+      "style": "settlement",
+      "color": "#9eb2c4",
+      "description": "Północny port i siedziba Bractwa Tajemnic. Stąd wypływają ekspedycje w lodowe wody Morza Ruchomego Lodu.",
+      "hex": "A1:1608"
+    },
+    {
+      "id": "pin-oyaviggaton",
+      "name": "Oyaviggaton",
+      "style": "natural",
+      "color": "#cde4f2",
+      "description": "Wielka dryfująca góra lodowa i legowisko białego smoka Arauthatora. Miejsce odnalezienia Maccath Karmazynowej oraz wiedzy o Draakhornie.",
+      "hex": "A1:0705"
+    },
+    {
+      "id": "pin-grobowiec-dideriusa",
+      "name": "Grobowiec Dideriusa",
+      "style": "ruin",
+      "color": "#b4c7d6",
+      "description": "Starożytna nekropolia wieszcza Dideriusa we Wzgórzach Węży, gdzie tropiono Varrama Białego oraz Białą Maskę Smoka.",
+      "hex": "A1:3225"
+    },
+    {
+      "id": "pin-mglisty-las",
+      "name": "Mglisty Las (Leże Chutha)",
+      "style": "natural",
+      "color": "#3f9959",
+      "description": "Kryjówka zielonego smoka Chutha i Nosiciela Purpury Neronvaina, związana z Zieloną Maską Smoka.",
+      "hex": "A1:2522"
+    },
+    {
+      "id": "pin-wieza-xonthala",
+      "name": "Wieża Xonthala",
+      "style": "landmark",
+      "color": "#3c7ed6",
+      "description": "Magiczny labirynt u podnóża Gór Szarych Szczytów, bastion Galvana Błękitnego i trop Niebieskiej Maski Smoka.",
+      "hex": "A1:3518"
+    },
+    {
+      "id": "pin-studnia-smokow",
+      "name": "Studnia Smoków",
+      "style": "ruin",
+      "color": "#d63b2f",
+      "description": "Wulkaniczna kaldera w Górach Zachodu Słońca i Katedra Tiamat. Miejsce ostatecznej bitwy koalicji i złamania rytuału przyzwania.",
+      "hex": "A1:4225"
+    }
+  ],
+  "routes": [
+    {
+      "id": "rt-waterdeep-neverwinter",
+      "from": "pin-waterdeep",
+      "to": "pin-neverwinter",
+      "label": "Wysoki Trakt na Północ",
+      "color": "#d6a756"
+    },
+    {
+      "id": "rt-neverwinter-luskan",
+      "from": "pin-neverwinter",
+      "to": "pin-luskan",
+      "label": "Szlak Północnego Wybrzeża",
+      "color": "#9eb2c4"
+    },
+    {
+      "id": "rt-luskan-oyaviggaton",
+      "from": "pin-luskan",
+      "to": "pin-oyaviggaton",
+      "label": "Ekspedycja po Draakhorn",
+      "color": "#7bb6e8"
+    },
+    {
+      "id": "rt-waterdeep-mglisty",
+      "from": "pin-waterdeep",
+      "to": "pin-mglisty-las",
+      "label": "Wyprawa do Mglistego Lasu",
+      "color": "#3f9959"
+    },
+    {
+      "id": "rt-mglisty-diderius",
+      "from": "pin-mglisty-las",
+      "to": "pin-grobowiec-dideriusa",
+      "label": "Trop Białej Maski",
+      "color": "#cde4f2"
+    },
+    {
+      "id": "rt-waterdeep-xonthal",
+      "from": "pin-waterdeep",
+      "to": "pin-wieza-xonthala",
+      "label": "Uderzenie na Wieżę Xonthala",
+      "color": "#3c7ed6"
+    },
+    {
+      "id": "rt-xonthal-studnia",
+      "from": "pin-wieza-xonthala",
+      "to": "pin-studnia-smokow",
+      "label": "Marsz Finałowy na Studnię Smoków",
+      "color": "#d63b2f"
+    },
+    {
+      "id": "rt-diderius-studnia",
+      "from": "pin-grobowiec-dideriusa",
+      "to": "pin-studnia-smokow",
+      "label": "Skrzydło Południowe Koalicji",
+      "color": "#f0cb78"
+    }
+  ],
+  "markerEdits": false
+}
