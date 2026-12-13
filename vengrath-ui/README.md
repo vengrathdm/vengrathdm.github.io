@@ -1,6 +1,6 @@
 # Vengrath UI
 
-Vengrath UI is a browser-native component library with **63 interactive specimens and 25 complete themes**. Themes are full implementations, not merely palettes: their component structure, interactions, initialization scripts, layout, CSS, fonts and page chrome can differ.
+Vengrath UI is a browser-native component library with **63 interactive specimens and 31 complete themes**. Themes are full implementations, not merely palettes: their component structure, interactions, initialization scripts, layout, CSS, fonts and page chrome can differ.
 
 ## Quick start
 
@@ -25,7 +25,7 @@ vengrath-ui/
 │   ├── manifest.json    # Theme catalogue and metadata
 │   ├── flowery-garden.js
 │   ├── rich-art-deco.js
-│   └── ... 23 more themes
+│   └── ... 29 more themes
 ├── build/
 │   ├── build.mjs        # Assembles modules and generates distribution bundles
 │   ├── extract.mjs      # Captures the component catalogue from the baseline theme
