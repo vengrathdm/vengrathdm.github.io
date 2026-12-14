@@ -49,8 +49,11 @@ searchComponent.shadowRoot.append(compactSearchStyle);
 const morphSearch = searchStage.querySelector(".morph-search");
 if (morphSearch) morphSearch.style.marginLeft = "auto";
 const searchClose = searchStage.querySelector("button.close");
+const searchMount = $("#search-mount");
 const resizeSearchMount = () => {
   const width = morphSearch?.dataset.open === "true" ? "13rem" : "48px";
+  searchMount.style.width = width;
+  searchMount.style.flexBasis = width;
   searchComponent.style.setProperty("--search-host-width", width);
   searchComponent.style.flexBasis = width;
 };
