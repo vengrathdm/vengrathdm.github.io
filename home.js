@@ -24,8 +24,27 @@ search.type = "search";
 search.placeholder = "Szukaj…";
 search.setAttribute("aria-label", "Szukaj wpisów");
 const searchStage = searchComponent.stage;
+searchComponent.style.display = "block";
+searchComponent.style.flex = "0 0 13rem";
+searchComponent.style.width = "13rem";
+searchComponent.style.height = "48px";
+searchComponent.style.minHeight = "48px";
+searchComponent.style.maxHeight = "48px";
 searchStage.style.width = "100%";
+searchStage.style.height = "48px";
 searchStage.style.minWidth = "0";
+searchStage.style.minHeight = "48px";
+searchStage.style.maxHeight = "48px";
+const compactSearchStyle = document.createElement("style");
+compactSearchStyle.textContent = `
+  :host { display:block !important; width:13rem !important; height:48px !important; min-height:48px !important; max-height:48px !important; overflow:visible !important; }
+  body.vui-embed { display:block !important; width:100% !important; height:48px !important; min-height:48px !important; margin:0 !important; padding:0 !important; overflow:visible !important; }
+  #lab-panels, .tab-panel, article, .spec-display { display:block !important; width:100% !important; height:48px !important; min-height:48px !important; max-height:48px !important; margin:0 !important; padding:0 !important; border:0 !important; box-shadow:none !important; background:transparent !important; overflow:visible !important; }
+  .spec-name, .spec-try, .spec-use { display:none !important; }
+  .s { display:flex !important; align-items:center !important; justify-content:flex-end !important; width:100% !important; height:48px !important; min-height:48px !important; max-height:48px !important; margin:0 !important; padding:0 !important; border:0 !important; border-radius:0 !important; box-shadow:none !important; background:transparent !important; overflow:visible !important; }
+  .morph-search { flex:0 0 auto !important; margin:0 0 0 auto !important; }
+`;
+searchComponent.shadowRoot.append(compactSearchStyle);
 const morphSearch = searchStage.querySelector(".morph-search");
 if (morphSearch) morphSearch.style.marginLeft = "auto";
 const searchClose = searchStage.querySelector("button.close");
