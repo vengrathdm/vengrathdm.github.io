@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "metadata": {
+    "id": "bereft",
+    "name": "Bereft — Kraina Osieroconych Cieni",
+    "mapId": "bereft-map",
+    "updatedAt": "2026-12-14"
+  },
+  "regions": {
+    "political": [
+      {
+        "id": "reg-puste-ramy",
+        "name": "Dzielnica Pustych Ram",
+        "color": "#9d6bff",
+        "description": "Górne kamienice północno-zachodniego brzegu, gdzie rodziny nakrywają stoły dla gości o zapomnianych imionach.",
+        "fillStyle": "tint",
+        "hexes": [
+          "A1:1508", "A1:1608", "A1:1708", "A1:1808",
+          "A1:1509", "A1:1609", "A1:1709", "A1:1809",
+          "A1:1610", "A1:1710", "A1:1810"
+        ]
+      },
+      {
+        "id": "reg-strefa-ciszy",
+        "name": "Strefa Ciszy i Dworu",
+        "color": "#d8ff4b",
+        "description": "Obszar objęty bezpośrednim nadzorem Strażników Ciszy Lady Vespery von Nihil.",
+        "fillStyle": "hatch",
+        "hexes": [
+          "A1:2908", "A1:3008", "A1:3108",
+          "A1:2909", "A1:3009", "A1:3109", "A1:3209",
+          "A1:3010", "A1:3110"
+        ]
+      }
+    ],
+    "geographical": [
+      {
+        "id": "geo-jezioro",
+        "name": "Jezioro Bez Odbić",
+        "color": "#4f6cff",
+        "description": "Zatopiona niecka krateru pochłaniająca odbicia twarzy żywych i rodząca szklane latarnie pamięci.",
+        "fillStyle": "tint",
+        "hexes": [
+          "A1:2214", "A1:2314", "A1:2414", "A1:2514", "A1:2614",
+          "A1:2215", "A1:2315", "A1:2415", "A1:2515", "A1:2615", "A1:2715",
+          "A1:2316", "A1:2416", "A1:2516", "A1:2616", "A1:2716",
+          "A1:2317", "A1:2417", "A1:2517", "A1:2617"
+        ]
+      },
+      {
+        "id": "geo-dzwonnica",
+        "name": "Zatopiona Dzwonnica",
+        "color": "#d8ff4b",
+        "description": "Wysepka w sercu jeziora z wystającą ponad taflę iglicą zegara zatrzymanego przed trzynastą godziną.",
+        "fillStyle": "tint",
+        "hexes": [
+          "A1:2515", "A1:2615", "A1:2516", "A1:2616"
+        ]
+      }
+    ]
+  },
+  "markers": [
+    {
+      "id": "pin-wieza-trzynastej",
+      "name": "Wieża Trzynastej Godziny",
+      "style": "landmark",
+      "color": "#d8ff4b",
+      "description": "Zalana dzwonnica pośrodku jeziora; brakujące serce dzwonu czyni z niej niemy zegar całej domeny.",
+      "hex": "A1:2615"
+    },
+    {
+      "id": "pin-przystan-latarnikow",
+      "name": "Przystań Latarników",
+      "style": "settlement",
+      "color": "#9d6bff",
+      "description": "Drewniane pomosty w Dzielnicy Pustych Ram, gdzie zbieracze przycumowują łodzie pełne szklanych słojów.",
+      "hex": "A1:1710"
+    },
+    {
+      "id": "pin-dwor-vespery",
+      "name": "Dwór Lady Vespery",
+      "style": "ruin",
+      "color": "#ff6b6b",
+      "description": "Granitowa rezydencja Architektki Pustki bez jednego niezakrytego zwierciadła.",
+      "hex": "A1:3109"
+    },
+    {
+      "id": "pin-warsztat-szklarzy",
+      "name": "Szklarze Północnego Brzegu",
+      "style": "settlement",
+      "color": "#a5aed6",
+      "description": "Piece szklarskie produkujące czarne tafle i dzwoneczki ze szkła dla cechu straży.",
+      "hex": "A1:2109"
+    },
+    {
+      "id": "pin-brama-ciszy",
+      "name": "Brama Ciszy",
+      "style": "landmark",
+      "color": "#f4f1ea",
+      "description": "Północno-zachodni wylot grobli niknący w gęstej ścianie fioletowej mgły.",
+      "hex": "A1:1211"
+    },
+    {
+      "id": "pin-krypta-bezimiennych",
+      "name": "Krypta Bezimiennych",
+      "style": "natural",
+      "color": "#9d6bff",
+      "description": "Podziemne katakumby na wschodnim brzegu, w których ryje się imiona w kości i ołowiu.",
+      "hex": "A1:3419"
+    }
+  ],
+  "routes": [
+    {
+      "id": "route-grobla-latarnikow",
+      "from": "pin-przystan-latarnikow",
+      "to": "pin-wieza-trzynastej",
+      "label": "Szlak Łodzi Latarników",
+      "color": "#d8ff4b"
+    },
+    {
+      "id": "route-brama-przystan",
+      "from": "pin-brama-ciszy",
+      "to": "pin-przystan-latarnikow",
+      "label": "Zatopiona Grobla Północna",
+      "color": "#9d6bff"
+    },
+    {
+      "id": "route-szklarze-dwor",
+      "from": "pin-warsztat-szklarzy",
+      "to": "pin-dwor-vespery",
+      "label": "Trakt Czarnych Luster",
+      "color": "#a5aed6"
+    },
+    {
+      "id": "route-wieza-krypta",
+      "from": "pin-wieza-trzynastej",
+      "to": "pin-krypta-bezimiennych",
+      "label": "Przeprawa Bezimiennych",
+      "color": "#9d6bff"
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "categories": [
+    { "id": "all", "label": "Wszystkie wpisy", "glyph": "◫" },
+    { "id": "wladczyni", "label": "Lady Vespera", "glyph": "◉" },
+    { "id": "zjawiska", "label": "Pustka i Zaćmienie", "glyph": "◷" },
+    { "id": "frakcje", "label": "Mieszkańcy i Rody", "glyph": "⚑" },
+    { "id": "przewodnik", "label": "Przed Sesją Zero", "glyph": "◈" }
+  ],
+  "entries": [
+    {
+      "id": "lor-vespera",
+      "title": "Lady Vespera von Nihil: Architektka Pustki",
+      "category": "wladczyni",
+      "categoryLabel": "Lady Vespera",
+      "summary": "Mroczna władczyni ukryta w północnym dworze ze szkła i granitu, która oddała pamięć miasta, by zagłuszyć ból po stracie.",
+      "banner": "./res/graphics/lore-banner-lanterns.jpg",
+      "meta": [
+        { "label": "Tytuł", "value": "Architektka Pustki" },
+        { "label": "Siedziba", "value": "Dwór Nieruchomego Zaćmienia" },
+        { "label": "Rzemiosło", "value": "Astronomia i czarne lustra" }
+      ],
+      "body": [
+        "Przed nadejściem Mgły Vespera von Nihil projektowała soczewki obserwatoryjne i dzwonnice mierzące ruch ciał niebieskich. Kiedy gwałtowne przerwanie grobli zmyło jej rodzinę w głąb jeziora, nie mogła znieść świata pełnego przedmiotów przypominających o nieobecnych.",
+        "Jej targ z Mrocznymi Mocami uciszył nazwy, daty i epitafia — lecz pozostawił nienaruszoną świadomość braku. Lady Vespera do dziś rozkazuje wybijać każde lustro pokazujące obcą pustkę i każe zbierać latarnie z jeziora, nie chcąc dopuścić, by ktokolwiek przypomniał sobie dzień powodzi."
+      ],
+      "tags": ["Lady Vespera", "Mroczna Władczyni", "Dwór Zaćmienia"]
+    },
+    {
+      "id": "lor-jezioro",
+      "title": "Jezioro Bez Odbić i Zatopiona Dzwonnica",
+      "category": "zjawiska",
+      "categoryLabel": "Pustka i Zaćmienie",
+      "summary": "Dlaczego czarna tafla w kraterze pochłania twarze żywych i co ukazuje tuż przed wyłowieniem latarni.",
+      "meta": [
+        { "label": "Głębia", "value": "Stare osiedla i krypty pod wodą" },
+        { "label": "Anomalia", "value": "Brak odbić żywych" },
+        { "label": "Centrum", "value": "Zalana Dzwonnica" }
+      ],
+      "body": [
+        "Woda w kotlinie Bereft jest spokojna jak ciemne szkliwo i zimna nawet pod nieruchomym pierścieniem zaćmienia. Żywy człowiek nachylony nad burtą łodzi nie widzi w niej własnej twarzy — widać tylko puste niebo z limonkowa obwódką zaćmienia.",
+        "Zdarza się jednak, że na jedną chwilę pod lustrem wody pojawia się kontur zagubionego przedmiotu, pustego miejsca przy stole albo twarz kogoś, kogo imienia nikt nie umie już wypowiedzieć."
+      ],
+      "tags": ["Jezioro Bez Odbić", "Zatopiona Dzwonnica", "Zjawisko"]
+    },
+    {
+      "id": "lor-latarnie",
+      "title": "Latarnie Pamięci i Przystań Latarników",
+      "category": "zjawiska",
+      "categoryLabel": "Pustka i Zaćmienie",
+      "summary": "Szklane kule wyławiane o zmierzchu znad wody, przechowujące okruchy zapomnianych rozmów i nazw.",
+      "banner": "./res/graphics/lore-banner-lanterns.jpg",
+      "meta": [
+        { "label": "Zawartość", "value": "Głos, zapach lub pojedyncze imię" },
+        { "label": "Trwałość", "value": "Gasną po otwarciu na wietrze" },
+        { "label": "Opiekunowie", "value": "Cech Latarników" }
+      ],
+      "body": [
+        "Wspomnienia odebrane miastu nie znikają bez śladu — skraplają się nad jeziorem w postaci lewitujących kul z grubego szkła i mosiądzu, świecących bladym światłem. Zbieracze przewożą je na Przystań, gdzie zamożni mieszczanie kupują choćby ułamek przeszłości.",
+        "Otwarcie latarni pozwala usłyszeć kilka sekund dawnego śmiechu, brzmienie nazwiska albo zapach rozgrzanego domu, lecz po minucie treść ulatnia się w chmury fioletowej mgły."
+      ],
+      "tags": ["Latarnie Pamięci", "Przystań", "Relikty"]
+    },
+    {
+      "id": "lor-trzynasta",
+      "title": "Trzynasta Godzina i Zegary Bez Serca",
+      "category": "zjawiska",
+      "categoryLabel": "Pustka i Zaćmienie",
+      "summary": "Czas w Osieroconym Mieście zatrzymuje się przed ostatnim uderzeniem dzwonu — tylko zegarmistrze widzą pęknięcie.",
+      "meta": [
+        { "label": "Czas lokalny", "value": "Zawsze przed północą zaćmienia" },
+        { "label": "Artefakt", "value": "Dzwon bez serca" },
+        { "label": "Zagrożenie", "value": "Utrata śladów po wyjściu we mgłę" }
+      ],
+      "body": [
+        "Wszystkie publiczne zegary w Bereft mają dwanaście znaków na tarczy, choć mechanicy przysięgają, że wyczuwają pusty przeskok między dwunastą a powrotem na pierwszą — brakującą trzynastą godzinę, która została usunięta z dziejów domeny.",
+        "Gdy to pęknięcie otwiera się w ciszy nad wodą, stare napisy na kamieniach stają się na kilka minut czytelne, zanim znów pokryje je szron."
+      ],
+      "tags": ["Trzynasta Godzina", "Zegary", "Czas"]
+    },
+    {
+      "id": "lor-miasto",
+      "title": "Dzielnica Pustych Ram",
+      "category": "frakcje",
+      "categoryLabel": "Mieszkańcy i Rody",
+      "summary": "Górne kamienice nad urwiskiem pełne obrazów z wydrapanymi twarzami, zakrytych luster i uprzejmej ciszy.",
+      "meta": [
+        { "label": "Położenie", "value": "Północno-zachodni brzeg krateru" },
+        { "label": "Obyczaj", "value": "Nie pytać o przeszłość sąsiada" },
+        { "label": "Władza", "value": "Szklarze i Strażnicy Ciszy" }
+      ],
+      "body": [
+        "Na ścianach bogatych domów w Dzielnicy Pustych Ram wiszą rzędy pozłacanych ram bez płócien i stoły nakryte dla gości, którzy nigdy nie nadejdą. Nikt tu nie mówi o dzieciństwie ani nie przechowuje listów dłużej niż jeden księżyc.",
+        "Rozmowa zaczyna się od pogody zaćmienia i ceny świec — każde pytanie o powód żałoby traktuje się jak obrazę albo prowokację."
+      ],
+      "tags": ["Dzielnica Pustych Ram", "Obyczaje", "Miasto"]
+    },
+    {
+      "id": "lor-bractwo",
+      "title": "Bractwo Bezimiennych",
+      "category": "frakcje",
+      "categoryLabel": "Mieszkańcy i Rody",
+      "summary": "Podziemna sieć kronikarzy ryjących własną historię na kości, rzemykach i metalu, by nie ulec wygaszeniu.",
+      "meta": [
+        { "label": "Kryjówka", "value": "Krypta Bezimiennych pod wschodnim brzegiem" },
+        { "label": "Cel", "value": "Przywrócenie serca Zatopionego Dzwonu" },
+        { "label": "Znak rozpoznawczy", "value": "Zaszyty skórzany rzemyk" }
+      ],
+      "body": [
+        "Skoro papier traci atrament pod wpływem mgieł Bereft, członkowie Bractwa Bezimiennych przeszli na ryty w kości, nacięcia na cynie oraz węzły skórzane. Gromadzą dane o dawnych mieszkańcach i uczą, jak zabezpieczyć znalezione latarnie przed strażą Vespery.",
+        "Niektórzy w Bractwie wierzą, że jeśli ktoś zdoła zejść pod wodę i na powrót zawiesić wyłamane serce dzwonu, zaćmienie nad doliną pęknie."
+      ],
+      "tags": ["Bractwo Bezimiennych", "Frakcja", "Krypta"]
+    },
+    {
+      "id": "lor-sesja0",
+      "title": "Przewodnik Gracza: Tworzenie Postaci do Bereft",
+      "category": "przewodnik",
+      "categoryLabel": "Przed Sesją Zero",
+      "summary": "Krótka wskazówka przygotowawcza przed startem kampanii: motyw braku, brak pełnej biografii z papieru i znaczenie osobistych pamiątek.",
+      "meta": [
+        { "label": "Wymagany motyw", "value": "Jedna wyraźnie nazwana utrata" },
+        { "label": "Pamiątka", "value": "Przedmiot opierający się zapomnieniu" },
+        { "label": "Ton gry", "value": "Surrealistyczny gotyk, tajemnica, śledztwo" }
+      ],
+      "body": [
+        "Tworząc postać do Bereft, zastanów się nie tylko nad tym, co Twój bohater potrafi, ale również czego dokładnie mu brakuje — imienia siostry, głosu dawnej przysięgi, odbicia w lustrze albo jednego konkretnego dnia z przeszłości.",
+        "Twoja pamiątka startowa (rzemyk, pęknięty kluczyk, zimne szkiełko) to jedyny dowód ciągłości, który opiera się cichej erozji tej krainy."
+      ],
+      "tags": ["Sesja Zero", "Tworzenie Postaci", "Przewodnik"]
+    }
+  ]
+}

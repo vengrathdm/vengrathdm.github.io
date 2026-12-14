@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 1,
+  "metadata": {
+    "id": "bereft-relationships",
+    "name": "Sieć Powiązań — Bereft",
+    "updatedAt": "2026-12-14"
+  },
+  "entities": [
+    {
+      "id": "ent-vespera",
+      "type": "Person",
+      "name": "Lady Vespera von Nihil",
+      "color": "#1a1f42",
+      "borderColor": "#d8ff4b",
+      "lineStyle": "solid",
+      "fields": {
+        "Aliases": "Architektka Pustki",
+        "Occupation": "Mroczna Władczyni Bereft",
+        "Status": "Nieosiągalna w Dworze",
+        "Affiliation": "Dwór Nieruchomego Zaćmienia"
+      },
+      "notes": "Oddała pamięć całego miasta, aby zagłuszyć żałobę po utraconej rodzinie."
+    },
+    {
+      "id": "ent-serafina",
+      "type": "Person",
+      "name": "Mistrzyni Szkła Aurelia",
+      "color": "#141836",
+      "borderColor": "#9d6bff",
+      "lineStyle": "solid",
+      "fields": {
+        "Occupation": "Przełożona Szklarzy",
+        "Status": "Aktywna",
+        "Affiliation": "Szklarze Północnego Brzegu"
+      },
+      "notes": "Dostarcza czarne lustra Dworowi Vespery i ukrywa odłamek ukazujący dawne twarze."
+    },
+    {
+      "id": "ent-korwin",
+      "type": "Person",
+      "name": "Stary Latarnik Korwin",
+      "color": "#11182c",
+      "borderColor": "#d8ff4b",
+      "lineStyle": "solid",
+      "fields": {
+        "Occupation": "Przewoźnik na Jeziorze",
+        "Status": "Aktywny",
+        "Affiliation": "Cech Latarników"
+      },
+      "notes": "Przechowuje w swoim szałasie trzy słoje echa z głosami zmarłych sprzed powodzi."
+    },
+    {
+      "id": "ent-bractwo",
+      "type": "Faction",
+      "name": "Bractwo Bezimiennych",
+      "color": "#1a1638",
+      "borderColor": "#9d6bff",
+      "lineStyle": "solid",
+      "fields": {
+        "Purpose": "Ocalenie imion rytych w kości",
+        "Headquarters": "Krypta Bezimiennych",
+        "Leader": "Nieznany"
+      },
+      "notes": "Zbiera ryty z imionami i przygotowuje zejście po serce zalanego dzwonu."
+    },
+    {
+      "id": "ent-straz-ciszy",
+      "type": "Faction",
+      "name": "Strażnicy Ciszy",
+      "color": "#26162e",
+      "borderColor": "#ff6b6b",
+      "lineStyle": "solid",
+      "fields": {
+        "Purpose": "Konfiskata latarni pamięci",
+        "Headquarters": "Dwór Lady Vespery",
+        "Leader": "Lady Vespera von Nihil"
+      },
+      "notes": "Patrolują groble i tłuką niezgłoszone zwierciadła w Dzielnicy Pustych Ram."
+    },
+    {
+      "id": "ent-cech-latarnikow",
+      "type": "Institution",
+      "name": "Cech Latarników",
+      "color": "#131c36",
+      "borderColor": "#d8ff4b",
+      "lineStyle": "solid",
+      "fields": {
+        "Institution type": "Związek przewoźników",
+        "Jurisdiction": "Przystań i tafla jeziora",
+        "Authority": "Licencje na łodzie"
+      },
+      "notes": "Poławiają szklane kule pamięci i handlują nimi przed wygaśnięciem."
+    },
+    {
+      "id": "ent-serce-dzwonu",
+      "type": "Object",
+      "name": "Serce Zalanego Dzwonu",
+      "color": "#1d2244",
+      "borderColor": "#d8ff4b",
+      "lineStyle": "dashed",
+      "fields": {
+        "Object type": "Relikt czasu",
+        "Custodian": "Zagubione w głębinach"
+      },
+      "notes": "Brakujące ogniwo pozwalające dzwonowi wybić trzynastą godzinę."
+    },
+    {
+      "id": "ent-dwor",
+      "type": "Location",
+      "name": "Dwór Nieruchomego Zaćmienia",
+      "color": "#11142c",
+      "borderColor": "#ff6b6b",
+      "lineStyle": "solid",
+      "fields": {
+        "Location type": "Twierdza / Pałac",
+        "Area": "Północny brzeg"
+      },
+      "notes": "Pozbawiona luster siedziba Vespery von Nihil."
+    },
+    {
+      "id": "ent-wieza",
+      "type": "Location",
+      "name": "Wieża Trzynastej Godziny",
+      "color": "#11142c",
+      "borderColor": "#d8ff4b",
+      "lineStyle": "solid",
+      "fields": {
+        "Location type": "Zatopiona dzwonnica",
+        "Area": "Środek Jeziora Bez Odbić"
+      },
+      "notes": "Centralny punkt krateru i miejsce zaginięcia trzynastego bicia."
+    },
+    {
+      "id": "ent-krypta",
+      "type": "Location",
+      "name": "Krypta Bezimiennych",
+      "color": "#11142c",
+      "borderColor": "#9d6bff",
+      "lineStyle": "solid",
+      "fields": {
+        "Location type": "Podziemia i archiwum",
+        "Area": "Wschodni brzeg"
+      },
+      "notes": "Miejsce, gdzie przechowuje się ołowiane tabliczki i skórzane rzemyki z imionami."
+    },
+    {
+      "id": "ent-przystan",
+      "type": "Location",
+      "name": "Przystań Latarników",
+      "color": "#11142c",
+      "borderColor": "#a5aed6",
+      "lineStyle": "solid",
+      "fields": {
+        "Location type": "Port na palach",
+        "Area": "Dzielnica Pustych Ram"
+      },
+      "notes": "Punkt startowy łodzi wypływających na jezioro."
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rel-1",
+      "source": "ent-vespera",
+      "target": "ent-dwor",
+      "type": "rezydencja",
+      "label": "Włada z Dworu",
+      "directed": true,
+      "color": "#d8ff4b"
+    },
+    {
+      "id": "rel-2",
+      "source": "ent-vespera",
+      "target": "ent-straz-ciszy",
+      "type": "rozkaz",
+      "label": "Kieruje Strażą Ciszy",
+      "directed": true,
+      "color": "#ff6b6b"
+    },
+    {
+      "id": "rel-3",
+      "source": "ent-straz-ciszy",
+      "target": "ent-bractwo",
+      "type": "konflikt",
+      "label": "Ściga Bezimiennych",
+      "directed": true,
+      "color": "#ff6b6b"
+    },
+    {
+      "id": "rel-4",
+      "source": "ent-bractwo",
+      "target": "ent-krypta",
+      "type": "baza",
+      "label": "Ukrywa archiwum",
+      "directed": true,
+      "color": "#9d6bff"
+    },
+    {
+      "id": "rel-5",
+      "source": "ent-bractwo",
+      "target": "ent-serce-dzwonu",
+      "type": "poszukiwanie",
+      "label": "Szuka serca dzwonu",
+      "directed": true,
+      "color": "#d8ff4b"
+    },
+    {
+      "id": "rel-6",
+      "source": "ent-serce-dzwonu",
+      "target": "ent-wieza",
+      "type": "pochodzenie",
+      "label": "Należy do dzwonnicy",
+      "directed": true,
+      "color": "#d8ff4b"
+    },
+    {
+      "id": "rel-7",
+      "source": "ent-korwin",
+      "target": "ent-cech-latarnikow",
+      "type": "przynależność",
+      "label": "Należy do Cechu",
+      "directed": true,
+      "color": "#d8ff4b"
+    },
+    {
+      "id": "rel-8",
+      "source": "ent-cech-latarnikow",
+      "target": "ent-przystan",
+      "type": "baza",
+      "label": "Stacjonuje w Przystani",
+      "directed": true,
+      "color": "#a5aed6"
+    },
+    {
+      "id": "rel-9",
+      "source": "ent-korwin",
+      "target": "ent-bractwo",
+      "type": "sekret",
+      "label": "Przemyca słoje echa",
+      "directed": true,
+      "color": "#9d6bff"
+    },
+    {
+      "id": "rel-10",
+      "source": "ent-serafina",
+      "target": "ent-vespera",
+      "type": "usługa",
+      "label": "Odlewa lustra dla Dworu",
+      "directed": true,
+      "color": "#9d6bff"
+    },
+    {
+      "id": "rel-11",
+      "source": "ent-serafina",
+      "target": "ent-korwin",
+      "type": "handel",
+      "label": "Kupuje rzadkie szkło z jeziora",
+      "directed": true,
+      "color": "#a5aed6"
+    }
+  ]
+}
