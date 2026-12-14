@@ -57,6 +57,12 @@ const resizeSearchMount = () => {
 const searchObserver = new MutationObserver(resizeSearchMount);
 searchObserver.observe(morphSearch, { attributes: true, attributeFilter: ["data-open"] });
 resizeSearchMount();
+let ignoreSearchClearInput = false;
+morphSearch.addEventListener("click", (event) => {
+  if (!event.target.closest("button.close")) return;
+  ignoreSearchClearInput = true;
+  queueMicrotask(() => { ignoreSearchClearInput = false; });
+}, true);
 
 const emptyState = $("#empty-state");
 const preview = $("#preview");
@@ -248,6 +254,7 @@ function rebuildSearchResults() {
 }
 
 search.addEventListener("input", () => {
+  if (ignoreSearchClearInput) return;
   syncFilters();
   hidePreview();
   window.clearTimeout(searchBuildTimer);
