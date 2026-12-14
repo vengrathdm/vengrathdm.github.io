@@ -1,17 +1,17 @@
 :root {
-  --rot-obsidian: #080915;
-  --rot-basalt: #11142c;
-  --rot-bronze: #1a1f42;
-  --rot-gold: #d8ff4b;
-  --rot-gold-bright: #d8ff4b;
-  --rot-crimson: #6a44cc;
-  --rot-crimson-bright: #9d6bff;
-  --rot-cream: #f4f1ea;
-  --rot-muted: #a5aed6;
-  --rot-line: rgba(157, 107, 255, 0.36);
-  --rot-display: "Bricolage Grotesque", sans-serif;
+  --rot-obsidian: #0f0f10;
+  --rot-basalt: #141415;
+  --rot-bronze: #1a1a1c;
+  --rot-gold: #00d4aa;
+  --rot-gold-bright: #00d4aa;
+  --rot-crimson: #e6a82c;
+  --rot-crimson-bright: #e6a82c;
+  --rot-cream: #ededed;
+  --rot-muted: #a1a1a6;
+  --rot-line: rgba(237, 237, 237, 0.12);
+  --rot-display: "Instrument Serif", Georgia, serif;
   --rot-serif: "Plus Jakarta Sans", sans-serif;
-  --rot-ui: "Space Mono", monospace;
+  --rot-ui: "JetBrains Mono", monospace;
 }
 
 html, body {
@@ -34,13 +34,13 @@ html, body {
 #pinDialog,
 #pinContextMenu,
 .region-dialog {
-  border: 1px solid rgba(91, 200, 190, 0.38);
-  border-radius: 2px;
-  background: rgba(16, 17, 18, 0.94);
+  border: 1px solid rgba(237, 237, 237, 0.12);
+  border-radius: 12px;
+  background: rgba(20, 20, 21, 0.94);
   color: var(--rot-cream);
-  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65), inset 0 0 26px rgba(91, 200, 190, 0.05);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.56);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
 #head {
@@ -49,8 +49,9 @@ html, body {
   top: 12px;
   left: 14px;
   padding: 6px 12px;
-  background: rgba(16, 17, 18, 0.88);
-  border: 1px solid rgba(91, 200, 190, 0.38);
+  border-radius: 10px;
+  background: rgba(20, 20, 21, 0.9);
+  border: 1px solid rgba(237, 237, 237, 0.12);
 }
 
 .home-brand {

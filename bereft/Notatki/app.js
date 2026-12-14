@@ -12,15 +12,15 @@ const TYPES = {
 };
 
 const ENTITY_DEFAULT_COLORS = {
-  Person: "#1a1f42",
-  Family: "#271b48",
-  Faction: "#2b1636",
-  Object: "#152538",
-  Event: "#211942",
-  Institution: "#121a3a",
-  Location: "#11142c"
+  Person: "#1a1a1c",
+  Family: "#1d1d20",
+  Faction: "#201e1c",
+  Object: "#151d1c",
+  Event: "#1d1b18",
+  Institution: "#18191b",
+  Location: "#141415"
 };
-const ENTITY_DEFAULT_BORDER = "#d8ff4b";
+const ENTITY_DEFAULT_BORDER = "#00d4aa";
 const BUILTIN_TYPES = JSON.parse(JSON.stringify(TYPES));
 let TYPE_NAMES = Object.keys(TYPES);
 

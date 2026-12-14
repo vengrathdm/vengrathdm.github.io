@@ -11,7 +11,7 @@
       {
         "id": "reg-puste-ramy",
         "name": "Dzielnica Pustych Ram",
-        "color": "#9d6bff",
+        "color": "#a1a1a6",
         "description": "Górne kamienice północno-zachodniego brzegu, gdzie rodziny nakrywają stoły dla gości o zapomnianych imionach.",
         "fillStyle": "tint",
         "hexes": [
@@ -23,7 +23,7 @@
       {
         "id": "reg-strefa-ciszy",
         "name": "Strefa Ciszy i Dworu",
-        "color": "#d8ff4b",
+        "color": "#e6a82c",
         "description": "Obszar objęty bezpośrednim nadzorem Strażników Ciszy Lady Vespery von Nihil.",
         "fillStyle": "hatch",
         "hexes": [
@@ -37,7 +37,7 @@
       {
         "id": "geo-jezioro",
         "name": "Jezioro Bez Odbić",
-        "color": "#4f6cff",
+        "color": "#00d4aa",
         "description": "Zatopiona niecka krateru pochłaniająca odbicia twarzy żywych i rodząca szklane latarnie pamięci.",
         "fillStyle": "tint",
         "hexes": [
@@ -50,7 +50,7 @@
       {
         "id": "geo-dzwonnica",
         "name": "Zatopiona Dzwonnica",
-        "color": "#d8ff4b",
+        "color": "#ededed",
         "description": "Wysepka w sercu jeziora z wystającą ponad taflę iglicą zegara zatrzymanego przed trzynastą godziną.",
         "fillStyle": "tint",
         "hexes": [
@@ -64,7 +64,7 @@
       "id": "pin-wieza-trzynastej",
       "name": "Wieża Trzynastej Godziny",
       "style": "landmark",
-      "color": "#d8ff4b",
+      "color": "#00d4aa",
       "description": "Zalana dzwonnica pośrodku jeziora; brakujące serce dzwonu czyni z niej niemy zegar całej domeny.",
       "hex": "A1:2615"
     },
@@ -72,7 +72,7 @@
       "id": "pin-przystan-latarnikow",
       "name": "Przystań Latarników",
       "style": "settlement",
-      "color": "#9d6bff",
+      "color": "#a1a1a6",
       "description": "Drewniane pomosty w Dzielnicy Pustych Ram, gdzie zbieracze przycumowują łodzie pełne szklanych słojów.",
       "hex": "A1:1710"
     },
@@ -80,7 +80,7 @@
       "id": "pin-dwor-vespery",
       "name": "Dwór Lady Vespery",
       "style": "ruin",
-      "color": "#ff6b6b",
+      "color": "#e5484d",
       "description": "Granitowa rezydencja Architektki Pustki bez jednego niezakrytego zwierciadła.",
       "hex": "A1:3109"
     },
@@ -88,7 +88,7 @@
       "id": "pin-warsztat-szklarzy",
       "name": "Szklarze Północnego Brzegu",
       "style": "settlement",
-      "color": "#a5aed6",
+      "color": "#a1a1a6",
       "description": "Piece szklarskie produkujące czarne tafle i dzwoneczki ze szkła dla cechu straży.",
       "hex": "A1:2109"
     },
@@ -96,15 +96,15 @@
       "id": "pin-brama-ciszy",
       "name": "Brama Ciszy",
       "style": "landmark",
-      "color": "#f4f1ea",
-      "description": "Północno-zachodni wylot grobli niknący w gęstej ścianie fioletowej mgły.",
+      "color": "#ededed",
+      "description": "Północno-zachodni wylot grobli niknący w gęstej ścianie chłodnej mgły.",
       "hex": "A1:1211"
     },
     {
       "id": "pin-krypta-bezimiennych",
       "name": "Krypta Bezimiennych",
       "style": "natural",
-      "color": "#9d6bff",
+      "color": "#e6a82c",
       "description": "Podziemne katakumby na wschodnim brzegu, w których ryje się imiona w kości i ołowiu.",
       "hex": "A1:3419"
     }
@@ -115,28 +115,28 @@
       "from": "pin-przystan-latarnikow",
       "to": "pin-wieza-trzynastej",
       "label": "Szlak Łodzi Latarników",
-      "color": "#d8ff4b"
+      "color": "#00d4aa"
     },
     {
       "id": "route-brama-przystan",
       "from": "pin-brama-ciszy",
       "to": "pin-przystan-latarnikow",
       "label": "Zatopiona Grobla Północna",
-      "color": "#9d6bff"
+      "color": "#a1a1a6"
     },
     {
       "id": "route-szklarze-dwor",
       "from": "pin-warsztat-szklarzy",
       "to": "pin-dwor-vespery",
       "label": "Trakt Czarnych Luster",
-      "color": "#a5aed6"
+      "color": "#e6a82c"
     },
     {
       "id": "route-wieza-krypta",
       "from": "pin-wieza-trzynastej",
       "to": "pin-krypta-bezimiennych",
       "label": "Przeprawa Bezimiennych",
-      "color": "#9d6bff"
+      "color": "#00d4aa"
     }
   ]
 }

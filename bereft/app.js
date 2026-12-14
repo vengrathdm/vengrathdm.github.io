@@ -9,12 +9,28 @@ const el = (tag, cls, text) => {
   return node;
 };
 
+/* ===== Motion.dev & Anime.js v4 Runtime Loaders ===== */
+let motionLib = null;
+let animeLib = null;
+
+const loadMotionEngines = async () => {
+  const [mRes, aRes] = await Promise.allSettled([
+    import("https://cdn.jsdelivr.net/npm/motion@12/+esm"),
+    import("https://cdn.jsdelivr.net/npm/animejs@4/+esm")
+  ]);
+  if (mRes.status === "fulfilled") motionLib = mRes.value;
+  if (aRes.status === "fulfilled") animeLib = aRes.value;
+};
+
+const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 const state = {
   manifest: null,
   content: null,
   chronicle: null,
   lore: null,
   activeSection: "intro",
+  deckIndex: 0,
   chronicleFilters: {
     chapterId: "all",
     tagCategory: "all",
@@ -47,7 +63,26 @@ function highlightText(text, query) {
   return safe.replace(new RegExp(`(${escaped})`, "gi"), "<mark>$1</mark>");
 }
 
-/* ===== Section Router + Mobile Spine Drawer ===== */
+/* ===== Command Dock Spring Indicator (Motion.dev) ===== */
+function syncDockIndicator(immediate = false) {
+  const track = $("#dockTrack");
+  const pill = $("#dockIndicator");
+  const active = track?.querySelector('.dock-item[aria-current="page"]');
+  if (!track || !pill || !active) return;
+
+  active.scrollIntoView({ block: "nearest", inline: "nearest" });
+  const x = active.offsetLeft;
+  const w = active.offsetWidth;
+
+  if (!immediate && motionLib?.animate && !reducedMotion()) {
+    motionLib.animate(pill, { x, width: w }, { type: "spring", stiffness: 420, damping: 34 });
+  } else {
+    pill.style.transform = `translate3d(${x}px, 0, 0)`;
+    pill.style.width = `${w}px`;
+  }
+}
+
+/* ===== Section Router & Staggered Entrance (Anime.js v4) ===== */
 const sectionIds = ["intro", "postaci", "kronika", "mapa", "notatki", "lore", "status"];
 
 function ensureIframeLoaded(sectionId) {
@@ -60,33 +95,73 @@ function ensureIframeLoaded(sectionId) {
   }
 }
 
-function setMobileNav(open) {
-  const spine = $("#navTabs");
-  const orb = $("#mobileNavOrb");
-  if (!spine || !orb) return;
-  spine.dataset.open = String(open);
-  orb.setAttribute("aria-expanded", String(open));
+function playSectionEntrance(sectionEl) {
+  if (reducedMotion()) return;
+  const targets = $$(".surface-card, .pillar-row, .section-intro", sectionEl).slice(0, 8);
+  if (!targets.length) return;
+
+  if (animeLib?.animate && animeLib?.stagger) {
+    animeLib.animate(targets, {
+      opacity: [0, 1],
+      translateY: [10, 0],
+      duration: 420,
+      delay: animeLib.stagger(40),
+      ease: "outCubic"
+    });
+  } else if (motionLib?.animate) {
+    motionLib.animate(targets, { opacity: [0, 1], y: [10, 0] }, { duration: 0.36 });
+  }
 }
 
-function activateSection(nextId) {
+function animateStatusTelemetry() {
+  if (reducedMotion()) {
+    $$(".tension-bar__fill").forEach((bar) => {
+      bar.style.transform = `scaleX(${Number(bar.dataset.pct || 0) / 100})`;
+    });
+    return;
+  }
+
+  $$(".tension-bar__fill").forEach((bar, i) => {
+    const ratio = Number(bar.dataset.pct || 0) / 100;
+    if (animeLib?.animate) {
+      animeLib.animate(bar, {
+        scaleX: [0, ratio],
+        duration: 640,
+        delay: i * 65,
+        ease: "outQuint"
+      });
+    } else {
+      bar.style.transform = `scaleX(${ratio})`;
+    }
+  });
+}
+
+function activateSection(nextId, { immediate = false } = {}) {
   const targetId = sectionIds.includes(nextId) ? nextId : "intro";
   state.activeSection = targetId;
+  let activeEl = null;
+
   $$("[data-page-section]").forEach((sec) => {
     const active = sec.id === targetId;
     sec.hidden = !active;
-    sec.classList.remove("is-active");
-    if (active) {
-      void sec.offsetWidth;
-      sec.classList.add("is-active");
-    }
+    if (active) activeEl = sec;
   });
-  $$(".spine-tab").forEach((btn) => {
+
+  $$(".dock-item").forEach((btn) => {
     if (btn.dataset.go === targetId) btn.setAttribute("aria-current", "page");
     else btn.removeAttribute("aria-current");
   });
-  setMobileNav(false);
+
+  syncDockIndicator(immediate);
   ensureIframeLoaded(targetId);
   window.scrollTo({ top: 0, behavior: "instant" });
+
+  if (!immediate && activeEl) {
+    playSectionEntrance(activeEl);
+    if (targetId === "status") animateStatusTelemetry();
+  } else if (targetId === "status") {
+    animateStatusTelemetry();
+  }
 }
 
 function initRouter() {
@@ -107,51 +182,26 @@ function initRouter() {
     activateSection(sectionIds.includes(h) ? h : "intro");
   });
 
-  const mobOrb = $("#mobileNavOrb");
-  if (mobOrb) {
-    mobOrb.onclick = () => {
-      const open = $("#navTabs")?.dataset.open === "true";
-      setMobileNav(!open);
-    };
-  }
+  document.addEventListener("keydown", (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const tag = document.activeElement?.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || $("#characterModal")?.open) return;
+    const idx = Number(e.key) - 1;
+    if (idx >= 0 && idx < sectionIds.length) {
+      const target = sectionIds[idx];
+      if (location.hash !== `#${target}`) history.pushState(null, "", `#${target}`);
+      activateSection(target);
+    }
+  });
+
+  const ro = new ResizeObserver(() => syncDockIndicator(true));
+  if ($("#dockTrack")) ro.observe($("#dockTrack"));
 
   const initial = location.hash.replace("#", "").toLowerCase();
-  activateSection(sectionIds.includes(initial) ? initial : "intro");
+  activateSection(sectionIds.includes(initial) ? initial : "intro", { immediate: true });
 }
 
-/* ===== Subtle Hero Pointer Parallax (60+ fps transform via rAF) ===== */
-function initHeroParallax() {
-  const stage = $("#heroStage");
-  const layer = $("#heroParallax");
-  if (!stage || !layer || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-  let raf = 0;
-  let tx = 0;
-  let ty = 0;
-
-  stage.addEventListener(
-    "pointermove",
-    (e) => {
-      if (e.pointerType !== "mouse") return;
-      const rect = stage.getBoundingClientRect();
-      tx = ((e.clientX - rect.left) / rect.width - 0.5) * -18;
-      ty = ((e.clientY - rect.top) / rect.height - 0.5) * -12;
-      if (!raf) {
-        raf = requestAnimationFrame(() => {
-          layer.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(1.03)`;
-          raf = 0;
-        });
-      }
-    },
-    { passive: true }
-  );
-
-  stage.addEventListener("pointerleave", () => {
-    layer.style.transform = "translate3d(0, 0, 0) scale(1)";
-  });
-}
-
-/* ===== Eerie Glass Chime Atmosphere Audio ===== */
+/* ===== Ambient Glass Chime Audio ===== */
 function initAmbientAudio() {
   const btn = $("#ambientToggle");
   if (!btn) return;
@@ -169,17 +219,16 @@ function initAmbientAudio() {
       master.gain.value = 0.0;
       const filter = ctx.createBiquadFilter();
       filter.type = "lowpass";
-      filter.frequency.value = 460;
+      filter.frequency.value = 340;
 
-      const freqs = [110, 164.81, 233.08];
-      freqs.forEach((hz, i) => {
+      [110, 164.81].forEach((hz, i) => {
         const osc = ctx.createOscillator();
         osc.type = i === 0 ? "sine" : "triangle";
         osc.frequency.value = hz;
-        const subGain = ctx.createGain();
-        subGain.gain.value = i === 0 ? 0.6 : 0.25;
-        osc.connect(subGain);
-        subGain.connect(filter);
+        const g = ctx.createGain();
+        g.gain.value = i === 0 ? 0.55 : 0.22;
+        osc.connect(g);
+        g.connect(filter);
         osc.start();
       });
 
@@ -189,22 +238,139 @@ function initAmbientAudio() {
 
     if (ctx.state === "suspended") ctx.resume();
     active = !active;
-    master.gain.setTargetAtTime(active ? 0.05 : 0.0, ctx.currentTime, 0.5);
+    master.gain.setTargetAtTime(active ? 0.045 : 0.0, ctx.currentTime, 0.45);
     btn.setAttribute("aria-pressed", String(active));
   };
 }
 
-/* ===== 01. INTRO ===== */
+/* ===== Accessible Top-Layer Modal (Modern Web Guidance) ===== */
+let supportsDisplayTransitionCache;
+function canTransitionDisplay() {
+  if (supportsDisplayTransitionCache !== undefined) return supportsDisplayTransitionCache;
+  if (!window.CSS?.supports?.("transition-behavior", "allow-discrete") || !document.body) {
+    return false;
+  }
+  const probe = document.createElement("div");
+  probe.style.cssText = "transition: display 1s allow-discrete !important; display: block;";
+  document.body.appendChild(probe);
+  getComputedStyle(probe).display;
+  probe.style.display = "none";
+  supportsDisplayTransitionCache = getComputedStyle(probe).display === "block";
+  probe.remove();
+  return supportsDisplayTransitionCache;
+}
+
+function supportsTopLayerExit() {
+  return window.CSS?.supports?.("overlay", "auto") && canTransitionDisplay();
+}
+
+async function closeTopLayerDialog(dialog) {
+  if (!dialog?.open) return;
+  if (!supportsTopLayerExit()) {
+    dialog.setAttribute("data-closing", "");
+    const animations = dialog.getAnimations({ subtree: true });
+    if (animations.length > 0) {
+      await Promise.race([
+        Promise.allSettled(animations.map((a) => a.finished)),
+        new Promise((r) => setTimeout(r, 1200))
+      ]);
+    }
+    if (!dialog.hasAttribute("data-closing")) return;
+    dialog.removeAttribute("data-closing");
+  }
+  dialog.close();
+}
+
+function initModalDismiss(dialog) {
+  if (!dialog) return;
+  dialog.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    closeTopLayerDialog(dialog);
+  });
+
+  if (!("closedBy" in HTMLDialogElement.prototype)) {
+    dialog.addEventListener("click", (event) => {
+      if (event.target !== dialog) return;
+      const rect = dialog.getBoundingClientRect();
+      const inside =
+        rect.top <= event.clientY &&
+        event.clientY <= rect.top + rect.height &&
+        rect.left <= event.clientX &&
+        event.clientX <= rect.left + rect.width;
+      if (!inside) closeTopLayerDialog(dialog);
+    });
+  }
+}
+
+/* ===== 01. INTRO & KOKONUT MEMORY DECK ===== */
+function layoutDeckCards(animateMove = true) {
+  const cards = $$(".deck-card", $("#memoryDeck"));
+  const total = cards.length;
+  const items = state.content?.campaign?.missingFlips || [];
+  if (!total) return;
+
+  $("#deckCounter").textContent = `${String(state.deckIndex + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+
+  cards.forEach((card, i) => {
+    const depth = (i - state.deckIndex + total) % total;
+    card.dataset.depth = String(depth);
+    card.style.zIndex = String(total - depth);
+    card.tabIndex = depth === 0 ? 0 : -1;
+
+    const props = {
+      y: depth * 12,
+      scale: 1 - depth * 0.045,
+      opacity: depth === 0 ? 1 : Math.max(0.45, 1 - depth * 0.25)
+    };
+
+    if (animateMove && motionLib?.animate && !reducedMotion()) {
+      motionLib.animate(card, props, { type: "spring", stiffness: 360, damping: 28 });
+    } else {
+      card.style.transform = `translate3d(0, ${props.y}px, 0) scale(${props.scale})`;
+      card.style.opacity = String(props.opacity);
+    }
+  });
+
+  const current = items[state.deckIndex];
+  if (current) {
+    const insp = $("#memoryInspector");
+    insp.innerHTML = `
+      <div class="inspector-pair">
+        <div class="inspector-col">
+          <span>${esc(current.frontTag)}</span>
+          <h4>${esc(current.frontTitle)}</h4>
+          <p>${esc(current.frontBody)}</p>
+        </div>
+        <div class="inspector-col inspector-col--trace">
+          <span>${esc(current.backTag)}</span>
+          <h4>${esc(current.backTitle)}</h4>
+          <p>${esc(current.backBody)}</p>
+        </div>
+      </div>`;
+
+    if (animateMove && animeLib?.animate && !reducedMotion()) {
+      animeLib.animate(insp.querySelectorAll(".inspector-col"), {
+        opacity: [0, 1],
+        translateY: [8, 0],
+        duration: 320,
+        delay: animeLib.stagger ? animeLib.stagger(55) : 0,
+        ease: "outCubic"
+      });
+    }
+  }
+}
+
 function renderIntro() {
   const { campaign, dossier } = state.content;
   $("#heroKicker").textContent = campaign.kicker;
-  $("#heroLead").textContent = campaign.heroLead;
+  $("#heroLead").innerHTML = `${esc(campaign.heroLead)} <span class="teal-bleed">Pustka zostawia ślad.</span>`;
 
   const accPanels = $$(".h-accordion__panel", $("#introAccordion"));
   (campaign.introAccordion || []).forEach((item, idx) => {
     const panel = accPanels[idx];
     if (!panel) return;
     panel.style.setProperty("--acc-bg", item.tone);
+    panel.style.setProperty("--acc-pos", item.position || "center");
     panel.style.backgroundImage = `url('${item.image}')`;
     const h = panel.querySelector(".h-accordion__heading");
     if (h) h.textContent = item.heading;
@@ -214,41 +380,37 @@ function renderIntro() {
     .map((item) => `<div class="caption-col"><h4>${esc(item.heading)}</h4><p>${esc(item.caption)}</p></div>`)
     .join("");
 
-  const flipsHost = $("#missingFlips");
-  flipsHost.replaceChildren();
-  (campaign.missingFlips || []).forEach((card) => {
-    const btn = el("button", "flip-card");
+  const deckHost = $("#memoryDeck");
+  deckHost.replaceChildren();
+  const flips = campaign.missingFlips || [];
+  flips.forEach((item, idx) => {
+    const btn = el("button", "deck-card");
     btn.type = "button";
-    btn.setAttribute("aria-pressed", "false");
     btn.innerHTML = `
-      <span class="flip-card__inner">
-        <span class="flip-face flip-face--front">
-          <span class="flip-face__tag">${esc(card.frontTag)}</span>
-          <div>
-            <h3>${esc(card.frontTitle)}</h3>
-            <p>${esc(card.frontBody)}</p>
-          </div>
-        </span>
-        <span class="flip-face flip-face--back">
-          <span class="flip-face__tag">${esc(card.backTag)}</span>
-          <div>
-            <h3>${esc(card.backTitle)}</h3>
-            <p>${esc(card.backBody)}</p>
-          </div>
-        </span>
-      </span>`;
+      <span class="deck-card__tag">${esc(item.frontTag)}</span>
+      <div>
+        <h3>${esc(item.frontTitle)}</h3>
+        <p>${esc(item.frontBody)}</p>
+      </div>`;
     btn.onclick = () => {
-      const flipped = btn.classList.toggle("is-flipped");
-      btn.setAttribute("aria-pressed", String(flipped));
+      state.deckIndex = (idx + 1) % flips.length;
+      layoutDeckCards(true);
     };
-    flipsHost.appendChild(btn);
+    deckHost.appendChild(btn);
   });
+
+  $("#deckNextBtn").onclick = () => {
+    if (!flips.length) return;
+    state.deckIndex = (state.deckIndex + 1) % flips.length;
+    layoutDeckCards(true);
+  };
+  layoutDeckCards(false);
 
   $("#pillarsGrid").innerHTML = (campaign.pillars || [])
     .map(
       (p) => `
-      <article class="glass-panel pillar-card">
-        <div class="pillar-card__tag">${esc(p.tag)}</div>
+      <article class="pillar-row">
+        <div class="pillar-row__label">${esc(p.tag)}</div>
         <h3>${esc(p.title)}</h3>
         <p>${esc(p.body)}</p>
       </article>`
@@ -258,15 +420,38 @@ function renderIntro() {
   $("#dossierList").innerHTML = (dossier || [])
     .map((d) => `<div><dt>${esc(d.label)}</dt><dd>${esc(d.value)}</dd></div>`)
     .join("");
+
+  if (!reducedMotion()) {
+    if (animeLib?.animate && animeLib?.stagger) {
+      animeLib.animate($$(".scene-hero__copy > *"), {
+        opacity: [0, 1],
+        translateY: [12, 0],
+        duration: 480,
+        delay: animeLib.stagger(55),
+        ease: "outQuint"
+      });
+    }
+    if (motionLib?.scroll) {
+      motionLib.scroll(motionLib.animate($("#scrollProgress"), { scaleX: [0, 1] }, { ease: "linear" }));
+    }
+    if (motionLib?.inView) {
+      $$(".reveal-block").forEach((block) => {
+        motionLib.inView(block, () => {
+          motionLib.animate(block, { opacity: [0, 1], y: [14, 0] }, { duration: 0.42, ease: [0.22, 1, 0.36, 1] });
+        });
+      });
+    }
+  }
 }
 
 /* ===== 02. POSTACI ===== */
 function openCharacterModal(item, isArchetype = true) {
+  const modal = $("#characterModal");
   const img = $("#modalCharImg");
   img.src = item.image || item.portrait || "./res/graphics/hero-bereft.jpg";
   img.alt = item.title || item.name || "";
 
-  $("#modalCharMeta").textContent = isArchetype ? "ARCHETYP UTRATY · SESJA ZERO" : `${item.race || ""} · ${item.status || ""}`;
+  $("#modalCharMeta").textContent = isArchetype ? "Archetyp utraty · Sesja Zero" : `${item.race || ""} · ${item.status || ""}`;
   $("#modalCharName").textContent = item.title || item.name || "";
   $("#modalCharRole").textContent = item.role || "";
 
@@ -281,13 +466,14 @@ function openCharacterModal(item, isArchetype = true) {
     $("#modalCharMissing").textContent = item.missingThing ? `Rzecz utracona: ${item.missingThing}` : "";
   }
 
-  $("#modalCharToNotes").onclick = () => {
-    $("#characterModal").close();
+  $("#modalCharToNotes").onclick = async () => {
+    await closeTopLayerDialog(modal);
     history.pushState(null, "", "#notatki");
     activateSection("notatki");
   };
 
-  $("#characterModal").showModal();
+  modal.removeAttribute("data-closing");
+  modal.showModal();
 }
 
 function renderPostaci() {
@@ -297,11 +483,11 @@ function renderPostaci() {
 
   if (!chars.length) {
     $("#pcRosterLead").textContent =
-      "Kampania oczekuje na Sesję Zero — drużyna nie została jeszcze powołana. Poniżej znajdują się cztery archetypy wejścia w Osierocone Miasto.";
-    const notice = el("section", "glass-panel pc-empty-card");
+      "Kampania oczekuje na Sesję Zero. Wybierz jeden z czterech archetypów poniżej, aby poznać utracone wspomnienie i wyposażenie startowe.";
+    const notice = el("div", "surface-card");
     notice.innerHTML = `
       <h3>Drużyna w przygotowaniu</h3>
-      <p>Po rozpoczęciu Sesji Zero w tym miejscu znajdą się karty bohaterów graczy. Wybierz dowolny z archetypów poniżej, aby poznać jego utracone wspomnienie i ekwipunek.</p>`;
+      <p>Karty bohaterów pojawią się tutaj po rozegraniu Sesji Zero.</p>`;
     host.appendChild(notice);
   } else {
     $("#pcRosterLead").textContent = `Powołani bohaterowie (${chars.length}).`;
@@ -321,14 +507,16 @@ function renderPostaci() {
   (state.content?.originArchetypes || []).forEach((arch) => {
     const panel = el("button", "h-accordion__panel");
     panel.type = "button";
-    panel.style.setProperty("--acc-bg", arch.tone || "#11142c");
+    panel.style.setProperty("--acc-bg", arch.tone || "#1a1a1c");
     panel.style.backgroundImage = `url('${arch.image}')`;
     panel.appendChild(el("span", "h-accordion__heading", arch.title));
     panel.onclick = () => openCharacterModal(arch, true);
     accHost.appendChild(panel);
   });
 
-  $("#closeCharModal").onclick = () => $("#characterModal").close();
+  const modal = $("#characterModal");
+  initModalDismiss(modal);
+  $("#closeCharModal").onclick = () => closeTopLayerDialog(modal);
 }
 
 /* ===== 03. KRONIKA (Developer-Managed) ===== */
@@ -461,18 +649,18 @@ function renderChronicle() {
   const hasFilters = Boolean(q || state.chronicleFilters.chapterId !== "all" || state.chronicleFilters.tagCategory !== "all" || state.chronicleFilters.tagLabel);
   $("#clearChronicleFilters").hidden = !hasFilters;
   $("#chronicleCounter").textContent = sessions.length
-    ? `Wyświetlono ${filtered.length} z ${sessions.length} sesji`
-    : "0 nagranych sesji · przed Sesją Zero";
+    ? `${filtered.length} z ${sessions.length} sesji`
+    : "0 nagranych sesji";
 
   const listHost = $("#chronicleList");
   listHost.replaceChildren();
 
   if (!sessions.length) {
-    const empty = el("section", "glass-panel chronicle-empty-card");
+    const empty = el("div", "surface-card");
     const acts = state.content?.status?.acts || [];
     empty.innerHTML = `
       <h3>Kronika oczekuje na pierwszą sesję</h3>
-      <p>Po rozpoczęciu rozgrywki pojawią się tu zapisy wydarzeń oraz nagrania wideo z kolejnych aktów:</p>
+      <p>Po rozpoczęciu rozgrywki pojawią się tu zapisy wydarzeń oraz nagrania wideo z trzech planowanych aktów:</p>
       <div class="chronicle-empty-acts">
         ${acts
           .map(
@@ -493,7 +681,7 @@ function renderChronicle() {
     const groupSessions = filtered.filter((s) => s.chapterId === ch.id);
     if (!groupSessions.length) return;
     const group = el("section", "chapter-group");
-    group.innerHTML = `<div class="chapter-group__head"><span class="chapter-group__badge">AKT ${esc(ch.number)}</span><h3>${esc(ch.title)}</h3></div>`;
+    group.innerHTML = `<div class="chapter-group__head"><span class="chapter-group__badge">${esc(ch.number)}</span><h3>${esc(ch.title)}</h3></div>`;
 
     groupSessions.forEach((s) => {
       const numStr = String(s.sessionNumber).padStart(2, "0");
@@ -516,7 +704,7 @@ function renderChronicle() {
         s.tags.forEach((t) => {
           const cat = catMap.get(t.category);
           const chip = el("span", "session-tag", `${cat?.glyph || "✦"} ${t.label}`);
-          chip.style.setProperty("--tag-color", cat?.color || "#d8ff4b");
+          chip.style.setProperty("--tag-color", cat?.color || "#00d4aa");
           chip.onclick = (e) => {
             e.stopPropagation();
             state.chronicleFilters.tagCategory = t.category;
@@ -549,7 +737,7 @@ function renderChronicle() {
             box.appendChild(iframe);
             vids.appendChild(box);
           } else {
-            const link = el("a", "spring-btn spring-btn--sm", `${v.label || "Nagranie"} ↗`);
+            const link = el("a", "btn btn--secondary btn--sm", `${v.label || "Nagranie"} ↗`);
             link.href = v.url;
             link.target = "_blank";
             link.rel = "noopener noreferrer";
@@ -606,7 +794,7 @@ function renderLore() {
   const catHost = $("#loreCategories");
   catHost.replaceChildren();
   (lore.categories || []).forEach((cat) => {
-    const btn = el("button", "lore-cat-btn", `${cat.glyph || "◫"} ${cat.label}`);
+    const btn = el("button", "lore-cat-btn", cat.label);
     btn.type = "button";
     btn.setAttribute("aria-pressed", String(state.loreFilters.category === cat.id));
     btn.onclick = () => {
@@ -661,6 +849,10 @@ function renderLore() {
     ${(current.meta || []).length ? `<div class="lore-meta-grid">${current.meta.map((m) => `<div class="lore-meta-item"><span>${esc(m.label)}</span><strong>${esc(m.value)}</strong></div>`).join("")}</div>` : ""}
     ${(current.body || []).map((p) => `<p>${esc(p)}</p>`).join("")}
     ${(current.tags || []).length ? `<div class="lore-sheet__tags">${current.tags.map((t) => `<span class="lore-tag">${esc(t)}</span>`).join("")}</div>` : ""}`;
+
+  if (animeLib?.animate && !reducedMotion()) {
+    animeLib.animate(sheet, { opacity: [0, 1], translateY: [6, 0], duration: 240, ease: "outCubic" });
+  }
 }
 
 function initLore() {
@@ -692,7 +884,7 @@ function renderStatus() {
           <span>${esc(t.name)}</span>
           <strong>${esc(t.percent)}%</strong>
         </div>
-        <div class="tension-bar"><div class="tension-bar__fill" style="transform:scaleX(${(Number(t.percent) || 0) / 100})"></div></div>
+        <div class="tension-bar"><div class="tension-bar__fill" data-pct="${Number(t.percent) || 0}"></div></div>
         <p>${esc(t.detail)}</p>
       </div>`
     )
@@ -722,8 +914,8 @@ function renderStatus() {
 
 /* ===== Bootstrap ===== */
 async function bootstrap() {
+  await loadMotionEngines();
   initRouter();
-  initHeroParallax();
   initAmbientAudio();
   try {
     const [manifest, content, chronicle, lore] = await Promise.all([
@@ -742,6 +934,8 @@ async function bootstrap() {
     initKronika();
     initLore();
     renderStatus();
+    if (state.activeSection === "status") animateStatusTelemetry();
+    syncDockIndicator(true);
   } catch (err) {
     console.error("Błąd ładowania danych Bereft:", err);
   }

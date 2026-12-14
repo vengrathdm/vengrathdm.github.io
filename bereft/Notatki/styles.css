@@ -1,18 +1,18 @@
 :root {
-  --obsidian: #080915;
-  --basalt: #11142c;
-  --bronze: #1a1f42;
-  --gold: #9d6bff;
-  --gold-bright: #d8ff4b;
-  --crimson: #6a44cc;
-  --crimson-bright: #9d6bff;
-  --cream: #f4f1ea;
-  --muted: #a5aed6;
-  --display: "Bricolage Grotesque", sans-serif;
+  --obsidian: #0f0f10;
+  --basalt: #141415;
+  --bronze: #232326;
+  --gold: #00d4aa;
+  --gold-bright: #00d4aa;
+  --crimson: #e6a82c;
+  --crimson-bright: #e6a82c;
+  --cream: #ededed;
+  --muted: #a1a1a6;
+  --display: "Instrument Serif", Georgia, serif;
   --serif: "Plus Jakarta Sans", sans-serif;
-  --ui: "Space Mono", monospace;
-  --panel: rgba(14, 16, 36, 0.94);
-  --panel-line: rgba(157, 107, 255, 0.44);
+  --ui: "JetBrains Mono", monospace;
+  --panel: rgba(20, 20, 21, 0.94);
+  --panel-line: rgba(237, 237, 237, 0.12);
   --brand-panel-width: 440px;
 }
 
@@ -30,9 +30,9 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 #workspace {
   position: relative;
   background:
-    radial-gradient(ellipse at 20% 15%, rgba(216, 255, 75, 0.12), transparent 42%),
-    radial-gradient(ellipse at 82% 85%, rgba(157, 107, 255, 0.16), transparent 44%),
-    linear-gradient(180deg, #080915 0%, #11142c 100%);
+    radial-gradient(ellipse at 20% 15%, rgba(0, 212, 170, 0.06), transparent 45%),
+    radial-gradient(ellipse at 82% 85%, rgba(237, 237, 237, 0.03), transparent 46%),
+    linear-gradient(180deg, #0f0f10 0%, #141415 100%);
 }
 
 #workspace::before {

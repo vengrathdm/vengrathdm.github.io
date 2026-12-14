@@ -4,133 +4,99 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Bereft — Kraina Osieroconych Cieni · Vengrath</title>
-  <meta name="description" content="Bereft — kampania D&amp;D 5e w sferze Ravenloft. Miasto pod nieruchomym zaćmieniem, utracone imiona, latarnie pamięci i zatopiona dolina." />
-  <meta name="theme-color" content="#080915" />
+  <meta name="description" content="Bereft — kampania D&amp;D 5e w sferze Ravenloft. Zatopiona dzwonnica pod zaćmieniem, utracone imiona i latarnie pamięci." />
+  <meta name="theme-color" content="#0f0f10" />
   <link rel="preload" as="image" href="./res/graphics/hero-bereft.jpg" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&amp;family=Instrument+Serif:ital@0;1&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body class="bereft-body">
-  <!-- Floating corner Vengrath coin & ambient chime -->
-  <div class="floating-corner-tools">
-    <a class="home-orb" href="/" aria-label="Vengrath — strona główna">V</a>
-    <button type="button" class="sound-orb" id="ambientToggle" aria-pressed="false" aria-label="Atmosfera dźwiękowa">
-      <span class="sound-orb__glyph" aria-hidden="true">◉</span>
-      <span class="sound-orb__label">Echo</span>
-    </button>
-  </div>
-
-  <!-- Playful Floating Right-Edge Kinetic Tab Spine (replaces header & footer nav) -->
-  <nav class="kinetic-spine" id="navTabs" aria-label="Sekcje kampanii Bereft" data-open="false">
-    <button type="button" class="spine-tab" data-go="intro" aria-current="page" style="--stagger:0">
-      <span class="spine-tab__glyph" aria-hidden="true">◉</span>
-      <span class="spine-tab__label">Intro</span>
-    </button>
-    <button type="button" class="spine-tab" data-go="postaci" style="--stagger:1">
-      <span class="spine-tab__glyph" aria-hidden="true">◈</span>
-      <span class="spine-tab__label">Postaci</span>
-    </button>
-    <button type="button" class="spine-tab" data-go="kronika" style="--stagger:2">
-      <span class="spine-tab__glyph" aria-hidden="true">◷</span>
-      <span class="spine-tab__label">Kronika</span>
-    </button>
-    <button type="button" class="spine-tab" data-go="mapa" style="--stagger:3">
-      <span class="spine-tab__glyph" aria-hidden="true">⌖</span>
-      <span class="spine-tab__label">Mapa</span>
-    </button>
-    <button type="button" class="spine-tab" data-go="notatki" style="--stagger:4">
-      <span class="spine-tab__glyph" aria-hidden="true">⟐</span>
-      <span class="spine-tab__label">Notatki</span>
-    </button>
-    <button type="button" class="spine-tab" data-go="lore" style="--stagger:5">
-      <span class="spine-tab__glyph" aria-hidden="true">◫</span>
-      <span class="spine-tab__label">Lore</span>
-    </button>
-    <button type="button" class="spine-tab" data-go="status" style="--stagger:6">
-      <span class="spine-tab__glyph" aria-hidden="true">◬</span>
-      <span class="spine-tab__label">Status</span>
-    </button>
-  </nav>
-
-  <button type="button" class="mobile-nav-orb" id="mobileNavOrb" aria-expanded="false" aria-label="Menu sekcji">
-    <span aria-hidden="true">◈</span>
-  </button>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
   <main id="mainContent" class="bereft-main">
     <!-- 01. INTRO -->
     <section class="bereft-section is-active" id="intro" data-page-section="intro" aria-label="Intro">
-      <div class="eclipse-hero" id="heroStage">
-        <div class="eclipse-hero__media" id="heroParallax">
-          <img src="./res/graphics/hero-bereft.jpg" alt="Nieruchome zaćmienie nad czarnym jeziorem i dryfujące szklane latarnie pamięci w Bereft" />
-        </div>
-        <div class="eclipse-hero__scrim" aria-hidden="true"></div>
+      <div class="scene-hero" id="heroStage">
+        <img class="scene-hero__img" src="./res/graphics/hero-bereft.jpg" alt="Zatopiona gotycka dzwonnica na czarnym jeziorze kraterowym pod bladym zaćmieniem w Bereft" fetchpriority="high" />
+        <div class="scene-hero__scrim" aria-hidden="true"></div>
 
-        <div class="eclipse-hero__inner">
-          <p class="hero-kicker animate-rise" style="--i:0" id="heroKicker"></p>
-          <h1 class="hero-title" aria-label="BEREFT">
-            <span class="char-float" style="--c:0">B</span><span class="char-float" style="--c:1">E</span><span class="char-float lime-bleed" style="--c:2">R</span><span class="char-float" style="--c:3">E</span><span class="char-float" style="--c:4">F</span><span class="char-float" style="--c:5">T</span>
-          </h1>
-          <p class="hero-lead animate-rise" style="--i:1" id="heroLead"></p>
-          <div class="hero-actions animate-rise" style="--i:2">
-            <button type="button" class="spring-btn spring-btn--lime" data-go="lore">Czytaj Kompendium</button>
-            <button type="button" class="spring-btn spring-btn--violet" data-go="mapa">Odkryj Jezioro</button>
-            <button type="button" class="spring-btn" data-go="postaci">Archetypy Utraty</button>
+        <div class="scene-hero__copy">
+          <p class="hero-context" id="heroKicker">Ravenloft · Kraina osieroconych cieni · Przed Sesją Zero</p>
+          <h1 class="hero-title" id="heroTitle">Bereft</h1>
+          <p class="hero-lead" id="heroLead"></p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn--primary" data-go="lore">Czytaj kompendium</button>
+            <button type="button" class="btn btn--secondary" data-go="mapa">Otwórz mapę jeziora</button>
           </div>
         </div>
       </div>
 
-      <section class="accordion-band" aria-label="Cztery zjawiska Bereft">
-        <div class="bereft-wrap bereft-wrap--tight-bottom">
-          <h2 class="section-title"><span class="lime-bleed">Zjawiska Krainy</span></h2>
+      <div class="accordion-band" aria-label="Zjawiska krainy">
+        <div class="shell shell--tight-bottom">
+          <h2 class="section-heading">Cztery znaki zaćmienia</h2>
         </div>
 
         <div class="h-accordion" id="introAccordion">
           <div class="h-accordion__panel" tabindex="0" data-acc-index="0">
-            <h3 class="h-accordion__heading">Trzynasta Godzina</h3>
+            <h3 class="h-accordion__heading">Trzynasta godzina</h3>
           </div>
           <div class="h-accordion__panel" tabindex="0" data-acc-index="1">
-            <h3 class="h-accordion__heading">Jezioro Bez Odbić</h3>
+            <h3 class="h-accordion__heading">Jezioro bez odbić</h3>
           </div>
           <div class="h-accordion__panel" tabindex="0" data-acc-index="2">
-            <h3 class="h-accordion__heading">Architektka Pustki</h3>
+            <h3 class="h-accordion__heading">Architektka pustki</h3>
           </div>
           <div class="h-accordion__panel" tabindex="0" data-acc-index="3">
-            <h3 class="h-accordion__heading">Latarnie Pamięci</h3>
+            <h3 class="h-accordion__heading">Latarnie pamięci</h3>
           </div>
         </div>
 
         <div class="accordion-captions" id="introCaptions"></div>
-      </section>
+      </div>
 
-      <div class="bereft-wrap">
-        <section class="flip-showcase" aria-label="Lustro Utraconych Wspomnień">
-          <h2 class="section-title"><span class="violet-bleed">Lustro Utraconych Wspomnień</span></h2>
-          <p class="section-lead">Każda rzecz zabrana z pamięci miasta pozostawia po sobie osobliwy ślad. Wybierz kartę, aby odwrócić jej drugą stronę.</p>
-          <div class="flip-grid" id="missingFlips"></div>
-        </section>
+      <div class="shell">
+        <div class="memory-deck-section reveal-block" aria-label="Lustro utraconych wspomnień">
+          <div class="section-intro-row">
+            <div>
+              <h2 class="section-heading">Lustro <span class="teal-bleed">utraconych wspomnień</span></h2>
+              <p class="section-copy">Miasto oddało pamięć, aby uciszyć żałobę. Każda rzecz wycięta z dziejów zostawia jednak cichy ślad w materii.</p>
+            </div>
+            <div class="deck-controls">
+              <span class="deck-counter" id="deckCounter">01 / 03</span>
+              <button type="button" class="btn btn--secondary btn--sm" id="deckNextBtn">Następna strata</button>
+            </div>
+          </div>
 
-        <div class="triad-pillars" id="pillarsGrid"></div>
+          <div class="memory-workspace">
+            <div class="memory-deck" id="memoryDeck" role="region" aria-label="Stos kart wspomnień"></div>
+            <div class="surface-card memory-inspector" id="memoryInspector" aria-live="polite"></div>
+          </div>
+        </div>
 
-        <aside class="dossier-card animate-rise" style="--i:3" aria-label="Metryka domeny">
-          <h3>Rejestr Zaćmienia</h3>
-          <dl class="dossier-grid" id="dossierList"></dl>
-        </aside>
+        <div class="editorial-split reveal-block">
+          <div class="pillars-ledger" id="pillarsGrid"></div>
+
+          <aside class="surface-card dossier-panel" aria-label="Rejestr domeny">
+            <h3>Rejestr domeny</h3>
+            <dl class="dossier-list" id="dossierList"></dl>
+          </aside>
+        </div>
       </div>
     </section>
 
     <!-- 02. POSTACI -->
     <section class="bereft-section" id="postaci" data-page-section="postaci" aria-label="Postaci" hidden>
-      <div class="bereft-wrap bereft-wrap--tight-bottom">
-        <div class="section-head">
-          <h2 class="section-title"><span class="lime-bleed">Postaci Kampanii</span></h2>
-          <p id="pcRosterLead" class="section-lead"></p>
+      <div class="shell shell--tight-bottom">
+        <div class="section-intro">
+          <h2 class="section-heading">Postaci kampanii</h2>
+          <p id="pcRosterLead" class="section-copy"></p>
         </div>
 
         <div id="pcGridHost" class="pc-grid-host"></div>
 
-        <h3 class="sub-band-title"><span class="violet-bleed">Cztery Archetypy Utraty</span></h3>
+        <h3 class="sub-heading">Cztery archetypy <span class="teal-bleed">utraty</span></h3>
       </div>
 
       <div class="h-accordion h-accordion--archetypes" id="archetypeAccordion" aria-label="Archetypy postaci graczy"></div>
@@ -138,31 +104,31 @@
 
     <!-- 03. KRONIKA -->
     <section class="bereft-section" id="kronika" data-page-section="kronika" aria-label="Kronika" hidden>
-      <div class="bereft-wrap">
-        <div class="section-head">
-          <h2 class="section-title"><span class="lime-bleed">Kronika Sesji</span></h2>
-          <p id="chronicleDesc" class="section-lead"></p>
-          <div class="head-actions">
-            <a class="spring-btn spring-btn--lime spring-btn--sm" id="chroniclePlaylistBtn" href="#" target="_blank" rel="noopener noreferrer" hidden>Playlista YouTube ↗</a>
+      <div class="shell">
+        <div class="section-intro">
+          <h2 class="section-heading">Kronika sesji</h2>
+          <p id="chronicleDesc" class="section-copy"></p>
+          <div class="intro-actions">
+            <a class="btn btn--primary btn--sm" id="chroniclePlaylistBtn" href="#" target="_blank" rel="noopener noreferrer" hidden>Playlista YouTube ↗</a>
           </div>
         </div>
 
-        <section class="glass-panel chronicle-toolbar">
+        <div class="surface-card chronicle-toolbar">
           <div class="chronicle-search-row">
-            <label class="chronicle-search-box">
+            <label class="search-field">
               <span class="sr-only">Szukaj w kronice</span>
-              <input id="chronicleSearch" type="search" placeholder="Szukaj po numerze, tytule lub opisie…" />
+              <input id="chronicleSearch" type="search" placeholder="Szukaj po numerze, tytule lub opisie" />
             </label>
             <div class="chronicle-counter" id="chronicleCounter"></div>
-            <button type="button" class="spring-btn spring-btn--sm" id="clearChronicleFilters" hidden>Wyczyść filtry</button>
+            <button type="button" class="btn btn--secondary btn--sm" id="clearChronicleFilters" hidden>Wyczyść filtry</button>
           </div>
-          <div class="chapter-pills" id="chapterPills" role="group" aria-label="Filtruj według aktu"></div>
-          <div class="session-jump-strip" id="sessionJumpStrip" aria-label="Szybki skok do sesji"></div>
+          <div class="filter-row" id="chapterPills" role="group" aria-label="Filtruj według aktu"></div>
+          <div class="filter-row" id="sessionJumpStrip" aria-label="Szybki skok do sesji"></div>
           <div class="tag-filter-dock" id="tagFilterDock" hidden>
-            <div class="tag-category-tabs" id="tagCategoryTabs" role="group" aria-label="Kategorie tagów"></div>
-            <div class="tag-cloud" id="tagCloud" aria-label="Lista tagów"></div>
+            <div class="filter-row" id="tagCategoryTabs" role="group" aria-label="Kategorie tagów"></div>
+            <div class="filter-row" id="tagCloud" aria-label="Lista tagów"></div>
           </div>
-        </section>
+        </div>
 
         <div id="chronicleList" class="chronicle-chapters"></div>
       </div>
@@ -170,44 +136,44 @@
 
     <!-- 04. MAPA -->
     <section class="bereft-section bereft-section--stage" id="mapa" data-page-section="mapa" aria-label="Mapa" hidden>
-      <div class="stage-shell">
-        <iframe id="mapaFrame" data-src="./Mapa/" title="Interaktywna mapa Bereft" allowfullscreen></iframe>
-        <a class="spring-btn spring-btn--lime spring-btn--sm stage-popout" href="./Mapa/" target="_blank" rel="noopener noreferrer">Otwórz Mapę ↗</a>
+      <div class="stage-frame">
+        <iframe id="mapaFrame" data-src="./Mapa/" title="Mapa krateru Bereft" allowfullscreen></iframe>
+        <a class="btn btn--secondary btn--sm stage-popout" href="./Mapa/" target="_blank" rel="noopener noreferrer">Otwórz mapę ↗</a>
       </div>
     </section>
 
     <!-- 05. NOTATKI -->
     <section class="bereft-section bereft-section--stage" id="notatki" data-page-section="notatki" aria-label="Notatki" hidden>
-      <div class="stage-shell">
+      <div class="stage-frame">
         <iframe id="notatkiFrame" data-src="./Notatki/" title="Sieć powiązań kampanii Bereft" allowfullscreen></iframe>
-        <a class="spring-btn spring-btn--violet spring-btn--sm stage-popout" href="./Notatki/" target="_blank" rel="noopener noreferrer">Otwórz Notatki ↗</a>
+        <a class="btn btn--secondary btn--sm stage-popout" href="./Notatki/" target="_blank" rel="noopener noreferrer">Otwórz notatki ↗</a>
       </div>
     </section>
 
     <!-- 06. LORE -->
     <section class="bereft-section" id="lore" data-page-section="lore" aria-label="Lore" hidden>
-      <div class="bereft-wrap bereft-wrap--wide">
-        <div class="section-head">
-          <h2 class="section-title"><span class="lime-bleed">Kompendium Bereft</span></h2>
-          <p class="section-lead">Jawne zapisy o Architektce Pustki, Jeziorze Bez Odbić, Trzynastej Godzinie oraz życiu nad czarną taflą.</p>
+      <div class="shell shell--wide">
+        <div class="section-intro">
+          <h2 class="section-heading">Kompendium Bereft</h2>
+          <p class="section-copy">Jawne zapisy o Architektce Pustki, Jeziorze Bez Odbić, Trzynastej Godzinie i Bractwie Bezimiennych.</p>
         </div>
 
-        <div class="glass-panel lore-console">
+        <div class="surface-card lore-workspace">
           <aside class="lore-rail" aria-label="Kategorie kompendium">
-            <label class="lore-search-box">
-              <span class="sr-only">Szukaj w kompendium</span>
-              <input id="loreSearch" type="search" placeholder="Szukaj hasła…" autocomplete="off" />
+            <label class="search-field">
+              <span class="sr-only">Szukaj hasła</span>
+              <input id="loreSearch" type="search" placeholder="Szukaj hasła" autocomplete="off" />
             </label>
             <div class="lore-categories" id="loreCategories"></div>
           </aside>
 
-          <section class="lore-index" aria-label="Spis haseł">
+          <div class="lore-index" aria-label="Spis haseł">
             <div class="lore-index__head">
-              <span>SPIS HASEŁ</span>
+              <span>Spis haseł</span>
               <strong id="loreCount">0</strong>
             </div>
             <ul class="lore-index__list" id="loreIndexList"></ul>
-          </section>
+          </div>
 
           <article class="lore-sheet" id="loreSheet" aria-live="polite"></article>
         </div>
@@ -216,40 +182,74 @@
 
     <!-- 07. STATUS -->
     <section class="bereft-section" id="status" data-page-section="status" aria-label="Status" hidden>
-      <div class="bereft-wrap">
-        <div class="section-head">
-          <h2 class="section-title"><span class="lime-bleed">Status Kampanii</span></h2>
+      <div class="shell">
+        <div class="section-intro">
+          <h2 class="section-heading">Status kampanii</h2>
         </div>
 
-        <section class="glass-panel status-banner">
-          <div class="status-stamp" id="statusBadgeText"></div>
+        <div class="surface-card status-banner">
+          <span class="status-meta" id="statusBadgeText"></span>
           <h3 id="statusHeadline"></h3>
           <p id="statusSummary"></p>
           <div class="status-metrics" id="statusMetrics"></div>
-        </section>
-
-        <div class="status-split">
-          <section class="glass-panel status-panel">
-            <h3>Napięcia Krainy</h3>
-            <div class="tensions-list" id="tensionsList"></div>
-          </section>
-
-          <section class="glass-panel status-panel">
-            <h3>Przed Sesją Zero</h3>
-            <div class="checklist-host" id="checklistHost"></div>
-          </section>
         </div>
 
-        <section class="glass-panel status-panel">
-          <h3>Planowane Akty Kampanii</h3>
+        <div class="status-split">
+          <div class="surface-card status-panel">
+            <h3>Napięcia krainy</h3>
+            <div class="tensions-list" id="tensionsList"></div>
+          </div>
+
+          <div class="surface-card status-panel">
+            <h3>Przed Sesją Zero</h3>
+            <div class="checklist-host" id="checklistHost"></div>
+          </div>
+        </div>
+
+        <div class="surface-card status-panel">
+          <h3>Planowane akty kampanii</h3>
           <div class="acts-grid" id="statusActs"></div>
-        </section>
+        </div>
       </div>
     </section>
   </main>
 
-  <dialog id="characterModal" class="character-modal" aria-labelledby="modalCharName">
-    <div class="glass-panel character-modal__card">
+  <!-- Manus × Kokonut Floating Command Dock (pływająca konsola nawigacji) -->
+  <nav class="command-dock" id="navTabs" aria-label="Nawigacja kampanii Bereft">
+    <a class="dock-home" href="/" aria-label="Vengrath — strona główna">V</a>
+
+    <div class="dock-track" id="dockTrack">
+      <span class="dock-indicator" id="dockIndicator" aria-hidden="true"></span>
+      <button type="button" class="dock-item" data-go="intro" aria-current="page">
+        <span>Intro</span><kbd>1</kbd>
+      </button>
+      <button type="button" class="dock-item" data-go="postaci">
+        <span>Postaci</span><kbd>2</kbd>
+      </button>
+      <button type="button" class="dock-item" data-go="kronika">
+        <span>Kronika</span><kbd>3</kbd>
+      </button>
+      <button type="button" class="dock-item" data-go="mapa">
+        <span>Mapa</span><kbd>4</kbd>
+      </button>
+      <button type="button" class="dock-item" data-go="notatki">
+        <span>Notatki</span><kbd>5</kbd>
+      </button>
+      <button type="button" class="dock-item" data-go="lore">
+        <span>Lore</span><kbd>6</kbd>
+      </button>
+      <button type="button" class="dock-item" data-go="status">
+        <span>Status</span><kbd>7</kbd>
+      </button>
+    </div>
+
+    <button type="button" class="dock-sound" id="ambientToggle" aria-pressed="false" aria-label="Atmosfera dźwiękowa">
+      <span>Dźwięk</span>
+    </button>
+  </nav>
+
+  <dialog id="characterModal" class="character-modal" closedby="any" aria-labelledby="modalCharName">
+    <div class="surface-card character-modal__card">
       <button type="button" class="character-modal__close" id="closeCharModal" aria-label="Zamknij kartę">×</button>
       <div class="character-modal__media">
         <img id="modalCharImg" src="" alt="" />
@@ -261,7 +261,7 @@
         <div class="character-modal__bio" id="modalCharBio"></div>
         <p class="character-modal__missing" id="modalCharMissing"></p>
         <div class="character-modal__actions">
-          <button type="button" class="spring-btn spring-btn--lime spring-btn--sm" id="modalCharToNotes">Znajdź w Notatkach</button>
+          <button type="button" class="btn btn--primary btn--sm" id="modalCharToNotes">Znajdź w Notatkach</button>
         </div>
       </div>
     </div>
