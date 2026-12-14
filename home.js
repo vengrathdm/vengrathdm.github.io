@@ -157,7 +157,9 @@ function runInertia() {
     }
 
     viewport.scrollLeft -= velocity * elapsed;
-    velocity *= Math.pow(0.93, elapsed / 16.67);
+    // Exponential time-based damping keeps the same feel at 60, 144, 240 or 300 Hz.
+    // The 230 ms time constant is independent of the display refresh rate.
+    velocity *= Math.exp(-elapsed / 230);
     wrapScroll();
     inertiaFrame = requestAnimationFrame(tick);
   };
@@ -248,15 +250,27 @@ viewport.addEventListener("scroll", wrapScroll, { passive: true });
 viewport.addEventListener(
   "wheel",
   (event) => {
-    if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
-      event.preventDefault();
-      viewport.scrollLeft += event.deltaY;
-    }
+    // Preserve native horizontal trackpad scrolling and its OS/browser momentum.
+    // Map vertical wheel input to horizontal movement with a small, frame-rate-
+    // independent impulse so mouse-wheel scrolling also has a natural glide.
+    if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+
+    event.preventDefault();
+    const unit = event.deltaMode === WheelEvent.DOM_DELTA_LINE
+      ? 16
+      : event.deltaMode === WheelEvent.DOM_DELTA_PAGE
+        ? viewport.clientWidth
+        : 1;
+    const delta = event.deltaY * unit;
+    velocity = Math.max(-2.2, Math.min(2.2, velocity - delta * 0.0045));
+    runInertia();
   },
   { passive: false },
 );
 
 viewport.addEventListener("pointerdown", (event) => {
+  // Leave touch panning to the browser so native touch inertia remains intact.
+  if (event.pointerType === "touch") return;
   if (event.pointerType === "mouse" && event.button !== 0) return;
   pressedCardHref =
     event.pointerType === "mouse" && event.button === 0
@@ -278,7 +292,12 @@ viewport.addEventListener("pointermove", (event) => {
   const deltaX = event.clientX - lastPointerX;
   const elapsed = Math.max(1, now - lastMoveTime);
   viewport.scrollLeft -= deltaX;
-  velocity = deltaX / elapsed;
+
+  // Smooth noisy pointer samples with a time-based low-pass filter. This avoids
+  // refresh-rate-dependent velocity spikes on high-Hz mice and displays.
+  const sampleVelocity = deltaX / elapsed;
+  const blend = 1 - Math.exp(-elapsed / 28);
+  velocity += (sampleVelocity - velocity) * blend;
   lastPointerX = event.clientX;
   lastMoveTime = now;
   if (Math.abs(deltaX) > 3) suppressClick = true;
