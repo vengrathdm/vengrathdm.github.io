@@ -33,12 +33,15 @@
     <div class="card-context-menu" id="card-context-menu" role="menu" aria-label="Opcje mapy" hidden>
       <div class="context-menu-controls">
         <div class="context-menu-brand" aria-label="Vengrath">VENGRATH</div>
+        <div class="search-mount" id="search-mount" role="search" aria-label="Szukaj wpisów">
+          <input id="search" type="search" placeholder="Szukaj…" aria-label="Szukaj wpisów" autocomplete="off">
+          <button id="search-clear" type="button" aria-label="Wyczyść wyszukiwanie" title="Wyczyść">×</button>
+        </div>
         <nav id="filters" class="filters" aria-label="Filtry tagów"></nav>
         <button id="clear-active-filters" class="clear-filters" type="button" hidden>Wyczyść filtry</button>
         <div class="header-actions">
           <button id="preview-toggle" class="preview-toggle" type="button" aria-pressed="false">Preview</button>
         </div>
-        <div class="search-mount" id="search-mount" role="search" aria-label="Szukaj wpisów"></div>
       </div>
       <div class="context-menu-divider" aria-hidden="true"></div>
       <button type="button" role="menuitem" data-action="preview">Pokaż podgląd</button>

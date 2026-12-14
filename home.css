@@ -235,3 +235,60 @@ button,input{font:inherit}
 .card-context-menu .context-menu-controls > .search-mount vengrath-ui{
   width:100%;
 }
+
+
+/* Fixed search field: compact, always visible, directly below the brand. */
+.card-context-menu .context-menu-controls > .search-mount{
+  display:flex;
+  align-items:center;
+  flex:0 0 36px;
+  width:100%;
+  min-width:0;
+  height:36px;
+  min-height:36px;
+  max-height:36px;
+  margin:0;
+  padding:0;
+  gap:0;
+  border:1px solid rgb(220 224 232 / 22%);
+  border-radius:3px;
+  background:rgb(220 224 232 / 5%);
+  overflow:hidden;
+}
+.card-context-menu .search-mount input{
+  display:block;
+  flex:1 1 auto;
+  width:0;
+  min-width:0;
+  height:34px;
+  margin:0;
+  padding:0 .62rem;
+  border:0;
+  outline:0;
+  background:transparent;
+  color:#f1f2f5;
+  font:.82rem "DM Mono",monospace;
+  letter-spacing:.02em;
+  appearance:none;
+}
+.card-context-menu .search-mount input::placeholder{color:#858b96}
+.card-context-menu .search-mount input::-webkit-search-cancel-button{display:none}
+.card-context-menu .search-mount #search-clear{
+  display:grid;
+  place-items:center;
+  flex:0 0 32px;
+  width:32px;
+  height:34px;
+  margin:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:#aeb3bd;
+  font:300 21px/1 "Fira Sans Extra Condensed",sans-serif;
+  text-align:center;
+}
+.card-context-menu .search-mount #search-clear:hover{background:rgb(225 229 237 / 10%);color:#fff}
+.card-context-menu .context-menu-controls{gap:.42rem;padding:.32rem .4rem .42rem}
+.card-context-menu .context-menu-brand{padding:.1rem .25rem .08rem}
+.card-context-menu .context-menu-controls > .filters{margin:0;padding:0}
