@@ -25,8 +25,8 @@ search.placeholder = "Szukaj…";
 search.setAttribute("aria-label", "Szukaj wpisów");
 const searchStage = searchComponent.stage;
 searchComponent.style.display = "block";
-searchComponent.style.flex = "0 0 13rem";
-searchComponent.style.width = "13rem";
+searchComponent.style.flex = "0 0 48px";
+searchComponent.style.width = "48px";
 searchComponent.style.height = "48px";
 searchComponent.style.minHeight = "48px";
 searchComponent.style.maxHeight = "48px";
@@ -37,19 +37,26 @@ searchStage.style.minHeight = "48px";
 searchStage.style.maxHeight = "48px";
 const compactSearchStyle = document.createElement("style");
 compactSearchStyle.textContent = `
-  :host { display:block !important; width:13rem !important; height:48px !important; min-height:48px !important; max-height:48px !important; overflow:visible !important; }
+  :host { display:block !important; width:48px !important; height:48px !important; min-height:48px !important; max-height:48px !important; overflow:visible !important; }
   body.vui-embed { display:block !important; width:100% !important; height:48px !important; min-height:48px !important; margin:0 !important; padding:0 !important; overflow:visible !important; }
   #lab-panels, .tab-panel, article, .spec-display { display:block !important; width:100% !important; height:48px !important; min-height:48px !important; max-height:48px !important; margin:0 !important; padding:0 !important; border:0 !important; box-shadow:none !important; background:transparent !important; overflow:visible !important; }
   .spec-name, .spec-try, .spec-use { display:none !important; }
   .s { display:flex !important; align-items:center !important; justify-content:flex-end !important; width:100% !important; height:48px !important; min-height:48px !important; max-height:48px !important; margin:0 !important; padding:0 !important; border:0 !important; border-radius:0 !important; box-shadow:none !important; background:transparent !important; overflow:visible !important; }
   .morph-search { flex:0 0 auto !important; margin:0 0 0 auto !important; }
-  @media (max-width:900px) { :host { width:12rem !important; } }
-  @media (max-width:680px) { :host { width:min(43vw,14rem) !important; } }
+  .morph-search[data-open=true] { width:min(100%,290px) !important; }
 `;
 searchComponent.shadowRoot.append(compactSearchStyle);
 const morphSearch = searchStage.querySelector(".morph-search");
 if (morphSearch) morphSearch.style.marginLeft = "auto";
 const searchClose = searchStage.querySelector("button.close");
+const resizeSearchMount = () => {
+  const width = morphSearch?.dataset.open === "true" ? "13rem" : "48px";
+  searchComponent.style.width = width;
+  searchComponent.style.flexBasis = width;
+};
+const searchObserver = new MutationObserver(resizeSearchMount);
+searchObserver.observe(morphSearch, { attributes: true, attributeFilter: ["data-open"] });
+resizeSearchMount();
 
 const emptyState = $("#empty-state");
 const preview = $("#preview");
@@ -254,12 +261,6 @@ search.addEventListener("keydown", (event) => {
     hidePreview();
     rebuildSearchResults();
   }
-});
-
-searchClose?.addEventListener("click", () => {
-  syncFilters();
-  hidePreview();
-  rebuildSearchResults();
 });
 
 function clearFilters() {
