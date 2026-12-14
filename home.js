@@ -18,8 +18,9 @@ const searchComponent = VengrathUI.mount("#search-mount", "morphing-search-bar",
   theme: "vengrath-editorial",
 });
 await searchComponent.ready;
-search = searchComponent.stage.querySelector('input[type="search"]');
+search = searchComponent.stage.querySelector(".morph-search input");
 if (!search) throw new Error("Vengrath UI Morphing Search Bar did not expose its search input.");
+search.type = "search";
 search.placeholder = "Szukaj…";
 search.setAttribute("aria-label", "Szukaj wpisów");
 const searchStage = searchComponent.stage;
