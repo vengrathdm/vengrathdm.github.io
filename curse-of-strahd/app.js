@@ -1,652 +1,702 @@
-/* Curse of Strahd — campaign-local runtime. */
-async function json(p){const r=await fetch(p);
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+const esc = (s) =>
+  String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const el = (tag, cls, text) => {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text !== undefined) node.textContent = text;
+  return node;
+};
 
-  if(!r.ok)throw Error("Nie udało się wczytać pliku: "+p);
+const STORAGE_KEY_CHRONICLE = "curse-of-strahd.chronicle.v1";
 
-  return r.json();
-
+const state = {
+  manifest: null,
+  content: null,
+  chronicle: null,
+  lore: null,
+  characters: [],
+  activeSection: "intro",
+  pcFilter: "all",
+  chronicleFilters: {
+    chapterId: "all",
+    tagCategory: "all",
+    tagLabel: null,
+    query: ""
+  },
+  loreFilters: {
+    category: "all",
+    query: "",
+    activeId: null
   }
-function el(t,
-c,
-x){const n=document.createElement(t);
+};
 
-  if(c)n.className=c;
-
-  if(x!==undefined)n.textContent=x;
-
-  return n;
-
+function readStorage(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch {
+    return fallback;
   }
-function home(){const a=el("a",
-  "vengrath-home-button");
+}
 
-  a.href="/";
-
-  a.setAttribute("aria-label",
-  "Vengrath — strona główna");
-
-  const i=el("img");
-
-  i.src="/core/graphics/favicon/favicon.ico";
-
-  i.alt="";
-
-  a.append(i,
-  el("span",
-  "",
-  "VENGRATH"));
-
-  return a;
-
+function writeStorage(key, val) {
+  try {
+    localStorage.setItem(key, JSON.stringify(val));
+  } catch {
+    /* ignore storage quota failures */
   }
-function navbar(mount,
-color,
-playlist){mount.classList.add("subpage-navbar");
+}
 
-  const left=el("div",
-  "subpage-navbar__left");
+async function fetchJson(url) {
+  const res = await fetch(url, { cache: "no-store" });
+  if (!res.ok) throw new Error(`HTTP ${res.status} (${url})`);
+  return res.json();
+}
 
-  left.append(home());
+function extractYouTubeId(url) {
+  const m = String(url || "").match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/);
+  return m ? m[1] : null;
+}
 
-  if(playlist){const a=el("a",
-    "youtube-playlist-button",
-    "YouTube Playlista");
+function highlightText(text, query) {
+  const safe = esc(text);
+  const q = String(query || "").trim();
+  if (!q) return safe;
+  const escaped = q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return safe.replace(new RegExp(`(${escaped})`, "gi"), "<mark>$1</mark>");
+}
 
-    a.href=playlist;
+/* ===== Section Router (Mutually Exclusive) ===== */
+const sectionIds = ["intro", "postaci", "kronika", "mapa", "notatki", "lore", "status"];
 
-    a.target="_blank";
-
-    a.rel="noopener noreferrer";
-
-    left.append(a);
-
-    }const nav=el("nav",
-  "subpage-navbar__sections");
-
-  nav.setAttribute("aria-label",
-  "Sekcje kampanii");
-
-  const buttons=[["Kampania",
-
-  "campaign"],
-
-  ["Postaci",
-
-  "characters"],
-
-  ["Kronika",
-
-  "chronicle"]].map(([label,
-  id],
-  i)=>{const b=el("button",
-    "subpage-navbar-button",
-    label);
-    b.type="button";
-    b.dataset.section=id;
-    b.style.setProperty("--section-color",
-    color);
-    b.setAttribute("aria-pressed",
-    String(i===0));
-    b.addEventListener("click",
-    ()=>select(id));
-    nav.append(b);
-    return b;
-    });
-
-  mount.replaceChildren(left,
-  nav);
-
-  function select(id){document.querySelectorAll("[data-page-section]").forEach(s=>s.hidden=s.dataset.pageSection!==id);
-
-    buttons.forEach(b=>b.setAttribute("aria-pressed",
-    String(b.dataset.section===id)));
-
-    mount.dispatchEvent(new CustomEvent("vengrath:sectionchange",
-    {bubbles:true,
-      detail:{section:id}}));
-
-    }const sc=()=>mount.classList.toggle("is-scrolled",
-  scrollY>12);
-
-  sc();
-
-  addEventListener("scroll",
-  sc,
-  {passive:true});
-
-  select("campaign");
-
+function ensureIframeLoaded(sectionId) {
+  if (sectionId === "mapa") {
+    const f = $("#mapaFrame");
+    if (f && !f.src && f.dataset.src) f.src = f.dataset.src;
+  } else if (sectionId === "notatki") {
+    const f = $("#notatkiFrame");
+    if (f && !f.src && f.dataset.src) f.src = f.dataset.src;
   }
-function campaign(c){document.querySelector("#campaign-intro-title").textContent=c.introTitle;
-
-  document.querySelector("#campaign-intro-copy").replaceChildren(...c.introParagraphs.map(t=>el("p",
-  "",
-  t)));
-
-  document.querySelector("#campaign-dossier").replaceChildren(...c.dossier.map(([k,
-  v])=>{const row=el("div",
-    "ddc-case-row");
-    row.append(el("span",
-    "",
-    k),
-    el("strong",
-    k==="STATUS"?"ddc-active":"",
-    v));
-    return row;
-    }));
-
-  document.querySelector("#party-title").textContent=c.partyTitle;
-
-  document.querySelector("#party-description").textContent=c.partyDescription;
-
-  document.querySelector("#party-image").src=c.partyImage;
-
-  }
-async function gallery(root,
-ids){const [cr,
-
-  ar]=await Promise.all([fetch("/core/data/characters.json"),
-  fetch("/core/data/achievements.json")]);
-
-  if(!cr.ok||!ar.ok)throw Error("Nie udało się wczytać danych postaci.");
-
-  const [all,
-
-  ach]=await Promise.all([cr.json(),
-  ar.json()]),
-
-  byId=new Map(all.map(x=>[x.id,
-  x])),
-
-  defs=new Map(ach.map(x=>[x.id,
-  x])),
-
-  chosen=[...new Set(ids)].map(id=>byId.get(id)).filter(Boolean);
-
-  root.replaceChildren();
-
-  const grid=el("div",
-  "character-gallery");
-
-  chosen.forEach(c=>{const card=el("article",
-    "character-card"),
-    badges=el("div",
-    "character-card__achievements"),
-    earned=(c.achievementIds||[]).map(id=>defs.get(id)).filter(Boolean);
-    earned.forEach(a=>{const b=el("span",
-      "achievement-badge",
-      a.icon||"✦");
-      b.title=a.name||a.id;
-      badges.append(b);
-      });
-    const portrait=el("div",
-    "character-card__portrait"),
-    img=el("img");
-    img.src=c.portrait;
-    img.alt=c.character||"Portret postaci";
-    img.loading="lazy";
-    portrait.append(img,
-    el("span",
-    "character-card__status",
-    c.status||""));
-    const body=el("div",
-    "character-card__body");
-    body.append(el("h3",
-    "",
-    c.character||"Nieznana postać"),
-    el("p",
-    "character-card__player",
-    c.player||"Nie podano"));
-    for(const [l,
-    v] of [["Kampanie",
-    c.campaigns],
-    ["Klasy",
-    c.classes],
-    ["Rasa",
-    c.race]]){const row=el("div",
-      "character-card__row");
-      row.append(el("span",
-      "character-card__label",
-      l),
-      el("span",
-      "character-card__value",
-      Array.isArray(v)?v.join(", "):v||"Nie podano"));
-      body.append(row);
-      }card.append(badges,
-    portrait,
-    body,
-    el("p",
-    "character-card__achievement-count",
-    earned.length?earned.length+" osiągnięć":"Brak zdobytych osiągnięć"));
-    grid.append(card);
-    });
-
-  root.append(grid);
-
-  }
-function chronicle(c,
-accent){document.querySelector("#chronicle-kicker").textContent=c.kicker;
-
-  document.querySelector("#chronicle-title").textContent=c.title;
-
-  document.querySelector("#chronicle-description").textContent=c.description;
-
-  const pl=document.querySelector("#chronicle-playlist");
-
-  pl.href=c.playlistUrl;
-
-  const root=document.querySelector("#chronicle-records");
-
-  root.classList.add("chronicle");
-
-  root.replaceChildren(...(c.sessions||[]).map(s=>{const article=el("article",
-    "chronicle-record");
-    article.style.setProperty("--chronicle-accent",
-    accent);
-    const head=el("div",
-    "chronicle-record__header");
-    head.tabIndex=0;
-    head.setAttribute("role",
-    "button");
-    head.setAttribute("aria-expanded",
-    "false");
-    const raw=String(s.sessionNumber??s.number??"—"),
-    m=raw.match(/^S?0*(\d+)([A-Z]?)$/i),
-    num=m?String(Number(m[1])).padStart(2,
-    "0")+m[2].toUpperCase():raw;
-    head.append(el("span",
-    "chronicle-record__number",
-    num),
-    el("span",
-    "chronicle-record__title",
-    s.title||"Bez tytułu"));
-    const date=el("time",
-    "chronicle-record__date",
-    s.date||"");
-    date.hidden=!s.date;
-    if(s.date)date.dateTime=s.date;
-    const links=el("div",
-    "chronicle-record__recordings"),
-    recs=Array.isArray(s.recordings)?s.recordings:[];
-    links.hidden=!recs.length;
-    recs.forEach((r,
-    i)=>{const a=el("a",
-      "play-recording-button",
-      recs.length>1?"Odtwórz część "+(r.partNumber||i+1):"Odtwórz");
-      a.href=r.url;
-      a.target="_blank";
-      a.rel="noopener noreferrer";
-      links.append(a);
-      });
-    head.append(date,
-    links);
-    links.addEventListener("click",
-    e=>e.stopPropagation());
-    const desc=el("div",
-    "chronicle-record__description");
-    desc.hidden=true;
-    desc.append(el("p",
-    "",
-    s.description||s.notes||""));
-    const toggle=()=>{const open=desc.hidden;
-      desc.hidden=!open;
-      head.setAttribute("aria-expanded",
-      String(open));
-      article.classList.toggle("is-expanded",
-      open);
-      };
-    head.addEventListener("click",
-    toggle);
-    head.addEventListener("keydown",
-    e=>{if(e.target===head&&(e.key==="Enter"||e.key===" ")){e.preventDefault();
-        toggle();
-        }});
-    article.append(head,
-    desc);
-    return article;
-    }));
-
-  }
-class LocalAudio{constructor(src,
-  key){this.audio=new Audio(src);
-
-    this.audio.loop=true;
-
-    this.audio.preload="none";
-
-    this.key=key;
-
-    this.listeners=new Set();
-
-    try{const s=JSON.parse(localStorage.getItem(key)||"{}");
-
-      this.audio.volume=Math.max(0,
-      Math.min(1,
-      Number(s.volume??.5)));
-
-      this.pendingTime=Math.max(0,
-      Number(s.time)||0);
-
-      }catch{this.pendingTime=0;
-
-      }["play",
-
-    "pause",
-
-    "volumechange",
-
-    "timeupdate",
-
-    "loadedmetadata"].forEach(t=>this.audio.addEventListener(t,
-    ()=>{if(t==="loadedmetadata"&&this.pendingTime>0)this.audio.currentTime=Math.min(this.pendingTime,
-      this.audio.duration||this.pendingTime);
-      this.persist();
-      this.emit();
-      }));
-
-    addEventListener("pagehide",
-    ()=>this.persist());
-
-    }persist(){try{localStorage.setItem(this.key,
-      JSON.stringify({volume:this.audio.volume,
-        time:this.audio.currentTime||0}));
-
-      }catch{}}snapshot(){return {playing:!this.audio.paused,
-
-      volume:this.audio.volume};
-
-    }subscribe(fn){this.listeners.add(fn);
-
-    fn(this.snapshot());
-
-    }emit(){const s=this.snapshot();
-
-    this.listeners.forEach(fn=>fn(s));
-
-    }async toggle(){if(this.audio.paused){try{await this.audio.play();
-
-        }catch(e){if(e?.name!=="NotAllowedError")console.error(e);
-
-        }}else this.audio.pause();
-
-    this.emit();
-
-    }setVolume(v){this.audio.volume=Math.max(0,
-    Math.min(1,
-    v));
-
-    this.persist();
-
-    this.emit();
-
-    }}
-function audioButton(player,
-color){const b=el("button",
-  "audio-player-button");
-
-  b.type="button";
-
-  b.style.setProperty("--player-color",
-  color);
-
-  const ring=el("span",
-  "audio-player-ring"),
-
-  symbol=el("span",
-  "audio-player-symbol");
-
-  b.append(ring,
-  symbol);
-
-  let drag=false;
-
-  const point=e=>{const r=b.getBoundingClientRect(),
-
-    x=e.clientX-r.left-r.width/2,
-
-    y=e.clientY-r.top-r.height/2;
-
-    let a=Math.atan2(y,
-    x)+Math.PI/2;
-
-    if(a<0)a+=Math.PI*2;
-
-    return {radius:Math.hypot(x,
-      y),
-
-      volume:a/(Math.PI*2)};
-
-    };
-
-  const vol=e=>player.setVolume(point(e).volume);
-
-  b.addEventListener("click",
-  e=>{if(drag){e.preventDefault();
-      return;
-      }if(point(e).radius>18)vol(e);
-    else player.toggle();
-    });
-
-  b.addEventListener("pointerdown",
-  e=>{if(point(e).radius<=18)return;
+}
+
+function activateSection(nextId) {
+  const targetId = sectionIds.includes(nextId) ? nextId : "intro";
+  state.activeSection = targetId;
+  $$("[data-page-section]").forEach((sec) => {
+    const active = sec.id === targetId;
+    sec.hidden = !active;
+    sec.classList.toggle("is-active", active);
+  });
+  $$(".folio-tab").forEach((btn) => {
+    if (btn.dataset.go === targetId) btn.setAttribute("aria-current", "page");
+    else btn.removeAttribute("aria-current");
+  });
+  ensureIframeLoaded(targetId);
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+function initRouter() {
+  document.addEventListener("click", (e) => {
+    const trigger = e.target.closest("[data-go]");
+    if (!trigger) return;
+    const target = trigger.dataset.go;
+    if (!sectionIds.includes(target)) return;
     e.preventDefault();
-    drag=true;
-    b.setPointerCapture(e.pointerId);
-    vol(e);
-    });
-
-  b.addEventListener("pointermove",
-  e=>{if(drag)vol(e);
-    });
-
-  b.addEventListener("pointerup",
-  ()=>drag=false);
-
-  b.addEventListener("pointercancel",
-  ()=>drag=false);
-
-  player.subscribe(s=>{symbol.textContent=s.playing?"Ⅱ":"▶";
-    b.setAttribute("aria-label",
-    s.playing?"Wstrzymaj audio":"Odtwórz audio");
-    ring.style.setProperty("--volume",
-    s.volume*100+"%");
-    });
-
-  document.body.append(b);
-
-  }
-async function initialize() {
-  const root = document.documentElement;
-
-
-  const accent =
-    getComputedStyle(root).getPropertyValue("--theme-accent-2").trim() || "#bca06a";
-
-
-  const [manifest,
-
-   content] = await Promise.all([
-    json("./manifest.json"),
-
-    json("./content.json"),
-
-  ]);
-
-
-  const hero = document.querySelector("#campaign-hero");
-
-
-  const heading = hero.querySelector("h1");
-
-
-  const copy = hero.querySelector(".subpage-hero__copy");
-
-
-  heading.replaceChildren(
-    document.createTextNode(content.campaign.heroFirstLine),
-
-    document.createElement("br"),
-
-    Object.assign(el("span",
-   "curse-hero-title-accent",
-   content.campaign.heroSecondLine)),
-
-  );
-
-
-  copy.querySelector(".curse-hero-kicker").textContent = content.campaign.kicker;
-
-
-  copy.querySelector(".curse-hero-lead").textContent = content.campaign.lead;
-
-
-  const mount = el("div",
-   "curse-navbar-mount");
-
-
-  hero.prepend(mount);
-
-
-  navbar(mount,
-   accent,
-   manifest.playlistUrl);
-
-
-  campaign(content.campaign);
-
-
-  document.querySelector("#characters-title").textContent = "Postaci";
-
-
-  document.querySelector("#characters-description").textContent = "Bohaterowie tej rozgrywki.";
-
-
-
-  let galleryPromise;
-
-
-  let chroniclePromise;
-
-
-  document.addEventListener("vengrath:sectionchange",
-   (event) => {
-    const section = event.detail?.section;
-
-    if (section === "characters" && !galleryPromise) {
-      galleryPromise = gallery(document.querySelector("#character-gallery"),
-       [
-        "char-0038",
-       "char-0039",
-       "char-0284",
-       "char-0040",
-       "char-0041",
-
-      ]).catch((error) => {
-        console.error("Nie udało się wczytać postaci.",
-         error);
-
-        galleryPromise = null;
-
-        document.querySelector("#character-gallery").replaceChildren(
-          el("p",
-         "character-gallery__empty",
-         "Nie udało się wczytać postaci."),
-
-        );
-
-      });
-
+    if (location.hash !== `#${target}`) {
+      history.pushState(null, "", `#${target}`);
     }
-    if (section === "chronicle" && !chroniclePromise) {
-      const panel = document.querySelector("#chronicle");
-
-      const container = document.querySelector("#chronicle-records");
-
-      panel.setAttribute("aria-busy",
-       "true");
-
-      chroniclePromise = json("./chronicle.json").then((data) => {
-        chronicle(data,
-         accent);
-
-        panel.setAttribute("aria-busy",
-         "false");
-
-      }).catch((error) => {
-        console.error("Nie udało się wczytać kroniki kampanii.",
-         error);
-
-        chroniclePromise = null;
-
-        panel.setAttribute("aria-busy",
-         "false");
-
-        container.replaceChildren(
-          el("p",
-         "character-gallery__empty",
-         "Nie udało się wczytać kroniki. Spróbuj ponownie."),
-
-        );
-
-      });
-
-    }
+    activateSection(target);
   });
 
+  window.addEventListener("hashchange", () => {
+    const h = location.hash.replace("#", "").toLowerCase();
+    activateSection(sectionIds.includes(h) ? h : "intro");
+  });
 
+  const initial = location.hash.replace("#", "").toLowerCase();
+  activateSection(sectionIds.includes(initial) ? initial : "intro");
+}
 
-  const selectedSection = document.querySelector(
-    '.subpage-navbar-button[aria-pressed="true"]',
+/* ===== 01. INTRO ===== */
+function renderIntro() {
+  const { campaign, dossier } = state.content;
+  $("#heroLead").textContent = campaign.lead;
+  $("#introTitle").innerHTML = `<span class="ink-highlight">${esc(campaign.introTitle)}</span>`;
+  $("#introCopy").innerHTML = (campaign.introParagraphs || []).map((p) => `<p>${esc(p)}</p>`).join("");
+  $("#dossierList").innerHTML = (dossier || [])
+    .map((d) => `<div><dt>${esc(d.label)}</dt><dd>${esc(d.value)}</dd></div>`)
+    .join("");
 
-  )?.dataset.section;
+  const accPanels = $$(".h-accordion__panel", $("#introAccordion"));
+  (campaign.introAccordion || []).forEach((item, idx) => {
+    const panel = accPanels[idx];
+    if (!panel) return;
+    panel.style.setProperty("--acc-bg", item.tone);
+    panel.style.backgroundImage = `url('${item.image}')`;
+    const h = panel.querySelector(".h-accordion__heading");
+    if (h) h.textContent = item.heading;
+  });
 
+  $("#introCaptions").innerHTML = (campaign.introAccordion || [])
+    .map((item) => `<div class="pillar-caption"><h4>${esc(item.heading)}</h4><p>${esc(item.caption)}</p></div>`)
+    .join("");
+}
 
-  if (selectedSection) {
-    document.dispatchEvent(
-      new CustomEvent("vengrath:sectionchange",
-     {
-        detail: { section: selectedSection },
+/* ===== 02. POSTACI ===== */
+function openCharacterModal(ch) {
+  $("#modalCharImg").src = ch.portrait;
+  $("#modalCharImg").alt = ch.name;
+  $("#modalCharStatus").textContent = ch.status;
+  $("#modalCharMeta").textContent = `GRACZ: ${ch.player} · ${ch.polishRace} · ${ch.polishClass}`;
+  $("#modalCharName").textContent = ch.name;
+  $("#modalCharRole").textContent = ch.role;
+  $("#modalCharNote").textContent = ch.note;
 
-      }),
+  $("#modalCharToNotes").onclick = () => {
+    $("#characterModal").close();
+    history.pushState(null, "", "#notatki");
+    activateSection("notatki");
+  };
 
-    );
+  $("#characterModal").showModal();
+}
 
+function renderPcLedger() {
+  const filtered = state.characters.filter((c) => state.pcFilter === "all" || c.status === state.pcFilter);
+  $("#pcCounter").textContent = `Wyświetlono ${filtered.length} z ${state.characters.length} bohaterów`;
 
+  $$(".ledger-filter").forEach((btn) => {
+    btn.setAttribute("aria-pressed", String(btn.dataset.pcFilter === state.pcFilter));
+  });
+
+  const host = $("#pcLedger");
+  host.replaceChildren();
+  filtered.forEach((ch) => {
+    const btn = el("button", "roster-row");
+    btn.type = "button";
+    btn.innerHTML = `
+      <div class="roster-row__head">
+        <img src="${esc(ch.portrait)}" alt="${esc(ch.name)}" loading="lazy" />
+        <div>
+          <h4>${esc(ch.name)}</h4>
+          <div class="roster-row__meta">${esc(ch.polishClass)} · Gracz: ${esc(ch.player)}</div>
+          <span class="roster-row__status">${esc(ch.status)}</span>
+        </div>
+      </div>
+      <p>${esc(ch.note)}</p>`;
+    btn.onclick = () => openCharacterModal(ch);
+    host.appendChild(btn);
+  });
+}
+
+function renderPostaciAccordion() {
+  const host = $("#pcAccordion");
+  host.replaceChildren();
+  state.characters.forEach((ch) => {
+    const panel = el("button", "h-accordion__panel");
+    panel.type = "button";
+    panel.style.setProperty("--acc-bg", ch.accent || "#231e1f");
+    panel.style.backgroundImage = `url('${ch.portrait}')`;
+    const heading = el("span", "h-accordion__heading", ch.name);
+    panel.appendChild(heading);
+    panel.onclick = () => openCharacterModal(ch);
+    host.appendChild(panel);
+  });
+}
+
+function initPostaci() {
+  renderPostaciAccordion();
+  renderPcLedger();
+  $$(".ledger-filter").forEach((btn) => {
+    btn.onclick = () => {
+      state.pcFilter = btn.dataset.pcFilter || "all";
+      renderPcLedger();
+    };
+  });
+  $("#closeCharModal").onclick = () => $("#characterModal").close();
+}
+
+/* ===== 03. KRONIKA (42 sessions preserved) ===== */
+function getChronicleData() {
+  return readStorage(STORAGE_KEY_CHRONICLE, null) || state.chronicle;
+}
+
+function saveChronicleData(chr) {
+  state.chronicle = chr;
+  writeStorage(STORAGE_KEY_CHRONICLE, chr);
+}
+
+function populateArchivistSelects(chr) {
+  $("#archNewChapter").innerHTML = (chr.chapters || []).map((c) => `<option value="${esc(c.id)}">${esc(c.title)}</option>`).join("");
+  $("#archTagCategory").innerHTML = (chr.tagCategories || []).map((c) => `<option value="${esc(c.id)}">${esc(c.glyph)} ${esc(c.label)}</option>`).join("");
+
+  const sessions = chr.sessions || [];
+  const sessOpts = sessions.map((s) => `<option value="${s.sessionNumber}">Sesja ${String(s.sessionNumber).padStart(2, "0")} — ${esc(s.title)}</option>`).join("");
+  $("#archSessionSelect").innerHTML = sessOpts;
+  $("#archYtSessionSelect").innerHTML = sessOpts;
+  $("#archNewNum").value = String(sessions.length);
+}
+
+function renderChronicle() {
+  const chr = getChronicleData();
+  if (!chr) return;
+
+  $("#chronicleDesc").textContent = chr.description || "";
+  if (chr.playlistUrl) $("#chroniclePlaylistBtn").href = chr.playlistUrl;
+  populateArchivistSelects(chr);
+
+  const sessions = chr.sessions || [];
+  const chapters = chr.chapters || [];
+  const catMap = new Map((chr.tagCategories || []).map((c) => [c.id, c]));
+
+  const pillsHost = $("#chapterPills");
+  pillsHost.replaceChildren();
+  const allBtn = el("button", "filter-pill", `Wszystkie (${sessions.length})`);
+  allBtn.type = "button";
+  allBtn.setAttribute("aria-pressed", String(state.chronicleFilters.chapterId === "all"));
+  allBtn.onclick = () => {
+    state.chronicleFilters.chapterId = "all";
+    renderChronicle();
+  };
+  pillsHost.appendChild(allBtn);
+
+  chapters.forEach((ch) => {
+    const count = sessions.filter((s) => s.chapterId === ch.id).length;
+    const b = el("button", "filter-pill", `${ch.title} (${count})`);
+    b.type = "button";
+    b.setAttribute("aria-pressed", String(state.chronicleFilters.chapterId === ch.id));
+    b.onclick = () => {
+      state.chronicleFilters.chapterId = state.chronicleFilters.chapterId === ch.id ? "all" : ch.id;
+      renderChronicle();
+    };
+    pillsHost.appendChild(b);
+  });
+
+  const jumpStrip = $("#sessionJumpStrip");
+  jumpStrip.replaceChildren();
+  sessions.forEach((s) => {
+    const chip = el("button", "jump-chip", `S${String(s.sessionNumber).padStart(2, "0")}`);
+    chip.type = "button";
+    chip.title = s.title;
+    chip.onclick = () => {
+      const target = $(`#session-card-${s.sessionNumber}`);
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    jumpStrip.appendChild(chip);
+  });
+
+  const catHost = $("#tagCategoryTabs");
+  catHost.replaceChildren();
+  const allCat = el("button", "tag-cat-tab", "Wszystkie kategorie");
+  allCat.type = "button";
+  allCat.setAttribute("aria-pressed", String(state.chronicleFilters.tagCategory === "all"));
+  allCat.onclick = () => {
+    state.chronicleFilters.tagCategory = "all";
+    state.chronicleFilters.tagLabel = null;
+    renderChronicle();
+  };
+  catHost.appendChild(allCat);
+
+  (chr.tagCategories || []).forEach((cat) => {
+    const b = el("button", "tag-cat-tab", `${cat.glyph} ${cat.label}`);
+    b.type = "button";
+    b.setAttribute("aria-pressed", String(state.chronicleFilters.tagCategory === cat.id));
+    b.onclick = () => {
+      state.chronicleFilters.tagCategory = state.chronicleFilters.tagCategory === cat.id ? "all" : cat.id;
+      state.chronicleFilters.tagLabel = null;
+      renderChronicle();
+    };
+    catHost.appendChild(b);
+  });
+
+  const tagMap = new Map();
+  sessions.forEach((s) => {
+    (s.tags || []).forEach((t) => {
+      if (state.chronicleFilters.tagCategory !== "all" && t.category !== state.chronicleFilters.tagCategory) return;
+      const key = `${t.category}|${t.label}`;
+      tagMap.set(key, (tagMap.get(key) || 0) + 1);
+    });
+  });
+
+  const tagCloud = $("#tagCloud");
+  tagCloud.replaceChildren();
+  [...tagMap.entries()].forEach(([key, count]) => {
+    const [catId, label] = key.split("|");
+    const cat = catMap.get(catId);
+    const b = el("button", "tag-filter-pill", `${cat?.glyph || "✦"} ${label} (${count})`);
+    b.type = "button";
+    b.setAttribute("aria-pressed", String(state.chronicleFilters.tagLabel === label));
+    b.onclick = () => {
+      state.chronicleFilters.tagLabel = state.chronicleFilters.tagLabel === label ? null : label;
+      renderChronicle();
+    };
+    tagCloud.appendChild(b);
+  });
+
+  const q = state.chronicleFilters.query.trim().toLocaleLowerCase();
+  const filtered = sessions.filter((s) => {
+    if (state.chronicleFilters.chapterId !== "all" && s.chapterId !== state.chronicleFilters.chapterId) return false;
+    if (state.chronicleFilters.tagCategory !== "all" && !(s.tags || []).some((t) => t.category === state.chronicleFilters.tagCategory)) return false;
+    if (state.chronicleFilters.tagLabel && !(s.tags || []).some((t) => t.label === state.chronicleFilters.tagLabel)) return false;
+    if (q) {
+      const hay = [String(s.sessionNumber), s.title, s.description, ...(s.tags || []).map((t) => t.label)].join(" ").toLocaleLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const hasFilters = Boolean(q || state.chronicleFilters.chapterId !== "all" || state.chronicleFilters.tagCategory !== "all" || state.chronicleFilters.tagLabel);
+  $("#clearChronicleFilters").hidden = !hasFilters;
+  $("#chronicleCounter").textContent = `Wyświetlono ${filtered.length} z ${sessions.length} sesji`;
+
+  const listHost = $("#chronicleList");
+  listHost.replaceChildren();
+  const archOpen = !$("#archivistPanel").hidden;
+
+  chapters.forEach((ch) => {
+    const groupSessions = filtered.filter((s) => s.chapterId === ch.id);
+    if (!groupSessions.length) return;
+    const group = el("section", "chapter-group");
+    group.innerHTML = `<header class="chapter-group__head"><span class="chapter-group__badge">AKT ${esc(ch.number)}</span><h3>${esc(ch.title)}</h3></header>`;
+
+    groupSessions.forEach((s) => {
+      const numStr = String(s.sessionNumber).padStart(2, "0");
+      const card = el("article", "chronicle-session");
+      card.id = `session-card-${s.sessionNumber}`;
+
+      const head = el("div", "chronicle-session__head");
+      head.tabIndex = 0;
+      head.setAttribute("role", "button");
+      head.setAttribute("aria-expanded", "false");
+      head.appendChild(el("span", "chronicle-session__num", numStr));
+
+      const info = el("div");
+      const titleEl = el("div", "chronicle-session__title");
+      titleEl.innerHTML = highlightText(s.title, q);
+      info.appendChild(titleEl);
+
+      const tagsWrap = el("div", "chronicle-session__tags");
+      (s.tags || []).forEach((t, tIdx) => {
+        const cat = catMap.get(t.category);
+        const chip = el("span", "session-tag", `${cat?.glyph || "✦"} ${t.label}`);
+        chip.style.setProperty("--tag-color", cat?.color || "#8f1926");
+        chip.onclick = (e) => {
+          e.stopPropagation();
+          state.chronicleFilters.tagCategory = t.category;
+          state.chronicleFilters.tagLabel = t.label;
+          renderChronicle();
+        };
+        if (archOpen) {
+          const rm = el("button", "session-tag__remove", "×");
+          rm.type = "button";
+          rm.setAttribute("aria-label", `Usuń tag ${t.label}`);
+          rm.onclick = (e) => {
+            e.stopPropagation();
+            const cur = getChronicleData();
+            const target = cur.sessions.find((x) => x.sessionNumber === s.sessionNumber);
+            if (target) {
+              target.tags.splice(tIdx, 1);
+              saveChronicleData(cur);
+              renderChronicle();
+            }
+          };
+          chip.appendChild(rm);
+        }
+        tagsWrap.appendChild(chip);
+      });
+      info.appendChild(tagsWrap);
+      head.appendChild(info);
+
+      const body = el("div", "chronicle-session__body");
+      body.hidden = true;
+      const desc = el("p");
+      desc.innerHTML = highlightText(s.description, q);
+      body.appendChild(desc);
+
+      if ((s.videos || []).length) {
+        const vids = el("div", "chronicle-session__videos");
+        s.videos.forEach((v) => {
+          const ytId = extractYouTubeId(v.url);
+          if (ytId) {
+            const box = el("div", "yt-box");
+            const iframe = document.createElement("iframe");
+            iframe.dataset.ytSrc = `https://www.youtube-nocookie.com/embed/${ytId}`;
+            iframe.title = `${s.title} — ${v.label || "Nagranie"}`;
+            iframe.loading = "lazy";
+            iframe.allowFullscreen = true;
+            box.appendChild(iframe);
+            vids.appendChild(box);
+          } else {
+            const link = el("a", "press-btn press-btn--sm", `${v.label || "Nagranie"} ↗`);
+            link.href = v.url;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            vids.appendChild(link);
+          }
+        });
+        body.appendChild(vids);
+      }
+
+      const toggle = () => {
+        const willOpen = body.hidden;
+        body.hidden = !willOpen;
+        head.setAttribute("aria-expanded", String(willOpen));
+        if (willOpen) {
+          $$("iframe[data-yt-src]", body).forEach((f) => {
+            if (!f.src) f.src = f.dataset.ytSrc;
+          });
+        }
+      };
+      head.onclick = toggle;
+      head.onkeydown = (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          toggle();
+        }
+      };
+
+      card.append(head, body);
+      group.appendChild(card);
+    });
+
+    listHost.appendChild(group);
+  });
+}
+
+function initKronika() {
+  renderChronicle();
+
+  $("#chronicleSearch").oninput = (e) => {
+    state.chronicleFilters.query = e.target.value;
+    renderChronicle();
+  };
+
+  $("#clearChronicleFilters").onclick = () => {
+    state.chronicleFilters = { chapterId: "all", tagCategory: "all", tagLabel: null, query: "" };
+    $("#chronicleSearch").value = "";
+    renderChronicle();
+  };
+
+  $("#toggleArchivistBtn").onclick = () => {
+    const panel = $("#archivistPanel");
+    const open = panel.hidden;
+    panel.hidden = !open;
+    $("#toggleArchivistBtn").setAttribute("aria-expanded", String(open));
+    renderChronicle();
+  };
+
+  $("#addSessionForm").onsubmit = (e) => {
+    e.preventDefault();
+    const cur = JSON.parse(JSON.stringify(getChronicleData()));
+    const num = Number($("#archNewNum").value);
+    const yt = $("#archNewYt").value.trim();
+    cur.sessions.push({
+      sessionNumber: Number.isFinite(num) ? num : cur.sessions.length,
+      chapterId: $("#archNewChapter").value,
+      title: $("#archNewTitle").value.trim(),
+      description: $("#archNewDesc").value.trim(),
+      tags: [],
+      videos: yt ? [{ label: "Nagranie sesji", url: yt }] : []
+    });
+    cur.sessions.sort((a, b) => a.sessionNumber - b.sessionNumber);
+    saveChronicleData(cur);
+    e.target.reset();
+    renderChronicle();
+  };
+
+  $("#addTagForm").onsubmit = (e) => {
+    e.preventDefault();
+    const cur = JSON.parse(JSON.stringify(getChronicleData()));
+    const num = Number($("#archSessionSelect").value);
+    const target = cur.sessions.find((s) => s.sessionNumber === num);
+    if (!target) return;
+    target.tags.push({ category: $("#archTagCategory").value, label: $("#archTagLabel").value.trim() });
+    saveChronicleData(cur);
+    $("#archTagLabel").value = "";
+    renderChronicle();
+  };
+
+  $("#addYtForm").onsubmit = (e) => {
+    e.preventDefault();
+    const cur = JSON.parse(JSON.stringify(getChronicleData()));
+    const num = Number($("#archYtSessionSelect").value);
+    const target = cur.sessions.find((s) => s.sessionNumber === num);
+    if (!target) return;
+    target.videos = target.videos || [];
+    target.videos.push({
+      label: $("#archYtLabel").value.trim() || "Nagranie dodatkowe",
+      url: $("#archYtUrl").value.trim()
+    });
+    saveChronicleData(cur);
+    $("#archYtUrl").value = "";
+    renderChronicle();
+  };
+
+  $("#resetChronicleBtn").onclick = () => {
+    localStorage.removeItem(STORAGE_KEY_CHRONICLE);
+    fetchJson("./chronicle.json").then((fresh) => {
+      state.chronicle = fresh;
+      renderChronicle();
+    });
+  };
+
+  $("#exportChronicleBtn").onclick = () => {
+    const blob = new Blob([JSON.stringify(getChronicleData(), null, 2) + "\n"], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "chronicle.json";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  };
+}
+
+/* ===== 06. LORE ===== */
+function renderLore() {
+  const lore = state.lore;
+  if (!lore) return;
+
+  const catHost = $("#loreCategories");
+  catHost.replaceChildren();
+  (lore.categories || []).forEach((cat) => {
+    const btn = el("button", "lore-cat-btn", `${cat.glyph || "◈"} ${cat.label}`);
+    btn.type = "button";
+    btn.setAttribute("aria-pressed", String(state.loreFilters.category === cat.id));
+    btn.onclick = () => {
+      state.loreFilters.category = cat.id;
+      renderLore();
+    };
+    catHost.appendChild(btn);
+  });
+
+  const q = state.loreFilters.query.trim().toLocaleLowerCase();
+  const entries = (lore.entries || []).filter((entry) => {
+    if (state.loreFilters.category !== "all" && entry.category !== state.loreFilters.category) return false;
+    if (q) {
+      const hay = [entry.title, entry.summary, ...(entry.body || []), ...(entry.tags || [])].join(" ").toLocaleLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  $("#loreCount").textContent = String(entries.length);
+  if (!entries.some((e) => e.id === state.loreFilters.activeId)) {
+    state.loreFilters.activeId = entries[0]?.id || null;
   }
 
-  document.querySelector("main")?.setAttribute("aria-busy",
-   "false");
+  const listHost = $("#loreIndexList");
+  listHost.replaceChildren();
+  entries.forEach((entry) => {
+    const li = document.createElement("li");
+    const btn = el("button", "lore-entry-btn");
+    btn.type = "button";
+    btn.setAttribute("aria-current", String(entry.id === state.loreFilters.activeId));
+    btn.innerHTML = `<small>${esc(entry.categoryLabel)}</small><span>${esc(entry.title)}</span>`;
+    btn.onclick = () => {
+      state.loreFilters.activeId = entry.id;
+      renderLore();
+    };
+    li.appendChild(btn);
+    listHost.appendChild(li);
+  });
 
+  const sheet = $("#loreSheet");
+  const current = entries.find((e) => e.id === state.loreFilters.activeId);
+  if (!current) {
+    sheet.innerHTML = `<p>Brak haseł pasujących do wyszukiwania.</p>`;
+    return;
+  }
 
-  document.body.classList.remove("campaign-startup-loading");
-
-
-  audioButton(
-    new LocalAudio("/curse-of-strahd/res/audio/curse-of-strahd.mp3",
-   "vengrath-audio-curse-of-strahd"),
-
-    accent,
-
-  );
-
-
+  sheet.innerHTML = `
+    ${current.banner ? `<img class="lore-sheet__banner" src="${esc(current.banner)}" alt="${esc(current.title)}" />` : ""}
+    <h3>${esc(current.title)}</h3>
+    <p><em>${esc(current.summary)}</em></p>
+    ${(current.meta || []).length ? `<div class="lore-meta-grid">${current.meta.map((m) => `<div class="lore-meta-item"><span>${esc(m.label)}</span><strong>${esc(m.value)}</strong></div>`).join("")}</div>` : ""}
+    ${(current.body || []).map((p) => `<p>${esc(p)}</p>`).join("")}
+    ${(current.tags || []).length ? `<div class="lore-sheet__tags">${current.tags.map((t) => `<span class="lore-tag">${esc(t)}</span>`).join("")}</div>` : ""}`;
 }
-initialize().catch((error) => {
-  console.error("Nie udało się uruchomić strony Curse of Strahd.",
-   error);
 
-  document.querySelector("main")?.setAttribute("aria-busy",
-   "false");
+function initLore() {
+  renderLore();
+  $("#loreSearch").oninput = (e) => {
+    state.loreFilters.query = e.target.value;
+    renderLore();
+  };
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "/" && state.activeSection === "lore" && document.activeElement !== $("#loreSearch")) {
+      e.preventDefault();
+      $("#loreSearch").focus();
+    }
+  });
+}
 
-  document.body.classList.remove("campaign-startup-loading");
+/* ===== 07. STATUS ===== */
+function renderStatus() {
+  const st = state.content?.status;
+  if (!st) return;
 
-  const message = el("p",
-   "curse-load-error",
-   "Nie udało się wczytać archiwum kampanii.");
+  $("#statusBadgeText").textContent = st.badge;
+  $("#statusHeadline").textContent = st.headline;
+  $("#statusSummary").textContent = st.summary;
 
-  message.setAttribute("role",
-   "alert");
+  $("#statusMetrics").innerHTML = (st.metrics || [])
+    .map((m) => `<div class="metric-card"><strong>${esc(m.value)}</strong><span>${esc(m.label)}</span></div>`)
+    .join("");
 
-  document.body.prepend(message);
+  $("#statusRoster").innerHTML = state.characters
+    .map((ch) => `<li><div><strong>${esc(ch.name)}</strong> · ${esc(ch.polishClass)} (${esc(ch.player)})</div><span>${esc(ch.status)}</span></li>`)
+    .join("");
 
-});
+  $("#statusActs").innerHTML = (st.acts || [])
+    .map(
+      (a) => `
+      <div class="act-row">
+        <span>${esc(a.number)} · ${esc(a.status)}</span>
+        <h4>${esc(a.title)}</h4>
+        <p>${esc(a.summary)}</p>
+      </div>`
+    )
+    .join("");
+}
+
+/* ===== Bootstrap ===== */
+async function bootstrap() {
+  initRouter();
+  try {
+    const [manifest, content, chronicle, lore, globalChars] = await Promise.all([
+      fetchJson("./manifest.json"),
+      fetchJson("./content.json"),
+      fetchJson("./chronicle.json"),
+      fetchJson("./lore.json"),
+      fetchJson("/core/data/characters.json")
+    ]);
+    state.manifest = manifest;
+    state.content = content;
+    state.chronicle = chronicle;
+    state.lore = lore;
+
+    const charList = Array.isArray(globalChars) ? globalChars : globalChars.characters || [];
+    const byId = new Map(charList.map((c) => [c.id, c]));
+    state.characters = (content.characters || []).map((cfg) => {
+      const rec = byId.get(cfg.id) || {};
+      return {
+        ...cfg,
+        name: rec.character || cfg.id,
+        player: rec.player || "—",
+        portrait: rec.portrait || "",
+        status: rec.status || "Nieznana"
+      };
+    });
+
+    renderIntro();
+    initPostaci();
+    initKronika();
+    initLore();
+    renderStatus();
+  } catch (err) {
+    console.error("Błąd ładowania danych Curse of Strahd:", err);
+  }
+}
+
+bootstrap();

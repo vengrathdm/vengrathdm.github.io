@@ -1,44 +1,132 @@
 {
+  "schemaVersion": 1,
   "campaign": {
-    "kicker": "D&D · KRONIKA PRZYGODY",
+    "id": "curse-of-strahd",
     "title": "Curse of Strahd",
-    "heroFirstLine": "Curse of",
-    "heroSecondLine": "Strahd",
+    "subtitle": "Barovia · Archiwum Ukończonej Kampanii",
     "lead": "Barovia jest więzieniem spowitym mgłą. Nad jej wioskami, lasami i zamkiem Ravenloft ciąży wola Strahda von Zarovicha.",
-    "introTitle": "Curse of Strahd",
+    "introTitle": "Kraina za Żelazną Bramą Mgły",
     "introParagraphs": [
-      "Barovia jest więzieniem spowitym mgłą. Nad jej wioskami, lasami i zamkiem Ravenloft ciąży wola Strahda von Zarovicha.",
-      "Curse of Strahd przenosi bohaterów do Barovii — domeny grozy rządzonej przez Strahda von Zarovicha. Kampania opiera się na eksploracji przeklętej krainy, spotkaniach z jej mieszkańcami i stopniowym odkrywaniu tajemnic Ravenloftu.",
-      "Kampania została przez nas ukończona. Poniżej zapis graczy i postaci z tej rozgrywki."
+      "Curse of Strahd przenosi bohaterów do Barovii — zamkniętej doliny rządzonej z wysokości zamku Ravenloft przez nieśmiertelnego wampira, Strahda von Zarovicha.",
+      "Wyprawa opierała się na ostrożnym rozpoznaniu przeklętej krainy, polityce zastraszonych miasteczek, wyprawach w górskie przełęcze oraz poszukiwaniu trzech relikwii mogących zrównoważyć potęgę pana tych ziem.",
+      "Kampania została w pełni ukończona i zamknięta w czterdziestu dwóch nagraniach wideo — od sesji zerowej aż po czterdziesty pierwszy rozdział zmagań drużyny."
     ],
     "dossier": [
-      [
-        "TYTUŁ",
-        "CURSE OF STRAHD"
-      ],
-      [
-        "MATERIAŁY",
-        "1"
-      ],
-      [
-        "NAGRANIA",
-        "42"
-      ],
-      [
-        "AUDIO",
-        "—"
-      ],
-      [
-        "ŹRÓDŁO",
-        "ZAPIS"
-      ],
-      [
-        "STATUS",
-        "ZAPIS"
-      ]
+      { "label": "System", "value": "D&D 5e · Kampania ukończona" },
+      { "label": "Domena", "value": "Barovia · Zamek Ravenloft" },
+      { "label": "Nagrania", "value": "42 sesje wideo (Sesja 0 oraz S1–S41)" },
+      { "label": "Drużyna", "value": "Asta Caemor, Rais, Rune, Urien, Akarn" },
+      { "label": "Bilans losów", "value": "3 poległe · 2 wycofane" },
+      { "label": "Ścieżka dźwiękowa", "value": "Nastrojowy motyw Barovii" }
     ],
-    "partyTitle": "O kampanii",
-    "partyDescription": "Kampania została przez nas ukończona. Poniżej zapis graczy i postaci z tej rozgrywki.",
-    "partyImage": "/core/graphics/voronoi/curse-of-strahd.webp"
+    "introAccordion": [
+      {
+        "id": "acc-ravenloft",
+        "heading": "Zamek Ravenloft",
+        "tone": "#1c181a",
+        "image": "./res/graphics/hero-ravenloft.jpg",
+        "caption": "Iglica ponad Starym Svalichem — kamienna twierdza wzniesiona na skraju przepaści, w której każda sala nosi cień gospodarza."
+      },
+      {
+        "id": "acc-sunsword",
+        "heading": "Miecz Słońca",
+        "tone": "#6e101b",
+        "image": "./res/graphics/lore-banner-tarokka.jpg",
+        "caption": "Jedyne ostrze zdolne przywrócić blask dawnego brzasku w podziemiach spowitych wiecznym mrokiem."
+      },
+      {
+        "id": "acc-symbol",
+        "heading": "Święty Symbol",
+        "tone": "#3c474c",
+        "image": "/core/graphics/voronoi/curse-of-strahd.webp",
+        "caption": "Relikwia kruczej krwi i wiary w Świt, przechowywana z dala od oczu szpiegów von Zarovicha."
+      },
+      {
+        "id": "acc-tome",
+        "heading": "Księga Strahda",
+        "tone": "#2d2522",
+        "image": "./res/graphics/hero-ravenloft.jpg",
+        "caption": "Zapis wyznania, zbrodni i obsesji Tatyany — kronika narodzin przeklętego władcy Barovii."
+      }
+    ]
+  },
+  "characters": [
+    {
+      "id": "char-0038",
+      "accent": "#6e101b",
+      "role": "Kleryczka Świtu",
+      "polishClass": "Kleryk",
+      "polishRace": "Człowiek",
+      "note": "Kleryczka krocząca w jasnych stalowych blachach naprzeciw gęstniejącej mgle. Zginęła w dolinie Barovii."
+    },
+    {
+      "id": "char-0039",
+      "accent": "#232528",
+      "role": "Paktem Naznaczony",
+      "polishClass": "Czarnoksiężnik",
+      "polishRace": "Człowiek",
+      "note": "Wędrowiec o poharatanej twarzy szukający wyjścia z pętów mrocznych mocy. Poległ podczas wyprawy."
+    },
+    {
+      "id": "char-0040",
+      "accent": "#2d3b32",
+      "role": "Strażnik Starego Lasu",
+      "polishClass": "Druid",
+      "polishRace": "Człowiek",
+      "note": "Kapturzasty druid niosący pamięć prastarych kniei pod niebem Barovii. Oddał życie w trakcie kampanii."
+    },
+    {
+      "id": "char-0041",
+      "accent": "#3f464d",
+      "role": "Cień Wewnętrznej Iskry",
+      "polishClass": "Zaklinacz",
+      "polishRace": "Człowiek",
+      "note": "Skryty pod ciemnym płaszczem zaklinacz, który opuścił szeregi drużyny w toku wydarzeń."
+    },
+    {
+      "id": "char-0284",
+      "accent": "#362b26",
+      "role": "Zwiadowca w Masce",
+      "polishClass": "Łotrzyk",
+      "polishRace": "Człowiek",
+      "note": "Łucznik i tropiciel z łupem z mrocznych szlaków Svalichu, wycofany z aktywnej gry."
+    }
+  ],
+  "status": {
+    "badge": "KAMPANIA ZAMKNIĘTA · 42 NAGRANIA",
+    "headline": "Archiwum Wyprawy w Barovii",
+    "summary": "Wszystkie czterdzieści dwie sesje kampanii Curse of Strahd zostały rozegrane i zachowane na playliście YouTube. Pięcioro bohaterów wniosło własny ślad w losy Wioski Barovia, Vallaki oraz murów Zamku Ravenloft.",
+    "metrics": [
+      { "value": "42", "label": "Nagrania w Kronice (S0–S41)" },
+      { "value": "5", "label": "Powołanych postaci graczy" },
+      { "value": "3", "label": "Bohaterów poległych" },
+      { "value": "2", "label": "Postaci wycofane" }
+    ],
+    "acts": [
+      {
+        "number": "Akt I · Sesje 0–10",
+        "title": "Mgły i Wioska Barovia",
+        "status": "Ukończony",
+        "summary": "Przekroczenie bram Barovii, pierwsze spotkania w gospodzie, wróżba Vistani nad Stawem Tser oraz droga pod cieniem Ravenloftu."
+      },
+      {
+        "number": "Akt II · Sesje 11–21",
+        "title": "Vallaki i Stare Wzgórza",
+        "status": "Ukończony",
+        "summary": "Napięta atmosfera Festiwalu Płonącego Słońca, kości Świętego Andrala oraz wyprawy w okolice Młyna i Jeziora Zarovich."
+      },
+      {
+        "number": "Akt III · Sesje 22–31",
+        "title": "Relikwie i Bursztynowa Świątynia",
+        "status": "Ukończony",
+        "summary": "Marsz ku Krezkowi, Winnicy Czarodzieja, ruinom Berezu oraz w mroźne komnaty wykute wysoko w Górach Balinok."
+      },
+      {
+        "number": "Akt IV · Sesje 32–41",
+        "title": "Finał w Zamku Ravenloft",
+        "status": "Ukończony",
+        "summary": "Ostatnie próby w murach twierdzy Strahda von Zarovicha i zamknięcie czterdziestojednoodcinkowej kroniki."
+      }
+    ]
   }
 }

@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "categories": [
+    { "id": "all", "label": "Wszystkie wpisy", "glyph": "◈" },
+    { "id": "miejsca", "label": "Miejsca Barovii", "glyph": "⌖" },
+    { "id": "stronnictwa", "label": "Rody i Stronnictwa", "glyph": "⚑" },
+    { "id": "relikwie", "label": "Wróżba i Relikty", "glyph": "✧" }
+  ],
+  "entries": [
+    {
+      "id": "lor-barovia-mgly",
+      "title": "Dolina Zamknięta Mgłą",
+      "category": "miejsca",
+      "categoryLabel": "Miejsca Barovii",
+      "banner": "./res/graphics/lore-banner-tarokka.jpg",
+      "summary": "Kraina bez prawdziwego świtu, otoczona duszącym murem Mgły odcinającej Barovię od reszty planów.",
+      "meta": [
+        { "label": "Władca", "value": "Strahd von Zarovich" },
+        { "label": "Szlak główny", "value": "Stara Droga Svalich" },
+        { "label": "Klimat", "value": "Wieczny chłód i szare niebo" }
+      ],
+      "body": [
+        "W Barovii słońce nigdy nie przebija się w pełni przez warstwę szarych chmur, a zmrok zapada wcześniej niż pod jakimkolwiek innym niebem. Las Svalich tłumi kroki podróżnych, przypominając każdemu przybyszowi, że opuści dolinę wyłącznie za zgodą jej pana.",
+        "Jedyny bity gościniec — Stara Droga Svalich — łączy odciętą Wioskę Barovia ze zbrojną palisadą Vallaki i klasztornym Krezkiem, wznosząc się serpentyną w stronę Przełęczy Tsolenka."
+      ],
+      "tags": ["Barovia", "Mgły Ravenloftu", "Stara Droga Svalich"]
+    },
+    {
+      "id": "lor-zamek-ravenloft",
+      "title": "Zamek Ravenloft nad Urwiskiem",
+      "category": "miejsca",
+      "categoryLabel": "Miejsca Barovii",
+      "summary": "Twierdza na filarze czarnego kamienia, której iglice widać niemal z każdego punktu wschodniej kotliny.",
+      "meta": [
+        { "label": "Położenie", "value": "Filar Ravenloft nad Wioską Barovia" },
+        { "label": "Ranga", "value": "Siedziba Strahda von Zarovicha" }
+      ],
+      "body": [
+        "Wzniesiony przed wiekami na cześć matki Strahda, Ravenovii, zamek stał się kamiennym sercem domeny. Most zwodzony ponad kilkusetmetrową przepaścią prowadzi do wysokich krypt, organowej sali jadalnej i wąskich wież obserwacyjnych.",
+        "Nawet najodważniejsi śmiałkowie nie wchodzą w te mury bez poznania układów kart Tarokki."
+      ],
+      "tags": ["Zamek Ravenloft", "Strahd von Zarovich", "Krypta"]
+    },
+    {
+      "id": "lor-vallaki",
+      "title": "Vallaki i Złudzenie Święta",
+      "category": "miejsca",
+      "categoryLabel": "Miejsca Barovii",
+      "summary": "Otoczone palisadą miasto między Lasem Svalich a Jeziorem Zarovich, w którym nakazem prawa ma panować wymuszona radość.",
+      "meta": [
+        { "label": "Położenie", "value": "Brzeg Jeziora Zarovich" },
+        { "label": "Ośrodek", "value": "Karczma Błękitna Woda" }
+      ],
+      "body": [
+        "Mieszkańcy Vallaki wierzą lub udają przed sobą nawzajem, że niekończące się festiwale utrzymują wampira z dala od miejskich bram. Pod drewnianą palisadą krzyżują się jednak wpływy rodu Vallakoviczów, rodu Wachterów oraz cichych opiekunów ze Związku Pióra."
+      ],
+      "tags": ["Vallaki", "Jezioro Zarovich", "Błękitna Woda"]
+    },
+    {
+      "id": "lor-vistani-tarokka",
+      "title": "Staw Tser i Karty Tarokki",
+      "category": "relikwie",
+      "categoryLabel": "Wróżba i Relikty",
+      "banner": "./res/graphics/lore-banner-tarokka.jpg",
+      "summary": "Wędrowne wozy Vistani i wróżba Madame Evy wskazująca miejsca ukrycia relikwii i imiona sprzymierzeńców.",
+      "meta": [
+        { "label": "Przewodniczka", "value": "Madame Eva" },
+        { "label": "Artefakty", "value": "Księga · Święty Symbol · Miecz Słońca" }
+      ],
+      "body": [
+        "Pośród mgieł doliny jedynie tabor Vistani nad Stawem Tser zachowuje swobodę wędrówki drogami poza granicę lasu. Pięć wyciągniętych kart Tarokki wyznacza w każdej wyprawie, gdzie spoczęły Księga Strahda, Święty Symbol Kruczej Krwi oraz ostrze Miecza Słońca."
+      ],
+      "tags": ["Tarokka", "Vistani", "Madame Eva", "Staw Tser"]
+    },
+    {
+      "id": "lor-krezk-opactwo",
+      "title": "Krezk i Opactwo Świętej Markowii",
+      "category": "miejsca",
+      "categoryLabel": "Miejsca Barovii",
+      "summary": "Samowystarczalna zachodnia osada myśliwych oraz górujące nad nią opactwo strzegące mrocznych tajemnic.",
+      "meta": [
+        { "label": "Położenie", "value": "Zachodni skraj Barovii" },
+        { "label": "Sąsiedztwo", "value": "Winnica Czarodzieja" }
+      ],
+      "body": [
+        "Kamienny mur otacza Krezk na końcu Starej Drogi Svalich, gdzie bramy otwierają się głównie dla posłańców z beczkami z Winnicy Czarodzieja. Wysoko na skarpie wznoszą się mury Opactwa Świętej Markowii, którego dzwony słychać nawet przez gęstą mgłę."
+      ],
+      "tags": ["Krezk", "Opactwo", "Winnica Czarodzieja"]
+    },
+    {
+      "id": "lor-bursztynowa-swiatynia",
+      "title": "Góry Balinok i Bursztynowa Świątynia",
+      "category": "relikwie",
+      "categoryLabel": "Wróżba i Relikty",
+      "summary": "Zimne wykute w zboczu komnaty na szczytach południa, gdzie dawni magowie zamknęli resztki uśpionych mrocznych darów.",
+      "meta": [
+        { "label": "Region", "value": "Góry Balinok" },
+        { "label": "Droga", "value": "Przełęcz Tsolenka" }
+      ],
+      "body": [
+        "Za kamienną bramą Przełęczy Tsolenka śnieg nie topnieje nawet w środku lata. Wykuta w czarnym zboczu Bursztynowa Świątynia przechowuje wiedzę starszą niż upadek samego Strahda von Zarovicha — jednak każde zejście w jej bursztynowe krypty wystawia umysł na próbę."
+      ],
+      "tags": ["Bursztynowa Świątynia", "Góry Balinok", "Przełęcz Tsolenka"]
+    },
+    {
+      "id": "lor-straznicy-pióra",
+      "title": "Zakon Srebrnego Smoka i Pióra",
+      "category": "stronnictwa",
+      "categoryLabel": "Rody i Stronnictwa",
+      "summary": "Dwa przeciwne obrazy oporu w Barovii: rycerskie zgliszcza Argynvostholtu i dyskretna sieć zwiadowców.",
+      "meta": [
+        { "label": "Twierdza", "value": "Argynvostholt" },
+        { "label": "Ród winiarzy", "value": "Rodzina Martikovów" }
+      ],
+      "body": [
+        "Choć Barovia wydaje się całkowicie zdławiona lękiem, w starych winiarniach i ruinach dawnych zakonów przetrwały ciche iskry sprzeciwu. W Argynvostholcie wciąż pamięta się przysięgę sprzed wieków, a krążące nad Svalichem kruki często obserwują wędrowców uważniej, niż mogłoby się zdawać."
+      ],
+      "tags": ["Argynvostholt", "Zakon Srebrnego Smoka", "Martikovowie"]
+    }
+  ]
+}

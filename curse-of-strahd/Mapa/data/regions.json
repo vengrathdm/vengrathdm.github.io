@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "metadata": {
+    "id": "curse-of-strahd",
+    "name": "Dolina Barovii — Curse of Strahd",
+    "mapId": "curse-of-strahd-map",
+    "updatedAt": "2026-12-14"
+  },
+  "regions": {
+    "political": [
+      {
+        "id": "reg-ravenloft",
+        "name": "Włość Ravenloftu",
+        "color": "#8f1926",
+        "description": "Wschodni kraniec doliny pod bezpośrednim cieniem Zamku Ravenloft i Wioski Barovia.",
+        "fillStyle": "hatch",
+        "hexes": [
+          "A1:3514", "A1:3614", "A1:3714",
+          "A1:3515", "A1:3615", "A1:3715",
+          "A1:3819", "A1:3919", "A1:4019",
+          "A1:3920", "A1:4020", "A1:4120"
+        ]
+      },
+      {
+        "id": "reg-vallaki",
+        "name": "Kotlina Vallaki",
+        "color": "#3f464d",
+        "description": "Ufortyfikowane miasto nad Jeziorem Zarovich i pobliskie wzgórza środkowej Barovii.",
+        "fillStyle": "tint",
+        "hexes": [
+          "A1:1909", "A1:2009", "A1:2109",
+          "A1:1910", "A1:2010", "A1:2110",
+          "A1:1911", "A1:2011"
+        ]
+      }
+    ],
+    "geographical": [
+      {
+        "id": "geo-balinok",
+        "name": "Góry Balinok",
+        "color": "#4f5b61",
+        "description": "Ośnieżone szczyty południowej Barovii skrywające Przełęcz Tsolenka i Bursztynową Świątynię.",
+        "fillStyle": "tint",
+        "hexes": [
+          "A1:1625", "A1:1725", "A1:1825", "A1:1925",
+          "A1:1626", "A1:1726", "A1:1826", "A1:1926",
+          "A1:1727", "A1:1827", "A1:1927"
+        ]
+      },
+      {
+        "id": "geo-zachod-svalich",
+        "name": "Krezk i Winnica",
+        "color": "#465c4a",
+        "description": "Zachodnia rubież doliny wokół Opactwa Świętej Markowii i Winnicy Czarodzieja.",
+        "fillStyle": "tint",
+        "hexes": [
+          "A1:0709", "A1:0809", "A1:0909",
+          "A1:0710", "A1:0810", "A1:0910",
+          "A1:0519", "A1:0619", "A1:0719",
+          "A1:0520", "A1:0620"
+        ]
+      }
+    ]
+  },
+  "markers": [
+    {
+      "id": "pin-wioska-barovia",
+      "name": "Wioska Barovia",
+      "style": "settlement",
+      "color": "#6e101b",
+      "description": "Przytłoczona mgłą osada u stóp Ravenloftu, gdzie rozpoczęła się wędrówka drużyny.",
+      "hex": "A1:4020"
+    },
+    {
+      "id": "pin-zamek-ravenloft",
+      "name": "Zamek Ravenloft",
+      "style": "ruin",
+      "color": "#8f1926",
+      "description": "Twierdza Strahda von Zarovicha na skalnym filarze — arena finału w sesjach 32–41.",
+      "hex": "A1:3615"
+    },
+    {
+      "id": "pin-staw-tser",
+      "name": "Staw Tser (Vistani)",
+      "style": "landmark",
+      "color": "#8f1926",
+      "description": "Obozowisko Vistani i namiot Madame Evy, w którym padła pierwsza wróżba kart Tarokki.",
+      "hex": "A1:3419"
+    },
+    {
+      "id": "pin-stary-mlyn",
+      "name": "Stary Młyn Kości",
+      "style": "ruin",
+      "color": "#4f5b61",
+      "description": "Złowrogi wiatrak na grzbiecie przy Starej Drodze Svalich między Barovią a Vallaki.",
+      "hex": "A1:2614"
+    },
+    {
+      "id": "pin-vallaki",
+      "name": "Vallaki",
+      "style": "settlement",
+      "color": "#171516",
+      "description": "Ufortyfikowane miasto nad Jeziorem Zarovich oraz gospoda Błękitna Woda.",
+      "hex": "A1:2010"
+    },
+    {
+      "id": "pin-argynvostholt",
+      "name": "Argynvostholt",
+      "style": "ruin",
+      "color": "#4f5b61",
+      "description": "Zniszczona siedziba Zakonu Srebrnego Smoka nad rzeką Luną.",
+      "hex": "A1:1617"
+    },
+    {
+      "id": "pin-krezk",
+      "name": "Krezk i Opactwo",
+      "style": "landmark",
+      "color": "#3d3837",
+      "description": "Otoczona murem osada myśliwych u stóp Opactwa Świętej Markowii.",
+      "hex": "A1:0810"
+    },
+    {
+      "id": "pin-winnica",
+      "name": "Winnica Czarodzieja",
+      "style": "settlement",
+      "color": "#465c4a",
+      "description": "Posiadłość rodu Martikovów zaopatrująca dolinę w ostatnie roczniki wina.",
+      "hex": "A1:0620"
+    },
+    {
+      "id": "pin-bursztynowa",
+      "name": "Bursztynowa Świątynia",
+      "style": "natural",
+      "color": "#8f1926",
+      "description": "Wykute wysoko w Górach Balinok sanktuarium dawnej wiedzy i mrocznych darów.",
+      "hex": "A1:1827"
+    }
+  ],
+  "routes": [
+    {
+      "id": "rt-barovia-staw",
+      "from": "pin-wioska-barovia",
+      "to": "pin-staw-tser",
+      "label": "Stara Droga Svalich",
+      "color": "#8f1926"
+    },
+    {
+      "id": "rt-staw-vallaki",
+      "from": "pin-staw-tser",
+      "to": "pin-vallaki",
+      "label": "Szlak przez Stary Młyn",
+      "color": "#6e101b"
+    },
+    {
+      "id": "rt-vallaki-krezk",
+      "from": "pin-vallaki",
+      "to": "pin-krezk",
+      "label": "Zachodni Trakt do Krezku",
+      "color": "#4f5b61"
+    },
+    {
+      "id": "rt-argynvostholt-balinok",
+      "from": "pin-argynvostholt",
+      "to": "pin-bursztynowa",
+      "label": "Przełęcz Tsolenka",
+      "color": "#3d3837"
+    }
+  ],
+  "markerEdits": false
+}
