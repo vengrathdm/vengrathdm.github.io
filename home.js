@@ -37,7 +37,7 @@ searchStage.style.minHeight = "48px";
 searchStage.style.maxHeight = "48px";
 const compactSearchStyle = document.createElement("style");
 compactSearchStyle.textContent = `
-  :host { display:block !important; width:48px !important; height:48px !important; min-height:48px !important; max-height:48px !important; overflow:visible !important; }
+  :host { display:block !important; width:var(--search-host-width,48px) !important; height:48px !important; min-height:48px !important; max-height:48px !important; overflow:visible !important; }
   body.vui-embed { display:block !important; width:100% !important; height:48px !important; min-height:48px !important; margin:0 !important; padding:0 !important; overflow:visible !important; }
   #lab-panels, .tab-panel, article, .spec-display { display:block !important; width:100% !important; height:48px !important; min-height:48px !important; max-height:48px !important; margin:0 !important; padding:0 !important; border:0 !important; box-shadow:none !important; background:transparent !important; overflow:visible !important; }
   .spec-name, .spec-try, .spec-use { display:none !important; }
@@ -51,7 +51,7 @@ if (morphSearch) morphSearch.style.marginLeft = "auto";
 const searchClose = searchStage.querySelector("button.close");
 const resizeSearchMount = () => {
   const width = morphSearch?.dataset.open === "true" ? "13rem" : "48px";
-  searchComponent.style.width = width;
+  searchComponent.style.setProperty("--search-host-width", width);
   searchComponent.style.flexBasis = width;
 };
 const searchObserver = new MutationObserver(resizeSearchMount);
