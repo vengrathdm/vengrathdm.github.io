@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Strony poza mapą Voronoi — Draft Templates · Vengrath</title>
+  <meta name="description" content="Katalog wszystkich stron w repozytorium Vengrath, które nie posiadają publicznej karty na głównej mapie Voronoi." />
+  <meta name="theme-color" content="#0e0f12" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="dt-body">
+  <div class="dt-shell">
+    <div class="dt-topbar">
+      <a class="back-btn" href="/">← Powrót na mapę Voronoi</a>
+      <span class="count-pill" id="pageCount" aria-live="polite">21 stron</span>
+    </div>
+
+    <section class="dt-hero" aria-labelledby="pageTitle">
+      <h1 id="pageTitle">Strony poza mapą Voronoi</h1>
+      <p class="dt-lead">Bezpośredni katalog ukrytych kampanii, kronik lore, narzędzi oraz makiet UI z repozytorium, które nie mają publicznej komórki na stronie głównej.</p>
+
+      <div class="dt-controls">
+        <label class="search-wrap">
+          <span class="sr-only">Szukaj strony po tytule, adresie lub tagu</span>
+          <input id="pageSearch" type="search" placeholder="Szukaj po tytule, ścieżce URL lub tagu..." autocomplete="off" />
+        </label>
+
+        <div class="filter-pills" id="categoryFilters" role="group" aria-label="Filtruj według kategorii">
+          <button type="button" class="cat-pill is-active" data-cat="Wszystkie" aria-pressed="true">Wszystkie</button>
+          <button type="button" class="cat-pill" data-cat="Kampanie ukryte" aria-pressed="false">Kampanie ukryte</button>
+          <button type="button" class="cat-pill" data-cat="Wiki i Lore" aria-pressed="false">Wiki i Lore</button>
+          <button type="button" class="cat-pill" data-cat="Aplikacje i Eksperymenty" aria-pressed="false">Aplikacje i Eksperymenty</button>
+        </div>
+      </div>
+    </section>
+
+    <main id="mainContent">
+      <div id="pagesGrid" class="pages-sections"></div>
+
+      <div id="emptyState" class="empty-panel" hidden>
+        <h2>Brak pasujących stron</h2>
+        <p>Nie znaleziono strony odpowiadającej wybranym filtrom.</p>
+        <button type="button" class="reset-btn" id="resetFilters">Pokaż wszystkie strony</button>
+      </div>
+
+      <noscript>
+        <section class="noscript-list" aria-label="Lista stron bez JavaScript">
+          <h2>Wszystkie strony bez karty Voronoi</h2>
+          <div class="card-grid">
+            <a class="page-btn" href="/arcanum/"><span class="page-btn__title">Arcanum</span><span class="page-btn__url">/arcanum/</span></a>
+            <a class="page-btn" href="/bereft/"><span class="page-btn__title">Bereft</span><span class="page-btn__url">/bereft/</span></a>
+            <a class="page-btn" href="/curse-of-strahd-muppet-show/"><span class="page-btn__title">The Muppet Show: Curse of Strahd</span><span class="page-btn__url">/curse-of-strahd-muppet-show/</span></a>
+            <a class="page-btn" href="/descent-into-avernus/"><span class="page-btn__title">Descent into Avernus</span><span class="page-btn__url">/descent-into-avernus/</span></a>
+            <a class="page-btn" href="/domain-of-delight/"><span class="page-btn__title">Domain of Delight — Diavola</span><span class="page-btn__url">/domain-of-delight/</span></a>
+            <a class="page-btn" href="/irensberg/"><span class="page-btn__title">Irensberg</span><span class="page-btn__url">/irensberg/</span></a>
+            <a class="page-btn" href="/kyrrahs-adventure/"><span class="page-btn__title">Kyrrah's ゴゴゴゴゴ Adventure — Odyssey of the Dragonlords</span><span class="page-btn__url">/kyrrahs-adventure/</span></a>
+            <a class="page-btn" href="/raiders-of-the-serpent-sea/"><span class="page-btn__title">Raiders of the Serpent Sea</span><span class="page-btn__url">/raiders-of-the-serpent-sea/</span></a>
+            <a class="page-btn" href="/red-hand-of-doom/"><span class="page-btn__title">Red Hand of Doom</span><span class="page-btn__url">/red-hand-of-doom/</span></a>
+            <a class="page-btn" href="/rise-of-the-drow/"><span class="page-btn__title">Rise of the Drow</span><span class="page-btn__url">/rise-of-the-drow/</span></a>
+            <a class="page-btn" href="/swiatynia-pierwotnego-zla/"><span class="page-btn__title">Świątynia Pierwotnego Zła</span><span class="page-btn__url">/swiatynia-pierwotnego-zla/</span></a>
+            <a class="page-btn" href="/tor-o-gon/"><span class="page-btn__title">Tor-O-Gon</span><span class="page-btn__url">/tor-o-gon/</span></a>
+            <a class="page-btn" href="/echtra-lore/"><span class="page-btn__title">Echtra Lore</span><span class="page-btn__url">/echtra-lore/</span></a>
+            <a class="page-btn" href="/heartwellwiki/"><span class="page-btn__title">Heartwell Wiki</span><span class="page-btn__url">/heartwellwiki/</span></a>
+            <a class="page-btn" href="/CoupleApp/"><span class="page-btn__title">CoupleApp</span><span class="page-btn__url">/CoupleApp/</span></a>
+            <a class="page-btn" href="/experiments/experiment1/"><span class="page-btn__title">Eksperyment 1</span><span class="page-btn__url">/experiments/experiment1/</span></a>
+            <a class="page-btn" href="/experiments/experiment2/"><span class="page-btn__title">Eksperyment 2</span><span class="page-btn__url">/experiments/experiment2/</span></a>
+            <a class="page-btn" href="/experiments/UIUX/"><span class="page-btn__title">Eksperymenty UI/UX (galeria makiet)</span><span class="page-btn__url">/experiments/UIUX/</span></a>
+            <a class="page-btn" href="/vengrath-ui/bare-library.html"><span class="page-btn__title">Vengrath UI · Bare Library</span><span class="page-btn__url">/vengrath-ui/bare-library.html</span></a>
+            <a class="page-btn" href="/vengrath-ui/demo/components.html"><span class="page-btn__title">Vengrath UI · Demo komponentów</span><span class="page-btn__url">/vengrath-ui/demo/components.html</span></a>
+            <a class="page-btn" href="/VVNovelMaker/"><span class="page-btn__title">VVNovelMaker</span><span class="page-btn__url">/VVNovelMaker/</span></a>
+          </div>
+        </section>
+      </noscript>
+    </main>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
