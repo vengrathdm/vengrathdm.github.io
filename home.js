@@ -92,7 +92,7 @@ function build() {
   }
 
   const viewportHeight = viewport.clientHeight;
-  const worldHeight = Math.max(220, viewportHeight - 58);
+  const worldHeight = Math.max(1, viewportHeight);
   const maxRows = innerWidth < 680 ? 4 : 5;
   const rows =
     items.length <= 3
