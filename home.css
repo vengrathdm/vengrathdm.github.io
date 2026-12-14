@@ -181,3 +181,11 @@ button,input{font:inherit}
 .search-mount vengrath-ui{display:block;width:100%;min-width:0;overflow:visible}
 .header-actions{gap:.65rem}
 @media(max-width:680px){.header-actions{grid-column:2;grid-row:1;gap:.45rem}}
+
+/* Keep the header action group in sync with the morphing search animation. */
+.home-app .topbar .header-actions .search-mount{
+  transition:width 300ms cubic-bezier(.2,.75,.25,1),flex-basis 300ms cubic-bezier(.2,.75,.25,1)!important;
+}
+@media(prefers-reduced-motion:reduce){
+  .home-app .topbar .header-actions .search-mount{transition:none!important}
+}
