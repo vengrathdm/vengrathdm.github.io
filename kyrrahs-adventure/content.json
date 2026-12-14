@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "campaign": {
+    "id": "kyrrahs-adventure",
+    "title": "Odyssey of the Dragonlords",
+    "codename": "Kyrrah's ゴゴゴゴゴ Adventure",
+    "subtitle": "Epicka Odyseja po Thylei",
+    "heroLead": "Zostało dokładnie sześćdziesiąt dni, zanim pęknie pięćsetletnia Przysięga Pokoju. Nad Morzem Zapomnianym budzą się sztormy Sydona, w snach śmiertelnych śmieje się Lutheria, a pewna nieco zbyt głośna muza szuka bohaterów, o których zaśpiewają poeci."
+  },
+  "storyPanels": [
+    {
+      "badge": "Kadr 01",
+      "sfx": "ゴゴゴ",
+      "title": "Koniec Przysięgi Pokoju",
+      "summary": "Przez pięć stuleci Pięciu Bogów powstrzymywało gniew Bliźniaczych Tytanów. Czas rozejmu właśnie dobiega końca — a wraz z nim kruchy pokój nad zatokami Thylei.",
+      "image": "./res/graphics/lore-banner-thylea.jpg",
+      "tone": "#0d4ea6",
+      "detail": "Gdy zgaśnie ostatni dzień Przysięgi, armady tytanów znów ruszą na mury Mytros i Estorii."
+    },
+    {
+      "badge": "Kadr 02",
+      "sfx": "ドドド",
+      "title": "Wezwanie Wyroczni",
+      "summary": "Ze Świątyni Wyroczni nadchodzi proroctwo nimfy Versi. Wskazuje ono garstkę nieznajomych w karczmie Kwaśny Trunek jako jedyną załogę zdolną ocalić Thyleę.",
+      "image": "./res/graphics/path-demigod.jpg",
+      "tone": "#d9381e",
+      "detail": "Przepowiednia nie pyta o szlachetne urodzenie — wyznacza czyny, które trzeba wykonać przed nastaniem burzy."
+    },
+    {
+      "badge": "Kadr 03",
+      "sfx": "ゴゴゴゴゴ",
+      "title": "Sydon i Lutheria",
+      "summary": "Władca Burz gromadzi lewiatany i wyznawców na krańcach morza, podczas gdy Pani Snów spowija wyspy szaleństwem słodkiego wina i koszmarów.",
+      "image": "./res/graphics/path-doomed.jpg",
+      "tone": "#5b2388",
+      "detail": "Każde zaniedbane sanktuarium i każda złamana obietnica przybliża powrót dawnych tyranów."
+    },
+    {
+      "badge": "Kadr 04",
+      "sfx": "バァァン",
+      "title": "Ślad Smoczych Władców",
+      "summary": "Starożytny zakon jeźdźców odszedł w legendę, zostawiając po sobie uśpione jaja spiżowych smoków oraz legendarną trierę Ultros gotową wypłynąć na nieznane wody.",
+      "image": "./res/graphics/path-gifted.jpg",
+      "tone": "#f2b705",
+      "detail": "Kto odzyska relikwie pierwszych Dragonlordów, ten odwróci bieg wojny o cały archipelag."
+    }
+  ],
+  "versusCards": [
+    {
+      "id": "duel-divines",
+      "title": "Pięciu Bogów kontra Bliźniaczy Tytani",
+      "subtitle": "Walka o władzę nad niebem i sztormem Thylei",
+      "sideA": {
+        "faction": "Pięciu Bogów i Wybrańcy",
+        "champion": "Vallus, Pythor, Volkan, Mytros i Kyrah",
+        "accent": "#0d4ea6",
+        "summary": "Dawni Smoczy Władcy wzniesieni do boskości bronią śmiertelnych miast, kują spiż i pilnują słabnącej Przysięgi Pokoju.",
+        "edge": "Wiedza o rytuałach Przysięgi i przychylność śmiertelnych polis."
+      },
+      "sideB": {
+        "faction": "Bliźniaczy Tytani",
+        "champion": "Sydon Władca Burz i Lutheria Pani Snów",
+        "accent": "#5b2388",
+        "summary": "Pierwotne potęgi oceanu i koszmaru domagające się powrotu krwawych ofiar, lęku i absolutnego posłuszeństwa.",
+        "edge": "Nieujarzmione potwory głębin, wieża Praxys oraz legion fanatycznych wyznawców."
+      }
+    },
+    {
+      "id": "duel-cities",
+      "title": "Mytros kontra Aresia",
+      "subtitle": "Odwieczna rywalizacja dwóch wielkich polis kontynentu",
+      "sideA": {
+        "faction": "Królestwo Mytros",
+        "champion": "Król Acastus i Zakon Kolumny",
+        "accent": "#0d4ea6",
+        "summary": "Zamożna morska potęga pełna akademii, koloseum oraz klanów szlacheckich marzących o wskrzeszeniu Smoczych Władców.",
+        "edge": "Największa flota kupiecka i starożytne skarby w akropolu."
+      },
+      "sideB": {
+        "faction": "Półwysep Aresyjski",
+        "champion": "Matrony Wojny i Hoplici Aresii",
+        "accent": "#d9381e",
+        "summary": "Dumna kraina dyscypliny i żelaza, która pamięta dawne oblężenia i nie ufa koronie Mytros nawet w przeddzień zagłady.",
+        "edge": "Niezrównane falangi i stocznie ukryte wśród wapiennych zatok."
+      }
+    },
+    {
+      "id": "duel-fate",
+      "title": "Odyseja Chwały kontra Przekleństwo Krwi",
+      "subtitle": "Cena każdego wielkiego czynu w eposie",
+      "sideA": {
+        "faction": "Epicka Chwała",
+        "champion": "Sława i Boskie Dary",
+        "accent": "#f2b705",
+        "summary": "Każda wykonana praca przybliża bohaterów do własnego miejsca w pieśniach bardów, legendarnej broni i przyjaźni ze smokami.",
+        "edge": "Wyjątkowe dary losu zapisane w Epickich Ścieżkach drużyny."
+      },
+      "sideB": {
+        "faction": "Hybris i Fatum",
+        "champion": "Zemsta Erynii i Gniew Przeznaczenia",
+        "accent": "#d9381e",
+        "summary": "Złamana przysięga gościnności lub pycha wobec wyroczni ściągają klątwy, które potrafią złamać najtwardszego herosa.",
+        "edge": "Bezlitosne próby charakteru przed obliczem bogów i śmiertelnych."
+      }
+    }
+  ],
+  "pillars": [
+    {
+      "tag": "Przepowiednia",
+      "title": "Słowa wyroczni nie podlegają negocjacji",
+      "body": "Versi widzi zarysy przyszłości pod taflą świętych źródeł. Jej pieśń wskazuje zadania do wykonania i ostrzega przed ceną zwłoki — resztę herosi wykuwają sami mieczem i sprytem."
+    },
+    {
+      "tag": "Przysięga Pokoju",
+      "title": "Słowo dane w Thylei ma moc prawa",
+      "body": "Przysięgi składane na spiż, sól i wino są starsze od królów. Ten, kto dotrzyma wiary towarzyszom, zyska wsparcie wysp; kto zdradzi bez powodu, usłyszy w nocy skrzydła zemsty."
+    },
+    {
+      "tag": "Chwała i Hybris",
+      "title": "Wielki czyn albo spektakularna porażka",
+      "body": "Ta wyprawa nagradza odwagę wartą amfor z Mytros. Nieważne, czy negocjujesz z cerberem, kradniesz galeon z portu czy śpiewasz przed wściekłym tytanem — liczy się styl, jaki zapisze Kyrah."
+    }
+  ],
+  "dossier": [
+    { "label": "System", "value": "D&D 5e · Kampania w przygotowaniu" },
+    { "label": "Świat", "value": "Thylea · Kontynent i Morze Zapomniane" },
+    { "label": "Kryptonim", "value": "Kyrrah's ゴゴゴゴゴ Adventure" },
+    { "label": "Kronikarka", "value": "Kyrah — muza wiersza, liry i komentarzy na żywo" },
+    { "label": "Miejsce zbiórki", "value": "Karczma Kwaśny Trunek niedaleko Estorii" },
+    { "label": "Status", "value": "Oczekuje na Sesję Zero (0 sesji)" }
+  ],
+  "characters": [],
+  "epicPaths": [
+    {
+      "id": "path-demigod",
+      "title": "Półbóg",
+      "role": "Potomek Bóstwa · Dziedzic Boskiej Iskry",
+      "image": "./res/graphics/path-demigod.jpg",
+      "tone": "#1a355b",
+      "hook": "W Twoich żyłach krąży kropla krwi jednego z Pięciu Bogów. Przeznaczenie rzuca Cię pod światła ołtarzy i na pierwszy front wojny z tytanami.",
+      "gift": "Boskie dziedzictwo przebudza się wraz z chwałą — od świętego oręża po względy kapłanów i niezniszczalną wolę w chwili próby.",
+      "trial": "Odzyskać symbol swego boskiego rodzica i dowieść w obliczu Mytros, że zasługujesz na imię bohatera.",
+      "kyrahComment": "Och, boska krew! Tylko nie oczekuj, że bogowie posprzątają po Twojej walce z dzikiem — zwykle zostawiają to mnie i drużynie."
+    },
+    {
+      "id": "path-doomed",
+      "title": "Skazany",
+      "role": "Naznaczony przez Przepowiednię · Obrońca przed Zagładą",
+      "image": "./res/graphics/path-doomed.jpg",
+      "tone": "#3d1b18",
+      "hook": "Od dzieciństwa wiesz, jaka zguba czyha na końcu Twojej drogi. Zamiast uciekać przed cieniem losu, idziesz prosto w jego paszczę.",
+      "gift": "Świadomość nadchodzącego fatum czyni Cię nieustraszonym wobec pomniejszych potworów, a proroctwo prowadzi do ukrytej kuźni bohaterów.",
+      "trial": "Stawić czoła mrocznemu cieniowi własnego rodu i odmienić wyrok wyryty w kamieniu przed Twoimi narodzinami.",
+      "kyrahComment": "Ponury wzrok, peleryna łopocząca bez wiatru, ciężkie westchnienia... Przyznaj się, ćwiczyłeś tę pozę przed lustrem w Estorii!"
+    },
+    {
+      "id": "path-gifted",
+      "title": "Naznaczony",
+      "role": "Powiernik Smoczej Krwi · Wybraniec Prastarych",
+      "image": "./res/graphics/path-gifted.jpg",
+      "tone": "#1d3a34",
+      "hook": "Twoja rodzina od pokoleń strzegła dawnej więzi ze Smoczymi Władcami. Gdy zbliża się burza, uśpione znaki na spiżu znów zaczynają płonąć.",
+      "gift": "Możesz obudzić pradawną magię więzi i wyruszyć na poszukiwanie zaginionego jaja smoka, które odmieni losy oblężeń.",
+      "trial": "Zjednoczyć rozbite wspomnienia zakonu i stanąć na pokładzie Ultrosa jako prawdziwy dziedzic dawnych przysiąg.",
+      "kyrahComment": "Smoki są zachwycające w pieśniach, dopóki nie każą sobie czyścić łusek ze smaru z kuźni. Zbieraj na rękawice!"
+    },
+    {
+      "id": "path-haunted",
+      "title": "Nawiedzony",
+      "role": "Przybysz spoza Morza Zapomnianego · Ścigany przez Cień",
+      "image": "./res/graphics/path-haunted.jpg",
+      "tone": "#271c3a",
+      "hook": "Przepłynąłeś mgły okalające Thyleę z dalekich krain i obudziłeś gniew sił, które nie tolerują obcych w swojej domenie.",
+      "gift": "Spojrzenie z zewnątrz pozwala Ci dostrzec kłamstwa miejscowych legend i wykorzystać dawne tajemnice morza.",
+      "trial": "Przełamać klątwę ciążącą nad Twoją załogą lub rodziną oraz wywalczyć prawo do pozostania wśród żywych nad Zatoką Błękitną.",
+      "kyrahComment": "Spoza Mgły, co? Zawsze lubię gości z daleka — nie znają jeszcze moich starych żartów i śmieją się za pierwszym razem!"
+    }
+  ],
+  "status": {
+    "badge": "W przygotowaniu · 60 dni do złamania Przysięgi",
+    "headline": "Przysięga Pokoju pęka nad Morzem Zapomnianym",
+    "summary": "Kronika nowej drużyny w Thylei czeka na pierwszy dźwięk liry. Mapa kontynentu, jawne kompendium i pakiety startowe pod Sesję Zero są gotowe na telefon i komputer.",
+    "metrics": [
+      { "value": "0", "label": "Rozegranych sesji" },
+      { "value": "60 dni", "label": "Do końca Przysięgi" },
+      { "value": "4", "label": "Epickie Ścieżki startowe" },
+      { "value": "3", "label": "Planowane akty kampanii" }
+    ],
+    "domainTensions": [
+      {
+        "name": "Gniew Sydona nad Zatoką Błękitną",
+        "percent": 86,
+        "detail": "Sztormy wokół Praxys rosną z każdym dniem odliczającym koniec pięćsetletniego rozejmu."
+      },
+      {
+        "name": "Koszmary Lutherii w Estorii i okolicach",
+        "percent": 74,
+        "detail": "Wina świętujących mieszają się z wizjami bezsennej bogini snów i jej służek."
+      },
+      {
+        "name": "Napięcie między Mytros a Aresią",
+        "percent": 68,
+        "detail": "Stare krzywdy utrudniają zjednoczenie flot w chwili największego zagrożenia."
+      },
+      {
+        "name": "Przebudzenie Smoczej Przepowiedni",
+        "percent": 92,
+        "detail": "Świątynia Wyroczni wzywa nowych śmiałków do karczmy Kwaśny Trunek."
+      }
+    ],
+    "checklist": [
+      {
+        "id": "chk-path",
+        "title": "Wybór Epickiej Ścieżki dla każdego gracza na Sesji Zero",
+        "note": "Półbóg, Skazany, Naznaczony lub Nawiedzony wyznaczają osobisty wątek chwały."
+      },
+      {
+        "id": "chk-oath",
+        "title": "Ustalenie więzi drużyny i pierwszej przysięgi w Kwaśnym Trunkiem",
+        "note": "Każdy bohater wie, dlaczego ruszył za wezwaniem poetyckiej wyroczni."
+      },
+      {
+        "id": "chk-kyrah",
+        "title": "Nagrania głosowe Kyrah (`01.mp3` – `24.mp3`)",
+        "note": "Podpięcie kwestii głosowych pod przyciski i odtwarzanie napisów na żywo."
+      },
+      {
+        "id": "chk-thylea",
+        "title": "Rozpoznanie wysp i szlaków na Mapie Thylei",
+        "note": "Estoria, Mytros, Świątynia Wyroczni, Aresia oraz wyspy Morza Zapomnianego."
+      },
+      {
+        "id": "chk-s1",
+        "title": "Rozpoczęcie Sesji 01 i rejestracja pierwszego wpisu w Kronice",
+        "note": "Zapis pierwszego nagrania i uruchomienie licznika chwały drużyny."
+      }
+    ],
+    "acts": [
+      {
+        "number": "Akt I",
+        "title": "Wielkie Prace i Wyrocznia",
+        "status": "Oczekuje na start",
+        "summary": "Spotkanie w Kwaśnym Trunkiem, polowanie na Wielkiego Dzika oraz wyprawa do Nekropolii na Telamoku i Mithralowej Kuźni."
+      },
+      {
+        "number": "Akt II",
+        "title": "Rejs Ultrosem po Morzu Zapomnianym",
+        "status": "Planowany",
+        "summary": "Wyścig o legendarną trierę, odkrywanie wysp pełnych nimf, cyklopów i zapomnianych świątyń przed wygaśnięciem Przysięgi."
+      },
+      {
+        "number": "Akt III",
+        "title": "Bitwa o Mytros i Sąd Tytanów",
+        "status": "Planowany",
+        "summary": "Ostatnia obrona wielkich miast przed armią Praxys oraz rozstrzygnięcie losu bogów, tytanów i nowej ery Thylei."
+      }
+    ]
+  }
+}

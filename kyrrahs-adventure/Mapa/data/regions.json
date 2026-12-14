@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "metadata": {
+    "id": "kyrrahs-adventure",
+    "name": "Thylea — Kyrrah's ゴゴゴゴゴ Adventure",
+    "mapId": "thylea-journey-map",
+    "updatedAt": "2026-12-14"
+  },
+  "regions": {
+    "political": [
+      {
+        "id": "reg-serce-thylei",
+        "name": "Serce Thylei (Mytros i Estoria)",
+        "color": "#0d4ea6",
+        "description": "Kontynentalne królestwa Pięciu Bogów, doliny Estorii oraz wielki port Mytros nad Zatoką Błękitną.",
+        "fillStyle": "tint",
+        "hexes": [
+          "A1:1314", "A1:1414", "A1:1514", "A1:1614", "A1:1714",
+          "A1:1415", "A1:1515", "A1:1615", "A1:1715",
+          "A1:1416", "A1:1516", "A1:1616", "A1:1716",
+          "A1:1513", "A1:1613", "A1:1713", "A1:1814", "A1:1914"
+        ]
+      },
+      {
+        "id": "reg-aresia",
+        "name": "Półwysep Aresyjski",
+        "color": "#d9381e",
+        "description": "Górzysta ojczyzna hoplitów i odwieczna rywalka Mytros po wschodniej stronie zatoki.",
+        "fillStyle": "hatch",
+        "hexes": [
+          "A1:2322", "A1:2422", "A1:2522",
+          "A1:2323", "A1:2423", "A1:2523",
+          "A1:2324", "A1:2424", "A1:2524"
+        ]
+      }
+    ],
+    "geographical": [
+      {
+        "id": "geo-zatoka-blekitna",
+        "name": "Zatoka Błękitna",
+        "color": "#0d4ea6",
+        "description": "Główne szlaki żeglugowe łączące port Mytros z wyspami wyroczni i Morzem Zapomnianym.",
+        "fillStyle": "tint",
+        "hexes": [
+          "A1:1418", "A1:1518", "A1:1618", "A1:1718", "A1:1818", "A1:1918",
+          "A1:1519", "A1:1619", "A1:1719", "A1:1819", "A1:1919", "A1:2019",
+          "A1:1620", "A1:1720", "A1:1820", "A1:1920", "A1:2020"
+        ]
+      }
+    ]
+  },
+  "markers": [
+    {
+      "id": "pin-kwasny-trunek",
+      "name": "Kwaśny Trunek",
+      "style": "settlement",
+      "color": "#f2b705",
+      "description": "Słynna gospoda na wschód od Estorii, gdzie Kyrah gromadzi pierwszych bohaterów Przepowiedni.",
+      "hex": "A1:1914"
+    },
+    {
+      "id": "pin-estoria",
+      "name": "Estoria",
+      "style": "settlement",
+      "color": "#0d4ea6",
+      "description": "Warowne miasto u stóp gór Arkelona broniące północnych dolin przed najazdami ze stepów.",
+      "hex": "A1:1513"
+    },
+    {
+      "id": "pin-mytros",
+      "name": "Mytros",
+      "style": "settlement",
+      "color": "#f2b705",
+      "description": "Białomarmurowa stolica Zatoki Błękitnej z wielkim portem i spiżowym kolosem.",
+      "hex": "A1:1416"
+    },
+    {
+      "id": "pin-wyrocznia",
+      "name": "Świątynia Wyroczni",
+      "style": "landmark",
+      "color": "#5b2388",
+      "description": "Święta grota nimfy Versi, z której popłynęło proroctwo o końcu Przysięgi Pokoju.",
+      "hex": "A1:1714"
+    },
+    {
+      "id": "pin-zamszona",
+      "name": "Zamszona Świątynia",
+      "style": "ruin",
+      "color": "#d9381e",
+      "description": "Prastare sanktuarium w sercu Starego Lasu strzeżone przez leśne bóstwa i echa dawnych wojen.",
+      "hex": "A1:1716"
+    },
+    {
+      "id": "pin-telamok",
+      "name": "Nekropolia na Telamoku",
+      "style": "ruin",
+      "color": "#5b2388",
+      "description": "Monumentalne grobowce pierwszych Smoczych Władców wykute w skałach ponad rzeką.",
+      "hex": "A1:1314"
+    },
+    {
+      "id": "pin-kuznia",
+      "name": "Mithralowa Kuźnia",
+      "style": "landmark",
+      "color": "#d9381e",
+      "description": "Ogniste warsztaty górskie słynące ze spiżu i broni zdolnej zranić tytanów.",
+      "hex": "A1:1014"
+    },
+    {
+      "id": "pin-aresia",
+      "name": "Aresia",
+      "style": "settlement",
+      "color": "#d9381e",
+      "description": "Dumna polis wojowników i filozofów wojny na wschodnim wybrzeżu.",
+      "hex": "A1:2423"
+    },
+    {
+      "id": "pin-wyspa-ognia",
+      "name": "Wyspa Ognia",
+      "style": "natural",
+      "color": "#d9381e",
+      "description": "Wulkaniczny stożek pośrodku Zatoki Błękitnej spowity żarem i popiołem.",
+      "hex": "A1:1520"
+    },
+    {
+      "id": "pin-yonder",
+      "name": "Wyspa Yonder",
+      "style": "natural",
+      "color": "#0d4ea6",
+      "description": "Wapienna wyspa kryjąca opuszczone porty i ślady dawnych wypraw morskich.",
+      "hex": "A1:2020"
+    },
+    {
+      "id": "pin-themis",
+      "name": "Wyspa Themis",
+      "style": "natural",
+      "color": "#5b2388",
+      "description": "Południowa wyspa pod władzą wojowniczych kobiet z dala od praw Mytros.",
+      "hex": "A1:1729"
+    },
+    {
+      "id": "pin-losow",
+      "name": "Wyspa Losów",
+      "style": "landmark",
+      "color": "#f2b705",
+      "description": "Skalista wysepka pośrodku Morza Zapomnianego, na której splatają się nici przeznaczenia.",
+      "hex": "A1:1524"
+    },
+    {
+      "id": "pin-praxys",
+      "name": "Praxys — Wieża Sydona",
+      "style": "ruin",
+      "color": "#5b2388",
+      "description": "Siedziba Władcy Burz na południowo-wschodnim krańcu Thylei, skąd nadciągają czarne chmury.",
+      "hex": "A1:2936"
+    },
+    {
+      "id": "pin-zlote-serce",
+      "name": "Złote Serce Thylei",
+      "style": "landmark",
+      "color": "#f2b705",
+      "description": "Legendarna wyspa owiana opowieściami żeglarzy o najstarszych bogactwach archipelagu.",
+      "hex": "A1:1124"
+    }
+  ],
+  "routes": [
+    {
+      "id": "route-wyrocznia",
+      "from": "pin-kwasny-trunek",
+      "to": "pin-wyrocznia",
+      "label": "Szlak do Wyroczni",
+      "color": "#f2b705"
+    },
+    {
+      "id": "route-estoria-mytros",
+      "from": "pin-estoria",
+      "to": "pin-mytros",
+      "label": "Droga Królewska do Mytros",
+      "color": "#0d4ea6"
+    },
+    {
+      "id": "route-zatoka",
+      "from": "pin-mytros",
+      "to": "pin-yonder",
+      "label": "Rejs po Zatoce Błękitnej",
+      "color": "#d9381e"
+    }
+  ]
+}

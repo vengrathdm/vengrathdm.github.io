@@ -48,6 +48,7 @@ jobs:
               "domain-of-delight/Notatki/data/relationships.json",
               "curse-of-strahd/Notatki/data/relationships.json",
               "bereft/Notatki/data/relationships.json",
+              "kyrrahs-adventure/Notatki/data/relationships.json",
           }
           target_path = os.environ.get("TARGET_PATH", "")
           if target_path not in allowed_targets:
