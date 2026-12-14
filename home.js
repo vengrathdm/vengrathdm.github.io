@@ -204,8 +204,6 @@ document.addEventListener("keydown", (event) => {
 });
 
 function rebuildSearchResults() {
-  window.clearTimeout(searchBuildTimer);
-  searchBuildTimer = 0;
   build();
 }
 
