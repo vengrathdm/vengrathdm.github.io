@@ -218,3 +218,20 @@ button,input{font:inherit}
   .card-context-menu{width:min(340px,calc(100vw - 20px));max-height:calc(100dvh - 20px)}
   .context-menu-controls .filters{max-height:30vh}
 }
+
+
+/* Context-menu search sits directly below Preview, on its own row. */
+.card-context-menu .context-menu-controls .header-actions{
+  justify-content:flex-start;
+}
+.card-context-menu .context-menu-controls > .search-mount{
+  display:flex;
+  flex:0 0 48px;
+  width:100%;
+  min-width:0;
+  justify-content:flex-start;
+  align-self:stretch;
+}
+.card-context-menu .context-menu-controls > .search-mount vengrath-ui{
+  width:100%;
+}
