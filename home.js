@@ -15,6 +15,7 @@ const board = $("#board");
 const filters = $("#filters");
 const search = $("#search");
 const searchMount = $("#search-mount");
+$("#search-focus").addEventListener("click", () => search.focus());
 $("#search-clear").addEventListener("click", () => {
   if (!search.value) return;
   search.value = "";

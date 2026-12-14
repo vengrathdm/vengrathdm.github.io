@@ -34,8 +34,13 @@
       <div class="context-menu-controls">
         <div class="context-menu-brand" aria-label="Vengrath">VENGRATH</div>
         <div class="search-mount" id="search-mount" role="search" aria-label="Szukaj wpisów">
+          <button id="search-focus" class="search-icon-button" type="button" aria-label="Przejdź do wyszukiwania" title="Szukaj">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3"></circle><path d="m15.5 15.5 5 5"></path></svg>
+          </button>
           <input id="search" type="search" placeholder="Szukaj…" aria-label="Szukaj wpisów" autocomplete="off">
-          <button id="search-clear" type="button" aria-label="Wyczyść wyszukiwanie" title="Wyczyść">×</button>
+          <button id="search-clear" class="search-icon-button" type="button" aria-label="Wyczyść wyszukiwanie" title="Wyczyść">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+          </button>
         </div>
         <nav id="filters" class="filters" aria-label="Filtry tagów"></nav>
         <button id="clear-active-filters" class="clear-filters" type="button" hidden>Wyczyść filtry</button>
