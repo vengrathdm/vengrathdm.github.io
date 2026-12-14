@@ -13,7 +13,60 @@ const $ = (selector) => document.querySelector(selector);
 const viewport = $("#viewport");
 const board = $("#board");
 const filters = $("#filters");
-const search = $("#search");
+let search;
+const searchComponent = VengrathUI.mount("#search-mount", "morphing-search-bar", {
+  theme: "vengrath-editorial",
+});
+await searchComponent.ready;
+search = searchComponent.stage.querySelector(".morph-search input");
+if (!search) throw new Error("Vengrath UI Morphing Search Bar did not expose its search input.");
+search.type = "search";
+search.placeholder = "Szukaj…";
+search.setAttribute("aria-label", "Szukaj wpisów");
+const searchStage = searchComponent.stage;
+searchComponent.style.display = "block";
+searchComponent.style.flex = "0 0 48px";
+searchComponent.style.width = "48px";
+searchComponent.style.height = "48px";
+searchComponent.style.minHeight = "48px";
+searchComponent.style.maxHeight = "48px";
+searchStage.style.width = "100%";
+searchStage.style.height = "48px";
+searchStage.style.minWidth = "0";
+searchStage.style.minHeight = "48px";
+searchStage.style.maxHeight = "48px";
+const compactSearchStyle = document.createElement("style");
+compactSearchStyle.textContent = `
+  :host { display:block !important; width:var(--search-host-width,48px) !important; height:48px !important; min-height:48px !important; max-height:48px !important; overflow:visible !important; }
+  body.vui-embed { display:block !important; width:100% !important; height:48px !important; min-height:48px !important; margin:0 !important; padding:0 !important; overflow:visible !important; }
+  #lab-panels, .tab-panel, article, .spec-display { display:block !important; width:100% !important; height:48px !important; min-height:48px !important; max-height:48px !important; margin:0 !important; padding:0 !important; border:0 !important; box-shadow:none !important; background:transparent !important; overflow:visible !important; }
+  .spec-name, .spec-try, .spec-use { display:none !important; }
+  .s { display:flex !important; align-items:center !important; justify-content:flex-end !important; width:100% !important; height:48px !important; min-height:48px !important; max-height:48px !important; margin:0 !important; padding:0 !important; border:0 !important; border-radius:0 !important; box-shadow:none !important; background:transparent !important; overflow:visible !important; }
+  .morph-search { flex:0 0 auto !important; margin:0 0 0 auto !important; }
+  .morph-search[data-open=true] { width:min(100%,290px) !important; }
+`;
+searchComponent.shadowRoot.append(compactSearchStyle);
+const morphSearch = searchStage.querySelector(".morph-search");
+if (morphSearch) morphSearch.style.marginLeft = "auto";
+const searchClose = searchStage.querySelector("button.close");
+const searchMount = $("#search-mount");
+const resizeSearchMount = () => {
+  const width = morphSearch?.dataset.open === "true" ? "13rem" : "48px";
+  searchMount.style.width = width;
+  searchMount.style.flexBasis = width;
+  searchComponent.style.setProperty("--search-host-width", width);
+  searchComponent.style.flexBasis = width;
+};
+const searchObserver = new MutationObserver(resizeSearchMount);
+searchObserver.observe(morphSearch, { attributes: true, attributeFilter: ["data-open"] });
+resizeSearchMount();
+let ignoreSearchClearInput = false;
+morphSearch.addEventListener("click", (event) => {
+  if (!event.target.closest("button.close")) return;
+  ignoreSearchClearInput = true;
+  queueMicrotask(() => { ignoreSearchClearInput = false; });
+}, true);
+
 const emptyState = $("#empty-state");
 const preview = $("#preview");
 const contextMenuElement = $("#card-context-menu");
@@ -92,7 +145,7 @@ function build() {
   }
 
   const viewportHeight = viewport.clientHeight;
-  const worldHeight = Math.max(220, viewportHeight - 58);
+  const worldHeight = Math.max(1, viewportHeight);
   const maxRows = innerWidth < 680 ? 4 : 5;
   const rows =
     items.length <= 3
@@ -204,6 +257,7 @@ function rebuildSearchResults() {
 }
 
 search.addEventListener("input", () => {
+  if (ignoreSearchClearInput) return;
   syncFilters();
   hidePreview();
   window.clearTimeout(searchBuildTimer);
@@ -212,6 +266,11 @@ search.addEventListener("input", () => {
 
 search.addEventListener("keydown", (event) => {
   if (event.key === "Enter") rebuildSearchResults();
+  if (event.key === "Escape") {
+    syncFilters();
+    hidePreview();
+    rebuildSearchResults();
+  }
 });
 
 function clearFilters() {
