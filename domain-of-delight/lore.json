@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "categories": [
+    { "id": "all", "label": "Wszystkie wpisy", "glyph": "◈" },
+    { "id": "miasta-i-miejsca", "label": "Osady i Miejsca", "glyph": "⌖" },
+    { "id": "frakcje-i-kulty", "label": "Kulty i Sanktuaria", "glyph": "⚑" },
+    { "id": "osoby", "label": "Postaci Domeny", "glyph": "♙" },
+    { "id": "sekrety-mg", "label": "Za Kurtyną (MG)", "glyph": "✧", "gmOnly": true }
+  ],
+  "entries": [
+    {
+      "id": "lor-diavola-slawa",
+      "title": "Diavola i Głód Sławy",
+      "category": "frakcje-i-kulty",
+      "categoryLabel": "Kulty i Sanktuaria",
+      "gmOnly": false,
+      "banner": "./res/graphics/lore-banner-opera.jpg",
+      "summary": "Dlaczego każdy mieszkaniec Diavoli — od kolebki aż po grób — marzy o podziwie tłumów i ile potrafi poświęcić dla jednej nocy blasku.",
+      "meta": [
+        { "label": "Wyróżniki", "value": "Opera · Dekadencja · Pakty" },
+        { "label": "Idol ludu", "value": "Niccola Firavanti" },
+        { "label": "Cena porażki", "value": "Milczenie pod aksamitem" }
+      ],
+      "body": [
+        "W Diavoli sława nie jest zwykłą próżnością — bywa miarą wartości ludzkiego życia. Najlepsi poświęcają długie lata na katorżnicze lekcje śpiewu i etykiety, inni torują sobie drogę nepotyzmem, magią uroku albo cichym układem z istotą zza Mgły.",
+        "Na szczycie tej piramidy stoi Niccola Firavanti: niekwestionowana gwiazda sceny i symbol całej domeny. Możliwość zamienienia z nim choćby paru słów uchodzi w kraju za nagrodę cenniejszą niż złoto — a śmierć tych, którzy zniknęli niedługo po podobnym zaszczycie, zawsze zostaje sprawnie zamieciona pod dywan przez przekupnych świadków i usłużnych pochlebców."
+      ],
+      "tags": ["Diavola", "Sława", "Niccola Firavanti", "Urok"]
+    },
+    {
+      "id": "lor-san-resaro",
+      "title": "San Resaro i Cień Ratti Rubino",
+      "category": "miasta-i-miejsca",
+      "categoryLabel": "Osady i Miejsca",
+      "gmOnly": false,
+      "summary": "Stolica rozrywki, teatrów i zdradzieckich obietnic — oraz syndykat Ratti Rubino sprzątający każdą przeszkodę na drodze gwiazdy.",
+      "meta": [
+        { "label": "Rola", "value": "Centrum rozrywki Diavoli" },
+        { "label": "Syndykat", "value": "Ratti Rubino" },
+        { "label": "Zagrożenie", "value": "Szantaże, porwania, uciszenia" }
+      ],
+      "body": [
+        "San Resaro przyciąga tysiące przybyszów wierzących, że to właśnie na tutejszych deskach zdobędą fortunę i nieśmiertelne oklaski. Nocą ulice pachną winem, kadzidłem i farbą sceniczną.",
+        "Pod złoconymi lożami toczy się jednak bezlitosna gra między Mrocznym Władcą i jego fanatycznym kręgiem a każdym, kto zyska zbyt duży rozgłos lub zada niewłaściwe pytanie. Aby mieszkańcy nie wychodzili przed szereg, syndykat Ratti Rubino cieszy się cichym przyzwoleniem na działalność — pod warunkiem, że usuwa wszelkie przeszkody na drodze Niccoli."
+      ],
+      "tags": ["San Resaro", "Ratti Rubino", "Opera"]
+    },
+    {
+      "id": "lor-katedra-duronii",
+      "title": "Katedra Matki Czystych Serc i Kult Duronii",
+      "category": "frakcje-i-kulty",
+      "categoryLabel": "Kulty i Sanktuaria",
+      "gmOnly": false,
+      "summary": "Ukryte we Wzgórzach Cupitas sanktuarium awatara Ezry zwanego Duronią — ostatnia przystań uciekinierów przed kultem Firavantiego.",
+      "meta": [
+        { "label": "Położenie", "value": "Wzgórza Cupitas" },
+        { "label": "Przewodnik", "value": "Ojciec Pace Abiate" },
+        { "label": "Bóstwo", "value": "Duronia (awatar Ezry)" }
+      ],
+      "body": [
+        "Schowana w fałdach Wzgórz Cupitas świątynia chroni podróżnych zmęczonych bezduszną pogonią za rozgłosem. Kapłani i zakonnice oddani Duronii zapewniają uchodźcom schronienie oraz opatrują rany ciała i ducha.",
+        "Ostatnio bramy katedry otworzyły się zwłaszcza dla tych, którzy musieli zbiec przed ludźmi Firavantiego i mackami Ratti Rubino. Przełożony świątyni, ojciec Pace Abiate, zna już ciężar zbrodni tego podziemia i szuka sposobu na trwałe uwolnienie krainy."
+      ],
+      "tags": ["Katedra Matki Czystych Serc", "Duronia", "Pace Abiate", "Wzgórza Cupitas"]
+    },
+    {
+      "id": "lor-rezydencja-matelizich",
+      "title": "Rezydencja Matelizich pod Sienoą",
+      "category": "miasta-i-miejsca",
+      "categoryLabel": "Osady i Miejsca",
+      "gmOnly": false,
+      "summary": "Olśniewająca posiadłość na prywatnej wyspie artysty Girolama Mateliziego i szeptane plotki o obrazach okupionych śmiercią.",
+      "meta": [
+        { "label": "Położenie", "value": "Prywatna wyspa przy nadmorskiej Sienoi" },
+        { "label": "Gospodarz", "value": "Girolamo Matelizi" },
+        { "label": "Reputacja", "value": "Ekstrawaganckie bale maskowe" }
+      ],
+      "body": [
+        "Tuż poza nadmorskim miasteczkiem Sienoa wznosi się na prywatnej wyspie wspaniała rezydencja słynnego malarza Girolama Mateliziego. Gospodarz słynie z obsesyjnego upiększania komnat oraz wystawnych balów, na których prezentuje gościom swój wyrafinowany smak.",
+        "Mimo czarującego obejścia nieliczni zaufani szeptem ostrzegają przed prawdziwą naturą artysty: krążą wieści, że Matelizi inscenizuje prawdziwą śmierć swoich modeli, by uchwycić idealny wyraz trwogi na płótnie."
+      ],
+      "tags": ["Rezydencja Matelizich", "Sienoa", "Girolamo Matelizi", "Maskarada"]
+    },
+    {
+      "id": "lor-zakazane-jaskinie",
+      "title": "Zakazane Jaskinie we Wzgórzach Cupitas",
+      "category": "miasta-i-miejsca",
+      "categoryLabel": "Osady i Miejsca",
+      "gmOnly": false,
+      "summary": "Sieć ponurych pieczar, z których nieliczni wędrowcy słyszą czasem nieludzkie odgłosy obrzędów i krążących w mroku potworów.",
+      "meta": [
+        { "label": "Region", "value": "Wzgórza Cupitas" },
+        { "label": "Mieszkańcy", "value": "Nieumarli, czarty i kultyści" },
+        { "label": "Zwyczaje", "value": "Miejscowi omijają szerokim łukiem" }
+      ],
+      "body": [
+        "Głęboko w urwiskach Wzgórz Cupitas otwierają się wejścia do labiryntu Zakazanych Jaskiń. Zwykli mieszkańcy Diavoli nie zapuszczają się w ich pobliże z własnej woli.",
+        "Wędrowcy nocujący zbyt blisko wąwozu opowiadają o dochodzących z głębi przerażających, nieludzkich krzykach. Wedle szeptów to właśnie tu najbardziej oddani wyznawcy Firavantiego składają krwawe ofiary i budzą z mroku zarówno nieumarłych, jak i czarty."
+      ],
+      "tags": ["Zakazane Jaskinie", "Wzgórza Cupitas", "Czarty", "Nieumarli"]
+    },
+    {
+      "id": "lor-dwor-firavantich",
+      "title": "Dwór Firavantich pod Tegną",
+      "category": "miasta-i-miejsca",
+      "categoryLabel": "Osady i Miejsca",
+      "gmOnly": false,
+      "summary": "Opuszczona, podupadła posiadłość rodowa koło miasteczka Tegna, w której zniknęły wszystkie zwierciadła.",
+      "meta": [
+        { "label": "Położenie", "value": "Obrzeża miasteczka Tegna" },
+        { "label": "Stan", "value": "Rozkładający się przepych" },
+        { "label": "Osobliwość", "value": "Brak jakichkolwiek luster" }
+      ],
+      "body": [
+        "Tuż za miasteczkiem Tegna niszczeje dawny dom rodzinny Niccoli Firavantiego. Choć niegdyś zachwycał marmurem i boazerią, dziś jego zbutwiały luksus opowiada historię dawnej tragedii.",
+        "Miejscowi omijają zamek z powodu nawiedzeń duchów, nieumarłych i krążących po salach czartów. Najbardziej zagadkowy szczegół dotyczy jednak wnętrza: każde lustro i tafla szkła w rezydencji zostało rozbite lub szczelnie zakryte."
+      ],
+      "tags": ["Dwór Firavantich", "Tegna", "Nawiedzenia", "Lustra"]
+    },
+    {
+      "id": "lor-mg-niccola",
+      "title": "Niccola Firavanti: Upadek i Pakt Krwi (MG)",
+      "category": "sekrety-mg",
+      "categoryLabel": "Za Kurtyną (MG)",
+      "gmOnly": true,
+      "banner": "./res/graphics/lore-banner-opera.jpg",
+      "summary": "Pełna prawda znana wyłącznie Mistrzowi Gry: od ojcobójstwa i paktu inkuba po rzeź rodziny oraz pocałunek, który zabił Adriannę Barozzi.",
+      "meta": [
+        { "label": "Prawdziwa natura", "value": "Zmiennokształtny Czart (Inkub)" },
+        { "label": "Ofiary z rodu", "value": "Ugolino, Domenico, Buono, Marietta" },
+        { "label": "Śmiertelna strata", "value": "Adrianna Barozzi" }
+      ],
+      "body": [
+        "Wyklęty przez ojca Ugolina za miłość do opery, Niccola zabił go mieczem brata Domenica, po czym został wygnany przez matkę Helenę. Uciekając przed linczem, wpadł do kaplicy czarciego kultu w Zakazanych Jaskiniach i skropił ołtarz krwią za obietnicę nieśmiertelnej sławy.",
+        "Po śmierci Heleny powrócił do Tegny ze swoją oczarowaną ukochaną Adrianną Barozzi. Zamordował we śnie Domenica, przebił uczonego Buona w gabinecie i ściął Mariettę w sali balowej — a ujrzawszy w oknie własne czartowskie odbicie, zmasakrował każde lustro i przypadkiem zabił Adriannę piekielnym pocałunkiem, gdy Mgły zamykały Domenę.",
+        "Dziś w jego własnym domu duchy rodziny śpiewają pieśń o rzezi, w lustrach widzi swoją potworność, jego łzy płyną krwią, a wieczny rój pochlebców odbiera mu choćby ułamek ciszy."
+      ],
+      "tags": ["MG", "Inkub", "Adrianna Barozzi", "Udręka"]
+    },
+    {
+      "id": "lor-mg-mondo-malvagio",
+      "title": "Rytuał Ojca Pace Abiate i Mondo Malvagio (MG)",
+      "category": "sekrety-mg",
+      "categoryLabel": "Za Kurtyną (MG)",
+      "gmOnly": true,
+      "summary": "Tajny plan przełożonego Katedry Matki Czystych Serc dotyczący przemiany w istotę niebiańską oraz pieczęci Mondo Malvagio.",
+      "meta": [
+        { "label": "Autor", "value": "Ojciec Pace Abiate" },
+        { "label": "Wymiar pieczęci", "value": "Mondo Malvagio" },
+        { "label": "Ryzyko", "value": "Kontra Ratti Rubino i kultu" }
+      ],
+      "body": [
+        "Ojciec Pace Abiate nie ogranicza się wyłącznie do ukrywania zbiegów przed Ratti Rubino. W podziemiach Katedry Matki Czystych Serc bada pradawny rytuał zdolny przeobrazić jego samego w istotę niebiańską.",
+        "Jego ostatecznym celem jest zamknięcie Niccoli Firavantiego wraz z jego całym fanatycznym kultem w piekielnym wymiarze zwanym Mondo Malvagio — nawet jeśli oznaczałoby to ostateczne starcie o duszę całej Diavoli."
+      ],
+      "tags": ["MG", "Pace Abiate", "Mondo Malvagio", "Duronia"]
+    },
+    {
+      "id": "lor-mg-matelizi-komora",
+      "title": "Podziemna Komora Girolama Mateliziego (MG)",
+      "category": "sekrety-mg",
+      "categoryLabel": "Za Kurtyną (MG)",
+      "gmOnly": true,
+      "summary": "Co naprawdę kryje się pod posadzkami luksusowej wyspy niedaleko Sienoy i w jaki sposób powstają najcenniejsze płótna malarza.",
+      "meta": [
+        { "label": "Sprawca", "value": "Girolamo Matelizi" },
+        { "label": "Miejsce", "value": "Wyspa przy Sienoi" },
+        { "label": "Tajemnica", "value": "Podziemne więzienie i komora śmierci" }
+      ],
+      "body": [
+        "Pod wystawnie zdobioną salą balową Rezydencji Matelizich ciągnie się ukryte więzienie oraz komora przygotowana do inscenizowania śmierci nieszczęsnych gości i modeli. Ekstrawaganckie przyjęcia służą malarzowi do wybierania kolejnych ofiar o odpowiednio wyrazistych rysach.",
+        "Gdy Mgły odcinają wyspę lub goście tracą orientację w oparach wina i zapachów z Sienoy, nikt ze śmietanki San Resaro nie pyta nazbyt głośno, dlaczego jeden z zaproszonych wolał zostać „na dłużej jako muza”."
+      ],
+      "tags": ["MG", "Girolamo Matelizi", "Sienoa", "Więzienie"]
+    }
+  ]
+}

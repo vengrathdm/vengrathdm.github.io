@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Diavola — Domena Diabelskiej Rozkoszy · Vengrath</title>
+  <meta name="description" content="Diavola (Domain of Delight) — kampania gotyckiego horroru D&amp;D 5e w sferze Ravenloft. Opera, dekadencja, diabelskie pakty i sekret Niccoli Firavantiego." />
+  <meta name="theme-color" content="#0c070a" />
+  <link rel="preload" as="image" href="./res/graphics/hero-diavola.jpg" fetchpriority="high" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Marcellus&amp;family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&amp;display=swap" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="dia-body">
+  <canvas id="footlightCanvas" aria-hidden="true"></canvas>
+
+  <div id="curtainTransition" class="curtain-transition" aria-hidden="true">
+    <span class="curtain-wing curtain-wing--left"></span>
+    <span class="curtain-wing curtain-wing--right"></span>
+  </div>
+
+  <header class="opera-nav" id="operaNav">
+    <div class="opera-nav__left">
+      <a class="vengrath-home" href="/" aria-label="Vengrath — strona główna">
+        <img src="/core/graphics/favicon/favicon.ico" alt="" />
+        <span>VENGRATH</span>
+      </a>
+      <span class="prep-badge" title="Kampania przed Sesją Zero">
+        <i aria-hidden="true"></i>
+        <span>W PRZYGOTOWANIU</span>
+      </span>
+      <button type="button" class="ambient-toggle" id="ambientToggle" aria-pressed="false" title="Włącz nastrojowe brzmienie operowych organów i smyczków">
+        <span class="ambient-toggle__dot" aria-hidden="true"></span>
+        <span>Atmosfera</span>
+      </button>
+    </div>
+
+    <nav class="opera-nav__tabs" id="navTabs" aria-label="Sekcje kampanii Diavola">
+      <button type="button" class="nav-tab" data-go="intro" aria-current="page">Intro</button>
+      <button type="button" class="nav-tab" data-go="postaci">Postaci</button>
+      <button type="button" class="nav-tab" data-go="kronika">Kronika</button>
+      <button type="button" class="nav-tab" data-go="mapa">Mapa</button>
+      <button type="button" class="nav-tab" data-go="notatki">Notatki</button>
+      <button type="button" class="nav-tab" data-go="lore">Lore</button>
+      <button type="button" class="nav-tab" data-go="status">Status</button>
+    </nav>
+  </header>
+
+  <main id="mainContent">
+    <!-- 01. INTRO -->
+    <section class="dia-section is-active" id="intro" data-page-section="intro" aria-label="Intro">
+      <div class="hero-stage" id="heroStage">
+        <img class="hero-stage__img" src="./res/graphics/hero-diavola.jpg" alt="Niccola Firavanti w operowej loży obok strzaskanego lustra ukazującego oblicze inkuba" />
+        <div class="hero-stage__scrim" aria-hidden="true"></div>
+
+        <div class="hero-playbill-top" aria-hidden="true">
+          <span>TEATR SAN RESARO · REPERTUAR SEZONU</span>
+          <span>DIAVOLA · DOMENA DIABELSKIEJ ROZKOSZY</span>
+          <span>NA AFISZU: NICCOLA FIRAVANTI</span>
+        </div>
+
+        <div class="hero-card" id="heroCard">
+          <div class="hero-card__head">
+            <img class="hero-medallion" src="./res/graphics/ui-mask-emblem.jpg" alt="" aria-hidden="true" />
+            <div>
+              <p class="hero-kicker" id="heroKicker">D&amp;D 5E · RAVENLOFT · GOTYCKI HORROR · W PRZYGOTOWANIU</p>
+              <div class="hero-hallmarks" id="heroHallmarks"></div>
+            </div>
+          </div>
+
+          <h1 id="heroTitle">
+            <span>Diavola</span>
+            <em>Domain of Delight</em>
+          </h1>
+
+          <p class="hero-lead" id="heroLead"></p>
+
+          <div class="hero-actions">
+            <button type="button" class="btn-dia btn-dia--ruby" data-go="lore">Poznaj Diavolę</button>
+            <button type="button" class="btn-dia btn-dia--gold" data-go="mapa">Mapa Domeny</button>
+            <button type="button" class="btn-dia btn-dia--ghost" data-go="postaci">Archetypy Sesji Zero</button>
+          </div>
+        </div>
+
+        <button type="button" class="hero-clean-toggle" id="heroCleanToggle" aria-pressed="false">Podgląd pełnego obrazu</button>
+      </div>
+
+      <div class="dia-wrap">
+        <div class="pillars-grid" id="pillarsGrid"></div>
+
+        <div class="gilded-divider" aria-hidden="true"><span>◆ ❖ ◆</span></div>
+
+        <div class="intro-split">
+          <div class="intro-stack">
+            <section class="velvet-panel">
+              <div class="eyebrow">WIEDZA PUBLICZNA · GŁOS ULIC SAN RESARO</div>
+              <h2>Co Wiedzą Mieszkańcy Diavoli</h2>
+              <ul class="noteworthy-list" id="noteworthyList"></ul>
+            </section>
+
+            <section class="velvet-panel talismans-panel" aria-label="Talizmany Mgły">
+              <div class="panel-head-row">
+                <div>
+                  <div class="eyebrow">REKWIZYTY PRZEJŚCIA · RAVENLOFT</div>
+                  <h2>Trzy Talizmany Mgły</h2>
+                </div>
+                <button type="button" class="btn-dia btn-dia--ghost btn-dia--sm" id="gmVeilToggle" aria-pressed="false">Tryb MG: Odsłoń Kurtynę</button>
+              </div>
+              <p class="panel-subcopy">Wybierz talizman wciągający śmiertelników w mgły Diavoli. W trybie Mistrza Gry odsłania się ukryty haczyk kulisowy.</p>
+              <div class="talisman-tabs" id="talismanTabs" role="tablist" aria-label="Wybierz Talizman Mgły"></div>
+              <div class="talisman-readout" id="talismanReadout" aria-live="polite"></div>
+            </section>
+          </div>
+
+          <aside class="velvet-panel dossier-panel" aria-label="Dossier Domeny Diavola">
+            <div class="dossier-crest-wrap">
+              <img class="dossier-crest" src="./res/graphics/ui-mask-emblem.jpg" alt="" aria-hidden="true" />
+            </div>
+            <div class="eyebrow">AFISZ DOMENY · PRZED PREMIERĄ</div>
+            <h3>Program Wieczoru</h3>
+            <dl class="dossier-list" id="dossierList"></dl>
+            <div class="dossier-actions">
+              <button type="button" class="btn-dia btn-dia--ghost btn-dia--sm" data-go="notatki">Sieć Powiązań</button>
+              <button type="button" class="btn-dia btn-dia--ghost btn-dia--sm" data-go="status">Checklista Sesji Zero</button>
+            </div>
+          </aside>
+        </div>
+
+        <section class="velvet-panel gm-veil-panel" id="gmVeilPanel" hidden aria-label="Tajne Akta Mistrza Gry o Niccoli Firavantim">
+          <div class="gm-veil-banner" id="gmVeilWarning"></div>
+          <div class="gm-veil-head">
+            <div>
+              <div class="eyebrow">TAJNE AKTA MROCZNEGO WŁADCY · WYŁĄCZNIE DLA MG</div>
+              <h2>Niccola Firavanti — Narodziny i Udręka Inkuba</h2>
+            </div>
+          </div>
+
+          <div class="gm-bio-grid" id="gmBioGrid"></div>
+
+          <div class="gm-traits-split">
+            <div class="gm-subbox">
+              <h3>Moce i Granice Domeny</h3>
+              <ul class="gm-bullets" id="gmPowersList"></ul>
+            </div>
+            <div class="gm-subbox">
+              <h3>Wieczna Udręka Mrocznego Władcy</h3>
+              <ul class="gm-bullets" id="gmTormentList"></ul>
+            </div>
+          </div>
+
+          <div class="gm-roleplay-grid" id="gmRoleplayGrid"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- 02. POSTACI -->
+    <section class="dia-section" id="postaci" data-page-section="postaci" aria-label="Postaci" hidden>
+      <div class="dia-wrap">
+        <header class="section-header">
+          <div class="eyebrow">02 · OBSADA PREMIERY I ARCHETYPY</div>
+          <h2>Postaci Kampanii</h2>
+          <p>Kampania oczekuje na Sesję Zero, dlatego obsada graczy jest jeszcze pusta. Możesz zapoznać się z czterema archetypami wejścia lub od razu dodać pierwsze karty postaci.</p>
+        </header>
+
+        <section class="velvet-panel roster-status-bar">
+          <div class="roster-status-bar__info">
+            <span class="eyebrow">AKTUALNY SKŁAD OBSADY</span>
+            <strong id="pcCountLabel">0 powołanych postaci graczy (etap przed Sesją Zero)</strong>
+          </div>
+          <div class="roster-status-bar__actions">
+            <button type="button" class="btn-dia btn-dia--ruby btn-dia--sm" id="toggleGmRosterBtn" aria-expanded="false">Tryb MG: Dodaj Postać</button>
+            <button type="button" class="btn-dia btn-dia--ghost btn-dia--sm" id="exportRosterBtn">Eksportuj JSON postaci</button>
+          </div>
+        </section>
+
+        <section class="velvet-panel gm-roster-panel" id="gmRosterPanel" hidden>
+          <div class="gm-roster-head">
+            <div>
+              <div class="eyebrow">NOWY BOHATER NA AFISZU</div>
+              <h3>Dodaj Postać Gracza</h3>
+            </div>
+            <button type="button" class="btn-dia btn-dia--ghost btn-dia--sm" id="resetRosterBtn">Wyczyść lokalne postaci</button>
+          </div>
+          <form class="gm-roster-form" id="addPcForm">
+            <label><span>Imię postaci</span><input id="pcNameInput" type="text" required placeholder="np. Lorenzo Bellini" /></label>
+            <label><span>Gracz</span><input id="pcPlayerInput" type="text" required placeholder="Imię lub nick gracza" /></label>
+            <label><span>Rasa / Pochodzenie</span><input id="pcRaceInput" type="text" required placeholder="np. Człowiek z San Resaro" /></label>
+            <label><span>Klasa / Rola</span><input id="pcClassInput" type="text" required placeholder="np. Bard Kolegium Szeptów" /></label>
+            <label><span>Status</span>
+              <select id="pcStatusInput">
+                <option value="W przygotowaniu">W przygotowaniu</option>
+                <option value="Aktywna">Aktywna</option>
+                <option value="Oczarowana">Oczarowana</option>
+                <option value="Zaginiona">Zaginiona</option>
+                <option value="Martwa">Martwa</option>
+              </select>
+            </label>
+            <label><span>Więź z Diavolą / Talizman</span><input id="pcRelationInput" type="text" placeholder="np. Zbieg w Katedrze Duronii" /></label>
+            <label class="gm-span-2"><span>Koncept i cena marzenia o sławie</span><textarea id="pcBioInput" rows="2" required placeholder="Krótka historia postaci, jej ambicja oraz sekret…"></textarea></label>
+            <div class="gm-span-2 gm-form-foot">
+              <button type="submit" class="btn-dia btn-dia--gold btn-dia--sm">Dopisz do obsady</button>
+            </div>
+          </form>
+        </section>
+
+        <div id="pcGridHost" class="pc-grid-host"></div>
+
+        <div class="gilded-divider" aria-hidden="true"><span>◆ ❖ ◆</span></div>
+
+        <section class="archetypes-block" aria-label="Archetypy na Sesję Zero">
+          <div class="eyebrow">PROPOZYCJE RÓL NA SESJĘ ZERO</div>
+          <h3>Cztery Archetypy Diavoli</h3>
+          <p class="panel-subcopy">Kliknij przycisk przy wybranym archetypie, aby wstępnie uzupełnić formularz powołania nowej postaci.</p>
+          <div class="archetypes-grid" id="archetypesGrid"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- 03. KRONIKA -->
+    <section class="dia-section" id="kronika" data-page-section="kronika" aria-label="Kronika" hidden>
+      <div class="dia-wrap">
+        <header class="section-header">
+          <div class="eyebrow">03 · REPERTUAR SESJI I NAGRANIA YOUTUBE</div>
+          <h2>Kronika Opery</h2>
+          <p id="chronicleDesc"></p>
+          <div class="chronicle-header-actions">
+            <a class="btn-dia btn-dia--ruby btn-dia--sm" id="chroniclePlaylistBtn" href="#" target="_blank" rel="noopener noreferrer" hidden>Playlista YouTube ↗</a>
+            <button type="button" class="btn-dia btn-dia--gold btn-dia--sm" id="toggleArchivistBtn" aria-expanded="false">Tryb Archiwisty (Dodaj sesję / tag / link YT)</button>
+          </div>
+        </header>
+
+        <section class="velvet-panel archivist-panel" id="archivistPanel" hidden>
+          <div class="archivist-head">
+            <div>
+              <div class="eyebrow">LOKALNA EDYCJA KRONIKI</div>
+              <h3>Tryb Archiwisty</h3>
+              <p>Nowe wpisy i nagrania zapisują się natychmiast w przeglądarce i można je wyeksportować jako <code>chronicle.json</code>.</p>
+            </div>
+            <div class="archivist-head__actions">
+              <button type="button" class="btn-dia btn-dia--ghost btn-dia--sm" id="resetChronicleBtn">Przywróć oryginał</button>
+              <button type="button" class="btn-dia btn-dia--gold btn-dia--sm" id="exportChronicleBtn">Eksportuj chronicle.json</button>
+            </div>
+          </div>
+
+          <div class="archivist-forms">
+            <form class="archivist-form" id="addSessionForm">
+              <h4>Nowa sesja opery</h4>
+              <label><span>Rozdział (Akt)</span><select id="archNewChapter"></select></label>
+              <label><span>Numer sesji</span><input id="archNewNum" type="number" min="1" value="1" required /></label>
+              <label><span>Tytuł sesji</span><input id="archNewTitle" type="text" required placeholder="np. Pierwsza noc w San Resaro" /></label>
+              <label><span>Link YouTube (opcjonalny)</span><input id="archNewYt" type="url" placeholder="https://www.youtube.com/watch?v=…" /></label>
+              <label><span>Opis przebiegu</span><textarea id="archNewDesc" rows="3" required placeholder="Co wydarzyło się za kulisami lub na balu maskowym…"></textarea></label>
+              <button type="submit" class="btn-dia btn-dia--ruby btn-dia--sm">Dodaj sesję</button>
+            </form>
+
+            <form class="archivist-form" id="addTagForm">
+              <h4>Dodaj tag z kategorią</h4>
+              <label><span>Sesja</span><select id="archSessionSelect"></select></label>
+              <label><span>Kategoria</span><select id="archTagCategory"></select></label>
+              <label><span>Nazwa tagu</span><input id="archTagLabel" type="text" required placeholder="np. San Resaro" /></label>
+              <button type="submit" class="btn-dia btn-dia--gold btn-dia--sm">Przypisz tag</button>
+            </form>
+
+            <form class="archivist-form" id="addYtForm">
+              <h4>Dołącz dodatkowe nagranie YT</h4>
+              <label><span>Sesja</span><select id="archYtSessionSelect"></select></label>
+              <label><span>Etykieta części</span><input id="archYtLabel" type="text" value="Akt II nagrania" /></label>
+              <label><span>Link YouTube</span><input id="archYtUrl" type="url" required placeholder="https://www.youtube.com/watch?v=…" /></label>
+              <button type="submit" class="btn-dia btn-dia--ghost btn-dia--sm">Dołącz nagranie</button>
+            </form>
+          </div>
+        </section>
+
+        <section class="velvet-panel chronicle-toolbar">
+          <div class="chronicle-search-row">
+            <label class="chronicle-search-box">
+              <span class="sr-only">Szukaj w kronice sesji</span>
+              <input id="chronicleSearch" type="search" placeholder="Szukaj po tytule, opisie lub nazwie tagu…" />
+            </label>
+            <div class="chronicle-counter" id="chronicleCounter"></div>
+            <button type="button" class="btn-dia btn-dia--ghost btn-dia--sm" id="clearChronicleFilters" hidden>Wyczyść filtry</button>
+          </div>
+          <div class="chapter-pills" id="chapterPills" role="group" aria-label="Filtruj według rozdziału"></div>
+          <div class="session-jump-strip" id="sessionJumpStrip" aria-label="Szybki skok do sesji"></div>
+          <div class="tag-filter-dock">
+            <div class="tag-category-tabs" id="tagCategoryTabs" role="group" aria-label="Kategorie tagów"></div>
+            <div class="tag-cloud" id="tagCloud" aria-label="Lista tagów"></div>
+          </div>
+        </section>
+
+        <div id="chronicleList" class="chronicle-chapters"></div>
+      </div>
+    </section>
+
+    <!-- 04. MAPA -->
+    <section class="dia-section" id="mapa" data-page-section="mapa" aria-label="Mapa" hidden>
+      <div class="dia-wrap dia-wrap--wide">
+        <header class="section-header">
+          <div class="eyebrow">04 · KARTOGRAFIA DOMENY W LEAFLET.JS + ELK.JS</div>
+          <h2>Mapa Diavoli</h2>
+          <p>Interaktywna mapa wybrzeża Sienoy, wyspy Matelizich, metropolii rozrywki San Resaro, Wzgórz Cupitas oraz posiadłości koło Tegny — z warstwami wpływów i trasami ELK.js.</p>
+        </header>
+
+        <div class="velvet-panel module-shell">
+          <div class="module-shell__frame">
+            <iframe id="mapaFrame" data-src="./Mapa/" title="Interaktywna mapa Diavoli" allowfullscreen></iframe>
+          </div>
+          <div class="module-shell__footer">
+            <span>Obsługuje siatkę hexów, warstwy geograficzne, znaczniki miejsc, trasowanie ELK.js oraz publikację zmian.</span>
+            <a class="btn-dia btn-dia--gold btn-dia--sm" href="./Mapa/" target="_blank" rel="noopener noreferrer">Otwórz Mapę w osobnym oknie ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. NOTATKI -->
+    <section class="dia-section" id="notatki" data-page-section="notatki" aria-label="Notatki" hidden>
+      <div class="dia-wrap dia-wrap--wide">
+        <header class="section-header">
+          <div class="eyebrow">05 · SIEĆ POWIĄZAŃ W CYTOSCAPE.JS + ELK.JS</div>
+          <h2>Notatki i Sieć Intryg</h2>
+          <p>Abstrakcyjny graf powiązań pomiędzy Niccolą Firavantim, syndykatem Ratti Rubino, Katedrą Duronii, ojcem Pace Abiate, Girolamem Matelizim i miejscami Domeny — rozmieszczany automatycznie przez ELK.js.</p>
+        </header>
+
+        <div class="velvet-panel module-shell">
+          <div class="module-shell__frame">
+            <iframe id="notatkiFrame" data-src="./Notatki/" title="Sieć powiązań kampanii Diavola" allowfullscreen></iframe>
+          </div>
+          <div class="module-shell__footer">
+            <span>Kliknij dowolny węzeł lub krawędź, aby podejrzeć kartę. Przełączaj tryby ELK (Warstwowy, Naprężeniowy, Promienisty).</span>
+            <a class="btn-dia btn-dia--gold btn-dia--sm" href="./Notatki/" target="_blank" rel="noopener noreferrer">Otwórz Notatki w osobnym oknie ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. LORE -->
+    <section class="dia-section" id="lore" data-page-section="lore" aria-label="Lore" hidden>
+      <div class="dia-wrap dia-wrap--wide">
+        <header class="section-header">
+          <div class="eyebrow">06 · KOMPENDIUM WIEDZY O DIAVOLI</div>
+          <h2>Lore Domeny Diabelskiej Rozkoszy</h2>
+          <p>Opisy miast, sanktuariów, posiadłości i mrocznych legend Diavoli. Tajemnice Niccoli Firavantiego oraz plany ojca Pace Abiate pozostają ukryte, dopóki MG nie odsłoni kurtyny.</p>
+        </header>
+
+        <div class="velvet-panel lore-console">
+          <aside class="lore-rail" aria-label="Kategorie kompendium">
+            <label class="lore-search-box">
+              <span class="sr-only">Szukaj w kompendium Lore</span>
+              <input id="loreSearch" type="search" placeholder="Szukaj w kompendium (/)…" autocomplete="off" />
+            </label>
+            <label class="lore-gm-check">
+              <input id="loreGmToggle" type="checkbox" />
+              <span>Pokaż akta za kurtyną (MG)</span>
+            </label>
+            <div class="lore-categories" id="loreCategories"></div>
+            <p class="lore-rail-hint">Naciśnij <code>/</code>, aby szukać · kliknij wpis, aby otworzyć kartę.</p>
+          </aside>
+
+          <section class="lore-index" aria-label="Spis haseł Lore">
+            <div class="lore-index__head">
+              <span>SPIS HASEŁ</span>
+              <strong id="loreCount">0</strong>
+            </div>
+            <ul class="lore-index__list" id="loreIndexList"></ul>
+          </section>
+
+          <article class="lore-sheet" id="loreSheet" aria-live="polite"></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07. STATUS -->
+    <section class="dia-section" id="status" data-page-section="status" aria-label="Status" hidden>
+      <div class="dia-wrap">
+        <header class="section-header">
+          <div class="eyebrow">07 · PRZYGOTOWANIA DO PREMIERY I NAPIĘCIA</div>
+          <h2>Status Kampanii</h2>
+        </header>
+
+        <section class="velvet-panel status-banner">
+          <div class="status-pill"><i aria-hidden="true"></i><span id="statusBadgeText"></span></div>
+          <h3 id="statusHeadline"></h3>
+          <p id="statusSummary"></p>
+          <div class="status-metrics" id="statusMetrics"></div>
+        </section>
+
+        <div class="status-split">
+          <section class="velvet-panel status-panel">
+            <div class="eyebrow">ATMOSFERA DOMENY</div>
+            <h3>Napięcia w Diavoli</h3>
+            <div class="tensions-list" id="tensionsList"></div>
+          </section>
+
+          <section class="velvet-panel status-panel">
+            <div class="eyebrow">PRZED SESJĄ ZERO</div>
+            <h3>Checklista Premiery</h3>
+            <div class="checklist-host" id="checklistHost"></div>
+          </section>
+        </div>
+
+        <section class="velvet-panel status-panel status-acts-panel">
+          <div class="eyebrow">TRZY AKTY OPERY</div>
+          <h3>Planowany Przebieg Kampanii</h3>
+          <div class="acts-grid" id="statusActs"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="opera-footer">
+    <span>VENGRATH · DIAVOLA — DOMAIN OF DELIGHT · RAVENLOFT · KAMPANIA W PRZYGOTOWANIU</span>
+    <a href="#mainContent" id="backToTop">POWRÓT NA GÓRĘ ↑</a>
+  </footer>
+
+  <dialog id="characterModal" class="character-modal" aria-labelledby="modalCharName">
+    <div class="velvet-panel character-modal__card">
+      <button type="button" class="character-modal__close" id="closeCharModal" aria-label="Zamknij kartę postaci">×</button>
+      <div class="character-modal__body">
+        <div class="eyebrow" id="modalCharMeta"></div>
+        <h2 id="modalCharName"></h2>
+        <p class="character-modal__role" id="modalCharRole"></p>
+        <div class="character-modal__bio" id="modalCharBio"></div>
+        <div class="character-modal__actions">
+          <button type="button" class="btn-dia btn-dia--ruby btn-dia--sm" id="modalRemovePcBtn" hidden>Usuń lokalną kartę</button>
+          <button type="button" class="btn-dia btn-dia--gold btn-dia--sm" id="modalCharToNotes">Otwórz Sieć Intryg</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

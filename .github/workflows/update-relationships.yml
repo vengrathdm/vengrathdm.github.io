@@ -45,6 +45,7 @@ jobs:
               "blood-red-snow-white/Notatki/data/relationships.json",
               "rise-of-tiamat/Notatki/data/relationships.json",
               "tor-o-gon/Notatki/data/relationships.json",
+              "domain-of-delight/Notatki/data/relationships.json",
           }
           target_path = os.environ.get("TARGET_PATH", "")
           if target_path not in allowed_targets:
