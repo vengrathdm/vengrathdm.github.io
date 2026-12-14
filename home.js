@@ -246,13 +246,6 @@ viewport.addEventListener("contextmenu", (event) => {
 
 viewport.addEventListener("scroll", wrapScroll, { passive: true });
 viewport.addEventListener(
-  "scroll",
-  () => {
-    if (!contextMenuElement.hidden) closeContextMenu();
-  },
-  { passive: true },
-);
-viewport.addEventListener(
   "wheel",
   (event) => {
     if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
