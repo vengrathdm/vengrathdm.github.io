@@ -43,6 +43,8 @@ compactSearchStyle.textContent = `
   .spec-name, .spec-try, .spec-use { display:none !important; }
   .s { display:flex !important; align-items:center !important; justify-content:flex-end !important; width:100% !important; height:48px !important; min-height:48px !important; max-height:48px !important; margin:0 !important; padding:0 !important; border:0 !important; border-radius:0 !important; box-shadow:none !important; background:transparent !important; overflow:visible !important; }
   .morph-search { flex:0 0 auto !important; margin:0 0 0 auto !important; }
+  @media (max-width:900px) { :host { width:12rem !important; } }
+  @media (max-width:680px) { :host { width:min(43vw,14rem) !important; } }
 `;
 searchComponent.shadowRoot.append(compactSearchStyle);
 const morphSearch = searchStage.querySelector(".morph-search");
