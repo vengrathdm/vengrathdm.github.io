@@ -101,7 +101,6 @@
       <div class="cos-wrap cos-wrap--compact-bottom">
         <header class="folio-section-head">
           <h2><span class="ink-highlight">Pięcioro Bohaterów Barovii</span></h2>
-          <p>Najedź kursorem na wybrany pas portretowy, aby rozwinąć postać, lub kliknij, aby otworzyć pełne akta z danymi gracza i historią.</p>
         </header>
       </div>
 
@@ -127,63 +126,21 @@
           <p id="chronicleDesc"></p>
           <div class="folio-head-actions">
             <a class="press-btn press-btn--crimson" id="chroniclePlaylistBtn" href="https://www.youtube.com/playlist?list=PL-Lm83myvu0iV1jQn2XOgFinqnMr5Zxix" target="_blank" rel="noopener noreferrer">Playlista YouTube ↗</a>
-            <button type="button" class="press-btn" id="toggleArchivistBtn" aria-expanded="false">Tryb Archiwisty</button>
           </div>
         </header>
-
-        <section class="ledger-card archivist-panel" id="archivistPanel" hidden>
-          <div class="archivist-head">
-            <div>
-              <h3>Edycja Lokalna Kroniki</h3>
-              <p>Zmiany zapisują się w pamięci przeglądarki (<code>localStorage</code>) i można je wyeksportować jako <code>chronicle.json</code>.</p>
-            </div>
-            <div class="archivist-head__actions">
-              <button type="button" class="press-btn press-btn--sm" id="resetChronicleBtn">Przywróć oryginał</button>
-              <button type="button" class="press-btn press-btn--crimson press-btn--sm" id="exportChronicleBtn">Eksportuj chronicle.json</button>
-            </div>
-          </div>
-
-          <div class="archivist-forms">
-            <form class="archivist-form" id="addSessionForm">
-              <h4>Nowy zapis sesji</h4>
-              <label><span>Rozdział</span><select id="archNewChapter"></select></label>
-              <label><span>Numer sesji</span><input id="archNewNum" type="number" min="0" value="42" required /></label>
-              <label><span>Tytuł sesji</span><input id="archNewTitle" type="text" required placeholder="np. Klątwa Strahda - Epilog" /></label>
-              <label><span>Link YouTube</span><input id="archNewYt" type="url" placeholder="https://www.youtube.com/watch?v=…" /></label>
-              <label><span>Opis sesji</span><textarea id="archNewDesc" rows="3" required placeholder="Opis przebiegu sesji…"></textarea></label>
-              <button type="submit" class="press-btn press-btn--crimson press-btn--sm">Dodaj sesję</button>
-            </form>
-
-            <form class="archivist-form" id="addTagForm">
-              <h4>Dodaj tag z kategorią</h4>
-              <label><span>Sesja</span><select id="archSessionSelect"></select></label>
-              <label><span>Kategoria</span><select id="archTagCategory"></select></label>
-              <label><span>Nazwa tagu</span><input id="archTagLabel" type="text" required placeholder="np. Zamek Ravenloft" /></label>
-              <button type="submit" class="press-btn press-btn--sm">Przypisz tag</button>
-            </form>
-
-            <form class="archivist-form" id="addYtForm">
-              <h4>Dołącz dodatkowe nagranie YT</h4>
-              <label><span>Sesja</span><select id="archYtSessionSelect"></select></label>
-              <label><span>Etykieta części</span><input id="archYtLabel" type="text" value="Część II" /></label>
-              <label><span>Link YouTube</span><input id="archYtUrl" type="url" required placeholder="https://www.youtube.com/watch?v=…" /></label>
-              <button type="submit" class="press-btn press-btn--sm">Dołącz nagranie</button>
-            </form>
-          </div>
-        </section>
 
         <section class="ledger-card chronicle-toolbar">
           <div class="chronicle-search-row">
             <label class="chronicle-search-box">
               <span class="sr-only">Szukaj w kronice 42 sesji</span>
-              <input id="chronicleSearch" type="search" placeholder="Szukaj po numerze, tytule, opisie lub tagu…" />
+              <input id="chronicleSearch" type="search" placeholder="Szukaj po numerze, tytule lub opisie…" />
             </label>
             <div class="chronicle-counter" id="chronicleCounter"></div>
             <button type="button" class="press-btn press-btn--sm" id="clearChronicleFilters" hidden>Wyczyść filtry</button>
           </div>
           <div class="chapter-pills" id="chapterPills" role="group" aria-label="Filtruj według aktu"></div>
           <div class="session-jump-strip" id="sessionJumpStrip" aria-label="Szybki skok do sesji"></div>
-          <div class="tag-filter-dock">
+          <div class="tag-filter-dock" id="tagFilterDock" hidden>
             <div class="tag-category-tabs" id="tagCategoryTabs" role="group" aria-label="Kategorie tagów"></div>
             <div class="tag-cloud" id="tagCloud" aria-label="Lista tagów"></div>
           </div>
@@ -198,7 +155,6 @@
       <div class="cos-wrap cos-wrap--wide">
         <header class="folio-section-head">
           <h2><span class="ink-highlight">Mapa Barovii</span></h2>
-          <p>Interaktywny atlas doliny Barovii w Leaflet.js z siatką hexów, strefami wpływów, znacznikami kluczowych lokacji oraz trasowaniem Starej Drogi Svalich wspomaganym przez ELK.js.</p>
         </header>
 
         <div class="module-frame-wrap">
@@ -206,7 +162,6 @@
             <iframe id="mapaFrame" data-src="./Mapa/" title="Interaktywna mapa Barovii — Curse of Strahd" allowfullscreen></iframe>
           </div>
           <div class="module-frame-foot">
-            <span>Obsługuje nakładki regionów, siatkę hexów, edycję znaczników oraz optymalizację ELK.js.</span>
             <a class="press-btn press-btn--crimson press-btn--sm" href="./Mapa/" target="_blank" rel="noopener noreferrer">Otwórz Mapę w osobnym oknie ↗</a>
           </div>
         </div>
@@ -218,7 +173,6 @@
       <div class="cos-wrap cos-wrap--wide">
         <header class="folio-section-head">
           <h2><span class="ink-highlight">Notatki i Sieć Powiązań</span></h2>
-          <p>Graf zależności łączący pięcioro bohaterów drużyny z mieszkańcami Barovii, Strahdem von Zarovichem, Madame Evą oraz lokacjami kampanii w układach ELK.js.</p>
         </header>
 
         <div class="module-frame-wrap">
@@ -226,7 +180,6 @@
             <iframe id="notatkiFrame" data-src="./Notatki/" title="Graf powiązań kampanii Curse of Strahd" allowfullscreen></iframe>
           </div>
           <div class="module-frame-foot">
-            <span>Kliknij dowolny węzeł lub relację, aby otworzyć kartę wpisu i zmieniać algorytmy układu ELK.js.</span>
             <a class="press-btn press-btn--crimson press-btn--sm" href="./Notatki/" target="_blank" rel="noopener noreferrer">Otwórz Notatki w osobnym oknie ↗</a>
           </div>
         </div>
@@ -245,10 +198,9 @@
           <aside class="lore-rail" aria-label="Kategorie kompendium">
             <label class="lore-search-box">
               <span class="sr-only">Szukaj w kompendium Barovii</span>
-              <input id="loreSearch" type="search" placeholder="Szukaj hasła (/)…" autocomplete="off" />
+              <input id="loreSearch" type="search" placeholder="Szukaj hasła…" autocomplete="off" />
             </label>
             <div class="lore-categories" id="loreCategories"></div>
-            <p class="lore-rail-hint">Naciśnij <code>/</code>, aby przefiltrować spis haseł.</p>
           </aside>
 
           <section class="lore-index" aria-label="Spis haseł">

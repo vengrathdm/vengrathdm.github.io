@@ -9,8 +9,6 @@ const el = (tag, cls, text) => {
   return node;
 };
 
-const STORAGE_KEY_CHRONICLE = "curse-of-strahd.chronicle.v1";
-
 const state = {
   manifest: null,
   content: null,
@@ -31,23 +29,6 @@ const state = {
     activeId: null
   }
 };
-
-function readStorage(key, fallback) {
-  try {
-    const raw = localStorage.getItem(key);
-    return raw ? JSON.parse(raw) : fallback;
-  } catch {
-    return fallback;
-  }
-}
-
-function writeStorage(key, val) {
-  try {
-    localStorage.setItem(key, JSON.stringify(val));
-  } catch {
-    /* ignore storage quota failures */
-  }
-}
 
 async function fetchJson(url) {
   const res = await fetch(url, { cache: "no-store" });
@@ -219,37 +200,21 @@ function initPostaci() {
 }
 
 /* ===== 03. KRONIKA (42 sessions preserved) ===== */
-function getChronicleData() {
-  return readStorage(STORAGE_KEY_CHRONICLE, null) || state.chronicle;
-}
-
-function saveChronicleData(chr) {
-  state.chronicle = chr;
-  writeStorage(STORAGE_KEY_CHRONICLE, chr);
-}
-
-function populateArchivistSelects(chr) {
-  $("#archNewChapter").innerHTML = (chr.chapters || []).map((c) => `<option value="${esc(c.id)}">${esc(c.title)}</option>`).join("");
-  $("#archTagCategory").innerHTML = (chr.tagCategories || []).map((c) => `<option value="${esc(c.id)}">${esc(c.glyph)} ${esc(c.label)}</option>`).join("");
-
-  const sessions = chr.sessions || [];
-  const sessOpts = sessions.map((s) => `<option value="${s.sessionNumber}">Sesja ${String(s.sessionNumber).padStart(2, "0")} — ${esc(s.title)}</option>`).join("");
-  $("#archSessionSelect").innerHTML = sessOpts;
-  $("#archYtSessionSelect").innerHTML = sessOpts;
-  $("#archNewNum").value = String(sessions.length);
-}
-
 function renderChronicle() {
-  const chr = getChronicleData();
+  const chr = state.chronicle;
   if (!chr) return;
 
   $("#chronicleDesc").textContent = chr.description || "";
   if (chr.playlistUrl) $("#chroniclePlaylistBtn").href = chr.playlistUrl;
-  populateArchivistSelects(chr);
 
   const sessions = chr.sessions || [];
   const chapters = chr.chapters || [];
   const catMap = new Map((chr.tagCategories || []).map((c) => [c.id, c]));
+  const hasAnyTags = sessions.some((s) => (s.tags || []).length > 0);
+  if (!hasAnyTags) {
+    state.chronicleFilters.tagCategory = "all";
+    state.chronicleFilters.tagLabel = null;
+  }
 
   const pillsHost = $("#chapterPills");
   pillsHost.replaceChildren();
@@ -287,53 +252,61 @@ function renderChronicle() {
     jumpStrip.appendChild(chip);
   });
 
+  const tagDock = $("#tagFilterDock");
   const catHost = $("#tagCategoryTabs");
-  catHost.replaceChildren();
-  const allCat = el("button", "tag-cat-tab", "Wszystkie kategorie");
-  allCat.type = "button";
-  allCat.setAttribute("aria-pressed", String(state.chronicleFilters.tagCategory === "all"));
-  allCat.onclick = () => {
-    state.chronicleFilters.tagCategory = "all";
-    state.chronicleFilters.tagLabel = null;
-    renderChronicle();
-  };
-  catHost.appendChild(allCat);
+  const tagCloud = $("#tagCloud");
+  if (tagDock) tagDock.hidden = !hasAnyTags;
 
-  (chr.tagCategories || []).forEach((cat) => {
-    const b = el("button", "tag-cat-tab", `${cat.glyph} ${cat.label}`);
-    b.type = "button";
-    b.setAttribute("aria-pressed", String(state.chronicleFilters.tagCategory === cat.id));
-    b.onclick = () => {
-      state.chronicleFilters.tagCategory = state.chronicleFilters.tagCategory === cat.id ? "all" : cat.id;
+  if (hasAnyTags) {
+    catHost.replaceChildren();
+    const allCat = el("button", "tag-cat-tab", "Wszystkie kategorie");
+    allCat.type = "button";
+    allCat.setAttribute("aria-pressed", String(state.chronicleFilters.tagCategory === "all"));
+    allCat.onclick = () => {
+      state.chronicleFilters.tagCategory = "all";
       state.chronicleFilters.tagLabel = null;
       renderChronicle();
     };
-    catHost.appendChild(b);
-  });
+    catHost.appendChild(allCat);
 
-  const tagMap = new Map();
-  sessions.forEach((s) => {
-    (s.tags || []).forEach((t) => {
-      if (state.chronicleFilters.tagCategory !== "all" && t.category !== state.chronicleFilters.tagCategory) return;
-      const key = `${t.category}|${t.label}`;
-      tagMap.set(key, (tagMap.get(key) || 0) + 1);
+    (chr.tagCategories || []).forEach((cat) => {
+      const b = el("button", "tag-cat-tab", `${cat.glyph} ${cat.label}`);
+      b.type = "button";
+      b.setAttribute("aria-pressed", String(state.chronicleFilters.tagCategory === cat.id));
+      b.onclick = () => {
+        state.chronicleFilters.tagCategory = state.chronicleFilters.tagCategory === cat.id ? "all" : cat.id;
+        state.chronicleFilters.tagLabel = null;
+        renderChronicle();
+      };
+      catHost.appendChild(b);
     });
-  });
 
-  const tagCloud = $("#tagCloud");
-  tagCloud.replaceChildren();
-  [...tagMap.entries()].forEach(([key, count]) => {
-    const [catId, label] = key.split("|");
-    const cat = catMap.get(catId);
-    const b = el("button", "tag-filter-pill", `${cat?.glyph || "✦"} ${label} (${count})`);
-    b.type = "button";
-    b.setAttribute("aria-pressed", String(state.chronicleFilters.tagLabel === label));
-    b.onclick = () => {
-      state.chronicleFilters.tagLabel = state.chronicleFilters.tagLabel === label ? null : label;
-      renderChronicle();
-    };
-    tagCloud.appendChild(b);
-  });
+    const tagMap = new Map();
+    sessions.forEach((s) => {
+      (s.tags || []).forEach((t) => {
+        if (state.chronicleFilters.tagCategory !== "all" && t.category !== state.chronicleFilters.tagCategory) return;
+        const key = `${t.category}|${t.label}`;
+        tagMap.set(key, (tagMap.get(key) || 0) + 1);
+      });
+    });
+
+    tagCloud.replaceChildren();
+    [...tagMap.entries()].forEach(([key, count]) => {
+      const [catId, label] = key.split("|");
+      const cat = catMap.get(catId);
+      const b = el("button", "tag-filter-pill", `${cat?.glyph || "✦"} ${label} (${count})`);
+      b.type = "button";
+      b.setAttribute("aria-pressed", String(state.chronicleFilters.tagLabel === label));
+      b.onclick = () => {
+        state.chronicleFilters.tagLabel = state.chronicleFilters.tagLabel === label ? null : label;
+        renderChronicle();
+      };
+      tagCloud.appendChild(b);
+    });
+  } else {
+    catHost.replaceChildren();
+    tagCloud.replaceChildren();
+  }
 
   const q = state.chronicleFilters.query.trim().toLocaleLowerCase();
   const filtered = sessions.filter((s) => {
@@ -353,7 +326,6 @@ function renderChronicle() {
 
   const listHost = $("#chronicleList");
   listHost.replaceChildren();
-  const archOpen = !$("#archivistPanel").hidden;
 
   chapters.forEach((ch) => {
     const groupSessions = filtered.filter((s) => s.chapterId === ch.id);
@@ -377,36 +349,22 @@ function renderChronicle() {
       titleEl.innerHTML = highlightText(s.title, q);
       info.appendChild(titleEl);
 
-      const tagsWrap = el("div", "chronicle-session__tags");
-      (s.tags || []).forEach((t, tIdx) => {
-        const cat = catMap.get(t.category);
-        const chip = el("span", "session-tag", `${cat?.glyph || "✦"} ${t.label}`);
-        chip.style.setProperty("--tag-color", cat?.color || "#8f1926");
-        chip.onclick = (e) => {
-          e.stopPropagation();
-          state.chronicleFilters.tagCategory = t.category;
-          state.chronicleFilters.tagLabel = t.label;
-          renderChronicle();
-        };
-        if (archOpen) {
-          const rm = el("button", "session-tag__remove", "×");
-          rm.type = "button";
-          rm.setAttribute("aria-label", `Usuń tag ${t.label}`);
-          rm.onclick = (e) => {
+      if ((s.tags || []).length) {
+        const tagsWrap = el("div", "chronicle-session__tags");
+        s.tags.forEach((t) => {
+          const cat = catMap.get(t.category);
+          const chip = el("span", "session-tag", `${cat?.glyph || "✦"} ${t.label}`);
+          chip.style.setProperty("--tag-color", cat?.color || "#8f1926");
+          chip.onclick = (e) => {
             e.stopPropagation();
-            const cur = getChronicleData();
-            const target = cur.sessions.find((x) => x.sessionNumber === s.sessionNumber);
-            if (target) {
-              target.tags.splice(tIdx, 1);
-              saveChronicleData(cur);
-              renderChronicle();
-            }
+            state.chronicleFilters.tagCategory = t.category;
+            state.chronicleFilters.tagLabel = t.label;
+            renderChronicle();
           };
-          chip.appendChild(rm);
-        }
-        tagsWrap.appendChild(chip);
-      });
-      info.appendChild(tagsWrap);
+          tagsWrap.appendChild(chip);
+        });
+        info.appendChild(tagsWrap);
+      }
       head.appendChild(info);
 
       const body = el("div", "chronicle-session__body");
@@ -477,78 +435,6 @@ function initKronika() {
     state.chronicleFilters = { chapterId: "all", tagCategory: "all", tagLabel: null, query: "" };
     $("#chronicleSearch").value = "";
     renderChronicle();
-  };
-
-  $("#toggleArchivistBtn").onclick = () => {
-    const panel = $("#archivistPanel");
-    const open = panel.hidden;
-    panel.hidden = !open;
-    $("#toggleArchivistBtn").setAttribute("aria-expanded", String(open));
-    renderChronicle();
-  };
-
-  $("#addSessionForm").onsubmit = (e) => {
-    e.preventDefault();
-    const cur = JSON.parse(JSON.stringify(getChronicleData()));
-    const num = Number($("#archNewNum").value);
-    const yt = $("#archNewYt").value.trim();
-    cur.sessions.push({
-      sessionNumber: Number.isFinite(num) ? num : cur.sessions.length,
-      chapterId: $("#archNewChapter").value,
-      title: $("#archNewTitle").value.trim(),
-      description: $("#archNewDesc").value.trim(),
-      tags: [],
-      videos: yt ? [{ label: "Nagranie sesji", url: yt }] : []
-    });
-    cur.sessions.sort((a, b) => a.sessionNumber - b.sessionNumber);
-    saveChronicleData(cur);
-    e.target.reset();
-    renderChronicle();
-  };
-
-  $("#addTagForm").onsubmit = (e) => {
-    e.preventDefault();
-    const cur = JSON.parse(JSON.stringify(getChronicleData()));
-    const num = Number($("#archSessionSelect").value);
-    const target = cur.sessions.find((s) => s.sessionNumber === num);
-    if (!target) return;
-    target.tags.push({ category: $("#archTagCategory").value, label: $("#archTagLabel").value.trim() });
-    saveChronicleData(cur);
-    $("#archTagLabel").value = "";
-    renderChronicle();
-  };
-
-  $("#addYtForm").onsubmit = (e) => {
-    e.preventDefault();
-    const cur = JSON.parse(JSON.stringify(getChronicleData()));
-    const num = Number($("#archYtSessionSelect").value);
-    const target = cur.sessions.find((s) => s.sessionNumber === num);
-    if (!target) return;
-    target.videos = target.videos || [];
-    target.videos.push({
-      label: $("#archYtLabel").value.trim() || "Nagranie dodatkowe",
-      url: $("#archYtUrl").value.trim()
-    });
-    saveChronicleData(cur);
-    $("#archYtUrl").value = "";
-    renderChronicle();
-  };
-
-  $("#resetChronicleBtn").onclick = () => {
-    localStorage.removeItem(STORAGE_KEY_CHRONICLE);
-    fetchJson("./chronicle.json").then((fresh) => {
-      state.chronicle = fresh;
-      renderChronicle();
-    });
-  };
-
-  $("#exportChronicleBtn").onclick = () => {
-    const blob = new Blob([JSON.stringify(getChronicleData(), null, 2) + "\n"], { type: "application/json" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "chronicle.json";
-    a.click();
-    URL.revokeObjectURL(a.href);
   };
 }
 

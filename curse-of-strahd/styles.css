@@ -704,64 +704,6 @@ body {
 }
 
 /* ===== 03. KRONIKA ===== */
-.archivist-panel {
-  margin-bottom: 28px;
-  border-top-color: var(--crimson);
-}
-
-.archivist-head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 14px;
-  margin-bottom: 20px;
-}
-
-.archivist-head h3 {
-  margin: 0 0 4px;
-}
-
-.archivist-head p {
-  margin: 0;
-  color: var(--ink-soft);
-}
-
-.archivist-head__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.archivist-forms {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-}
-
-.archivist-form {
-  border: 1px solid var(--rule);
-  background: var(--paper);
-  padding: 18px;
-  display: grid;
-  gap: 10px;
-  align-content: start;
-}
-
-.archivist-form h4 {
-  margin: 0;
-  font-family: var(--font-display);
-  color: var(--crimson-deep);
-}
-
-.archivist-form label {
-  display: grid;
-  gap: 5px;
-  font-family: var(--font-ui);
-  font-size: 0.76rem;
-  font-weight: 600;
-  color: var(--ink-soft);
-}
-
 input,
 select,
 textarea {
@@ -910,14 +852,6 @@ textarea:focus {
   font-size: 0.72rem;
 }
 
-.session-tag__remove {
-  border: 0;
-  background: transparent;
-  color: var(--crimson);
-  cursor: pointer;
-  padding: 0 2px;
-}
-
 .chronicle-session__body {
   padding: 16px 20px 20px;
   border-top: 1px solid var(--rule);
@@ -967,7 +901,7 @@ textarea:focus {
 .module-frame-foot {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
   gap: 12px;
   padding-top: 14px;
@@ -1012,12 +946,6 @@ textarea:focus {
   background: var(--crimson);
   border-color: var(--crimson-deep);
   color: var(--paper);
-}
-
-.lore-rail-hint {
-  font-family: var(--font-ui);
-  font-size: 0.74rem;
-  color: var(--ink-muted);
 }
 
 .lore-index__head {
@@ -1370,7 +1298,6 @@ dialog.character-modal::backdrop {
   .broadsheet-cover,
   .editorial-spread,
   .pillar-captions,
-  .archivist-forms,
   .lore-broadsheet,
   .status-split,
   .character-modal__card {
