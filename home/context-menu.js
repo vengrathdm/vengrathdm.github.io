@@ -60,6 +60,13 @@ export function createContextMenu({
     contextMenu.hidden = false;
     contextMenu.classList.add("is-open");
 
+    // Expand the search control whenever the context menu is opened.
+    const searchTrigger = contextMenu.querySelector("#search-mount .archive-search-open");
+    const searchInput = contextMenu.querySelector("#search-mount .morph-search input");
+    if (searchTrigger && searchInput?.closest(".morph-search")?.dataset.open !== "true") {
+      searchTrigger.click();
+    }
+
     const padding = 10;
     const rect = contextMenu.getBoundingClientRect();
     contextMenu.style.left = `${Math.max(padding, Math.min(x, innerWidth - rect.width - padding))}px`;
