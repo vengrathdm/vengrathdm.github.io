@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a0708">
   <title>Sieć powiązań — Tor-O-Gon</title>
-  <meta name="description" content="Archiwum relacji i powiązań kampanii Tor-O-Gon w Ravenlofcie z automatycznym rozmieszczaniem ELK.js.">
+  <meta name="description" content="Archiwum relacji i powiązań kampanii Tor-O-Gon w Ravenlofcie.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&amp;family=Syne:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&amp;family=Syne:wght@600;700;800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script defer src="https://unpkg.com/cytoscape@3.30.4/dist/cytoscape.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/elkjs@0.9.3/lib/elk.bundled.js"></script>
@@ -43,7 +43,7 @@
       <section class="tab-panel" id="viewPanel" role="tabpanel">
         <div class="panel-title">
           <h2>Konfiguracja widoku</h2>
-          <span id="activeViewLabel" class="eyebrow">ELK · Warstwowy</span>
+          <span id="activeViewLabel" class="eyebrow">Warstwowy</span>
         </div>
 
         <label class="search-label">
@@ -53,13 +53,13 @@
         </label>
 
         <div class="control-group">
-          <h3>Układ grafu (ELK.js)</h3>
-          <div class="segmented" id="layoutModeGroup" role="group" aria-label="Algorytm rozmieszczania węzłów">
+          <h3>Układ grafu</h3>
+          <div class="segmented" id="layoutModeGroup" role="group" aria-label="Rozmieszczanie węzłów">
             <button type="button" data-layout="elk-layered" aria-pressed="true">Warstwowy</button>
             <button type="button" data-layout="elk-stress" aria-pressed="false">Naprężeniowy</button>
             <button type="button" data-layout="elk-radial" aria-pressed="false">Promienisty</button>
           </div>
-          <button id="autoLayoutElk" type="button" class="primary-button">Rozmieść automatycznie (ELK)</button>
+          <button id="autoLayoutElk" type="button" class="primary-button">Rozmieść automatycznie</button>
         </div>
 
         <div class="control-group filter-category-group">

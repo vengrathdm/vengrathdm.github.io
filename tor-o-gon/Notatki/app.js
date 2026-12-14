@@ -432,12 +432,12 @@ async function runElkLayout(mode = currentLayoutMode, fit = true) {
 
   const label = $("activeViewLabel");
   const modeName = {
-    "elk-layered": "ELK · Warstwowy",
-    "elk-stress": "ELK · Naprężeniowy",
-    "elk-radial": "ELK · Promienisty",
+    "elk-layered": "Warstwowy",
+    "elk-stress": "Naprężeniowy",
+    "elk-radial": "Promienisty",
     force: "Siłowy",
     manual: "Ręczny"
-  }[mode] || "ELK";
+  }[mode] || "Warstwowy";
   if (label) label.textContent = modeName;
 
   if (mode === "manual") {
@@ -1257,7 +1257,7 @@ $("autoLayoutElk").onclick = async () => {
     e.position = null;
   });
   await runElkLayout(currentLayoutMode, true);
-  toast("Przeliczono pozycje węzłów przy użyciu ELK.js.");
+  toast("Rozmieszczono węzły na planszy.");
 };
 
 $("entitySearch").addEventListener("input", () => {
@@ -1484,7 +1484,7 @@ window.addEventListener("message", (event) => {
 
 async function init() {
   if (typeof window.cytoscape !== "function") {
-    toast("Nie udało się załadować biblioteki Cytoscape.");
+    toast("Nie udało się załadować widoku sieci powiązań.");
     return;
   }
 

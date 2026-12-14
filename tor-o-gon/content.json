@@ -6,6 +6,36 @@
     "subtitle": "Domena Grozy · Ravenloft",
     "kicker": "D&D 5E · RAVENLOFT · DOMENA GROZY · W PRZYGOTOWANIU",
     "heroLead": "Najtęższy umysł świata, w którym nauka nie znała granic, skazany na panowanie nad neolitycznym plemieniem pośród mgieł Ravenloftu. Nikt tu nie potrafi nawet wymówić jego imienia.",
+    "introAccordion": [
+      {
+        "heading": "Tor-O-Gon",
+        "caption": "Doktor Egon pośród mgieł — samotny prawodawca spoglądający na ludzi zależnych od jego woli, lecz ślepych na jego nauki.",
+        "image": "./res/graphics/hero-tor-o-gon.jpg",
+        "position": "78% 22%",
+        "tone": "#1d1b18"
+      },
+      {
+        "heading": "Wrak Postępu",
+        "caption": "Pęknięte koła, stopiona krzemionka i żużel dawnych prób — pomniki świata, który nie pozwala przekroczyć epoki kamienia.",
+        "image": "./res/graphics/hero-tor-o-gon.jpg",
+        "position": "24% 38%",
+        "tone": "#172022"
+      },
+      {
+        "heading": "Zakazane Relikty",
+        "caption": "Kawałki obcego szkła i osmalonego brązu leżące w popiele u stóp bazaltowych głazów jako święte tabu plemienia.",
+        "image": "./res/graphics/lore-banner-relics.jpg",
+        "position": "center",
+        "tone": "#1f1814"
+      },
+      {
+        "heading": "Kotlina Mgły",
+        "caption": "Zamknięty krąg czarnych grani i białych ścian na skraju doliny — miejsce, skąd nie ucieka ani umysł, ani ogień.",
+        "image": "./Mapa/map.jpg",
+        "position": "center",
+        "tone": "#15191a"
+      }
+    ],
     "pillars": [
       {
         "tag": "HISTORIA",
@@ -15,7 +45,7 @@
       {
         "tag": "GRZECH",
         "title": "Poświęcenie Człowieczeństwa w Imię Postępu",
-        "body": "Egon uważał się za jednostkę stojącą ponad moralnością, ponieważ w własnym mniemaniu służył wyższemu, uniwersalnemu celowi. Ludzkie cierpienie było dla niego wyłącznie zmienną w równaniu, a krzywda całych populacji — kosztem kalibracji. Mroczne Moce nie zlekceważyły tej pychy: zamiast zabrać mu geniusz, odebrały mu świat zdolny go udźwignąć."
+        "body": "Egon uważał się za jednostkę stojącą ponad moralnością, ponieważ we własnym mniemaniu służył wyższemu, uniwersalnemu celowi. Ludzkie cierpienie było dla niego wyłącznie zmienną w równaniu, a krzywda całych populacji — kosztem kalibracji. Mroczne Moce nie zlekceważyły tej pychy: zamiast zabrać mu geniusz, odebrały mu świat zdolny go udźwignąć."
       },
       {
         "tag": "TRAGICZNA KLĄTWA",
@@ -100,6 +130,8 @@
       "id": "arch-lowca-mgly",
       "title": "Łowca spod Mgły",
       "role": "Tropiciel · Zwiadowca Krawędzi",
+      "image": "./res/graphics/arch-lowca.jpg",
+      "tone": "#182326",
       "hook": "Znasz ścieżki blisko białej ściany na skraju doliny i widziałeś, jak głód wypycha zwierzynę ku kręgom kamieni. Nie ufasz głosowi ze szczytu, ale wiesz, że bez jego znaków zimy nie przetrwa nikt.",
       "equipment": "Krzemienna włócznia, nóż z odłupanego obsydianu, skórzany bukłak, trofeum z kości",
       "relationToLord": "Zmuszony oddawać najtłustszą zdobycz ludziom przynoszącym kamienne tabliczki Tor-O-Gona."
@@ -108,6 +140,8 @@
       "id": "arch-szeptacz-ognia",
       "title": "Szeptacz Ognia",
       "role": "Szaman · Powiernik Pieśni i Popiołu",
+      "image": "./res/graphics/arch-szeptacz.jpg",
+      "tone": "#281812",
       "hook": "Zapamiętujesz historię plemienia w znakach ochry na skórze i wiesz, które kamienne kręgi są przeklęte. Tor-O-Gon nazywa Twoje pieśni zabobonem — ale gdy jego przyrządy pękają, to Ty uspokajasz przerażonych ludzi.",
       "equipment": "Sakiewka z czerwoną ochrą, krzesiwo z pirytu i krzemienia, kościany flet rytualny",
       "relationToLord": "Jedyny autorytet duchowy konkurujący nieśmiało z nieomylnością Mrocznego Władcy."
@@ -116,6 +150,8 @@
       "id": "arch-uczen-kola",
       "title": "Uczeń Pękniętego Koła",
       "role": "Rzemieślnik · Nosiciel Blizn po Próbach",
+      "image": "./res/graphics/arch-uczen.jpg",
+      "tone": "#142423",
       "hook": "Tor-O-Gon wybrał Cię spośród młodych, bo dostrzegł u Ciebie zręczne palce. Uczył Cię liczyć na węzłach i rysować linie w popiele — aż jeden z jego pomysłów spłonął na Twoich oczach.",
       "equipment": "Pęknięty pręt miedziano-kamienny, wiertło łukowe do kości, rylec ze zwierzęcego rogu",
       "relationToLord": "Nosisz na sobie zarówno ślad jego fascynacji ludzkim potencjałem, jak i strach przed kolejnym eksperymentem."
@@ -124,6 +160,8 @@
       "id": "arch-wyrzutek-kregu",
       "title": "Wyrzutek z Kręgu Kości",
       "role": "Obcy · Ocalały z Zapomnianego Koczowiska",
+      "image": "./res/graphics/arch-wyrzutek.jpg",
+      "tone": "#1c1b19",
       "hook": "Nie urodziłeś się w Osadzie Pierwszego Ognia — może przywiodła Cię Mgła, a może przetrwałeś upadek innej grupy, którą Egon spisał kiedyś na straty w imię swojej kolejnej próby.",
       "equipment": "Ciężka maczuga z poroża, skórzany pancerz utwardzany żywicą, krzemienne groty",
       "relationToLord": "Widzisz w Tor-O-Gonie nie boga i nie mądrego wodza, lecz samotnego szaleńca uwięzionego na własnym szczycie."
@@ -132,7 +170,7 @@
   "status": {
     "badge": "W PRZYGOTOWANIU · PRZED SESJĄ ZERO",
     "headline": "Mgły dopiero formują dolinę",
-    "summary": "Kampania Tor-O-Gon znajduje się na etapie przygotowań przed pierwszą sesją. Archiwum zawiera już kompletny zarys Domeny Grozy, mapę taktyczną w Leaflet.js, graf powiązań w Cytoscape + ELK.js oraz jawne kompendium Lore dla graczy szykujących postaci do świata epoki kamienia.",
+    "summary": "Kampania Tor-O-Gon znajduje się na etapie przygotowań przed pierwszą sesją. Archiwum zawiera kompletny zarys Domeny Grozy, mapę doliny, sieć powiązań oraz jawne kompendium wiedzy dla graczy szykujących postaci do świata epoki kamienia.",
     "metrics": [
       { "value": "0", "label": "Rozegranych sesji" },
       { "value": "0", "label": "Powołanych postaci graczy" },
@@ -169,8 +207,8 @@
       },
       {
         "id": "chk-origins",
-        "title": "Powołanie postaci graczy w sekcji Postaci",
-        "note": "Dobór archetypów pochodzenia, relacji z Plemieniem Pierwszego Ognia i ról w drużynie."
+        "title": "Wybór archetypów pochodzenia przed Sesją Zero",
+        "note": "Dobór ról w Plemieniu Pierwszego Ognia, narzędzi z krzemienia i osobistych więzi z Tor-O-Gonem."
       },
       {
         "id": "chk-limits",
@@ -184,8 +222,8 @@
       },
       {
         "id": "chk-session1",
-        "title": "Wyznaczenie daty Sesji 01 i uruchomienie Kroniki",
-        "note": "Pierwszy wpis w Kronice po rozegraniu otwarcia kampanii oraz dodanie nagrania wideo."
+        "title": "Wyznaczenie daty Sesji 01 i otwarcie Kroniki",
+        "note": "Pierwszy wpis w Kronice po rozegraniu otwarcia kampanii oraz publikacja nagrania wideo."
       }
     ],
     "acts": [

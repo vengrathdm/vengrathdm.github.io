@@ -136,7 +136,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   right: 14px;
   width: 344px;
   max-width: calc(100vw - 28px);
-  max-height: calc(100vh - 28px);
+  max-height: calc(100svh - 28px);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -444,7 +444,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   left: calc(16px + var(--brand-panel-width) + 14px);
   right: 368px;
   bottom: 18px;
-  max-height: 55vh;
+  max-height: 55svh;
   overflow: auto;
   padding: 14px;
 }
@@ -563,7 +563,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   left: 50%;
   transform: translate(-50%, -50%);
   width: min(860px, calc(100vw - 28px));
-  max-height: calc(100vh - 30px);
+  max-height: calc(100svh - 30px);
   overflow: auto;
   padding: 18px;
 }
@@ -643,9 +643,9 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 }
 
 @media (max-width: 800px) {
-  .control-window { top: auto; right: 8px; bottom: 8px; width: min(360px, calc(100vw - 16px)); max-height: 55vh; }
-  .dossier-window { top: 68px; left: 8px; bottom: calc(55vh + 16px); width: min(var(--brand-panel-width), calc(100vw - 16px)); }
-  .legend { left: 8px; right: 8px; bottom: calc(55vh + 16px); }
+  .control-window { top: auto; right: 8px; bottom: 8px; width: min(360px, calc(100vw - 16px)); max-height: 55svh; }
+  .dossier-window { top: 68px; left: 8px; bottom: calc(55svh + 16px); width: min(var(--brand-panel-width), calc(100vw - 16px)); }
+  .legend { left: 8px; right: 8px; bottom: calc(55svh + 16px); }
   #legendContent { grid-template-columns: 1fr; }
   .entity-identity-grid, .description-editor-grid, .entity-style-section .dialog-field-grid { grid-template-columns: 1fr; }
 }

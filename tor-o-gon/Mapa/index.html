@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mapa Doliny Tor-O-Gona — Ravenloft</title>
-  <meta name="description" content="Interaktywna mapa Doliny Tor-O-Gona z nakładkami hexów, regionami, znacznikami katastrof i trasowaniem ELK.js.">
+  <meta name="description" content="Interaktywna mapa Doliny Tor-O-Gona z regionami, znacznikami katastrof i szlakami doliny.">
   <link rel="stylesheet" href="/core/vendor/leaflet/leaflet.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&amp;family=Syne:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&amp;family=Syne:wght@600;700;800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/map.css">
 </head>
 <body class="tor-o-gon-map-page">
@@ -34,7 +34,7 @@
       </div>
       <label><input type="checkbox" id="politicalLayer" checked> Warstwy plemienne i tabu</label>
       <label><input type="checkbox" id="geographicalLayer" checked> Warstwy geograficzne</label>
-      <label><input type="checkbox" id="routesLayer" checked> Szlaki doliny (ELK)</label>
+      <label><input type="checkbox" id="routesLayer" checked> Szlaki doliny</label>
 
       <div class="layer-name-control-wrap">
         <span class="layer-name-label">Nazwy regionów</span>
@@ -56,7 +56,7 @@
       </div>
 
       <div class="layer-name-control-wrap">
-        <button class="tool-button elk-action-btn" id="optimizeElkMap" type="button">Optymalizuj trasy i etykiety (ELK)</button>
+        <button class="tool-button elk-action-btn" id="optimizeElkMap" type="button">Rozmieść trasy i etykiety</button>
       </div>
     </section>
 

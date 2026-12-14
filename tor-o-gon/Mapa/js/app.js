@@ -793,7 +793,7 @@ import { readJson, writeJson } from "./storage.js";
 
     renderPins();
     if (announce) {
-      setHint("Zoptymalizowano trasy kampanii i rozkład etykiet (ELK.js).");
+      setHint("Zaktualizowano trasy kampanii i rozkład etykiet.");
     }
   }
 
