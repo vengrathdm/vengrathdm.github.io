@@ -189,3 +189,32 @@ button,input{font:inherit}
 @media(prefers-reduced-motion:reduce){
   .home-app .topbar .header-actions .search-mount{transition:none!important}
 }
+
+
+/* Full-screen Voronoi canvas; all home controls live in its context menu. */
+.home-app{height:100dvh}
+.viewport{height:100dvh;flex:1 1 100%;min-height:0}
+.empty-state{inset:0}
+.card-context-menu{
+  width:min(340px,calc(100vw - 20px));
+  max-height:calc(100dvh - 20px);
+  overflow-x:hidden;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+}
+.context-menu-controls{display:flex;flex-direction:column;gap:.55rem;padding:.45rem .45rem .65rem}
+.context-menu-brand{color:#f4f5f7;text-decoration:none;font:1.05rem Voltaire,sans-serif;letter-spacing:.16em;padding:.2rem .25rem .35rem}
+.context-menu-controls .filters{display:flex;flex:0 0 auto;flex-wrap:wrap;align-items:flex-start;gap:.25rem;min-width:0;max-height:34vh;overflow:visible}
+.context-menu-controls .filter-group{max-width:100%}
+.context-menu-controls .filter{font-size:.82rem;padding:.35rem .48rem}
+.context-menu-controls .filter-menu{z-index:1010;max-height:30vh}
+.context-menu-controls .clear-filters{align-self:flex-start}
+.context-menu-controls .header-actions{display:flex;align-items:center;justify-content:space-between;gap:.6rem;width:100%;min-width:0}
+.context-menu-controls .search-mount{flex:1 1 auto;width:auto;max-width:none;min-width:48px;justify-content:flex-end}
+.context-menu-controls .search-mount vengrath-ui{width:100%;min-width:0}
+.context-menu-controls .preview-toggle{flex:0 0 auto}
+.card-context-menu>.context-menu-divider{margin:.25rem .45rem}
+@media(max-width:680px){
+  .card-context-menu{width:min(340px,calc(100vw - 20px));max-height:calc(100dvh - 20px)}
+  .context-menu-controls .filters{max-height:30vh}
+}
