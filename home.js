@@ -115,6 +115,11 @@ const { closeContextMenu, openContextMenu } = createContextMenu({
   contextPreview,
   getRecords: () => records,
   hidePreview,
+  openSearch: () => {
+    if (morphSearch?.dataset.open !== "true") {
+      morphSearch?.querySelector('button:not(.close)')?.click();
+    }
+  },
 });
 
 function visibleRecords() {

@@ -5,6 +5,7 @@ export function createContextMenu({
   contextPreview,
   getRecords,
   hidePreview,
+  openSearch,
 }) {
   let previewReturnFocus = null;
 
@@ -60,12 +61,10 @@ export function createContextMenu({
     contextMenu.hidden = false;
     contextMenu.classList.add("is-open");
 
-    // Expand the search control whenever the context menu is opened.
-    const searchTrigger = contextMenu.querySelector("#search-mount .archive-search-open");
-    const searchInput = contextMenu.querySelector("#search-mount .morph-search input");
-    if (searchTrigger && searchInput?.closest(".morph-search")?.dataset.open !== "true") {
-      searchTrigger.click();
-    }
+    // The search component lives inside VengrathUI's isolated stage, so
+    // open it through the callback supplied by home.js rather than querying
+    // for its internal button from the outer context-menu DOM.
+    openSearch?.();
 
     const padding = 10;
     const rect = contextMenu.getBoundingClientRect();
