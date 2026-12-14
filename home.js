@@ -13,7 +13,22 @@ const $ = (selector) => document.querySelector(selector);
 const viewport = $("#viewport");
 const board = $("#board");
 const filters = $("#filters");
-const search = $("#search");
+let search;
+const searchComponent = VengrathUI.mount("#search-mount", "morphing-search-bar", {
+  theme: "vengrath-editorial",
+});
+await searchComponent.ready;
+search = searchComponent.stage.querySelector('input[type="search"]');
+if (!search) throw new Error("Vengrath UI Morphing Search Bar did not expose its search input.");
+search.placeholder = "Szukaj…";
+search.setAttribute("aria-label", "Szukaj wpisów");
+const searchStage = searchComponent.stage;
+searchStage.style.width = "100%";
+searchStage.style.minWidth = "0";
+const morphSearch = searchStage.querySelector(".morph-search");
+if (morphSearch) morphSearch.style.marginLeft = "auto";
+const searchClose = searchStage.querySelector("button.close");
+
 const emptyState = $("#empty-state");
 const preview = $("#preview");
 const contextMenuElement = $("#card-context-menu");
@@ -212,6 +227,17 @@ search.addEventListener("input", () => {
 
 search.addEventListener("keydown", (event) => {
   if (event.key === "Enter") rebuildSearchResults();
+  if (event.key === "Escape") {
+    syncFilters();
+    hidePreview();
+    rebuildSearchResults();
+  }
+});
+
+searchClose?.addEventListener("click", () => {
+  syncFilters();
+  hidePreview();
+  rebuildSearchResults();
 });
 
 function clearFilters() {
