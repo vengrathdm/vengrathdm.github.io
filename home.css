@@ -171,3 +171,7 @@ button,input{font:inherit}
  .filters{align-items:flex-start;overflow:visible;flex-wrap:wrap;row-gap:.2rem}
  .filter-menu{max-width:calc(100vw - 1.4rem);max-height:52vh}
 }
+
+/* Let the Voronoi board reach both edges of the horizontal scroll viewport. */
+.viewport{mask-image:none;-webkit-mask-image:none}
+.board-wrap{padding-left:0;padding-right:0}
