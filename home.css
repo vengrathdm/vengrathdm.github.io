@@ -39,11 +39,10 @@ button,input{font:inherit}
 .clear-filters[hidden]{display:none}
 .preview-toggle[aria-pressed="true"]{border-color:rgb(230 233 239 / 35%);background:rgb(230 233 239 / 13%);color:#f4f5f7}
 .preview-toggle[aria-pressed="false"]{background:transparent;color:#777d87}
-.search-mount{display:flex;flex:0 1 13rem;align-items:center;gap:.55rem;min-width:9rem;padding:.58rem .75rem;border:1px solid rgb(231 213 180 / 19%);border-radius:3px;background:rgb(8 7 6 / 42%);color:var(--gold)}
-.search-mount:focus-within{border-color:rgb(215 184 120 / 70%);box-shadow:0 0 0 3px rgb(215 184 120 / 10%)}
-.search-mount>span{font:1.5rem/.8 sans-serif}
-.search-mount input{width:100%;min-width:0;padding:0;border:0;outline:0;background:transparent;color:#f4efe5;font-size:.92rem}
-.search-mount input::placeholder{color:#8c857b}
+.header-actions{display:flex;flex:0 0 auto;align-items:center;gap:.65rem;min-width:0}
+.search-mount{display:flex;flex:0 0 48px;align-items:center;justify-content:flex-end;min-width:48px;width:48px;padding:0;border:0;background:transparent;color:var(--gold)}
+.search-mount:focus-within{border:0;box-shadow:none}
+.search-mount vengrath-ui{display:block;width:100%;min-width:0;overflow:visible}
 .viewport{
   position:relative;flex:1 1 auto;min-height:0;height:calc(100dvh - 4.2rem);overflow-x:auto;overflow-y:hidden;
   scrollbar-width:none;cursor:grab;overscroll-behavior:contain;touch-action:pan-x;scroll-behavior:auto;
@@ -90,12 +89,12 @@ button,input{font:inherit}
 .intro-subtitle{position:relative;z-index:1;margin:.7rem 0 0;color:#a5a8ae;font:.62rem "DM Mono",monospace;letter-spacing:.12em}
 .intro-progress{position:relative;z-index:1;width:8rem;height:1px;margin-top:2rem;overflow:hidden;background:rgb(220 224 232 / 14%)}
 .intro-progress span{display:block;width:100%;height:100%;background:#d7b878;transform:scaleX(0);transform-origin:left}
-@media(max-width:900px){.topbar{gap:.75rem;padding-inline:.75rem}.brand{font-size:1rem;letter-spacing:.1em}.brand img{width:2.1rem;height:2.1rem}.search-mount{flex-basis:12rem;min-width:8rem}}
+@media(max-width:900px){.topbar{gap:.75rem;padding-inline:.75rem}.brand{font-size:1rem;letter-spacing:.1em}.brand img{width:2.1rem;height:2.1rem}.header-actions{gap:.55rem}}
 @media(max-width:680px){
  .topbar{display:grid;grid-template-columns:1fr auto;gap:.25rem .75rem;padding:.45rem .7rem .55rem}
  .brand{grid-column:1;grid-row:1;font-size:.95rem}.brand img{width:1.9rem;height:1.9rem}
- .search-mount{grid-column:2;grid-row:1;width:min(43vw,14rem);padding:.5rem .65rem}
- .filters{grid-column:1/-1;grid-row:2;margin-inline:-.1rem;max-width:100%}.filter{padding:.32rem .55rem;font-size:.68rem}.clear-filters{grid-column:1;grid-row:3;justify-self:start}.preview-toggle{grid-column:2;grid-row:3;justify-self:end}
+ .header-actions{grid-column:2;grid-row:1;gap:.45rem}
+ .filters{grid-column:1/-1;grid-row:2;margin-inline:-.1rem;max-width:100%}.filter{padding:.32rem .55rem;font-size:.68rem}.clear-filters{grid-column:1;grid-row:3;justify-self:start}
  .board-wrap{padding:.85rem .7rem 2.5rem}
  .preview{right:.65rem;bottom:2.8rem;width:min(18rem,calc(100vw - 1.3rem))}
  
@@ -176,9 +175,9 @@ button,input{font:inherit}
 .viewport{mask-image:none;-webkit-mask-image:none}
 .board-wrap{padding:0}
 
-/* Vengrath UI Morphing Search Bar mounted in the homepage header. */
-.search-mount{display:flex;flex:0 1 13rem;align-items:center;justify-content:flex-end;min-width:48px;width:13rem;max-width:100%;padding:0;border:0;background:transparent;color:inherit;overflow:visible}
+/* Vengrath UI Morphing Search Bar mounted beside Preview. */
+.search-mount{display:flex;flex:0 0 48px;align-items:center;justify-content:flex-end;min-width:48px;width:48px;max-width:min(13rem,52vw);padding:0;border:0;background:transparent;color:inherit;overflow:visible}
 .search-mount:focus-within{border:0;box-shadow:none}
 .search-mount vengrath-ui{display:block;width:100%;min-width:0;overflow:visible}
-@media(max-width:900px){.search-mount{flex-basis:12rem;width:12rem;min-width:48px}}
-@media(max-width:680px){.search-mount{grid-column:2;grid-row:1;width:min(43vw,14rem);min-width:48px;padding:0}}
+.header-actions{gap:.65rem}
+@media(max-width:680px){.header-actions{grid-column:2;grid-row:1;gap:.45rem}}
