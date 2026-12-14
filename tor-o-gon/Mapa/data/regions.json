@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "metadata": {
+    "id": "tor-o-gon",
+    "name": "Dolina Tor-O-Gona — Domena Grozy",
+    "mapId": "tor-o-gon-map",
+    "updatedAt": "2026-12-14"
+  },
+  "regions": {
+    "political": [
+      {
+        "id": "reg-plemie-ognia",
+        "name": "Ziemie Plemienia Pierwszego Ognia",
+        "color": "#d99b43",
+        "description": "Obszar codziennych łowów, zbieractwa i zimowych szałasów podległy bezpośrednio wskazaniom ze Szczytu Obserwatorium.",
+        "fillStyle": "tint",
+        "hexes": [
+          "A1:1813", "A1:1913", "A1:2013",
+          "A1:1714", "A1:1814", "A1:1914", "A1:2014", "A1:2114",
+          "A1:1815", "A1:1915", "A1:2015",
+          "A1:1916", "A1:2016"
+        ]
+      },
+      {
+        "id": "reg-zakazane-proby",
+        "name": "Strefa Zakazanych Prób",
+        "color": "#c85a32",
+        "description": "Rozbita kotlina i kręgi kamienne oznaczone czerwoną ochrą jako miejsca przeklęte po dawnych katastrofach technicznych.",
+        "fillStyle": "hatch",
+        "hexes": [
+          "A1:1619", "A1:1719", "A1:1819",
+          "A1:1620", "A1:1720", "A1:1820",
+          "A1:1721", "A1:3414", "A1:3514", "A1:3515", "A1:3615"
+        ]
+      }
+    ],
+    "geographical": [
+      {
+        "id": "geo-kociol-obsydianowy",
+        "name": "Kocioł Obsydianowy i Szczyt",
+        "color": "#52c7b8",
+        "description": "Centralny bazaltowy masyw z surowym kamiennym obserwatorium Tor-O-Gona i pozostałościami rozbitej dymarki w dolnym żlebie.",
+        "fillStyle": "tint",
+        "hexes": [
+          "A1:2413", "A1:2513", "A1:2613", "A1:2713",
+          "A1:2414", "A1:2514", "A1:2614", "A1:2714",
+          "A1:2415", "A1:2515", "A1:2615", "A1:2715",
+          "A1:2516", "A1:2616"
+        ]
+      },
+      {
+        "id": "geo-bagna-kosci",
+        "name": "Bagna Kości i Zardzewiałego Zwierciadła",
+        "color": "#5f8c82",
+        "description": "Mokradła na południowym wschodzie, w które plemię wrzuca pęknięte szkło, żużel i szczątki nieudanych urządzeń.",
+        "fillStyle": "tint",
+        "hexes": [
+          "A1:3322", "A1:3422", "A1:3522", "A1:3622",
+          "A1:3323", "A1:3423", "A1:3523", "A1:3623", "A1:3723",
+          "A1:3424", "A1:3524", "A1:3624", "A1:3724",
+          "A1:3525", "A1:3625"
+        ]
+      }
+    ]
+  },
+  "markers": [
+    {
+      "id": "pin-obserwatorium",
+      "name": "Szczyt Obserwatorium Tor-O-Gona",
+      "style": "landmark",
+      "color": "#52c7b8",
+      "description": "Samotna bazaltowa grań pośrodku doliny. Tu Doktor Egon wykreśla w skale rysunki urządzeń, których ten świat nie pozwala zbudować.",
+      "hex": "A1:2615"
+    },
+    {
+      "id": "pin-osada-ognia",
+      "name": "Osada Pierwszego Ognia",
+      "style": "settlement",
+      "color": "#d99b43",
+      "description": "Główne zimowisko plemienia zależnego od wytycznych Tor-O-Gona: szałasy z żerdzi i skór wokół wspólnych palenisk.",
+      "hex": "A1:1914"
+    },
+    {
+      "id": "pin-dolina-kol",
+      "name": "Dolina Pękniętych Kół",
+      "style": "ruin",
+      "color": "#c85a32",
+      "description": "Kamienisty wąwóz pełen osmalonych osi dębowych i rozłupanych głazów — świadek katastrofy Próby 01.",
+      "hex": "A1:1720"
+    },
+    {
+      "id": "pin-krag-tabu",
+      "name": "Krąg Krzemiennych Tabu",
+      "style": "landmark",
+      "color": "#ece5d8",
+      "description": "Megalityczny pierścień na północnym wschodzie, gdzie szamani ostrzegają młodych przed dotykaniem obcych kształtów.",
+      "hex": "A1:3515"
+    },
+    {
+      "id": "pin-bagno-zwierciadla",
+      "name": "Bagno Zardzewiałego Zwierciadła",
+      "style": "natural",
+      "color": "#52c7b8",
+      "description": "Grzęzawisko zatruwane okresowo żużlem i pełne szczątków Rozbitej Soczewki Egona z Próby 02.",
+      "hex": "A1:3624"
+    },
+    {
+      "id": "pin-jaskinia-rytow",
+      "name": "Jaskinia Rytów Ochry",
+      "style": "natural",
+      "color": "#d99b43",
+      "description": "Wysokie jaskinie u źródeł rzeki przechowujące malowidła najstarszych wspomnień sprzed zniekształcenia imienia Doktora Egona.",
+      "hex": "A1:1007"
+    },
+    {
+      "id": "pin-wawoz-mgly",
+      "name": "Wąwóz Granicznej Mgły",
+      "style": "standard",
+      "color": "#89a8b8",
+      "description": "Południowa gardziel, gdzie biała ściana Mgły Ravenloftu zamyka wyjście z doliny i niesie obce echa.",
+      "hex": "A1:2629"
+    }
+  ],
+  "routes": [
+    {
+      "id": "rt-osada-obserwatorium",
+      "from": "pin-osada-ognia",
+      "to": "pin-obserwatorium",
+      "label": "Podejście Daniny na Szczyt",
+      "color": "#52c7b8"
+    },
+    {
+      "id": "rt-osada-kola",
+      "from": "pin-osada-ognia",
+      "to": "pin-dolina-kol",
+      "label": "Zakazany Szlak Próby 01",
+      "color": "#c85a32"
+    },
+    {
+      "id": "rt-osada-tabu",
+      "from": "pin-osada-ognia",
+      "to": "pin-krag-tabu",
+      "label": "Ścieżka Starszyzny do Kręgu",
+      "color": "#d99b43"
+    },
+    {
+      "id": "rt-tabu-bagno",
+      "from": "pin-krag-tabu",
+      "to": "pin-bagno-zwierciadla",
+      "label": "Szlak Odrzucania Złomu",
+      "color": "#5f8c82"
+    }
+  ],
+  "markerEdits": false
+}

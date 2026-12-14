@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Tor-O-Gon — Domena Grozy Ravenloft · Vengrath</title>
+  <meta name="description" content="Tor-O-Gon — kampania D&amp;D 5e w sferze Ravenloft w przygotowaniu. Geniusz uwięziony w epoce kamienia, mapa doliny w Leaflet.js, sieć powiązań w Cytoscape + ELK.js oraz kompendium gracza." />
+  <meta name="theme-color" content="#0d0c0b" />
+  <link rel="preload" as="image" href="./res/graphics/hero-tor-o-gon.jpg" fetchpriority="high" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&amp;family=Syne:wght@600;700;800&amp;display=swap" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="tog-body">
+  <canvas id="mistCanvas" aria-hidden="true"></canvas>
+
+  <div id="veilTransition" class="veil-transition" aria-hidden="true">
+    <span class="veil-band" style="--band-delay:0ms;--band-tint:rgba(200,90,50,0.22)"></span>
+    <span class="veil-band" style="--band-delay:45ms;--band-tint:rgba(82,199,184,0.16)"></span>
+    <span class="veil-band" style="--band-delay:90ms;--band-tint:rgba(217,155,67,0.18)"></span>
+  </div>
+
+  <header class="monolith-nav" id="monolithNav">
+    <div class="monolith-nav__left">
+      <a class="vengrath-home" href="/" aria-label="Vengrath — strona główna">
+        <img src="/core/graphics/favicon/favicon.ico" alt="" />
+        <span>VENGRATH</span>
+      </a>
+      <span class="prep-badge" title="Kampania przed Sesją Zero">
+        <i aria-hidden="true"></i>
+        <span>W PRZYGOTOWANIU</span>
+      </span>
+      <button type="button" class="ambient-toggle" id="ambientToggle" aria-pressed="false" title="Włącz nastrojowy pogłos mgieł i krzemienia">
+        <span class="ambient-toggle__dot" aria-hidden="true"></span>
+        <span>Atmosfera</span>
+      </button>
+    </div>
+
+    <nav class="monolith-nav__tabs" id="navTabs" aria-label="Sekcje kampanii Tor-O-Gon">
+      <button type="button" class="nav-tab" data-go="intro" aria-current="page">Intro</button>
+      <button type="button" class="nav-tab" data-go="postaci">Postaci</button>
+      <button type="button" class="nav-tab" data-go="kronika">Kronika</button>
+      <button type="button" class="nav-tab" data-go="mapa">Mapa</button>
+      <button type="button" class="nav-tab" data-go="notatki">Notatki</button>
+      <button type="button" class="nav-tab" data-go="lore">Lore</button>
+      <button type="button" class="nav-tab" data-go="status">Status</button>
+    </nav>
+  </header>
+
+  <main id="mainContent">
+    <!-- 01. INTRO -->
+    <section class="tog-section is-active" id="intro" data-page-section="intro" aria-label="Intro">
+      <div class="hero-stage" id="heroStage">
+        <img class="hero-stage__img" src="./res/graphics/hero-tor-o-gon.jpg" alt="Doktor Egon zwany Tor-O-Gonem na bazaltowej grani ponad neolitycznym obozem i szczątkami aparatury" />
+        <div class="hero-stage__scrim" aria-hidden="true"></div>
+
+        <div class="hero-telemetry-bar" aria-hidden="true">
+          <span>DOMENA GROZY // SFERA RAVENLOFT</span>
+          <span>POZIOM TECHNOLOGII: NEOLIT [0.1]</span>
+          <span>ANOMALIA: EGO-NODE // TOR-O-GON</span>
+        </div>
+
+        <div class="hero-card" id="heroCard">
+          <div class="hero-card__head">
+            <img class="hero-seal" src="./res/graphics/totem-seal.svg" alt="" aria-hidden="true" />
+            <p class="hero-kicker" id="heroKicker">D&amp;D 5E · RAVENLOFT · DOMENA GROZY · W PRZYGOTOWANIU</p>
+          </div>
+          <h1 id="heroTitle">
+            <span>TOR</span><em>-O-</em><span>GON</span>
+          </h1>
+          <p class="hero-lead" id="heroLead"></p>
+          <div class="hero-actions">
+            <button type="button" class="btn-tog btn-tog--ochre" data-go="lore">Czytaj akta Domeny</button>
+            <button type="button" class="btn-tog btn-tog--cyan" data-go="mapa">Otwórz Mapę Doliny</button>
+            <button type="button" class="btn-tog btn-tog--ghost" data-go="postaci">Archetypy Sesji Zero</button>
+          </div>
+        </div>
+
+        <button type="button" class="hero-clean-toggle" id="heroCleanToggle" aria-pressed="false">Podgląd pełnej grafiki</button>
+      </div>
+
+      <div class="tog-wrap">
+        <div class="pillars-grid" id="pillarsGrid"></div>
+
+        <img class="obsidian-divider" src="./res/graphics/obsidian-divider.svg" alt="" aria-hidden="true" />
+
+        <div class="intro-split">
+          <section class="basalt-panel telemetry-panel" aria-label="Tablica Trzech Prób Postępu">
+            <img class="corner-mark tl" src="./res/graphics/blueprint-corner.svg" alt="" aria-hidden="true" />
+            <img class="corner-mark br" src="./res/graphics/blueprint-corner.svg" alt="" aria-hidden="true" />
+            <div class="panel-head-row">
+              <div>
+                <div class="eyebrow">MODUŁ ARCHIWALNY // KONFLIKT EPOK</div>
+                <h2>Tablica Trzech Prób Postępu</h2>
+              </div>
+              <div class="mode-switch" role="group" aria-label="Perspektywa zapisu próby">
+                <button type="button" id="trialModeHypothesis" class="mode-btn" data-trial-mode="hypothesis" aria-pressed="true">Hipoteza Doktora Egona</button>
+                <button type="button" id="trialModeCatastrophe" class="mode-btn" data-trial-mode="catastrophe" aria-pressed="false">Skutek Klątwy</button>
+              </div>
+            </div>
+            <p class="panel-subcopy">Każdy krok ponad krzemień i kość kończy się w tej dolinie katastrofą. Przełączaj próby i tryb podglądu, by zestawić kliniczną kalkulację Egona z tym, co przetrwało w pamięci plemienia.</p>
+
+            <div class="trial-tabs" id="trialTabs" role="tablist" aria-label="Wybierz próbę postępu"></div>
+            <div class="trial-readout" id="trialReadout" aria-live="polite"></div>
+          </section>
+
+          <aside class="basalt-panel dossier-panel" aria-label="Dossier Domeny Tor-O-Gon">
+            <img class="corner-mark tr" src="./res/graphics/blueprint-corner.svg" alt="" aria-hidden="true" />
+            <div class="eyebrow">DOSSIER // STAN PRZED SESJĄ ZERO</div>
+            <h3>Parametry Domeny</h3>
+            <dl class="dossier-list" id="dossierList"></dl>
+            <div class="dossier-actions">
+              <button type="button" class="btn-tog btn-tog--ghost btn-tog--sm" data-go="notatki">Sieć Relacji Domeny</button>
+              <button type="button" class="btn-tog btn-tog--ghost btn-tog--sm" data-go="status">Checklista Sesji Zero</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. POSTACI -->
+    <section class="tog-section" id="postaci" data-page-section="postaci" aria-label="Postaci" hidden>
+      <div class="tog-wrap">
+        <header class="section-header">
+          <div class="eyebrow">02 · DRUŻYNA I ARCHETYPY POCHODZENIA</div>
+          <h2>Postaci Kampanii</h2>
+          <p>Kampania nie została jeszcze rozpoczęta — żaden bohater graczy nie został dotąd powołany. Poniżej znajdziesz listę aktywnych postaci (po starcie Sesji Zero), inspiracyjne archetypy neolityczne oraz narzędzie dodawania nowych kart drużyny.</p>
+        </header>
+
+        <section class="basalt-panel roster-status-bar">
+          <div class="roster-status-bar__info">
+            <span class="eyebrow">AKTUALNY SKŁAD DRUŻYNY</span>
+            <strong id="pcCountLabel">0 powołanych postaci graczy (etap przed Sesją Zero)</strong>
+          </div>
+          <div class="roster-status-bar__actions">
+            <button type="button" class="btn-tog btn-tog--cyan btn-tog--sm" id="toggleGmRosterBtn" aria-expanded="false">Tryb MG: Dodaj Postać</button>
+            <button type="button" class="btn-tog btn-tog--ghost btn-tog--sm" id="exportRosterBtn">Eksportuj JSON postaci</button>
+          </div>
+        </section>
+
+        <section class="basalt-panel gm-roster-panel" id="gmRosterPanel" hidden>
+          <div class="gm-roster-head">
+            <div>
+              <div class="eyebrow">REJESTRACJA BOHATERA GRACZA</div>
+              <h3>Dodaj Postać przed lub po Sesji Zero</h3>
+            </div>
+            <button type="button" class="btn-tog btn-tog--ghost btn-tog--sm" id="resetRosterBtn">Wyczyść lokalne postaci</button>
+          </div>
+          <form class="gm-roster-form" id="addPcForm">
+            <label><span>Imię postaci</span><input id="pcNameInput" type="text" required placeholder="np. Kaelen z Rzeki" /></label>
+            <label><span>Gracz</span><input id="pcPlayerInput" type="text" required placeholder="Imię lub pseudonim gracza" /></label>
+            <label><span>Rasa / Pochodzenie</span><input id="pcRaceInput" type="text" required placeholder="np. Człowiek z Plemienia Ognia" /></label>
+            <label><span>Klasa / Rola</span><input id="pcClassInput" type="text" required placeholder="np. Tropiciel / Barbarzyńca" /></label>
+            <label><span>Status</span>
+              <select id="pcStatusInput">
+                <option value="W przygotowaniu">W przygotowaniu</option>
+                <option value="Aktywna">Aktywna</option>
+                <option value="Zaginiona">Zaginiona</option>
+                <option value="Martwa">Martwa</option>
+              </select>
+            </label>
+            <label><span>Relacja z Tor-O-Gonem</span><input id="pcRelationInput" type="text" placeholder="np. Wygnany pomocnik ze szczytu" /></label>
+            <label class="gm-span-2"><span>Koncept i tło neolityczne</span><textarea id="pcBioInput" rows="2" required placeholder="Krótki opis postaci, jej broni z krzemienia/kości oraz miejsca w dolinie…"></textarea></label>
+            <div class="gm-span-2 gm-form-foot">
+              <button type="submit" class="btn-tog btn-tog--ochre btn-tog--sm">Dodaj do listy postaci</button>
+            </div>
+          </form>
+        </section>
+
+        <div id="pcGridHost" class="pc-grid-host"></div>
+
+        <img class="obsidian-divider" src="./res/graphics/obsidian-divider.svg" alt="" aria-hidden="true" />
+
+        <section class="archetypes-block" aria-label="Archetypy pochodzenia na Sesję Zero">
+          <div class="eyebrow">INSPIRACJE NA SESJĘ ZERO · PROPOZYCJE RÓL</div>
+          <h3>Cztery Archetypy Doliny</h3>
+          <p class="panel-subcopy">Kliknij wybrany archetyp, aby wstępnie wypełnić formularz nowej postaci lub zapoznać się z możliwym punktem wejścia w społeczność zależną od Tor-O-Gona.</p>
+          <div class="archetypes-grid" id="archetypesGrid"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- 03. KRONIKA -->
+    <section class="tog-section" id="kronika" data-page-section="kronika" aria-label="Kronika" hidden>
+      <div class="tog-wrap">
+        <header class="section-header">
+          <div class="eyebrow">03 · REJESTR SESJI I NAGRANIA YOUTUBE</div>
+          <h2>Kronika Wyprawy</h2>
+          <p id="chronicleDesc"></p>
+          <div class="chronicle-header-actions">
+            <a class="btn-tog btn-tog--ochre btn-tog--sm" id="chroniclePlaylistBtn" href="#" target="_blank" rel="noopener noreferrer" hidden>Playlista YouTube ↗</a>
+            <button type="button" class="btn-tog btn-tog--cyan btn-tog--sm" id="toggleArchivistBtn" aria-expanded="false">Tryb Archiwisty (Dodaj sesję / tag / link YT)</button>
+          </div>
+        </header>
+
+        <section class="basalt-panel archivist-panel" id="archivistPanel" hidden>
+          <div class="archivist-head">
+            <div>
+              <div class="eyebrow">LOKALNY ZAPIS KRONIKI</div>
+              <h3>Tryb Archiwisty</h3>
+              <p>Zmiany zapisują się natychmiast w przeglądarce (`localStorage`) i można je wyeksportować jako gotowy plik <code>chronicle.json</code>.</p>
+            </div>
+            <div class="archivist-head__actions">
+              <button type="button" class="btn-tog btn-tog--ghost btn-tog--sm" id="resetChronicleBtn">Przywróć oryginał</button>
+              <button type="button" class="btn-tog btn-tog--cyan btn-tog--sm" id="exportChronicleBtn">Eksportuj chronicle.json</button>
+            </div>
+          </div>
+
+          <div class="archivist-forms">
+            <form class="archivist-form" id="addSessionForm">
+              <h4>Nowy zapis sesji</h4>
+              <label><span>Rozdział (Akt)</span><select id="archNewChapter"></select></label>
+              <label><span>Numer sesji</span><input id="archNewNum" type="number" min="1" value="1" required /></label>
+              <label><span>Tytuł sesji</span><input id="archNewTitle" type="text" required placeholder="np. Pierwsza zima pod Mgłą" /></label>
+              <label><span>Link YouTube (opcjonalny)</span><input id="archNewYt" type="url" placeholder="https://www.youtube.com/watch?v=…" /></label>
+              <label><span>Opis przebiegu</span><textarea id="archNewDesc" rows="3" required placeholder="Co wydarzyło się podczas sesji i jakie próby podjął Tor-O-Gon…"></textarea></label>
+              <button type="submit" class="btn-tog btn-tog--ochre btn-tog--sm">Dodaj sesję</button>
+            </form>
+
+            <form class="archivist-form" id="addTagForm">
+              <h4>Dodaj tag z kategorią</h4>
+              <label><span>Sesja</span><select id="archSessionSelect"></select></label>
+              <label><span>Kategoria</span><select id="archTagCategory"></select></label>
+              <label><span>Nazwa tagu</span><input id="archTagLabel" type="text" required placeholder="np. Szczyt Obserwatorium" /></label>
+              <button type="submit" class="btn-tog btn-tog--cyan btn-tog--sm">Przypisz tag</button>
+            </form>
+
+            <form class="archivist-form" id="addYtForm">
+              <h4>Dołącz dodatkowe nagranie YT</h4>
+              <label><span>Sesja</span><select id="archYtSessionSelect"></select></label>
+              <label><span>Etykieta części</span><input id="archYtLabel" type="text" value="Część II" placeholder="np. Część II (po resecie nagrania)" /></label>
+              <label><span>Link YouTube</span><input id="archYtUrl" type="url" required placeholder="https://www.youtube.com/watch?v=…" /></label>
+              <button type="submit" class="btn-tog btn-tog--ghost btn-tog--sm">Dołącz nagranie</button>
+            </form>
+          </div>
+        </section>
+
+        <section class="basalt-panel chronicle-toolbar">
+          <div class="chronicle-search-row">
+            <label class="chronicle-search-box">
+              <span class="sr-only">Szukaj w kronice sesji</span>
+              <input id="chronicleSearch" type="search" placeholder="Szukaj po tytule, opisie lub nazwie tagu…" />
+            </label>
+            <div class="chronicle-counter" id="chronicleCounter"></div>
+            <button type="button" class="btn-tog btn-tog--ghost btn-tog--sm" id="clearChronicleFilters" hidden>Wyczyść filtry</button>
+          </div>
+          <div class="chapter-pills" id="chapterPills" role="group" aria-label="Filtruj według rozdziału"></div>
+          <div class="session-jump-strip" id="sessionJumpStrip" aria-label="Szybki skok do sesji"></div>
+          <div class="tag-filter-dock">
+            <div class="tag-category-tabs" id="tagCategoryTabs" role="group" aria-label="Kategorie tagów"></div>
+            <div class="tag-cloud" id="tagCloud" aria-label="Lista tagów"></div>
+          </div>
+        </section>
+
+        <div id="chronicleList" class="chronicle-chapters"></div>
+      </div>
+    </section>
+
+    <!-- 04. MAPA -->
+    <section class="tog-section" id="mapa" data-page-section="mapa" aria-label="Mapa" hidden>
+      <div class="tog-wrap tog-wrap--wide">
+        <header class="section-header">
+          <div class="eyebrow">04 · KARTOGRAFIA DOMENY W LEAFLET.JS + ELK.JS</div>
+          <h2>Mapa Doliny Tor-O-Gona</h2>
+          <p>Interaktywny atlas kotliny otoczonej Mgłami Ravenloftu: warstwy wpływów plemienia i stref zakazanych prób, siatka hexów, znaczniki lokacji oraz trasy optymalizowane za pomocą ELK.js.</p>
+        </header>
+
+        <div class="basalt-panel module-shell">
+          <div class="module-shell__frame">
+            <iframe id="mapaFrame" data-src="./Mapa/" title="Interaktywna mapa Doliny Tor-O-Gona" allowfullscreen></iframe>
+          </div>
+          <div class="module-shell__footer">
+            <span>Obsługuje siatkę hexów, warstwy geograficzne, znaczniki katastrof, trasowanie ELK.js i publikację zmian.</span>
+            <a class="btn-tog btn-tog--cyan btn-tog--sm" href="./Mapa/" target="_blank" rel="noopener noreferrer">Otwórz Mapę w osobnym oknie ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. NOTATKI -->
+    <section class="tog-section" id="notatki" data-page-section="notatki" aria-label="Notatki" hidden>
+      <div class="tog-wrap tog-wrap--wide">
+        <header class="section-header">
+          <div class="eyebrow">05 · GRAF POWIĄZAŃ W CYTOSCAPE.JS + ELK.JS</div>
+          <h2>Notatki i Sieć Powiązań</h2>
+          <p>Abstrakcyjna mapa zależności między Doktorem Egonem, Plemieniem Pierwszego Ognia, Mrocznymi Mocami, klątwą epoki kamienia i reliktami dawnych prób — z automatycznym rozmieszczaniem ELK.js i edytorem rekordów.</p>
+        </header>
+
+        <div class="basalt-panel module-shell">
+          <div class="module-shell__frame">
+            <iframe id="notatkiFrame" data-src="./Notatki/" title="Sieć powiązań kampanii Tor-O-Gon" allowfullscreen></iframe>
+          </div>
+          <div class="module-shell__footer">
+            <span>Kliknij dowolny węzeł lub relację, aby otworzyć kartę. Przełączaj tryby ELK (Warstwowy, Naprężeniowy, Promienisty).</span>
+            <a class="btn-tog btn-tog--cyan btn-tog--sm" href="./Notatki/" target="_blank" rel="noopener noreferrer">Otwórz Notatki w osobnym oknie ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. LORE -->
+    <section class="tog-section" id="lore" data-page-section="lore" aria-label="Lore" hidden>
+      <div class="tog-wrap tog-wrap--wide">
+        <header class="section-header">
+          <div class="eyebrow">06 · JAWNE KOMPENDIUM GRACZA</div>
+          <h2>Lore Doliny i Przewodnik Neolitu</h2>
+          <p>Wszystko, co wiedzą lub przekazują sobie ustnie mieszkańcy doliny przed startem kampanii: historia imienia Tor-O-Gon, natura klątwy, zakazane relikty oraz realia przetrwania w epoce kamienia.</p>
+        </header>
+
+        <div class="basalt-panel lore-console">
+          <aside class="lore-rail" aria-label="Kategorie kompendium">
+            <label class="lore-search-box">
+              <span class="sr-only">Szukaj w kompendium Lore</span>
+              <input id="loreSearch" type="search" placeholder="Szukaj w kompendium (/)…" autocomplete="off" />
+            </label>
+            <div class="lore-categories" id="loreCategories"></div>
+            <p class="lore-rail-hint">Naciśnij <code>/</code>, aby filtrować hasła · kliknij wpis, aby go przeczytać.</p>
+          </aside>
+
+          <section class="lore-index" aria-label="Spis haseł Lore">
+            <div class="lore-index__head">
+              <span>SPIS HASEŁ</span>
+              <strong id="loreCount">0</strong>
+            </div>
+            <ul class="lore-index__list" id="loreIndexList"></ul>
+          </section>
+
+          <article class="lore-sheet" id="loreSheet" aria-live="polite"></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07. STATUS -->
+    <section class="tog-section" id="status" data-page-section="status" aria-label="Status" hidden>
+      <div class="tog-wrap">
+        <header class="section-header">
+          <div class="eyebrow">07 · BILANS PRZYGOTOWAŃ I NAPIĘCIA DOMENY</div>
+          <h2>Status Kampanii</h2>
+        </header>
+
+        <section class="basalt-panel status-banner">
+          <img class="corner-mark tl" src="./res/graphics/blueprint-corner.svg" alt="" aria-hidden="true" />
+          <img class="corner-mark tr" src="./res/graphics/blueprint-corner.svg" alt="" aria-hidden="true" />
+          <div class="status-pill"><i aria-hidden="true"></i><span id="statusBadgeText"></span></div>
+          <h3 id="statusHeadline"></h3>
+          <p id="statusSummary"></p>
+          <div class="status-metrics" id="statusMetrics"></div>
+        </section>
+
+        <div class="status-split">
+          <section class="basalt-panel status-panel">
+            <div class="eyebrow">WEKTORY GROZY RAVENLOFTU</div>
+            <h3>Napięcia Domeny</h3>
+            <div class="tensions-list" id="tensionsList"></div>
+          </section>
+
+          <section class="basalt-panel status-panel">
+            <div class="eyebrow">PRZED SESJĄ ZERO</div>
+            <h3>Checklista Gotowości</h3>
+            <div class="checklist-host" id="checklistHost"></div>
+          </section>
+        </div>
+
+        <section class="basalt-panel status-panel status-acts-panel">
+          <div class="eyebrow">STRUKTURA FABULARNA</div>
+          <h3>Planowane Akty Kampanii</h3>
+          <div class="acts-grid" id="statusActs"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="monolith-footer">
+    <span>VENGRATH · TOR-O-GON · RAVENLOFT · KAMPANIA W PRZYGOTOWANIU</span>
+    <a href="#mainContent" id="backToTop">POWRÓT NA GÓRĘ ↑</a>
+  </footer>
+
+  <dialog id="characterModal" class="character-modal" aria-labelledby="modalCharName">
+    <div class="basalt-panel character-modal__card">
+      <button type="button" class="character-modal__close" id="closeCharModal" aria-label="Zamknij kartę postaci">×</button>
+      <div class="character-modal__body">
+        <div class="eyebrow" id="modalCharMeta"></div>
+        <h2 id="modalCharName"></h2>
+        <p class="character-modal__role" id="modalCharRole"></p>
+        <p class="character-modal__relation" id="modalCharRelation"></p>
+        <div class="character-modal__bio" id="modalCharBio"></div>
+        <div class="character-modal__actions">
+          <button type="button" class="btn-tog btn-tog--ochre btn-tog--sm" id="modalRemovePcBtn" hidden>Usuń lokalną kartę</button>
+          <button type="button" class="btn-tog btn-tog--cyan btn-tog--sm" id="modalCharToNotes">Otwórz Sieć Relacji</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" fill="none">
+  <defs>
+    <radialGradient id="amberGlow" cx="0.26" cy="0.58" r="0.55">
+      <stop offset="0%" stop-color="#d99b43" stop-opacity="0.34"/>
+      <stop offset="48%" stop-color="#c85a32" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0d0c0b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cyanSpark" cx="0.62" cy="0.48" r="0.36">
+      <stop offset="0%" stop-color="#52c7b8" stop-opacity="0.38"/>
+      <stop offset="45%" stop-color="#52c7b8" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#0d0c0b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="basaltGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#181512"/>
+      <stop offset="55%" stop-color="#0f0e0c"/>
+      <stop offset="100%" stop-color="#1b1815"/>
+    </linearGradient>
+    <linearGradient id="brassRim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d99b43"/>
+      <stop offset="50%" stop-color="#8b5b2a"/>
+      <stop offset="100%" stop-color="#4e3218"/>
+    </linearGradient>
+    <linearGradient id="flintBlade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5b544c"/>
+      <stop offset="60%" stop-color="#2c2824"/>
+      <stop offset="100%" stop-color="#171513"/>
+    </linearGradient>
+    <filter id="stoneGrain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="4" seed="11" result="noise"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.08  0 0 0 0 0.07  0 0 0 0 0.06  0 0 0 0.32 0" in="noise" result="tinted"/>
+      <feComposite in="tinted" in2="SourceGraphic" operator="atop"/>
+    </filter>
+  </defs>
+
+  <!-- Volcanic Mud & Basalt Slab -->
+  <rect width="1200" height="460" fill="url(#basaltGrad)"/>
+  <path d="M0 320 C220 285 410 340 690 295 C910 260 1050 305 1200 280 L1200 460 L0 460 Z" fill="#141210"/>
+  <rect width="1200" height="460" fill="url(#amberGlow)"/>
+  <rect width="1200" height="460" fill="url(#cyanSpark)"/>
+
+  <!-- Fine Blueprint Telemetry Arcs (Half-Faded Behind Stone) -->
+  <g stroke="#52c7b8" stroke-opacity="0.22" stroke-width="1">
+    <circle cx="740" cy="224" r="188" stroke-dasharray="6 8"/>
+    <circle cx="740" cy="224" r="142" stroke-dasharray="2 6"/>
+    <line x1="470" y1="224" x2="1010" y2="224"/>
+    <line x1="740" y1="40" x2="740" y2="415"/>
+    <path d="M910 88 L968 88 L992 112" stroke-opacity="0.35"/>
+    <path d="M510 364 L456 364 L434 342" stroke-opacity="0.35"/>
+  </g>
+
+  <!-- Left Basalt Slab with Iron-Ochre Cave Spiral & Tally Marks -->
+  <polygon points="48,70 432,52 468,395 28,412" fill="#1a1714" stroke="#2d2722" stroke-width="2"/>
+  <path d="M48 70 L432 52" stroke="#d99b43" stroke-opacity="0.25" stroke-width="2"/>
+  <g stroke="#c85a32" stroke-linecap="round" stroke-opacity="0.78">
+    <path d="M196 150 C148 150 116 184 116 226 C116 266 150 296 190 296 C224 296 250 270 250 238 C250 212 228 190 200 190 C176 190 158 208 158 232 C158 250 174 264 192 264" stroke-width="7"/>
+    <path d="M294 110 L290 158 M314 106 L310 156 M334 108 L330 155 M354 106 L350 158 M280 138 L368 126" stroke-width="4.5"/>
+    <circle cx="192" cy="236" r="6" fill="#d99b43"/>
+  </g>
+
+  <!-- Shattered Brass & Obsidian Optical Lens Apparatus -->
+  <g transform="translate(740,224)">
+    <circle r="118" fill="#121110" stroke="url(#brassRim)" stroke-width="14"/>
+    <circle r="100" fill="#0b0d0d" stroke="#52c7b8" stroke-opacity="0.45" stroke-width="2"/>
+    <circle r="86" fill="#0d1617" fill-opacity="0.72"/>
+    <!-- Cracks Across the Optical Glass -->
+    <path d="M-78 -36 L-14 -8 L18 -88 M-14 -8 L46 28 L88 18 M-14 -8 L-52 72 M46 28 L66 78" stroke="#ece5d8" stroke-opacity="0.65" stroke-width="2.2"/>
+    <path d="M-14 -8 L8 14 L34 -18" stroke="#52c7b8" stroke-width="2"/>
+    <!-- Missing / Broken Brass Rim Sector -->
+    <path d="M74 -92 L98 -58 L122 -74 L106 -112 Z" fill="#141210"/>
+    <!-- Inner Dying Cyan Spark -->
+    <circle cx="-10" cy="-6" r="18" fill="#52c7b8" fill-opacity="0.28"/>
+    <circle cx="-10" cy="-6" r="5.5" fill="#52c7b8"/>
+    <!-- Exposed Brass Gears Half-Sunk in Mud -->
+    <circle cx="116" cy="84" r="34" fill="#1b1611" stroke="url(#brassRim)" stroke-width="6" stroke-dasharray="10 6"/>
+    <circle cx="-112" cy="96" r="24" fill="#191511" stroke="#6f4924" stroke-width="5" stroke-dasharray="8 5"/>
+  </g>
+
+  <!-- Neolithic Flint Spearhead & Bone Totem Resting Across Apparatus -->
+  <g transform="translate(476,272) rotate(-22)">
+    <rect x="-120" y="-7" width="350" height="14" rx="5" fill="#3a291d"/>
+    <polygon points="222,-16 320,0 222,16 202,0" fill="url(#flintBlade)" stroke="#9a8d7b" stroke-width="1.5"/>
+    <path d="M240 -7 L268 0 L240 7 M265 -5 L292 0 L265 5" stroke="#ece5d8" stroke-opacity="0.28" stroke-width="1.2"/>
+    <!-- Sinew Lashing -->
+    <path d="M204 -10 L218 10 M214 -10 L226 10 M222 -10 L232 10" stroke="#c85a32" stroke-width="3"/>
+  </g>
+
+  <!-- Carved Mammoth Bone Charm -->
+  <g transform="translate(972,330) rotate(18)">
+    <path d="M-42 -12 C-20 -18 22 -18 44 -10 C54 -4 52 10 40 14 C18 18 -20 18 -40 12 C-52 6 -52 -6 -42 -12 Z" fill="#d9cfbe" stroke="#7c705f" stroke-width="2"/>
+    <path d="M-24 0 H24 M-8 -8 V8 M10 -6 V6" stroke="#c85a32" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+
+  <!-- Dark Vignette Framing -->
+  <rect width="1200" height="460" fill="none" stroke="#c85a32" stroke-opacity="0.18" stroke-width="2"/>
+</svg>

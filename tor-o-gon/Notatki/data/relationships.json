@@ -1,0 +1,301 @@
+{
+  "schemaVersion": 1,
+  "metadata": {
+    "id": "tor-o-gon-relationships",
+    "name": "Sieć Powiązań — Tor-O-Gon",
+    "updatedAt": "2026-12-14",
+    "layoutModes": {
+      "complete": "elk-layered",
+      "family": "elk-layered",
+      "organization": "elk-layered",
+      "political": "elk-stress",
+      "characters": "elk-radial"
+    },
+    "entityTypes": [],
+    "relationshipTypes": [
+      { "name": "POCHODZENIE", "description": "Utracone źródło dawnej wiedzy i grzechu Doktora Egona.", "color": "#52c7b8", "lineStyle": "dashed", "direction": "from" },
+      { "name": "NAKŁADA", "description": "Wyrok Mrocznych Mocy więżący domenę.", "color": "#89a8b8", "lineStyle": "solid", "direction": "towards" },
+      { "name": "WIĘZI", "description": "Skutek klątwy uniemożliwiającej postęp ponad kamień.", "color": "#c85a32", "lineStyle": "solid", "direction": "towards" },
+      { "name": "DOWODZI", "description": "Narzucone przywództwo nad prymitywnym plemieniem.", "color": "#d99b43", "lineStyle": "solid", "direction": "towards" },
+      { "name": "ZALEŻNOŚĆ", "description": "Całkowite uzależnienie przetrwania od woli Władcy.", "color": "#c85a32", "lineStyle": "dotted", "direction": "towards" },
+      { "name": "BAZA", "description": "Główna siedziba odosobnienia lub kultu strachu.", "color": "#52c7b8", "lineStyle": "solid", "direction": "towards" },
+      { "name": "KATASTROFA", "description": "Bezpośrednie następstwo porażki technologicznej.", "color": "#c85a32", "lineStyle": "dashed", "direction": "towards" },
+      { "name": "TWÓRCA", "description": "Twórca skazanego na rozpad prototypu.", "color": "#d99b43", "lineStyle": "dashed", "direction": "towards" },
+      { "name": "OBRZĘD", "description": "Rytuał lęku utrzymywany przez szamanów.", "color": "#ece5d8", "lineStyle": "solid", "direction": "towards" },
+      { "name": "ODRZUCENIE", "description": "Zesłanie zakazanych reliktów poza osadę.", "color": "#d99b43", "lineStyle": "dotted", "direction": "towards" },
+      { "name": "ROZPAD", "description": "Nieuchronne zniszczenie wynalazku przez klątwę.", "color": "#c85a32", "lineStyle": "dotted", "direction": "towards" }
+    ],
+    "savedViews": []
+  },
+  "entities": [
+    {
+      "id": "ent-tor-o-gon",
+      "type": "Person",
+      "name": "Tor-O-Gon (Doktor Egon)",
+      "imageUrl": "",
+      "color": "#1a3330",
+      "borderColor": "#52c7b8",
+      "lineStyle": "solid",
+      "notes": "Wybitny naukowiec ze świata zaawansowanej technologii, który poświęcił człowieczeństwo w imię postępu. W Ravenlofcie uwięziony w epoce kamienia jako groźny opiekun plemienia niepotrafiącego wymówić jego imienia.",
+      "fields": {
+        "Aliases": "Doktor Egon, Głos ze Szczytu",
+        "Occupation": "Mroczny Władca · Naukowiec bez etyki",
+        "Status": "Uwięziony przez klątwę",
+        "Affiliation": "Szczyt Obserwatorium"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ent-plemie-ognia",
+      "type": "Faction",
+      "name": "Plemię Pierwszego Ognia",
+      "imageUrl": "",
+      "color": "#3d2117",
+      "borderColor": "#c85a32",
+      "lineStyle": "solid",
+      "notes": "Neolityczna społeczność całkowicie zależna od wiedzy Tor-O-Gona o zimie, chorobach i przetrwaniu, lecz niezdolna pojąć jego nauk i przerażona skutkami kolejnych prób.",
+      "fields": {
+        "Purpose": "Przetrwanie kolejnej zimy",
+        "Headquarters": "Osada Pierwszego Ognia",
+        "Leader": "Rada Starszych pod kuratelą Tor-O-Gona"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ent-mroczne-moce",
+      "type": "Institution",
+      "name": "Mroczne Moce Mgły",
+      "imageUrl": "",
+      "color": "#1e272b",
+      "borderColor": "#89a8b8",
+      "lineStyle": "solid",
+      "notes": "Bezimienne siły Ravenloftu, które ukarały pychę Doktora Egona ironią absolutną: zachował geniusz, ale każdy krok ponad kamień kończy się katastrofą.",
+      "fields": {
+        "Institution type": "Prawo Domeny Grozy",
+        "Jurisdiction": "Cała kotlina za Ścianą Mgły",
+        "Authority": "Nieuchronna entropia postępu"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ent-klatwa-neolitu",
+      "type": "Event",
+      "name": "Klątwa Epoki Kamienia",
+      "imageUrl": "",
+      "color": "#3c2a14",
+      "borderColor": "#d99b43",
+      "lineStyle": "solid",
+      "notes": "Tragiczny wyrok więżący domenę w krzemieniu, kości i ogniu. Każdy prototyp przekładni, szkła czy wytopu rozpada się w bólu i strachu.",
+      "fields": {
+        "Date / period": "Stan stały od narodzin Domeny",
+        "Venue": "Cała Dolina Tor-O-Gona"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ent-swiat-postepu",
+      "type": "Location",
+      "name": "Zaginiony Świat Postępu",
+      "imageUrl": "",
+      "color": "#182d2b",
+      "borderColor": "#52c7b8",
+      "lineStyle": "dashed",
+      "notes": "Dawna ojczyzna Egona o niewyobrażalnym poziomie techniki, gdzie prowadził bezlitosne eksperymenty na ludziach, zwierzętach i całych społecznościach.",
+      "fields": {
+        "location_type": "Wspomnienie spoza Mgły",
+        "Area": "Utracona rzeczywistość"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ent-szczyt-obserwatorium",
+      "type": "Location",
+      "name": "Szczyt Obserwatorium",
+      "imageUrl": "",
+      "color": "#1c2e2c",
+      "borderColor": "#52c7b8",
+      "lineStyle": "solid",
+      "notes": "Bazaltowy wierzchołek nad doliną pokryty rytymi schematami urządzeń, kręgami kalibracyjnymi i zgliszczami nieudanych prób.",
+      "fields": {
+        "location_type": "Siedziba Mrocznego Władcy",
+        "Area": "Centrum Kotliny"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ent-dolina-kol",
+      "type": "Location",
+      "name": "Dolina Pękniętych Kół",
+      "imageUrl": "",
+      "color": "#3b1c14",
+      "borderColor": "#c85a32",
+      "lineStyle": "solid",
+      "notes": "Miejsce klęski Próby 01: drewniana oś z kamiennymi walcami zmiażdżyła robotników, stając się krwawym tabu plemienia.",
+      "fields": {
+        "location_type": "Miejsce katastrofy Próby 01",
+        "Area": "Południowy zachód kotliny"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ent-rozbita-soczewka",
+      "type": "Object",
+      "name": "Rozbita Soczewka Egona",
+      "imageUrl": "",
+      "color": "#382916",
+      "borderColor": "#d99b43",
+      "lineStyle": "solid",
+      "notes": "Pęknięty relikt z mosiądzu i stopionego piasku po Próbie 02, porzucony w Bagnie Zardzewiałego Zwierciadła jako zakazane Oko Zdradzieckiego Blasku.",
+      "fields": {
+        "object_type": "Relikt nieudanej próby",
+        "Custodian": "Bagno Zardzewiałego Zwierciadła"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ent-krag-tabu",
+      "type": "Location",
+      "name": "Krąg Krzemiennych Tabu",
+      "imageUrl": "",
+      "color": "#26231f",
+      "borderColor": "#ece5d8",
+      "lineStyle": "solid",
+      "notes": "Megalityczne miejsce ostrzeżeń strzeżone przez Szeptaczy Ognia, w którym rytualnie wyklina się wszelkie niezrozumiałe narzędzia.",
+      "fields": {
+        "location_type": "Sanktuarium strachu",
+        "Area": "Północny wschód doliny"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rel-01",
+      "source": "ent-tor-o-gon",
+      "target": "ent-swiat-postepu",
+      "type": "POCHODZENIE",
+      "direction": "from",
+      "lineStyle": "dashed",
+      "color": "#52c7b8",
+      "note": "W dawnym świecie Egon poświęcał całe społeczności i porzucał etykę w imię czystych odkryć."
+    },
+    {
+      "id": "rel-02",
+      "source": "ent-mroczne-moce",
+      "target": "ent-klatwa-neolitu",
+      "type": "NAKŁADA",
+      "direction": "towards",
+      "lineStyle": "solid",
+      "color": "#89a8b8",
+      "note": "Mroczne Moce wymierzyły karę dokładnie w sam środek pychy naukowca."
+    },
+    {
+      "id": "rel-03",
+      "source": "ent-klatwa-neolitu",
+      "target": "ent-tor-o-gon",
+      "type": "WIĘZI",
+      "direction": "towards",
+      "lineStyle": "solid",
+      "color": "#c85a32",
+      "note": "Egon zachowuje geniusz, lecz każdy jego wynalazek rozpada się lub zostaje zniszczony."
+    },
+    {
+      "id": "rel-04",
+      "source": "ent-tor-o-gon",
+      "target": "ent-plemie-ognia",
+      "type": "DOWODZI",
+      "direction": "towards",
+      "lineStyle": "solid",
+      "color": "#d99b43",
+      "note": "Plemię nie potrafi wymówić jego imienia ani pojąć jego nauk, ale bez reszty podlega jego woli."
+    },
+    {
+      "id": "rel-05",
+      "source": "ent-plemie-ognia",
+      "target": "ent-tor-o-gon",
+      "type": "ZALEŻNOŚĆ",
+      "direction": "towards",
+      "lineStyle": "dotted",
+      "color": "#c85a32",
+      "note": "Zapasy na zimę, opatrywanie ran i rytm polowań są całkowicie uzależnione od wskazówek Tor-O-Gona."
+    },
+    {
+      "id": "rel-06",
+      "source": "ent-tor-o-gon",
+      "target": "ent-szczyt-obserwatorium",
+      "type": "BAZA",
+      "direction": "towards",
+      "lineStyle": "solid",
+      "color": "#52c7b8",
+      "note": "Na bazaltowym szczycie wykreśla w kamieniu kolejne próby skazane na katastrofę."
+    },
+    {
+      "id": "rel-07",
+      "source": "ent-tor-o-gon",
+      "target": "ent-dolina-kol",
+      "type": "KATASTROFA",
+      "direction": "towards",
+      "lineStyle": "dashed",
+      "color": "#c85a32",
+      "note": "Pierwsza próba wprowadzenia koła i osi zmiażdżyła łowców w kamienistym wąwozie."
+    },
+    {
+      "id": "rel-08",
+      "source": "ent-tor-o-gon",
+      "target": "ent-rozbita-soczewka",
+      "type": "TWÓRCA",
+      "direction": "towards",
+      "lineStyle": "dashed",
+      "color": "#d99b43",
+      "note": "Szkło z Próby 02 pękło z hukiem na oczach starszyzny, oślepiając pomocnika i podpalając szałasy."
+    },
+    {
+      "id": "rel-09",
+      "source": "ent-plemie-ognia",
+      "target": "ent-krag-tabu",
+      "type": "OBRZĘD",
+      "direction": "towards",
+      "lineStyle": "solid",
+      "color": "#ece5d8",
+      "note": "Szamani obrysowują tu granice strachu wokół obcych narzędzi wodza."
+    },
+    {
+      "id": "rel-10",
+      "source": "ent-krag-tabu",
+      "target": "ent-rozbita-soczewka",
+      "type": "ODRZUCENIE",
+      "direction": "towards",
+      "lineStyle": "dotted",
+      "color": "#d99b43",
+      "note": "Pęknięte szczątki po Próbie 02 zrzucono w trzęsawiska poza osadą."
+    },
+    {
+      "id": "rel-11",
+      "source": "ent-klatwa-neolitu",
+      "target": "ent-rozbita-soczewka",
+      "type": "ROZPAD",
+      "direction": "towards",
+      "lineStyle": "dotted",
+      "color": "#c85a32",
+      "note": "Klątwa Domeny nieuchronnie kruszy i niweczy każdą próbę przekroczenia epoki kamienia."
+    }
+  ]
+}
