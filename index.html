@@ -48,13 +48,15 @@
           <button id="preview-toggle" class="preview-toggle" type="button" aria-pressed="false">Preview</button>
         </div>
       </div>
-      <div class="context-menu-divider" aria-hidden="true"></div>
-      <button type="button" role="menuitem" data-action="preview">Pokaż podgląd</button>
-      <button type="button" role="menuitem" data-action="new-tab">Otwórz w nowej karcie</button>
-      <button type="button" role="menuitem" data-action="open-image">Otwórz obraz w nowej karcie</button>
-      <div class="context-menu-divider" aria-hidden="true"></div>
-      <button type="button" role="menuitem" data-action="copy-image">Kopiuj adres obrazu</button>
-      <button type="button" role="menuitem" data-action="copy-link">Kopiuj adres linku</button>
+      <div id="context-menu-record-actions">
+        <div class="context-menu-divider" aria-hidden="true"></div>
+        <button type="button" role="menuitem" data-action="preview">Pokaż podgląd</button>
+        <button type="button" role="menuitem" data-action="new-tab">Otwórz w nowej karcie</button>
+        <button type="button" role="menuitem" data-action="open-image">Otwórz obraz w nowej karcie</button>
+        <div class="context-menu-divider" aria-hidden="true"></div>
+        <button type="button" role="menuitem" data-action="copy-image">Kopiuj adres obrazu</button>
+        <button type="button" role="menuitem" data-action="copy-link">Kopiuj adres linku</button>
+      </div>
     </div>
 
     <div class="context-preview-backdrop" id="context-preview-backdrop" hidden>

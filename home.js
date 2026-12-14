@@ -32,7 +32,6 @@ const clearActiveFilters = $("#clear-active-filters");
 let records = [];
 const activeTags = new Set();
 let resizeFrame = 0;
-let searchBuildTimer = 0;
 let previewEnabled = false;
 let worldWidth = 0;
 let renderedWorld = null;
@@ -87,8 +86,6 @@ function syncFilters() {
 }
 
 function build() {
-  window.clearTimeout(searchBuildTimer);
-  searchBuildTimer = 0;
   const items = visibleRecords();
   renderedWorld?.disconnectImageObserver();
   renderedWorld = null;
@@ -213,15 +210,12 @@ function rebuildSearchResults() {
 }
 
 search.addEventListener("input", () => {
-  if (ignoreSearchClearInput) return;
   syncFilters();
   hidePreview();
-  window.clearTimeout(searchBuildTimer);
-  searchBuildTimer = window.setTimeout(rebuildSearchResults, 250);
+  rebuildSearchResults();
 });
 
 search.addEventListener("keydown", (event) => {
-  if (event.key === "Enter") rebuildSearchResults();
   if (event.key === "Escape") {
     syncFilters();
     hidePreview();
@@ -243,6 +237,13 @@ $("#preview-toggle").addEventListener("click", (event) => {
   previewEnabled = !previewEnabled;
   event.currentTarget.setAttribute("aria-pressed", String(previewEnabled));
   if (!previewEnabled) hidePreview();
+});
+
+viewport.addEventListener("contextmenu", (event) => {
+  if (event.target.closest(".cell")) return;
+  event.preventDefault();
+  hidePreview();
+  openContextMenu(null, event.clientX, event.clientY, search);
 });
 
 viewport.addEventListener("scroll", wrapScroll, { passive: true });

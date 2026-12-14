@@ -51,13 +51,22 @@ export function createContextMenu({
     contextMenu.removeAttribute("data-url");
     contextMenu.removeAttribute("data-image");
     contextMenu.removeAttribute("data-title");
+    document.querySelector("#context-menu-record-actions").hidden = true;
   }
 
   function openContextMenu(record, x, y, returnFocus) {
     previewReturnFocus = returnFocus || document.activeElement;
-    contextMenu.dataset.url = new URL(record.url, location.href).href;
-    contextMenu.dataset.image = new URL(record.image, location.href).href;
-    contextMenu.dataset.title = record.title || "";
+    if (record) {
+      contextMenu.dataset.url = new URL(record.url, location.href).href;
+      contextMenu.dataset.image = new URL(record.image, location.href).href;
+      contextMenu.dataset.title = record.title || "";
+      document.querySelector("#context-menu-record-actions").hidden = false;
+    } else {
+      delete contextMenu.dataset.url;
+      delete contextMenu.dataset.image;
+      delete contextMenu.dataset.title;
+      document.querySelector("#context-menu-record-actions").hidden = true;
+    }
     contextMenu.hidden = false;
     contextMenu.classList.add("is-open");
 
