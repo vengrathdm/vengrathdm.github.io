@@ -18,18 +18,7 @@
   <div class="grain" aria-hidden="true"></div>
 
   <div class="home-app" id="app">
-    <header class="topbar">
-      <a class="brand" href="/" aria-label="Vengrath — strona główna">
-        <img src="/core/graphics/favicon/mg-logo.png" alt="" fetchpriority="high" decoding="async">
-        <span>VENGRATH</span>
-      </a>
-      <nav id="filters" class="filters" aria-label="Tagi"></nav>
-      <button id="clear-active-filters" class="clear-filters" type="button" hidden>Wyczyść</button>
-      <div class="header-actions">
-        <button id="preview-toggle" class="preview-toggle" type="button" aria-pressed="false">Preview</button>
-        <div class="search-mount" id="search-mount" role="search" aria-label="Szukaj wpisów"></div>
-      </div>
-    </header>
+
 
     <main class="viewport" id="viewport" aria-label="Odkrywaj kolekcję Vengrath">
       <div class="board-wrap">
@@ -41,7 +30,17 @@
       </div>
     </main>
 
-    <div class="card-context-menu" id="card-context-menu" role="menu" aria-label="Opcje wpisu" hidden>
+    <div class="card-context-menu" id="card-context-menu" role="menu" aria-label="Opcje mapy" hidden>
+      <div class="context-menu-controls">
+        <a class="context-menu-brand" href="/" aria-label="Vengrath — strona główna">VENGRATH</a>
+        <nav id="filters" class="filters" aria-label="Filtry tagów"></nav>
+        <button id="clear-active-filters" class="clear-filters" type="button" hidden>Wyczyść filtry</button>
+        <div class="header-actions">
+          <button id="preview-toggle" class="preview-toggle" type="button" aria-pressed="false">Preview</button>
+          <div class="search-mount" id="search-mount" role="search" aria-label="Szukaj wpisów"></div>
+        </div>
+      </div>
+      <div class="context-menu-divider" aria-hidden="true"></div>
       <button type="button" role="menuitem" data-action="preview">Pokaż podgląd</button>
       <button type="button" role="menuitem" data-action="new-tab">Otwórz w nowej karcie</button>
       <button type="button" role="menuitem" data-action="open-image">Otwórz obraz w nowej karcie</button>
