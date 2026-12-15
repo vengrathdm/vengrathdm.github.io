@@ -25,7 +25,7 @@ const campaignData={characters:[
       "Pomocną dłoń podał Drogonowi, choć nie zawsze udaje się ją utrzymać."
     ],
     "level": 7,
-    "hp": null,
+    "hp": 52,
     "ac": 18,
     "speed": "30 ft.",
     "stats": ["14 (+2)","14 (+2)","13 (+1)","10 (+0)","10 (+0)","15 (+2)"],
@@ -55,7 +55,7 @@ const campaignData={characters:[
       "Nie rusza się daleko od Feichina."
     ],
     "level": 7,
-    "hp": null,
+    "hp": 35,
     "ac": 12,
     "speed": "30 ft.",
     "stats": ["8 (-1)","14 (+2)","12 (+1)","17 (+3)","16 (+3)","8 (-1)"],
@@ -85,7 +85,7 @@ const campaignData={characters:[
       "Wraca do domu, który od dwóch lat wygląda inaczej, niż go zostawił."
     ],
     "level": 5,
-    "hp": null,
+    "hp": 44,
     "ac": 13,
     "speed": "30 ft.",
     "stats": ["8 (-1)","14 (+2)","16 (+3)","10 (+0)","10 (+0)","18 (+4)"],
@@ -113,7 +113,7 @@ const campaignData={characters:[
       "Jego opowieści zaczynają się po pierwszym lokalnym piwie."
     ],
     "level": 7,
-    "hp": null,
+    "hp": 62,
     "ac": 20,
     "speed": "30 ft.",
     "stats": ["15 (+2)","8 (-1)","16 (+3)","10 (+0)","16 (+3)","10 (+0)"],
@@ -143,7 +143,7 @@ const campaignData={characters:[
       "Zna zaskakująco wiele języków jak na wiejskiego strażnika."
     ],
     "level": 4,
-    "hp": null,
+    "hp": 37,
     "ac": 17,
     "speed": "35 ft.",
     "stats": ["12 (+1)","16 (+3)","14 (+2)","8 (-1)","14 (+2)","10 (+0)"],
@@ -166,7 +166,7 @@ const campaignData={characters:[
     "impression": "Elfka, druidka.",
     "ties": [],
     "level": 7,
-    "hp": null,
+    "hp": 59,
     "ac": 18,
     "speed": "30 ft.",
     "stats": ["8 (-1)","16 (+3)","16 (+3)","10 (+0)","16 (+3)","8 (-1)"],
