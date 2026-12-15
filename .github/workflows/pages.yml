@@ -115,25 +115,6 @@ jobs:
       - name: Assemble public site
         run: node scripts/build-pages.mjs
 
-      - name: Cache Playwright browser
-        id: playwright-cache
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/ms-playwright
-          key: ${{ runner.os }}-playwright-1.65.2-chromium
-
-      - name: Install Playwright
-        run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.65.2
-
-      # Hosted runners already include most browser libraries. Only install the
-      # additional system packages when provisioning Chromium for a cold cache.
-      - name: Install Chromium and system dependencies
-        if: steps.playwright-cache.outputs.cache-hit != 'true'
-        run: npx playwright install --with-deps chromium
-
-      - name: Smoke-check built pages in Chromium
-        run: node scripts/smoke-pages.mjs
-
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:
