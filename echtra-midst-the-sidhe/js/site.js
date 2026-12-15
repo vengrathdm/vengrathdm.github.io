@@ -84,7 +84,6 @@ function renderDossier(i){
     </div>
     <div class="dossier-info-title">Cechy</div>
     <div class="dossier-abilities">${stats.map((label,index)=>'<div class="dossier-ability"><span>'+label+'</span><b>'+(p.stats[index]??"—")+'</b></div>').join("")}</div>
-    <div class="dossier-lore"><div class="dossier-info-title">Opis</div><p>${dossierEscape(p.description||"Brak opisu.")}</p><div class="dossier-info-title">Pierwsze wrażenie</div><p>${dossierEscape(p.impression||"—")}</p>${p.ties?.length?'<div class="dossier-info-title">Powiązania</div><ul>'+p.ties.map(t=>'<li>'+dossierEscape(t)+'</li>').join("")+'</ul>':""}</div>
    </section>
    <nav class="dossier-roster" aria-label="Wszyscy bohaterowie">
     ${rosterOrder.map(({other,j})=>'<button class="dossier-roster-item" type="button" data-character="'+j+'" aria-label="Pokaż '+dossierEscape(other.n)+'"><img src="'+dossierEscape(other.img)+'" alt=""><span>'+dossierEscape(other.n)+'</span></button>').join("")}
