@@ -232,10 +232,12 @@ html,body{scrollbar-width:none!important;-ms-overflow-style:none!important}
 html::-webkit-scrollbar,body::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
 *{scrollbar-width:none}
 *::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+/* Place the stats block at the lower-left of the dossier on desktop. */
+@media(min-width:651px){#postaci .dossier-info{align-self:end;margin-bottom:clamp(8px,2vh,22px)}}
 /* Full-height right-edge portrait rail. Hoisted to body so transformed page sections cannot shift fixed positioning. */
 body>.dossier-roster{
  position:fixed!important;z-index:9999!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;
- transform:none!important;width:clamp(65px,6vw,92px)!important;height:100vh!important;height:100dvh!important;
+ transform:none!important;width:clamp(78px,7.2vw,110px)!important;height:100vh!important;height:100dvh!important;
  max-height:none!important;box-sizing:border-box;overflow:hidden!important;
  display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;
  gap:0!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;
