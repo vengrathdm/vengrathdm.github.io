@@ -234,43 +234,27 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none!important;width:0!i
 *::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
 /* Place the stats block at the lower-left of the dossier on desktop. */
 @media(min-width:651px){#postaci .dossier-info{align-self:end;margin-bottom:clamp(8px,2vh,22px)}}
-/* Full-height right-edge portrait rail. Hoisted to body so transformed page sections cannot shift fixed positioning. */
+/* Full-height portrait rail: each portrait overlaps the next instead of leaving clipped gaps. */
 body>.dossier-roster{
  position:fixed!important;z-index:9999!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;
  transform:none!important;width:8vw!important;height:100vh!important;height:100dvh!important;
- max-height:none!important;box-sizing:border-box;overflow:hidden!important;
- display:grid!important;grid-template-rows:repeat(5,minmax(0,1fr))!important;
- grid-template-columns:minmax(0,1fr)!important;align-items:stretch!important;justify-content:stretch!important;
- gap:0!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;
- background:transparent;
- -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
- box-shadow:none;
+ max-height:none!important;box-sizing:border-box;overflow:hidden!important;display:block!important;
+ padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none;
  opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s ease,visibility .25s ease
 }
 body>.dossier-roster.dossier-roster--visible{opacity:1;visibility:visible;pointer-events:auto}
 body>.dossier-roster>.dossier-roster-item{
- position:relative;display:block!important;box-sizing:border-box;min-width:0;min-height:0;
- width:100%!important;height:100%!important;margin:0!important;padding:0!important;
- overflow:hidden;border:0!important;border-radius:0!important;
- background:transparent!important;box-shadow:none!important;
- opacity:1;transform:none!important;transition:opacity .2s ease!important;
+ position:absolute!important;left:0!important;display:block!important;box-sizing:border-box;
+ min-width:0;min-height:0;width:100%!important;margin:0!important;padding:0!important;
+ overflow:hidden;border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;opacity:1;transform:none!important;transition:opacity .2s ease!important;
  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
  clip-path:polygon(0 0,100% 0,100% calc(100% - 2.14vw),0 100%);
 }
-body>.dossier-roster>.dossier-roster-item:nth-child(1){z-index:5;clip-path:polygon(0 0,100% 0,100% calc(100% - 2.14vw),0 100%)}
-body>.dossier-roster>.dossier-roster-item:nth-child(2){z-index:4}
-body>.dossier-roster>.dossier-roster-item:nth-child(3){z-index:3}
-body>.dossier-roster>.dossier-roster-item:nth-child(4){z-index:2}
-body>.dossier-roster>.dossier-roster-item:nth-child(5){z-index:1}
-/* The diagonal mask exposes the next portrait beneath each upper portrait. */
-body>.dossier-roster>.dossier-roster-item:before{
- content:"";position:absolute;z-index:10;left:0;bottom:0;width:103.6%;height:2px;
- background:linear-gradient(90deg,transparent,rgba(218,198,157,.9) 18%,rgba(218,198,157,.9) 82%,transparent);
- transform:rotate(-15deg);transform-origin:left bottom;pointer-events:none
-}
+body>.dossier-roster>.dossier-roster-item:last-child{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+body>.dossier-roster>.dossier-roster-item:before,
 body>.dossier-roster>.dossier-roster-item:after{display:none!important}
-body>.dossier-roster>.dossier-roster-item:last-child{margin-bottom:0!important;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
-body>.dossier-roster>.dossier-roster-item:last-child:before{display:none}
 body>.dossier-roster>.dossier-roster-item img{
  display:block;width:100%;height:100%;object-fit:cover;object-position:center 22%;
  filter:saturate(.68) brightness(.76);transition:filter .2s ease
@@ -285,58 +269,6 @@ body>.dossier-roster>.dossier-roster-item span{
 body>.dossier-roster>.dossier-roster-item[aria-current="true"]{display:none!important}
 
 /* Equipment: floating glass glyphs, deliberately staggered rather than boxed into columns. */
-#postaci .dossier-slots{gap:clamp(19px,3.8vh,38px)!important;overflow:visible}
-#postaci .dossier-slot{
- width:58px!important;height:58px!important;min-height:0!important;padding:0!important;
- border:1px solid rgba(198,216,248,.38)!important;border-radius:50%!important;
- background:transparent!important;
- box-shadow:0 0 18px rgba(145,177,225,.12),inset 0 0 10px rgba(195,215,248,.035)!important;
- -webkit-backdrop-filter:blur(16px) saturate(1.15)!important;backdrop-filter:blur(16px) saturate(1.15)!important;
- outline:0!important;transform:none;transition:filter .2s ease,opacity .2s ease,scale .2s ease,border-color .2s ease!important
-}
-#postaci .dossier-slot:before{display:none!important}
-#postaci .dossier-slot:hover,#postaci .dossier-slot[aria-expanded="true"]{
- border:1px solid rgba(218,231,255,.72)!important;background:transparent!important;
- box-shadow:0 0 25px rgba(155,190,245,.22),inset 0 0 12px rgba(210,228,255,.07)!important;
- filter:brightness(1.25);scale:1.08
-}
-/* Keep equipment inside its own grid tracks; reserve the right rail and bottom navigation. */
-#postaci .dossier-inner{padding-right:calc(8vw + clamp(24px,3vw,48px));padding-bottom:clamp(112px,14vh,156px)}
-#postaci .dossier-stage{
- grid-template-columns:minmax(205px,270px) 64px minmax(100px,1fr) 64px!important;
- align-items:center;min-width:0
-}
-#postaci .dossier-slots--left,#postaci .dossier-slots--right{
- position:relative;left:auto!important;transform:translateY(-5vh);min-width:0
-}
-#postaci .dossier-slots--left{grid-column:2}
-#postaci .dossier-slots--right{grid-column:4}
-#postaci .dossier-slots{gap:clamp(12px,2.1vh,22px)!important}
-#postaci .dossier-slot{width:52px!important;height:52px!important}
-#postaci .dossier-slot svg{width:29px!important;height:29px!important;filter:drop-shadow(0 0 8px currentColor)}
-#postaci .dossier-slots--left .dossier-slot:nth-child(1){translate:-13px -9px}
-#postaci .dossier-slots--left .dossier-slot:nth-child(2){translate:12px 3px}
-#postaci .dossier-slots--left .dossier-slot:nth-child(3){translate:-5px 15px}
-#postaci .dossier-slots--right .dossier-slot:nth-child(1){translate:10px 8px}
-#postaci .dossier-slots--right .dossier-slot:nth-child(2){translate:-12px -4px}
-#postaci .dossier-slots--right .dossier-slot:nth-child(3){translate:7px 12px}
-#postaci .dossier-slots--right .dossier-slot:nth-child(4){translate:-9px -10px}
-@media(max-width:650px){
- #postaci .dossier-inner{padding-right:calc(8vw + 14px)!important;padding-bottom:clamp(116px,17vh,150px)!important}
- #postaci .dossier-stage{grid-template-columns:minmax(0,1fr) 46px 46px!important;gap:8px!important}
- #postaci .dossier-slots--left,#postaci .dossier-slots--right{left:auto!important;transform:translateY(-4vh)}
- #postaci .dossier-slots{gap:12px!important}
- #postaci .dossier-slot{width:42px!important;height:42px!important}
- #postaci .dossier-slot svg{width:22px!important;height:22px!important}
- body>.dossier-roster{width:8vw!important;min-width:0!important;max-width:none!important}
- #postaci .dossier-slot{width:46px!important;height:46px!important}
- #postaci .dossier-slot svg{width:24px!important;height:24px!important}
-}
-@media(min-width:651px){body>.dossier-roster{width:8vw!important}}
-@media(max-width:650px){
- body>.dossier-roster{width:8vw!important;min-width:0!important;max-width:none!important}
- body>.dossier-roster>.dossier-roster-item span{font-size:7px}
-}
 </style>
 </head>
 <body>
