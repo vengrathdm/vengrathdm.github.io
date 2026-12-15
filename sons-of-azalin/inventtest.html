@@ -472,6 +472,16 @@ body>.dossier-roster>.dossier-roster-item span{
  #postaci .dossier-equipment-dock--two{grid-template-columns:repeat(2,minmax(0,1fr))!important}
  #postaci .dossier-equipment-dock .dossier-slot{width:39px!important;height:39px!important;min-width:0!important;min-height:0!important}
  #postaci .dossier-equipment-dock .dossier-slot svg{width:29px!important;height:29px!important}
+  /* Mobile composition: anchor stats and equipment above the fixed portrait rail. */
+  #postaci.is-dossier #character-display > .dossier-inner{display:block!important;position:relative!important;height:100svh!important;min-height:100svh!important;padding:calc(22px + env(safe-area-inset-top,0px)) 12px calc(164px + env(safe-area-inset-bottom,0px))!important;box-sizing:border-box!important}
+  #postaci.is-dossier #character-display > .dossier-inner > .dossier-top{position:relative!important;display:flex!important;width:100%!important}
+  #postaci.is-dossier #character-display > .dossier-inner > .dossier-stage{position:absolute!important;left:12px!important;right:104px!important;bottom:calc(91px + env(safe-area-inset-bottom,0px))!important;width:auto!important;min-width:0!important;margin:0!important;display:block!important}
+  #postaci.is-dossier #character-display .dossier-info{width:100%!important;max-height:30svh!important;overflow-y:auto!important;box-sizing:border-box!important}
+  #postaci.is-dossier #character-display > .dossier-inner > .dossier-equipment-dock{position:absolute!important;right:10px!important;bottom:calc(91px + env(safe-area-inset-bottom,0px))!important;width:82px!important;min-height:0!important;display:grid!important;grid-template-columns:repeat(2,39px)!important;grid-auto-rows:39px!important;gap:4px!important;align-content:end!important;justify-content:center!important;padding:4px 0!important;margin:0!important;z-index:5!important}
+  #postaci.is-dossier #character-display .dossier-equipment-dock .dossier-slot{display:grid!important;place-items:center!important;width:37px!important;height:37px!important;min-width:37px!important;min-height:37px!important;padding:0!important;margin:0!important}
+  #postaci.is-dossier #character-display .dossier-equipment-dock .dossier-slot img.dossier-item-icon{display:block!important;width:29px!important;height:29px!important;object-fit:contain!important}
+  #postaci.is-dossier #character-display .dossier-equipment-dock .dossier-slot svg{display:block!important;width:29px!important;height:29px!important}
+
   /* One authoritative mobile grid: identity spans the top; stats and equipment occupy the same bottom row. */
   #postaci.is-dossier #character-display > .dossier-inner{display:grid!important;grid-template-columns:minmax(0,1fr) 88px!important;grid-template-rows:minmax(0,1fr) auto!important;grid-template-areas:"identity identity" "stats equipment"!important;align-items:end!important;column-gap:8px!important;row-gap:12px!important}
   #postaci.is-dossier #character-display > .dossier-inner > .dossier-top{grid-area:identity!important;grid-column:1/-1!important;grid-row:1!important}
