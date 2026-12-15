@@ -26,6 +26,7 @@ dialog{margin:auto;max-width:44rem;width:92vw;max-height:88svh;overflow:auto;bor
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
 </style>
 <link rel="stylesheet" href="./intro.css">
+<link rel="stylesheet" href="/core/vendor/leaflet/leaflet.css">
 </head>
 <body>
 <canvas id="embers"></canvas>
@@ -121,6 +122,7 @@ dialog{margin:auto;max-width:44rem;width:92vw;max-height:88svh;overflow:auto;bor
 <nav id="nav" aria-label="Nawigacja kampanii"></nav><div id="bars"></div>
 <dialog id="dlg"><button type="button" id="close">ZAMKNIJ ×</button><div id="dc"></div></dialog>
 
+<script src="/core/vendor/leaflet/leaflet.js"></script>
 <script>
 const POSTACIE=[{"n":"Emrys","k":"Viking · Druid · Human","img":"/core/portraits/char-0096.webp","poleg":false,"status":"Wycofana","player":"Viking","classes":"Druid","race":"Human","bio":["Brak zapisków."]},{"n":"Fauve","k":"wpoluwiatr · Paladin · Drow","img":"/core/portraits/char-0097.webp","poleg":false,"status":"Porzucona","player":"wpoluwiatr","classes":"Paladin","race":"Drow","bio":["Brak zapisków."]},{"n":"Vivienne","k":"Persephone · Barbarian · Human","img":"/core/portraits/char-0098.webp","poleg":false,"status":"Wycofana","player":"Persephone","classes":"Barbarian","race":"Human","bio":["Brak zapisków."]},{"n":"Kiara","k":"Maria · Cleric · Human","img":"/core/portraits/char-0099.webp","poleg":false,"status":"Porzucona","player":"Maria","classes":"Cleric","race":"Human","bio":["Brak zapisków."]},{"n":"Zenthyra","k":"Diana · Wizard · Dragonborn","img":"/core/portraits/char-0100.webp","poleg":false,"status":"Porzucona","player":"Diana","classes":"Wizard","race":"Dragonborn","bio":["Brak zapisków."]},{"n":"Sappho","k":"Monika · Bard · Half-Elf","img":"/core/portraits/char-0101.webp","poleg":false,"status":"Wycofana","player":"Monika","classes":"Bard","race":"Half-Elf","bio":["Brak zapisków."]}];
 const KRONIKA=[{"akt":"ARCHIWUM","tyt":"Nagrania zachowane","s":[{"t":"Droga do Sławy (prolog)","num":"S001","d":"","yt":["https://www.youtube.com/watch?v=EAdXA0oh2lo"],"txt":""},{"t":"Nieznajomy, Dwa Wampiry i Kurhan","num":"S002","d":"","yt":["https://www.youtube.com/watch?v=iHaFMZGi2pM"],"txt":""},{"t":"Dzwoniący o Północy","num":"S003","d":"","yt":["https://www.youtube.com/watch?v=8StWVaiEFns"],"txt":""},{"t":"Sala Patentowa","num":"S004","d":"","yt":["https://www.youtube.com/watch?v=yt3NGqtcf5o"],"txt":""},{"t":"Komu Bije Dzwon...?","num":"S005","d":"","yt":["https://www.youtube.com/watch?v=aH4xziAGAqs"],"txt":""},{"t":"Kargat w Mayvin!","num":"S006","d":"","yt":["https://www.youtube.com/watch?v=W0zEkWstmN0"],"txt":""},{"t":"Czerwony Las","num":"S007","d":"","yt":["https://www.youtube.com/watch?v=qLA6lFSeBuU"],"txt":""},{"t":"Posiadłość Hollowmere","num":"S008","d":"","yt":["https://www.youtube.com/watch?v=Py9LXwI5Ojg"],"txt":""},{"t":"Lord Hollowmere","num":"S009","d":"","yt":["https://www.youtube.com/watch?v=NmgX_dtYP5g"],"txt":""},{"t":"Corvia","num":"S010","d":"","yt":["https://www.youtube.com/watch?v=EU6M_0OHHmg"],"txt":""},{"t":"Bugbear i Hobgoblin","num":"S011","d":"","yt":["https://www.youtube.com/watch?v=zXmIJC5uMz8"],"txt":""}]}];
@@ -134,7 +136,7 @@ const STATUS={w:[["Sprawa zaginionych ksiąg",70],["Maskarada w Il Aluk",45],["R
 const $=s=>document.querySelector(s),views=[...document.querySelectorAll(".view")],NAV=[["intro","Wstęp","I"],["postaci","Postacie","II"],["kronika","Kronika","III"],["mapa","Kampania","IV"],["status","Archiwum","V"]];
 $("#nav").innerHTML=NAV.map(([id,l,r])=>'<button class="seal" data-id="'+id+'"><i>'+r+'</i>'+l+'</button>').join("");
 $("#bars").innerHTML="<b></b>".repeat(7);const bars=[...document.querySelectorAll("#bars b")];let cur="intro",busy=false,mapInit=false;
-function show(id){const pg=$("#prog");if(pg)pg.style.display=id==="kronika"?"block":"none";views.forEach(v=>v.classList.toggle("on",v.id===id));document.querySelectorAll(".seal").forEach(s=>s.setAttribute("aria-current",s.dataset.id===id));$("#"+id).scrollTop=0;}
+function show(id){const pg=$("#prog");if(pg)pg.style.display=id==="kronika"?"block":"none";views.forEach(v=>v.classList.toggle("on",v.id===id));document.querySelectorAll(".seal").forEach(s=>s.setAttribute("aria-current",s.dataset.id===id));$("#"+id).scrollTop=0;if(id==="mapa"&&typeof initDarkonMap==="function")initDarkonMap();}
 function go(id,push=true){if(busy||id===cur)return;busy=true;const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;if(rm){show(id);cur=id;busy=false;return}bars.forEach((b,i)=>{b.style.transformOrigin="left";b.animate([{transform:"scaleX(0)"},{transform:"scaleX(1)"}],{duration:450,delay:i*55,easing:"cubic-bezier(.65,0,.35,1)",fill:"forwards"})});setTimeout(()=>{show(id);cur=id;if(push)history.replaceState(null,"","#"+id);bars.forEach((b,i)=>{b.style.transformOrigin="right";b.animate([{transform:"scaleX(1)"},{transform:"scaleX(0)"}],{duration:450,delay:i*55,easing:"cubic-bezier(.65,0,.35,1)",fill:"forwards"})});setTimeout(()=>busy=false,450+7*55)},450+6*55+80)}
 $("#nav").onclick=e=>{const b=e.target.closest(".seal");if(b)go(b.dataset.id)};addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(NAV.some(n=>n[0]===h))go(h,false)});
 $("#acc").innerHTML=POSTACIE.map((p,i)=>'<div class="p'+(p.poleg?' fallen':'')+'" style="--c:'+p.c+'" data-i="'+i+'" tabindex="0" role="button"><img src="'+p.img+'" alt="" onerror="this.remove()"><h3>'+p.n+'</h3><small class="meta">'+p.k+(p.poleg?' · poległ':'')+'</small></div>').join("");
@@ -148,7 +150,77 @@ $("#statusRoster").innerHTML=POSTACIE.map(p=>'<li><button class="fate-row" type=
 const aud=$("#aud"),snd=$("#snd");snd.onclick=()=>{const on=snd.getAttribute("aria-pressed")!=="true";if(on)aud.play().then(()=>snd.setAttribute("aria-pressed","true")).catch(()=>{});else{aud.pause();snd.setAttribute("aria-pressed","false")}};
 const art=$("#art");addEventListener("pointermove",e=>{if(art&&cur==="intro")art.style.transform="translate3d("+((e.clientX/innerWidth-.5)*-18)+"px,"+((e.clientY/innerHeight-.5)*-12)+"px,0) scale(1.04)"});
 const cv=$("#embers"),cx=cv.getContext("2d");let W,H;function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener("resize",rs);const P=Array.from({length:45},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.4,v:Math.random()*.4+.15,s:Math.random()*6}));if(!matchMedia("(prefers-reduced-motion:reduce)").matches)(function f(t){cx.clearRect(0,0,W,H);P.forEach(p=>{p.y-=p.v;p.x+=Math.sin(t/2000+p.s)*.3;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}cx.fillStyle="rgba("+(p.r>1.4?"190,60,50":"170,150,130")+","+(p.r>1.4?.55:.3)+")";cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.3);cx.fill()});requestAnimationFrame(f)})(0);
+
+/* INTERACTIVE DARKON MAP — Leaflet CRS.Simple */
+let darkonMapInstance=null, darkonMapPromise=null;
+function initDarkonMap(){
+  if(darkonMapInstance){requestAnimationFrame(()=>darkonMapInstance.invalidateSize());return Promise.resolve();}
+  if(darkonMapPromise)return darkonMapPromise;
+  darkonMapPromise=(async()=>{
+    if(!window.L)throw new Error("Leaflet nie został załadowany.");
+    const dataUrl="../sons-of-azalin2/data/map-data.json";
+    const imageUrl="../sons-of-azalin2/res/graphics/darkon-map.png";
+    const response=await fetch(dataUrl);
+    if(!response.ok)throw new Error("Nie udało się pobrać danych mapy: "+response.status);
+    const data=await response.json();
+    const imageSize=await new Promise(resolve=>{
+      const img=new Image();
+      img.onload=()=>resolve([img.naturalHeight||data.bounds.height,img.naturalWidth||data.bounds.width]);
+      img.onerror=()=>resolve([data.bounds.height,data.bounds.width]);
+      img.src=imageUrl;
+    });
+    const bounds=[[0,0],imageSize];
+    const map=L.map("darkonMap",{crs:L.CRS.Simple,minZoom:-1.5,maxZoom:1.5,zoomSnap:.1,zoomDelta:.35,attributionControl:false,maxBounds:[[-160,-220],[imageSize[0]+160,imageSize[1]+220]],maxBoundsViscosity:.85});
+    darkonMapInstance=map;
+    L.imageOverlay(imageUrl,bounds).addTo(map);
+    const regions=L.layerGroup(),trail=L.layerGroup(),locations=L.layerGroup();
+    (data.regions||[]).forEach(region=>{
+      L.polygon(region.coords,{color:region.color,weight:1.5,opacity:.72,fillColor:region.color,fillOpacity:.14,dashArray:"6 5"})
+       .bindTooltip(region.name,{sticky:true,className:"darkon-tooltip",direction:"top"})
+       .on("click",()=>updateMapInspector({name:region.name,category:"Terytorium Darkonu",description:region.description,sessions:[]}))
+       .addTo(regions);
+    });
+    if(Array.isArray(data.trail)&&data.trail.length>1)L.polyline(data.trail,{color:"#e3bc6e",weight:2.5,opacity:.85,dashArray:"8 8"}).addTo(trail);
+    let selectedPin=null;
+    (data.locations||[]).forEach((loc,index)=>{
+      const icon=L.divIcon({className:"darkon-pin darkon-pin--"+(loc.tone||"gold"),html:'<span class="darkon-pin__core"></span>',iconSize:[22,22],iconAnchor:[11,11]});
+      const pin=L.marker(loc.coords,{icon,title:loc.name}).bindTooltip(loc.name,{direction:"top",offset:[0,-10],className:"darkon-tooltip"});
+      pin.on("click",()=>{
+        if(selectedPin)selectedPin.classList.remove("is-selected");
+        const node=pin.getElement();if(node){node.classList.add("is-selected");selectedPin=node;}
+        updateMapInspector(loc);
+      }).addTo(locations);
+      if(index===0)updateMapInspector(loc);
+    });
+    regions.addTo(map);trail.addTo(map);locations.addTo(map);
+    const layerGroups={regions,trail,locations};
+    document.querySelectorAll(".brass-plaque[data-layer]").forEach(button=>{
+      button.addEventListener("click",()=>{
+        const group=layerGroups[button.dataset.layer];if(!group)return;
+        if(map.hasLayer(group)){map.removeLayer(group);button.classList.remove("is-active");button.setAttribute("aria-pressed","false");}
+        else{group.addTo(map);button.classList.add("is-active");button.setAttribute("aria-pressed","true");}
+      });
+    });
+    document.getElementById("mapResetView").addEventListener("click",()=>map.fitBounds(bounds,{padding:[4,4]}));
+    map.fitBounds(bounds,{padding:[4,4]});
+    requestAnimationFrame(()=>map.invalidateSize());
+  })().catch(error=>{darkonMapPromise=null;console.error("Nie udało się uruchomić mapy Darkonu:",error);});
+  return darkonMapPromise;
+}
+function updateMapInspector(loc){
+  document.getElementById("mapLocTitle").textContent=loc.name;
+  document.getElementById("mapLocCategory").textContent=loc.category;
+  document.getElementById("mapLocDesc").textContent=loc.description;
+  const wrap=document.getElementById("mapLocSessions");wrap.replaceChildren();
+  (loc.sessions||[]).forEach(number=>{
+    const button=document.createElement("button");button.type="button";button.className="map-session-chip";button.textContent="Sesja "+number+" →";
+    button.addEventListener("click",()=>{go("kronika");});
+    wrap.append(button);
+  });
+}
+
 show(NAV.some(n=>n[0]===location.hash.slice(1))?location.hash.slice(1):"intro");cur=document.querySelector(".view.on").id;
+if(cur==='mapa')initDarkonMap();
 </script>
 </body>
 </html>
