@@ -362,6 +362,16 @@ body>.dossier-roster>.dossier-roster-item span{
  #postaci .dossier-slot svg{width:22px!important;height:22px!important}
 }
 </style>
+<style>
+/* Replace the gallery in-place with the selected character dossier. */
+#postaci.is-dossier>.wrap,#postaci.is-dossier>#acc{display:none!important}
+#postaci.is-dossier>#character-display{display:block!important;animation:dossier-replace-in .72s cubic-bezier(.2,.75,.2,1) both}
+#postaci>#character-display[hidden]{display:none!important}
+@keyframes dossier-replace-in{from{opacity:0;transform:translateY(22px) scale(.985);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+#postaci .p.dossier-selected{animation:gallery-choice-out .48s ease both}
+@keyframes gallery-choice-out{to{opacity:0;transform:scale(1.035);filter:blur(8px)}}
+@media(prefers-reduced-motion:reduce){#postaci.is-dossier>#character-display,.p.dossier-selected{animation:none!important}}
+</style>
 </head>
 <body>
 <canvas id="embers"></canvas>
@@ -526,8 +536,14 @@ function dossierIcon(kind){
  return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(paths[kind]||paths.pack)+'</svg>';
 }
 function open_(i){
- if(cur!=="postaci"){go("postaci");setTimeout(()=>renderDossier(i),1100);return;}
- renderDossier(i);
+ const activate=()=>{
+  const selected=$("#acc .p[data-i='"+i+"']");
+  document.querySelectorAll("#acc .p").forEach(el=>el.classList.toggle("dossier-selected",el===selected));
+  $("#postaci").classList.add("is-dossier");
+  renderDossier(i);
+ };
+ if(cur!=="postaci"){go("postaci");setTimeout(activate,1100);return;}
+ activate();
 }
 function renderDossier(i){
  const p=POSTACIE[i];if(!p)return;
@@ -600,7 +616,18 @@ function renderDossier(i){
   roster.classList.toggle("dossier-roster--visible",visible);
  },{threshold:[0,.25,.5]});
  window.__dossierObserver.observe(panel);
- $("#dossier-back").onclick=()=>$("#acc").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+ $("#dossier-back").onclick=()=>{
+  const section=$("#postaci"),panel=$("#character-display"),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const restore=()=>{
+   panel.hidden=true;panel.replaceChildren();section.classList.remove("is-dossier");
+   document.querySelectorAll("body>.dossier-roster").forEach(el=>el.remove());
+   if(window.__dossierObserver)window.__dossierObserver.disconnect();
+   document.querySelectorAll("#acc .p").forEach(el=>el.classList.remove("dossier-selected"));
+   $("#acc").scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
+  };
+  if(reduce){restore();return;}
+  panel.animate([{opacity:1,transform:"translateY(0) scale(1)"},{opacity:0,transform:"translateY(18px) scale(.99)"}],{duration:360,easing:"ease-in",fill:"forwards"}).onfinish=restore;
+ };
  roster.querySelectorAll("[data-character]").forEach(btn=>btn.addEventListener("click",()=>renderDossier(Number(btn.dataset.character))));
  const pop=panel.querySelector("#dossier-item-popover");
  const close=()=>{pop.hidden=true;panel.querySelectorAll(".dossier-slot").forEach(btn=>btn.setAttribute("aria-expanded","false"));};
