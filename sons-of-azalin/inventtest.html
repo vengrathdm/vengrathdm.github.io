@@ -450,6 +450,17 @@ body>.dossier-roster>.dossier-roster-item span{
  #postaci .dossier-ability span{font-size:12px}
  #postaci .dossier-ability b{font-size:15px}
  #postaci .dossier-center-space,#postaci .dossier-slots--left,#postaci .dossier-slots--right{display:none!important}
+ /* Pin the equipment and stats stack to the bottom, immediately above the swipeable character rail. */
+ #postaci .dossier-inner{padding-bottom:440px!important}
+ #postaci .dossier-stage{display:block!important;position:static!important;min-height:0!important}
+ #postaci .dossier-info{position:fixed!important;z-index:10005!important;left:12px!important;right:12px!important;bottom:calc(153px + env(safe-area-inset-bottom,0px) + 8px)!important;width:auto!important;max-height:34svh!important;overflow-y:auto!important;margin:0!important;padding:12px 14px 13px!important;background:linear-gradient(145deg,rgba(5,9,17,.94),rgba(5,8,15,.88))!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 8px 26px rgba(0,0,0,.34)}
+ #postaci .dossier-vitals{margin-bottom:12px!important}
+ #postaci .dossier-abilities{row-gap:0!important}
+ #postaci .dossier-ability{padding:5px 0!important}
+ #postaci .dossier-equipment-dock{position:fixed!important;z-index:10006!important;left:50%!important;right:auto!important;bottom:calc(153px + env(safe-area-inset-bottom,0px) + 225px)!important;transform:translateX(-50%)!important;width:min(calc(100vw - 24px),390px)!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-auto-rows:48px!important;gap:3px 4px!important;align-content:center;justify-content:stretch;justify-items:center;padding:5px 8px!important;margin:0!important;background:linear-gradient(90deg,transparent,rgba(5,8,15,.38),transparent)!important;border:0!important;box-shadow:none!important;overflow:visible!important}
+ #postaci .dossier-equipment-dock--two{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ #postaci .dossier-equipment-dock .dossier-slot{width:48px!important;height:48px!important}
+ #postaci .dossier-equipment-dock .dossier-slot svg{width:32px!important;height:32px!important}
  #postaci .dossier-item-popover{position:fixed!important;z-index:10020!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%)!important;width:calc(100vw - 34px)!important;max-width:420px;max-height:72svh!important;overflow-y:auto!important;padding:34px 24px 24px!important;box-shadow:0 22px 60px rgba(0,0,0,.9)!important}
  #postaci .dossier-item-popover h3{font-size:25px!important}
  #postaci .dossier-item-popover p{font-size:12px!important;line-height:1.6}
