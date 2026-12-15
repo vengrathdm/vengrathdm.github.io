@@ -226,6 +226,46 @@ dialog{margin:auto;max-width:44rem;width:92vw;max-height:88svh;overflow:auto;bor
  #postaci .dossier-roster-item span{font-size:7px}
 }
 </style>
+<style>
+/* Full-height right-edge portrait rail. Hoisted to body so transformed page sections cannot shift fixed positioning. */
+body>.dossier-roster{
+ position:fixed!important;z-index:9999!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;
+ transform:none!important;width:clamp(54px,5vw,76px)!important;height:100vh!important;height:100dvh!important;
+ max-height:none!important;box-sizing:border-box;overflow:hidden!important;
+ display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;
+ gap:0!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;
+ background:linear-gradient(90deg,rgba(8,13,25,.08),rgba(8,13,25,.28) 40%,rgba(8,13,25,.52));
+ -webkit-backdrop-filter:blur(13px) saturate(.72);backdrop-filter:blur(13px) saturate(.72);
+ box-shadow:-10px 0 32px rgba(0,0,0,.12);
+ opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s ease,visibility .25s ease
+}
+body>.dossier-roster.dossier-roster--visible{opacity:1;visibility:visible;pointer-events:auto}
+body>.dossier-roster>.dossier-roster-item{
+ position:relative;display:block!important;box-sizing:border-box;flex:0 0 20%!important;
+ width:100%!important;height:20%!important;min-height:0!important;max-height:20%!important;
+ margin:0!important;padding:0!important;overflow:hidden;border:0!important;border-bottom:1px solid rgba(202,190,162,.12)!important;
+ border-radius:0!important;background:rgba(9,14,26,.1)!important;box-shadow:none!important;
+ opacity:.8;transform:none!important;transition:opacity .2s ease!important;
+ -webkit-mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.38) 18%,#000 58%);
+ mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.38) 18%,#000 58%)
+}
+body>.dossier-roster>.dossier-roster-item img{
+ display:block;width:100%;height:100%;object-fit:cover;object-position:center 22%;
+ filter:saturate(.68) brightness(.76);transition:filter .2s ease
+}
+body>.dossier-roster>.dossier-roster-item:hover{opacity:1!important}
+body>.dossier-roster>.dossier-roster-item:hover img{filter:saturate(.95) brightness(1)}
+body>.dossier-roster>.dossier-roster-item span{
+ position:absolute;z-index:2;left:2px;right:2px;bottom:4px;
+ color:#f0eee8;font:600 8px/1.1 var(--type);letter-spacing:.025em;text-align:center;
+ text-shadow:0 1px 5px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+}
+body>.dossier-roster>.dossier-roster-item[aria-current="true"]{display:none!important}
+@media(max-width:650px){
+ body>.dossier-roster{width:10vw!important;min-width:42px!important;max-width:62px!important}
+ body>.dossier-roster>.dossier-roster-item span{font-size:7px}
+}
+</style>
 </head>
 <body>
 <canvas id="embers"></canvas>
@@ -440,6 +480,8 @@ function renderDossier(i){
  panel.hidden=false;
  if(window.__dossierObserver)window.__dossierObserver.disconnect();
  const roster=panel.querySelector(".dossier-roster");
+ document.querySelectorAll("body>.dossier-roster").forEach(el=>el.remove());
+ document.body.appendChild(roster);
  roster.classList.remove("dossier-roster--visible");
  window.__dossierObserver=new IntersectionObserver(entries=>{
   const visible=entries.some(entry=>entry.isIntersecting&&entry.intersectionRatio>.25);
@@ -447,7 +489,7 @@ function renderDossier(i){
  },{threshold:[0,.25,.5]});
  window.__dossierObserver.observe(panel);
  $("#dossier-back").onclick=()=>$("#acc").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
- panel.querySelectorAll("[data-character]").forEach(btn=>btn.addEventListener("click",()=>renderDossier(Number(btn.dataset.character))));
+ roster.querySelectorAll("[data-character]").forEach(btn=>btn.addEventListener("click",()=>renderDossier(Number(btn.dataset.character))));
  const pop=panel.querySelector("#dossier-item-popover");
  const close=()=>{pop.hidden=true;panel.querySelectorAll(".dossier-slot").forEach(btn=>btn.setAttribute("aria-expanded","false"));};
  pop.querySelector(".dossier-popover-close").onclick=close;
