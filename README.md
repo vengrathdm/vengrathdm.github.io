@@ -65,6 +65,8 @@ The `Publish Vengrath site` workflow runs on pushes to `main` and manual dispatc
 
 In the repository's GitHub settings, configure **Pages → Build and deployment → Source** as **GitHub Actions**. The build uses Node.js built-ins and does not require installing project packages.
 
+**Do not add smoke tests to this repository.** Do not introduce browser-based smoke tests, Playwright checks, or other smoke-test scripts into the site build or GitHub Actions workflows. Keep the publishing workflow focused on assembling and deploying the site; the existing reference and campaign-registry audit may remain.
+
 ## Relationship data automation
 
 The `Update relationship map data` workflow accepts a `repository_dispatch` event with a base64-encoded JSON payload and an optional `target_path`. The target must exactly match one of the relationship data files allow-listed in `.github/workflows/update-relationships.yml`; the workflow validates the JSON structure before writing it and deploying the update.
