@@ -271,8 +271,9 @@ body>.dossier-roster>.dossier-roster-item span{
 
 /* Reserve the portrait rail's width for dossier content only; keep the artwork and its overlay full-bleed. */
 #postaci .character-display>.dossier-inner{
- width:calc(100% - 8vw)!important;max-width:1500px!important;box-sizing:border-box;
- margin-left:auto!important;margin-right:8vw!important;
+ width:calc(100% - 8vw)!important;max-width:none!important;box-sizing:border-box;
+ margin-left:0!important;margin-right:8vw!important;
+ padding-left:clamp(28px,4vw,56px)!important;
  padding-right:clamp(28px,5vw,76px)!important;
 }
 @media(max-width:650px){
