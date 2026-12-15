@@ -4,7 +4,7 @@ const campaignData={characters:[
   {
     "n": "Feichin",
     "k": "Jeleń o żółtych oczach · Żółte oczy · Blizna na ustach · Nie pije",
-    "img": "/core/portraits/char-0054.webp",
+    "img": "/echtra-midst-the-sidhe/res/portraits/feichin.png",
     "poleg": false,
     "status": "Aktywna",
     "player": "",
@@ -34,7 +34,7 @@ const campaignData={characters:[
   {
     "n": "Maeve",
     "k": "Córka wiedźm · Kruki · Dziwne oczy · Nerwowa",
-    "img": "/core/portraits/char-0055.webp",
+    "img": "/echtra-midst-the-sidhe/res/portraits/maeve.png",
     "poleg": false,
     "status": "Aktywna",
     "player": "",
@@ -64,7 +64,7 @@ const campaignData={characters:[
   {
     "n": "Drogon",
     "k": "Czarny smok w jelenich rogach · Dragonborn · Łuski w fiolet · Czujny",
-    "img": "/core/portraits/char-0051.webp",
+    "img": "/echtra-midst-the-sidhe/res/portraits/drogon.png",
     "poleg": false,
     "status": "Aktywna",
     "player": "",
@@ -94,7 +94,7 @@ const campaignData={characters:[
   {
     "n": "Grunmor",
     "k": "Starszy krasnolud o długiej brodzie · Krasnolud · Zielarz · Znawca kamienia",
-    "img": "/core/portraits/char-0053.webp",
+    "img": "/echtra-midst-the-sidhe/res/portraits/grunmor.png",
     "poleg": false,
     "status": "Aktywna",
     "player": "",
@@ -122,7 +122,7 @@ const campaignData={characters:[
   {
     "n": "Caiden",
     "k": "Strażnik z Airthin · Airthin · Czarny Kruk · Miecze",
-    "img": "/core/portraits/char-0050.webp",
+    "img": "/echtra-midst-the-sidhe/res/portraits/caden.png",
     "poleg": false,
     "status": "Aktywna",
     "player": "",
@@ -152,7 +152,7 @@ const campaignData={characters:[
   {
     "n": "Sigrun",
     "k": "Elfka, druidka · Elfka · Druidka",
-    "img": "/core/portraits/char-0052.webp",
+    "img": "/echtra-midst-the-sidhe/res/portraits/sigrun.png",
     "poleg": false,
     "status": "Aktywna",
     "player": "",
