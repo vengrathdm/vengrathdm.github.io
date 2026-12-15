@@ -1,19 +1,11 @@
 (() => {
   'use strict';
 
-const POSTACIE=[{"n":"Emrys Kled","k":"Viking · Druid · Human","img":"/sons-of-azalin/res/portraits_wide/Emrys.png","poleg":false,"status":"Wycofana","player":"Viking","classes":"Druid — Circle of the Shepherd","race":"Human","bio":["Brak zapisków."],"level":10,"hp":91,"ac":13,"speed":"30 ft","stats":[10,14,15,8,18,8],"items":[]},{"n":"Fauve Uoswiir","k":"wpoluwiatr · Paladin · Drow","img":"/sons-of-azalin/res/portraits_wide/Fauve.png","poleg":false,"status":"Porzucona","player":"wpoluwiatr","classes":"Paladin — Oath of Vengeance","race":"Drow","bio":["Brak zapisków."],"level":11,"hp":88,"ac":17,"speed":"30 ft","stats":[16,14,13,8,10,16],"items":[]},{"n":"Vivienne Lupus","k":"Persephone · Barbarian · Human","img":"/sons-of-azalin/res/portraits_wide/Vivienne.png","poleg":false,"status":"Wycofana","player":"Persephone","classes":"Barbarian — Path of the Totem Warrior","race":"Human","bio":["Brak zapisków."],"level":11,"hp":126,"ac":14,"speed":"40 ft","stats":[16,10,18,10,11,14],"items":[{"type":"Weapon","name":"Ruinrose","image":"Ruinrose.png","description":"Dwuręczny miecz finezyjny z premią +2. Trafienie krytyczne zadaje obrażenia przy wyrzuceniu 19–20. Przy trafieniu broń zadaje dodatkowo 1k6 obrażeń nekrotycznych. Cecha Cierniste Żniwa dodaje 4k6 obrażeń nekrotycznych przy trafieniu krytycznym i zapewnia tymczasowe punkty wytrzymałości zależne od zadanych obrażeń. Róża Śmierci to atak obszarowy, którego można użyć raz dziennie.","icon":"weapon"},{"type":"Weapon","name":"Varscona","image":"Varscona.png","description":"Rzadki miecz długi z premią +2, wymagający dostrojenia. Przy trafieniu zadaje dodatkowo 1k6 obrażeń od zimna, a podczas dzierżenia zapewnia odporność na zimno. Zimna Aura może ograniczyć szybkość poruszania się pobliskich istot, które nie zdadzą rzutu obronnego na Kondycję. Można jej użyć trzy razy na długi odpoczynek.","icon":"weapon"}]},{"n":"Kiara de la Rose","k":"Maria · Cleric · Human","img":"/sons-of-azalin/res/portraits_wide/Kiara.png","poleg":false,"status":"Porzucona","player":"Maria","classes":"Cleric — Light Domain","race":"Human","bio":["Brak zapisków."],"level":11,"hp":86,"ac":15,"speed":"30 ft","stats":[10,14,16,10,18,8],"items":[]},{"n":"Zenthyra Nyxis","k":"Diana · Wizard · Dragonborn","img":"/sons-of-azalin/res/portraits_wide/Zenthyra.png","poleg":false,"status":"Porzucona","player":"Diana","classes":"Wizard — Bladesinging","race":"Dragonborn","bio":["Brak zapisków."],"level":11,"hp":68,"ac":16,"speed":"30 ft","stats":[8,16,14,20,10,10],"items":[{"type":"Wondrous item","name":"Libellus Maledictionum","image":"LibellusMaledictionum.png","description":"Magiczna księga wymagająca dostrojenia. Podczas dostrojenia dodaje do listy zaklęć czarującego następujące czary: Bestow Curse, Contagion, Hex, Planar Binding, Blight, Geas i Symbol. Pozwala również raz dziennie rzucić Bestow Curse jako czar 3. poziomu bez zużywania komórki zaklęcia. Nałożenie w ten sposób utrudnienia w rzucie obronnym wiąże się z dodatkowym ryzykiem.","icon":"pack"}]},{"n":"Sappho Vita","k":"Monika · Bard · Half-Elf","img":"/sons-of-azalin/res/portraits_wide/Sappho.png","poleg":false,"status":"Wycofana","player":"Monika","classes":"Bard — College of Swords","race":"Half-Elf","bio":["Brak zapisków."],"level":11,"hp":82,"ac":14,"speed":"30 ft","stats":[8,16,14,12,10,18],"items":[]}];
-const KRONIKA=[{"akt":"ARCHIWUM","tyt":"Nagrania zachowane","s":[{"t":"Droga do Sławy (prolog)","num":"S001","d":"","yt":["https://www.youtube.com/watch?v=EAdXA0oh2lo"],"txt":""},{"t":"Nieznajomy, Dwa Wampiry i Kurhan","num":"S002","d":"","yt":["https://www.youtube.com/watch?v=iHaFMZGi2pM"],"txt":""},{"t":"Dzwoniący o Północy","num":"S003","d":"","yt":["https://www.youtube.com/watch?v=8StWVaiEFns"],"txt":""},{"t":"Sala Patentowa","num":"S004","d":"","yt":["https://www.youtube.com/watch?v=yt3NGqtcf5o"],"txt":""},{"t":"Komu Bije Dzwon...?","num":"S005","d":"","yt":["https://www.youtube.com/watch?v=aH4xziAGAqs"],"txt":""},{"t":"Kargat w Mayvin!","num":"S006","d":"","yt":["https://www.youtube.com/watch?v=W0zEkWstmN0"],"txt":""},{"t":"Czerwony Las","num":"S007","d":"","yt":["https://www.youtube.com/watch?v=qLA6lFSeBuU"],"txt":""},{"t":"Posiadłość Hollowmere","num":"S008","d":"","yt":["https://www.youtube.com/watch?v=Py9LXwI5Ojg"],"txt":""},{"t":"Lord Hollowmere","num":"S009","d":"","yt":["https://www.youtube.com/watch?v=NmgX_dtYP5g"],"txt":""},{"t":"Corvia","num":"S010","d":"","yt":["https://www.youtube.com/watch?v=EU6M_0OHHmg"],"txt":""},{"t":"Bugbear i Hobgoblin","num":"S011","d":"","yt":["https://www.youtube.com/watch?v=zXmIJC5uMz8"],"txt":""}]}];
-const MIEJSCA=[
-{n:"Nartok",p:[58,52],t:"Stolica i tron Azalina. Wieże patrzą na ludzi tak samo jak ludzie na wieże."},
-{n:"Il Aluk",p:[40,30],t:"Miasto masek, w którym wszyscy mają cudze nazwiska."},
-{n:"Zatoka Martira",p:[30,75],t:"Mglisty port, z którego nie wypływają listy, tylko ludzie."},
-{n:"Rivalis",p:[72,28],t:"Dawny ośrodek szlachty, dziś zbiórka informatorów."},
-{n:"Góra Ghakis",p:[82,70],t:"Mówią, że pod nią trwa rytuał starszy niż królestwo."}];
-const STATUS={w:[["Sprawa zaginionych ksiąg",70],["Maskarada w Il Aluk",45],["Rytuał pod Ghakis",20]],f:[["Kargat","Policja króla-lisza. Słucha wszędzie, widzi wszystko."],["Cenzorzy Nartoku","Urzędnicy, którzy karzą za słowa."],["Ruch Ocalałych","Szepczą w piwnicach i drukują po nocy."]],o:["Imię Kasimira Drosa wykreślono z rejestrów.","Wiktor zna lokalizację tajnej drukarni.","Anselm nie złożył jeszcze trzeciej ofiary."]};
+const { characters: POSTACIE, chronicle: KRONIKA } = window.SOA_CAMPAIGN_DATA;
 const $=s=>document.querySelector(s),views=[...document.querySelectorAll(".view")],NAV=[["intro","Wstęp","I"],["postaci","Postacie","II"],["kronika","Kronika","III"],["mapa","Mapa","IV"],["status","Archiwum","V"]];
 $("#nav").innerHTML=NAV.map(([id,l,r])=>'<button class="seal" data-id="'+id+'"><i>'+r+'</i>'+l+'</button>').join("");
 $("#bars").innerHTML="<b></b>".repeat(7);const bars=[...document.querySelectorAll("#bars b")];let cur="intro",busy=false,mapInit=false;
-function show(id){if(id!=="postaci"){const section=$("#postaci"),panel=$("#character-display");if(section&&section.classList.contains("is-dossier")){document.querySelectorAll("body>.dossier-roster").forEach(el=>el.remove());if(window.__dossierObserver)window.__dossierObserver.disconnect();if(window.__dossierRosterResize){removeEventListener("resize",window.__dossierRosterResize);window.__dossierRosterResize=null;}if(panel){panel.hidden=true;panel.replaceChildren();panel.style.opacity="";}section.classList.remove("is-dossier");document.querySelectorAll("#acc .p").forEach(el=>el.style.visibility="");}}const pg=$("#prog");if(pg)pg.style.display=id==="kronika"?"block":"none";views.forEach(v=>v.classList.toggle("on",v.id===id));document.querySelectorAll(".seal").forEach(s=>s.setAttribute("aria-current",s.dataset.id===id));$("#"+id).scrollTop=0;if(id==="mapa"&&typeof initDarkonMap==="function")initDarkonMap();}
+function show(id){if(id!=="postaci"){const section=$("#postaci"),panel=$("#character-display");if(section&&section.classList.contains("is-dossier")){document.querySelectorAll("body>.dossier-roster").forEach(el=>el.remove());if(window.__dossierObserver)window.__dossierObserver.disconnect();if(window.__dossierRosterResize){removeEventListener("resize",window.__dossierRosterResize);window.__dossierRosterResize=null;}if(panel){panel.hidden=true;panel.replaceChildren();panel.style.opacity="";}section.classList.remove("is-dossier");document.querySelectorAll("#acc .p").forEach(el=>el.style.visibility="");}}const pg=$("#prog");if(pg)pg.style.display=id==="kronika"?"block":"none";views.forEach(v=>v.classList.toggle("on",v.id===id));document.querySelectorAll(".seal").forEach(s=>s.setAttribute("aria-current",s.dataset.id===id));$("#"+id).scrollTop=0;if(id==="mapa")window.SoaDarkonMap?.init(go);}
 function go(id,push=true){if(busy||id===cur)return;busy=true;const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;if(rm){show(id);cur=id;busy=false;return}bars.forEach((b,i)=>{b.style.transformOrigin="left";b.animate([{transform:"scaleX(0)"},{transform:"scaleX(1)"}],{duration:450,delay:i*55,easing:"cubic-bezier(.65,0,.35,1)",fill:"forwards"})});setTimeout(()=>{show(id);cur=id;if(push)history.replaceState(null,"","#"+id);bars.forEach((b,i)=>{b.style.transformOrigin="right";b.animate([{transform:"scaleX(1)"},{transform:"scaleX(0)"}],{duration:450,delay:i*55,easing:"cubic-bezier(.65,0,.35,1)",fill:"forwards"})});setTimeout(()=>busy=false,450+7*55)},450+6*55+80)}
 $("#nav").onclick=e=>{const b=e.target.closest(".seal");if(b)go(b.dataset.id)};addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(NAV.some(n=>n[0]===h))go(h,false)});
 $("#acc").innerHTML=POSTACIE.map((p,i)=>'<div class="p'+(p.poleg?' fallen':'')+'" style="--c:'+p.c+'" data-i="'+i+'" tabindex="0" role="button"><img src="'+p.img+'" alt="" onerror="this.remove()"><h3>'+p.n+'</h3><small class="meta">'+p.k+(p.poleg?' · poległ':'')+'</small></div>').join("");
@@ -245,74 +237,7 @@ const aud=$("#aud"),snd=$("#snd");snd.onclick=()=>{const on=snd.getAttribute("ar
 const art=$("#art");addEventListener("pointermove",e=>{if(art&&cur==="intro")art.style.transform="translate3d("+((e.clientX/innerWidth-.5)*-18)+"px,"+((e.clientY/innerHeight-.5)*-12)+"px,0) scale(1.04)"});
 const cv=$("#embers"),cx=cv.getContext("2d");let W,H;function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener("resize",rs);const P=Array.from({length:45},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.4,v:Math.random()*.4+.15,s:Math.random()*6}));if(!matchMedia("(prefers-reduced-motion:reduce)").matches)(function f(t){cx.clearRect(0,0,W,H);P.forEach(p=>{p.y-=p.v;p.x+=Math.sin(t/2000+p.s)*.3;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}cx.fillStyle="rgba("+(p.r>1.4?"190,60,50":"170,150,130")+","+(p.r>1.4?.55:.3)+")";cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.3);cx.fill()});requestAnimationFrame(f)})(0);
 
-/* INTERACTIVE DARKON MAP — Leaflet CRS.Simple */
-let darkonMapInstance=null, darkonMapPromise=null;
-function initDarkonMap(){
-  if(darkonMapInstance){requestAnimationFrame(()=>darkonMapInstance.invalidateSize());return Promise.resolve();}
-  if(darkonMapPromise)return darkonMapPromise;
-  darkonMapPromise=(async()=>{
-    if(!window.L)throw new Error("Leaflet nie został załadowany.");
-    const dataUrl="../sons-of-azalin2/data/map-data.json";
-    const imageUrl="../sons-of-azalin2/res/graphics/darkon-map.png";
-    const response=await fetch(dataUrl);
-    if(!response.ok)throw new Error("Nie udało się pobrać danych mapy: "+response.status);
-    const data=await response.json();
-    const imageSize=await new Promise(resolve=>{
-      const img=new Image();
-      img.onload=()=>resolve([img.naturalHeight||data.bounds.height,img.naturalWidth||data.bounds.width]);
-      img.onerror=()=>resolve([data.bounds.height,data.bounds.width]);
-      img.src=imageUrl;
-    });
-    const bounds=[[0,0],imageSize];
-    const map=L.map("darkonMap",{crs:L.CRS.Simple,minZoom:-1.5,maxZoom:1.5,zoomSnap:.1,zoomDelta:.35,attributionControl:false,maxBounds:[[-160,-220],[imageSize[0]+160,imageSize[1]+220]],maxBoundsViscosity:.85});
-    darkonMapInstance=map;
-    L.imageOverlay(imageUrl,bounds).addTo(map);
-    const regions=L.layerGroup(),trail=L.layerGroup(),locations=L.layerGroup();
-    (data.regions||[]).forEach(region=>{
-      L.polygon(region.coords,{color:region.color,weight:1.5,opacity:.72,fillColor:region.color,fillOpacity:.14,dashArray:"6 5"})
-       .bindTooltip(region.name,{sticky:true,className:"darkon-tooltip",direction:"top"})
-       .on("click",()=>updateMapInspector({name:region.name,category:"Terytorium Darkonu",description:region.description,sessions:[]}))
-       .addTo(regions);
-    });
-    if(Array.isArray(data.trail)&&data.trail.length>1)L.polyline(data.trail,{color:"#e3bc6e",weight:2.5,opacity:.85,dashArray:"8 8"}).addTo(trail);
-    let selectedPin=null;
-    (data.locations||[]).forEach((loc,index)=>{
-      const icon=L.divIcon({className:"darkon-pin darkon-pin--"+(loc.tone||"gold"),html:'<span class="darkon-pin__core"></span>',iconSize:[22,22],iconAnchor:[11,11]});
-      const pin=L.marker(loc.coords,{icon,title:loc.name}).bindTooltip(loc.name,{direction:"top",offset:[0,-10],className:"darkon-tooltip"});
-      pin.on("click",()=>{
-        if(selectedPin)selectedPin.classList.remove("is-selected");
-        const node=pin.getElement();if(node){node.classList.add("is-selected");selectedPin=node;}
-        updateMapInspector(loc);
-      }).addTo(locations);
-      if(index===0)updateMapInspector(loc);
-    });
-    regions.addTo(map);trail.addTo(map);locations.addTo(map);
-    const layerGroups={regions,trail,locations};
-    document.querySelectorAll(".brass-plaque[data-layer]").forEach(button=>{
-      button.addEventListener("click",()=>{
-        const group=layerGroups[button.dataset.layer];if(!group)return;
-        if(map.hasLayer(group)){map.removeLayer(group);button.classList.remove("is-active");button.setAttribute("aria-pressed","false");}
-        else{group.addTo(map);button.classList.add("is-active");button.setAttribute("aria-pressed","true");}
-      });
-    });
-    document.getElementById("mapResetView").addEventListener("click",()=>map.fitBounds(bounds,{padding:[4,4]}));
-    map.fitBounds(bounds,{padding:[4,4]});
-    requestAnimationFrame(()=>map.invalidateSize());
-  })().catch(error=>{darkonMapPromise=null;console.error("Nie udało się uruchomić mapy Darkonu:",error);});
-  return darkonMapPromise;
-}
-function updateMapInspector(loc){
-  document.getElementById("mapLocTitle").textContent=loc.name;
-  document.getElementById("mapLocCategory").textContent=loc.category;
-  document.getElementById("mapLocDesc").textContent=loc.description;
-  const wrap=document.getElementById("mapLocSessions");wrap.replaceChildren();
-  (loc.sessions||[]).forEach(number=>{
-    const button=document.createElement("button");button.type="button";button.className="map-session-chip";button.textContent="Sesja "+number+" →";
-    button.addEventListener("click",()=>{go("kronika");setTimeout(()=>{const entry=[...document.querySelectorAll("#chron details")].find(item=>item.textContent.includes("Sesja "+number));if(entry){entry.open=true;entry.scrollIntoView({behavior:"smooth",block:"center"});}},950);});
-    wrap.append(button);
-  });
-}
 
 show(NAV.some(n=>n[0]===location.hash.slice(1))?location.hash.slice(1):"intro");cur=document.querySelector(".view.on").id;
-if(cur==='mapa')initDarkonMap();
+if(cur==='mapa')window.SoaDarkonMap?.init(go);
 })();
