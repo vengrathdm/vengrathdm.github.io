@@ -292,8 +292,19 @@ body>.dossier-roster>.dossier-roster-item[aria-current="true"]{display:none!impo
  box-shadow:0 0 25px rgba(155,190,245,.22),inset 0 0 12px rgba(210,228,255,.07)!important;
  filter:brightness(1.25);scale:1.08
 }
-#postaci .dossier-slots--left{position:relative;left:20%}
-#postaci .dossier-slots--right{position:relative;left:-20%}
+/* Keep equipment inside its own grid tracks; reserve the right rail and bottom navigation. */
+#postaci .dossier-inner{padding-right:calc(8vw + clamp(24px,3vw,48px));padding-bottom:clamp(112px,14vh,156px)}
+#postaci .dossier-stage{
+ grid-template-columns:minmax(205px,270px) 64px minmax(100px,1fr) 64px!important;
+ align-items:center;min-width:0
+}
+#postaci .dossier-slots--left,#postaci .dossier-slots--right{
+ position:relative;left:auto!important;transform:translateY(-5vh);min-width:0
+}
+#postaci .dossier-slots--left{grid-column:2}
+#postaci .dossier-slots--right{grid-column:4}
+#postaci .dossier-slots{gap:clamp(12px,2.1vh,22px)!important}
+#postaci .dossier-slot{width:52px!important;height:52px!important}
 #postaci .dossier-slot svg{width:29px!important;height:29px!important;filter:drop-shadow(0 0 8px currentColor)}
 #postaci .dossier-slots--left .dossier-slot:nth-child(1){translate:-13px -9px}
 #postaci .dossier-slots--left .dossier-slot:nth-child(2){translate:12px 3px}
@@ -303,6 +314,12 @@ body>.dossier-roster>.dossier-roster-item[aria-current="true"]{display:none!impo
 #postaci .dossier-slots--right .dossier-slot:nth-child(3){translate:7px 12px}
 #postaci .dossier-slots--right .dossier-slot:nth-child(4){translate:-9px -10px}
 @media(max-width:650px){
+ #postaci .dossier-inner{padding-right:calc(8vw + 14px)!important;padding-bottom:clamp(116px,17vh,150px)!important}
+ #postaci .dossier-stage{grid-template-columns:minmax(0,1fr) 46px 46px!important;gap:8px!important}
+ #postaci .dossier-slots--left,#postaci .dossier-slots--right{left:auto!important;transform:translateY(-4vh)}
+ #postaci .dossier-slots{gap:12px!important}
+ #postaci .dossier-slot{width:42px!important;height:42px!important}
+ #postaci .dossier-slot svg{width:22px!important;height:22px!important}
  body>.dossier-roster{width:8vw!important;min-width:0!important;max-width:none!important}
  #postaci .dossier-slot{width:46px!important;height:46px!important}
  #postaci .dossier-slot svg{width:24px!important;height:24px!important}
