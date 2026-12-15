@@ -667,22 +667,26 @@ function renderDossier(i){
   if(rosterSwitching||next===i)return;
   rosterSwitching=true;
   const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if(reduce){renderDossier(next);return;}
-  try{
-   await panel.animate([
-    {opacity:1,transform:"translateX(0)",filter:"blur(0px)"},
-    {opacity:0,transform:"translateX(-8px)",filter:"blur(1.5px)"}
-   ],{duration:220,easing:"ease-in",fill:"forwards"}).finished;
-   renderDossier(next);
-   panel.style.opacity="0";
-   panel.style.transform="translateX(8px)";
-   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
-   await panel.animate([
-    {opacity:0,transform:"translateX(8px)",filter:"blur(1.5px)"},
-    {opacity:1,transform:"translateX(0)",filter:"blur(0px)"}
-   ],{duration:360,easing:"cubic-bezier(.22,.7,.25,1)",fill:"forwards"}).finished;
-  }catch(_){}
-  panel.style.opacity="1";panel.style.transform="none";
+  if(reduce){renderDossier(next);rosterSwitching=false;return;}
+  const previousPositions=new Map([...roster.querySelectorAll("[data-character]")].map(item=>[item.dataset.character,item.getBoundingClientRect()]));
+  const outgoing=btn.cloneNode(true),outRect=btn.getBoundingClientRect();
+  Object.assign(outgoing.style,{position:"fixed",left:outRect.left+"px",top:outRect.top+"px",width:outRect.width+"px",height:outRect.height+"px",margin:"0",zIndex:"10001",pointerEvents:"none"});
+  document.body.appendChild(outgoing);
+  renderDossier(next);
+  const nextRoster=document.body.querySelector(":scope > .dossier-roster");
+  const nextItems=[...nextRoster.querySelectorAll("[data-character]")];
+  nextItems.forEach(item=>{
+   const previous=previousPositions.get(item.dataset.character);
+   const target=item.getBoundingClientRect();
+   if(previous){
+    const dx=previous.left-target.left,dy=previous.top-target.top;
+    item.animate([{transform:"translate("+dx+"px,"+dy+"px)",opacity:.82},{transform:"translate(0,0)",opacity:1}],{duration:620,easing:"cubic-bezier(.2,.75,.25,1)"});
+   }else{
+    item.animate([{opacity:0,transform:"translateY(-18px) scale(.94)"},{opacity:1,transform:"translateY(0) scale(1)"}],{duration:620,easing:"cubic-bezier(.2,.75,.25,1)"});
+   }
+  });
+  outgoing.animate([{opacity:1,transform:"scale(1)"},{opacity:0,transform:"scale(.72)"}],{duration:430,easing:"cubic-bezier(.4,0,.8,.4)"}).finished.catch(()=>{}).finally(()=>outgoing.remove());
+  await new Promise(resolve=>setTimeout(resolve,640));
   rosterSwitching=false;
  }));
  const pop=panel.querySelector("#dossier-item-popover");
