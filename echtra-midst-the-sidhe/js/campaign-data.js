@@ -8,7 +8,7 @@ const campaignData={characters:[
     "poleg": false,
     "status": "Aktywna",
     "player": "",
-    "classes": "Klasa nieustalona",
+    "classes": "Paladin — subclass not specified",
     "race": "Pochodzenie nieustalone",
     "bio": [
       "Wysoki, uśmiechnięty, z blizną na ustach i kręconymi włosami w czerni i bieli. Wygląda na trzydzieści kilka lat, ale oczy świecą mu żółcią tam, gdzie nie sięga światło ogniska. W noc Samhain przyszedł w masce z jelenich czaszki, przebrany za Cernunnosa. Je za dziesięciu, ale nie tknie ani kropli miodu.",
@@ -24,12 +24,12 @@ const campaignData={characters:[
       "Ma siostrę z długimi czarnymi warkoczami, którą spotkali przy statku w Cuilfeorna.",
       "Pomocną dłoń podał Drogonowi, choć nie zawsze udaje się ją utrzymać."
     ],
-    "level": null,
+    "level": 7,
     "hp": null,
-    "ac": null,
-    "speed": null,
-    "stats": [],
-    "items": []
+    "ac": 18,
+    "speed": "30 ft.",
+    "stats": ["14 (+2)","14 (+2)","13 (+1)","10 (+0)","10 (+0)","15 (+2)"],
+    "items": [{"name":"Pin of Cold Wanderer","type":"Trinket","icon":"amulet","description":"Wondrous Item (Trinket), requires attunement. Creature attuned to this pin gains a +5 bonus on Constitution saving throws made to avoid the effects of cold weather.","equipped":"Unequipped; requires attunement"},{"name":"Candle of the Unspoken Oath","type":"Wondrous item","icon":"amulet","description":"Requires attunement by a Paladin. A black beeswax candle that never fully melts. Its flame gives off no heat.\n\nSilent Witness: You gain advantage on Stealth checks, and Perception checks to observe creatures you are hidden from.\n\nTruth That Remains Hidden: Once per day, if you would be reduced to 0 hit points, you instead drop to 1 hit point.","equipped":"Equipped; requires attunement"},{"name":"Longbow +1","type":"Weapon","icon":"weapon","description":"Whether through demonic blessing, celestial bequeathment, crazed experiment, or skillful craft, this weapon has been enhanced to bring more bloodshed by the bearer. You have a bonus to attack and damage rolls made with this magic weapon.","equipped":"Unequipped"},{"name":"+1 Breastplate","type":"Armor","icon":"armor","description":"You have a +1 bonus to AC while wearing this armor. This armor consists of a fitted metal chest piece worn with supple leather. Although it leaves the legs and arms relatively unprotected, this armor provides good protection for the wearer's vital organs while leaving the wearer relatively unencumbered.","equipped":"Equipped"},{"name":"The Silver Hand of Nuada","type":"Artifact","icon":"amulet","description":"Wondrous item, artifact (requires attunement by a creature missing a hand or arm). Fashioned by the divine smiths of the Tuatha Dé Danann, this flawless silver prosthesis was forged to replace the hand Nuada lost in the First Battle of Magh Tuireadh. Delicate knotwork flows across its surface, and faint veins of moonlight ripple beneath the polished metal. Though cold to the touch, it moves as though it were living flesh. While attuned, the hand functions as a perfect replacement for the missing limb, possessing the same range of motion, strength, and sensation as the original. It cannot be removed against your will while you remain attuned to it.\n\nLiving Prosthesis: While attuned to the Silver Hand, your missing hand or arm is fully restored by the prosthesis. You can manipulate objects, wield weapons and shields, and perform the somatic components of spells as though using a natural limb.\n\nHand of the High King: Your Strength score becomes 21 unless it is already higher.\n\nSilvered Might: Your unarmed strikes are magical. They deal 1d8 bludgeoning damage plus 1d8 radiant damage, and you can use your Strength or Dexterity modifier for the attack and damage rolls.\n\nKing’s Resolve: You have advantage on saving throws against being charmed or frightened.\n\nThe First King’s Command: As a bonus action, you present the Silver Hand and invoke Nuada’s authority. Each creature of your choice within 30 feet that can see or hear you must succeed on a DC 18 Wisdom saving throw or be charmed by you until the end of your next turn. A creature charmed in this way is forced to kneel (creatures kneeling as a result of this action count as prone). Once you use this property, you can’t use it again until the next dawn.\n\nBearer of the Treasure: While you are attuned to both the Silver Hand of Nuada and Claíomh Solais, you gain resistance to damage dealt by Giants. In addition, when you hit a Giant with Claíomh Solais, the target takes an extra 2d8 radiant damage.","equipped":"Equipped; requires attunement"},{"name":"Auric Edge","type":"Weapon (longsword)","icon":"weapon","description":"Very rare (requires attunement). Forged from flawless orichalcum by a smith whose name has passed into legend, Auric Edge is a masterpiece of impossible craftsmanship. Reforged, the blade bears no sign of wear, its golden surface reflecting light with mirror-like clarity, and its enchanted edge cuts through armor with remarkable ease.\n\nMagic Weapon: You gain a +2 bonus to attack and damage rolls made with this magic weapon.\n\nOrichalcum-Made: When you hit a creature concentrating on a spell with an attack using this weapon, that creature has disadvantage on the saving throw it makes to maintain its concentration. Attacks made with this weapon deal an extra 1d4 force damage, and ignore any resistance a fiend has to the weapon’s damage.\n\nAuric Wave: When you take an attack action, you can replace one of the attacks with a wide swing releasing a crescent of golden force in a line that is 30 feet long and 15 feet wide. Each creature in the line must make a Dexterity saving throw (DC = 8 + your Proficiency bonus + your Strength modifier). On a failed save, a creature takes 4d8 force damage, or half as much damage on a successful save. Once you use this property, you can’t use it again until you finish a short or long rest.","equipped":"Unequipped; requires attunement"},{"name":"Claíomh Solais","type":"Artifact weapon","icon":"weapon","description":"Requires attunement by a creature of good alignment. One of the Four Treasures of the Tuatha Dé Danann, Claíomh Solais was wielded by Nuada of the Silver Hand in the ancient wars against the Fomorians. The blade gleams with a radiance that no dirt or blood can stain, and its edge shines like the rising sun when drawn from its sheath.\n\nMagic Weapon: You gain a +2 bonus to attack and damage rolls made with this magic weapon. The weapon deals radiant damage instead of slashing damage.\n\nSword of Light: While the weapon is drawn, it sheds bright light in a 30-foot radius and dim light for an additional 30 feet.\n\nIrresistible Edge: Attacks made with this weapon ignore resistance to radiant damage. If a creature is immune to radiant damage, it is instead treated as resistant to radiant damage against attacks made with this weapon.\n\nBane of the Fomorians: When you hit a Giant with this weapon, it takes an extra 3d8 radiant damage. The target must succeed on a DC 18 Wisdom saving throw or be frightened of you until the end of your next turn.\n\nLight of the First King: When you draw this weapon from its sheath, you can invoke its ancient power. For 1 minute, you have advantage on attack rolls made with this weapon, your weapon attacks score a critical hit on a roll of 19 or 20, and the weapon deals an extra 2d8 radiant damage on a hit. Once you use this property, you can’t use it again until the next dawn.","equipped":"Equipped"}]
   },
   {
     "n": "Maeve",
@@ -38,7 +38,7 @@ const campaignData={characters:[
     "poleg": false,
     "status": "Aktywna",
     "player": "",
-    "classes": "Klasa nieustalona",
+    "classes": "Wizard — School of the Cauldron",
     "race": "Pochodzenie nieustalone",
     "bio": [
       "Pozornie humanoidalna, ale im dłużej się jej przyglądać, tym wyraźniej widać, że niekoniecznie. Wysoka, przygarbiona, ze szponami zamiast paznokci i oczami, które mienią się barwami niewystępującymi u ludzi. Na Samhain: płaszcz z krucich piór i drewniana maska z dziobem. Zawsze patrzy trochę za ciebie.",
@@ -54,12 +54,12 @@ const campaignData={characters:[
       "Odebrała przekaz w świątyni Cailleach.",
       "Nie rusza się daleko od Feichina."
     ],
-    "level": null,
+    "level": 7,
     "hp": null,
-    "ac": null,
-    "speed": null,
-    "stats": [],
-    "items": []
+    "ac": 12,
+    "speed": "30 ft.",
+    "stats": ["8 (-1)","14 (+2)","12 (+1)","17 (+3)","16 (+3)","8 (-1)"],
+    "items": [{"name":"Dagda’s Lesser Cauldron","type":"Wondrous item","icon":"pack","description":"Requires attunement by a Wizard. A small iron cauldron etched with ogham. It smells faintly of herbs and ink.\n\nCauldron of Plenty: At the end of a long rest, you may prepare 1 additional spell per spell level you can cast.\n\nScrape the Bottom: You may cast any spell in your spellbook (even if not prepared) as a ritual, even if the spell normally isn’t a ritual.","equipped":"Equipped; requires attunement"},{"name":"Frost Reaper","type":"Artifact weapon (scythe)","icon":"weapon","description":"You gain a +1 bonus to attack and damage rolls made with this magic weapon. On a hit, the weapon deals an extra 1d6 cold damage.\n\nWinter Focus: While holding Frost Reaper, you have resistance to cold damage.\n\nHarvest of Frost: Once per turn, when you deal cold damage with a spell, you can cause freezing energy to lash out at another creature you can see within 10 feet of the original target. The second creature takes 1d6 cold damage.\n\nSpells of the Winter Court: Frost Reaper has 3 charges and regains 1d3 expended charges daily at dawn. You can expend charges to cast the following spells from the weapon (spell save DC equals your spell save DC): 1 charge: Armor of Agathys; 2 charges: Heat Metal, dealing cold damage instead of fire damage; 3 charges: Fireball, dealing cold damage instead of fire damage.","equipped":"Equipped; requires attunement"},{"name":"Ogham's Staff of the Old Court","type":"Staff","icon":"weapon","description":"Rare. Requires attunement by a sorcerer, warlock, or wizard. This staff is made from a single piece of dark, polished yew. Its surface is covered in extremely fine Ogham inscriptions that seem to shift when viewed from the corner of the eye. A small silver raven sits atop the staff, its eyes made from pieces of amber.\n\nArcane Focus: While holding the staff, you can use it as a spellcasting focus for your spells.\n\nStaff of the Court: You gain a +1 bonus to spell attack rolls and to the saving throw DCs of your spells while holding the staff.\n\nOgham's Reserve: The staff has 4 charges and regains 1d4 expended charges each dawn. When you cast a spell using a spell slot, you can expend charges to cast the spell as though using a spell slot one level higher, without expending a higher-level slot. You can expend a maximum of 2 charges this way.","equipped":"Equipped; requires attunement"},{"name":"Maiden's Tear","type":"Wondrous item","icon":"amulet","description":"This half of the pendant is faintly warm to the touch. Frost melts slowly in its presence, though never fully disappears. Maiden's Tear, when hovering loosely, always points towards its other half, Winter's Cruelty.\n\nWhile attuned to the Maiden’s Tear, you gain resistance to cold damage and immunity to the effects of extreme cold as described in chapter 5 of the Dungeon Master’s Guide. You can cast lesser restoration without expending a spell slot. When cast this way, the spell can also remove one level of exhaustion caused by cold or magical winter. Once you do so, you can’t cast it this way again until you finish a long rest.\n\nWinter’s Mercy: As a reaction when you or a creature you can see within 30 feet takes cold damage, you can reduce that damage to 0. Once used, this reaction recharges after a short or long rest.","equipped":"Unequipped; requires attunement"},{"name":"Fomorian Bone Charm","type":"Wondrous item","icon":"amulet","description":"A thumb-sized piece of giant bone, crudely carved with a crooked eye and suspended from a leather cord. The bone is unnaturally dense and faintly warm. Fomorians often make such charms from the bones of their enemies and trade them as minor tokens of favor.\n\nWhile wearing the charm, you can decide to gain advantage on one Strength, Constitution, or Wisdom saving throw. You must choose to do so before rolling the saving throw. Once used, the charm can't be used again until the next dawn.","equipped":"Unequipped; requires attunement"},{"name":"Arcane Ink Set","type":"Wondrous item","icon":"pack","description":"The ink set has 3 charges and regains 1d3 expended charges daily at dawn. When you use the ink set to transcribe a spell into a spellbook or create a spell scroll, you can expend 1 charge to halve the time required to copy the spell or the gold cost required. When creating a spell scroll, you can expend 2 charges to increase the scroll’s spell save DC or spell attack bonus by 1.","equipped":"Unequipped"}]
   },
   {
     "n": "Drogon",
@@ -68,7 +68,7 @@ const campaignData={characters:[
     "poleg": false,
     "status": "Aktywna",
     "player": "",
-    "classes": "Klasa nieustalona",
+    "classes": "Sorcerer — Seasonbound Focus",
     "race": "Pochodzenie nieustalone",
     "bio": [
       "Młody dragonborn, jak na smocze lata prawie dorosły. Smukły i wysoki, ma czarne łuski w fioletowe plamy. Na festyn przypiął do rogów gałęzie i przebrał się za zwykłego jelenia. Trzyma się na uboczu, obserwuje, kto przybywa, i zauważa to, czego inni nie dostrzegają.",
@@ -84,12 +84,12 @@ const campaignData={characters:[
       "Czuje związek z ziemią silniejszy niż większość śmiertelników.",
       "Wraca do domu, który od dwóch lat wygląda inaczej, niż go zostawił."
     ],
-    "level": null,
+    "level": 5,
     "hp": null,
-    "ac": null,
-    "speed": null,
-    "stats": [],
-    "items": []
+    "ac": 13,
+    "speed": "30 ft.",
+    "stats": ["8 (-1)","14 (+2)","16 (+3)","10 (+0)","10 (+0)","18 (+4)"],
+    "items": [{"name":"Pin of Cold Wanderer","type":"Trinket","icon":"amulet","description":"Wondrous Item (Trinket), requires attunement. Creature attuned to this pin gains a +5 bonus on Constitution saving throws made to avoid the effects of cold weather.","equipped":"Unequipped; requires attunement"},{"name":"Seasonbound Focus","type":"Wondrous item","icon":"amulet","description":"Requires attunement by a Sorcerer. A crystal prism shifting between spring green, summer gold, autumn amber, and winter violet.\n\nEcho of What Was: This item can serve as an Arcane Focus. When it does, you can ignore any Material Components worth your Sorcerer level times 30 gold pieces per day.\n\nFractured Memory: Once per long rest, when you roll initiative, you may choose one: gain advantage on your first spell attack roll, or impose disadvantage on one saving throw against your first spell.","equipped":"Equipped; requires attunement"},{"name":"Stone of Second Life","type":"Wondrous item","icon":"amulet","description":"When a creature attuned to this stone dies, and is not resurrected within 1 hour, the creature is subject to Reincarnate spell, and the stone breaks, its magic fading away.","equipped":"Equipped; requires attunement"},{"name":"Winter’s Cruelty","type":"Wondrous item","icon":"amulet","description":"This half of the pendant is bitterly cold to the touch. Frost spreads outward from it in jagged, cruel patterns, and skin held too long against it goes numb and pale.\n\nWhile attuned, you gain resistance to cold damage and immunity to the effects of extreme cold as described in chapter 5 of the Dungeon Master’s Guide. You can cast cold metal without expending a spell slot. When cast this way, the spell can apply frightened or exhausted if the creature fails its initial saving throw. The condition lasts until the creature succeeds on the saving throw or the spell ends. Once used, this casting recharges after a long rest.\n\nWinter’s Punishment: As a reaction when a creature you can see within 30 feet takes cold damage, you can double that damage. Once used, this reaction recharges after a short or long rest.","equipped":"Unequipped; requires attunement"},{"name":"Cloak of Protection","type":"Wondrous item","icon":"armor","description":"You gain a +1 bonus to AC and saving throws while you wear this cloak.","equipped":"Equipped; requires attunement"},{"name":"Spear of Ichorsteel","type":"Weapon (spear)","icon":"weapon","description":"Rare (requires attunement). This spear is forged from a single length of glossy black Ichorsteel veined with faint crimson fissures. The metal is unnaturally hot to the touch, and tiny droplets of black ichor seep from the blade before evaporating into wisps of dark vapor. Its weight seems greater than it should be, yet it remains perfectly balanced.\n\nYou gain a +1 bonus to attack and damage rolls made with this magic weapon.\n\nLiving Metal: When you hit a creature with this spear, it deals an extra 1d4 necrotic damage.\n\nIchorsteel Burst (1/Long Rest): When you hit a creature with the spear, you can cause jagged shards of Ichorsteel to erupt from the wound. The target and each creature of your choice within 5 feet of it must succeed on a DC 14 Dexterity saving throw or take 2d6 piercing damage.","equipped":"Unequipped"},{"name":"Pearl of Power","type":"Wondrous item","icon":"amulet","description":"Requires attunement by a spellcaster. While this pearl is on your person, you can use an action to speak its command word and regain one expended spell slot. If the expended slot was of 4th level or higher, the new slot is 3rd level. Once you have used the pearl, it can't be used again until the next dawn.","equipped":"Equipped; requires attunement"}]
   },
   {
     "n": "Grunmor",
@@ -98,7 +98,7 @@ const campaignData={characters:[
     "poleg": false,
     "status": "Aktywna",
     "player": "",
-    "classes": "Klasa nieustalona",
+    "classes": "Cleric — Life Domain",
     "race": "Pochodzenie nieustalone",
     "bio": [
       "Niewysoki, spracowane dłonie, krzaczaste brwi i rudawe włosy zaczesane w warkocz. Nosi brodę splecioną w długą plecionkę i mnóstwo flakonów z drobnymi remedium. Wygląda groźnie do chwili, aż się odezwie. Wtedy okazuje się wyjątkowo sympatyczny.",
@@ -112,12 +112,12 @@ const campaignData={characters:[
       "Gdy patrzy na zrujnowaną twierdzę, liczy, ile pracy i kamienia trzeba, by ją odbudować.",
       "Jego opowieści zaczynają się po pierwszym lokalnym piwie."
     ],
-    "level": null,
+    "level": 7,
     "hp": null,
-    "ac": null,
-    "speed": null,
-    "stats": [],
-    "items": []
+    "ac": 20,
+    "speed": "30 ft.",
+    "stats": ["15 (+2)","8 (-1)","16 (+3)","10 (+0)","16 (+3)","10 (+0)"],
+    "items": [{"name":"Pin of Cold Wanderer","type":"Trinket","icon":"amulet","description":"Wondrous Item (Trinket), requires attunement. Creature attuned to this pin gains a +5 bonus on Constitution saving throws made to avoid the effects of cold weather.","equipped":"Equipped; requires attunement"},{"name":"Blessing of the Open Hand","type":"Wondrous item","icon":"amulet","description":"Requires attunement by a Cleric. A smooth stone charm etched with a palm symbol, warm when held.\n\nGentle Abundance: When you restore hit points to another creature, you can reroll any 1 or 2 on rolled dice. You must keep the new result.\n\nLift the Burden: Once per long rest, when you cast a healing spell on another creature, you may remove one condition affecting it (poisoned, frightened, or blinded).","equipped":"Equipped; requires attunement"},{"name":"Stone of Good Luck","type":"Wondrous item","icon":"amulet","description":"While this polished agate is on your person, you gain a +1 bonus to ability checks and saving throws.","equipped":"Equipped"},{"name":"Bag of Holding","type":"Wondrous item","icon":"pack","description":"This bag has an interior space considerably larger than its outside dimensions, roughly 2 feet in diameter at the mouth and 4 feet deep. The bag can hold up to 500 pounds, not exceeding a volume of 64 cubic feet. The bag weighs 15 pounds, regardless of its contents. Retrieving an item from the bag requires an action.\n\nIf the bag is overloaded, pierced, or torn, it ruptures and is destroyed, and its contents are scattered in the Astral Plane. If the bag is turned inside out, its contents spill forth, unharmed, but the bag must be put right before it can be used again. Breathing creatures inside the bag can survive up to a number of minutes equal to 10 divided by the number of creatures (minimum 1 minute), after which time they begin to suffocate.\n\nPlacing a bag of holding inside an extradimensional space created by a Heward's handy haversack, portable hole, or similar item instantly destroys both items and opens a gate to the Astral Plane. The gate originates where the one item was placed inside the other. Any creature within 10 feet of the gate is sucked through to a random location on the Astral Plane. The gate is one-way only and can't be reopened.","equipped":"Unequipped"},{"name":"Staff of Healing","type":"Staff","icon":"weapon","description":"Requires attunement by a bard, cleric, or druid. This staff has 10 charges. While holding it, you can use an action to expend 1 or more of its charges to cast one of the following spells from it, using your spell save DC and spellcasting ability modifier: cure wounds (1 charge per spell level, up to 4th), lesser restoration (2 charges), or mass cure wounds (5 charges). The staff regains 1d6 + 4 expended charges daily at dawn. If you expend the last charge, roll a d20. On a 1, the staff vanishes in a flash of light, lost forever.","equipped":"Unequipped; requires attunement"},{"name":"Llong mewn potel","type":"Wondrous item (Legendary)","icon":"pack","description":"A beautifully crafted glass bottle contains a miniature sailing ship, complete with masts, sails, rigging, oars, and carved figures upon its deck. The vessel is an exact likeness of the burial ship of McLeod, the Third King.\n\nThe King's Vessel: While the bottle is upon a large, unoccupied surface of a river, sea, or ocean, you can speak the command word to release the ship. The miniature vessel flows from the bottle like a stream of enchanted water, rapidly expanding until it becomes a full-scale sailing vessel. The ship is 100 feet long, 25 feet wide, and 45 feet tall from keel to the highest mast. It can accommodate up to 20 creatures as crew and has a cargo capacity of 50 tons. Its sailing speed is 4 miles per hour (96 miles per day).\n\nReturning to the Bottle: While the full-sized ship is floating upon a large, unoccupied surface of a river, sea, or ocean, you can speak the command word again. The entire vessel immediately begins to contract, flowing backward into the bottle. Creatures aboard are left behind as the ship shrinks; nonmagical objects aboard are reduced in size along with it. Magic items are not affected.\n\nWaterbound Transformation: The ship can be released from the bottle or returned to it only while the bottle or ship is upon a large, unoccupied water surface. The transformation cannot occur in a puddle, fountain, bathtub, small pond, narrow channel, or similarly confined body of water.","equipped":"Unequipped"},{"name":"Trident of Manannán","type":"Artifact weapon (trident)","icon":"weapon","description":"This ancient trident is said to have been fashioned for Manannán mac Lir, lord of the sea and keeper of the roads between the mortal world and the Otherworld. Its three prongs are dark silver, always wet with a thin film of seawater, while its shaft bears ancient spirals and wave-like carvings.\n\nYou have a +1 bonus to attack and damage rolls made with this magic weapon. The trident immediately returns to your hand after you make a ranged attack with it, whether the attack hits or misses. It deals an additional 1d6 cold damage on hit.\n\nThe Sea King's Blessing: While holding the trident, you gain a swimming speed equal to your walking speed and can breathe underwater. You ignore difficult terrain caused by water, mud, or loose sand.\n\nPassage of Manannán: You can replace an attack to throw the trident to an unoccupied space you can see within 60 feet, and immediately teleport to the trident's location. The trident then returns to your hand.\n\nSummon the Tides: You can cast tidal wave 3 times per day without expending a spell slot.","equipped":"Unequipped; requires attunement"},{"name":"+1 Splint Armor","type":"Armor","icon":"armor","description":"You have a +1 bonus to AC while wearing this armor. This armor is made of narrow vertical strips of metal riveted to a backing of leather that is worn over cloth padding. Flexible chain mail protects the joints.","equipped":"Equipped"}]
   },
   {
     "n": "Caiden",
@@ -126,7 +126,7 @@ const campaignData={characters:[
     "poleg": false,
     "status": "Aktywna",
     "player": "",
-    "classes": "Klasa nieustalona",
+    "classes": "Ranger — Vanguard",
     "race": "Pochodzenie nieustalone",
     "bio": [
       "Młody, jasnowłosy, o błękitnych oczach, w kolczudze i z dwoma krótkimi mieczami przy pasie. Na plecach peleryna z herbem plemienia Czarnego Kruka. Strażnik z Airthin, który nie rozstaje się z beczułką airthińskiego miodu pitnego i lubi być tam, gdzie się coś dzieje.",
@@ -142,12 +142,12 @@ const campaignData={characters:[
       "Sam zdobył jelenie poroże, nikogo przy tym nie zabijając.",
       "Zna zaskakująco wiele języków jak na wiejskiego strażnika."
     ],
-    "level": null,
+    "level": 4,
     "hp": null,
-    "ac": null,
-    "speed": null,
-    "stats": [],
-    "items": []
+    "ac": 17,
+    "speed": "35 ft.",
+    "stats": ["12 (+1)","16 (+3)","14 (+2)","8 (-1)","14 (+2)","10 (+0)"],
+    "items": [{"name":"Pin of Cold Wanderer","type":"Trinket","icon":"amulet","description":"Wondrous Item (Trinket), requires attunement. Creature attuned to this pin gains a +5 bonus on Constitution saving throws made to avoid the effects of cold weather.","equipped":"Equipped; requires attunement"},{"name":"Longbow +1","type":"Weapon","icon":"weapon","description":"Whether through demonic blessing, celestial bequeathment, crazed experiment, or skillful craft, this weapon has been enhanced to bring more bloodshed by the bearer. You have a bonus to attack and damage rolls made with this magic weapon.","equipped":"Unequipped"},{"name":"Stone of Good Luck","type":"Wondrous item","icon":"amulet","description":"While this polished agate is on your person, you gain a +1 bonus to ability checks and saving throws.","equipped":"Equipped"},{"name":"Belt of the Running Stag","type":"Wondrous item","icon":"armor","description":"Requires attunement by a Ranger. A leather belt decorated with carved antler motifs. It smells faintly of pine and cold air.\n\nFlow of the Hunt: Once per long rest, when you take the Attack action while wielding two melee weapons, you may make one additional off-hand attack as part of the same action.\n\nNever Still: Your movement speed increases by 5 feet.","equipped":"Equipped; requires attunement"},{"name":"+1 Breastplate","type":"Armor","icon":"armor","description":"You have a +1 bonus to AC while wearing this armor. This armor consists of a fitted metal chest piece worn with supple leather. Although it leaves the legs and arms relatively unprotected, this armor provides good protection for the wearer's vital organs while leaving the wearer relatively unencumbered.","equipped":"Equipped"}]
   },
   {
     "n": "Sigrun",
@@ -156,7 +156,7 @@ const campaignData={characters:[
     "poleg": false,
     "status": "Aktywna",
     "player": "",
-    "classes": "Klasa nieustalona",
+    "classes": "Druid — Circle of the Moon",
     "race": "Pochodzenie nieustalone",
     "bio": [
       "Elfka i druidka.",
@@ -165,12 +165,12 @@ const campaignData={characters:[
     "description": "Elfka i druidka.",
     "impression": "Elfka, druidka.",
     "ties": [],
-    "level": null,
+    "level": 7,
     "hp": null,
-    "ac": null,
-    "speed": null,
-    "stats": [],
-    "items": []
+    "ac": 18,
+    "speed": "30 ft.",
+    "stats": ["8 (-1)","16 (+3)","16 (+3)","10 (+0)","16 (+3)","8 (-1)"],
+    "items": [{"name":"Robe of the Hag","type":"Wondrous item","icon":"armor","description":"While wearing the robe, your AC equals 13 + your Dexterity modifier if you aren’t wearing armor. You can still benefit from a shield.\n\nDream-Tainted Magic: The robe has 5 charges and regains 1d4 + 1 expended charges daily at dusk. While wearing it, you can expend charges to cast the following spells (spell save DC = your spell save DC): Disguise Self (1 charge), Cause Fear (1 charge), Sleep (1 charge), Misty Step (2 charges), Bestow Curse (3 charges).","equipped":"Equipped; requires attunement"},{"name":"Pearl of Power","type":"Wondrous item","icon":"amulet","description":"Requires attunement by a spellcaster. While this pearl is on your person, you can use an action to speak its command word and regain one expended spell slot. If the expended slot was of 4th level or higher, the new slot is 3rd level. Once you have used the pearl, it can't be used again until the next dawn.","equipped":"Equipped; requires attunement"},{"name":"Gauntlets of Drake Power","type":"Wondrous item","icon":"armor","description":"Your Strength score is 19 while you wear these gauntlets. They have no effect on you if your Strength is already 19 or higher without them.","equipped":"Equipped"},{"name":"Boots of Elvenkind","type":"Wondrous item","icon":"armor","description":"While you wear these boots, your steps make no sound, regardless of the surface you are moving across. You also have advantage on Dexterity (Stealth) checks that rely on moving silently.","equipped":"Equipped"}]
   }
 ],chronicle:[
   {
