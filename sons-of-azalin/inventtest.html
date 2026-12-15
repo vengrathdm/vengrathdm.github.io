@@ -493,7 +493,7 @@ function renderDossier(i){
   const tileHeight=count>1?step+overlap:viewportHeight;
   items.forEach((item,index)=>{
    item.style.top=(index*step)+"px";
-   item.style.height=tileHeight+"px";
+   item.style.height=(index===count-1?viewportHeight-index*step:tileHeight)+"px";
    item.style.zIndex=String(count-index);
   });
  };
