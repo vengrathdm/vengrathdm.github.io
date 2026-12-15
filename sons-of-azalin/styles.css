@@ -1372,3 +1372,28 @@ body.campaign-fonts-loading > footer {
   outline-offset: 4px;
 }
 
+
+
+/* Sons of Azalin2-inspired introduction: Darkon backdrop and royal censor slip */
+.hero-stage{position:relative;min-height:100svh;height:100svh;display:grid;align-items:center;overflow:hidden;background:var(--ink)}
+.hero-backdrop{position:absolute;inset:-4%;z-index:0;background-image:url("../sons-of-azalin2/res/graphics/darkon-hero-bg.png");background-size:cover;background-position:22% center;transform:scale(1.03)}
+.hero-scrim{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(10,8,11,.84),rgba(10,8,11,.66) 24%,rgba(10,8,11,.38) 50%,rgba(10,8,11,.18) 72%,rgba(10,8,11,.68)),linear-gradient(180deg,rgba(10,8,11,.68),rgba(10,8,11,.18) 20%,rgba(10,8,11,.04) 55%,rgba(10,8,11,.48) 82%,rgba(10,8,11,.98))}
+.hero-grid{position:relative;z-index:3;width:100%;max-width:1320px;margin:0 auto;padding:clamp(92px,12svh,130px) clamp(20px,4vw,56px) clamp(56px,8svh,90px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);align-items:center;gap:clamp(28px,5vw,72px)}
+.hero-title{font-family:var(--sc);font-size:clamp(3.6rem,7.6vw,6.8rem);line-height:.92;color:var(--bone);text-shadow:0 6px 28px rgba(0,0,0,.96);margin:0 0 18px;letter-spacing:.02em}
+.hero-title span{display:block;color:#be2830;text-shadow:0 6px 36px rgba(143,26,33,.65),0 4px 14px #000}
+.hero-lead{max-width:48ch;font-size:clamp(1.12rem,1.4vw,1.32rem);line-height:1.65;font-style:italic;color:var(--bone);text-shadow:0 2px 14px rgba(0,0,0,.95);margin:0 0 26px}
+.censor-slip{position:relative;max-width:48ch;padding:20px 26px 16px;margin:0 0 28px;transform:rotate(-.8deg);clip-path:polygon(0 3%,7% 0,18% 2%,32% 0,48% 3%,64% 0,79% 2%,93% 0,100% 3%,99% 38%,100% 72%,99% 98%,84% 100%,69% 97%,52% 100%,36% 98%,19% 100%,4% 97%,0 100%,1% 54%)}
+.censor-slip{color:#1b1310;background-color:#e2d4b8;background-image:radial-gradient(ellipse at 50% 50%,rgba(255,248,232,.2),rgba(74,54,34,.24) 100%),url("../sons-of-azalin2/res/graphics/parchment-sheet.png");background-size:auto,420px 420px;box-shadow:0 22px 48px rgba(0,0,0,.78)}
+.censor-slip__pin{position:absolute;top:-8px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#e04a52 0,#961920 55%,#3d080b 100%);border:1px solid rgba(228,190,115,.7);box-shadow:0 4px 8px rgba(0,0,0,.85)}
+.censor-slip__quote{margin:0 0 8px;font-style:italic;font-size:1.04rem;line-height:1.72;color:#1b1310;cursor:default}
+.redacted-ink{background-color:#16110f;color:transparent;padding-inline:.35em;margin-inline:-.35em;padding-block:.05em;box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:background-color 320ms ease,color 320ms ease;user-select:none}
+.censor-slip__quote:hover .redacted-ink,.censor-slip__quote:focus-within .redacted-ink,.censor-slip__quote:focus .redacted-ink{background-color:rgba(122,21,27,.16);color:#7a151b;font-weight:600}
+.censor-slip__seal{display:block;text-align:right;font-variant:small-caps;font-size:.85rem;letter-spacing:.08em;color:#7a151b}
+.azalin-apparition{margin:0;position:relative;display:flex;flex-direction:column;align-items:center}
+.eclipse-halo{position:absolute;left:50%;top:44%;width:clamp(290px,28vw,390px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:1.5px dashed rgba(199,154,68,.45);pointer-events:none;animation:azalinHaloSpin 90s linear infinite}
+.eclipse-halo:after{content:"";position:absolute;inset:7%;border-radius:50%;background:conic-gradient(from 0deg,rgba(190,40,48,.65),transparent 16%,rgba(199,154,68,.55) 33%,transparent 50%,rgba(123,152,173,.5) 68%,transparent 84%,rgba(190,40,48,.65));-webkit-mask:radial-gradient(circle,transparent 62%,#000 63%,#000 65%,transparent 66%);mask:radial-gradient(circle,transparent 62%,#000 63%,#000 65%,transparent 66%);opacity:.85}
+@keyframes azalinHaloSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.azalin-apparition img{position:relative;z-index:1;display:block;width:clamp(235px,24vw,310px);height:auto;mask-image:linear-gradient(180deg,#000 72%,rgba(0,0,0,.7) 88%,transparent 100%);filter:drop-shadow(0 18px 34px rgba(0,0,0,.92))}
+.azalin-apparition figcaption{position:relative;z-index:2;margin-top:-10px;font-style:italic;font-size:.96rem;color:#e4be73;text-shadow:0 2px 12px #000;letter-spacing:.04em}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.azalin-apparition{order:-1}.azalin-apparition img{width:clamp(180px,34vw,250px)}}
+@media(max-width:600px){.hero-stage{height:auto;min-height:100svh}.hero-grid{padding-top:104px;grid-template-columns:1fr;gap:18px}.azalin-apparition img{width:clamp(160px,48vw,220px)}.censor-slip{padding:18px 20px 15px;transform:none}.hero-title{font-size:clamp(3rem,13vw,4.4rem)}}
