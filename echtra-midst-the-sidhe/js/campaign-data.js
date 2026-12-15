@@ -8,7 +8,7 @@ const campaignData={characters:[
     "poleg": false,
     "status": "Aktywna",
     "player": "",
-    "classes": "Paladyn",
+    "classes": "Paladin — subclass not specified",
     "race": "Pochodzenie nieustalone",
     "bio": [
       "Wysoki, uśmiechnięty, z blizną na ustach i kręconymi włosami w czerni i bieli. Wygląda na trzydzieści kilka lat, ale oczy świecą mu żółcią tam, gdzie nie sięga światło ogniska. W noc Samhain przyszedł w masce z jelenich czaszki, przebrany za Cernunnosa. Je za dziesięciu, ale nie tknie ani kropli miodu.",
