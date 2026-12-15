@@ -339,7 +339,7 @@ body>.dossier-roster>.dossier-roster-item span{
  grid-template-columns:minmax(205px,270px) 64px minmax(100px,1fr) 64px!important;
  align-items:center!important;min-width:0;
 }
-#postaci .dossier-info{grid-column:1;min-width:0;align-self:center}
+#postaci .dossier-info{grid-column:1;min-width:0;align-self:end!important;margin-bottom:clamp(12px,3vh,34px)!important}
 #postaci .dossier-slots--left,#postaci .dossier-slots--right{
  position:relative;left:auto!important;transform:translateY(-5vh);
  min-width:0;
@@ -365,10 +365,10 @@ body>.dossier-roster>.dossier-roster-item span{
 <style>
 /* Replace the gallery in-place with the selected character dossier. */
 #postaci.is-dossier>.wrap,#postaci.is-dossier>#acc{display:none!important}
-#postaci.is-dossier>#character-display{display:block!important;animation:dossier-replace-in .72s cubic-bezier(.2,.75,.2,1) both}
+#postaci.is-dossier>#character-display{display:block!important;animation:dossier-replace-in 7.2s cubic-bezier(.2,.75,.2,1) both}
 #postaci>#character-display[hidden]{display:none!important}
 @keyframes dossier-replace-in{from{opacity:0;transform:translateY(22px) scale(.985);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
-#postaci .p.dossier-selected{animation:gallery-choice-out .48s ease both}
+#postaci .p.dossier-selected{animation:gallery-choice-out 4.8s ease both}
 @keyframes gallery-choice-out{to{opacity:0;transform:scale(1.035);filter:blur(8px)}}
 @media(prefers-reduced-motion:reduce){#postaci.is-dossier>#character-display,.p.dossier-selected{animation:none!important}}
 </style>
@@ -545,6 +545,12 @@ function open_(i){
  if(cur!=="postaci"){go("postaci");setTimeout(activate,1100);return;}
  activate();
 }
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"&&$("#postaci").classList.contains("is-dossier")){
+  const back=$("#dossier-back");
+  if(back){e.preventDefault();back.click();}
+ }
+});
 function renderDossier(i){
  const p=POSTACIE[i];if(!p)return;
  const panel=$("#character-display"),portrait=p.img||"";
@@ -626,7 +632,7 @@ function renderDossier(i){
    $("#acc").scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
   };
   if(reduce){restore();return;}
-  panel.animate([{opacity:1,transform:"translateY(0) scale(1)"},{opacity:0,transform:"translateY(18px) scale(.99)"}],{duration:360,easing:"ease-in",fill:"forwards"}).onfinish=restore;
+  panel.animate([{opacity:1,transform:"translateY(0) scale(1)"},{opacity:0,transform:"translateY(18px) scale(.99)"}],{duration:3600,easing:"ease-in",fill:"forwards"}).onfinish=restore;
  };
  roster.querySelectorAll("[data-character]").forEach(btn=>btn.addEventListener("click",()=>renderDossier(Number(btn.dataset.character))));
  const pop=panel.querySelector("#dossier-item-popover");
