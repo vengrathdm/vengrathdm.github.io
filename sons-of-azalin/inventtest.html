@@ -183,6 +183,49 @@ dialog{margin:auto;max-width:44rem;width:92vw;max-height:88svh;overflow:auto;bor
  #postaci .dossier-slot small{font-size:7px}
 }
 </style>
+<style>
+/* Right-edge character switcher: viewport-pinned, glass-like and active only while the dossier is on screen. */
+#postaci .character-display{overflow:visible}
+#postaci .dossier-inner{padding-right:clamp(124px,11vw,158px)}
+#postaci .dossier-stage{grid-template-columns:minmax(205px,270px) 64px minmax(100px,1fr) 64px}
+#postaci .dossier-roster{
+ position:fixed;z-index:120;right:0;top:50%;transform:translateY(-50%);
+ width:clamp(82px,7.2vw,112px);height:auto;max-height:78svh;overflow-y:auto;overflow-x:hidden;
+ display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:7px;
+ padding:9px 5px 9px 9px;border:0;border-radius:12px 0 0 12px;
+ background:linear-gradient(90deg,rgba(10,16,30,.18),rgba(8,13,25,.48));
+ -webkit-backdrop-filter:blur(16px) saturate(.8);backdrop-filter:blur(16px) saturate(.8);
+ box-shadow:-12px 0 32px rgba(0,0,0,.16);
+ opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,visibility .22s ease
+}
+#postaci .dossier-roster.dossier-roster--visible{opacity:1;visibility:visible;pointer-events:auto}
+#postaci .dossier-roster-item{
+ flex:0 0 clamp(68px,9vh,94px);width:100%;height:clamp(68px,9vh,94px);
+ border:0;border-radius:7px;background:rgba(8,12,22,.12);opacity:.7;
+ box-shadow:0 4px 16px rgba(0,0,0,.2);transition:opacity .18s,filter .18s,transform .18s
+}
+#postaci .dossier-roster-item img{filter:saturate(.7) brightness(.76);transition:filter .18s}
+#postaci .dossier-roster-item:hover{opacity:1;transform:translateX(-4px)}
+#postaci .dossier-roster-item:hover img{filter:saturate(.95) brightness(1)}
+#postaci .dossier-roster-item[aria-current="true"]{display:none}
+#postaci .dossier-roster-item span{font-size:8px;letter-spacing:.04em}
+@media(max-width:900px){
+ #postaci .dossier-inner{padding-right:116px}
+ #postaci .dossier-stage{grid-template-columns:minmax(180px,1fr) 56px minmax(70px,.4fr) 56px}
+ #postaci .dossier-roster{width:88px;max-height:74svh}
+}
+@media(max-width:650px){
+ #postaci .dossier-inner{padding-right:88px}
+ #postaci .dossier-stage{grid-template-columns:minmax(0,1fr) 48px 48px;gap:8px}
+ #postaci .dossier-roster{
+  position:fixed;right:0;top:50%;bottom:auto;left:auto;transform:translateY(-50%);
+  width:72px;max-height:72svh;height:auto;flex-direction:column;overflow-y:auto;overflow-x:hidden;
+  grid-column:auto;grid-row:auto;padding:7px 3px 7px 7px;gap:6px;border-radius:9px 0 0 9px
+ }
+ #postaci .dossier-roster-item{flex:0 0 65px;height:65px;width:100%}
+ #postaci .dossier-roster-item span{font-size:7px}
+}
+</style>
 </head>
 <body>
 <canvas id="embers"></canvas>
@@ -395,6 +438,14 @@ function renderDossier(i){
   </section>
  </div>`;
  panel.hidden=false;
+ if(window.__dossierObserver)window.__dossierObserver.disconnect();
+ const roster=panel.querySelector(".dossier-roster");
+ roster.classList.remove("dossier-roster--visible");
+ window.__dossierObserver=new IntersectionObserver(entries=>{
+  const visible=entries.some(entry=>entry.isIntersecting&&entry.intersectionRatio>.25);
+  roster.classList.toggle("dossier-roster--visible",visible);
+ },{threshold:[0,.25,.5]});
+ window.__dossierObserver.observe(panel);
  $("#dossier-back").onclick=()=>$("#acc").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
  panel.querySelectorAll("[data-character]").forEach(btn=>btn.addEventListener("click",()=>renderDossier(Number(btn.dataset.character))));
  const pop=panel.querySelector("#dossier-item-popover");
