@@ -1133,3 +1133,8 @@ body:before{position:fixed;inset:0;z-index:-1;content:"";pointer-events:none;opa
 .dossier-dialog .dossier-archive-achievements span{padding:5px 9px;border:1px solid rgba(217,189,131,.32);color:#e5d6b3;background:rgba(5,9,18,.55);font:10px var(--type);letter-spacing:.04em}
 .dossier-dialog .dossier-archive-history{margin-top:12px}
 .dossier-dialog .dossier-archive-history p{white-space:pre-wrap}
+
+/* The campaign dossier is hosted in a modal here; remove its in-page section offsets. */
+.dossier-dialog .character-display{height:100dvh!important;min-height:100dvh!important;margin:0!important;overflow:visible!important;border:0!important}
+.dossier-dialog .dossier-inner{min-height:100dvh!important}
+.dossier-dialog.is-dossier{overflow:hidden!important}
