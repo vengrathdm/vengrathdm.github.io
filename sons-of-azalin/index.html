@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0709">
-<title>Synowie Azalina</title>
+<title>Sons of Azalin</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Cormorant+SC:wght@500;700&family=Courier+Prime&display=swap" rel="stylesheet">
 
@@ -31,10 +31,35 @@ dialog{margin:auto;max-width:44rem;width:92vw;max-height:88svh;overflow:auto;bor
 <button id="snd" aria-pressed="false">SZEPT ORGANÓW</button>
 <audio id="aud" src="./res/audio/Darkon.mp3" loop preload="none"></audio>
 <main>
-<section class="view on" id="intro"><div class="hero">
-<img class="art" id="art" src="/core/graphics/voronoi/sons-of-azalin.webp" alt="Mroczny portret kampanii Sons of Azalin" onerror="this.remove()">
-<div class="fog"></div><div class="fog b"></div>
-<div class="txt"><h1><span>DARKON</span>Synowie Azalina</h1><p>Grupa awanturników zaprawionych w bojach przeniesiona została do przedziwnej krainy pełnej klątw, potężnych nieumarłych i opresji Dobrego Króla Azalina.</p><div class="stamp">ARCHIWUM KAMPANII · PRZERWANA</div></div>
+<section class="view on" id="intro"><div class="hero-stage">
+  <div class="hero-backdrop" aria-hidden="true"></div>
+  <div class="hero-scrim" aria-hidden="true"></div>
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <h1 class="hero-title">Sons of <span>Azalin</span></h1>
+      <p class="hero-lead">
+        Przeniesieni wbrew własnej woli pod rządy Dobrego Króla Azalina, sześcioro awanturników stawia opór wampirycznej policji Kargatu, cenzurze pamięci i maskaradom skrytym w cieniu Zamku Avernus.
+      </p>
+      <aside class="censor-slip" aria-label="Wyciąg z dekretu cenzorskiego">
+        <div class="censor-slip__pin" aria-hidden="true"></div>
+        <p class="censor-slip__quote" tabindex="0">
+          „Kto w Darkonie wyrzeka się
+          <span class="redacted-ink">dawnego imienia i wspomnień</span>, ten zyskuje
+          łaskę tronu. Kto pamięta zbyt wiele, budzi się pod okiem
+          <span class="redacted-ink">nocnego Kargatu</span> i płaci
+          <span class="redacted-ink">ofiarą z niewinności oraz wolności</span>.”
+        </p>
+        <span class="censor-slip__seal">Cenzura Królewska · Wskaż, aby odczytać</span>
+      </aside>
+    </div>
+    <figure class="azalin-apparition">
+      <div class="eclipse-halo" aria-hidden="true"></div>
+      <img src="../sons-of-azalin2/res/graphics/azalin-rex.png"
+        alt="Azalin Rex, król-lisz Darkonu trzymający kryształową kulę"
+        width="275" height="360" decoding="async">
+      <figcaption>Azalin Rex · Dobry Król Darkonu</figcaption>
+    </figure>
+  </div>
 </div></section>
 <section class="view" id="postaci"><div class="wrap"><h2>Galeria postaci</h2></div><div class="acc" id="acc"></div></section>
 <section class="view" id="kronika"><div class="chron"><h2>Kronika sesji</h2><div id="chron"></div></div></section>
