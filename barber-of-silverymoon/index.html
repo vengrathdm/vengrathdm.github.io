@@ -27,15 +27,13 @@ dialog{margin:auto;max-width:36rem;width:calc(100% - 2rem);max-height:88svh;over
 </head>
 <body>
 <nav class="side-nav" aria-label="Nawigacja kampanii">
-<button data-p="intro" aria-current="true">Salon</button><button data-p="postaci">Postaci</button><button data-p="kronika">Kronika</button><button data-p="mapa">Mapa</button><button data-p="status">Tablica</button>
+<button data-p="intro" aria-current="true">Salon</button><button data-p="postaci">Postaci</button><button data-p="kronika">Kronika</button>
 </nav>
 <div class="cut t" aria-hidden="true"></div><div class="cut b" aria-hidden="true"></div>
 <main>
 <section id="intro" class="pane on"><div id="heroimg"></div><canvas id="dust"></canvas><div class="tx"><h1>Golibroda z Silverymoon</h1><p>W mieście srebrnych wież i cichych ostrzy, w Zaułku Nożyc, stoi salon, w którym od tygodnia nikt nie strzyże. Ojciec zniknął w połowie golenia, z mydłem na brodzie klienta. Zostało dziecko, brzytwa i grzebień, w którym brakuje jednego zęba. Gdzieś w bagnach <mark>wiedźma trzyma w klatce korreda</mark>, a niebieskie xvarty już wiedzą, kto jest winien przysługę.</p><button class="go" data-p="kronika">Otwórz kronikę</button></div></section>
 <section id="postaci" class="pane"><div class="acc" id="acc"></div></section>
 <section id="kronika" class="pane"><div class="wrap"><h2>Kronika</h2><div id="chron"></div></div></section>
-<section id="mapa" class="pane"><div class="wrap" style="max-width:none;padding-bottom:3rem"><h2>Mapa okolic Silverymoon</h2><div id="mapwrap"><div id="map"></div></div></div></section>
-<section id="status" class="pane"><div class="wrap"><h2>Tablica ogłoszeń</h2><div class="board" id="board"></div></div></section>
 </main>
 <dialog id="dlg"><button class="x" aria-label="Zamknij">×</button><div id="dc"></div></dialog>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
@@ -44,7 +42,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const escapeHtml=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 async function boot(){
  const [allCharacters,content]=await Promise.all([fetch("/core/data/characters.json").then(r=>{if(!r.ok)throw Error("characters.json");return r.json()}),fetch("./content.json").then(r=>{if(!r.ok)throw Error("content.json");return r.json()})]);
- const characters=allCharacters.filter(c=>(c.campaigns||[]).includes("Barber of Silverymoon"));
+ const characterOrder=["Elric","Cindic","Dain Gorumn","Nailef"];\n const characters=characterOrder.map(name=>allCharacters.find(c=>c.character===name)).filter(Boolean);
  const acc=$("#acc");
  acc.innerHTML=characters.map((c,i)=>'<button data-i="'+i+'" style="background-image:linear-gradient(0deg,#140d0c99,#140d0c22),url("'+escapeHtml(c.portrait)+'");background-position:center '+(i%2?"35%":"center")+'"><h3>'+escapeHtml(c.character)+'</h3></button>').join("");
  acc.addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;const c=characters[Number(b.dataset.i)];$("#dc").innerHTML='<h3>'+escapeHtml(c.character)+'</h3><img src="'+escapeHtml(c.portrait)+'" alt="'+escapeHtml(c.character)+'">';$("#dlg").showModal()});
