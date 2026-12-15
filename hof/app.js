@@ -202,41 +202,49 @@ function updateStats(rows) {
 }
 
 function openCharacter(character) {
-  const layout = document.createElement("div"); layout.className = "dialog-layout";
-  const portrait = document.createElement("div"); portrait.className = "dialog-portrait";
-  const image = document.createElement("img"); image.src = character.portrait; image.alt = character.character || "Portret postaci";
-  portrait.append(image);
-  const copy = document.createElement("div"); copy.className = "dialog-copy";
-  const kicker = document.createElement("p"); kicker.className = "dialog-kicker"; kicker.textContent = "KARTA BOHATERA · " + (character.id || "").toUpperCase();
-  const title = document.createElement("h2"); title.textContent = character.character || "Nieznana postać";
-  const player = document.createElement("p"); player.className = "dialog-player"; player.textContent = "Gracz: " + (character.player || "Nie podano");
-  const status = document.createElement("span"); status.className = "dialog-status"; status.textContent = character.status || "Nieznany status";
-  const identity = document.createElement("div"); identity.className = "dialog-meta";
-  const addMeta = (label, value) => {
-    if (!value || (Array.isArray(value) && !value.length)) return;
-    const item = document.createElement("span"); item.className = "dialog-meta-item";
-    const caption = document.createElement("small"); caption.textContent = label;
-    const content = document.createElement("strong"); content.textContent = Array.isArray(value) ? value.join(", ") : value;
-    item.append(caption, content); identity.append(item);
-  };
-  addMeta("Rasa", character.race); addMeta("Klasa", character.classes);
-  const details = document.createElement("dl");
-  const addRow = (label, value) => { const dt = document.createElement("dt"), dd = document.createElement("dd"); dt.textContent = label; dd.textContent = Array.isArray(value) ? value.join(", ") || "Nie podano" : value || "Nie podano"; details.append(dt, dd); };
-  addRow("Kampanie", character.campaigns); addRow("Moduły", character.modules);
-  copy.append(kicker, title, player, status, identity, details);
+  const dialog = $("#character-dialog"), content = $("#dialog-content"), index = characters.indexOf(character);
   const earned = asArray(character.achievementIds).map((id) => achievements.get(id)).filter(Boolean);
-  const awards = document.createElement("section"); awards.className = "dialog-section";
-  const heading = document.createElement("h3"); heading.textContent = "ODZNACZENIA I DOKONANIA";
-  const list = document.createElement("div"); list.className = "award-list";
-  if (earned.length) earned.forEach((item) => { const article = document.createElement("article"); article.className = "award"; const icon = document.createElement("span"); icon.className = "award-icon"; icon.textContent = item.icon || "✦"; const body = document.createElement("div"); const name = document.createElement("strong"); name.textContent = item.name || "Odznaczenie"; const desc = document.createElement("p"); desc.textContent = item.description || ""; body.append(name, desc); article.append(icon, body); list.append(article); });
-  else list.textContent = "Ta postać nie ma jeszcze zapisanych odznaczeń.";
-  awards.append(heading, list); copy.append(awards);
-  const history = document.createElement("section"); history.className = "dialog-section";
-  const historyHeading = document.createElement("h3"); historyHeading.textContent = "KRONIKA";
-  const historyText = document.createElement("p"); historyText.className = "dialog-history";
-  historyText.textContent = character.history && character.history !== "Brak zapisków." ? character.history : "Nie zachowały się jeszcze zapiski z historii tej postaci.";
-  history.append(historyHeading, historyText); copy.append(history);
-  layout.append(portrait, copy); $("#dialog-content").replaceChildren(layout); $("#character-dialog").showModal();
+  const el = (tag, className, value) => { const node = document.createElement(tag); if (className) node.className = className; if (value !== undefined) node.textContent = value; return node; };
+  const section = (label) => { const node = el("section", "dossier-section"); node.append(el("p", "dossier-section-kicker", label)); return node; };
+  const valueText = (value) => Array.isArray(value) ? value.filter(Boolean).join(" · ") : (value || "Nie odnotowano");
+  content.replaceChildren();
+  const layout = el("div", "dossier-layout"), portrait = el("aside", "dossier-portrait"), image = el("img", "dossier-portrait-image");
+  image.src = character.portrait || ""; image.alt = character.character || "Portret postaci"; portrait.append(image);
+  const caption = el("div", "dossier-portrait-caption");
+  caption.append(el("span", "dossier-stamp", "ARCHIWUM VENGRATH"), el("span", "dossier-record-id", "REKORD / " + (character.id || "N/D").toUpperCase())); portrait.append(caption);
+  const body = el("div", "dossier-body"), identity = el("header", "dossier-identity");
+  identity.append(el("p", "dossier-kicker", "AKTA OSOBOWE · " + (character.id || "REKORD").toUpperCase()));
+  identity.append(el("h1", "dossier-name", character.character || "Nieznana postać"));
+  identity.append(el("p", "dossier-player", "GRACZ / " + (character.player || "Nie podano")));
+  identity.append(el("span", "dossier-status", character.status || "Status nieznany")); body.append(identity);
+  const profile = section("DANE IDENTYFIKACYJNE"), meta = el("div", "dossier-meta-grid");
+  [["Rasa", character.race], ["Klasa", character.classes], ["Kampanie", character.campaigns], ["Moduły", character.modules]].forEach(([label, value]) => {
+    const cell = el("div", "dossier-meta-cell"); cell.append(el("small", "", label), el("strong", "", valueText(value))); meta.append(cell);
+  });
+  profile.append(meta); body.append(profile);
+  const awards = section("ODZNACZENIA I DOKONANIA"), awardGrid = el("div", "dossier-awards");
+  if (earned.length) earned.forEach((item) => {
+    const article = el("article", "dossier-award"), copy = el("div", "dossier-award-copy");
+    article.append(el("span", "dossier-award-icon", item.icon || "✦"));
+    copy.append(el("h3", "", item.name || "Odznaczenie"));
+    if (item.description) copy.append(el("p", "", item.description));
+    article.append(copy); awardGrid.append(article);
+  });
+  else awardGrid.append(el("p", "dossier-empty", "W zachowanych aktach nie odnotowano jeszcze odznaczeń tej postaci."));
+  awards.append(awardGrid); body.append(awards);
+  const history = section("ZAPIS KRONIKARSKI");
+  history.append(el("p", "dossier-history", character.history && character.history !== "Brak zapisków." ? character.history : "Nie zachowały się jeszcze zapiski z historii tej postaci."));
+  body.append(history);
+  const footer = el("footer", "dossier-footer");
+  footer.append(el("span", "", "KONIEC ZACHOWANEGO REKORDU"), el("span", "", "VENGRATH · ARCHIWUM POSTACI")); body.append(footer);
+  layout.append(portrait, body); content.append(layout);
+  const navigation = el("nav", "dossier-navigation"); navigation.setAttribute("aria-label", "Nawigacja między aktami");
+  const previous = el("button", "dossier-nav-button", "← POPRZEDNIA POSTAĆ"), next = el("button", "dossier-nav-button", "NASTĘPNA POSTAĆ →"), close = el("button", "dossier-nav-return", "ZAMKNIJ AKTA");
+  previous.type = next.type = close.type = "button"; previous.disabled = next.disabled = characters.length < 2;
+  previous.addEventListener("click", () => openCharacter(characters[(index - 1 + characters.length) % characters.length]));
+  next.addEventListener("click", () => openCharacter(characters[(index + 1) % characters.length]));
+  close.addEventListener("click", () => dialog.close()); navigation.append(previous, close, next); content.append(navigation);
+  if (!dialog.open) dialog.showModal();
 }
 
 function render() {
@@ -263,6 +271,7 @@ $("#sort").addEventListener("change", render);
 $("#reset").addEventListener("click", resetFilters);
 $("#grid").addEventListener("characterselect", (event) => openCharacter(event.detail.character));
 $("#dialog-close").addEventListener("click", () => $("#character-dialog").close());
+$("#dossier-back").addEventListener("click", () => $("#character-dialog").close());
 $("#character-dialog").addEventListener("click", (event) => { if (event.target === $("#character-dialog")) $("#character-dialog").close(); });
 document.addEventListener("keydown", (event) => { if (event.key === "Escape" && $("#character-dialog").open) $("#character-dialog").close(); });
 
