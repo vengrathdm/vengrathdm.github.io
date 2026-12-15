@@ -752,10 +752,10 @@ function createCoastMapController(onOpenSession) {
       (mapData.regions || []).forEach((region) => {
         const poly = L.polygon(region.coords, {
           color: region.color,
-          weight: 1.5,
-          opacity: 0.72,
+          weight: 1.2,
+          opacity: 0.55,
           fillColor: region.color,
-          fillOpacity: 0.14,
+          fillOpacity: 0.08,
           dashArray: "6 5",
         });
         poly.bindTooltip(region.name, {
@@ -827,7 +827,7 @@ function createCoastMapController(onOpenSession) {
         locations: locationsGroup,
       };
 
-      document.querySelectorAll(".bronze-plaque[data-layer]").forEach((btn) => {
+      document.querySelectorAll(".leather-tab[data-layer]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const key = btn.dataset.layer;
           const group = layers[key];
@@ -887,7 +887,7 @@ function boot() {
   let focusSessionFn = () => {};
 
   const doors = document.getElementById("vaultDoors");
-  const navButtons = Array.from(document.querySelectorAll(".keystone-btn[data-pane]"));
+  const navButtons = Array.from(document.querySelectorAll(".shield-btn[data-pane]"));
   const paneEls = new Map(
     Array.from(document.querySelectorAll(".pane[data-pane]")).map((p) => [p.dataset.pane, p])
   );

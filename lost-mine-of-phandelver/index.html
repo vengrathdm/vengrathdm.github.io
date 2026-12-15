@@ -7,72 +7,77 @@
       name="description"
       content="Lost Mine of Phandelver — bohaterska wyprawa od zasadzki goblinoidów pod Neverwinter, przez starcie z Zielonym Smokiem w Thundertree, aż po Kuźnię Zaklęć w Wave Echo Cave."
     />
-    <meta name="theme-color" content="#0c120e" />
-    <title>Lost Mine of Phandelver — Kronika Wyprawy · Vengrath</title>
+    <meta name="theme-color" content="#120e0a" />
+    <title>Lost Mine of Phandelver — Księga Wyprawy · Vengrath</title>
     <link rel="preload" as="image" href="/core/graphics/voronoi/lost-mine-of-phandelver.webp" fetchpriority="high" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,700&amp;family=Vollkorn:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&amp;display=swap"
+      href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400;1,700&amp;family=MedievalSharp&amp;display=swap"
     />
     <link rel="stylesheet" href="/core/vendor/leaflet/leaflet.css" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
-  <body class="phandelver-forge">
-    <!-- Floating hammered-bronze Vengrath crest (no top navbar) -->
+  <body class="phandelver-tavern">
+    <!-- Floating engraved Vengrath crest -->
     <a class="vengrath-sigil" href="/" aria-label="Vengrath — strona główna">
       <img src="/core/graphics/favicon/favicon.ico" alt="" width="18" height="18" />
       <span>Vengrath</span>
     </a>
 
-    <!-- Right-edge protruding dwarven stone-and-bronze keystones -->
-    <nav class="keystone-nav" aria-label="Komnaty archiwum">
-      <button type="button" class="keystone-btn" data-pane="intro" aria-current="page">
-        <span class="keystone-rune" aria-hidden="true">I</span>
-        <span class="keystone-name">Wstęp</span>
+    <!-- Top-right hanging forged-bronze heraldic shields on iron chains -->
+    <nav class="shield-nav" aria-label="Komnaty wyprawy">
+      <button type="button" class="shield-btn" data-pane="intro" aria-current="page">
+        <span class="shield-chain" aria-hidden="true"></span>
+        <span class="shield-plate" aria-hidden="true">I</span>
+        <span class="shield-ribbon">Wstęp</span>
       </button>
-      <button type="button" class="keystone-btn" data-pane="postaci">
-        <span class="keystone-rune" aria-hidden="true">II</span>
-        <span class="keystone-name">Postaci</span>
+      <button type="button" class="shield-btn" data-pane="postaci">
+        <span class="shield-chain" aria-hidden="true"></span>
+        <span class="shield-plate" aria-hidden="true">II</span>
+        <span class="shield-ribbon">Postaci</span>
       </button>
-      <button type="button" class="keystone-btn" data-pane="kronika">
-        <span class="keystone-rune" aria-hidden="true">III</span>
-        <span class="keystone-name">Kronika</span>
+      <button type="button" class="shield-btn" data-pane="kronika">
+        <span class="shield-chain" aria-hidden="true"></span>
+        <span class="shield-plate" aria-hidden="true">III</span>
+        <span class="shield-ribbon">Kronika</span>
       </button>
-      <button type="button" class="keystone-btn" data-pane="mapa">
-        <span class="keystone-rune" aria-hidden="true">IV</span>
-        <span class="keystone-name">Mapa</span>
+      <button type="button" class="shield-btn" data-pane="mapa">
+        <span class="shield-chain" aria-hidden="true"></span>
+        <span class="shield-plate" aria-hidden="true">IV</span>
+        <span class="shield-ribbon">Mapa</span>
       </button>
-      <button type="button" class="keystone-btn" data-pane="status">
-        <span class="keystone-rune" aria-hidden="true">V</span>
-        <span class="keystone-name">Status</span>
+      <button type="button" class="shield-btn" data-pane="status">
+        <span class="shield-chain" aria-hidden="true"></span>
+        <span class="shield-plate" aria-hidden="true">V</span>
+        <span class="shield-ribbon">Status</span>
       </button>
     </nav>
 
-    <!-- Bottom-left forged octagonal Forge-of-Spells audio hearth -->
-    <div class="forge-audio" role="group" aria-label="Pieśń Kuźni Zaklęć">
+    <!-- Bottom-left single discrete forged bronze coin audio relic (rivets reveal on hover/focus) -->
+    <div class="forge-coin-wrap" role="group" aria-label="Pieśń Kuźni Zaklęć">
       <button
         type="button"
         id="audioToggle"
-        class="hearth-medallion"
+        class="forge-coin"
         aria-pressed="false"
         aria-label="Włącz muzykę z Phandelver"
         title="Pieśń Kuźni Zaklęć"
       >
-        <span class="hearth-medallion__core" aria-hidden="true"></span>
-        <span class="hearth-medallion__glyph" aria-hidden="true">♪</span>
+        <span class="forge-coin__rim" aria-hidden="true"></span>
+        <span class="forge-coin__glyph" aria-hidden="true">♪</span>
       </button>
-      <div class="stone-notches">
-        <button type="button" id="volDown" class="stone-notch" aria-label="Ciszej">−</button>
-        <span id="volLevel" class="stone-readout" aria-live="off">III</span>
-        <button type="button" id="volUp" class="stone-notch" aria-label="Głośniej">+</button>
+      <div class="coin-vol">
+        <button type="button" id="volDown" class="coin-rivet" aria-label="Ciszej">−</button>
+        <span id="volLevel" class="coin-readout" aria-live="off">III</span>
+        <button type="button" id="volUp" class="coin-rivet" aria-label="Głośniej">+</button>
       </div>
     </div>
 
     <audio id="phandelverAudio" src="./res/audio/phandelver.mp3" loop preload="none"></audio>
 
-    <!-- Interlocking basalt Dwarven Vault Doors transition -->
+    <!-- Interlocking iron-bound oak & basalt mine-vault doors -->
     <div id="vaultDoors" class="vault-doors" aria-hidden="true">
       <div class="vault-door vault-door--left"></div>
       <div class="vault-door vault-door--right"></div>
@@ -91,23 +96,17 @@
             <div class="hero-copy">
               <h1 class="hero-title">Lost Mine <span>of Phandelver</span></h1>
               <p class="hero-lead">
-                Od zasadzki goblinoidów na Trakcie Triboar, przez szmaragdowy oddech Zielonego Smoka
-                w ruinach Thundertree, aż po odzyskanie zaginionej krasnoludzkiej Kuźni Zaklęć w
-                głębi Wave Echo Cave.
+                Od zasadzki goblinoidów na Trakcie Triboar, przez
+                <span class="ember-mark">szmaragdowy oddech Zielonego Smoka</span> w ruinach
+                Thundertree, aż po odzyskanie zaginionej krasnoludzkiej Kuźni Zaklęć w głębi Wave
+                Echo Cave — <span class="ember-mark">imiona zapisane w kamieniu Paktu</span>.
               </p>
 
-              <blockquote class="dwarven-inscription">
-                „Pod Górami Miecza śpi ogień starszy od królestw. Kto
-                <span class="forge-highlight">rozpali Kuźnię Zaklęć na nowo</span> i stawi czoło
-                zielonemu cieniowi z puszczy, ten zapisze imię w
-                <span class="forge-highlight">kamieniu Paktu z Phandelver</span>.”
-              </blockquote>
-
-              <div class="hero-links">
-                <button type="button" class="forged-link forged-link--emerald" data-jump-pane="kronika">
+              <div class="hero-pennants">
+                <button type="button" class="pennant-btn pennant-btn--emerald" data-jump-pane="kronika">
                   Czytaj Kronikę
                 </button>
-                <button type="button" class="forged-link" data-jump-pane="postaci">
+                <button type="button" class="pennant-btn" data-jump-pane="postaci">
                   Poznaj Bohaterów
                 </button>
               </div>
@@ -115,14 +114,15 @@
           </div>
         </div>
 
-        <!-- Beveled Weathered-Sandstone Dwarven Mine Charter & Waybill -->
-        <div class="charter-spread">
-          <div class="charter-columns">
-            <article class="sandstone-tablet sandstone-tablet--charter">
-              <span class="bronze-stud bronze-stud--tl" aria-hidden="true"></span>
-              <span class="bronze-stud bronze-stud--tr" aria-hidden="true"></span>
-              <span class="bronze-stud bronze-stud--bl" aria-hidden="true"></span>
-              <span class="bronze-stud bronze-stud--br" aria-hidden="true"></span>
+        <!-- Dark Weathered Oak Table: Singed Scroll Charter + Stitched Saddle-Leather Ledger -->
+        <div class="oak-spread">
+          <div class="oak-columns">
+            <article class="singed-scroll singed-scroll--charter">
+              <span class="brass-tack brass-tack--tl" aria-hidden="true"></span>
+              <span class="brass-tack brass-tack--tr" aria-hidden="true"></span>
+              <span class="brass-tack brass-tack--bl" aria-hidden="true"></span>
+              <span class="brass-tack brass-tack--br" aria-hidden="true"></span>
+              <div class="guild-seal" aria-hidden="true">K</div>
               <h2>Droga do Wave Echo Cave</h2>
               <p class="drop-cap">
                 Przygoda zaczyna się od zwykłego zlecenia transportu górniczych zapasów z
@@ -138,11 +138,11 @@
               </p>
             </article>
 
-            <aside class="sandstone-tablet sandstone-tablet--waybill" aria-label="Kamień szlaku wyprawy">
-              <span class="bronze-stud bronze-stud--tl" aria-hidden="true"></span>
-              <span class="bronze-stud bronze-stud--tr" aria-hidden="true"></span>
-              <h3>Kamień Szlaku</h3>
-              <dl class="waybill-rows">
+            <aside class="leather-ledger leather-ledger--waybill" aria-label="Rejestr szlaku wyprawy">
+              <span class="brass-tack brass-tack--tl" aria-hidden="true"></span>
+              <span class="brass-tack brass-tack--tr" aria-hidden="true"></span>
+              <h3>Rejestr Szlaku</h3>
+              <dl class="leather-rows">
                 <div>
                   <dt>Trasa</dt>
                   <dd>Neverwinter · Phandalin · Wave Echo Cave</dd>
@@ -167,28 +167,28 @@
             </aside>
           </div>
 
-          <!-- Three unboxed carved basalt pillars -->
-          <section class="pillars-relief" aria-label="Trzy próby wyprawy">
-            <div class="bronze-rule"><span>Trzy Próby Wyprawy</span></div>
-            <div class="relief-triptych">
-              <article class="relief-pillar">
-                <span class="relief-num">I</span>
+          <!-- Unboxed Carved Stone Runestones directly on oak ground -->
+          <section class="runestones-section" aria-label="Trzy próby wyprawy">
+            <div class="gold-flourish"><span>Trzy Próby Wyprawy</span></div>
+            <div class="runestones-triptych">
+              <article class="runestone">
+                <span class="runestone-num">I</span>
                 <h3>Zasadzka Goblinów</h3>
                 <p>
                   Banda Cragmaw polująca na karawany na Trakcie Triboar oraz rozległa twierdza w
                   głębi lasu stały na drodze do odnalezienia braci Rockseekerów.
                 </p>
               </article>
-              <article class="relief-pillar">
-                <span class="relief-num">II</span>
+              <article class="runestone">
+                <span class="runestone-num">II</span>
                 <h3>Szmaragdowy Smok z Thundertree</h3>
                 <p>
                   W cieniu popiołów dawnej osady młody Zielony Smok strzegł zrujnowanej wieży, lecz
                   drużyna wyszła ze starcia z tytułem pogromców smoków.
                 </p>
               </article>
-              <article class="relief-pillar">
-                <span class="relief-num">III</span>
+              <article class="runestone">
+                <span class="runestone-num">III</span>
                 <h3>Kuźnia Zaklęć</h3>
                 <p>
                   W najgłębszych salach Wave Echo Cave pradawny pakt ludzi, krasnoludów i gnomów
@@ -206,7 +206,7 @@
           <h1>Bohaterowie Wyprawy</h1>
           <p>
             Trzech zwycięskich wędrowców z kampanii <em>Dragons Rising</em>. Wskaż portret, aby
-            odsłonić szczegóły, i otwórz pełną stelę postaci.
+            odsłonić szczegóły, i otwórz pełną księgę postaci.
           </p>
         </div>
 
@@ -216,7 +216,7 @@
           aria-label="Drużyna Lost Mine of Phandelver"
           aria-live="polite"
         >
-          <p class="loading-note">Wczytywanie stel bohaterów…</p>
+          <p class="loading-note">Otwieranie księgi bohaterów…</p>
         </div>
       </section>
 
@@ -232,7 +232,7 @@
             <button
               type="button"
               id="playlistToggle"
-              class="forged-link forged-link--emerald"
+              class="pennant-btn pennant-btn--emerald"
               aria-expanded="false"
             >
               Odtwórz playlistę nagrań
@@ -262,24 +262,24 @@
         <div class="pane-head pane-head--centered">
           <h1>Mapa Wybrzeża Mieczy</h1>
           <p>
-            Szlak od bram Neverwinter przez Phandalin i Thundertree aż do zaginionych sztolni Wave
-            Echo Cave.
+            Stół kartografa ze szlakiem od bram Neverwinter przez Phandalin i Thundertree aż do
+            zaginionych sztolni Wave Echo Cave.
           </p>
         </div>
 
-        <div class="forge-table-wrap">
-          <div class="forge-table">
-            <span class="bronze-stud bronze-stud--tl" aria-hidden="true"></span>
-            <span class="bronze-stud bronze-stud--tr" aria-hidden="true"></span>
-            <span class="bronze-stud bronze-stud--bl" aria-hidden="true"></span>
-            <span class="bronze-stud bronze-stud--br" aria-hidden="true"></span>
+        <div class="oak-board-wrap">
+          <div class="oak-board">
+            <span class="brass-tack brass-tack--tl" aria-hidden="true"></span>
+            <span class="brass-tack brass-tack--tr" aria-hidden="true"></span>
+            <span class="brass-tack brass-tack--bl" aria-hidden="true"></span>
+            <span class="brass-tack brass-tack--br" aria-hidden="true"></span>
 
             <div id="swordCoastMap" class="sword-coast-map" aria-label="Interaktywna mapa Wybrzeża Mieczy"></div>
 
-            <div class="bronze-plaques" role="toolbar" aria-label="Warstwy mapy">
+            <div class="leather-tabs" role="toolbar" aria-label="Warstwy mapy">
               <button
                 type="button"
-                class="bronze-plaque is-active"
+                class="leather-tab is-active"
                 data-layer="regions"
                 aria-pressed="true"
               >
@@ -287,7 +287,7 @@
               </button>
               <button
                 type="button"
-                class="bronze-plaque is-active"
+                class="leather-tab is-active"
                 data-layer="trail"
                 aria-pressed="true"
               >
@@ -295,28 +295,30 @@
               </button>
               <button
                 type="button"
-                class="bronze-plaque is-active"
+                class="leather-tab is-active"
                 data-layer="locations"
                 aria-pressed="true"
               >
                 Miejsca
               </button>
-              <button type="button" id="mapResetView" class="bronze-plaque bronze-plaque--reset">
+              <button type="button" id="mapResetView" class="leather-tab leather-tab--reset">
                 Cała kraina
               </button>
             </div>
 
-            <aside id="mapInspector" class="sandstone-tablet map-tablet" aria-live="polite">
-              <div class="map-tablet__rubric">Tablica Szlaku</div>
+            <!-- Singed tilted Explorer's Journal Page nailed to right side of oak board -->
+            <aside id="mapInspector" class="singed-scroll journal-page" aria-live="polite">
+              <span class="brass-tack brass-tack--top" aria-hidden="true"></span>
+              <div class="journal-page__rubric">Dziennik Podróży</div>
               <h2 id="mapLocTitle">Neverwinter</h2>
-              <p id="mapLocCategory" class="map-tablet__cat">Punkt wymarszu</p>
-              <p id="mapLocDesc" class="map-tablet__desc">
+              <p id="mapLocCategory" class="journal-page__cat">Punkt wymarszu</p>
+              <p id="mapLocDesc" class="journal-page__desc">
                 Wybierz miejsce na mapie Wybrzeża Mieczy, aby odczytać zapiski z wyprawy i przejść
                 do właściwego aktu kroniki.
               </p>
-              <div id="mapLocSessions" class="map-tablet__sessions"></div>
+              <div id="mapLocSessions" class="journal-page__sessions"></div>
 
-              <div class="map-tablet__legend">
+              <div class="journal-page__legend">
                 <span><i class="leg-gem leg-gem--emerald"></i>Smok i Kuźnia</span>
                 <span><i class="leg-gem leg-gem--gold"></i>Osady i szlak</span>
                 <span><i class="leg-gem leg-gem--crimson"></i>Zagrożenia</span>
@@ -336,24 +338,27 @@
           </p>
         </div>
 
-        <div class="victory-table">
-          <article class="sandstone-tablet triumph-tablet">
-            <div class="triumph-seal" aria-hidden="true">Kuźnia Odzyskana</div>
+        <div class="oak-case-board">
+          <article class="singed-scroll triumph-scroll">
+            <span class="brass-tack brass-tack--tl" aria-hidden="true"></span>
+            <span class="brass-tack brass-tack--tr" aria-hidden="true"></span>
+            <div class="guild-stamp" aria-hidden="true">Pakt z Phandelver · Zwycięstwo</div>
             <h2>Wyprawa Ukończona — Kuźnia Zaklęć Odnaleziona</h2>
-            <p class="triumph-tablet__lead">
+            <p class="triumph-scroll__lead">
               Drużyna ocaliła Phandalin przed terrorem Czerwonego Piętna, pokonała młodego Zielonego
               Smoka w ruinach Thundertree i odbiła komnaty Wave Echo Cave z rąk Czarnego Pająka.
               Wszyscy trzej bohaterowie zapisali się w kronice zwycięstwem.
             </p>
-            <p class="triumph-tablet__tally">
+            <p class="triumph-scroll__tally">
               Trzech zwycięskich bohaterów · Cztery akty wyprawy · Zgładzony Zielony Smok · Odnaleziona Kuźnia Zaklęć
             </p>
           </article>
 
-          <div class="relief-tablets-pair">
-            <section class="sandstone-tablet relief-tablet">
+          <div class="artifacts-pair">
+            <section class="singed-scroll pinned-sheet pinned-sheet--left">
+              <span class="brass-tack brass-tack--top" aria-hidden="true"></span>
               <h3>Kamienie Milowe Wyprawy</h3>
-              <ul class="milestone-list">
+              <ul class="milestone-ink-list">
                 <li data-tone="gold">
                   <strong>Rozbicie bandy Cragmaw</strong>
                   <span>Ocalenie Sildara Hallwintera, odnalezienie mapy Gundrena i upadek króla Grola.</span>
@@ -373,9 +378,10 @@
               </ul>
             </section>
 
-            <section class="sandstone-tablet sandstone-tablet--warm relief-tablet">
+            <section class="leather-ledger pinned-ledger pinned-ledger--right">
+              <span class="brass-tack brass-tack--top" aria-hidden="true"></span>
               <h3>Stronnictwa Wybrzeża Mieczy</h3>
-              <ul class="faction-stone-list">
+              <ul class="faction-leather-list">
                 <li data-tone="emerald">
                   <strong>Pakt z Phandelver</strong>
                   <em>Odnalezione dziedzictwo</em>
@@ -400,31 +406,33 @@
             </section>
           </div>
 
-          <section class="sandstone-tablet relief-tablet">
+          <section class="singed-scroll pinned-sheet pinned-sheet--roll">
+            <span class="brass-tack brass-tack--top" aria-hidden="true"></span>
             <h3>Zwycięska Drużyna</h3>
-            <ul id="statusRoster" class="hero-roster-list" aria-live="polite"></ul>
+            <ul id="statusRoster" class="hero-scroll-roster" aria-live="polite"></ul>
           </section>
 
-          <section class="sandstone-tablet sandstone-tablet--warm relief-tablet">
+          <section class="leather-ledger pinned-ledger pinned-ledger--timeline">
+            <span class="brass-tack brass-tack--top" aria-hidden="true"></span>
             <h3>Szlak Czterech Aktów</h3>
-            <ol class="acts-stone-ribbon">
+            <ol class="acts-leather-strip">
               <li>
-                <span class="acts-stone-ribbon__num">Akt I</span>
+                <span class="acts-leather-strip__num">Akt I</span>
                 <strong>Zasadzka na Trakcie Triboar</strong>
                 <small>Neverwinter · Kryjówka Cragmaw</small>
               </li>
               <li>
-                <span class="acts-stone-ribbon__num">Akt II</span>
+                <span class="acts-leather-strip__num">Akt II</span>
                 <strong>Czerwone Piętno nad Phandalin</strong>
                 <small>Phandalin · Dwór Tresendarów</small>
               </li>
               <li>
-                <span class="acts-stone-ribbon__num">Akt III</span>
+                <span class="acts-leather-strip__num">Akt III</span>
                 <strong>Zielony Smok z Thundertree</strong>
                 <small>Thundertree · Zamek Cragmaw</small>
               </li>
               <li class="is-complete">
-                <span class="acts-stone-ribbon__num">Akt IV</span>
+                <span class="acts-leather-strip__num">Akt IV</span>
                 <strong>Kuźnia Zaklęć</strong>
                 <small>Wave Echo Cave · Zwycięstwo</small>
               </li>
@@ -434,30 +442,30 @@
       </section>
     </main>
 
-    <footer class="forge-footer">
+    <footer class="oak-footer">
       <span>Vengrath · Lost Mine of Phandelver · Wybrzeże Mieczy</span>
       <a href="#archiveMain">Powrót na górę ↑</a>
     </footer>
 
-    <!-- Carved Dwarven Heroic Stele (<dialog>, Modern Web Guidance compliant) -->
-    <dialog id="characterDialog" class="stele-dialog" closedby="any" aria-labelledby="charDialogName">
-      <div class="stele-slab">
+    <!-- Open Stitched-Leather Adventurer's Chronicle Book (<dialog>, Modern Web Guidance) -->
+    <dialog id="characterDialog" class="chronicle-dialog" closedby="any" aria-labelledby="charDialogName">
+      <div class="chronicle-book">
         <button
           type="button"
           id="charDialogClose"
-          class="stele-close"
+          class="chronicle-close"
           aria-label="Zamknij kartę postaci"
         >
           ×
         </button>
-        <div class="stele-slab__portrait">
+        <div class="chronicle-book__portrait">
           <img id="charDialogImg" src="" alt="" />
         </div>
-        <div class="stele-slab__tablet">
-          <div class="stele-seal" id="charDialogStatus"></div>
-          <div class="stele-rubric" id="charDialogId"></div>
+        <div class="chronicle-book__folio">
+          <div class="chronicle-stamp" id="charDialogStatus"></div>
+          <div class="chronicle-rubric" id="charDialogId"></div>
           <h1 id="charDialogName"></h1>
-          <dl class="stele-facts">
+          <dl class="chronicle-facts">
             <div>
               <dt>Gracz</dt>
               <dd id="charDialogPlayer"></dd>
@@ -475,13 +483,13 @@
               <dd id="charDialogCampaigns"></dd>
             </div>
           </dl>
-          <div class="stele-section">
+          <div class="chronicle-section">
             <h2>Zapis wyprawy</h2>
             <p id="charDialogHistory"></p>
           </div>
-          <div class="stele-section">
+          <div class="chronicle-section">
             <h2>Czyny i odznaczenia</h2>
-            <ul id="charDialogAchievements" class="stele-badges"></ul>
+            <ul id="charDialogAchievements" class="chronicle-badges"></ul>
           </div>
         </div>
       </div>

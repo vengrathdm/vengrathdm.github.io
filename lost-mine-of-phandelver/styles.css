@@ -1,31 +1,30 @@
 :root {
-  --basalt: #0c120e;
-  --basalt-deep: #070b08;
-  --slate-moss: #141d17;
+  --oak-dark: #120e0a;
+  --oak-deep: #0b0806;
+  --leather-rich: #241710;
+  --leather-deep: #160e09;
 
-  --sand-light: #e2d5b4;
-  --sand-mid: #d3c299;
-  --sand-warm: #cbb78a;
+  --scroll-light: #dbc89f;
+  --scroll-mid: #cca974;
+  --gall-ink: #20150c;
+  --gall-soft: #4e3721;
+  --forest-ink: #1f5420;
+  --rust-ink: #842619;
 
-  --iron-ink: #1b1710;
-  --umber-soft: #4a3d29;
-  --forest-ink: #245721;
-  --rust-ink: #8a2c20;
+  --ivory: #f2e5c6;
+  --parchment-ink: #d5c4a1;
+  --oak-muted: #9b8c74;
 
-  --ivory: #efe4c8;
-  --stone-text: #cbc2a8;
-  --moss-muted: #939d89;
+  --emerald: #3a7c33;
+  --emerald-bright: #6ab849;
+  --bronze: #c68c32;
+  --gold: #ebc05d;
+  --rust: #9b3324;
 
-  --emerald: #468c3e;
-  --emerald-bright: #72be50;
-  --bronze: #cf9634;
-  --gold: #f0c45e;
-  --rust: #9e3528;
+  --f-display: "MedievalSharp", Georgia, serif;
+  --f-body: "Gentium Book Plus", Georgia, serif;
 
-  --f-display: "Fraunces", Georgia, serif;
-  --f-body: "Vollkorn", Georgia, serif;
-
-  --ease-dwarven: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-stage: cubic-bezier(0.22, 1, 0.36, 1);
   --px: 0px;
   --py: 0px;
 }
@@ -38,38 +37,28 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--basalt);
+  background-color: var(--oak-dark);
   color-scheme: dark;
 }
 
-body.phandelver-forge {
+body.phandelver-tavern {
   margin: 0;
   min-height: 100svh;
   display: flex;
   flex-direction: column;
-  background-color: var(--basalt);
+  background-color: var(--oak-dark);
   background-image:
-    radial-gradient(ellipse 80% 48% at 25% 0%, rgba(114, 190, 80, 0.08), transparent 65%),
-    radial-gradient(ellipse 65% 50% at 85% 95%, rgba(207, 150, 52, 0.09), transparent 65%);
-  color: var(--stone-text);
+    radial-gradient(ellipse 80% 45% at 50% 0%, rgba(198, 140, 50, 0.08), transparent 65%),
+    radial-gradient(ellipse 65% 50% at 85% 95%, rgba(58, 124, 51, 0.07), transparent 65%),
+    url("./res/graphics/oak-table.png");
+  background-repeat: no-repeat, no-repeat, repeat;
+  background-size: auto, auto, 420px 420px;
+  color: var(--parchment-ink);
   font-family: var(--f-body);
-  font-size: clamp(1.06rem, 1.15vw, 1.2rem);
-  line-height: 1.74;
+  font-size: clamp(1.08rem, 1.18vw, 1.24rem);
+  line-height: 1.72;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
-}
-
-body.phandelver-forge::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background-image: url("./res/graphics/basalt-stone.png");
-  background-repeat: repeat;
-  background-size: 320px 320px;
-  opacity: 0.42;
-  mix-blend-mode: soft-light;
 }
 
 h1,
@@ -77,10 +66,10 @@ h2,
 h3,
 h4 {
   font-family: var(--f-display);
-  font-weight: 900;
+  font-weight: 400;
   margin: 0;
-  line-height: 1.04;
-  letter-spacing: -0.01em;
+  line-height: 1.06;
+  letter-spacing: 0.01em;
 }
 
 p {
@@ -102,21 +91,20 @@ a:hover {
 }
 
 /* ==========================================================================
-   FLOATING SIGIL, RIGHT-EDGE STONE KEYSTONES & HEARTH AUDIO RELIC
+   FLOATING SIGIL, HANGING HERALDIC BRONZE SHIELDS & DISCRETE FORGE COIN
    ========================================================================== */
 
 .vengrath-sigil {
   position: fixed;
-  top: 20px;
+  top: 18px;
   left: clamp(16px, 2.5vw, 34px);
   z-index: 95;
   display: inline-flex;
   align-items: center;
   gap: 9px;
   font-family: var(--f-display);
-  font-weight: 700;
-  font-size: 1.18rem;
-  letter-spacing: 0.04em;
+  font-size: 1.32rem;
+  letter-spacing: 0.06em;
   color: var(--gold);
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.96);
   transition: color 220ms ease, transform 220ms ease;
@@ -131,163 +119,193 @@ a:hover {
   transform: translateY(-1px);
 }
 
-/* Right-edge protruding dwarven stone-and-bronze keystones */
-.keystone-nav {
+/* Top-right hanging forged-bronze heater shields on iron link chains */
+.shield-nav {
   position: fixed;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
+  top: 0;
+  right: clamp(14px, 3vw, 44px);
   z-index: 95;
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 8px;
+  align-items: flex-start;
+  gap: clamp(6px, 1.1vw, 14px);
   pointer-events: none;
 }
 
-.keystone-btn {
+.shield-btn {
   appearance: none;
   border: 0;
+  background: transparent;
+  padding: 0 2px;
+  margin: 0;
   cursor: pointer;
   pointer-events: auto;
-  display: inline-flex;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 10px;
-  padding: 10px 20px 10px 16px;
-  min-width: 132px;
-  color: var(--stone-text);
-  background: linear-gradient(
-    90deg,
-    #19231c 0%,
-    #131b15 55%,
-    #0e1410 100%
+  color: var(--parchment-ink);
+  transition: transform 420ms var(--ease-stage);
+}
+
+.shield-chain {
+  width: 4px;
+  height: clamp(18px, 2.6svh, 28px);
+  background: repeating-linear-gradient(
+    180deg,
+    #524436 0px,
+    #251e17 3px,
+    #705d49 6px
   );
-  border-top: 1px solid rgba(207, 150, 52, 0.35);
-  border-bottom: 1px solid rgba(207, 150, 52, 0.25);
-  border-left: 3px solid rgba(207, 150, 52, 0.5);
-  clip-path: polygon(10px 0%, 100% 0%, 100% 100%, 10px 100%, 0% 70%, 0% 30%);
-  box-shadow: -6px 8px 20px rgba(0, 0, 0, 0.85);
-  transform: translateX(18px);
-  transition:
-    transform 360ms var(--ease-dwarven),
-    color 240ms ease,
-    border-color 240ms ease,
-    background 240ms ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+  transition: height 420ms var(--ease-stage);
 }
 
-.keystone-rune {
+.shield-plate {
+  width: 44px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  padding-bottom: 6px;
   font-family: var(--f-display);
-  font-weight: 700;
-  font-size: 0.92rem;
-  color: var(--bronze);
-  min-width: 1.4rem;
-  text-align: center;
+  font-size: 1.08rem;
+  color: var(--ivory);
+  background: linear-gradient(
+    165deg,
+    #705226 0%,
+    #483316 48%,
+    #24190a 100%
+  );
+  clip-path: polygon(0 0, 100% 0, 100% 58%, 50% 100%, 0 58%);
+  box-shadow:
+    inset 0 0 0 2px rgba(235, 192, 93, 0.52),
+    0 10px 18px rgba(0, 0, 0, 0.88);
+  text-shadow: 0 1px 2px #000;
+  transition: transform 280ms var(--ease-stage), background 280ms ease, color 280ms ease;
 }
 
-.keystone-name {
+.shield-ribbon {
+  margin-top: 4px;
+  padding: 2px 8px;
   font-family: var(--f-body);
-  font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 0.78rem;
+  font-weight: 700;
   font-variant-caps: small-caps;
   letter-spacing: 0.08em;
-}
-
-.keystone-btn:hover {
-  transform: translateX(4px);
   color: var(--ivory);
-  border-left-color: var(--gold);
+  background: rgba(18, 14, 10, 0.86);
+  border-bottom: 1px solid rgba(198, 140, 50, 0.4);
+  text-shadow: 0 1px 6px #000;
 }
 
-.keystone-btn[aria-current="page"] {
-  transform: translateX(0);
-  color: var(--ivory);
-  background: linear-gradient(
-    90deg,
-    #254823 0%,
-    #1a3319 52%,
-    #112111 100%
-  );
-  border-top-color: var(--gold);
-  border-bottom-color: var(--bronze);
-  border-left: 4px solid var(--emerald-bright);
-}
-
-.keystone-btn[aria-current="page"] .keystone-rune {
+.shield-btn:hover .shield-plate {
+  transform: scale(1.07);
   color: var(--gold);
 }
 
-/* Top-left octagonal Forge-of-Spells audio hearth beside Vengrath sigil */
-.forge-audio {
+.shield-btn[aria-current="page"] .shield-chain {
+  height: clamp(32px, 4.4svh, 46px);
+}
+
+.shield-btn[aria-current="page"] .shield-plate {
+  color: var(--gold);
+  background: linear-gradient(
+    165deg,
+    #589e42 0%,
+    #2d6228 52%,
+    #163314 100%
+  );
+  box-shadow:
+    inset 0 0 0 2.5px var(--gold),
+    0 14px 24px rgba(0, 0, 0, 0.92);
+}
+
+.shield-btn[aria-current="page"] .shield-ribbon {
+  color: var(--gold);
+  border-bottom-color: var(--emerald-bright);
+}
+
+/* Bottom-left discrete forged bronze coin audio relic (rivets reveal on hover/focus) */
+.forge-coin-wrap {
   position: fixed;
-  left: clamp(138px, 14vw, 185px);
-  top: 14px;
+  left: clamp(14px, 2vw, 24px);
+  bottom: clamp(14px, 2svh, 22px);
   z-index: 95;
   display: inline-flex;
   align-items: center;
   gap: 8px;
 }
 
-.hearth-medallion {
+.forge-coin {
   appearance: none;
   cursor: pointer;
-  width: 42px;
-  height: 42px;
+  width: 46px;
+  height: 46px;
   border: 0;
   clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
-  background: linear-gradient(145deg, #5d441b, #2e210d 55%, #171006);
+  background: linear-gradient(145deg, #755320, #3b280e 58%, #1d1305);
   color: var(--gold);
   position: relative;
   display: grid;
   place-items: center;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.88);
-  transition: transform 240ms ease;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.92);
+  transition: transform 220ms ease;
 }
 
-.hearth-medallion:hover {
-  transform: scale(1.06);
+.forge-coin:hover {
+  transform: scale(1.07);
 }
 
-.hearth-medallion__core {
+.forge-coin__rim {
   position: absolute;
-  inset: 5px;
+  inset: 4px;
   clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
-  background: radial-gradient(circle at 38% 35%, #233324, #101812);
-  border: 1px solid rgba(240, 196, 94, 0.45);
+  background: radial-gradient(circle at 38% 35%, #273624, #121810);
+  border: 1px solid rgba(235, 192, 93, 0.5);
 }
 
-.hearth-medallion__glyph {
+.forge-coin__glyph {
   position: relative;
   z-index: 1;
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   line-height: 1;
 }
 
-.hearth-medallion[aria-pressed="true"] .hearth-medallion__core {
-  background: radial-gradient(circle at 40% 35%, #72be50, #2f6c2b 58%, #163015 100%);
-  animation: forgeSpin 16s linear infinite;
+.forge-coin[aria-pressed="true"] .forge-coin__rim {
+  background: radial-gradient(circle at 40% 35%, #6ab849, #2d6228 58%, #152e13 100%);
+  animation: coinSpin 16s linear infinite;
 }
 
-.hearth-medallion[aria-pressed="true"] {
+.forge-coin[aria-pressed="true"] {
   color: var(--ivory);
 }
 
-@keyframes forgeSpin {
+@keyframes coinSpin {
   to {
     transform: rotate(360deg);
   }
 }
 
-.stone-notches {
+.coin-vol {
   display: inline-flex;
   align-items: center;
   gap: 4px;
   padding: 4px 8px;
-  background: rgba(12, 18, 14, 0.9);
-  border: 1px solid rgba(207, 150, 52, 0.42);
+  background: rgba(20, 14, 10, 0.94);
+  border: 1px solid rgba(198, 140, 50, 0.45);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.85);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-8px);
+  transition: opacity 220ms ease, transform 220ms var(--ease-stage);
 }
 
-.stone-notch {
+.forge-coin-wrap:hover .coin-vol,
+.forge-coin-wrap:focus-within .coin-vol {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(0);
+}
+
+.coin-rivet {
   appearance: none;
   border: 0;
   background: transparent;
@@ -299,21 +317,20 @@ a:hover {
   padding: 2px 6px;
 }
 
-.stone-notch:hover {
+.coin-rivet:hover {
   color: var(--ivory);
 }
 
-.stone-readout {
+.coin-readout {
   font-family: var(--f-display);
-  font-weight: 700;
-  font-size: 0.88rem;
-  color: var(--stone-text);
-  min-width: 1.4rem;
+  font-size: 0.9rem;
+  color: var(--parchment-ink);
+  min-width: 1.3rem;
   text-align: center;
 }
 
 /* ==========================================================================
-   INTERLOCKING BASALT DWARVEN VAULT DOORS TRANSITION
+   INTERLOCKING IRON-BOUND OAK & BASALT VAULT DOORS
    ========================================================================== */
 
 .vault-doors {
@@ -337,11 +354,11 @@ a:hover {
   background:
     repeating-linear-gradient(
       180deg,
-      rgba(0, 0, 0, 0.25) 0px,
-      rgba(22, 33, 25, 0.35) 38px,
-      rgba(10, 15, 11, 0.5) 76px
+      rgba(0, 0, 0, 0.28) 0px,
+      rgba(44, 31, 20, 0.32) 40px,
+      rgba(14, 10, 7, 0.5) 80px
     ),
-    linear-gradient(155deg, #1b251d 0%, #0f1611 55%, #090d0a 100%);
+    linear-gradient(155deg, #251a11 0%, #150f0a 55%, #0c0805 100%);
   will-change: transform;
 }
 
@@ -378,9 +395,7 @@ a:hover {
   border: 2px solid var(--gold);
   color: var(--ivory);
   font-family: var(--f-display);
-  font-weight: 900;
-  font-size: 1.22rem;
-  letter-spacing: 0.04em;
+  font-size: 1.35rem;
   text-align: center;
   opacity: 0;
   will-change: opacity, transform;
@@ -423,7 +438,7 @@ main {
 }
 
 .pane {
-  animation: paneRise 460ms var(--ease-dwarven) both;
+  animation: paneRise 460ms var(--ease-stage) both;
 }
 
 @keyframes paneRise {
@@ -440,7 +455,7 @@ main {
 .pane-head {
   max-width: 1180px;
   margin: 0 auto;
-  padding: clamp(68px, 9svh, 108px) clamp(20px, 6vw, 140px) 32px;
+  padding: clamp(92px, 12svh, 132px) clamp(20px, 4vw, 48px) 32px;
 }
 
 .pane-head--centered {
@@ -452,71 +467,103 @@ main {
 }
 
 .pane-head h1 {
-  font-size: clamp(2.5rem, 5.4vw, 4.4rem);
+  font-size: clamp(2.7rem, 5.8vw, 4.7rem);
   color: var(--gold);
-  text-shadow: 0 4px 22px rgba(0, 0, 0, 0.95);
+  text-shadow: 0 4px 22px rgba(0, 0, 0, 0.96);
 }
 
 .pane-head p {
-  margin-top: 12px;
+  margin-top: 10px;
   margin-bottom: 0;
-  max-width: 56ch;
-  color: var(--stone-text);
+  max-width: 54ch;
+  color: var(--parchment-ink);
   font-style: italic;
 }
 
 .loading-note {
   padding: 54px 24px;
   text-align: center;
-  color: var(--moss-muted);
+  color: var(--oak-muted);
   font-style: italic;
 }
 
-/* Beveled weathered-sandstone tablet material */
-.sandstone-tablet {
+/* ==========================================================================
+   PHYSICAL ARTIFACTS: SINGED SCROLLS & STITCHED SADDLE LEATHER
+   ========================================================================== */
+
+.singed-scroll {
   position: relative;
-  color: var(--iron-ink);
-  background-color: var(--sand-light);
+  color: var(--gall-ink);
+  background-color: var(--scroll-light);
   background-image:
-    radial-gradient(ellipse at 50% 45%, rgba(255, 249, 234, 0.2), rgba(74, 58, 32, 0.24) 100%),
-    url("./res/graphics/sandstone-tablet.png");
+    radial-gradient(ellipse at 50% 45%, rgba(255, 245, 220, 0.16), rgba(58, 34, 14, 0.34) 100%),
+    url("./res/graphics/singed-scroll.png");
   background-size: auto, 420px 420px;
   clip-path: polygon(
-    18px 0%,
-    calc(100% - 18px) 0%,
-    100% 18px,
-    100% calc(100% - 18px),
-    calc(100% - 18px) 100%,
-    18px 100%,
-    0% calc(100% - 18px),
-    0% 18px
+    0% 1.4%,
+    8% 0%,
+    19% 1.3%,
+    34% 0%,
+    51% 1.5%,
+    68% 0%,
+    84% 1.2%,
+    95% 0%,
+    100% 1.6%,
+    99.3% 34%,
+    100% 68%,
+    99.4% 98.4%,
+    86% 100%,
+    71% 98.7%,
+    52% 100%,
+    33% 98.5%,
+    16% 100%,
+    3% 98.4%,
+    0% 100%,
+    0.7% 50%
   );
   box-shadow:
-    inset 0 0 0 2px rgba(130, 96, 38, 0.42),
-    0 22px 48px rgba(0, 0, 0, 0.78);
+    inset 0 0 38px rgba(48, 28, 12, 0.32),
+    0 24px 52px rgba(0, 0, 0, 0.82);
 }
 
-.sandstone-tablet--warm {
-  background-color: var(--sand-mid);
+.leather-ledger {
+  position: relative;
+  color: var(--ivory);
+  background:
+    radial-gradient(ellipse at 30% 25%, rgba(62, 40, 24, 0.55), transparent 70%),
+    linear-gradient(155deg, #271a11 0%, #1b120c 58%, #130c07 100%);
+  border: 2px solid #4d341f;
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.7),
+    0 24px 50px rgba(0, 0, 0, 0.84);
 }
 
-.bronze-stud {
+.leather-ledger::after {
+  content: "";
   position: absolute;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 32%, #f4d482, #a87424 65%, #4b310a 100%);
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.55);
-  z-index: 3;
+  inset: 8px;
+  border: 1.5px dashed rgba(235, 192, 93, 0.42);
+  pointer-events: none;
 }
 
-.bronze-stud--tl { top: 14px; left: 14px; }
-.bronze-stud--tr { top: 14px; right: 14px; }
-.bronze-stud--bl { bottom: 14px; left: 14px; }
-.bronze-stud--br { bottom: 14px; right: 14px; }
+.brass-tack {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #f4d685, #a87424 65%, #492f09 100%);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.65);
+  z-index: 4;
+}
+
+.brass-tack--tl { top: 14px; left: 14px; }
+.brass-tack--tr { top: 14px; right: 14px; }
+.brass-tack--bl { bottom: 14px; left: 14px; }
+.brass-tack--br { bottom: 14px; right: 14px; }
+.brass-tack--top { top: 12px; left: 50%; margin-left: -6px; }
 
 /* ==========================================================================
-   I. HERO & DWARVEN CHARTER SPREAD
+   I. HERO & OAK TABLE CHARTER SPREAD
    ========================================================================== */
 
 .hero-cavern {
@@ -525,7 +572,7 @@ main {
   display: grid;
   align-items: end;
   overflow: hidden;
-  background: var(--basalt);
+  background: var(--oak-dark);
 }
 
 .hero-art {
@@ -549,7 +596,7 @@ main {
   pointer-events: none;
 }
 
-/* Multi-stop eased cavern-moss scrim preserving the Green Dragon & party on right */
+/* Multi-stop eased warm umber-oak scrim keeping Venomfang & heroes vivid */
 .hero-scrim {
   position: absolute;
   inset: 0;
@@ -558,20 +605,20 @@ main {
   background:
     linear-gradient(
       90deg,
-      rgba(12, 18, 14, 0.94) 0%,
-      rgba(12, 18, 14, 0.84) 22%,
-      rgba(12, 18, 14, 0.62) 40%,
-      rgba(12, 18, 14, 0.28) 58%,
-      rgba(12, 18, 14, 0.08) 78%,
-      rgba(12, 18, 14, 0.14) 100%
+      rgba(18, 14, 10, 0.94) 0%,
+      rgba(18, 14, 10, 0.84) 22%,
+      rgba(18, 14, 10, 0.6) 40%,
+      rgba(18, 14, 10, 0.24) 58%,
+      rgba(18, 14, 10, 0.06) 78%,
+      rgba(18, 14, 10, 0.14) 100%
     ),
     linear-gradient(
       180deg,
-      rgba(12, 18, 14, 0.54) 0%,
-      rgba(12, 18, 14, 0.12) 22%,
-      rgba(12, 18, 14, 0.04) 52%,
-      rgba(12, 18, 14, 0.56) 80%,
-      rgba(12, 18, 14, 0.98) 100%
+      rgba(18, 14, 10, 0.56) 0%,
+      rgba(18, 14, 10, 0.14) 22%,
+      rgba(18, 14, 10, 0.04) 52%,
+      rgba(18, 14, 10, 0.54) 80%,
+      rgba(18, 14, 10, 0.98) 100%
     );
 }
 
@@ -581,7 +628,7 @@ main {
   width: 100%;
   max-width: 1320px;
   margin: 0 auto;
-  padding: clamp(92px, 14svh, 140px) clamp(20px, 6vw, 140px) clamp(58px, 8svh, 92px) clamp(20px, 4vw, 56px);
+  padding: clamp(96px, 14svh, 140px) clamp(20px, 4vw, 56px) clamp(62px, 9svh, 96px);
 }
 
 .hero-copy {
@@ -589,235 +636,244 @@ main {
 }
 
 .hero-title {
-  font-size: clamp(3rem, 6.8vw, 6.1rem);
+  font-size: clamp(3.3rem, 7.2vw, 6.4rem);
   line-height: 0.94;
   color: var(--ivory);
   text-shadow: 0 6px 28px rgba(0, 0, 0, 0.96);
-  margin-bottom: 18px;
+  margin-bottom: 20px;
 }
 
 .hero-title span {
   display: block;
   color: var(--gold);
-  text-shadow: 0 6px 32px rgba(207, 150, 52, 0.45), 0 4px 14px #000;
+  text-shadow: 0 6px 32px rgba(198, 140, 50, 0.45), 0 4px 14px #000;
 }
 
 .hero-lead {
-  max-width: 48ch;
-  font-size: clamp(1.08rem, 1.32vw, 1.24rem);
-  line-height: 1.68;
-  color: var(--ivory);
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
-  margin-bottom: 24px;
-}
-
-.dwarven-inscription {
-  margin: 0 0 28px;
-  padding: 16px 22px;
-  border-left: 3px solid var(--emerald-bright);
-  background: linear-gradient(90deg, rgba(16, 24, 18, 0.88), rgba(16, 24, 18, 0.55) 70%, transparent);
+  max-width: 46ch;
+  font-size: clamp(1.14rem, 1.38vw, 1.3rem);
   font-style: italic;
+  line-height: 1.72;
   color: var(--ivory);
-  line-height: 1.82;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.96);
+  margin-bottom: 28px;
 }
 
-.forge-highlight {
-  background-color: rgba(70, 140, 62, 0.34);
+.ember-mark {
+  background-color: rgba(198, 140, 50, 0.28);
   color: var(--gold);
-  font-weight: 600;
-  padding-inline: 0.36em;
-  margin-inline: -0.36em;
-  padding-block: 0.05em;
+  font-weight: 700;
+  padding-inline: 0.35em;
+  margin-inline: -0.35em;
+  padding-block: 0.04em;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
 
-.hero-links {
+/* Stitched leather-and-gold heraldic pennant links */
+.hero-pennants {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 16px;
 }
 
-.forged-link {
+.pennant-btn {
   appearance: none;
   cursor: pointer;
-  padding: 12px 24px;
+  padding: 12px 26px;
   border: 1.5px solid var(--bronze);
-  background: linear-gradient(155deg, rgba(20, 29, 23, 0.92), rgba(10, 15, 12, 0.96));
+  background: linear-gradient(155deg, #271a11, #140d08);
   color: var(--gold);
   font-family: var(--f-body);
   font-size: 1rem;
   font-weight: 700;
   font-variant-caps: small-caps;
   letter-spacing: 0.12em;
-  clip-path: polygon(10px 0%, calc(100% - 10px) 0%, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0% 50%);
-  transition: transform 240ms var(--ease-dwarven), background 240ms ease, color 240ms ease;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 50%, 100% 100%, 0 100%, 10px 50%);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.72);
+  transition: transform 240ms var(--ease-stage), background 240ms ease, color 240ms ease;
 }
 
-.forged-link:hover {
+.pennant-btn:hover {
   transform: translateY(-2px);
   color: var(--ivory);
   border-color: var(--gold);
 }
 
-.forged-link--emerald {
-  background: linear-gradient(155deg, #4b8f40 0%, #2d6229 55%, #1c3f1a 100%);
+.pennant-btn--emerald {
+  background: linear-gradient(155deg, #478a3c 0%, #2b5c25 55%, #1a3b17 100%);
   border-color: var(--gold);
   color: var(--ivory);
 }
 
-.forged-link--emerald:hover {
-  background: linear-gradient(155deg, #62ad4e 0%, #3d7d36 55%, #254f22 100%);
+.pennant-btn--emerald:hover {
+  background: linear-gradient(155deg, #5da84d 0%, #3a7732 55%, #234c1e 100%);
 }
 
-/* Sandstone Charter & Waybill Spread */
-.charter-spread {
+/* Oak Table Charter & Contrasting Leather Tally Spread */
+.oak-spread {
   max-width: 1180px;
   margin: 0 auto;
-  padding: clamp(54px, 7svh, 90px) clamp(20px, 6vw, 130px) 96px clamp(20px, 4vw, 56px);
+  padding: clamp(54px, 7svh, 90px) clamp(20px, 4vw, 48px) 96px;
 }
 
-.charter-columns {
+.oak-columns {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(270px, 0.85fr);
-  gap: clamp(24px, 4vw, 48px);
+  gap: clamp(26px, 4vw, 52px);
   align-items: start;
 }
 
-.sandstone-tablet--charter {
-  padding: clamp(34px, 4vw, 50px);
+.singed-scroll--charter {
+  padding: clamp(36px, 4.2vw, 54px);
 }
 
-.sandstone-tablet--charter h2 {
-  font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+.guild-seal {
+  position: absolute;
+  top: 24px;
+  right: 28px;
+  width: 48px;
+  height: 48px;
+  border-radius: 47% 53% 48% 52% / 51% 49% 53% 47%;
+  display: grid;
+  place-items: center;
+  font-family: var(--f-display);
+  font-size: 1.45rem;
+  color: var(--ivory);
+  background: radial-gradient(circle at 35% 32%, #5ea348, #2c6227 60%, #153113 100%);
+  box-shadow: inset 0 0 0 4px rgba(18, 42, 16, 0.45), 0 4px 10px rgba(0, 0, 0, 0.45);
+  transform: rotate(-7deg);
+}
+
+.singed-scroll--charter h2 {
+  font-size: clamp(2rem, 3.4vw, 2.8rem);
   color: var(--forest-ink);
   margin-bottom: 18px;
+  padding-right: 56px;
 }
 
-.sandstone-tablet--charter p:last-child {
+.singed-scroll--charter p:last-child {
   margin-bottom: 0;
 }
 
 .drop-cap::first-letter {
   font-family: var(--f-display);
-  font-size: 4.3rem;
-  font-weight: 900;
+  font-size: 4.5rem;
   line-height: 0.78;
   float: left;
   padding: 6px 14px 0 0;
   color: var(--forest-ink);
 }
 
-.sandstone-tablet--waybill {
-  padding: 32px 28px 26px;
-  background-color: var(--sand-mid);
+.leather-ledger--waybill {
+  padding: 34px 30px 28px;
+  transform: rotate(0.9deg);
 }
 
-.sandstone-tablet--waybill h3 {
-  font-size: 1.45rem;
-  color: var(--rust-ink);
-  border-bottom: 1.5px solid rgba(74, 61, 41, 0.35);
+.leather-ledger--waybill h3 {
+  font-size: 1.55rem;
+  color: var(--gold);
+  border-bottom: 1px dashed rgba(235, 192, 93, 0.35);
   padding-bottom: 10px;
   margin-bottom: 8px;
 }
 
-.waybill-rows {
+.leather-rows {
   margin: 0;
 }
 
-.waybill-rows > div {
+.leather-rows > div {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: 12px;
   padding: 10px 0;
-  border-bottom: 1px solid rgba(74, 61, 41, 0.24);
+  border-bottom: 1px solid rgba(235, 192, 93, 0.16);
 }
 
-.waybill-rows > div:last-child {
+.leather-rows > div:last-child {
   border-bottom: 0;
   padding-bottom: 0;
 }
 
-.waybill-rows dt {
+.leather-rows dt {
   font-variant-caps: small-caps;
   font-size: 0.92rem;
-  color: var(--umber-soft);
+  color: var(--oak-muted);
 }
 
-.waybill-rows dd {
+.leather-rows dd {
   margin: 0;
-  font-weight: 600;
-  text-align: right;
-  color: var(--iron-ink);
-}
-
-.waybill-rows .is-triumph dd {
-  color: var(--forest-ink);
   font-weight: 700;
-  font-variant-caps: small-caps;
-  letter-spacing: 0.05em;
+  text-align: right;
+  color: var(--ivory);
 }
 
-/* Unboxed carved basalt relief pillars */
-.pillars-relief {
+.leather-rows .is-triumph dd {
+  color: var(--emerald-bright);
+  font-variant-caps: small-caps;
+  letter-spacing: 0.06em;
+}
+
+/* Unboxed Carved Stone Runestones */
+.runestones-section {
   margin-top: clamp(54px, 7svh, 86px);
 }
 
-.bronze-rule {
+.gold-flourish {
   display: flex;
   align-items: center;
   gap: 18px;
   margin-bottom: 32px;
 }
 
-.bronze-rule::before,
-.bronze-rule::after {
+.gold-flourish::before,
+.gold-flourish::after {
   content: "";
   flex: 1;
   height: 1px;
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(207, 150, 52, 0.5) 50%,
+    rgba(235, 192, 93, 0.5) 50%,
     transparent 100%
   );
 }
 
-.bronze-rule span {
+.gold-flourish span {
   font-family: var(--f-display);
-  font-size: 1.28rem;
+  font-size: 1.45rem;
   color: var(--gold);
 }
 
-.relief-triptych {
+.runestones-triptych {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(24px, 3.5vw, 44px);
 }
 
-.relief-pillar {
+.runestone {
   padding-top: 16px;
-  border-top: 1px solid rgba(207, 150, 52, 0.3);
+  border-top: 1px solid rgba(235, 192, 93, 0.3);
 }
 
-.relief-num {
+.runestone-num {
   display: block;
   font-family: var(--f-display);
-  font-size: 1.9rem;
+  font-size: 2rem;
   color: var(--emerald-bright);
   margin-bottom: 6px;
 }
 
-.relief-pillar h3 {
-  font-size: 1.38rem;
+.runestone h3 {
+  font-size: 1.5rem;
   color: var(--gold);
   margin-bottom: 10px;
 }
 
-.relief-pillar p {
+.runestone p {
   margin: 0;
-  color: var(--stone-text);
+  color: var(--parchment-ink);
 }
 
 /* ==========================================================================
@@ -830,7 +886,7 @@ main {
   height: clamp(460px, 68svh, 680px);
   gap: 0;
   overflow: hidden;
-  background: var(--basalt-deep);
+  background: var(--oak-deep);
 }
 
 .roster-panel {
@@ -843,10 +899,10 @@ main {
   margin: 0;
   overflow: hidden;
   cursor: pointer;
-  background: var(--slate-moss);
+  background: var(--oak-dark);
   color: var(--ivory);
   text-align: left;
-  transition: flex 600ms var(--ease-dwarven);
+  transition: flex 600ms var(--ease-stage);
 }
 
 .roster-accordion:hover .roster-panel,
@@ -872,7 +928,7 @@ main {
   height: 100%;
   object-fit: cover;
   object-position: center 22%;
-  transition: transform 700ms var(--ease-dwarven), filter 500ms ease;
+  transition: transform 700ms var(--ease-stage), filter 500ms ease;
 }
 
 .roster-panel[data-status-kind="fallen"] .roster-panel__img {
@@ -892,37 +948,37 @@ main {
   background:
     linear-gradient(
       90deg,
-      rgba(8, 12, 9, 0.82) 0%,
-      rgba(8, 12, 9, 0.54) 24%,
-      rgba(8, 12, 9, 0.24) 55%,
-      rgba(8, 12, 9, 0.48) 100%
+      rgba(12, 9, 6, 0.84) 0%,
+      rgba(12, 9, 6, 0.56) 24%,
+      rgba(12, 9, 6, 0.24) 55%,
+      rgba(12, 9, 6, 0.48) 100%
     ),
     linear-gradient(
       180deg,
-      rgba(8, 12, 9, 0.34) 0%,
-      rgba(8, 12, 9, 0.08) 38%,
-      rgba(8, 12, 9, 0.34) 68%,
-      rgba(8, 12, 9, 0.92) 100%
+      rgba(12, 9, 6, 0.34) 0%,
+      rgba(12, 9, 6, 0.08) 38%,
+      rgba(12, 9, 6, 0.34) 68%,
+      rgba(12, 9, 6, 0.92) 100%
     );
 }
 
 /* Single center-left heading: -90deg collapsed -> 0deg expanded */
 .roster-panel__name {
   position: absolute;
-  left: clamp(20px, 2.2vw, 34px);
+  left: clamp(20px, 2.4vw, 34px);
   top: 72%;
   z-index: 2;
   margin: 0;
   white-space: nowrap;
   font-family: var(--f-display);
-  font-size: clamp(1.35rem, 2.2vw, 2.25rem);
+  font-size: clamp(1.45rem, 2.3vw, 2.35rem);
   color: var(--ivory);
   text-shadow: 0 3px 16px rgba(0, 0, 0, 0.95);
   transform: translateY(-50%) rotate(-90deg);
   transform-origin: left center;
   transition:
-    top 600ms var(--ease-dwarven),
-    transform 600ms var(--ease-dwarven),
+    top 600ms var(--ease-stage),
+    transform 600ms var(--ease-stage),
     color 350ms ease;
   pointer-events: none;
 }
@@ -936,13 +992,13 @@ main {
 
 .roster-panel__meta {
   position: absolute;
-  left: clamp(24px, 2.6vw, 38px);
+  left: clamp(20px, 2.4vw, 34px);
   right: 24px;
   bottom: 24px;
   z-index: 2;
   opacity: 0;
   transform: translateY(10px);
-  transition: opacity 360ms ease 100ms, transform 420ms var(--ease-dwarven) 80ms;
+  transition: opacity 360ms ease 100ms, transform 420ms var(--ease-stage) 80ms;
   pointer-events: none;
 }
 
@@ -982,10 +1038,10 @@ main {
 
 .playlist-ext-link {
   font-variant-caps: small-caps;
-  font-size: 0.96rem;
+  font-size: 0.98rem;
   letter-spacing: 0.08em;
   color: var(--gold);
-  border-bottom: 1px solid rgba(207, 150, 52, 0.45);
+  border-bottom: 1px solid rgba(235, 192, 93, 0.45);
 }
 
 .playlist-embed-wrap {
@@ -996,8 +1052,8 @@ main {
   max-width: 46rem;
   margin: 0 auto 44px;
   padding: 12px 20px;
-  border-top: 1px solid rgba(207, 150, 52, 0.38);
-  border-bottom: 1px solid rgba(207, 150, 52, 0.38);
+  border-top: 1px solid rgba(235, 192, 93, 0.35);
+  border-bottom: 1px solid rgba(235, 192, 93, 0.35);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -1012,9 +1068,8 @@ main {
   cursor: pointer;
   padding: 4px 6px;
   font-family: var(--f-display);
-  font-weight: 700;
-  font-size: 1.15rem;
-  color: var(--stone-text);
+  font-size: 1.28rem;
+  color: var(--parchment-ink);
   transition: color 200ms ease;
 }
 
@@ -1045,33 +1100,33 @@ main {
   gap: 4px;
   margin-bottom: 16px;
   padding-bottom: 12px;
-  border-bottom: 1px solid rgba(207, 150, 52, 0.4);
+  border-bottom: 1px solid rgba(235, 192, 93, 0.38);
 }
 
 .chronicle-act__header h2 {
-  font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
   color: var(--gold);
 }
 
 .chronicle-act__header p {
   margin: 0;
   max-width: 42rem;
-  color: var(--moss-muted);
+  color: var(--oak-muted);
   font-style: italic;
 }
 
 .chronicle-list {
-  border-bottom: 1px solid rgba(207, 150, 52, 0.25);
+  border-bottom: 1px solid rgba(235, 192, 93, 0.25);
 }
 
 .chronicle-item {
-  border-top: 1px solid rgba(207, 150, 52, 0.25);
+  border-top: 1px solid rgba(235, 192, 93, 0.25);
   padding: 1.05rem 0;
   transition: background-color 240ms ease;
 }
 
 .chronicle-item.is-highlighted {
-  background: rgba(70, 140, 62, 0.14);
+  background: rgba(58, 124, 51, 0.16);
   padding-inline: 14px;
   margin-inline: -14px;
 }
@@ -1083,8 +1138,7 @@ main {
   align-items: baseline;
   gap: 1.15rem;
   font-family: var(--f-display);
-  font-weight: 700;
-  font-size: clamp(1.22rem, 2.2vw, 1.56rem);
+  font-size: clamp(1.32rem, 2.4vw, 1.7rem);
   color: var(--ivory);
   padding: 0.2rem 0;
 }
@@ -1096,7 +1150,7 @@ main {
 .chronicle-item__num {
   font-family: var(--f-body);
   font-variant-caps: small-caps;
-  font-size: 0.98rem;
+  font-size: 1rem;
   letter-spacing: 0.12em;
   color: var(--emerald-bright);
   min-width: 2.8rem;
@@ -1120,7 +1174,7 @@ main {
   font-size: 1.65rem;
   line-height: 1;
   color: var(--bronze);
-  transition: transform 250ms var(--ease-dwarven), color 250ms ease;
+  transition: transform 250ms var(--ease-stage), color 250ms ease;
 }
 
 .chronicle-item[open] summary::after {
@@ -1135,7 +1189,7 @@ main {
 .chronicle-item__desc {
   max-width: 42rem;
   margin: 0 0 1rem;
-  color: var(--stone-text);
+  color: var(--parchment-ink);
 }
 
 .chronicle-item__actions {
@@ -1149,7 +1203,7 @@ main {
   appearance: none;
   cursor: pointer;
   padding: 6px 16px;
-  border: 1px solid rgba(207, 150, 52, 0.55);
+  border: 1px solid rgba(235, 192, 93, 0.55);
   background: linear-gradient(155deg, #2d5f29, #183616);
   color: var(--ivory);
   font-family: var(--f-body);
@@ -1170,7 +1224,7 @@ main {
   font-size: 0.96rem;
   letter-spacing: 0.08em;
   color: var(--gold);
-  border-bottom: 1px solid rgba(207, 150, 52, 0.45);
+  border-bottom: 1px solid rgba(235, 192, 93, 0.45);
 }
 
 .inline-player-wrap {
@@ -1179,8 +1233,8 @@ main {
   aspect-ratio: 16 / 9;
   overflow: hidden;
   position: relative;
-  border: 1px solid rgba(207, 150, 52, 0.45);
-  background: #060907;
+  border: 1px solid rgba(235, 192, 93, 0.45);
+  background: #0a0705;
 }
 
 .inline-player-wrap[hidden] {
@@ -1195,28 +1249,30 @@ main {
 }
 
 /* ==========================================================================
-   IV. MAPA WYBRZEŻA MIECZY — 2-COLUMN DWARVEN FORGE TABLE
+   IV. MAPA WYBRZEŻA MIECZY — OAK CARTOGRAPHER'S BOARD & EXPLORER'S JOURNAL
    ========================================================================== */
 
-.forge-table-wrap {
-  max-width: 1340px;
+.oak-board-wrap {
+  max-width: 1380px;
   margin: 0 auto;
-  padding: 0 clamp(16px, 6vw, 130px) 96px clamp(16px, 3vw, 44px);
+  padding: 0 clamp(16px, 3vw, 44px) 96px;
 }
 
-.forge-table {
+.oak-board {
   position: relative;
-  padding: 18px;
+  padding: 20px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 330px;
-  gap: 20px;
+  grid-template-columns: minmax(0, 1fr) 335px;
+  gap: 22px;
   align-items: center;
-  border: 2px solid #594424;
-  background: linear-gradient(145deg, #1b221a, #0e1410 55%, #161d17);
+  border: 2px solid #5d4322;
+  background:
+    linear-gradient(145deg, rgba(38, 27, 16, 0.92), rgba(20, 14, 9, 0.96)),
+    url("./res/graphics/oak-table.png");
   box-shadow:
-    inset 0 0 0 2px #070b08,
-    inset 0 0 0 4px rgba(207, 150, 52, 0.35),
-    0 28px 64px rgba(0, 0, 0, 0.85);
+    inset 0 0 0 2px #0b0805,
+    inset 0 0 0 4px rgba(198, 140, 50, 0.35),
+    0 28px 64px rgba(0, 0, 0, 0.88);
 }
 
 .sword-coast-map {
@@ -1230,15 +1286,15 @@ main {
 }
 
 .sword-coast-map .leaflet-control-zoom {
-  border: 1px solid rgba(207, 150, 52, 0.55);
+  border: 1px solid rgba(198, 140, 50, 0.55);
   border-radius: 0;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.75);
 }
 
 .sword-coast-map .leaflet-control-zoom a {
-  background: #131b15;
+  background: #1b130c;
   color: var(--gold);
-  border-bottom: 1px solid rgba(207, 150, 52, 0.3);
+  border-bottom: 1px solid rgba(198, 140, 50, 0.3);
   border-radius: 0;
   width: 34px;
   height: 34px;
@@ -1246,18 +1302,17 @@ main {
 }
 
 .sword-coast-map .leaflet-control-zoom a:hover {
-  background: #254823;
+  background: #2b5c25;
   color: var(--ivory);
 }
 
 .sword-coast-map .leaflet-tooltip.coast-tooltip {
-  background: #e2d5b4;
+  background: #dbc89f;
   border: 1px solid var(--forest-ink);
   border-radius: 0;
-  color: var(--iron-ink);
+  color: var(--gall-ink);
   font-family: var(--f-display);
-  font-weight: 700;
-  font-size: 0.96rem;
+  font-size: 1.02rem;
   padding: 4px 10px;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.78);
 }
@@ -1279,7 +1334,7 @@ main {
   height: 14px;
   transform: rotate(45deg);
   border: 2px solid var(--ivory);
-  box-shadow: 0 0 0 2px #070b08, 0 4px 12px rgba(0, 0, 0, 0.9);
+  box-shadow: 0 0 0 2px #0b0806, 0 4px 12px rgba(0, 0, 0, 0.9);
   transition: transform 200ms ease, border-color 200ms ease;
 }
 
@@ -1293,80 +1348,82 @@ main {
   border-color: var(--gold);
 }
 
-.bronze-plaques {
+.leather-tabs {
   grid-column: 1;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
 
-.bronze-plaque {
+.leather-tab {
   appearance: none;
   cursor: pointer;
-  padding: 6px 13px;
-  border: 1px solid #7d602d;
-  background: linear-gradient(180deg, #1f281f, #101611);
-  color: var(--moss-muted);
+  padding: 6px 14px;
+  border: 1px solid #6b4e29;
+  background: linear-gradient(180deg, #271a11, #140d08);
+  color: var(--oak-muted);
   font-family: var(--f-body);
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   font-variant-caps: small-caps;
   letter-spacing: 0.08em;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.85);
   transition: color 180ms ease, border-color 180ms ease, background 180ms ease;
 }
 
-.bronze-plaque.is-active {
+.leather-tab.is-active {
   border-color: var(--gold);
   color: var(--gold);
-  background: linear-gradient(180deg, #274a24, #142613);
+  background: linear-gradient(180deg, #2d5927, #162e14);
 }
 
-.bronze-plaque--reset {
+.leather-tab--reset {
   color: var(--ivory);
 }
 
-.bronze-plaque:hover {
+.leather-tab:hover {
   border-color: var(--ivory);
   color: var(--ivory);
 }
 
-.map-tablet {
+/* Singed, slightly tilted Explorer's Journal Page nailed to right side */
+.journal-page {
   grid-column: 2;
   grid-row: 1 / 3;
   align-self: center;
   width: 100%;
-  padding: 28px 24px 24px;
+  padding: 30px 26px 24px;
+  transform: rotate(-1deg);
 }
 
-.map-tablet__rubric {
+.journal-page__rubric {
   font-variant-caps: small-caps;
-  font-size: 0.85rem;
+  font-size: 0.86rem;
   letter-spacing: 0.12em;
   color: var(--forest-ink);
   margin-bottom: 4px;
 }
 
-.map-tablet h2 {
-  font-size: 1.55rem;
-  color: var(--iron-ink);
+.journal-page h2 {
+  font-size: 1.75rem;
+  color: var(--gall-ink);
   margin-bottom: 2px;
 }
 
-.map-tablet__cat {
+.journal-page__cat {
   font-style: italic;
-  font-size: 0.94rem;
+  font-size: 0.96rem;
   color: var(--rust-ink);
   margin-bottom: 10px;
 }
 
-.map-tablet__desc {
-  font-size: 0.96rem;
-  line-height: 1.55;
-  color: var(--iron-ink);
+.journal-page__desc {
+  font-size: 0.98rem;
+  line-height: 1.56;
+  color: var(--gall-ink);
   margin-bottom: 14px;
 }
 
-.map-tablet__sessions {
+.journal-page__sessions {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -1378,30 +1435,30 @@ main {
   cursor: pointer;
   padding: 5px 12px;
   border: 1px solid var(--forest-ink);
-  background: rgba(36, 87, 33, 0.12);
+  background: rgba(31, 84, 32, 0.12);
   color: var(--forest-ink);
   font-family: var(--f-body);
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   font-weight: 700;
   transition: background 180ms ease, color 180ms ease;
 }
 
 .map-session-chip:hover {
   background: var(--forest-ink);
-  color: var(--sand-light);
+  color: var(--scroll-light);
 }
 
-.map-tablet__legend {
+.journal-page__legend {
   display: flex;
   flex-wrap: wrap;
   gap: 10px 14px;
   padding-top: 10px;
-  border-top: 1px solid rgba(74, 61, 41, 0.3);
+  border-top: 1px dashed rgba(78, 55, 33, 0.35);
   font-size: 0.86rem;
-  color: var(--umber-soft);
+  color: var(--gall-soft);
 }
 
-.map-tablet__legend span {
+.journal-page__legend span {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -1412,7 +1469,7 @@ main {
   width: 9px;
   height: 9px;
   transform: rotate(45deg);
-  border: 1px solid var(--iron-ink);
+  border: 1px solid var(--gall-ink);
 }
 
 .leg-gem--emerald { background: var(--emerald-bright); }
@@ -1420,22 +1477,22 @@ main {
 .leg-gem--crimson { background: var(--rust); }
 
 /* ==========================================================================
-   V. STATUS — BEVELED SANDSTONE TRIUMPH TABLETS (ZERO KPI CARDS / SAAS)
+   V. STATUS — SINGED GUILD SCROLLS & STITCHED SADDLE-LEATHER LEDGERS
    ========================================================================== */
 
-.victory-table {
+.oak-case-board {
   max-width: 1180px;
   margin: 0 auto;
-  padding: 0 clamp(20px, 6vw, 130px) 96px clamp(20px, 4vw, 56px);
+  padding: 0 clamp(20px, 4vw, 48px) 96px;
   display: grid;
-  gap: 32px;
+  gap: 36px;
 }
 
-.triumph-tablet {
-  padding: clamp(30px, 4vw, 48px);
+.triumph-scroll {
+  padding: clamp(34px, 4.4vw, 52px);
 }
 
-.triumph-seal {
+.guild-stamp {
   display: inline-block;
   float: right;
   margin: 0 0 12px 18px;
@@ -1443,73 +1500,100 @@ main {
   border: 3px double var(--forest-ink);
   color: var(--forest-ink);
   font-family: var(--f-display);
-  font-weight: 700;
-  font-size: 1rem;
+  font-size: 1.08rem;
   transform: rotate(-4deg);
 }
 
-.triumph-tablet h2 {
-  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+.triumph-scroll h2 {
+  font-size: clamp(1.9rem, 3.6vw, 2.75rem);
   color: var(--forest-ink);
   margin-bottom: 14px;
 }
 
-.triumph-tablet__lead {
+.triumph-scroll__lead {
   max-width: 58ch;
-  color: var(--iron-ink);
+  color: var(--gall-ink);
   margin-bottom: 16px;
 }
 
-.triumph-tablet__tally {
+.triumph-scroll__tally {
   margin: 0;
   padding-top: 14px;
-  border-top: 1px solid rgba(36, 87, 33, 0.35);
+  border-top: 1px dashed rgba(31, 84, 32, 0.42);
   font-variant-caps: small-caps;
-  font-size: 1rem;
+  font-size: 1.02rem;
   letter-spacing: 0.08em;
   color: var(--forest-ink);
   font-weight: 700;
 }
 
-.relief-tablets-pair {
+.artifacts-pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px;
+  gap: 30px;
   align-items: start;
 }
 
-.relief-tablet {
-  padding: 30px 28px 26px;
+.pinned-sheet {
+  padding: 32px 28px 26px;
 }
 
-.relief-tablet h3 {
-  font-size: 1.48rem;
+.pinned-sheet--left {
+  transform: rotate(-0.9deg);
+}
+
+.pinned-sheet--roll {
+  transform: rotate(-0.3deg);
+}
+
+.pinned-sheet h3 {
+  font-size: 1.65rem;
   color: var(--rust-ink);
   padding-bottom: 10px;
   margin-bottom: 14px;
-  border-bottom: 1.5px solid rgba(74, 61, 41, 0.35);
+  border-bottom: 1px dashed rgba(78, 55, 33, 0.4);
 }
 
-.milestone-list,
-.faction-stone-list,
-.hero-roster-list {
+.pinned-ledger {
+  padding: 34px 30px 28px;
+}
+
+.pinned-ledger--right {
+  transform: rotate(0.8deg);
+}
+
+.pinned-ledger--timeline {
+  transform: rotate(0.35deg);
+}
+
+.pinned-ledger h3 {
+  font-size: 1.65rem;
+  color: var(--gold);
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+  border-bottom: 1px dashed rgba(235, 192, 93, 0.35);
+}
+
+.milestone-ink-list,
+.faction-leather-list,
+.hero-scroll-roster {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-.milestone-list li {
+.milestone-ink-list li {
   padding: 11px 0 11px 18px;
-  border-bottom: 1px dashed rgba(74, 61, 41, 0.3);
+  border-bottom: 1px dashed rgba(78, 55, 33, 0.32);
   position: relative;
 }
 
-.milestone-list li:last-child {
+.milestone-ink-list li:last-child {
   border-bottom: 0;
   padding-bottom: 0;
 }
 
-.milestone-list li::before {
+.milestone-ink-list li::before {
   content: "";
   position: absolute;
   left: 0;
@@ -1520,53 +1604,52 @@ main {
   background: var(--forest-ink);
 }
 
-.milestone-list li[data-tone="gold"]::before { background: #8c6018; }
-.milestone-list li[data-tone="crimson"]::before { background: var(--rust-ink); }
+.milestone-ink-list li[data-tone="gold"]::before { background: #8c5e14; }
+.milestone-ink-list li[data-tone="crimson"]::before { background: var(--rust-ink); }
 
-.milestone-list strong {
+.milestone-ink-list strong {
   display: block;
-  color: var(--iron-ink);
+  color: var(--gall-ink);
 }
 
-.milestone-list span {
+.milestone-ink-list span {
   display: block;
   font-size: 0.96rem;
-  color: var(--umber-soft);
+  color: var(--gall-soft);
 }
 
-.faction-stone-list li {
+.faction-leather-list li {
   padding: 11px 0 11px 14px;
-  border-left: 3px solid var(--forest-ink);
-  border-bottom: 1px dashed rgba(74, 61, 41, 0.25);
+  border-left: 3px solid var(--emerald-bright);
+  border-bottom: 1px dashed rgba(235, 192, 93, 0.2);
 }
 
-.faction-stone-list li:last-child {
+.faction-leather-list li:last-child {
   border-bottom: 0;
 }
 
-.faction-stone-list li[data-tone="gold"] { border-left-color: #8c6018; }
-.faction-stone-list li[data-tone="crimson"] { border-left-color: var(--rust-ink); }
+.faction-leather-list li[data-tone="gold"] { border-left-color: var(--gold); }
+.faction-leather-list li[data-tone="crimson"] { border-left-color: var(--rust); }
 
-.faction-stone-list strong {
-  color: var(--iron-ink);
+.faction-leather-list strong {
+  color: var(--ivory);
   margin-right: 10px;
 }
 
-.faction-stone-list em {
+.faction-leather-list em {
   font-variant-caps: small-caps;
   font-style: normal;
   font-size: 0.88rem;
-  color: var(--forest-ink);
-  font-weight: 700;
+  color: var(--gold);
 }
 
-.faction-stone-list p {
+.faction-leather-list p {
   margin: 3px 0 0;
   font-size: 0.95rem;
-  color: var(--umber-soft);
+  color: var(--parchment-ink);
 }
 
-.hero-roster-list {
+.hero-scroll-roster {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 14px;
@@ -1577,8 +1660,8 @@ main {
   align-items: center;
   gap: 14px;
   padding: 10px 12px;
-  border: 1px solid rgba(74, 61, 41, 0.34);
-  background: rgba(255, 249, 234, 0.3);
+  border: 1px solid rgba(78, 55, 33, 0.38);
+  background: rgba(255, 245, 220, 0.25);
   cursor: pointer;
   width: 100%;
   text-align: left;
@@ -1589,7 +1672,7 @@ main {
 
 .fate-row:hover {
   border-color: var(--forest-ink);
-  background: rgba(36, 87, 33, 0.12);
+  background: rgba(31, 84, 32, 0.14);
 }
 
 .fate-row img {
@@ -1597,34 +1680,34 @@ main {
   height: 50px;
   object-fit: cover;
   object-position: center 20%;
-  border: 1.5px solid var(--umber-soft);
+  border: 1.5px solid var(--gall-soft);
   flex-shrink: 0;
 }
 
 .fate-row__info strong {
   display: block;
   font-family: var(--f-display);
-  font-size: 1.15rem;
-  color: var(--iron-ink);
+  font-size: 1.25rem;
+  color: var(--gall-ink);
 }
 
 .fate-row__info small {
   display: block;
-  font-size: 0.88rem;
-  color: var(--umber-soft);
+  font-size: 0.9rem;
+  color: var(--gall-soft);
 }
 
 .fate-row__status {
   margin-left: auto;
   font-variant-caps: small-caps;
-  font-size: 0.86rem;
+  font-size: 0.88rem;
   letter-spacing: 0.08em;
   color: var(--forest-ink);
   font-weight: 700;
-  border-bottom: 1px solid rgba(36, 87, 33, 0.5);
+  border-bottom: 1px solid rgba(31, 84, 32, 0.5);
 }
 
-.acts-stone-ribbon {
+.acts-leather-strip {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -1633,67 +1716,67 @@ main {
   gap: 16px;
 }
 
-.acts-stone-ribbon li {
+.acts-leather-strip li {
   padding-top: 12px;
-  border-top: 2px solid var(--umber-soft);
+  border-top: 2px solid rgba(235, 192, 93, 0.35);
 }
 
-.acts-stone-ribbon li.is-complete {
-  border-top-color: var(--forest-ink);
+.acts-leather-strip li.is-complete {
+  border-top-color: var(--emerald-bright);
 }
 
-.acts-stone-ribbon__num {
+.acts-leather-strip__num {
   display: block;
   font-variant-caps: small-caps;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   letter-spacing: 0.1em;
-  color: var(--rust-ink);
+  color: var(--gold);
   font-weight: 700;
 }
 
-.acts-stone-ribbon strong {
+.acts-leather-strip strong {
   display: block;
   font-family: var(--f-display);
-  font-size: 1.12rem;
-  color: var(--iron-ink);
+  font-size: 1.2rem;
+  color: var(--ivory);
   margin: 2px 0;
 }
 
-.acts-stone-ribbon small {
+.acts-leather-strip small {
   font-size: 0.88rem;
-  color: var(--umber-soft);
+  color: var(--oak-muted);
 }
 
 /* ==========================================================================
-   CARVED DWARVEN HEROIC STELE (<dialog>, MODERN WEB GUIDANCE)
+   OPEN STITCHED-LEATHER ADVENTURER'S CHRONICLE BOOK (<dialog>)
    ========================================================================== */
 
-dialog.stele-dialog {
+dialog.chronicle-dialog {
   border: 0;
   padding: 0;
   background: transparent;
   max-width: min(880px, 94vw);
   width: 100%;
-  color: var(--iron-ink);
+  color: var(--gall-ink);
 }
 
-dialog.stele-dialog:modal {
+dialog.chronicle-dialog:modal {
   overscroll-behavior: contain;
 }
 
-dialog.stele-dialog::backdrop {
+dialog.chronicle-dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
-  background: rgba(6, 10, 7, 0.9);
+  background: rgba(8, 6, 4, 0.9);
   backdrop-filter: blur(6px);
 }
 
-dialog.stele-dialog[open] {
+dialog.chronicle-dialog[open] {
   display: block;
-  animation: steleRise 400ms var(--ease-dwarven) both;
+  animation: bookOpen 400ms var(--ease-stage) both;
 }
 
-@keyframes steleRise {
+@keyframes bookOpen {
   from {
     opacity: 0;
     transform: translateY(20px) scale(0.97);
@@ -1704,16 +1787,16 @@ dialog.stele-dialog[open] {
   }
 }
 
-.stele-slab {
+.chronicle-book {
   position: relative;
   display: grid;
   grid-template-columns: minmax(220px, 330px) minmax(0, 1fr);
-  border: 3px solid #6b4e1e;
+  border: 4px solid #3d2817;
   box-shadow: 0 32px 84px rgba(0, 0, 0, 0.94);
-  background: #0c120e;
+  background: #1a110b;
 }
 
-.stele-close {
+.chronicle-close {
   appearance: none;
   position: absolute;
   top: 12px;
@@ -1721,8 +1804,8 @@ dialog.stele-dialog[open] {
   z-index: 5;
   width: 36px;
   height: 36px;
-  border: 1px solid rgba(36, 87, 33, 0.55);
-  background: rgba(226, 213, 180, 0.88);
+  border: 1px solid rgba(31, 84, 32, 0.55);
+  background: rgba(219, 200, 159, 0.9);
   color: var(--forest-ink);
   font-family: var(--f-display);
   font-size: 1.55rem;
@@ -1732,18 +1815,18 @@ dialog.stele-dialog[open] {
   place-items: center;
 }
 
-.stele-close:hover {
+.chronicle-close:hover {
   background: var(--forest-ink);
-  color: var(--sand-light);
+  color: var(--scroll-light);
 }
 
-.stele-slab__portrait {
+.chronicle-book__portrait {
   min-height: 410px;
-  background: #070b08;
-  border-right: 3px solid #4d3917;
+  background: #0d0906;
+  border-right: 4px solid #322012;
 }
 
-.stele-slab__portrait img {
+.chronicle-book__portrait img {
   display: block;
   width: 100%;
   height: 100%;
@@ -1751,15 +1834,17 @@ dialog.stele-dialog[open] {
   object-position: center 20%;
 }
 
-.stele-slab__tablet {
+.chronicle-book__folio {
   position: relative;
   padding: 36px 34px 30px;
-  background-color: var(--sand-light);
-  background-image: url("./res/graphics/sandstone-tablet.png");
-  background-size: 420px 420px;
+  background-color: var(--scroll-light);
+  background-image:
+    radial-gradient(ellipse at 50% 45%, rgba(255, 245, 220, 0.14), rgba(58, 34, 14, 0.28) 100%),
+    url("./res/graphics/singed-scroll.png");
+  background-size: auto, 420px 420px;
 }
 
-.stele-seal {
+.chronicle-stamp {
   display: inline-block;
   float: right;
   margin: 8px 34px 8px 12px;
@@ -1767,67 +1852,66 @@ dialog.stele-dialog[open] {
   border: 2px double var(--forest-ink);
   color: var(--forest-ink);
   font-family: var(--f-display);
-  font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 1rem;
   transform: rotate(-5deg);
 }
 
-.stele-rubric {
+.chronicle-rubric {
   font-variant-caps: small-caps;
   font-size: 0.88rem;
   letter-spacing: 0.12em;
-  color: var(--umber-soft);
+  color: var(--gall-soft);
   margin-bottom: 4px;
 }
 
-.stele-slab__tablet h1 {
-  font-size: clamp(1.9rem, 3.5vw, 2.7rem);
-  color: var(--iron-ink);
+.chronicle-book__folio h1 {
+  font-size: clamp(2rem, 3.6vw, 2.85rem);
+  color: var(--gall-ink);
   margin-bottom: 16px;
 }
 
-.stele-facts {
+.chronicle-facts {
   margin: 0 0 20px;
-  border-top: 1px solid rgba(74, 61, 41, 0.35);
+  border-top: 1px solid rgba(78, 55, 33, 0.35);
 }
 
-.stele-facts > div {
+.chronicle-facts > div {
   display: grid;
   grid-template-columns: 88px 1fr;
   gap: 10px;
   padding: 7px 0;
-  border-bottom: 1px solid rgba(74, 61, 41, 0.22);
+  border-bottom: 1px dashed rgba(78, 55, 33, 0.25);
 }
 
-.stele-facts dt {
+.chronicle-facts dt {
   font-variant-caps: small-caps;
   font-size: 0.92rem;
-  color: var(--umber-soft);
+  color: var(--gall-soft);
 }
 
-.stele-facts dd {
+.chronicle-facts dd {
   margin: 0;
-  font-weight: 600;
-  color: var(--iron-ink);
+  font-weight: 700;
+  color: var(--gall-ink);
 }
 
-.stele-section {
+.chronicle-section {
   margin-top: 16px;
 }
 
-.stele-section h2 {
-  font-size: 1.22rem;
+.chronicle-section h2 {
+  font-size: 1.3rem;
   color: var(--rust-ink);
   margin-bottom: 6px;
 }
 
-.stele-section p {
+.chronicle-section p {
   margin: 0;
   font-size: 0.98rem;
-  color: var(--iron-ink);
+  color: var(--gall-ink);
 }
 
-.stele-badges {
+.chronicle-badges {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -1836,10 +1920,10 @@ dialog.stele-dialog[open] {
   gap: 8px;
 }
 
-.stele-badges li {
+.chronicle-badges li {
   padding: 4px 12px;
-  border: 1px solid rgba(36, 87, 33, 0.48);
-  background: rgba(36, 87, 33, 0.1);
+  border: 1px solid rgba(31, 84, 32, 0.5);
+  background: rgba(31, 84, 32, 0.1);
   font-size: 0.92rem;
   color: var(--forest-ink);
   font-weight: 700;
@@ -1849,10 +1933,10 @@ dialog.stele-dialog[open] {
    FOOTER
    ========================================================================== */
 
-.forge-footer {
+.oak-footer {
   position: relative;
   z-index: 5;
-  border-top: 1px solid rgba(207, 150, 52, 0.24);
+  border-top: 1px solid rgba(198, 140, 50, 0.24);
   padding: 22px clamp(20px, 4vw, 48px) 32px;
   display: flex;
   justify-content: center;
@@ -1862,24 +1946,24 @@ dialog.stele-dialog[open] {
   font-variant-caps: small-caps;
   letter-spacing: 0.14em;
   font-size: 0.92rem;
-  color: var(--moss-muted);
+  color: var(--oak-muted);
 }
 
 /* ==========================================================================
-   RESPONSIVE BREAKPOINTS (<= 960px, <= 768px & <= 600px)
+   RESPONSIVE BREAKPOINTS (<= 960px & <= 600px)
    ========================================================================== */
 
 @media (max-width: 960px) {
-  .charter-columns,
-  .relief-triptych,
-  .relief-tablets-pair,
-  .acts-stone-ribbon {
+  .oak-columns,
+  .runestones-triptych,
+  .artifacts-pair,
+  .acts-leather-strip {
     grid-template-columns: 1fr;
   }
 
-  .forge-table {
+  .oak-board {
     grid-template-columns: 1fr;
-    gap: 14px;
+    gap: 16px;
   }
 
   .sword-coast-map {
@@ -1888,102 +1972,73 @@ dialog.stele-dialog[open] {
     min-height: 360px;
   }
 
-  .map-tablet {
+  .journal-page {
     grid-column: 1;
     grid-row: auto;
     width: 100%;
+    transform: none;
   }
 
-  .stele-slab {
+  .chronicle-book {
     grid-template-columns: 1fr;
   }
 
-  .stele-slab__portrait {
+  .chronicle-book__portrait {
     min-height: 260px;
     max-height: 340px;
     border-right: 0;
-    border-bottom: 3px solid #4d3917;
-  }
-}
-
-@media (max-width: 768px) {
-  .keystone-nav {
-    top: 0;
-    left: 0;
-    right: 0;
-    transform: none;
-    flex-direction: row;
-    justify-content: center;
-    align-items: stretch;
-    gap: 4px;
-    padding: 0 8px;
-  }
-
-  .keystone-btn {
-    min-width: 0;
-    padding: 8px 10px;
-    gap: 5px;
-    transform: translateY(-4px);
-    border-left: 0;
-    border-top: 0;
-    border-bottom: 2px solid rgba(207, 150, 52, 0.45);
-    clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 6px 100%);
-  }
-
-  .keystone-btn:hover {
-    transform: translateY(0);
-  }
-
-  .keystone-btn[aria-current="page"] {
-    transform: translateY(4px);
-    border-left: 0;
-    border-bottom: 3px solid var(--emerald-bright);
-  }
-
-  .keystone-rune {
-    display: none;
-  }
-
-  .keystone-name {
-    font-size: 0.78rem;
-  }
-
-  .vengrath-sigil {
-    top: 46px;
-    left: auto;
-    right: 12px;
-    bottom: auto;
-    font-size: 0.98rem;
-    padding: 4px 10px;
-    background: rgba(12, 18, 14, 0.86);
-    border: 1px solid rgba(207, 150, 52, 0.35);
-  }
-
-  .forge-audio {
-    left: 12px;
-    top: 44px;
-    bottom: auto;
-  }
-
-  .hearth-medallion {
-    width: 38px;
-    height: 38px;
-  }
-
-  .pane-head,
-  .hero-stage,
-  .charter-spread,
-  .forge-table-wrap,
-  .victory-table {
-    padding-inline: 20px;
-  }
-
-  .pane-head {
-    padding-top: 108px;
+    border-bottom: 4px solid #322012;
   }
 }
 
 @media (max-width: 600px) {
+  .vengrath-sigil {
+    top: auto;
+    left: auto;
+    right: 12px;
+    bottom: 14px;
+    font-size: 1.05rem;
+    padding: 4px 10px;
+    background: rgba(18, 14, 10, 0.88);
+    border: 1px solid rgba(198, 140, 50, 0.35);
+  }
+
+  .shield-nav {
+    left: 0;
+    right: 0;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .shield-chain {
+    height: 12px;
+  }
+
+  .shield-btn[aria-current="page"] .shield-chain {
+    height: 22px;
+  }
+
+  .shield-plate {
+    width: 36px;
+    height: 40px;
+    font-size: 0.92rem;
+  }
+
+  .shield-ribbon {
+    font-size: 0.68rem;
+    padding: 1px 4px;
+  }
+
+  .forge-coin-wrap {
+    left: 12px;
+    bottom: 14px;
+  }
+
+  .forge-coin {
+    width: 40px;
+    height: 40px;
+  }
+
   .hero-art {
     background-position: 74% center;
   }
@@ -1992,23 +2047,35 @@ dialog.stele-dialog[open] {
     background:
       linear-gradient(
         180deg,
-        rgba(12, 18, 14, 0.42) 0%,
-        rgba(12, 18, 14, 0.28) 28%,
-        rgba(12, 18, 14, 0.76) 62%,
-        rgba(12, 18, 14, 0.98) 100%
+        rgba(18, 14, 10, 0.42) 0%,
+        rgba(18, 14, 10, 0.28) 28%,
+        rgba(18, 14, 10, 0.78) 62%,
+        rgba(18, 14, 10, 0.98) 100%
       );
   }
 
   .hero-stage {
-    padding-top: 42svh;
+    padding-top: 30svh;
+    padding-bottom: 86px;
   }
 
-  .triumph-seal {
+  .pane-head {
+    padding-top: 102px;
+  }
+
+  .leather-ledger--waybill,
+  .pinned-sheet--left,
+  .pinned-ledger--right,
+  .pinned-sheet--roll,
+  .pinned-ledger--timeline {
+    transform: none;
+  }
+
+  .guild-stamp {
     float: none;
     margin: 0 0 14px;
   }
 
-  /* Pure-CSS Accordion collapses cleanly vertically below 600px */
   .roster-accordion {
     flex-direction: column;
     height: auto;
@@ -2034,6 +2101,7 @@ dialog.stele-dialog[open] {
 
   .roster-panel:hover .roster-panel__name,
   .roster-panel:focus-visible .roster-panel__name {
+    top: 20px;
     transform: none;
   }
 
@@ -2054,7 +2122,7 @@ dialog.stele-dialog[open] {
     padding-left: 0;
   }
 
-  .stele-slab__tablet {
+  .chronicle-book__folio {
     padding: 24px 20px;
   }
 }
