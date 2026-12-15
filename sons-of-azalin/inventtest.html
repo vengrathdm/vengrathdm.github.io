@@ -250,21 +250,25 @@ body>.dossier-roster.dossier-roster--visible{opacity:1;visibility:visible;pointe
 body>.dossier-roster>.dossier-roster-item{
  position:relative;display:block!important;box-sizing:border-box;flex:0 0 20%!important;
  width:100%!important;height:20%!important;min-height:0!important;max-height:20%!important;
- margin:0!important;padding:0!important;overflow:hidden;border:0!important;
+ margin:0 0 -2.14vw 0!important;padding:0!important;overflow:hidden;border:0!important;
  border-radius:0!important;background:transparent!important;box-shadow:none!important;
  opacity:1;transform:none!important;transition:opacity .2s ease!important;
  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
- -webkit-mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.22) 28%,rgba(0,0,0,.72) 72%,#000 100%);
- mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.22) 28%,rgba(0,0,0,.72) 72%,#000 100%)
+ clip-path:polygon(0 0,100% 0,100% calc(100% - 2.14vw),0 100%);
 }
-/* Portrait separators: a single diagonal slash rising from left to right. */
+body>.dossier-roster>.dossier-roster-item:nth-child(1){z-index:5}
+body>.dossier-roster>.dossier-roster-item:nth-child(2){z-index:4}
+body>.dossier-roster>.dossier-roster-item:nth-child(3){z-index:3}
+body>.dossier-roster>.dossier-roster-item:nth-child(4){z-index:2}
+body>.dossier-roster>.dossier-roster-item:nth-child(5){z-index:1}
+/* The diagonal mask exposes the next portrait beneath each upper portrait. */
 body>.dossier-roster>.dossier-roster-item:before{
- content:"";position:absolute;z-index:10;left:-25%;bottom:0;width:150%;height:2px;
+ content:"";position:absolute;z-index:10;left:0;bottom:0;width:103.6%;height:2px;
  background:linear-gradient(90deg,transparent,rgba(218,198,157,.9) 18%,rgba(218,198,157,.9) 82%,transparent);
- transform:rotate(-15deg);transform-origin:center;pointer-events:none
+ transform:rotate(-15deg);transform-origin:left bottom;pointer-events:none
 }
 body>.dossier-roster>.dossier-roster-item:after{display:none!important}
-body>.dossier-roster>.dossier-roster-item:last-child:before{display:none}
+body>.dossier-roster>.dossier-roster-item:last-child{margin-bottom:0!important}\nbody>.dossier-roster>.dossier-roster-item:last-child:before{display:none}
 body>.dossier-roster>.dossier-roster-item img{
  display:block;width:100%;height:100%;object-fit:cover;object-position:center 22%;
  filter:saturate(.68) brightness(.76);transition:filter .2s ease
