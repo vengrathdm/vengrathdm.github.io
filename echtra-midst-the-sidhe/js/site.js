@@ -67,7 +67,7 @@ function renderDossier(i){
     <span class="dossier-kicker">Echtra midst the Sidhe</span>
     <header class="dossier-heading"><h2>${dossierEscape(p.n)}</h2></header>
     <span class="dossier-level">${p.level==null?"Poziom nieustalony":"Poziom "+p.level}</span>
-    <span class="dossier-subtitle">${dossierEscape(p.classes)} · ${dossierEscape(p.race)} · ${dossierEscape(p.status)}</span>
+    <span class="dossier-subtitle">${dossierEscape(p.race)} · ${dossierEscape(p.classes)} · ${dossierEscape(p.background)} · ${dossierEscape(p.status)}</span>
    </div>
   </div>
   <nav class="dossier-equipment-dock${p.items.length>5?" dossier-equipment-dock--two":""}" aria-label="Wyposażenie postaci">
