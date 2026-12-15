@@ -1,270 +1,177 @@
 <!doctype html>
 <html lang="pl">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Curse of Strahd — Kronika Barovii · Vengrath</title>
-  <meta name="description" content="Curse of Strahd — archiwum ukończonej kampanii D&amp;D 5e w Barovii. Pięcioro bohaterów, 42 nagrania wideo, interaktywna mapa Barovii, graf relacji i kompendium wiedzy." />
-  <meta name="theme-color" content="#f3ece1" />
-  <link rel="preload" as="image" href="./res/graphics/hero-ravenloft.jpg" fetchpriority="high" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;display=swap" />
-  <link rel="stylesheet" href="./styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Curse of Strahd — Zwierciadło, Lak i Księga Barovii · Vengrath</title>
+  <meta name="description" content="Curse of Strahd — archiwum ukończonej kampanii D&amp;D 5e w Barovii. Pięcioro bohaterów oraz czterdzieści dwa nagrania kroniki z cienia Zamku Ravenloft.">
+  <meta name="theme-color" content="#080607">
+  <link rel="icon" href="/core/graphics/favicon/favicon.ico">
+  <link rel="preload" as="image" href="./res/graphics/hero-mirror-ravenloft.png" fetchpriority="high">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Marcellus&amp;family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500&amp;display=swap">
+  <link rel="stylesheet" href="./styles.css">
 </head>
-<body class="cos-body">
-  <aside class="folio-rail" id="folioRail" aria-label="Nawigacja kampanii Curse of Strahd">
-    <div class="folio-rail__head">
-      <a class="folio-home" href="/" aria-label="Vengrath — strona główna">
-        <img src="/core/graphics/favicon/favicon.ico" alt="" />
-        <span>VENGRATH</span>
-      </a>
-      <p class="folio-stamp">KAMPANIA ZAMKNIĘTA · 42 NAGRANIA</p>
-    </div>
+<body>
+  <div class="velvet-grain" aria-hidden="true"></div>
 
-    <nav class="folio-tabs" id="navTabs" aria-label="Rozdziały kroniki">
-      <button type="button" class="folio-tab" data-go="intro" aria-current="page">Intro</button>
-      <button type="button" class="folio-tab" data-go="postaci">Postaci</button>
-      <button type="button" class="folio-tab" data-go="kronika">Kronika</button>
-      <button type="button" class="folio-tab" data-go="mapa">Mapa</button>
-      <button type="button" class="folio-tab" data-go="notatki">Notatki</button>
-      <button type="button" class="folio-tab" data-go="lore">Lore</button>
-      <button type="button" class="folio-tab" data-go="status">Status</button>
-    </nav>
+  <!-- Top-left bare house signet -->
+  <a class="wax-home-signet" href="/" aria-label="Vengrath — powrót na stronę główną">
+    <span class="wax-drop" aria-hidden="true"></span>
+    <span>VENGRATH</span>
+  </a>
 
-    <div class="folio-audio">
-      <span class="folio-audio__title">Motyw muzyczny Barovii</span>
-      <audio controls preload="none" src="./res/audio/curse-of-strahd.mp3"></audio>
-    </div>
-  </aside>
+  <!-- Right-edge wrought-iron & wax-seal book-clasps (bottom leather bookmarks on mobile) -->
+  <nav class="clasp-rail" aria-label="Komnaty kroniki">
+    <button type="button" class="clasp-tab" data-go="intro" aria-current="page">
+      <span class="clasp-seal" aria-hidden="true">I</span>
+      <span class="clasp-label">Intro</span>
+    </button>
+    <button type="button" class="clasp-tab" data-go="postaci">
+      <span class="clasp-seal" aria-hidden="true">II</span>
+      <span class="clasp-label">Postaci</span>
+    </button>
+    <button type="button" class="clasp-tab" data-go="kronika">
+      <span class="clasp-seal" aria-hidden="true">III</span>
+      <span class="clasp-label">Kronika</span>
+    </button>
+  </nav>
 
-  <main id="mainContent" class="folio-main">
-    <!-- 01. INTRO -->
-    <section class="cos-section is-active" id="intro" data-page-section="intro" aria-label="Intro">
-      <div class="broadsheet-cover" id="heroCover">
-        <div class="broadsheet-cover__copy">
-          <div class="folio-meta-line">D&amp;D 5E · BAROVIA · RAVENLOFT</div>
-          <h1>Curse of <span class="crimson-highlight">Strahd</span></h1>
-          <p class="cover-lead" id="heroLead"></p>
-          <div class="cover-actions">
-            <button type="button" class="press-btn press-btn--crimson" data-go="postaci">Poznaj pięcioro bohaterów</button>
-            <button type="button" class="press-btn" data-go="kronika">Przejdź do 42 nagrań</button>
-            <button type="button" class="press-btn press-btn--subtle" data-go="mapa">Otwórz Mapę Barovii</button>
-          </div>
+  <!-- Bottom-left cast-brass Victorian music-box medallion -->
+  <button type="button" id="audioToggle" class="musicbox-medallion" aria-pressed="false" aria-label="Włącz muzykę Barovii">
+    <span class="medallion-disc" aria-hidden="true">
+      <span class="medallion-key"></span>
+    </span>
+    <span class="medallion-caption">Motyw Barovii</span>
+  </button>
+  <audio id="ambientAudio" src="./res/audio/curse-of-strahd.mp3" loop preload="none" playsinline></audio>
+
+  <!-- Full-screen pleated crimson-velvet curtain transition -->
+  <div id="curtainVeil" class="curtain-veil" aria-hidden="true">
+    <div class="curtain-leaf curtain-leaf--left"></div>
+    <div class="curtain-leaf curtain-leaf--right"></div>
+    <div class="curtain-seam"></div>
+  </div>
+
+  <main id="mainContent" class="sanctum-main">
+    <!-- I. INTRO -->
+    <section class="sanctum-section is-active" id="intro" data-page-section="intro" aria-label="Intro">
+      <div class="mirror-hero">
+        <div class="mirror-hero__media">
+          <img class="hero-painting" id="heroPainting" src="./res/graphics/hero-mirror-ravenloft.png" alt="Północna komnata Zamku Ravenloft z posrebrzanym zwierciadłem i widokiem na mgły Barovii">
+          <canvas id="ashCanvas" aria-hidden="true"></canvas>
         </div>
-
-        <figure class="broadsheet-cover__art">
-          <img src="./res/graphics/hero-ravenloft.jpg" alt="Miedzioryt Zamku Ravenloft na skalnej iglicy spowitej mgłą Barovii" />
-        </figure>
+        <div class="mirror-corners" aria-hidden="true"></div>
+        <div class="mirror-hero__copy">
+          <p class="hero-meta" id="heroMeta">Domena Grozy · Barovia · 42 Nagrania</p>
+          <h1>Curse of <em>Strahd</em></h1>
+          <blockquote class="hero-epigraph" id="heroEpigraph">„Miłość, która nie umiera, zamienia się w klątwę.”</blockquote>
+          <p class="hero-lead" id="heroLead"></p>
+          <div class="hero-actions">
+            <button type="button" class="decree-ribbon decree-ribbon--oxblood" data-go="postaci">Poznaj bohaterów</button>
+            <button type="button" class="decree-ribbon" data-go="kronika">Otwórz kronikę</button>
+          </div>
+          <p class="hero-playlist-note">
+            <a class="manuscript-yt-link" href="https://www.youtube.com/playlist?list=PL-Lm83myvu0iV1jQn2XOgFinqnMr5Zxix" target="_blank" rel="noopener noreferrer">Playlista 42 nagrań na YouTube ↗</a>
+          </p>
+        </div>
       </div>
 
-      <section class="accordion-showcase" aria-label="Cztery filary wyprawy w Barovii">
-        <div class="prose-narrow">
-          <h2 class="bleed-heading"><span class="ink-highlight">Cztery Znaki Barovii</span></h2>
-        </div>
-
-        <div class="h-accordion" id="introAccordion">
-          <div class="h-accordion__panel" tabindex="0" data-acc-index="0">
-            <h3 class="h-accordion__heading">Zamek Ravenloft</h3>
-          </div>
-          <div class="h-accordion__panel" tabindex="0" data-acc-index="1">
-            <h3 class="h-accordion__heading">Miecz Słońca</h3>
-          </div>
-          <div class="h-accordion__panel" tabindex="0" data-acc-index="2">
-            <h3 class="h-accordion__heading">Święty Symbol</h3>
-          </div>
-          <div class="h-accordion__panel" tabindex="0" data-acc-index="3">
-            <h3 class="h-accordion__heading">Księga Strahda</h3>
-          </div>
-        </div>
-
-        <div class="pillar-captions" id="introCaptions"></div>
-      </section>
-
-      <div class="cos-wrap">
-        <div class="editorial-spread">
-          <article class="prose-column">
-            <h2 id="introTitle" class="bleed-heading"></h2>
-            <div class="editorial-paragraphs" id="introCopy"></div>
+      <div class="chamber-wrap">
+        <div class="manuscript-spread">
+          <article class="vellum-prose">
+            <h2 id="introTitle">Kraina Starego Prawa i Utraconej Młodości</h2>
+            <div class="intro-paragraphs" id="introCopy"></div>
           </article>
 
-          <aside class="ledger-card" aria-label="Metryka kampanii">
+          <aside class="vellum-decree" aria-label="Rejestr wyprawy">
+            <span class="decree-wax-seal" aria-hidden="true"></span>
             <h3>Rejestr Wyprawy</h3>
-            <dl class="ledger-list" id="dossierList"></dl>
+            <dl class="decree-register" id="dossierList"></dl>
           </aside>
         </div>
-      </div>
-    </section>
 
-    <!-- 02. POSTACI -->
-    <section class="cos-section" id="postaci" data-page-section="postaci" aria-label="Postaci" hidden>
-      <div class="cos-wrap cos-wrap--compact-bottom">
-        <header class="folio-section-head">
-          <h2><span class="ink-highlight">Pięcioro Bohaterów Barovii</span></h2>
-        </header>
-      </div>
-
-      <div class="h-accordion h-accordion--characters" id="pcAccordion" aria-label="Galeria pięciorga bohaterów"></div>
-
-      <div class="cos-wrap">
-        <div class="ledger-filter-bar" role="group" aria-label="Filtruj listę postaci według statusu">
-          <button type="button" class="ledger-filter" data-pc-filter="all" aria-pressed="true">Wszystkie (5)</button>
-          <button type="button" class="ledger-filter" data-pc-filter="Martwa" aria-pressed="false">Poległe</button>
-          <button type="button" class="ledger-filter" data-pc-filter="Wycofana" aria-pressed="false">Wycofane</button>
-          <span class="ledger-counter" id="pcCounter"></span>
-        </div>
-
-        <div class="roster-ledger" id="pcLedger"></div>
-      </div>
-    </section>
-
-    <!-- 03. KRONIKA -->
-    <section class="cos-section" id="kronika" data-page-section="kronika" aria-label="Kronika" hidden>
-      <div class="cos-wrap">
-        <header class="folio-section-head">
-          <h2><span class="ink-highlight">Kronika 42 Sesji</span></h2>
-          <p id="chronicleDesc"></p>
-          <div class="folio-head-actions">
-            <a class="press-btn press-btn--crimson" id="chroniclePlaylistBtn" href="https://www.youtube.com/playlist?list=PL-Lm83myvu0iV1jQn2XOgFinqnMr5Zxix" target="_blank" rel="noopener noreferrer">Playlista YouTube ↗</a>
-          </div>
-        </header>
-
-        <section class="ledger-card chronicle-toolbar">
-          <div class="chronicle-search-row">
-            <label class="chronicle-search-box">
-              <span class="sr-only">Szukaj w kronice 42 sesji</span>
-              <input id="chronicleSearch" type="search" placeholder="Szukaj po numerze, tytule lub opisie…" />
-            </label>
-            <div class="chronicle-counter" id="chronicleCounter"></div>
-            <button type="button" class="press-btn press-btn--sm" id="clearChronicleFilters" hidden>Wyczyść filtry</button>
-          </div>
-          <div class="chapter-pills" id="chapterPills" role="group" aria-label="Filtruj według aktu"></div>
-          <div class="session-jump-strip" id="sessionJumpStrip" aria-label="Szybki skok do sesji"></div>
-          <div class="tag-filter-dock" id="tagFilterDock" hidden>
-            <div class="tag-category-tabs" id="tagCategoryTabs" role="group" aria-label="Kategorie tagów"></div>
-            <div class="tag-cloud" id="tagCloud" aria-label="Lista tagów"></div>
-          </div>
+        <section class="epitaph-triptych" aria-labelledby="lawsHeading">
+          <h2 id="lawsHeading" class="monument-heading">Trzy Prawa Zamku Ravenloft</h2>
+          <div class="epitaph-columns" id="threeLaws"></div>
         </section>
 
-        <div id="chronicleList" class="chronicle-chapters"></div>
+        <figure class="gallery-frame" id="archivalPlate">
+          <div class="gallery-frame__mat">
+            <img id="archivalPlateImg" src="/core/graphics/voronoi/curse-of-strahd.webp" alt="Pamiątkowa ilustracja drużyny i krwawego księżyca nad Zamkiem Ravenloft" loading="lazy">
+          </div>
+          <figcaption class="gallery-frame__plaque" id="archivalPlateCaption"></figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- 04. MAPA -->
-    <section class="cos-section" id="mapa" data-page-section="mapa" aria-label="Mapa" hidden>
-      <div class="cos-wrap cos-wrap--wide">
-        <header class="folio-section-head">
-          <h2><span class="ink-highlight">Mapa Barovii</span></h2>
+    <!-- II. POSTACI -->
+    <section class="sanctum-section" id="postaci" data-page-section="postaci" aria-label="Postaci" hidden>
+      <div class="chamber-wrap chamber-wrap--header">
+        <header class="chamber-head">
+          <h2>Bohaterowie, których pochłonęła Mgła</h2>
+          <p class="section-lead">Pięcioro śmiałków złączonych losem pod krwawym księżycem Barovii — wskaż portret lub wybierz wpis z tablicy poniżej, aby otworzyć puzdro pamięci.</p>
         </header>
-
-        <div class="module-frame-wrap">
-          <div class="module-frame-box">
-            <iframe id="mapaFrame" data-src="./Mapa/" title="Interaktywna mapa Barovii — Curse of Strahd" allowfullscreen></iframe>
-          </div>
-          <div class="module-frame-foot">
-            <a class="press-btn press-btn--crimson press-btn--sm" href="./Mapa/" target="_blank" rel="noopener noreferrer">Otwórz Mapę w osobnym oknie ↗</a>
-          </div>
-        </div>
       </div>
-    </section>
 
-    <!-- 05. NOTATKI -->
-    <section class="cos-section" id="notatki" data-page-section="notatki" aria-label="Notatki" hidden>
-      <div class="cos-wrap cos-wrap--wide">
-        <header class="folio-section-head">
-          <h2><span class="ink-highlight">Notatki i Sieć Powiązań</span></h2>
-        </header>
+      <div class="char-accordion" id="charAccordion" aria-label="Galeria pięciorga bohaterów"></div>
 
-        <div class="module-frame-wrap">
-          <div class="module-frame-box">
-            <iframe id="notatkiFrame" data-src="./Notatki/" title="Graf powiązań kampanii Curse of Strahd" allowfullscreen></iframe>
-          </div>
-          <div class="module-frame-foot">
-            <a class="press-btn press-btn--crimson press-btn--sm" href="./Notatki/" target="_blank" rel="noopener noreferrer">Otwórz Notatki w osobnym oknie ↗</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 06. LORE -->
-    <section class="cos-section" id="lore" data-page-section="lore" aria-label="Lore" hidden>
-      <div class="cos-wrap cos-wrap--wide">
-        <header class="folio-section-head">
-          <h2><span class="ink-highlight">Kompendium Barovii</span></h2>
-          <p>Jawne zapisy wiedzy o krainie za Mgłą: opisy miasteczek, Zamku Ravenloft, wróżby Tarokki oraz górskich przełęczy Balinok.</p>
-        </header>
-
-        <div class="lore-broadsheet">
-          <aside class="lore-rail" aria-label="Kategorie kompendium">
-            <label class="lore-search-box">
-              <span class="sr-only">Szukaj w kompendium Barovii</span>
-              <input id="loreSearch" type="search" placeholder="Szukaj hasła…" autocomplete="off" />
-            </label>
-            <div class="lore-categories" id="loreCategories"></div>
-          </aside>
-
-          <section class="lore-index" aria-label="Spis haseł">
-            <div class="lore-index__head">
-              <span>SPIS HASEŁ</span>
-              <strong id="loreCount">0</strong>
-            </div>
-            <ul class="lore-index__list" id="loreIndexList"></ul>
-          </section>
-
-          <article class="lore-sheet" id="loreSheet" aria-live="polite"></article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 07. STATUS -->
-    <section class="cos-section" id="status" data-page-section="status" aria-label="Status" hidden>
-      <div class="cos-wrap">
-        <header class="folio-section-head">
-          <h2><span class="ink-highlight">Status Kampanii</span></h2>
-        </header>
-
-        <section class="ledger-card status-banner">
-          <p class="status-stamp" id="statusBadgeText"></p>
-          <h3 id="statusHeadline"></h3>
-          <p id="statusSummary"></p>
-          <div class="status-metrics" id="statusMetrics"></div>
+      <div class="chamber-wrap">
+        <section class="memorial-register" aria-labelledby="fateLedgerHeading">
+          <h3 id="fateLedgerHeading">Tablica Losów Drużyny</h3>
+          <div class="memorial-rows" id="fateLedger"></div>
         </section>
-
-        <div class="status-split">
-          <section class="ledger-card status-panel">
-            <h3>Skład Drużyny i Los</h3>
-            <ul class="status-roster" id="statusRoster"></ul>
-          </section>
-
-          <section class="ledger-card status-panel">
-            <h3>Ukończone Rozdziały (S0–S41)</h3>
-            <div class="acts-stack" id="statusActs"></div>
-          </section>
-        </div>
       </div>
     </section>
 
-    <footer class="folio-footer">
+    <!-- III. KRONIKA -->
+    <section class="sanctum-section" id="kronika" data-page-section="kronika" aria-label="Kronika" hidden>
+      <div class="chamber-wrap">
+        <header class="chamber-head chamber-head--split">
+          <div>
+            <h2>Kronika Czterdziestu Dwóch Nocy</h2>
+            <p class="section-lead" id="chronicleDesc">Nagrania sesji 0 oraz sesji 1–41 kampanii Klątwa Strahda.</p>
+          </div>
+          <a class="decree-ribbon decree-ribbon--oxblood" id="chroniclePlaylistBtn" href="https://www.youtube.com/playlist?list=PL-Lm83myvu0iV1jQn2XOgFinqnMr5Zxix" target="_blank" rel="noopener noreferrer">Playlista YouTube · 42 nagrania ↗</a>
+        </header>
+
+        <search class="ledger-controls" aria-label="Wyszukiwanie i nawigacja po kronice">
+          <div class="ledger-search-line">
+            <label for="chronicleSearch" class="sr-only">Szukaj w kronice sesji</label>
+            <input id="chronicleSearch" type="search" placeholder="Wpisz numer lub tytuł nocy…" autocomplete="off">
+            <span class="ledger-counter" id="chronicleCounter"></span>
+            <button type="button" class="ink-reset-link" id="clearChronicleFilters" hidden>Wyczyść wybór</button>
+          </div>
+          <div class="act-pennants" id="chapterPills" role="group" aria-label="Filtruj według aktu"></div>
+          <div class="jump-patches" id="sessionJumpStrip" aria-label="Szybki skok do sesji"></div>
+        </search>
+
+        <div id="chronicleChapters" class="chronicle-chapters"></div>
+      </div>
+    </section>
+
+    <footer class="sanctum-footer">
       <span>VENGRATH · CURSE OF STRAHD · BAROVIA</span>
-      <a href="#mainContent" id="backToTop">POWRÓT NA GÓRĘ ↑</a>
+      <a href="#mainContent" id="backToTop">Powrót na górę ↑</a>
     </footer>
   </main>
 
-  <dialog id="characterModal" class="character-modal" aria-labelledby="modalCharName">
-    <div class="character-modal__card">
-      <button type="button" class="character-modal__close" id="closeCharModal" aria-label="Zamknij kartę postaci">×</button>
-      <div class="character-modal__media">
-        <img id="modalCharImg" src="" alt="" />
-        <span class="character-modal__status" id="modalCharStatus"></span>
-      </div>
-      <div class="character-modal__body">
-        <p class="character-modal__meta" id="modalCharMeta"></p>
-        <h2 id="modalCharName"></h2>
-        <p class="character-modal__role" id="modalCharRole"></p>
-        <p class="character-modal__note" id="modalCharNote"></p>
-        <div class="character-modal__actions">
-          <button type="button" class="press-btn press-btn--crimson press-btn--sm" id="modalCharToNotes">Znajdź w Sieci Powiązań</button>
+  <!-- Opened Velvet-Lined Daguerreotype Case -->
+  <dialog id="characterDialog" class="daguerreotype-case" closedby="any" aria-labelledby="dlgCharName">
+    <div class="daguerreotype-case__leaves">
+      <div class="daguerreotype-case__velvet">
+        <div class="daguerreotype-frame">
+          <img id="dlgCharImg" src="" alt="">
         </div>
+      </div>
+      <div class="daguerreotype-case__vellum">
+        <button type="button" class="brass-clasp-close" id="dlgClose" autofocus aria-label="Zamknij kartę postaci">×</button>
+        <span class="ink-fate-stamp" id="dlgCharFate"></span>
+        <h1 id="dlgCharName"></h1>
+        <p class="vellum-role" id="dlgCharRole"></p>
+        <dl class="vellum-meta" id="dlgCharMeta"></dl>
+        <p class="vellum-note" id="dlgCharNote"></p>
       </div>
     </div>
   </dialog>
