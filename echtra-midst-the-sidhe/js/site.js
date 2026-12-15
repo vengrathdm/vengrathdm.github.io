@@ -215,7 +215,7 @@ function renderDossier(i){
   btn.setAttribute("aria-expanded","true");
   pop.querySelector("#dossier-item-title").textContent=item.name;
   pop.querySelector("#dossier-item-description").textContent=item.description;
-  pop.querySelector(".dossier-popover-type").textContent="Wyposażenie · "+item.type;
+  pop.querySelector(".dossier-popover-type").textContent="Wyposażenie · "+item.type+(item.equipped?" · "+item.equipped:"");
   pop.hidden=false;
   const anchor=btn.getBoundingClientRect(),cardWidth=Math.min(390,window.innerWidth-32),cardHeight=pop.getBoundingClientRect().height;
   const gap=18,spaceRight=window.innerWidth-anchor.right,spaceLeft=anchor.left;
