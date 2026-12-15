@@ -328,6 +328,40 @@ body>.dossier-roster>.dossier-roster-item span{
 }
 
 </style>
+
+<style>
+/* Restore the original dossier information and equipment geometry. */
+#postaci .dossier-inner{
+ padding-right:calc(8vw + clamp(24px,3vw,48px))!important;
+ padding-bottom:clamp(112px,14vh,156px)!important;
+}
+#postaci .dossier-stage{
+ grid-template-columns:minmax(205px,270px) 64px minmax(100px,1fr) 64px!important;
+ align-items:center!important;min-width:0;
+}
+#postaci .dossier-info{grid-column:1;min-width:0;align-self:center}
+#postaci .dossier-slots--left,#postaci .dossier-slots--right{
+ position:relative;left:auto!important;transform:translateY(-5vh);
+ min-width:0;
+}
+#postaci .dossier-slots--left{grid-column:2}
+#postaci .dossier-center-space{grid-column:3}
+#postaci .dossier-slots--right{grid-column:4}
+#postaci .dossier-slots{gap:clamp(12px,2.1vh,22px)!important}
+#postaci .dossier-slot{width:52px!important;height:52px!important;min-height:0!important;padding:0!important}
+@media(max-width:650px){
+ #postaci .dossier-inner{padding-right:calc(8vw + 14px)!important;padding-bottom:clamp(116px,17vh,150px)!important}
+ #postaci .dossier-stage{grid-template-columns:minmax(0,1fr) 46px 46px!important;gap:8px!important}
+ #postaci .dossier-info{grid-column:1;grid-row:1 / span 2}
+ #postaci .dossier-slots--left{grid-column:2;grid-row:1}
+ #postaci .dossier-center-space{display:none}
+ #postaci .dossier-slots--right{grid-column:3;grid-row:1}
+ #postaci .dossier-slots--left,#postaci .dossier-slots--right{transform:translateY(-4vh)}
+ #postaci .dossier-slots{gap:12px!important}
+ #postaci .dossier-slot{width:42px!important;height:42px!important}
+ #postaci .dossier-slot svg{width:22px!important;height:22px!important}
+}
+</style>
 </head>
 <body>
 <canvas id="embers"></canvas>
@@ -524,7 +558,7 @@ function renderDossier(i){
      <div class="dossier-vital"><b>${dossierEscape(p.speed)}</b><span>Szybkość</span></div>
     </div>
     <div class="dossier-info-title">Cechy</div>
-    <div class="dossier-abilities">${stats.map((label,index)=>'<div class="dossier-ability"><span>'+label+'</span><b>'+p.stats[index]+'</b></div>').join("")}</div>').join("")}</div>
+    <div class="dossier-abilities">${stats.map((label,index)=>'<div class="dossier-ability"><span>'+label+'</span><b>'+p.stats[index]+'</b></div>').join("")}</div>
    </section>
    <div class="dossier-slots dossier-slots--left">${leftSlots.map(slotButton).join("")}</div>
    <div class="dossier-center-space" aria-hidden="true"></div>
