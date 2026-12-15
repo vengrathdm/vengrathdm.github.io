@@ -763,7 +763,7 @@ function renderDossier(i){
  window.addEventListener("resize",window.__dossierRosterResize,{passive:true});
  roster.classList.remove("dossier-roster--visible");
  window.__dossierObserver=new IntersectionObserver(entries=>{
-  const visible=entries.some(entry=>entry.isIntersecting&&entry.intersectionRatio>.25);
+  const mobileRoster=window.matchMedia("(max-width:650px)").matches;const visible=entries.some(entry=>entry.isIntersecting&&(mobileRoster||entry.intersectionRatio>.25));
   roster.classList.toggle("dossier-roster--visible",visible);
  },{threshold:[0,.25,.5]});
  window.__dossierObserver.observe(panel);
