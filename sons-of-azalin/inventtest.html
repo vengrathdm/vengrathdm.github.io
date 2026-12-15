@@ -237,7 +237,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none!important;width:0!i
 /* Full-height portrait rail: each portrait overlaps the next instead of leaving clipped gaps. */
 body>.dossier-roster{
  position:fixed!important;z-index:9999!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;
- transform:none!important;width:8vw!important;height:100vh!important;height:100dvh!important;
+ transform:none!important;width:clamp(64px,8vw,120px)!important;height:100vh!important;height:100dvh!important;
  max-height:none!important;box-sizing:border-box;overflow:hidden!important;display:block!important;
  padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent;
  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none;
@@ -247,7 +247,7 @@ body>.dossier-roster.dossier-roster--visible{opacity:1;visibility:visible;pointe
 body>.dossier-roster>.dossier-roster-item{
  position:absolute!important;left:0!important;display:block!important;box-sizing:border-box;
  min-width:0;min-height:0;width:100%!important;margin:0!important;padding:0!important;
- overflow:hidden;border:0!important;border-radius:0!important;background:transparent!important;
+ overflow:hidden;border:1px solid rgba(188,160,106,.9)!important;border-radius:0!important;background:transparent!important;
  box-shadow:none!important;opacity:1;transform:none!important;transition:opacity .2s ease!important;
  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
  clip-path:polygon(0 0,100% 0,100% calc(100% - 2.14vw),0 100%);
@@ -265,15 +265,15 @@ body>.dossier-roster>.dossier-roster-item:hover{opacity:1!important}
 body>.dossier-roster>.dossier-roster-item:hover img{filter:saturate(.95) brightness(1)}
 body>.dossier-roster>.dossier-roster-item span{
  position:absolute;z-index:2;left:2px;right:2px;bottom:7px;
- color:#f0eee8;font:400 9px/1 Voltaire,sans-serif;letter-spacing:.035em;text-align:center;
- text-shadow:0 1px 5px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+ color:#f0eee8;font:400 clamp(7px,.72vw,9px)/1 Voltaire,sans-serif;letter-spacing:0;text-align:center;
+ text-shadow:0 1px 5px #000;white-space:nowrap;overflow:visible;text-overflow:clip;
  transform:rotate(-15deg);transform-origin:center center
 }
 
 /* Reserve the portrait rail's width for dossier content only; keep the artwork and its overlay full-bleed. */
 #postaci .character-display>.dossier-inner{
- width:calc(100% - 8vw)!important;max-width:none!important;box-sizing:border-box;
- margin-left:0!important;margin-right:8vw!important;
+ width:calc(100% - clamp(64px,8vw,120px))!important;max-width:none!important;box-sizing:border-box;
+ margin-left:0!important;margin-right:clamp(64px,8vw,120px)!important;
  padding-left:clamp(28px,4vw,56px)!important;
  padding-right:clamp(28px,5vw,76px)!important;
 }
