@@ -552,7 +552,7 @@ function open_(i){
    await panel.animate([
     {opacity:0,transform:"translateY(12px)",filter:"blur(2px)"},
     {opacity:1,transform:"translateY(0)",filter:"blur(0px)"}
-   ],{duration:680,easing:"cubic-bezier(.22,.7,.25,1)",fill:"forwards"}).finished;
+   ],{duration:1360,easing:"cubic-bezier(.22,.7,.25,1)",fill:"forwards"}).finished;
   }catch(_){}
   panel.style.opacity="1";panel.style.transform="none";
   card.style.visibility="";
@@ -657,7 +657,30 @@ function renderDossier(i){
   }catch(_){}
   restore();
  };
- roster.querySelectorAll("[data-character]").forEach(btn=>btn.addEventListener("click",()=>renderDossier(Number(btn.dataset.character))));
+ let rosterSwitching=false;
+ roster.querySelectorAll("[data-character]").forEach(btn=>btn.addEventListener("click",async()=>{
+  const next=Number(btn.dataset.character);
+  if(rosterSwitching||next===i)return;
+  rosterSwitching=true;
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduce){renderDossier(next);return;}
+  try{
+   await panel.animate([
+    {opacity:1,transform:"translateX(0)",filter:"blur(0px)"},
+    {opacity:0,transform:"translateX(-8px)",filter:"blur(1.5px)"}
+   ],{duration:220,easing:"ease-in",fill:"forwards"}).finished;
+   renderDossier(next);
+   panel.style.opacity="0";
+   panel.style.transform="translateX(8px)";
+   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+   await panel.animate([
+    {opacity:0,transform:"translateX(8px)",filter:"blur(1.5px)"},
+    {opacity:1,transform:"translateX(0)",filter:"blur(0px)"}
+   ],{duration:360,easing:"cubic-bezier(.22,.7,.25,1)",fill:"forwards"}).finished;
+  }catch(_){}
+  panel.style.opacity="1";panel.style.transform="none";
+  rosterSwitching=false;
+ }));
  const pop=panel.querySelector("#dossier-item-popover");
  const close=()=>{pop.hidden=true;panel.querySelectorAll(".dossier-slot").forEach(btn=>btn.setAttribute("aria-expanded","false"));};
  pop.querySelector(".dossier-popover-close").onclick=close;
