@@ -335,6 +335,8 @@ body>.dossier-roster>.dossier-roster-item span{
 
 <style>
 /* Restore the original dossier information and equipment geometry. */
+/* Raise the full statistics block while keeping its bottom alignment. */
+#postaci .dossier-info{position:relative;top:-32px!important}
 #postaci .dossier-inner{
  padding-right:calc(8vw + clamp(24px,3vw,48px))!important;
  padding-bottom:0!important;
@@ -595,7 +597,7 @@ function renderDossier(i){
   </div>
   <div class="dossier-stage">
    <section class="dossier-info">
-    <div class="dossier-info-title">Podstawowe statystyki</div>
+    
     <div class="dossier-vitals">
      <div class="dossier-vital"><b>${p.hp}</b><span>HP</span></div>
      <div class="dossier-vital"><b>${p.ac}</b><span>KP</span></div>
