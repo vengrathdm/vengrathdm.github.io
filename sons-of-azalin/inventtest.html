@@ -363,15 +363,16 @@ body>.dossier-roster>.dossier-roster-item span{
 }
 </style>
 <style>
-/* Replace the gallery in-place with the selected character dossier. */
+/* Accordion-card camera zoom transition. */
 #postaci.is-dossier>.wrap,#postaci.is-dossier>#acc{display:none!important}
-#postaci.is-dossier>#character-display{display:block!important;animation:dossier-replace-in 7.2s cubic-bezier(.2,.75,.2,1) both}
+#postaci.is-dossier>#character-display{display:block!important;animation:none!important}
 #postaci>#character-display[hidden]{display:none!important}
-@keyframes dossier-replace-in{from{opacity:0;transform:translateY(22px) scale(.985);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
-#postaci .p.dossier-selected{animation:gallery-choice-out 4.8s ease both}
-@keyframes gallery-choice-out{to{opacity:0;transform:scale(1.035);filter:blur(8px)}}
-@media(prefers-reduced-motion:reduce){#postaci.is-dossier>#character-display,.p.dossier-selected{animation:none!important}}
+.dossier-zoom-overlay{position:fixed!important;z-index:10001!important;margin:0!important;padding:0!important;overflow:hidden!important;transform-origin:top left!important;pointer-events:none!important;background:#080609!important;will-change:transform,border-radius}
+.dossier-zoom-overlay img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;opacity:1!important}
+.dossier-zoom-overlay:before{content:""!important;position:absolute!important;inset:0!important;z-index:1!important;background:linear-gradient(0deg,rgba(10,7,9,.92),rgba(10,7,9,.2) 60%,rgba(10,7,9,.05))!important}
+@media(prefers-reduced-motion:reduce){.dossier-zoom-overlay{display:none!important}}
 </style>
+
 </head>
 <body>
 <canvas id="embers"></canvas>
@@ -536,11 +537,30 @@ function dossierIcon(kind){
  return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(paths[kind]||paths.pack)+'</svg>';
 }
 function open_(i){
- const activate=()=>{
-  const selected=$("#acc .p[data-i='"+i+"']");
-  document.querySelectorAll("#acc .p").forEach(el=>el.classList.toggle("dossier-selected",el===selected));
-  $("#postaci").classList.add("is-dossier");
+ const activate=async()=>{
+  const section=$("#postaci"),card=$("#acc .p[data-i='"+i+"']");
+  if(!card)return;
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,rect=card.getBoundingClientRect();
+  const overlay=card.cloneNode(true);
+  overlay.className="dossier-zoom-overlay";
+  Object.assign(overlay.style,{left:rect.left+"px",top:rect.top+"px",width:rect.width+"px",height:rect.height+"px",transform:"none",flex:"none"});
+  overlay.removeAttribute("data-i");
+  document.body.appendChild(overlay);
+  card.style.visibility="hidden";
+  section.classList.add("is-dossier");
   renderDossier(i);
+  const panel=$("#character-display");
+  panel.hidden=false;panel.style.opacity="0";
+  const finish=()=>{overlay.remove();panel.style.opacity="1";card.style.visibility="";};
+  if(reduce){finish();return;}
+  const sx=window.innerWidth/rect.width,sy=window.innerHeight/rect.height;
+  try{
+   await overlay.animate([
+    {transform:"translate(0,0) scale(1)",borderRadius:"2px"},
+    {transform:"translate("+(-rect.left)+"px,"+(-rect.top)+"px) scale("+sx+","+sy+")",borderRadius:"0px"}
+   ],{duration:1800,easing:"cubic-bezier(.68,0,.22,1)",fill:"forwards"}).finished;
+   overlay.animate([{opacity:1},{opacity:0}],{duration:500,easing:"ease-out"}).onfinish=finish;
+  }catch(_){finish();}
  };
  if(cur!=="postaci"){go("postaci");setTimeout(activate,1100);return;}
  activate();
@@ -622,17 +642,32 @@ function renderDossier(i){
   roster.classList.toggle("dossier-roster--visible",visible);
  },{threshold:[0,.25,.5]});
  window.__dossierObserver.observe(panel);
- $("#dossier-back").onclick=()=>{
+ $("#dossier-back").onclick=async()=>{
   const section=$("#postaci"),panel=$("#character-display"),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const selected=$("#acc .p[data-i='"+i+"']");
   const restore=()=>{
-   panel.hidden=true;panel.replaceChildren();section.classList.remove("is-dossier");
    document.querySelectorAll("body>.dossier-roster").forEach(el=>el.remove());
    if(window.__dossierObserver)window.__dossierObserver.disconnect();
-   document.querySelectorAll("#acc .p").forEach(el=>el.classList.remove("dossier-selected"));
+   panel.hidden=true;panel.replaceChildren();panel.style.opacity="";
+   section.classList.remove("is-dossier");
+   document.querySelectorAll("#acc .p").forEach(el=>el.style.visibility="");
    $("#acc").scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
   };
-  if(reduce){restore();return;}
-  panel.animate([{opacity:1,transform:"translateY(0) scale(1)"},{opacity:0,transform:"translateY(18px) scale(.99)"}],{duration:3600,easing:"ease-in",fill:"forwards"}).onfinish=restore;
+  if(reduce||!selected){restore();return;}
+  const rect=selected.getBoundingClientRect(),overlay=document.createElement("div");
+  overlay.className="dossier-zoom-overlay";
+  const img=document.createElement("img");img.src=p.img||"";img.alt="";
+  overlay.appendChild(img);
+  Object.assign(overlay.style,{left:"0px",top:"0px",width:window.innerWidth+"px",height:window.innerHeight+"px",transform:"none"});
+  document.body.appendChild(overlay);
+  panel.style.opacity="0";
+  try{
+   await overlay.animate([
+    {transform:"translate(0,0) scale(1)",borderRadius:"0px"},
+    {transform:"translate("+rect.left+"px,"+rect.top+"px) scale("+rect.width/window.innerWidth+","+rect.height/window.innerHeight+")",borderRadius:"2px"}
+   ],{duration:1800,easing:"cubic-bezier(.68,0,.22,1)",fill:"forwards"}).finished;
+  }catch(_){}
+  overlay.remove();restore();
  };
  roster.querySelectorAll("[data-character]").forEach(btn=>btn.addEventListener("click",()=>renderDossier(Number(btn.dataset.character))));
  const pop=panel.querySelector("#dossier-item-popover");
