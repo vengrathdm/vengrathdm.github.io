@@ -54,8 +54,7 @@ async function boot(){
  const dlg=$("#dlg");dlg.addEventListener("click",e=>{if(e.target===dlg||e.target.closest(".x"))dlg.close()});
  const sessions=content.chronicle.sessions||[];
  $("#chron").innerHTML=sessions.map((s,i)=>'<details><summary><b>'+escapeHtml(s.title)+'</b><i>Sesja '+(s.sessionNumber??i+1)+'</i></summary><div>'+(s.description?'<p>'+escapeHtml(s.description)+'</p>':'')+((s.recordings||[]).filter(r=>r.url).map((r,j)=>'<a class="yt" href="'+escapeHtml(r.url)+'" target="_blank" rel="noopener">'+(s.recordings.filter(x=>x.url).length>1?'Nagranie, część '+(r.partNumber||j+1):'Nagranie sesji')+'</a>').join(""))+'</div></details>').join("");
- const STATUS=[{t:"Wątki otwarte",l:["Gdzie przebywa ojciec Pipy?","Czego wiedźma chce od korreda?","Ile włosów Zgrzyt sprzedał i komu?"]},{t:"Stronnictwa",l:["Wiedźma z bagien: trzyma korreda w klatce z włosów.","Xvarty: handlują kosmykami i długami.","Gildia Cyrulików z Silverymoon: wie więcej, niż mówi."]},{t:"Postęp kampanii",l:["Akt II, sesja 3 ukończona."],pr:35}];
- $("#board").innerHTML=STATUS.map(s=>'<section><h3>'+s.t+'</h3><ul>'+s.l.map(l=>'<li>'+l+'</li>').join("")+'</ul>'+(s.pr?'<div class="prog"><i style="width:'+s.pr+'%"></i></div>':"")+'</section>').join("");
+
 }
 boot().catch(e=>{console.error("Błąd ładowania kampanii:",e);$("#acc").textContent="Nie udało się wczytać postaci z katalogu.";$("#chron").textContent="Nie udało się wczytać kroniki sesji."});
 let map;
