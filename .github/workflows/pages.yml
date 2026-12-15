@@ -6,7 +6,6 @@ on:
       - main
     # The Pages assembler copies nearly all repository content, so keep a broad
     # source filter while excluding tooling and files that cannot affect the site.
-    # Re-include this workflow so changes to the deployment pipeline are tested.
     paths:
       - '**'
       - '!.github/**'
@@ -32,6 +31,37 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Detect which application builds are required
+        id: changes
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE_SHA: ${{ github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          if [[ "$EVENT_NAME" != "push" || -z "$BEFORE_SHA" || "$BEFORE_SHA" =~ ^0+$ ]]; then
+            echo "force=true" >> "$GITHUB_OUTPUT"
+            echo "vengrath_ui=true" >> "$GITHUB_OUTPUT"
+            echo "vnovel=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          changed="$(git diff --name-only "$BEFORE_SHA" "$HEAD_SHA")"
+          if grep -qE '^vengrath-ui/' <<< "$changed"; then
+            echo "vengrath_ui=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "vengrath_ui=false" >> "$GITHUB_OUTPUT"
+          fi
+
+          if grep -qE '^VVNovelMaker/' <<< "$changed"; then
+            echo "vnovel=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "vnovel=false" >> "$GITHUB_OUTPUT"
+          fi
+          echo "force=false" >> "$GITHUB_OUTPUT"
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -45,23 +75,42 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
+      # Vengrath UI's generated distribution is committed to the repository.
+      # Rebuild it only when its source changes; static-site edits reuse that distribution.
       - name: Install Vengrath UI dependencies
+        if: steps.changes.outputs.vengrath_ui == 'true'
         working-directory: vengrath-ui
         run: npm ci
 
       - name: Build Vengrath UI from the repository theme sources
+        if: steps.changes.outputs.vengrath_ui == 'true'
         working-directory: vengrath-ui
         run: npm run build
 
+      # VNovel Maker's dist is intentionally not committed. Cache it by source
+      # content so ordinary site edits can reuse it without running its build.
+      - name: Restore VNovel Maker build
+        id: vnovel-cache
+        uses: actions/cache@v4
+        with:
+          path: VVNovelMaker/dist
+          key: ${{ runner.os }}-vnovel-dist-${{ hashFiles('VVNovelMaker/**') }}
+
       - name: Install VNovel Maker dependencies
+        if: steps.changes.outputs.vnovel == 'true' || steps.changes.outputs.force == 'true' || steps.vnovel-cache.outputs.cache-hit != 'true'
         working-directory: VVNovelMaker
         run: npm ci
 
       - name: Typecheck and build VNovel Maker
+        if: steps.changes.outputs.vnovel == 'true' || steps.changes.outputs.force == 'true' || steps.vnovel-cache.outputs.cache-hit != 'true'
         working-directory: VVNovelMaker
         run: |
           npm run typecheck
           npm run build
+
+      - name: Verify cached VNovel Maker output
+        if: steps.changes.outputs.vnovel != 'true' && steps.changes.outputs.force != 'true' && steps.vnovel-cache.outputs.cache-hit == 'true'
+        run: test -f VVNovelMaker/dist/index.html
 
       - name: Assemble public site
         run: node scripts/build-pages.mjs
@@ -73,14 +122,14 @@ jobs:
           path: ~/.cache/ms-playwright
           key: ${{ runner.os }}-playwright-1.65.2-chromium
 
-      - name: Install Playwright and Chromium system dependencies
-        run: |
-          npm install --no-save --no-package-lock --ignore-scripts playwright@1.65.2
-          npx playwright install-deps chromium
+      - name: Install Playwright
+        run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.65.2
 
-      - name: Install Chromium browser
+      # Hosted runners already include most browser libraries. Only install the
+      # additional system packages when provisioning Chromium for a cold cache.
+      - name: Install Chromium and system dependencies
         if: steps.playwright-cache.outputs.cache-hit != 'true'
-        run: npx playwright install chromium
+        run: npx playwright install --with-deps chromium
 
       - name: Smoke-check built pages in Chromium
         run: node scripts/smoke-pages.mjs
