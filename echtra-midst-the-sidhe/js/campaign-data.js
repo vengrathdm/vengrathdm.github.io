@@ -3,7 +3,7 @@ function deepFreeze(value){if(value&&typeof value==="object"&&!Object.isFrozen(v
 const campaignData={characters:[
   {
     "n": "Feichin",
-    "k": "Jeleń o żółtych oczach · Żółte oczy · Blizna na ustach · Nie pije",
+    "k": "Nawracający się Abstynent",
     "img": "/echtra-midst-the-sidhe/res/portraits/feichin.png",
     "poleg": false,
     "status": "Aktywna",
@@ -33,7 +33,7 @@ const campaignData={characters:[
   },
   {
     "n": "Maeve",
-    "k": "Córka wiedźm · Kruki · Dziwne oczy · Nerwowa",
+    "k": "Córka Wiedźm",
     "img": "/echtra-midst-the-sidhe/res/portraits/maeve.png",
     "poleg": false,
     "status": "Aktywna",
@@ -63,7 +63,7 @@ const campaignData={characters:[
   },
   {
     "n": "Drogon",
-    "k": "Czarny smok w jelenich rogach · Dragonborn · Łuski w fiolet · Czujny",
+    "k": "Ambitny Czarownik",
     "img": "/echtra-midst-the-sidhe/res/portraits/drogon.png",
     "poleg": false,
     "status": "Aktywna",
@@ -93,7 +93,7 @@ const campaignData={characters:[
   },
   {
     "n": "Grunmor",
-    "k": "Starszy krasnolud o długiej brodzie · Krasnolud · Zielarz · Znawca kamienia",
+    "k": "Zmęczony Ojciec",
     "img": "/echtra-midst-the-sidhe/res/portraits/grunmor.png",
     "poleg": false,
     "status": "Aktywna",
@@ -121,7 +121,7 @@ const campaignData={characters:[
   },
   {
     "n": "Caiden",
-    "k": "Strażnik z Airthin · Airthin · Czarny Kruk · Miecze",
+    "k": "Naiwny Syn",
     "img": "/echtra-midst-the-sidhe/res/portraits/caden.png",
     "poleg": false,
     "status": "Aktywna",
@@ -151,7 +151,7 @@ const campaignData={characters:[
   },
   {
     "n": "Sigrun",
-    "k": "Elfka, druidka · Elfka · Druidka",
+    "k": "Doświadczona Druidka",
     "img": "/echtra-midst-the-sidhe/res/portraits/sigrun.png",
     "poleg": false,
     "status": "Aktywna",
