@@ -342,8 +342,8 @@ function renderDossier(i){
  },{threshold:[0,.25,.5]});
  window.__dossierObserver.observe(panel);
  window.__closeDossier=async()=>{
-  const section=$("#character-dialog"),panel=$("#character-display"),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const selected=$("#grid .character-card[data-i='"+i+"']");
+  const section=$("#character-dialog"),panel=$("#dialog-content"),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const selected=$("#grid .character-card[data-character-index='"+i+"']");
   const restore=()=>{
    document.querySelectorAll("body>.dossier-roster").forEach(el=>el.remove());
    if(window.__dossierObserver)window.__dossierObserver.disconnect();
