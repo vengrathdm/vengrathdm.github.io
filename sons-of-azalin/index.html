@@ -133,7 +133,7 @@ const MIEJSCA=[
 {n:"Rivalis",p:[72,28],t:"Dawny ośrodek szlachty, dziś zbiórka informatorów."},
 {n:"Góra Ghakis",p:[82,70],t:"Mówią, że pod nią trwa rytuał starszy niż królestwo."}];
 const STATUS={w:[["Sprawa zaginionych ksiąg",70],["Maskarada w Il Aluk",45],["Rytuał pod Ghakis",20]],f:[["Kargat","Policja króla-lisza. Słucha wszędzie, widzi wszystko."],["Cenzorzy Nartoku","Urzędnicy, którzy karzą za słowa."],["Ruch Ocalałych","Szepczą w piwnicach i drukują po nocy."]],o:["Imię Kasimira Drosa wykreślono z rejestrów.","Wiktor zna lokalizację tajnej drukarni.","Anselm nie złożył jeszcze trzeciej ofiary."]};
-const $=s=>document.querySelector(s),views=[...document.querySelectorAll(".view")],NAV=[["intro","Wstęp","I"],["postaci","Postacie","II"],["kronika","Kronika","III"],["mapa","Kampania","IV"],["status","Archiwum","V"]];
+const $=s=>document.querySelector(s),views=[...document.querySelectorAll(".view")],NAV=[["intro","Wstęp","I"],["postaci","Postacie","II"],["kronika","Kronika","III"],["mapa","Mapa","IV"],["status","Archiwum","V"]];
 $("#nav").innerHTML=NAV.map(([id,l,r])=>'<button class="seal" data-id="'+id+'"><i>'+r+'</i>'+l+'</button>').join("");
 $("#bars").innerHTML="<b></b>".repeat(7);const bars=[...document.querySelectorAll("#bars b")];let cur="intro",busy=false,mapInit=false;
 function show(id){const pg=$("#prog");if(pg)pg.style.display=id==="kronika"?"block":"none";views.forEach(v=>v.classList.toggle("on",v.id===id));document.querySelectorAll(".seal").forEach(s=>s.setAttribute("aria-current",s.dataset.id===id));$("#"+id).scrollTop=0;if(id==="mapa"&&typeof initDarkonMap==="function")initDarkonMap();}
@@ -214,7 +214,7 @@ function updateMapInspector(loc){
   const wrap=document.getElementById("mapLocSessions");wrap.replaceChildren();
   (loc.sessions||[]).forEach(number=>{
     const button=document.createElement("button");button.type="button";button.className="map-session-chip";button.textContent="Sesja "+number+" →";
-    button.addEventListener("click",()=>{go("kronika");});
+    button.addEventListener("click",()=>{go("kronika");setTimeout(()=>{const entry=[...document.querySelectorAll("#chron details")].find(item=>item.textContent.includes("Sesja "+number));if(entry){entry.open=true;entry.scrollIntoView({behavior:"smooth",block:"center"});}},950);});
     wrap.append(button);
   });
 }
