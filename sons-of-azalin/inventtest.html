@@ -280,18 +280,20 @@ body>.dossier-roster>.dossier-roster-item[aria-current="true"]{display:none!impo
 #postaci .dossier-slots{gap:clamp(19px,3.8vh,38px)!important;overflow:visible}
 #postaci .dossier-slot{
  width:58px!important;height:58px!important;min-height:0!important;padding:0!important;
- border:0!important;border-radius:50%!important;
- background:radial-gradient(circle at 34% 26%,rgba(198,216,248,.19),rgba(112,143,190,.075) 48%,rgba(9,15,29,.12) 76%,transparent 100%)!important;
- box-shadow:0 0 24px rgba(145,177,225,.09),inset 0 0 18px rgba(195,215,248,.08)!important;
- -webkit-backdrop-filter:blur(16px) saturate(1.25)!important;backdrop-filter:blur(16px) saturate(1.25)!important;
- outline:0!important;transform:none;transition:filter .2s ease,opacity .2s ease,scale .2s ease!important
+ border:1px solid rgba(198,216,248,.38)!important;border-radius:50%!important;
+ background:transparent!important;
+ box-shadow:0 0 18px rgba(145,177,225,.12),inset 0 0 10px rgba(195,215,248,.035)!important;
+ -webkit-backdrop-filter:blur(16px) saturate(1.15)!important;backdrop-filter:blur(16px) saturate(1.15)!important;
+ outline:0!important;transform:none;transition:filter .2s ease,opacity .2s ease,scale .2s ease,border-color .2s ease!important
 }
 #postaci .dossier-slot:before{display:none!important}
 #postaci .dossier-slot:hover,#postaci .dossier-slot[aria-expanded="true"]{
- border:0!important;background:radial-gradient(circle at 34% 26%,rgba(218,231,255,.28),rgba(126,164,218,.12) 52%,rgba(9,15,29,.16) 80%,transparent)!important;
- box-shadow:0 0 32px rgba(155,190,245,.2),inset 0 0 22px rgba(210,228,255,.13)!important;
+ border:1px solid rgba(218,231,255,.72)!important;background:transparent!important;
+ box-shadow:0 0 25px rgba(155,190,245,.22),inset 0 0 12px rgba(210,228,255,.07)!important;
  filter:brightness(1.25);scale:1.08
 }
+#postaci .dossier-slots--left{position:relative;left:20%}
+#postaci .dossier-slots--right{position:relative;left:-20%}
 #postaci .dossier-slot svg{width:29px!important;height:29px!important;filter:drop-shadow(0 0 8px currentColor)}
 #postaci .dossier-slots--left .dossier-slot:nth-child(1){translate:-13px -9px}
 #postaci .dossier-slots--left .dossier-slot:nth-child(2){translate:12px 3px}
