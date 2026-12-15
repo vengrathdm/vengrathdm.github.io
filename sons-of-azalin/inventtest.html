@@ -489,11 +489,11 @@ function renderDossier(i){
  const layoutRoster=()=>{
   const items=[...roster.querySelectorAll(".dossier-roster-item")],count=items.length;
   const viewportHeight=window.innerHeight,overlap=Math.min(window.innerWidth*.0214,viewportHeight*.08);
-  const step=count>1?(viewportHeight-overlap)/(count-1):viewportHeight;
+  const step=count>0?viewportHeight/count:viewportHeight;
   const tileHeight=count>1?step+overlap:viewportHeight;
   items.forEach((item,index)=>{
    item.style.top=(index*step)+"px";
-   item.style.height=(index===count-1?viewportHeight-index*step:tileHeight)+"px";
+   item.style.height=(index===count-1?step:tileHeight)+"px";
    item.style.zIndex=String(count-index);
   });
  };
