@@ -53,6 +53,9 @@ function mountNavbar(manifest,
 accent){const nav=el("div",
   "subpage-navbar barber-navbar-mount");
 
+  nav.setAttribute("role","navigation");
+  nav.setAttribute("aria-label","Nawigacja kampanii");
+
   const left=el("div",
   "subpage-navbar__left");
 
@@ -66,55 +69,45 @@ accent){const nav=el("div",
   right.setAttribute("aria-label",
   "Sekcje kampanii");
 
-  const sections=[["Kampania",
+  const sections=[["Kampania","campaign"],["Postaci","characters"],["Kronika","chronicle"]];
 
-  "campaign"],
-
-  ["Postaci",
-
-  "characters"],
-
-  ["Kronika",
-
-  "chronicle"]];
-
-  const buttons=sections.map(([label,
-  id],
-  i)=>{const b=el("button",
-    "subpage-navbar-button",
-    label);
+  const buttons=sections.map(([label,id],i)=>{const b=el("button","subpage-navbar-button",label);
     b.type="button";
     b.dataset.section=id;
-    b.style.setProperty("--section-color",
-    accent);
-    b.setAttribute("aria-pressed",
-    String(i===0));
-    b.addEventListener("click",
-    ()=>select(id));
+    b.setAttribute("aria-controls",id);
+    b.setAttribute("aria-pressed",String(i===0));
+    b.addEventListener("click",(event)=>{event.preventDefault();event.stopPropagation();select(id)});
     right.append(b);
     return b});
 
-  function select(id){document.querySelectorAll("[data-page-section]").forEach(s=>s.hidden=s.dataset.pageSection!==id);
+  function select(id){
+    const target=document.querySelector('[data-page-section="'+id+'"]');
+    if(!target)return;
+    document.querySelectorAll("[data-page-section]").forEach(s=>{
+      const active=s.dataset.pageSection===id;
+      s.hidden=!active;
+      s.style.setProperty("display",active?"block":"none","important");
+    });
+    buttons.forEach(b=>{
+      const active=b.dataset.section===id;
+      b.setAttribute("aria-pressed",String(active));
+      if(active)b.setAttribute("aria-current","page");
+      else b.removeAttribute("aria-current");
+    });
+    nav.dispatchEvent(new CustomEvent("vengrath:sectionchange",{bubbles:true,detail:{section:id}}));
+  }
 
-    buttons.forEach(b=>b.setAttribute("aria-pressed",
-    String(b.dataset.section===id)));
-
-    nav.dispatchEvent(new CustomEvent("vengrath:sectionchange",
-    {bubbles:true,
-      detail:{section:id}}))}nav.append(left,
-  right);
-
+  nav.append(left,right);
   document.body.prepend(nav);
-
-  const update=()=>nav.classList.toggle("is-scrolled",
-  scrollY>12);
-
+  const update=()=>nav.classList.toggle("is-scrolled",window.scrollY>12);
   update();
-
-  window.addEventListener("scroll",
-  update,
-  {passive:true});
-
+  window.addEventListener("scroll",update,{passive:true});
+  buttons.forEach(button=>button.addEventListener("keydown",event=>{
+    if(event.key!=="ArrowDown"&&event.key!=="ArrowUp")return;
+    event.preventDefault();
+    const current=buttons.indexOf(button);
+    buttons[(current+(event.key==="ArrowDown"?1:buttons.length-1))%buttons.length].focus();
+  }));
   select("campaign")}
 async function renderGallery(container,
 ids){const [cr,
