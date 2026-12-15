@@ -39,6 +39,7 @@ jobs:
               "curse-of-strahd/Mapa/data/regions.json",
               "bereft/Mapa/data/regions.json",
               "kyrrahs-adventure/Mapa/data/regions.json",
+              "heroes-of-drakkenheim/Mapa/data/regions.json",
           }
           target_path = os.environ.get("TARGET_PATH", "")
           if target_path not in allowed_targets:

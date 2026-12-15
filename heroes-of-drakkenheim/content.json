@@ -1,46 +1,123 @@
 {
+  "schemaVersion": 1,
   "campaign": {
-    "kicker": "D&D · BOHATEROWIE RUIN",
+    "kicker": "D&D 5e · Bohaterowie ruin · Archiwum wyprawy",
     "title": "Heroes of Drakkenheim",
     "lead": "Drakkenheim nie daje prostych odpowiedzi. Wśród skażonych ruin, ścierających się frakcji i pozostałości katastrofy bohaterowie muszą zdecydować, jakiej przyszłości warto bronić.",
-    "introTitle": "Heroes of Drakkenheim",
+    "introTitle": "Miasto jako żywy problem.",
     "introParagraphs": [
       "Drakkenheim jest miastem, które nie potrafi umrzeć — i nie pozwala żyć bez ceny. Skażenie przenika ulice, a frakcje próbują narzucić własną wizję tego, co powinno powstać na miejscu dawnej stolicy.",
       "W tej historii bohaterstwo nie oznacza wyłącznie pokonania potworów. To również wybór sojuszy, odpowiedzialność za ludzi i decyzja, komu przypadnie prawo do kształtowania przyszłości miasta.",
       "Każdy zdobyty sekret może stać się przewagą, przekleństwem albo argumentem w konflikcie, którego nie da się rozstrzygnąć samym mieczem."
     ],
     "dossier": [
-      [
-        "MIEJSCE",
-        "DRAKKENHEIM"
-      ],
-      [
-        "ZAGROŻENIE",
-        "SKAŻENIE · FRAKCJE"
-      ],
-      [
-        "STAWKA",
-        "PRZYSZŁOŚĆ MIASTA"
-      ],
-      [
-        "TON",
-        "GOTYCKA FANTASY"
-      ],
-      [
-        "STATUS",
-        "UKOŃCZONA"
-      ]
+      { "label": "Miejsce", "value": "Drakkenheim · Ruiny dawnej stolicy" },
+      { "label": "Zagrożenie", "value": "Skażenie Delerium · Rywalizacja frakcji" },
+      { "label": "Stawka", "value": "Przyszłość miasta i dziedzictwo rodu" },
+      { "label": "Ton", "value": "Gotycka fantasy · Kronika terenowa" },
+      { "label": "Status", "value": "Ukończona (9 poległych śmiałków)" }
     ],
-    "partyTitle": "Miasto jako żywy problem.",
-    "partyDescription": "",
-    "partyImage": "/heroes-of-drakkenheim/res/graphics/archive-image.jpg"
+    "partyTitle": "Kronika ruin pod fioletową mgłą",
+    "partyDescription": "Szkice terenowe i zachowany malunek z wypraw drużyny w głąb spowitego mgłą Wewnętrznego Miasta.",
+    "partyImage": "/heroes-of-drakkenheim/res/graphics/archive-image.jpg",
+    "playlistUrl": "https://www.youtube.com/playlist?list=PL-Lm83myvu0gBFw0xXSuH_wkSsoMBIeBv"
   },
-  "characters": {
-    "kicker": "AKTA / POSTACIE",
+  "contaminationStages": [
+    {
+      "level": 1,
+      "title": "1. Pierwsze dreszcze mgły",
+      "intensity": 0.25,
+      "percent": 17,
+      "symptom": "Metaliczny posmak na języku, chłód w opuszkach palców i łagodne mdłości wywołane pyłem Delerium.",
+      "effect": "Utrata połowy naturalnej szybkości regeneracji podczas krótkich odpoczynków; objawy łatwe do zignorowania na obrzeżach miasta."
+    },
+    {
+      "level": 2,
+      "title": "2. Fioletowe żyły na dłoniach",
+      "intensity": 0.4,
+      "percent": 34,
+      "symptom": "Pod skórą zaczynają prześwitywać drobne ametystowe nitki, a w snach pojawiają się dalekie dzwony zamku Drakken.",
+      "effect": "Wszystkie testy atrybutów są wyraźnie utrudnione przez drżenie rąk i migreny od bliskiej obecności kryształów."
+    },
+    {
+      "level": 3,
+      "title": "3. Złamanie oddechu",
+      "intensity": 0.56,
+      "percent": 50,
+      "symptom": "Oddech staje się płytki, a rany zadane w mgle przestają zasklepiać się pod zwykłymi zaklęciami leczącymi.",
+      "effect": "Magia uzdrawiająca traci skuteczność, a każdy kolejny krok w głąb krateru wymaga oporu woli."
+    },
+    {
+      "level": 4,
+      "title": "4. Pierwsza mutacja ciała",
+      "intensity": 0.72,
+      "percent": 67,
+      "symptom": "Kości wydłużają się nienaturalnie lub pod skórą wykwitają kruche odłamki krystalicznego szkliwa.",
+      "effect": "Pojawia się trwała, nieprzewidywalna mutacja — dokładnie ten próg, który odnotowano w aktach Gustava oraz Irrhina."
+    },
+    {
+      "level": 5,
+      "title": "5. Szept z głębi Krateru",
+      "intensity": 0.88,
+      "percent": 84,
+      "symptom": "Wzrok widzi ślady zaklęć i echa dawnych mieszkańców w miejscach, gdzie stoją wyłącznie spalone mury.",
+      "effect": "Ciało słabnie krytycznie, a umysł musi stawiać opór pokusie zejścia bezpośrednio na dno leja."
+    },
+    {
+      "level": 6,
+      "title": "6. Przemiana w monstrum",
+      "intensity": 1.0,
+      "percent": 100,
+      "symptom": "Człowieczeństwo rozpuszcza się w ametystowej mgle, a dawny bohater staje się bezrozumną istotą ruin.",
+      "effect": "Nieodwracalna utrata postaci — ostatnia przestroga dla każdego, kto lekceważy zegar skażenia."
+    }
+  ],
+  "factions": [
+    {
+      "id": "fac-silver",
+      "name": "Srebrny Zakon",
+      "motto": "Ogień oczyści wszystko, co splugawił kryształ",
+      "stance": "Całkowite zniszczenie Delerium",
+      "tension": 88,
+      "goal": "Rycerze Świętego Płomienia patrolują drogi wjazdowe, polują na potwory oraz palą odnalezione odłamki, wspomagani m.in. przez najemników takich jak Serrell Allemard."
+    },
+    {
+      "id": "fac-lanterns",
+      "name": "Kapturowe Latarnie",
+      "motto": "Prawowity porządek przetrwa każdą mgłę",
+      "stance": "Ścisła kwarantanna i kontrola",
+      "tension": 79,
+      "goal": "Zdyscyplinowane oddziały dawnej straży miejskiej i zwiadowców utrzymują przyczółki oraz pilnują bram przed chaosem."
+    },
+    {
+      "id": "fac-academy",
+      "name": "Akademia Ametystu",
+      "motto": "Wiedza nie zna zakazanych źródeł",
+      "stance": "Pozyskiwanie i badanie kryształów",
+      "tension": 74,
+      "goal": "Czarodzieje badający kryształową energię oferują hojne kontrakty śmiałkom gotowym sprowadzać czyste bryły Delerium ze strefy zero."
+    },
+    {
+      "id": "fac-fire",
+      "name": "Wyznawcy Upadającego Ognia",
+      "motto": "W blasku rany kryje się odrodzenie",
+      "stance": "Sakrament wchłonięcia kryształu",
+      "tension": 66,
+      "goal": "Pielgrzymi wierzą, że Delerium jest boską iskrą ratującą dusze przed nadchodzącą ciemnością."
+    },
+    {
+      "id": "fac-queens",
+      "name": "Ludzie Królowej",
+      "motto": "Każdy skarb ma swojego nowego właściciela",
+      "stance": "Przemyt i szantaż bez skrupułów",
+      "tension": 85,
+      "goal": "Podziemne gangi z Buckle Down Row kontrolowały szmugiel w Tonsbergu i Drakkenheim — to wśród nich Memnith szukał dawnych znajomości."
+    }
+  ],
+  "featuredFallen": ["char-0250", "char-0251", "char-0205", "char-0270"],
+  "charactersMeta": {
     "title": "Bohaterowie ruin",
-    "description": "Postacie przypisane w rejestrze do kampanii Heroes of Drakkenheim.",
-    "groupTitle": "Poległe",
-    "groupDescription": "Postacie oznaczone w rejestrze jako martwe.",
+    "description": "Dziewięciu śmiałków z rejestru kampanii Heroes of Drakkenheim — każda z tych historii zakończyła się w spowitych mgłą murach miasta.",
     "characterIds": [
       "char-0134",
       "char-0146",
@@ -51,13 +128,182 @@
       "char-0250",
       "char-0251",
       "char-0270"
+    ],
+    "fallbackCharacters": [
+      {
+        "id": "char-0134",
+        "character": "Maragul",
+        "player": "Rezus",
+        "race": "Half-Orc",
+        "classes": ["Barbarian"],
+        "status": "Martwa",
+        "portrait": "/core/portraits/char-0134.webp",
+        "history": "Brak zapisków.",
+        "achievementIds": []
+      },
+      {
+        "id": "char-0146",
+        "character": "Faeyra",
+        "player": "Goku94",
+        "race": "Elf",
+        "classes": ["Ranger"],
+        "status": "Martwa",
+        "portrait": "/core/portraits/char-0146.webp",
+        "history": "Brak zapisków.",
+        "achievementIds": []
+      },
+      {
+        "id": "char-0187",
+        "character": "Eris",
+        "player": "vissara",
+        "race": "Harengon",
+        "classes": ["Sorcerer"],
+        "status": "Martwa",
+        "portrait": "/core/portraits/char-0187.webp",
+        "history": "Brak zapisków.",
+        "achievementIds": []
+      },
+      {
+        "id": "char-0205",
+        "character": "Gustav",
+        "player": "Hansik",
+        "race": "Human",
+        "classes": ["Cleric"],
+        "status": "Martwa",
+        "portrait": "/core/portraits/char-0205.webp",
+        "history": "Brak zapisków.",
+        "achievementIds": ["mutant"]
+      },
+      {
+        "id": "char-0209",
+        "character": "Raric",
+        "player": "Hansik",
+        "race": "Human",
+        "classes": ["Rogue"],
+        "status": "Martwa",
+        "portrait": "/core/portraits/char-0209.webp",
+        "history": "Brak zapisków.",
+        "achievementIds": []
+      },
+      {
+        "id": "char-0210",
+        "character": "Tarkin Kirhoff",
+        "player": "Hansik",
+        "race": "Human",
+        "classes": ["Cleric"],
+        "status": "Martwa",
+        "portrait": "/core/portraits/char-0210.webp",
+        "history": "Brak zapisków.",
+        "achievementIds": []
+      },
+      {
+        "id": "char-0250",
+        "character": "Memnith",
+        "player": "koksuvi",
+        "race": "Fairy",
+        "classes": ["Bard"],
+        "status": "Martwa",
+        "portrait": "/core/portraits/char-0250.webp",
+        "history": "Memnith żył w Drakkenheim, po jego zniszczeniu uciekł do Tonsberga. Po ustabilizowaniu swojego życia poprzez oszukiwanie lokalnej szlachty oraz kradzieże wyruszył on spowrotem by odzyskać magiczną lutnię – heirloom jego rodziny. Ma on w Drakkenheim kontakty z  ludźmi z Queen’s Men ze względu na jego działania w Tonsbergu. Skarby i złoto są dla niego priorytetem i kolejnym celem w Drakkenheim. Zmarł na pierwszej sesji, uwięziony w zatkanej studni, oblężony przez zombie Oscara Yorena.",
+        "achievementIds": []
+      },
+      {
+        "id": "char-0251",
+        "character": "Serrell Allemard",
+        "player": "koksuvi",
+        "race": "Human",
+        "classes": ["Fighter"],
+        "status": "Martwa",
+        "portrait": "/core/portraits/char-0251.webp",
+        "history": "Serrell, ostatni z rodu Allemard, powrócił do Drakkenheim by odzyskać rodowy miecz, który pozostał w mieście i podobno był bardzo potężny, oraz odzyskać skarby które mogły pozostać w pozostałościach posiadłości jego rodu. Chce użyć tego miecza, by zdobyć zasługi, złoto i odbudować swój ród. Jego ród wymarł gdy w drakkenheim uderzył meteoryt. Miał on znajomości w srebrnym zakonie co dało mu pracę jako najemnik u nich po dotarciu do miasta.",
+        "achievementIds": []
+      },
+      {
+        "id": "char-0270",
+        "character": "Irrhin Medxiros",
+        "player": "MustHard",
+        "race": "Dragonborn",
+        "classes": ["Paladin"],
+        "status": "Martwa",
+        "portrait": "/core/portraits/char-0270.webp",
+        "history": "Brak zapisków.",
+        "achievementIds": ["mutant"]
+      }
     ]
   },
-  "chronicle": {
-    "kicker": "KRONIKA",
-    "title": "Heroes of Drakkenheim",
-    "description": "Otwórz playlistę, aby obejrzeć materiały z kampanii.",
-    "playlistLabel": "▶ ODTWÓRZ PLAYLISTĘ",
-    "sessions": []
+  "status": {
+    "badge": "Kampania zamknięta · Zachowane archiwum",
+    "headline": "Ruiny pochłonęły dziewięciu śmiałków",
+    "summary": "Zapis kampanii Heroes of Drakkenheim pozostaje zamkniętym dokumentem terenowym: dziewięć kart poległych bohaterów, pięć ścierających się frakcji oraz pełna playlista nagrań wideo.",
+    "metrics": [
+      { "value": "9", "label": "Poległych bohaterów" },
+      { "value": "2", "label": "Udokumentowane mutacje" },
+      { "value": "5", "label": "Frakcji w ruinach" },
+      { "value": "Ukończona", "label": "Status kroniki" }
+    ],
+    "domainTensions": [
+      {
+        "name": "Stężenie Mgły Delerium w Śródmieściu",
+        "percent": 94,
+        "detail": "Wnętrze murów otacza ciągła fioletowa zawiesina wokół Krateru Meteorytu."
+      },
+      {
+        "name": "Konflikt Srebrnego Zakonu i Akademii",
+        "percent": 86,
+        "detail": "Patrole niszczące odłamki nie ustają wobec apetytu badaczy z Akademii Ametystu."
+      },
+      {
+        "name": "Zagrożenie ze strony Oscara Yorena",
+        "percent": 78,
+        "detail": "Zaułki na obrzeżach i studnie starej apteki pozostają opanowane przez ożywieńców."
+      },
+      {
+        "name": "Rozpad dawnej arystokracji miasta",
+        "percent": 91,
+        "detail": "Ostatni spadkobiercy rodów jak Allemard zmuszeni są wracać na ruiny jako najemnicy."
+      }
+    ],
+    "checklist": [
+      {
+        "id": "arch-chars",
+        "title": "Zarchiwizowano akta wszystkich dziewięciu postaci graczy",
+        "note": "Portrety, klasy, gracze oraz odnotowane mutacje Gustava i Irrhina."
+      },
+      {
+        "id": "arch-yt",
+        "title": "Zachowano pełną playlistę nagrań wideo na YouTube",
+        "note": "Bezpośredni odnośnik w sekcji Kronika oraz na głównym pasku wyprawy."
+      },
+      {
+        "id": "arch-map",
+        "title": "Odtworzono mapę Drakkenheim z siatką hexów i strefami skażenia",
+        "note": "Krater, Zamek Drakken, Katedra Świętej Vitruvii i bramy miasta."
+      },
+      {
+        "id": "arch-audio",
+        "title": "Podpięto motyw dźwiękowy kampanii",
+        "note": "Oryginalne nagranie tła gotowe do odtwarzania w panelu bocznym."
+      }
+    ],
+    "acts": [
+      {
+        "number": "Etap I",
+        "title": "Przedmieścia i Studnia Yorena",
+        "status": "Zamknięty",
+        "summary": "Pierwsze zejścia na skraj ruin, kontakty z Ludźmi Królowej i Srebrnym Zakonem oraz śmierć Memnitha w oblężonej studni."
+      },
+      {
+        "number": "Etap II",
+        "title": "Ulice Wewnętrznego Miasta",
+        "status": "Zamknięty",
+        "summary": "Wyprawy pod gęstniejącym opadem kryształowej mgły, pierwsze trwałe mutacje oraz walka o ocalałe pamiątki rodowe."
+      },
+      {
+        "number": "Etap III",
+        "title": "Cena Delerium",
+        "status": "Epilog archiwalny",
+        "summary": "Bilans strat drużyny i zamknięcie księgi — wszystkie dziewięć imion wpisanych do rejestru poległych w Drakkenheim."
+      }
+    ]
   }
 }

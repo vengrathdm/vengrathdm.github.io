@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "metadata": {
+    "id": "heroes-of-drakkenheim",
+    "name": "Drakkenheim — Heroes of Drakkenheim",
+    "mapId": "drakkenheim-map",
+    "updatedAt": "2026-12-15"
+  },
+  "regions": {
+    "political": [
+      {
+        "id": "reg-strefa-krateru",
+        "name": "Strefa Głębokiego Skażenia",
+        "color": "#5c436b",
+        "description": "Śródmieście wokół Krateru Meteorytu spowite najgęstszą mgłą Delerium.",
+        "fillStyle": "hatch",
+        "hexes": [
+          "A1:2122", "A1:2222", "A1:2322",
+          "A1:2123", "A1:2223", "A1:2323",
+          "A1:2124", "A1:2224", "A1:2324"
+        ]
+      },
+      {
+        "id": "reg-miasto-zewnetrzne",
+        "name": "Miasto Zewnętrzne i Przedmieścia",
+        "color": "#232d26",
+        "description": "Okolice Bramy Królewskiej, Zaułków i Starych Aptek na styku wpływów frakcji.",
+        "fillStyle": "tint",
+        "hexes": [
+          "A1:1221", "A1:1321", "A1:1421",
+          "A1:1222", "A1:1322", "A1:1422",
+          "A1:1223", "A1:1323", "A1:1423"
+        ]
+      }
+    ],
+    "geographical": [
+      {
+        "id": "geo-drann",
+        "name": "Dolina Rzeki Drann",
+        "color": "#47565a",
+        "description": "Główna arteria wodna dzieląca Drakkenheim i niosąca pył z górnego biegu.",
+        "fillStyle": "tint",
+        "hexes": [
+          "A1:1820", "A1:1721", "A1:1622", "A1:1524", "A1:1426", "A1:1328"
+        ]
+      }
+    ]
+  },
+  "markers": [
+    {
+      "id": "pin-krater",
+      "name": "Krater Meteorytu",
+      "style": "ruin",
+      "color": "#9f79b2",
+      "description": "Źródło kryształowej katastrofy oraz najgęstszych wyziewów mgły w mieście.",
+      "hex": "A1:2223"
+    },
+    {
+      "id": "pin-zamek-drakken",
+      "name": "Zamek Drakken",
+      "style": "landmark",
+      "color": "#5c436b",
+      "description": "Dawna twierdza królewska górująca nad chmurą skażenia po północnej stronie miasta.",
+      "hex": "A1:1910"
+    },
+    {
+      "id": "pin-katedra",
+      "name": "Katedra Świętej Vitruvii",
+      "style": "landmark",
+      "color": "#47565a",
+      "description": "Zrujnowana świątynia będąca punktem spornym między Srebrnym Zakonem a pielgrzymami.",
+      "hex": "A1:2419"
+    },
+    {
+      "id": "pin-ogrody",
+      "name": "Ogrody Królowej",
+      "style": "natural",
+      "color": "#232d26",
+      "description": "Zarośnięte pałacowe tarasy w cieniu wzgórza zamkowego.",
+      "hex": "A1:1514"
+    },
+    {
+      "id": "pin-stare-miasto",
+      "name": "Stare Miasto i Studnia Yorena",
+      "style": "settlement",
+      "color": "#5c436b",
+      "description": "Okolica starego zaplecza alchemicznego Oscara Yorena — miejsce śmierci Memnitha na pierwszej sesji.",
+      "hex": "A1:1419"
+    },
+    {
+      "id": "pin-wieza-zegarowa",
+      "name": "Wieża Zegarowa",
+      "style": "landmark",
+      "color": "#47565a",
+      "description": "Punkt orientacyjny w pobliżu przejść nad rzeką Drann.",
+      "hex": "A1:1721"
+    },
+    {
+      "id": "pin-dzielnica-swiatynna",
+      "name": "Dzielnica Świątynna",
+      "style": "ruin",
+      "color": "#232d26",
+      "description": "Zniszczone kwartały między rzeką a środkowymi bramami.",
+      "hex": "A1:1623"
+    },
+    {
+      "id": "pin-rzeka-drann",
+      "name": "Przeprawa na Rzece Drann",
+      "style": "natural",
+      "color": "#47565a",
+      "description": "Mosty i zerwane nabrzeża łączące zachodnią oraz wschodnią część ruin.",
+      "hex": "A1:1820"
+    },
+    {
+      "id": "pin-gniazdo-szczurow",
+      "name": "Gniazdo Szczurów",
+      "style": "ruin",
+      "color": "#9f79b2",
+      "description": "Niebezpieczne zapadliska na południowo-wschodnim skraju przedmieść.",
+      "hex": "A1:2627"
+    }
+  ],
+  "routes": [
+    {
+      "id": "route-przedmiescia",
+      "from": "pin-stare-miasto",
+      "to": "pin-wieza-zegarowa",
+      "label": "Podejście znad Rzeki Drann",
+      "color": "#232d26"
+    },
+    {
+      "id": "route-krater",
+      "from": "pin-wieza-zegarowa",
+      "to": "pin-krater",
+      "label": "Zejście w głąb Mgły",
+      "color": "#9f79b2"
+    },
+    {
+      "id": "route-zamek",
+      "from": "pin-ogrody",
+      "to": "pin-zamek-drakken",
+      "label": "Podejście pod Zamek Drakken",
+      "color": "#5c436b"
+    }
+  ]
+}
