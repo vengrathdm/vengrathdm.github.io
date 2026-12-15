@@ -1,0 +1,165 @@
+{
+  "bounds": {
+    "width": 1600,
+    "height": 1040
+  },
+  "regions": [
+    {
+      "id": "cień-avernusa",
+      "name": "Cień Zamku Avernus",
+      "color": "#c92a33",
+      "description": "Bazaltowe szczyty Gór Nędzy spowite wieczną czerwienią zaćmienia. Stąd Dobry Król Azalin sprawuje pieczę nad każdą przysięgą złożoną w Darkonie.",
+      "coords": [
+        [870, 1020],
+        [895, 1360],
+        [750, 1445],
+        [635, 1295],
+        [670, 1085],
+        [785, 980]
+      ]
+    },
+    {
+      "id": "pasmo-kargatu",
+      "name": "Pasmo Kargatu",
+      "color": "#c99b44",
+      "description": "Rozległa sieć garnizonów, tajnych kancelarii cenzorów i katakumb wokół Il Aluk oraz Kargu, gdzie agenci wampirycznej policji pilnują pamięci poddanych.",
+      "coords": [
+        [625, 860],
+        [640, 1180],
+        [455, 1370],
+        [215, 1345],
+        [240, 1020],
+        [445, 845]
+      ]
+    },
+    {
+      "id": "mayvin-hollowmere",
+      "name": "Okolice Mayvin i Hollowmere",
+      "color": "#7e9bb0",
+      "description": "Żyzne, lecz milczące doliny środkowego biegu rzeki Vuchar. Za fasadą spokojnych miasteczek i magnackich maskarad kryją się donosy Kargatu.",
+      "coords": [
+        [675, 395],
+        [685, 650],
+        [485, 660],
+        [330, 560],
+        [375, 420],
+        [545, 365]
+      ]
+    },
+    {
+      "id": "czerwony-las",
+      "name": "Czerwony Las",
+      "color": "#a8242b",
+      "description": "Prastara puszcza, której kora i igliwie chłoną światło księżyca jak zakrzepła krew. Nawet patrole królewskie nie zapuszczają się tu po zmroku bez pochodni i srebrem kutych ostrzy.",
+      "coords": [
+        [520, 550],
+        [535, 790],
+        [395, 815],
+        [350, 625],
+        [425, 520]
+      ]
+    },
+    {
+      "id": "rubieze-corvii",
+      "name": "Rubieże Corvii",
+      "color": "#8f7a56",
+      "description": "Południowe pogranicze dróg handlowych i warownych przysiółków, na których szlak drużyny urwał się pośród intryg oraz rozłamu.",
+      "coords": [
+        [310, 620],
+        [320, 880],
+        [135, 865],
+        [150, 580],
+        [240, 545]
+      ]
+    }
+  ],
+  "trail": [
+    [578, 540],
+    [445, 665],
+    [355, 712],
+    [225, 738]
+  ],
+  "locations": [
+    {
+      "id": "zamek-avernus",
+      "name": "Zamek Avernus",
+      "category": "Siedziba władzy",
+      "tone": "crimson",
+      "coords": [768, 1225],
+      "sessions": [],
+      "description": "Mroczna cytadela wykuta w obsydianowych graniach, z której Azalin Rex spogląda w kryształową kulę. Tu trafiają zarekwirowane księgi i zakazane imiona."
+    },
+    {
+      "id": "il-aluk",
+      "name": "Il Aluk — Nekropolia",
+      "category": "Miejsce grozy",
+      "tone": "crimson",
+      "coords": [528, 948],
+      "sessions": [],
+      "description": "Dawna stolica nad rzeką Vuchar, spowita całunem martwej ciszy i zimnej mgły. Mówi się, że echo Sali Patentowej sięga aż pod jej spękane mury."
+    },
+    {
+      "id": "mayvin",
+      "name": "Mayvin",
+      "category": "Ślad drużyny",
+      "tone": "gold",
+      "coords": [578, 540],
+      "sessions": ["S004", "S005", "S006"],
+      "description": "Miasteczko spięte dzwonnicą i urzędowymi dekretami, gdzie agenci Kargatu wdarli się nocą pod strzechy, łamiąc ostatnie złudzenia o bezpieczeństwie."
+    },
+    {
+      "id": "czerwony-las",
+      "name": "Czerwony Las",
+      "category": "Ślad drużyny",
+      "tone": "crimson",
+      "coords": [445, 665],
+      "sessions": ["S007"],
+      "description": "Gęsty bór między Mayvin a posiadłością Hollowmere. Pod koronami o barwie rdzy i szkarłatu każdy krok ma swoją cenę."
+    },
+    {
+      "id": "hollowmere",
+      "name": "Posiadłość Hollowmere",
+      "category": "Ślad drużyny",
+      "tone": "gold",
+      "coords": [355, 712],
+      "sessions": ["S008", "S009"],
+      "description": "Arystokratyczny dwór pełen maskarad, rodowych tajemnic i mrocznych paktów, w którego salonach lord Hollowmere ważył los przybyszów."
+    },
+    {
+      "id": "corvia",
+      "name": "Corvia",
+      "category": "Ślad drużyny",
+      "tone": "gold",
+      "coords": [225, 738],
+      "sessions": ["S010", "S011"],
+      "description": "Południowy przyczółek na trasie ucieczki. Ostatnie znane miejsce z zapisków kroniki przed rozpadem drużyny."
+    },
+    {
+      "id": "martira-bay",
+      "name": "Martira Bay",
+      "category": "Placówka Kargatu",
+      "tone": "steel",
+      "coords": [495, 286],
+      "sessions": [],
+      "description": "Mglisty port u ujścia rzeki Vuchar do Morza Smutków, w którym celnicy i tajna policja kontrolują każdy list oraz przybysza zza mgieł."
+    },
+    {
+      "id": "karg",
+      "name": "Karg",
+      "category": "Placówka Kargatu",
+      "tone": "steel",
+      "coords": [295, 1285],
+      "sessions": [],
+      "description": "Południowo-wschodnia twierdza i kuźnia żelaznej dyscypliny tajnej policji, gdzie przesłuchania kończą się wykreśleniem pamięci."
+    },
+    {
+      "id": "nevuchar-springs",
+      "name": "Nevuchar Springs",
+      "category": "Miejsce grozy",
+      "tone": "steel",
+      "coords": [840, 1185],
+      "sessions": [],
+      "description": "Północne źródła pośród lodowatej mgły, skąd płyną wody niosące szepty dawnych ofiar złożonych na ołtarzu wolności."
+    }
+  ]
+}
