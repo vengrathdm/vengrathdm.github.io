@@ -1,7 +1,7 @@
 import { loadCharacterCatalog } from "/core/templates/CharacterGallery/CharacterRepository.js";
 import { createCharacterCard } from "/core/templates/CharacterCard/CharacterCard.js";
 
-const $ = (selector) => document.querySelector(selector);
+const $ = (selector, root = document) => root.querySelector(selector);
 const fields = {
   player: $("#player-filter"), campaign: $("#campaign-filter"), module: $("#module-filter"),
   className: $("#class-filter"), race: $("#race-filter"), achievement: $("#achievement-filter"),
@@ -201,7 +201,6 @@ function updateStats(rows) {
   $("#stat-victorious").textContent = rows.filter((item) => item.status === "Zwycięska").length;
 }
 
-const $=(selector,root=document)=>root.querySelector(selector);
 let POSTACIE=[];
 function setDossierCharacters(rows, achievementMap){
   POSTACIE=rows.map(character=>({
