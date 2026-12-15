@@ -1,0 +1,29 @@
+/* Echtra radial navigation + Celtic knot transition */
+.cx-nav{all:initial;position:fixed;z-index:1000;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + clamp(16px,3vw,32px));width:80px;height:80px;margin-left:-40px;--cx-radius:120px;color:var(--bone);font-family:var(--serif)}
+.cx-nav,.cx-nav *{box-sizing:border-box}
+.cx-nav:before{content:"";position:absolute;left:50%;top:50%;translate:-50% -50%;width:calc(var(--cx-radius)*2 + 96px);aspect-ratio:1;border-radius:50%;border:1.5px dashed color-mix(in srgb,var(--brass,#c9a24a) 55%,transparent);opacity:0;scale:.4;pointer-events:none;transition:opacity .5s,scale .7s;animation:cx-spin 60s linear infinite}
+.cx-nav.is-open:before{opacity:1;scale:1}
+.cx-nav__core{all:unset;position:absolute;inset:0;z-index:3;display:grid;place-items:center;border-radius:50%;color:#e4be73;background:radial-gradient(circle,#1a281d,var(--ink));border:1.5px solid var(--brass);box-shadow:0 0 0 5px var(--ink),0 0 0 6px rgba(197,169,106,.4),0 14px 34px #000;cursor:pointer}
+.cx-nav__core svg{width:65%;height:65%;transition:rotate .9s cubic-bezier(.6,0,.2,1)}
+.cx-nav.is-open .cx-nav__core svg{rotate:240deg}
+.cx-nav__list{all:unset;list-style:none;position:absolute;inset:0}
+.cx-nav__item{all:unset;position:absolute;left:50%;top:50%;display:block;width:48px;height:48px;margin:-24px 0 0 -24px;--cx-ang:calc(180deg + var(--i)*var(--cx-step,45deg));translate:0 0;scale:.3;opacity:0;visibility:hidden;pointer-events:none;transition:translate .55s cubic-bezier(.3,1.4,.5,1) calc(var(--i)*45ms),scale .55s cubic-bezier(.3,1.4,.5,1) calc(var(--i)*45ms),opacity .3s calc(var(--i)*45ms),visibility 0s .6s}
+.cx-nav.is-open .cx-nav__item{translate:calc(cos(var(--cx-ang))*var(--cx-radius)) calc(sin(var(--cx-ang))*var(--cx-radius));scale:1;opacity:1;visibility:visible;pointer-events:auto;transition-delay:calc(var(--i)*45ms),calc(var(--i)*45ms),calc(var(--i)*45ms),0s}
+.cx-nav__btn{all:unset;position:relative;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;cursor:pointer;font:1.35rem 'Uncial Antiqua',Georgia,serif;color:var(--brass);background:var(--soot);border:1.5px solid #53634f;box-shadow:0 6px 16px #000;transition:background .25s,color .25s,border-color .25s}
+.cx-nav__btn:hover{border-color:#e4be73}
+.cx-nav__btn[aria-current=page]{background:var(--brass);color:var(--ink);border-color:#e4be73}
+.cx-nav__tip{position:absolute;bottom:calc(100% + 9px);left:50%;translate:-50% 0;white-space:nowrap;font:.95rem 'Cinzel',Georgia,serif;background:var(--bone);color:#17231b;padding:1px 10px;opacity:0;pointer-events:none;transition:opacity .2s}
+.cx-nav__btn:hover .cx-nav__tip,.cx-nav__btn:focus-visible .cx-nav__tip{opacity:1}
+.cx-nav button:focus-visible{outline:2px solid #e4be73;outline-offset:3px}
+.cx-tx{position:fixed;inset:0;z-index:2000;display:none;overflow:hidden;pointer-events:none}
+.cx-tx.is-on{display:block;pointer-events:auto}
+.cx-tx--hole{-webkit-mask:radial-gradient(circle at 50% 50%,transparent var(--cx-r),#000 calc(var(--cx-r) + 2px));mask:radial-gradient(circle at 50% 50%,transparent var(--cx-r),#000 calc(var(--cx-r) + 2px))}
+.cx-tx__fill{position:absolute;inset:0;clip-path:circle(0% at 50% 50%);background:radial-gradient(circle,#142019,var(--ink) 82%)}
+.cx-tx__knot{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(82vmin,640px);transform-origin:center;fill:none;stroke:var(--brass);stroke-width:2.2;stroke-linecap:round;filter:drop-shadow(0 0 12px rgba(197,169,106,.5))}
+.cx-tx__knot circle{stroke-width:.8;opacity:.7}
+.cx-tx__word{position:absolute;inset:0;z-index:2;display:grid;place-content:center;text-align:center;opacity:0;text-shadow:0 4px 30px #000,0 0 10px #000}
+.cx-tx__word small{font:1.2rem 'Uncial Antiqua',Georgia,serif;color:#8fc2b0}
+.cx-tx__word b{font:400 clamp(2.8rem,9vw,7rem)/1.05 'Cinzel',Georgia,serif;color:var(--bone)}
+@keyframes cx-spin{to{rotate:360deg}}
+@media(prefers-reduced-motion:reduce){.cx-nav *,.cx-nav:before{animation:none!important;transition-duration:.01ms!important}}
+@media(max-width:520px){.cx-nav{--cx-radius:clamp(100px,29vw,128px);bottom:calc(env(safe-area-inset-bottom,0px) + 18px)}.cx-nav:before{width:calc(var(--cx-radius)*2 + 68px)}}
