@@ -42,7 +42,8 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const escapeHtml=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 async function boot(){
  const [allCharacters,content]=await Promise.all([fetch("/core/data/characters.json").then(r=>{if(!r.ok)throw Error("characters.json");return r.json()}),fetch("./content.json").then(r=>{if(!r.ok)throw Error("content.json");return r.json()})]);
- const characterOrder=["Elric","Cindic","Dain Gorumn","Nailef"];\n const characters=characterOrder.map(name=>allCharacters.find(c=>c.character===name)).filter(Boolean);
+ const characterOrder=["Elric","Cindic","Dain Gorumn","Nailef"];
+ const characters=characterOrder.map(name=>allCharacters.find(c=>c.character===name)).filter(Boolean);
  const acc=$("#acc");
  acc.innerHTML=characters.map((c,i)=>'<button data-i="'+i+'" style="background-image:linear-gradient(0deg,#140d0c99,#140d0c22),url("'+escapeHtml(c.portrait)+'");background-position:center '+(i%2?"35%":"center")+'"><h3>'+escapeHtml(c.character)+'</h3></button>').join("");
  acc.addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;const c=characters[Number(b.dataset.i)];$("#dc").innerHTML='<h3>'+escapeHtml(c.character)+'</h3><img src="'+escapeHtml(c.portrait)+'" alt="'+escapeHtml(c.character)+'">';$("#dlg").showModal()});
