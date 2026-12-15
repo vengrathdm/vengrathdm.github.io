@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Heroes of Drakkenheim — Archiwum ruin · Vengrath</title>
-  <meta name="description" content="Heroes of Drakkenheim — interaktywne archiwum ukończonej kampanii w spowitych ametystową mgłą ruinach Drakkenheim." />
-  <meta name="theme-color" content="#232d26" />
+  <title>Heroes of Drakkenheim — Kryształowe archiwum · Vengrath</title>
+  <meta name="description" content="Heroes of Drakkenheim — mroczne archiwum kampanii spowitej octarynową mgłą kryształów Delerium." />
+  <meta name="theme-color" content="#0a0c0e" />
   <link rel="preload" as="image" href="/core/graphics/voronoi/heroes-of-drakkenheim.webp" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,14 +17,14 @@
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
   <div class="hod-layout">
-    <!-- Architectural Left Expedition Rail (bottom floating rail on mobile) -->
+    <!-- Dark Obsidian Expedition Rail (4 sections only) -->
     <aside class="expedition-rail" aria-label="Nawigacja i instrumenty wyprawy">
       <div class="rail-brand">
         <a class="rail-home" href="/" aria-label="Powrót na stronę główną Vengrath">
           <img src="/core/graphics/favicon/mg-logo.png" alt="" />
           <span>Vengrath</span>
         </a>
-        <span class="rail-kicker">Raport z Drakkenheim</span>
+        <span class="rail-kicker">Drakkenheim · Delerium</span>
       </div>
 
       <nav class="rail-nav" id="navTabs" aria-label="Sekcje kampanii">
@@ -33,9 +33,6 @@
         <button type="button" class="rail-link" data-go="postaci">Postaci</button>
         <button type="button" class="rail-link" data-go="kronika">Kronika</button>
         <button type="button" class="rail-link" data-go="mapa">Mapa</button>
-        <button type="button" class="rail-link" data-go="notatki">Notatki</button>
-        <button type="button" class="rail-link" data-go="lore">Lore</button>
-        <button type="button" class="rail-link" data-go="status">Status</button>
       </nav>
 
       <div class="rail-instruments">
@@ -59,27 +56,27 @@
           <img class="gouache-hero__img" id="heroBgImg" src="/core/graphics/voronoi/heroes-of-drakkenheim.webp" alt="Sylwetka podróżnika na skale przed ruinami i zamkiem Drakkenheim w fioletowej mgle" fetchpriority="high" />
           <div class="gouache-hero__scrim" aria-hidden="true"></div>
 
-          <div class="chamfer-card gouache-hero__copy">
+          <div class="crystal-card gouache-hero__copy">
             <p class="hero-meta" id="heroKicker"></p>
-            <h1 class="hero-title" id="heroTitle">Heroes of <span class="amethyst-bleed">Drakkenheim</span></h1>
+            <h1 class="hero-title" id="heroTitle">Heroes of <span class="octarine-bleed">Drakkenheim</span></h1>
             <p class="hero-lead" id="heroLead"></p>
             <div class="hero-actions">
-              <button type="button" class="btn btn--pine" id="heroFallenBtn" data-go="postaci">Akta dziewięciu poległych</button>
-              <a class="btn btn--amethyst" id="heroPlaylistBtn" href="#" target="_blank" rel="noopener noreferrer">Playlista YouTube ↗</a>
-              <button type="button" class="btn btn--fog" id="heroMapBtn" data-go="mapa">Mapa ruin</button>
+              <button type="button" class="btn btn--octarine" id="heroFallenBtn" data-go="postaci">Akta dziewięciu poległych</button>
+              <a class="btn btn--prism" id="heroPlaylistBtn" href="#" target="_blank" rel="noopener noreferrer">Playlista YouTube ↗</a>
+              <button type="button" class="btn btn--obsidian" id="heroMapBtn" data-go="mapa">Mapa ruin</button>
             </div>
           </div>
         </div>
 
-        <!-- Interactive 6-Stage Delerium Contamination Scanner -->
+        <!-- Interactive 6-Stage Octarine Delerium Contamination Scanner -->
         <div class="shell">
-          <div class="chamfer-card survey-module" aria-label="Skaner skażenia Delerium">
+          <div class="crystal-card survey-module" aria-label="Skaner skażenia Delerium">
             <div class="survey-module__head">
               <div>
-                <h2 class="section-heading">Skala skażenia <span class="amethyst-bleed">Delerium</span></h2>
-                <p class="section-copy">Wybierz próg stężenia pyłu, aby prześledzić jego skutki i natężenie mgły wokół krateru.</p>
+                <h2 class="section-heading">Skala skażenia <span class="octarine-bleed">Delerium</span></h2>
+                <p class="section-copy">Wybierz próg stężenia octarynowego pyłu, aby prześledzić skutki i intensywność kryształowych drobin w mgle.</p>
               </div>
-              <span class="telemetry-chip" id="contamLevelBadge">Poziom 4 / 6</span>
+              <span class="telemetry-chip telemetry-chip--octarine" id="contamLevelBadge">Poziom 4 / 6</span>
             </div>
 
             <div class="contam-track" aria-hidden="true">
@@ -92,18 +89,18 @@
 
           <!-- Editorial Split + Pointer-Tilt Archive Painting -->
           <div class="editorial-split scroll-reveal">
-            <article class="chamfer-card editorial-essay">
+            <article class="crystal-card editorial-essay">
               <h2 class="section-heading" id="introTitle"></h2>
               <div class="essay-paragraphs" id="introParagraphs"></div>
             </article>
 
             <div class="editorial-sidebar">
-              <aside class="chamfer-card dossier-card" aria-label="Rejestr wyprawy">
+              <aside class="crystal-card dossier-card" aria-label="Rejestr wyprawy">
                 <h3>Rejestr wyprawy</h3>
                 <dl class="dossier-list" id="dossierList"></dl>
               </aside>
 
-              <figure class="chamfer-card archive-painting tilt-card" id="partyArchiveCard">
+              <figure class="crystal-card archive-painting tilt-card" id="partyArchiveCard">
                 <img id="partyImage" src="" alt="Starcie z potworami wśród ruin Drakkenheim" loading="lazy" />
                 <figcaption>
                   <strong id="partyTitle"></strong>
@@ -114,11 +111,11 @@
           </div>
 
           <!-- Interactive 5-Faction Matrix -->
-          <div class="chamfer-card survey-module scroll-reveal" aria-label="Frakcje w ruinach Drakkenheim">
+          <div class="crystal-card survey-module scroll-reveal" aria-label="Frakcje w ruinach Drakkenheim">
             <div class="survey-module__head">
               <div>
-                <h2 class="section-heading">Frakcje w <span class="amethyst-bleed">ruinach</span></h2>
-                <p class="section-copy">Pięć sił walczących o kontrolę nad odłamkami kryształu i koroną dawnej stolicy.</p>
+                <h2 class="section-heading">Frakcje w <span class="octarine-bleed">ruinach</span></h2>
+                <p class="section-copy">Pięć sił walczących o kontrolę nad octarynowymi odłamkami i koroną dawnej stolicy.</p>
               </div>
             </div>
 
@@ -128,58 +125,40 @@
         </div>
       </section>
 
-      <!-- 02. POSTACI -->
+      <!-- 02. POSTACI (ONLY taller accordion for ALL 9 heroes, zero filters/differentiation) -->
       <section class="hod-section" id="postaci" data-page-section="postaci" aria-label="Postaci" hidden>
         <div class="shell shell--tight-bottom">
           <div class="section-head">
-            <h2 class="section-heading" id="charactersTitle">Polegli w mgle</h2>
+            <h2 class="section-heading" id="charactersTitle">Dziewięciu poległych w mgle</h2>
             <p class="section-copy" id="charactersDescription"></p>
           </div>
         </div>
 
-        <!-- Pure-CSS Full-Width Horizontal Hover Accordion for 4 Featured Fallen -->
-        <div class="h-accordion" id="fallenAccordion" aria-label="Wyróżnieni bohaterowie ruin"></div>
-
-        <div class="shell">
-          <div class="roster-bar">
-            <div class="filter-pills" id="rosterFilters" role="group" aria-label="Filtruj bohaterów">
-              <button type="button" class="pill-btn is-active" data-rfilter="all" aria-pressed="true">Wszyscy (9)</button>
-              <button type="button" class="pill-btn" data-rfilter="mutant" aria-pressed="false">Z mutacją</button>
-              <button type="button" class="pill-btn" data-rfilter="notes" aria-pressed="false">Z kroniką</button>
-            </div>
-            <span class="telemetry-chip" id="rosterCountChip">9 / 9 postaci</span>
-          </div>
-
-          <div class="roster-grid" id="rosterGrid"></div>
-        </div>
+        <div class="h-accordion" id="fallenAccordion" aria-label="Dziewięciu bohaterów Drakkenheim"></div>
       </section>
 
-      <!-- 03. KRONIKA -->
+      <!-- 03. KRONIKA (Playlist, search, chapters — NO tags) -->
       <section class="hod-section" id="kronika" data-page-section="kronika" aria-label="Kronika" hidden>
         <div class="shell">
-          <div class="chamfer-card playlist-vault">
+          <div class="crystal-card playlist-vault">
             <div>
               <h2 class="section-heading">Kronika nagrań z Drakkenheim</h2>
               <p class="section-copy" id="chronicleDesc">Pełny zapis wideo wyprawy dostępny jest bezpośrednio w zarchiwizowanej playliście YouTube.</p>
             </div>
-            <a class="btn btn--amethyst" id="chroniclePlaylistBtn" href="#" target="_blank" rel="noopener noreferrer">Otwórz playlistę YouTube ↗</a>
+            <a class="btn btn--octarine" id="chroniclePlaylistBtn" href="#" target="_blank" rel="noopener noreferrer">Otwórz playlistę YouTube ↗</a>
           </div>
 
-          <div class="chamfer-card chronicle-toolbar">
+          <div class="crystal-card chronicle-toolbar">
             <div class="chronicle-search-row">
               <label class="search-field">
                 <span class="sr-only">Szukaj w kronice</span>
                 <input id="chronicleSearch" type="search" placeholder="Szukaj rozdziału lub opisu sesji..." />
               </label>
               <span class="telemetry-chip" id="chronicleCounter">0 sesji</span>
-              <button type="button" class="btn btn--fog btn--sm" id="clearChronicleFilters" hidden>Wyczyść filtry</button>
+              <button type="button" class="btn btn--obsidian btn--sm" id="clearChronicleFilters" hidden>Wyczyść filtry</button>
             </div>
             <div class="filter-pills" id="chapterPills" role="group" aria-label="Filtruj według aktu"></div>
             <div class="filter-pills" id="sessionJumpStrip" aria-label="Szybki skok do sesji"></div>
-            <div class="tag-filter-dock" id="tagFilterDock" hidden>
-              <div class="filter-pills" id="tagCategoryTabs" role="group" aria-label="Kategorie tagów"></div>
-              <div class="filter-pills" id="tagCloud" aria-label="Lista tagów"></div>
-            </div>
           </div>
 
           <div id="chronicleList" class="chronicle-chapters"></div>
@@ -190,88 +169,15 @@
       <section class="hod-section hod-section--stage" id="mapa" data-page-section="mapa" aria-label="Mapa" hidden>
         <div class="stage-frame">
           <iframe id="mapaFrame" data-src="./Mapa/" title="Mapa Drakkenheim" allowfullscreen></iframe>
-          <a class="btn btn--pine btn--sm stage-popout" id="mapPopoutBtn" href="./Mapa/" target="_blank" rel="noopener noreferrer">Pełny ekran mapy ↗</a>
-        </div>
-      </section>
-
-      <!-- 05. NOTATKI -->
-      <section class="hod-section hod-section--stage" id="notatki" data-page-section="notatki" aria-label="Notatki" hidden>
-        <div class="stage-frame">
-          <iframe id="notatkiFrame" data-src="./Notatki/" title="Sieć powiązań Heroes of Drakkenheim" allowfullscreen></iframe>
-          <a class="btn btn--pine btn--sm stage-popout" id="notesPopoutBtn" href="./Notatki/" target="_blank" rel="noopener noreferrer">Pełny ekran sieci powiązań ↗</a>
-        </div>
-      </section>
-
-      <!-- 06. LORE -->
-      <section class="hod-section" id="lore" data-page-section="lore" aria-label="Lore" hidden>
-        <div class="shell shell--wide">
-          <div class="section-head">
-            <h2 class="section-heading">Kompendium <span class="amethyst-bleed">Drakkenheim</span></h2>
-            <p class="section-copy">Zapisy terenowe o Kraterze Meteorytu, stopniach skażenia, pięciu frakcjach i śladach po drużynie.</p>
-          </div>
-
-          <div class="chamfer-card lore-workspace">
-            <div class="lore-controls">
-              <label class="search-field">
-                <span class="sr-only">Szukaj w kompendium</span>
-                <input id="loreSearch" type="search" placeholder="Szukaj hasła w ruinach..." autocomplete="off" />
-              </label>
-              <div class="filter-pills" id="loreCategories" role="group" aria-label="Kategorie kompendium"></div>
-            </div>
-
-            <div class="lore-body">
-              <div class="lore-index" aria-label="Spis haseł">
-                <div class="lore-index__head">
-                  <span>Zapisy terenowe</span>
-                  <strong id="loreCount">0</strong>
-                </div>
-                <ul class="lore-index__list" id="loreIndexList"></ul>
-              </div>
-
-              <article class="lore-sheet" id="loreSheet" aria-live="polite"></article>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 07. STATUS -->
-      <section class="hod-section" id="status" data-page-section="status" aria-label="Status" hidden>
-        <div class="shell">
-          <div class="section-head">
-            <h2 class="section-heading">Epilog <span class="amethyst-bleed">archiwum</span></h2>
-          </div>
-
-          <div class="chamfer-card status-banner">
-            <span class="telemetry-chip telemetry-chip--amethyst" id="statusBadgeText"></span>
-            <h3 class="status-headline" id="statusHeadline"></h3>
-            <p class="section-copy" id="statusSummary"></p>
-            <div class="status-metrics" id="statusMetrics"></div>
-          </div>
-
-          <div class="status-split">
-            <div class="chamfer-card status-panel">
-              <h3>Wskaźniki miasta</h3>
-              <div class="tensions-list" id="tensionsList"></div>
-            </div>
-
-            <div class="chamfer-card status-panel">
-              <h3>Stan dokumentacji</h3>
-              <div class="checklist-host" id="checklistHost"></div>
-            </div>
-          </div>
-
-          <div class="chamfer-card status-panel">
-            <h3>Retrospektywa trzech etapów</h3>
-            <div class="acts-grid" id="statusActs"></div>
-          </div>
+          <a class="btn btn--octarine btn--sm stage-popout" id="mapPopoutBtn" href="./Mapa/" target="_blank" rel="noopener noreferrer">Pełny ekran mapy ↗</a>
         </div>
       </section>
     </main>
   </div>
 
-  <!-- Character / Hero Dossier Modal -->
+  <!-- Character Dossier Modal -->
   <dialog id="characterModal" class="hod-modal" closedby="any" aria-labelledby="modalCharName">
-    <div class="chamfer-card hod-modal__card">
+    <div class="crystal-card hod-modal__card">
       <button type="button" class="hod-modal__close" id="closeCharModal" aria-label="Zamknij kartę postaci">×</button>
       <div class="hod-modal__media">
         <img id="modalCharImg" src="" alt="" />
@@ -280,11 +186,7 @@
         <p class="hod-modal__meta" id="modalCharMeta"></p>
         <h2 id="modalCharName"></h2>
         <p class="hod-modal__role" id="modalCharRole"></p>
-        <div class="hod-modal__badges" id="modalCharBadges"></div>
         <div class="hod-modal__bio" id="modalCharBio"></div>
-        <div class="hod-modal__actions">
-          <button type="button" class="btn btn--amethyst btn--sm" id="modalCharToNotes">Pokaż w sieci powiązań</button>
-        </div>
       </div>
     </div>
   </dialog>

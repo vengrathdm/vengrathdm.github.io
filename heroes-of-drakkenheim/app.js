@@ -1,4 +1,4 @@
-const SECTIONS = ["intro", "postaci", "kronika", "mapa", "notatki", "lore", "status"];
+const SECTIONS = ["intro", "postaci", "kronika", "mapa"];
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $all = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -79,16 +79,13 @@ function attachPointerTilt(cardEl) {
 }
 
 (async function init() {
-  const [{ motion, anime }, contentRes, chronicleRes, loreRes, coreCharsRes, achRes] = await Promise.all([
+  const [{ motion, anime }, contentRes, chronicleRes, coreCharsRes] = await Promise.all([
     loadMotionEngines(),
     fetchJson("./content.json"),
     fetchJson("./chronicle.json"),
-    fetchJson("./lore.json"),
-    fetchJson("/core/data/characters.json").catch(() => []),
-    fetchJson("/core/data/achievements.json").catch(() => [])
+    fetchJson("/core/data/characters.json").catch(() => [])
   ]);
 
-  // Merge core registry records with inline fallback descriptions
   const rawCoreList = Array.isArray(coreCharsRes)
     ? coreCharsRes
     : coreCharsRes?.characters || Object.values(coreCharsRes || {});
@@ -100,10 +97,7 @@ function attachPointerTilt(cardEl) {
     .map((id) => ({ ...(fallbackMap.get(id) || {}), ...(coreMap.get(id) || {}) }))
     .filter((c) => c.id);
 
-  const rawAchList = Array.isArray(achRes) ? achRes : achRes?.achievements || Object.values(achRes || {});
-  const achMap = new Map(rawAchList.map((a) => [a.id, a]));
-
-  // Ambient Mist & Delerium Spore Canvas
+  // Dark Mode Octarine Delerium Crystal Spores Canvas
   const canvas = $("#hazeCanvas");
   const hazeToggleBtn = $("#hazeToggleBtn");
   const hazeState = {
@@ -121,13 +115,14 @@ function attachPointerTilt(cardEl) {
 
     let width = 0;
     let height = 0;
-    const spores = Array.from({ length: 46 }, (_, i) => ({
+    const crystals = Array.from({ length: 58 }, (_, i) => ({
       x: Math.random(),
       y: Math.random(),
-      r: 1.5 + (i % 4) * 1.1,
-      vx: (Math.random() - 0.5) * 0.00035,
-      vy: -0.00018 - Math.random() * 0.00035,
-      amethyst: i % 3 !== 0
+      size: 1.6 + (i % 5) * 1.15,
+      vx: (Math.random() - 0.5) * 0.00038,
+      vy: -0.00018 - Math.random() * 0.00036,
+      phase: Math.random() * Math.PI * 2,
+      facet: i % 4
     }));
 
     function resize() {
@@ -139,27 +134,45 @@ function attachPointerTilt(cardEl) {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
-    function drawFrame() {
+    function drawFrame(now = 0) {
       ctx.clearRect(0, 0, width, height);
-      const count = Math.max(10, Math.round(spores.length * hazeState.intensity));
+      const t = now * 0.0012;
+      const count = Math.max(14, Math.round(crystals.length * hazeState.intensity));
+
       for (let i = 0; i < count; i++) {
-        const s = spores[i];
+        const c = crystals[i];
         if (!hazeState.paused) {
-          s.x += s.vx + hazeState.pointerX * 0.00008;
-          s.y += s.vy * (0.7 + hazeState.intensity * 0.8);
-          if (s.y < -0.04) s.y = 1.04;
-          if (s.x < -0.04) s.x = 1.04;
-          if (s.x > 1.04) s.x = -0.04;
+          c.x += c.vx + hazeState.pointerX * 0.0001;
+          c.y += c.vy * (0.7 + hazeState.intensity * 0.85);
+          if (c.y < -0.04) c.y = 1.04;
+          if (c.x < -0.04) c.x = 1.04;
+          if (c.x > 1.04) c.x = -0.04;
         }
-        const cx = s.x * width;
-        const cy = s.y * height;
+        const cx = c.x * width;
+        const cy = c.y * height;
+        const shift = Math.sin(t + c.phase);
+        const alpha = (0.28 + hazeState.intensity * 0.34 + shift * 0.08).toFixed(2);
+
+        let color;
+        if (c.facet === 0) color = `rgba(181, 107, 255, ${alpha})`;
+        else if (c.facet === 1) color = `rgba(213, 143, 255, ${alpha})`;
+        else if (c.facet === 2) color = `rgba(198, 242, 92, ${alpha})`;
+        else color = `rgba(120, 245, 194, ${alpha})`;
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(c.phase + (hazeState.paused ? 0 : t * 0.35));
         ctx.beginPath();
-        ctx.arc(cx, cy, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = s.amethyst
-          ? `rgba(159, 121, 178, ${(0.22 + hazeState.intensity * 0.25).toFixed(2)})`
-          : `rgba(111, 130, 125, ${(0.18 + hazeState.intensity * 0.2).toFixed(2)})`;
+        ctx.moveTo(0, -c.size * 1.45);
+        ctx.lineTo(c.size * 0.85, 0);
+        ctx.lineTo(0, c.size * 1.45);
+        ctx.lineTo(-c.size * 0.85, 0);
+        ctx.closePath();
+        ctx.fillStyle = color;
         ctx.fill();
+        ctx.restore();
       }
+
       if (!hazeState.paused) {
         hazeState.rafId = requestAnimationFrame(drawFrame);
       }
@@ -182,12 +195,11 @@ function attachPointerTilt(cardEl) {
         hazeState.paused = !hazeState.paused;
         hazeToggleBtn.textContent = hazeState.paused ? "Wznów mgłę" : "Wstrzymaj mgłę";
         cancelAnimationFrame(hazeState.rafId);
-        if (!hazeState.paused) drawFrame();
-        else drawFrame();
+        drawFrame(performance.now());
       });
     }
 
-    drawFrame();
+    drawFrame(0);
   }
   startHazeCanvas();
 
@@ -276,10 +288,6 @@ function attachPointerTilt(cardEl) {
       const f = $("#mapaFrame");
       if (f && !f.src && f.dataset.src) f.src = f.dataset.src;
     }
-    if (target === "notatki") {
-      const f = $("#notatkiFrame");
-      if (f && !f.src && f.dataset.src) f.src = f.dataset.src;
-    }
 
     if (pushHash && location.hash !== `#${target}`) {
       history.replaceState(null, "", `#${target}`);
@@ -291,7 +299,7 @@ function attachPointerTilt(cardEl) {
     if (anime && typeof anime.animate === "function" && !prefersReducedMotion()) {
       const activeEl = document.getElementById(target);
       if (activeEl) {
-        anime.animate(activeEl.querySelectorAll(".chamfer-card"), {
+        anime.animate(activeEl.querySelectorAll(".crystal-card"), {
           opacity: [0.85, 1],
           translateY: [10, 0],
           duration: 340,
@@ -390,7 +398,7 @@ function attachPointerTilt(cardEl) {
         <p class="faction-detail__motto">„${escapeHtml(f.motto)}”</p>
         <div class="faction-detail__meta">
           <span class="telemetry-chip">Stanowisko: ${escapeHtml(f.stance)}</span>
-          <span class="telemetry-chip telemetry-chip--amethyst">Napięcie: ${escapeHtml(f.tension)}%</span>
+          <span class="telemetry-chip telemetry-chip--octarine">Napięcie: ${escapeHtml(f.tension)}%</span>
         </div>
         <p class="section-copy">${escapeHtml(f.goal)}</p>`;
     }
@@ -408,7 +416,7 @@ function attachPointerTilt(cardEl) {
     drawFaction(factionIdx);
   }
 
-  // Modal Character Card
+  // Modal Character Card (uniform across all 9 heroes)
   function openCharacterModal(c) {
     const modal = $("#characterModal");
     if (!modal || !c) return;
@@ -418,31 +426,22 @@ function attachPointerTilt(cardEl) {
     $("#modalCharName").textContent = c.character || "";
     $("#modalCharRole").textContent = `${c.race || ""} · ${(c.classes || []).join(" / ")}`;
 
-    const achBadges = (c.achievementIds || []).map((id) => {
-      const ach = achMap.get(id);
-      return `<span class="telemetry-chip telemetry-chip--amethyst">${escapeHtml(ach ? ach.name : id)}</span>`;
-    });
-    $("#modalCharBadges").innerHTML = achBadges.join("");
-
     const bio = c.history && c.history !== "Brak zapisków."
       ? c.history
-      : "Postać odnotowana w rejestrze poległych bohaterów Drakkenheim bez zachowanych obszernych kronik osobistych.";
+      : "Postać odnotowana w rejestrze poległych bohaterów Drakkenheim.";
     $("#modalCharBio").innerHTML = `<p>${escapeHtml(bio)}</p>`;
     modal.showModal();
   }
 
-  // Render #postaci
+  // Render #postaci: ONLY the taller Full-Width Accordion for ALL 9 heroes
   function renderPostaci() {
     const meta = contentRes.charactersMeta || {};
-    $("#charactersTitle").textContent = meta.title || "Bohaterowie ruin";
+    $("#charactersTitle").textContent = meta.title || "Dziewięciu poległych w mgle";
     $("#charactersDescription").textContent = meta.description || "";
 
-    // Pure-CSS Full-Width Horizontal Hover Accordion for 4 Featured Fallen
-    const featuredIds = contentRes.featuredFallen || ["char-0250", "char-0251", "char-0205", "char-0270"];
-    const featured = featuredIds.map((id) => characters.find((c) => c.id === id)).filter(Boolean);
     const accHost = $("#fallenAccordion");
     if (accHost) {
-      accHost.innerHTML = featured
+      accHost.innerHTML = characters
         .map(
           (c) => `
         <button type="button" class="h-accordion__panel" data-cid="${escapeHtml(c.id)}" style="--panel-bg: url('${escapeHtml(c.portrait)}')">
@@ -458,107 +457,33 @@ function attachPointerTilt(cardEl) {
         });
       });
     }
-
-    let filterMode = "all";
-    const grid = $("#rosterGrid");
-    const countChip = $("#rosterCountChip");
-
-    function drawRoster() {
-      const filtered = characters.filter((c) => {
-        if (filterMode === "mutant") return (c.achievementIds || []).includes("mutant");
-        if (filterMode === "notes") return Boolean(c.history && c.history !== "Brak zapisków.");
-        return true;
-      });
-      if (countChip) countChip.textContent = `${filtered.length} / ${characters.length} postaci`;
-      if (!grid) return;
-
-      grid.innerHTML = filtered
-        .map((c) => {
-          const mut = (c.achievementIds || []).includes("mutant")
-            ? `<span class="telemetry-chip telemetry-chip--amethyst">Mutant</span>`
-            : "";
-          return `
-          <button type="button" class="chamfer-card hero-card tilt-card" data-char-open="${escapeHtml(c.id)}">
-            <div class="hero-card__media">
-              <img src="${escapeHtml(c.portrait)}" alt="${escapeHtml(c.character)}" loading="lazy" />
-            </div>
-            <div class="hero-card__body">
-              <span class="hero-card__meta">${escapeHtml(c.race)} · ${escapeHtml((c.classes || []).join(" / "))}</span>
-              <h3>${escapeHtml(c.character)}</h3>
-              <span class="hero-card__meta">Gracz: ${escapeHtml(c.player)} · ${escapeHtml(c.status)}</span>
-              <div class="hero-card__badges">${mut}</div>
-            </div>
-          </button>`;
-        })
-        .join("");
-
-      $all("[data-char-open]", grid).forEach((card) => {
-        attachPointerTilt(card);
-        card.addEventListener("click", () => {
-          const hero = characters.find((c) => c.id === card.dataset.charOpen);
-          openCharacterModal(hero);
-        });
-      });
-    }
-
-    $all("[data-rfilter]", $("#rosterFilters")).forEach((btn) => {
-      btn.addEventListener("click", () => {
-        filterMode = btn.dataset.rfilter || "all";
-        $all("[data-rfilter]", $("#rosterFilters")).forEach((b) => {
-          const on = b === btn;
-          b.classList.toggle("is-active", on);
-          b.setAttribute("aria-pressed", String(on));
-        });
-        drawRoster();
-      });
-    });
-
-    drawRoster();
   }
 
-  // Render #kronika (developer-side tags infrastructure preserved, no browser editor)
+  // Render #kronika (Playlist, search, chapters only — NO tag system)
   function renderKronika() {
     const chapters = chronicleRes.chapters || [];
     const sessions = chronicleRes.sessions || [];
-    const tagCats = chronicleRes.tagCategories || [];
 
     const chapterHost = $("#chapterPills");
     const jumpHost = $("#sessionJumpStrip");
-    const tagDock = $("#tagFilterDock");
-    const tagCatHost = $("#tagCategoryTabs");
-    const tagCloud = $("#tagCloud");
     const counter = $("#chronicleCounter");
     const searchEl = $("#chronicleSearch");
     const clearBtn = $("#clearChronicleFilters");
     const listEl = $("#chronicleList");
 
     let selectedChapter = "all";
-    let selectedTagCat = "all";
-    let selectedTag = "";
     let query = "";
-
-    const allTags = [];
-    sessions.forEach((s) => {
-      (s.tags || []).forEach((t) => {
-        const label = typeof t === "string" ? t : t.label;
-        const cat = typeof t === "string" ? "hazard" : t.category || "hazard";
-        if (label && !allTags.some((x) => x.label === label)) allTags.push({ label, category: cat });
-      });
-    });
 
     function draw() {
       const q = query.trim().toLowerCase();
       const filtered = sessions.filter((s) => {
         if (selectedChapter !== "all" && s.chapterId !== selectedChapter) return false;
-        if (selectedTag && !(s.tags || []).some((t) => (typeof t === "string" ? t : t.label) === selectedTag)) {
-          return false;
-        }
         if (q && !`${s.number || ""} ${s.title || ""} ${s.summary || ""}`.toLowerCase().includes(q)) return false;
         return true;
       });
 
       if (counter) counter.textContent = `${filtered.length} / ${sessions.length} sesji`;
-      if (clearBtn) clearBtn.hidden = !(selectedChapter !== "all" || selectedTag || q);
+      if (clearBtn) clearBtn.hidden = !(selectedChapter !== "all" || q);
 
       if (chapterHost) {
         chapterHost.innerHTML = [
@@ -581,37 +506,11 @@ function attachPointerTilt(cardEl) {
           .join("");
       }
 
-      if (tagDock) {
-        tagDock.hidden = allTags.length === 0;
-        if (allTags.length > 0 && tagCatHost && tagCloud) {
-          tagCatHost.innerHTML = [
-            `<button type="button" class="pill-btn ${selectedTagCat === "all" ? "is-active" : ""}" data-tcat="all">Wszystkie</button>`,
-            ...tagCats.map((tc) => `<button type="button" class="pill-btn ${selectedTagCat === tc.id ? "is-active" : ""}" data-tcat="${escapeHtml(tc.id)}">${escapeHtml(tc.label)}</button>`)
-          ].join("");
-          $all("[data-tcat]", tagCatHost).forEach((b) => {
-            b.addEventListener("click", () => {
-              selectedTagCat = b.dataset.tcat;
-              draw();
-            });
-          });
-          tagCloud.innerHTML = allTags
-            .filter((t) => selectedTagCat === "all" || t.category === selectedTagCat)
-            .map((t) => `<button type="button" class="pill-btn ${selectedTag === t.label ? "is-active" : ""}" data-tag="${escapeHtml(t.label)}">#${escapeHtml(t.label)}</button>`)
-            .join("");
-          $all("[data-tag]", tagCloud).forEach((b) => {
-            b.addEventListener("click", () => {
-              selectedTag = selectedTag === b.dataset.tag ? "" : b.dataset.tag;
-              draw();
-            });
-          });
-        }
-      }
-
       if (!listEl) return;
       if (sessions.length === 0) {
         const ch = selectedChapter === "all" ? chapters[0] : chapters.find((c) => c.id === selectedChapter);
         listEl.innerHTML = `
-          <div class="chamfer-card chronicle-empty">
+          <div class="crystal-card chronicle-empty">
             <h3>${escapeHtml(ch ? ch.title : "Archiwum wideo kampanii")}</h3>
             <p class="section-copy">${escapeHtml(ch ? ch.description : "Wszystkie odcinki wyprawy zgromadzone są na playliście YouTube powyżej.")}</p>
           </div>`;
@@ -622,11 +521,11 @@ function attachPointerTilt(cardEl) {
         .map((s) => {
           const videos = Array.isArray(s.videos) ? s.videos : s.videoUrl ? [{ label: "Nagranie YouTube", url: s.videoUrl }] : [];
           return `
-          <article class="chamfer-card chronicle-empty" id="session-${escapeHtml(s.id)}">
+          <article class="crystal-card chronicle-empty" id="session-${escapeHtml(s.id)}">
             <h3>Odcinek ${escapeHtml(s.number || "")} — ${escapeHtml(s.title)}</h3>
             <p class="section-copy">${escapeHtml(s.summary || "")}</p>
             <div class="filter-pills">
-              ${videos.map((v) => `<a class="btn btn--amethyst btn--sm" href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(v.label || "Oglądaj")} ↗</a>`).join("")}
+              ${videos.map((v) => `<a class="btn btn--octarine btn--sm" href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(v.label || "Oglądaj")} ↗</a>`).join("")}
             </div>
           </article>`;
         })
@@ -642,174 +541,12 @@ function attachPointerTilt(cardEl) {
     if (clearBtn) {
       clearBtn.addEventListener("click", () => {
         selectedChapter = "all";
-        selectedTagCat = "all";
-        selectedTag = "";
         query = "";
         if (searchEl) searchEl.value = "";
         draw();
       });
     }
     draw();
-  }
-
-  // Render #lore
-  function renderLore() {
-    const cats = loreRes.categories || [];
-    const entries = loreRes.entries || [];
-    const catHost = $("#loreCategories");
-    const countEl = $("#loreCount");
-    const indexEl = $("#loreIndexList");
-    const sheetEl = $("#loreSheet");
-    const searchEl = $("#loreSearch");
-
-    let activeCat = "all";
-    let activeId = entries[0] ? entries[0].id : "";
-    let query = "";
-
-    function drawSheet(entry) {
-      if (!sheetEl) return;
-      if (!entry) {
-        sheetEl.innerHTML = `<p class="section-copy">Brak pasujących zapisów w archiwum.</p>`;
-        return;
-      }
-      sheetEl.innerHTML = `
-        ${entry.image ? `<img class="lore-sheet__banner" src="${escapeHtml(entry.image)}" alt="${escapeHtml(entry.title)}" loading="lazy" />` : ""}
-        <h3 class="lore-sheet__title">${escapeHtml(entry.title)}</h3>
-        <p class="lore-sheet__summary">${escapeHtml(entry.summary)}</p>
-        ${(entry.sections || [])
-          .map(
-            (sec) => `
-          <div class="lore-sheet__section">
-            <h4>${escapeHtml(sec.heading)}</h4>
-            <p>${escapeHtml(sec.body)}</p>
-          </div>`
-          )
-          .join("")}
-        <div class="lore-tags">
-          ${(entry.tags || []).map((t) => `<span class="telemetry-chip">#${escapeHtml(t)}</span>`).join("")}
-        </div>`;
-    }
-
-    function drawList() {
-      const q = query.trim().toLowerCase();
-      const filtered = entries.filter((e) => {
-        if (activeCat !== "all" && e.category !== activeCat) return false;
-        if (q && !`${e.title} ${e.summary} ${(e.tags || []).join(" ")}`.toLowerCase().includes(q)) return false;
-        return true;
-      });
-      if (countEl) countEl.textContent = String(filtered.length);
-      if (!filtered.some((e) => e.id === activeId)) activeId = filtered[0] ? filtered[0].id : "";
-
-      if (catHost) {
-        catHost.innerHTML = [
-          `<button type="button" class="pill-btn ${activeCat === "all" ? "is-active" : ""}" data-lcat="all">Wszystkie</button>`,
-          ...cats.map((c) => `<button type="button" class="pill-btn ${activeCat === c ? "is-active" : ""}" data-lcat="${escapeHtml(c)}">${escapeHtml(c)}</button>`)
-        ].join("");
-        $all("[data-lcat]", catHost).forEach((b) => {
-          b.addEventListener("click", () => {
-            activeCat = b.dataset.lcat;
-            drawList();
-          });
-        });
-      }
-
-      if (indexEl) {
-        indexEl.innerHTML = filtered
-          .map(
-            (e) =>
-              `<li><button type="button" class="lore-item-btn ${e.id === activeId ? "is-active" : ""}" data-lid="${escapeHtml(e.id)}">${escapeHtml(e.title)}</button></li>`
-          )
-          .join("");
-        $all("[data-lid]", indexEl).forEach((b) => {
-          b.addEventListener("click", () => {
-            activeId = b.dataset.lid;
-            drawList();
-          });
-        });
-      }
-
-      drawSheet(filtered.find((e) => e.id === activeId));
-    }
-
-    if (searchEl) {
-      searchEl.addEventListener("input", () => {
-        query = searchEl.value;
-        drawList();
-      });
-    }
-    drawList();
-  }
-
-  // Render #status
-  function renderStatus() {
-    const st = contentRes.status || {};
-    $("#statusBadgeText").textContent = st.badge || "";
-    $("#statusHeadline").textContent = st.headline || "";
-    $("#statusSummary").textContent = st.summary || "";
-
-    $("#statusMetrics").innerHTML = (st.metrics || [])
-      .map(
-        (m) => `
-      <div class="metric-box">
-        <strong>${escapeHtml(m.value)}</strong>
-        <span>${escapeHtml(m.label)}</span>
-      </div>`
-      )
-      .join("");
-
-    $("#tensionsList").innerHTML = (st.domainTensions || [])
-      .map(
-        (t) => `
-      <div class="tension-item">
-        <div class="tension-item__head">
-          <span>${escapeHtml(t.name)}</span>
-          <span>${escapeHtml(t.percent)}%</span>
-        </div>
-        <div class="tension-track">
-          <div class="tension-fill" style="--fill: ${Number(t.percent) || 0}%"></div>
-        </div>
-        <p>${escapeHtml(t.detail)}</p>
-      </div>`
-      )
-      .join("");
-
-    const doneSet = new Set((st.checklist || []).map((c) => c.id));
-    const chkHost = $("#checklistHost");
-    function drawChecklist() {
-      chkHost.innerHTML = (st.checklist || [])
-        .map((c) => {
-          const done = doneSet.has(c.id);
-          return `
-          <button type="button" class="check-btn ${done ? "is-done" : ""}" data-chk="${escapeHtml(c.id)}" aria-pressed="${done}">
-            <span class="check-btn__box">${done ? "✓" : ""}</span>
-            <span class="check-btn__copy">
-              <strong>${escapeHtml(c.title)}</strong>
-              <span>${escapeHtml(c.note)}</span>
-            </span>
-          </button>`;
-        })
-        .join("");
-      $all("[data-chk]", chkHost).forEach((b) => {
-        b.addEventListener("click", () => {
-          if (doneSet.has(b.dataset.chk)) doneSet.delete(b.dataset.chk);
-          else doneSet.add(b.dataset.chk);
-          drawChecklist();
-        });
-      });
-    }
-    drawChecklist();
-
-    $("#statusActs").innerHTML = (st.acts || [])
-      .map(
-        (a) => `
-      <div class="act-card">
-        <span class="telemetry-chip">${escapeHtml(a.number)}</span>
-        <h4>${escapeHtml(a.title)}</h4>
-        <p class="act-card__status">${escapeHtml(a.status)}</p>
-        <p>${escapeHtml(a.summary)}</p>
-      </div>`
-      )
-      .join("");
   }
 
   // Bind Section Navigation & Modal
@@ -820,16 +557,10 @@ function attachPointerTilt(cardEl) {
   const modal = $("#characterModal");
   setupDialogLightDismiss(modal);
   $("#closeCharModal").addEventListener("click", () => closeTopLayer(modal));
-  $("#modalCharToNotes").addEventListener("click", () => {
-    closeTopLayer(modal);
-    activateSection("notatki", true);
-  });
 
   renderIntro();
   renderPostaci();
   renderKronika();
-  renderLore();
-  renderStatus();
 
   const initialHash = location.hash.replace(/^#/, "").trim();
   applySection(SECTIONS.includes(initialHash) ? initialHash : "intro", false);
