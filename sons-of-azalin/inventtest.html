@@ -578,7 +578,7 @@ function renderDossier(i){
  const leftSlots=[["Broń główna","weapon"],["Pancerz","armor"],["Tarcza","shield"]];
  const rightSlots=[["Hełm","helm"],["Amulet","amulet"],["Pierścień","ring"],["Ekwipunek","pack"]];
  const slotButton=([name,icon],idx)=>'<button class="dossier-slot" type="button" data-slot="'+idx+'" aria-label="'+name+'" aria-expanded="false" style="--slot-tint:var(--sheet-gold)">'+dossierIcon(icon)+'<small>'+name+'</small></button>';
- const rosterOrder=POSTACIE.map((other,j)=>({other,j})).filter(x=>x.j!==i);
+ const rosterOrder=POSTACIE.map((other,j)=>({other,j})).sort((a,b)=>(a.j===i?-1:b.j===i?1:a.j-b.j));
  panel.innerHTML=`
  <div class="dossier-inner">
   <div class="dossier-top">
@@ -604,7 +604,7 @@ function renderDossier(i){
    <div class="dossier-slots dossier-slots--left">${leftSlots.map(slotButton).join("")}</div>
    <div class="dossier-center-space" aria-hidden="true"></div>
    <div class="dossier-slots dossier-slots--right">${rightSlots.map((slot,j)=>slotButton(slot,j+3)).join("")}</div>
-   <nav class="dossier-roster" aria-label="Pozostali bohaterowie">
+   <nav class="dossier-roster" aria-label="Wszyscy bohaterowie">
     ${rosterOrder.map(({other,j})=>'<button class="dossier-roster-item" type="button" data-character="'+j+'" aria-label="Pokaż '+dossierEscape(other.n)+'"><img src="'+dossierEscape(other.img)+'" alt=""><span>'+dossierEscape(other.n)+'</span></button>').join("")}
    </nav>
   </div>
