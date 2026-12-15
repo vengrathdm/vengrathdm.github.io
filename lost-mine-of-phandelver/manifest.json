@@ -5,12 +5,16 @@
   "campaign": "Lost Mine of Phandelver",
   "module": "Lost Mine of Phandelver",
   "entry": "/lost-mine-of-phandelver/",
-  "theme": "./theme.json",
-  "content": "./content.json",
   "sections": [
-    "campaign",
-    "characters",
-    "chronicle"
+    "intro",
+    "postaci",
+    "kronika",
+    "mapa",
+    "status"
   ],
-  "playlistUrl": "https://www.youtube.com/playlist?list=PL-Lm83myvu0hwOP6JZayYMd2bGWEkP1UV"
+  "playlistUrl": "https://www.youtube.com/playlist?list=PL-Lm83myvu0hwOP6JZayYMd2bGWEkP1UV",
+  "audio": {
+    "src": "./res/audio/phandelver.mp3",
+    "continuationKey": "lostMineOfPhandelverTheme"
+  }
 }

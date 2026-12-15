@@ -1,1270 +1,2082 @@
-/* Localized from page/lost-mine-of-phandelver/sections/campaign/campaign.css */
+:root {
+  --basalt: #0c120e;
+  --basalt-deep: #070b08;
+  --slate-moss: #141d17;
+
+  --sand-light: #e2d5b4;
+  --sand-mid: #d3c299;
+  --sand-warm: #cbb78a;
+
+  --iron-ink: #1b1710;
+  --umber-soft: #4a3d29;
+  --forest-ink: #245721;
+  --rust-ink: #8a2c20;
+
+  --ivory: #efe4c8;
+  --stone-text: #cbc2a8;
+  --moss-muted: #939d89;
+
+  --emerald: #468c3e;
+  --emerald-bright: #72be50;
+  --bronze: #cf9634;
+  --gold: #f0c45e;
+  --rust: #9e3528;
+
+  --f-display: "Fraunces", Georgia, serif;
+  --f-body: "Vollkorn", Georgia, serif;
+
+  --ease-dwarven: cubic-bezier(0.22, 1, 0.36, 1);
+  --px: 0px;
+  --py: 0px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 html {
   scroll-behavior: smooth;
+  background-color: var(--basalt);
+  color-scheme: dark;
 }
-.lost-mine-of-phandelver-page {
+
+body.phandelver-forge {
   margin: 0;
-  min-height: 100vh;
-  background:
-    radial-gradient(circle at 75% 8%, #242b31 0, transparent 32%),
-    radial-gradient(circle at 10% 70%, #1a171a 0, transparent 30%),
-    var(--theme-base-1);
-  color: var(--theme-text-1);
-  font-family: var(--theme-font-2);
-  line-height: 1.6;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--basalt);
+  background-image:
+    radial-gradient(ellipse 80% 48% at 25% 0%, rgba(114, 190, 80, 0.08), transparent 65%),
+    radial-gradient(ellipse 65% 50% at 85% 95%, rgba(207, 150, 52, 0.09), transparent 65%);
+  color: var(--stone-text);
+  font-family: var(--f-body);
+  font-size: clamp(1.06rem, 1.15vw, 1.2rem);
+  line-height: 1.74;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
-.lost-mine-of-phandelver-page::before {
+
+body.phandelver-forge::before {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: 30;
-  pointer-events: none;
-  opacity: 0.14;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent 0,
-    transparent 3px,
-    rgba(255, 255, 255, 0.025) 4px
-  );
-}
-.lost-mine-of-phandelver-page .subpage-hero {
-  display: flex;
-  align-items: flex-end;
-  min-height: 100vh;
-  min-height: 100svh;
-  background: #070607;
-}
-.lost-mine-of-phandelver-page .subpage-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background: var(--hero-background, none) center/cover no-repeat;
-  filter: saturate(0.72) contrast(1.08);
-}
-.lost-mine-of-phandelver-page .subpage-hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
   z-index: 1;
+  pointer-events: none;
+  background-image: url("./res/graphics/basalt-stone.png");
+  background-repeat: repeat;
+  background-size: 320px 320px;
+  opacity: 0.42;
+  mix-blend-mode: soft-light;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--f-display);
+  font-weight: 900;
+  margin: 0;
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0 0 1.2rem;
+}
+
+a {
+  color: var(--gold);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--ivory);
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   FLOATING SIGIL, RIGHT-EDGE STONE KEYSTONES & HEARTH AUDIO RELIC
+   ========================================================================== */
+
+.vengrath-sigil {
+  position: fixed;
+  top: 20px;
+  left: clamp(16px, 2.5vw, 34px);
+  z-index: 95;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: 1.18rem;
+  letter-spacing: 0.04em;
+  color: var(--gold);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.96);
+  transition: color 220ms ease, transform 220ms ease;
+}
+
+.vengrath-sigil img {
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.9));
+}
+
+.vengrath-sigil:hover {
+  color: var(--ivory);
+  transform: translateY(-1px);
+}
+
+/* Right-edge protruding dwarven stone-and-bronze keystones */
+.keystone-nav {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 95;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.keystone-btn {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px 10px 16px;
+  min-width: 132px;
+  color: var(--stone-text);
+  background: linear-gradient(
+    90deg,
+    #19231c 0%,
+    #131b15 55%,
+    #0e1410 100%
+  );
+  border-top: 1px solid rgba(207, 150, 52, 0.35);
+  border-bottom: 1px solid rgba(207, 150, 52, 0.25);
+  border-left: 3px solid rgba(207, 150, 52, 0.5);
+  clip-path: polygon(10px 0%, 100% 0%, 100% 100%, 10px 100%, 0% 70%, 0% 30%);
+  box-shadow: -6px 8px 20px rgba(0, 0, 0, 0.85);
+  transform: translateX(18px);
+  transition:
+    transform 360ms var(--ease-dwarven),
+    color 240ms ease,
+    border-color 240ms ease,
+    background 240ms ease;
+}
+
+.keystone-rune {
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--bronze);
+  min-width: 1.4rem;
+  text-align: center;
+}
+
+.keystone-name {
+  font-family: var(--f-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  font-variant-caps: small-caps;
+  letter-spacing: 0.08em;
+}
+
+.keystone-btn:hover {
+  transform: translateX(4px);
+  color: var(--ivory);
+  border-left-color: var(--gold);
+}
+
+.keystone-btn[aria-current="page"] {
+  transform: translateX(0);
+  color: var(--ivory);
+  background: linear-gradient(
+    90deg,
+    #254823 0%,
+    #1a3319 52%,
+    #112111 100%
+  );
+  border-top-color: var(--gold);
+  border-bottom-color: var(--bronze);
+  border-left: 4px solid var(--emerald-bright);
+}
+
+.keystone-btn[aria-current="page"] .keystone-rune {
+  color: var(--gold);
+}
+
+/* Top-left octagonal Forge-of-Spells audio hearth beside Vengrath sigil */
+.forge-audio {
+  position: fixed;
+  left: clamp(138px, 14vw, 185px);
+  top: 14px;
+  z-index: 95;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hearth-medallion {
+  appearance: none;
+  cursor: pointer;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+  background: linear-gradient(145deg, #5d441b, #2e210d 55%, #171006);
+  color: var(--gold);
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.88);
+  transition: transform 240ms ease;
+}
+
+.hearth-medallion:hover {
+  transform: scale(1.06);
+}
+
+.hearth-medallion__core {
+  position: absolute;
+  inset: 5px;
+  clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+  background: radial-gradient(circle at 38% 35%, #233324, #101812);
+  border: 1px solid rgba(240, 196, 94, 0.45);
+}
+
+.hearth-medallion__glyph {
+  position: relative;
+  z-index: 1;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.hearth-medallion[aria-pressed="true"] .hearth-medallion__core {
+  background: radial-gradient(circle at 40% 35%, #72be50, #2f6c2b 58%, #163015 100%);
+  animation: forgeSpin 16s linear infinite;
+}
+
+.hearth-medallion[aria-pressed="true"] {
+  color: var(--ivory);
+}
+
+@keyframes forgeSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.stone-notches {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  background: rgba(12, 18, 14, 0.9);
+  border: 1px solid rgba(207, 150, 52, 0.42);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.85);
+}
+
+.stone-notch {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--gold);
+  cursor: pointer;
+  font-family: var(--f-body);
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: 2px 6px;
+}
+
+.stone-notch:hover {
+  color: var(--ivory);
+}
+
+.stone-readout {
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--stone-text);
+  min-width: 1.4rem;
+  text-align: center;
+}
+
+/* ==========================================================================
+   INTERLOCKING BASALT DWARVEN VAULT DOORS TRANSITION
+   ========================================================================== */
+
+.vault-doors {
+  position: fixed;
+  inset: 0;
+  z-index: 220;
+  pointer-events: none;
+  visibility: hidden;
+  overflow: hidden;
+}
+
+.vault-doors.is-active {
+  visibility: visible;
+}
+
+.vault-door {
+  position: absolute;
+  top: -2%;
+  bottom: -2%;
+  width: 55%;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.25) 0px,
+      rgba(22, 33, 25, 0.35) 38px,
+      rgba(10, 15, 11, 0.5) 76px
+    ),
+    linear-gradient(155deg, #1b251d 0%, #0f1611 55%, #090d0a 100%);
+  will-change: transform;
+}
+
+.vault-door--left {
+  left: 0;
+  clip-path: polygon(0 0, 94% 0, 100% 25%, 93% 50%, 100% 75%, 94% 100%, 0 100%);
+  border-right: 4px solid var(--bronze);
+  transform: translateX(-106%);
+}
+
+.vault-door--right {
+  right: 0;
+  clip-path: polygon(6% 0, 100% 0, 100% 100%, 6% 100%, 0 75%, 7% 50%, 0 25%);
+  border-left: 4px solid var(--emerald-bright);
+  transform: translateX(106%);
+}
+
+.vault-doors.is-active .vault-door--left {
+  animation: doorLeft 760ms cubic-bezier(0.7, 0, 0.3, 1) both;
+}
+
+.vault-doors.is-active .vault-door--right {
+  animation: doorRight 760ms cubic-bezier(0.7, 0, 0.3, 1) both;
+}
+
+.vault-emblem {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0.88);
+  padding: 20px 30px;
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+  background: radial-gradient(circle at 40% 35%, #5f9e42 0%, #2b5927 58%, #152b14 100%);
+  border: 2px solid var(--gold);
+  color: var(--ivory);
+  font-family: var(--f-display);
+  font-weight: 900;
+  font-size: 1.22rem;
+  letter-spacing: 0.04em;
+  text-align: center;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.vault-doors.is-active .vault-emblem {
+  animation: emblemFlash 760ms ease-in-out both;
+}
+
+@keyframes doorLeft {
+  0% { transform: translateX(-106%); }
+  40%, 58% { transform: translateX(0%); }
+  100% { transform: translateX(-106%); }
+}
+
+@keyframes doorRight {
+  0% { transform: translateX(106%); }
+  40%, 58% { transform: translateX(0%); }
+  100% { transform: translateX(106%); }
+}
+
+@keyframes emblemFlash {
+  0%, 22% { opacity: 0; transform: translate(-50%, -50%) scale(0.86); }
+  42%, 60% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  82%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.04); }
+}
+
+/* ==========================================================================
+   MAIN & PANES
+   ========================================================================== */
+
+main {
+  position: relative;
+  z-index: 5;
+  flex: 1;
+}
+
+.pane[hidden] {
+  display: none;
+}
+
+.pane {
+  animation: paneRise 460ms var(--ease-dwarven) both;
+}
+
+@keyframes paneRise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pane-head {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(68px, 9svh, 108px) clamp(20px, 6vw, 140px) 32px;
+}
+
+.pane-head--centered {
+  text-align: center;
+}
+
+.pane-head--centered p {
+  margin-inline: auto;
+}
+
+.pane-head h1 {
+  font-size: clamp(2.5rem, 5.4vw, 4.4rem);
+  color: var(--gold);
+  text-shadow: 0 4px 22px rgba(0, 0, 0, 0.95);
+}
+
+.pane-head p {
+  margin-top: 12px;
+  margin-bottom: 0;
+  max-width: 56ch;
+  color: var(--stone-text);
+  font-style: italic;
+}
+
+.loading-note {
+  padding: 54px 24px;
+  text-align: center;
+  color: var(--moss-muted);
+  font-style: italic;
+}
+
+/* Beveled weathered-sandstone tablet material */
+.sandstone-tablet {
+  position: relative;
+  color: var(--iron-ink);
+  background-color: var(--sand-light);
+  background-image:
+    radial-gradient(ellipse at 50% 45%, rgba(255, 249, 234, 0.2), rgba(74, 58, 32, 0.24) 100%),
+    url("./res/graphics/sandstone-tablet.png");
+  background-size: auto, 420px 420px;
+  clip-path: polygon(
+    18px 0%,
+    calc(100% - 18px) 0%,
+    100% 18px,
+    100% calc(100% - 18px),
+    calc(100% - 18px) 100%,
+    18px 100%,
+    0% calc(100% - 18px),
+    0% 18px
+  );
+  box-shadow:
+    inset 0 0 0 2px rgba(130, 96, 38, 0.42),
+    0 22px 48px rgba(0, 0, 0, 0.78);
+}
+
+.sandstone-tablet--warm {
+  background-color: var(--sand-mid);
+}
+
+.bronze-stud {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #f4d482, #a87424 65%, #4b310a 100%);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.55);
+  z-index: 3;
+}
+
+.bronze-stud--tl { top: 14px; left: 14px; }
+.bronze-stud--tr { top: 14px; right: 14px; }
+.bronze-stud--bl { bottom: 14px; left: 14px; }
+.bronze-stud--br { bottom: 14px; right: 14px; }
+
+/* ==========================================================================
+   I. HERO & DWARVEN CHARTER SPREAD
+   ========================================================================== */
+
+.hero-cavern {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  align-items: end;
+  overflow: hidden;
+  background: var(--basalt);
+}
+
+.hero-art {
+  position: absolute;
+  inset: -4%;
+  z-index: 0;
+  background-image: url("/core/graphics/voronoi/lost-mine-of-phandelver.webp");
+  background-size: cover;
+  background-position: 68% center;
+  transform: translate3d(calc(var(--px) * -1), calc(var(--py) * -1), 0) scale(1.03);
+  transition: transform 240ms ease-out;
+  will-change: transform;
+}
+
+.sparks-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Multi-stop eased cavern-moss scrim preserving the Green Dragon & party on right */
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
   pointer-events: none;
   background:
     linear-gradient(
       90deg,
-      rgba(5, 4, 5, 0.94),
-      rgba(5, 4, 5, 0.58) 48%,
-      rgba(5, 4, 5, 0.36)
+      rgba(12, 18, 14, 0.94) 0%,
+      rgba(12, 18, 14, 0.84) 22%,
+      rgba(12, 18, 14, 0.62) 40%,
+      rgba(12, 18, 14, 0.28) 58%,
+      rgba(12, 18, 14, 0.08) 78%,
+      rgba(12, 18, 14, 0.14) 100%
     ),
-    linear-gradient(0deg, rgba(5, 4, 5, 0.96), transparent 48%),
-    radial-gradient(
-      circle at 75% 42%,
-      transparent 0 17%,
-      rgba(5, 4, 5, 0.45) 70%
+    linear-gradient(
+      180deg,
+      rgba(12, 18, 14, 0.54) 0%,
+      rgba(12, 18, 14, 0.12) 22%,
+      rgba(12, 18, 14, 0.04) 52%,
+      rgba(12, 18, 14, 0.56) 80%,
+      rgba(12, 18, 14, 0.98) 100%
     );
 }
-.lost-mine-of-phandelver-page .subpage-hero__copy {
-  display: block;
+
+.hero-stage {
+  position: relative;
   z-index: 3;
-  width: min(1320px, calc(100% - 40px));
-  box-sizing: border-box;
-  margin: 0 auto 100px;
-  padding: 0;
-  text-align: left;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: clamp(92px, 14svh, 140px) clamp(20px, 6vw, 140px) clamp(58px, 8svh, 92px) clamp(20px, 4vw, 56px);
 }
-.lmop-navbar-mount {
-  position: fixed;
-  inset: 0 0 auto;
-  z-index: 1100;
+
+.hero-copy {
+  max-width: 39rem;
 }
-.lmop-hero-kicker {
-  margin: 0;
-  color: var(--theme-accent-2);
-  font: 500 9px/1.4 var(--theme-font-2);
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
+
+.hero-title {
+  font-size: clamp(3rem, 6.8vw, 6.1rem);
+  line-height: 0.94;
+  color: var(--ivory);
+  text-shadow: 0 6px 28px rgba(0, 0, 0, 0.96);
+  margin-bottom: 18px;
 }
-.lost-mine-of-phandelver-page .subpage-hero h1 {
-  margin: 24px 0 28px;
-  color: var(--theme-text-1);
-  font: 600 clamp(58px, 9vw, 128px)/0.8 var(--theme-font-1);
-  letter-spacing: -0.045em;
-  overflow-wrap: break-word;
-  text-transform: uppercase;
-  text-shadow: 0 25px 60px #000;
+
+.hero-title span {
+  display: block;
+  color: var(--gold);
+  text-shadow: 0 6px 32px rgba(207, 150, 52, 0.45), 0 4px 14px #000;
 }
-.lost-mine-of-phandelver-page .subpage-hero .lmop-hero-title-accent {
-  color: var(--theme-title-accent);
-  font-family: var(--theme-font-3);
-  font-weight: 500;
+
+.hero-lead {
+  max-width: 48ch;
+  font-size: clamp(1.08rem, 1.32vw, 1.24rem);
+  line-height: 1.68;
+  color: var(--ivory);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
+  margin-bottom: 24px;
+}
+
+.dwarven-inscription {
+  margin: 0 0 28px;
+  padding: 16px 22px;
+  border-left: 3px solid var(--emerald-bright);
+  background: linear-gradient(90deg, rgba(16, 24, 18, 0.88), rgba(16, 24, 18, 0.55) 70%, transparent);
   font-style: italic;
-  letter-spacing: -0.03em;
-  text-transform: none;
+  color: var(--ivory);
+  line-height: 1.82;
 }
-.lmop-hero-lead {
-  max-width: 690px;
-  margin: 0 0 30px;
-  color: var(--theme-text-2);
-  font: 23px/1.3 var(--theme-font-3);
+
+.forge-highlight {
+  background-color: rgba(70, 140, 62, 0.34);
+  color: var(--gold);
+  font-weight: 600;
+  padding-inline: 0.36em;
+  margin-inline: -0.36em;
+  padding-block: 0.05em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
-.lmop-hero-mist-line {
-  position: absolute;
-  right: clamp(20px, 6vw, 90px);
-  bottom: 24px;
-  left: clamp(20px, 6vw, 90px);
-  z-index: 4;
-  height: 1px;
-  pointer-events: none;
+
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
 }
-.lmop-hero-mist-line::after {
-  content: "↓";
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  color: #8b8173;
-  font: 500 24px/1 var(--theme-font-2);
+
+.forged-link {
+  appearance: none;
+  cursor: pointer;
+  padding: 12px 24px;
+  border: 1.5px solid var(--bronze);
+  background: linear-gradient(155deg, rgba(20, 29, 23, 0.92), rgba(10, 15, 12, 0.96));
+  color: var(--gold);
+  font-family: var(--f-body);
+  font-size: 1rem;
+  font-weight: 700;
+  font-variant-caps: small-caps;
+  letter-spacing: 0.12em;
+  clip-path: polygon(10px 0%, calc(100% - 10px) 0%, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0% 50%);
+  transition: transform 240ms var(--ease-dwarven), background 240ms ease, color 240ms ease;
 }
-.ddc-content {
-  width: min(1220px, calc(100% - 48px));
-  margin: auto;
-  padding: 70px 0 100px;
+
+.forged-link:hover {
+  transform: translateY(-2px);
+  color: var(--ivory);
+  border-color: var(--gold);
 }
-.ddc-tab-panel[hidden] {
-  display: none;
+
+.forged-link--emerald {
+  background: linear-gradient(155deg, #4b8f40 0%, #2d6229 55%, #1c3f1a 100%);
+  border-color: var(--gold);
+  color: var(--ivory);
 }
-.ddc-card {
-  border: 1px solid #3a3d42;
-  background: linear-gradient(145deg, #13161a, #0d0f12);
-  box-shadow: 0 20px 65px #0007;
+
+.forged-link--emerald:hover {
+  background: linear-gradient(155deg, #62ad4e 0%, #3d7d36 55%, #254f22 100%);
 }
-.ddc-card-title {
+
+/* Sandstone Charter & Waybill Spread */
+.charter-spread {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(54px, 7svh, 90px) clamp(20px, 6vw, 130px) 96px clamp(20px, 4vw, 56px);
+}
+
+.charter-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(270px, 0.85fr);
+  gap: clamp(24px, 4vw, 48px);
+  align-items: start;
+}
+
+.sandstone-tablet--charter {
+  padding: clamp(34px, 4vw, 50px);
+}
+
+.sandstone-tablet--charter h2 {
+  font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+  color: var(--forest-ink);
+  margin-bottom: 18px;
+}
+
+.sandstone-tablet--charter p:last-child {
+  margin-bottom: 0;
+}
+
+.drop-cap::first-letter {
+  font-family: var(--f-display);
+  font-size: 4.3rem;
+  font-weight: 900;
+  line-height: 0.78;
+  float: left;
+  padding: 6px 14px 0 0;
+  color: var(--forest-ink);
+}
+
+.sandstone-tablet--waybill {
+  padding: 32px 28px 26px;
+  background-color: var(--sand-mid);
+}
+
+.sandstone-tablet--waybill h3 {
+  font-size: 1.45rem;
+  color: var(--rust-ink);
+  border-bottom: 1.5px solid rgba(74, 61, 41, 0.35);
+  padding-bottom: 10px;
+  margin-bottom: 8px;
+}
+
+.waybill-rows {
+  margin: 0;
+}
+
+.waybill-rows > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(74, 61, 41, 0.24);
+}
+
+.waybill-rows > div:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.waybill-rows dt {
+  font-variant-caps: small-caps;
+  font-size: 0.92rem;
+  color: var(--umber-soft);
+}
+
+.waybill-rows dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+  color: var(--iron-ink);
+}
+
+.waybill-rows .is-triumph dd {
+  color: var(--forest-ink);
+  font-weight: 700;
+  font-variant-caps: small-caps;
+  letter-spacing: 0.05em;
+}
+
+/* Unboxed carved basalt relief pillars */
+.pillars-relief {
+  margin-top: clamp(54px, 7svh, 86px);
+}
+
+.bronze-rule {
   display: flex;
   align-items: center;
   gap: 18px;
-  padding: 18px 28px;
-  border-bottom: 1px solid #34373b;
-  background: #0a0c0f;
+  margin-bottom: 32px;
 }
-.ddc-card-title span {
-  color: var(--theme-accent-1);
-  font: 400 30px/1 var(--theme-font-1);
-}
-.ddc-card-title strong {
-  color: #d9d3c7;
-  font: 700 12px/1 var(--theme-font-1);
-  letter-spacing: 3px;
-}
-.ddc-card-body {
-  padding: 28px;
-}
-.ddc-intro-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(250px, 0.65fr);
-  gap: 26px;
-  align-items: stretch;
-}
-.ddc-paper {
-  position: relative;
-  min-width: 0;
-  padding: 40px;
-  border: 1px solid var(--theme-line-1);
-  background: linear-gradient(135deg, #17191d, #101215);
-  box-shadow: 0 20px 70px #0007;
-}
-.ddc-paper::after {
+
+.bronze-rule::before,
+.bronze-rule::after {
   content: "";
-  position: absolute;
-  top: 0;
-  right: 35px;
-  width: 1px;
-  height: 100%;
-  background: #292c30;
-}
-.ddc-section-mark {
-  color: var(--theme-accent-2);
-  font: 400 13px/1 var(--theme-font-1);
-  letter-spacing: 3px;
-  text-transform: uppercase;
-}
-.ddc-paper h2,
-.ddc-section h2 {
-  margin: 12px 0 20px;
-  color: #ece7dc;
-  font: 400 clamp(36px, 4vw, 58px)/0.95 var(--theme-font-1);
-}
-.ddc-paper p {
-  max-width: 72ch;
-  margin: 0 0 14px;
-  color: #aaa9a3;
-  font: 16px/1.6 var(--theme-font-3);
-}
-.ddc-case {
-  min-width: 0;
-  padding: 28px;
-  border: 1px solid #46484b;
-  background: #0d0f12;
-  box-shadow: 8px 8px 0 #050608;
-}
-.ddc-case-label {
-  margin-bottom: 5px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid #4b3a3c;
-  color: #b73b48;
-  font: 700 12px var(--theme-font-1);
-  letter-spacing: 3px;
-}
-.ddc-case-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 15px;
-  padding: 15px 0;
-  border-bottom: 1px solid #292c30;
-  font-size: 13px;
-}
-.ddc-case-row span {
-  color: #85827c;
-  letter-spacing: 1px;
-}
-.ddc-case-row strong {
-  color: #ddd7ca;
-  font: 16px var(--theme-font-1);
-  text-align: right;
-  overflow-wrap: anywhere;
-}
-.ddc-case-row .ddc-active {
-  color: #b94a55;
-}
-.ddc-manifesto {
-  display: grid;
-  grid-template-columns: 70px minmax(0, 1fr);
-  align-items: center;
-  gap: 24px;
-  margin-top: 50px;
-  padding: 28px 32px;
-  border-top: 1px solid #6b5b40;
-  border-bottom: 1px solid #6b5b40;
-  background: #111216;
-}
-.ddc-manifesto-symbol {
-  color: var(--theme-accent-1);
-  font-size: 42px;
-  text-align: center;
-}
-.ddc-manifesto p {
-  margin: 8px 0 10px;
-  color: #d8d2c7;
-  font: italic 23px/1.4 var(--theme-font-3);
-}
-.ddc-manifesto span {
-  color: #817d76;
-  font-size: 10px;
-  letter-spacing: 3px;
-}
-.ddc-section {
-  margin-top: 82px;
-}
-.ddc-character-intro {
-  margin-top: 0;
-  margin-bottom: 28px;
-}
-.ddc-character-intro p,
-.ddc-chronicle-intro p {
-  max-width: 72ch;
-  margin: 0;
-  color: #888b87;
-  font-size: 15px;
-}
-.ddc-chronicle-panel .ddc-section {
-  margin-top: 0;
-}
-.ddc-chronicle-panel .ddc-chronicle-records {
-  margin-top: 28px;
-}
-.ddc-footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 24px 30px;
-  border-top: 1px solid #2f3135;
-  background: #07080a;
-  color: #6f726f;
-}
-.ddc-footer a {
-  color: #a99a7b;
-  text-decoration: none;
-}
-.ddc-footer a:hover,
-.ddc-footer a:focus-visible {
-  color: var(--theme-accent-2);
-  outline-offset: 3px;
-}
-@media (max-width: 900px) {
-  .ddc-intro-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-@media (max-width: 620px) {
-  .lost-mine-of-phandelver-page .subpage-hero {
-    min-height: 88vh;
-    min-height: 88svh;
-  }
-  .lost-mine-of-phandelver-page .subpage-hero__copy {
-    width: calc(100% - 40px);
-    margin-bottom: 85px;
-  }
-  .lost-mine-of-phandelver-page .subpage-hero h1 {
-    font-size: clamp(38px, 8.5vw, 58px);
-  }
-  .lmop-hero-kicker {
-    font-size: 8px;
-    letter-spacing: 0.14em;
-  }
-  .lmop-hero-lead {
-    font-size: 18px;
-  }
-  .lmop-hero-mist-line {
-    right: 20px;
-    left: 20px;
-  }
-  .ddc-content {
-    width: calc(100% - 28px);
-    padding-top: 45px;
-  }
-  .ddc-card-body {
-    padding: 18px;
-  }
-  .ddc-card-title {
-    padding: 16px 18px;
-  }
-  .ddc-paper {
-    padding: 25px;
-  }
-  .ddc-paper::after {
-    display: none;
-  }
-  .ddc-case {
-    padding: 22px;
-  }
-  .ddc-manifesto {
-    grid-template-columns: 1fr;
-    gap: 12px;
-    padding: 22px;
-  }
-  .ddc-manifesto-symbol {
-    text-align: left;
-  }
-  .ddc-footer {
-    display: block;
-  }
-  .ddc-footer a {
-    display: block;
-    margin-top: 8px;
-  }
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(207, 150, 52, 0.5) 50%,
+    transparent 100%
+  );
 }
 
+.bronze-rule span {
+  font-family: var(--f-display);
+  font-size: 1.28rem;
+  color: var(--gold);
+}
 
-/* Localized from page/lost-mine-of-phandelver/sections/characters/characters.css */
-.ddc-character-intro {
-  margin-top: 0;
-  margin-bottom: 28px;
-}
-.ddc-character-intro p {
-  max-width: 72ch;
-  margin: 0;
-  color: #888b87;
-  font-size: 15px;
-}
-.lost-mine-of-phandelver-page .character-gallery {
+.relief-triptych {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+  gap: clamp(24px, 3.5vw, 44px);
 }
-.lost-mine-of-phandelver-page .character-card {
-  min-width: 0;
-  overflow: hidden;
-  border: 1px solid #44383a;
-  border-radius: 0;
-  background: linear-gradient(145deg, #19171a, #0d0f12);
-  box-shadow: 0 16px 45px #0006;
-  color: var(--theme-text-1);
+
+.relief-pillar {
+  padding-top: 16px;
+  border-top: 1px solid rgba(207, 150, 52, 0.3);
 }
-.lost-mine-of-phandelver-page .character-card:hover,
-.lost-mine-of-phandelver-page .character-card:focus-visible {
-  border-color: var(--theme-accent-2);
-  transform: translateY(-3px);
-  outline-offset: 3px;
-}
-.lost-mine-of-phandelver-page .character-card__portrait {
-  position: relative;
-  aspect-ratio: 4/5;
-  overflow: hidden;
-  border-bottom: 1px solid #4b3a3d;
-  background:
-    radial-gradient(circle at 50% 30%, #393338 0, transparent 38%),
-    linear-gradient(180deg, #242025, #0b0d10);
-}
-.lost-mine-of-phandelver-page .character-card__portrait img {
+
+.relief-num {
   display: block;
+  font-family: var(--f-display);
+  font-size: 1.9rem;
+  color: var(--emerald-bright);
+  margin-bottom: 6px;
+}
+
+.relief-pillar h3 {
+  font-size: 1.38rem;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.relief-pillar p {
+  margin: 0;
+  color: var(--stone-text);
+}
+
+/* ==========================================================================
+   II. CHARACTERS — PURE-CSS FULL-WIDTH HORIZONTAL HOVER ACCORDION
+   ========================================================================== */
+
+.roster-accordion {
+  display: flex;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
-  filter: saturate(0.8);
-}
-.lost-mine-of-phandelver-page .character-card__portrait::after {
-  content: "";
-  position: absolute;
-  inset: 18px;
-  border: 1px dashed #75666a;
-  opacity: 0.3;
-  pointer-events: none;
-}
-.lost-mine-of-phandelver-page .character-card__status {
-  position: absolute;
-  right: 0.65rem;
-  bottom: 0.65rem;
-  padding: 0.3rem 0.55rem;
-  border: 1px solid #ffffff40;
-  background: #08090bdd;
-  color: #c3a66d;
-  font: 0.7rem var(--theme-font-2);
-  text-transform: uppercase;
-}
-.lost-mine-of-phandelver-page .character-card__achievements {
-  position: absolute;
-  top: 0.55rem;
-  left: 0.55rem;
-  right: 0.55rem;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem;
-}
-.lost-mine-of-phandelver-page .achievement-badge {
-  border-color: #c3a66d99;
-  background: #111216ef;
-  color: #e0c78e;
-}
-.lost-mine-of-phandelver-page .character-card__body {
-  display: grid;
-  gap: 0.65rem;
-  padding: 22px;
-}
-.lost-mine-of-phandelver-page .character-card h3 {
-  margin: 7px 0 2px;
-  color: #c9c2b7;
-  font: 400 25px/1.1 var(--theme-font-1);
-  overflow-wrap: anywhere;
-}
-.lost-mine-of-phandelver-page .character-card__player {
-  margin: 0;
-  color: #aaa8a1;
-  font-size: 14px;
-  font-weight: 500;
-  overflow-wrap: anywhere;
-}
-.lost-mine-of-phandelver-page .character-card__row {
-  display: grid;
-  grid-template-columns: 4.5rem minmax(0, 1fr);
-  gap: 0.5rem;
-  font-size: 0.78rem;
-  line-height: 1.4;
-}
-.lost-mine-of-phandelver-page .character-card__label {
-  color: #928c89;
-  font: 0.7rem var(--theme-font-1);
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-.lost-mine-of-phandelver-page .character-card__value {
-  min-width: 0;
-  color: #aaa8a1;
-  overflow-wrap: anywhere;
-}
-.lost-mine-of-phandelver-page .character-card__achievement-count {
-  margin: auto 0 0;
-  padding: 0.6rem 0.9rem;
-  border-top: 1px solid #44383a;
-  color: #928c89;
-  font-size: 0.72rem;
-}
-@media (max-width: 900px) {
-  .lost-mine-of-phandelver-page .character-gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (max-width: 620px) {
-  .lost-mine-of-phandelver-page .character-gallery {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .lost-mine-of-phandelver-page .character-card__portrait {
-    aspect-ratio: 4/4.2;
-  }
-}
-
-
-/* Localized from page/lost-mine-of-phandelver/sections/chronicle/chronicle.css */
-.ddc-chronicle-panel .ddc-section {
-  margin-top: 0;
-}
-.ddc-chronicle-intro {
-  margin-bottom: 28px;
-}
-.ddc-chronicle-records {
-  border-top: 1px solid var(--theme-line-1);
-}
-.lmop-archive-entry {
-  padding: 24px 4px;
-  border-bottom: 1px solid var(--theme-line-1);
-}
-.lmop-archive-entry__header {
-  display: grid;
-  grid-template-columns: 4.2rem minmax(0, 1fr) auto auto;
-  grid-template-areas: "number title date recordings";
-  align-items: center;
-  gap: 1rem;
-}
-.lmop-archive-entry__number {
-  grid-area: number;
-  color: var(--theme-accent-1);
-  font: 400 17px var(--theme-font-1);
-}
-.lmop-archive-entry__title {
-  grid-area: title;
-  min-width: 0;
-  margin: 0;
-  color: #ddd8cc;
-  font: 400 21px/1.2 var(--theme-font-1);
-  overflow-wrap: anywhere;
-}
-.lmop-archive-entry__date {
-  grid-area: date;
-  color: var(--theme-accent-1);
-  font: 400 13px var(--theme-font-1);
-  white-space: nowrap;
-}
-.lmop-archive-entry__links {
-  grid-area: recordings;
-  display: flex;
-  justify-content: flex-end;
-}
-.lmop-archive-entry__date[hidden] {
-  display: none;
-}
-.lmop-archive-entry__description {
-  margin: 10px 0 0;
-  color: #888b86;
-  font-size: 14px;
-}
-.lmop-playlist-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 12px 15px;
-  border: 1px solid var(--theme-accent-2);
-  background: #111216;
-  color: var(--theme-accent-2);
-  font: 700 10px/1.4 var(--theme-font-1);
-  letter-spacing: 1.25px;
-  text-decoration: none;
-  transition:
-    background-color 180ms ease,
-    color 180ms ease;
-}
-.lmop-playlist-link:hover,
-.lmop-playlist-link:focus-visible {
-  background: var(--theme-accent-2);
-  color: #101114;
-  outline-offset: 3px;
-}
-@media (max-width: 760px) {
-  .lmop-archive-entry__header {
-    grid-template-columns: 2.5rem minmax(0, 1fr);
-    grid-template-areas:
-      "number title"
-      ". date"
-      ". recordings";
-    gap: 0.65rem;
-  }
-  .lmop-archive-entry__links {
-    justify-content: flex-start;
-  }
-}
-
-
-/* Localized from page/lost-mine-of-phandelver/theme-fonts.css */
-:root {
-  --theme-font-1: "Voltaire", sans-serif;
-  --theme-font-2: "Fira Sans Extra Condensed", sans-serif;
-  --theme-font-3: "Brygada 1918", Georgia, serif;
-}
-
-/* BEGIN GENERATED THEME VARIABLES */
-:root {
-  --theme-base-1: #08090b;
-  --theme-base1: #08090b;
-  --theme-base-2: #0e1013;
-  --theme-base2: #0e1013;
-  --theme-base-3: #111216;
-  --theme-base3: #111216;
-  --theme-base-4: #12151a;
-  --theme-base4: #12151a;
-  --theme-base-5: #17191d;
-  --theme-base5: #17191d;
-  --theme-accent-1: #8e2631;
-  --theme-accent1: #8e2631;
-  --theme-accent-2: #bca06a;
-  --theme-accent2: #bca06a;
-  --theme-text-1: #eee9dc;
-  --theme-text1: #eee9dc;
-  --theme-text-2: #d7d2c8;
-  --theme-text2: #d7d2c8;
-  --theme-text-3: #aaa59b;
-  --theme-text3: #aaa59b;
-  --theme-text-muted: #817d76;
-  --theme-textMuted: #817d76;
-  --theme-title-accent: #b9b1a1;
-  --theme-titleAccent: #b9b1a1;
-  --theme-line-1: #373a3e;
-  --theme-line1: #373a3e;
-  --theme-line-2: #4b4e52;
-  --theme-line2: #4b4e52;
-  --theme-nav-background: #111317;
-  --theme-navBackground: #111317;
-  --theme-nav-text: #c9c5bc;
-  --theme-navText: #c9c5bc;
-  --theme-nav-active-background: #191a1d;
-  --theme-navActiveBackground: #191a1d;
-  --theme-font-1: "Voltaire", sans-serif;
-  --theme-font-2: "Fira Sans Extra Condensed", sans-serif;
-  --theme-font-3: "Brygada 1918", Georgia, serif;
-  --campaign-accent: #bca06a;
-  --chronicle-heading-font: var(--theme-font-1);
-}
-/* END GENERATED THEME VARIABLES */
-
-
-/* Localized from core/templates/CampaignPage/CampaignStartup.css */
-body.campaign-startup-loading > main,
-body.campaign-startup-loading > footer {
-  display: none !important;
-}
-
-.campaign-startup-kicker {
-  margin: 0 0 1rem;
-  color: var(--theme-accent-2, var(--campaign-accent, #bca06a));
-  font: 500 0.7rem/1.5 "DM Mono", monospace;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-}
-
-.campaign-startup-lead {
-  max-width: 50rem;
-  margin: 1.5rem 0 0;
-  color: var(--theme-text-2, #d7d2c8);
-  font: clamp(1.05rem, 1.8vw, 1.35rem) / 1.4 var(--theme-font-3, Georgia, serif);
-}
-
-/* Keep hero copy in its final layout until the page theme and web fonts are ready. */
-
-
-body.campaign-startup-loading .subpage-hero {
-  --hero-copy-ready: 0;
-}
-
-
-/* Avoid showing the static placeholder hero while campaign data and theme initialize. */
-
-
-
-/* Keep page content in its final layout while all campaign theme fonts load. */
-body.campaign-fonts-loading > main,
-body.campaign-fonts-loading > footer {
-  visibility: hidden !important;
-}
-
-
-/* Localized from core/templates/SubpageHero/SubpageHero.css */
-.subpage-hero {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 100%;
-  min-height: 100vh;
-  min-height: 100svh;
-  box-sizing: border-box;
-  overflow: hidden;
-  background:
-    linear-gradient(#080a0b55, #080a0b99),
-    var(--hero-background, linear-gradient(135deg, #171c1e, #0b0d0e));
-  background-position: center;
-  background-size: cover;
-  color: #f1f2f2;
-}
-
-.subpage-hero__copy {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  justify-items: var(--hero-copy-align, center);
-  gap: 2rem;
-  width: min(100%, 1200px);
-  box-sizing: border-box;
-  padding: clamp(1.5rem, 5vw, 5rem);
-  text-align: var(--hero-copy-text-align, center);
-  transform: translate(
-    var(--hero-copy-offset-x, 0px),
-    var(--hero-copy-offset-y, 0px)
-  );
-}
-
-.subpage-hero h1 {
-  margin: 0;
-  color: var(--campaign-accent);
-  font:
-    clamp(2.5rem, 7vw, 7rem) / 1.05 var(--theme-font-1, Voltaire),
-    serif;
-  letter-spacing: 0.03em;
-  text-wrap: balance;
-}
-
-.subpage-hero__image {
-  display: block;
-  width: min(100%, 1000px);
-  max-height: 55svh;
-  object-fit: contain;
-}
-
-@media (max-width: 620px) {
-  .subpage-hero {
-    min-height: 100vh;
-    min-height: 100svh;
-  }
-
-  .subpage-hero__copy {
-    gap: 1.25rem;
-    padding: 5rem 1.25rem 2rem;
-  }
-
-  .subpage-hero__image {
-    max-height: 42svh;
-  }
-}
-
-
-/* Localized from core/templates/SubpageNavbar/SubpageNavbar.css */
-.subpage-navbar {
-  position: fixed !important;
-  inset: 0 0 auto;
-  z-index: 1100;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.7rem clamp(0.75rem, 2vw, 1.5rem);
-  background: transparent;
-  border-bottom: 1px solid transparent;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  transition:
-    background-color 180ms ease,
-    border-color 180ms ease,
-    backdrop-filter 180ms ease;
-}
-
-.subpage-navbar.is-scrolled {
-  background: rgb(11 13 14 / 94%);
-  border-bottom-color: #292e31;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-
-.subpage-navbar__left,
-.subpage-navbar__sections {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-}
-
-.subpage-navbar__sections {
-  justify-content: flex-end;
-}
-
-@media (max-width: 760px) {
-  .subpage-navbar {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .subpage-navbar__left,
-  .subpage-navbar__sections {
-    width: 100%;
-    flex-wrap: wrap;
-  }
-
-  .subpage-navbar__sections {
-    justify-content: flex-start;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .subpage-navbar {
-    transition: none;
-  }
-}
-
-/* Localized from core/templates/HomeButton/HomeButton.css */
-.vengrath-home-button {
-  display: inline-flex;
-  height: 3.1rem;
-  min-height: 3.1rem;
-  box-sizing: border-box;
-  align-items: center;
-  gap: 0.65rem;
-  padding: 0.55rem 0.9rem;
-  border: 1px solid #41474a;
-  border-radius: 999px;
-  background: #111416;
-  color: #f1f2f2;
-  text-decoration: none;
-  font:
-    1rem Voltaire,
-    sans-serif;
-  letter-spacing: 0.08em;
-  white-space: nowrap;
-}
-.vengrath-home-button img {
-  width: 1.65rem;
-  height: 1.65rem;
-  object-fit: contain;
-}
-.vengrath-home-button:hover,
-.vengrath-home-button:focus-visible {
-  border-color: #bca06a;
-  outline-offset: 3px;
-}
-
-
-/* Localized from core/templates/YouTubePlaylistButton/YouTubePlaylistButton.css */
-.youtube-playlist-button {
-  display: inline-flex;
-  min-width: 7.8rem;
-  min-height: 3.1rem;
-  box-sizing: border-box;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.05rem;
-  padding: 0.35rem 0.85rem;
-  border: 1px solid #ef4444;
-  border-radius: 999px;
-  background: #b91c1c;
-  color: #fff;
-  text-align: center;
-  text-decoration: none;
-  font:
-    1rem/1 Voltaire,
-    sans-serif;
-  user-select: none;
-  -webkit-user-select: none;
-}
-.youtube-playlist-button span + span {
-  font-size: 0.82rem;
-}
-.youtube-playlist-button:hover,
-.youtube-playlist-button:focus-visible {
-  background: #dc2626;
-  outline-offset: 3px;
-}
-
-
-/* Localized from core/templates/SubpageNavbar/NavbarButton/NavbarButton.css */
-.subpage-navbar-button {
-  padding: 0.55rem 0.9rem;
-  border: 1px solid var(--section-color);
-  background: transparent;
-  color: var(--section-color);
-  font:
-    1rem Voltaire,
-    sans-serif;
-  letter-spacing: 0.06em;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.subpage-navbar-button[aria-pressed="true"],
-.subpage-navbar-button:hover {
-  background: var(--section-color);
-  color: #0b0d0e;
-}
-.subpage-navbar-button:focus-visible {
-  outline: 2px solid var(--section-color);
-  outline-offset: 3px;
-}
-
-
-/* Localized from core/templates/CharacterCard/CharacterCard.css */
-.character-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  min-width: 0;
-  border: 1px solid #292e31;
-  background: #111416;
-  color: #f1f2f2;
-  cursor: pointer;
-  transition:
-    border-color 0.18s,
-    transform 0.18s;
-}
-.character-card:hover,
-.character-card:focus-visible {
-  border-color: #bca06a;
-  transform: translateY(-3px);
-  outline-offset: 3px;
-}
-.character-card__portrait {
-  position: relative;
-  aspect-ratio: 4/5;
-  overflow: hidden;
-  background: #1b2022;
-}
-.character-card__portrait img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.character-card__portrait::after {
-  content: "";
-  position: absolute;
-  inset: 0.45rem;
-  border: 1px solid #bca06a80;
-  pointer-events: none;
-  background: linear-gradient(
-    135deg,
-    #bca06a12,
-    transparent 22%,
-    transparent 78%,
-    #bca06a12
-  );
-}
-.character-card__status {
-  position: absolute;
-  right: 0.65rem;
-  bottom: 0.65rem;
-  padding: 0.3rem 0.55rem;
-  border: 1px solid #ffffff40;
-  background: #0b0d0edb;
-  font:
-    0.7rem "DM Mono",
-    monospace;
-  text-transform: uppercase;
-}
-.character-card__achievements {
-  position: absolute;
-  z-index: 2;
-  top: 0.55rem;
-  left: 0.55rem;
-  right: 0.55rem;
-  display: flex;
-  gap: 0.25rem;
-  flex-wrap: wrap;
-}
-.character-card__body {
-  padding: 0.9rem;
-  display: grid;
-  gap: 0.5rem;
-}
-.character-card h3 {
-  margin: 0;
-  font:
-    600 1.1rem "Space Grotesk",
-    sans-serif;
-}
-.character-card__player {
-  margin: 0;
-  color: #bca06a;
-  font-size: 0.84rem;
-}
-.character-card__row {
-  display: grid;
-  grid-template-columns: 4.5rem minmax(0, 1fr);
-  gap: 0.5rem;
-  font-size: 0.78rem;
-  line-height: 1.4;
-}
-.character-card__label {
-  color: #858b8e;
-  text-transform: uppercase;
-  font:
-    0.65rem "DM Mono",
-    monospace;
-}
-.character-card__value {
-  overflow-wrap: anywhere;
-}
-.character-card__achievement-count {
-  margin: auto 0 0;
-  padding: 0.6rem 0.9rem;
-  border-top: 1px solid #292e31;
-  color: #858b8e;
-  font-size: 0.72rem;
-}
-
-
-/* Localized from core/templates/CharacterCard/Achievements/Achievements.css */
-.achievement-badge {
-  display: inline-grid;
-  place-items: center;
-  width: 1.65rem;
-  height: 1.65rem;
-  border: 1px solid #bca06a99;
-  border-radius: 50%;
-  background: #111416ef;
-  color: #e0c78e;
-  font-size: 0.9rem;
-  cursor: help;
-}
-
-
-/* Localized from core/templates/CharacterGallery/CharacterGallery.css */
-.character-gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
-  gap: 1rem;
-}
-.character-gallery__empty {
-  padding: 2rem;
-  text-align: center;
-  color: #aeb3b5;
-  border: 1px dashed #41474a;
-}
-
-
-/* Localized from core/templates/Chronicle/Chronicle.css */
-.chronicle {
-  display: grid;
+  height: clamp(460px, 68svh, 680px);
   gap: 0;
-  width: 100%;
-  --chronicle-accent: #bca06a;
-}
-.chronicle:empty::after {
-  content: "Brak zapisanych sesji.";
-  display: block;
-  padding: 1.5rem;
-  color: #858b8e;
-  border: 1px dashed #41474a;
-}
-
-
-/* Localized from core/templates/Chronicle/ChronicleRecord/ChronicleRecord.css */
-.chronicle-record {
-  border: 1px solid #343a3d;
-  background: #111416;
-  color: #f1f2f2;
-}
-
-.chronicle-record + .chronicle-record {
-  border-top: 0;
-}
-
-.chronicle-record__header {
-  display: grid;
-  grid-template-columns: 4.2rem minmax(0, 1fr) auto auto;
-  grid-template-areas: "number title date recordings";
-  align-items: center;
-  gap: 1rem;
-  min-height: 4.2rem;
-  padding: 0.55rem 0.8rem;
-  cursor: pointer;
-}
-
-.chronicle-record__header:focus-visible {
-  outline: 2px solid var(--chronicle-accent);
-  outline-offset: -3px;
-}
-
-.chronicle-record__number {
-  grid-area: number;
-  color: var(--chronicle-accent);
-  font-family: var(--chronicle-heading-font, "Space Grotesk", sans-serif);
-  font-size: 1rem;
-  font-weight: 700;
-}
-
-.chronicle-record__title {
-  grid-area: title;
-  min-width: 0;
-  overflow-wrap: anywhere;
-  font-family: var(--chronicle-heading-font, "Space Grotesk", sans-serif);
-  font-size: 1.1rem;
-  font-weight: 700;
-}
-
-.chronicle-record__date {
-  grid-area: date;
-  color: var(--chronicle-accent);
-  font-family: var(--chronicle-heading-font, "Space Grotesk", sans-serif);
-  font-size: 0.85rem;
-  white-space: nowrap;
-}
-
-.chronicle-record__recordings {
-  grid-area: recordings;
-  display: flex;
-  gap: 0.4rem;
-  align-items: center;
-  justify-content: flex-end;
-  flex-wrap: wrap;
-}
-
-.chronicle-record__date[hidden],
-.chronicle-record__recordings[hidden] {
-  display: none;
-}
-
-.chronicle-record__description {
-  padding: 1rem 1.2rem 1.2rem 5.2rem;
-  border-top: 1px solid #292e31;
-  color: #c2c6c7;
-  line-height: 1.7;
-}
-
-.chronicle-record__description p {
-  margin: 0;
-  white-space: pre-line;
-}
-
-.chronicle-record.is-expanded .chronicle-record__header {
-  background: #ffffff04;
-}
-
-@media (max-width: 760px) {
-  .chronicle-record__header {
-    grid-template-columns: 2.5rem minmax(0, 1fr);
-    grid-template-areas:
-      "number title"
-      ". date"
-      ". recordings";
-    gap: 0.65rem;
-  }
-
-  .chronicle-record__date {
-    white-space: normal;
-  }
-
-  .chronicle-record__recordings {
-    justify-content: flex-start;
-  }
-
-  .chronicle-record__description {
-    padding: 1rem;
-  }
-}
-
-.chronicle-record__players {
-  display: grid;
-  grid-column: 1 / -1;
-  gap: 0.8rem;
-  padding: 0 0.8rem 0.8rem;
-}
-.chronicle-record__players:empty {
-  display: none;
-}
-.chronicle-inline-player {
-  min-width: 0;
   overflow: hidden;
-  border: 2px solid var(--inline-player-accent, var(--chronicle-accent, #bca06a));
-  background: #111114;
-  color: #e4e4e7;
-  box-shadow: 0 10px 24px #0005;
+  background: var(--basalt-deep);
 }
-.chronicle-inline-player[hidden] {
-  display: none;
-}
-.chronicle-inline-player__toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 2.5rem;
-  padding: 0.5rem 0.8rem;
-  border: 1px solid var(--chronicle-accent, #bca06a);
-  background: #111416;
-  color: var(--chronicle-accent, #bca06a);
-  cursor: pointer;
-  font: 1rem Voltaire, sans-serif;
-  white-space: nowrap;
-}
-.chronicle-inline-player__toggle:hover,
-.chronicle-inline-player__toggle:focus-visible {
-  background: var(--chronicle-accent, #bca06a);
-  color: #0b0d0e;
-  outline-offset: 3px;
-}
-.chronicle-inline-player__header,
-.chronicle-inline-player__footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 16px;
-}
-.chronicle-inline-player__header {
-  border-bottom: 1px solid #27272a;
-}
-.chronicle-inline-player__title {
-  min-width: 0;
-  color: #fff;
-  font: 17px var(--chronicle-heading-font, Voltaire, sans-serif);
-  overflow-wrap: anywhere;
-}
-.chronicle-inline-player__tag {
-  flex-shrink: 0;
-  padding: 5px 8px;
-  border: 1px solid var(--inline-player-accent, var(--chronicle-accent, #bca06a));
-  color: var(--inline-player-accent, var(--chronicle-accent, #bca06a));
-  font: 10px var(--chronicle-heading-font, sans-serif);
-  letter-spacing: 1px;
-}
-.chronicle-inline-player__video {
+
+.roster-panel {
+  appearance: none;
+  flex: 1 1 0%;
   position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background: #000;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--slate-moss);
+  color: var(--ivory);
+  text-align: left;
+  transition: flex 600ms var(--ease-dwarven);
 }
-.chronicle-inline-player__video iframe {
+
+.roster-accordion:hover .roster-panel,
+.roster-accordion:focus-within .roster-panel {
+  flex: 0.75 1 0%;
+}
+
+.roster-accordion .roster-panel:hover,
+.roster-accordion .roster-panel:focus-visible {
+  flex: 3 1 0%;
+}
+
+.roster-panel:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -4px;
+  z-index: 4;
+}
+
+.roster-panel__img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  transition: transform 700ms var(--ease-dwarven), filter 500ms ease;
+}
+
+.roster-panel[data-status-kind="fallen"] .roster-panel__img {
+  filter: grayscale(1) contrast(1.14) brightness(0.68);
+}
+
+.roster-panel:hover .roster-panel__img,
+.roster-panel:focus-visible .roster-panel__img {
+  transform: scale(1.04);
+  filter: saturate(1.06) contrast(1.04);
+}
+
+.roster-panel__scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(8, 12, 9, 0.82) 0%,
+      rgba(8, 12, 9, 0.54) 24%,
+      rgba(8, 12, 9, 0.24) 55%,
+      rgba(8, 12, 9, 0.48) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(8, 12, 9, 0.34) 0%,
+      rgba(8, 12, 9, 0.08) 38%,
+      rgba(8, 12, 9, 0.34) 68%,
+      rgba(8, 12, 9, 0.92) 100%
+    );
+}
+
+/* Single center-left heading: -90deg collapsed -> 0deg expanded */
+.roster-panel__name {
+  position: absolute;
+  left: clamp(20px, 2.2vw, 34px);
+  top: 72%;
+  z-index: 2;
+  margin: 0;
+  white-space: nowrap;
+  font-family: var(--f-display);
+  font-size: clamp(1.35rem, 2.2vw, 2.25rem);
+  color: var(--ivory);
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.95);
+  transform: translateY(-50%) rotate(-90deg);
+  transform-origin: left center;
+  transition:
+    top 600ms var(--ease-dwarven),
+    transform 600ms var(--ease-dwarven),
+    color 350ms ease;
+  pointer-events: none;
+}
+
+.roster-panel:hover .roster-panel__name,
+.roster-panel:focus-visible .roster-panel__name {
+  top: 50%;
+  transform: translateY(-50%) rotate(0deg);
+  color: var(--gold);
+}
+
+.roster-panel__meta {
+  position: absolute;
+  left: clamp(24px, 2.6vw, 38px);
+  right: 24px;
+  bottom: 24px;
+  z-index: 2;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 360ms ease 100ms, transform 420ms var(--ease-dwarven) 80ms;
+  pointer-events: none;
+}
+
+.roster-panel:hover .roster-panel__meta,
+.roster-panel:focus-visible .roster-panel__meta {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.roster-panel__role {
+  display: block;
+  font-size: 1rem;
+  color: var(--ivory);
+}
+
+.roster-panel__status {
+  display: inline-block;
+  margin-top: 4px;
+  font-variant-caps: small-caps;
+  font-size: 0.92rem;
+  letter-spacing: 0.1em;
+  color: var(--emerald-bright);
+  border-bottom: 1px solid var(--bronze);
+}
+
+/* ==========================================================================
+   III. KRONIKA — PRINTED BOOK TOC & HAIRLINE <DETAILS>
+   ========================================================================== */
+
+.playlist-hearth {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.playlist-ext-link {
+  font-variant-caps: small-caps;
+  font-size: 0.96rem;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  border-bottom: 1px solid rgba(207, 150, 52, 0.45);
+}
+
+.playlist-embed-wrap {
+  max-width: 44rem;
+}
+
+.toc-acts {
+  max-width: 46rem;
+  margin: 0 auto 44px;
+  padding: 12px 20px;
+  border-top: 1px solid rgba(207, 150, 52, 0.38);
+  border-bottom: 1px solid rgba(207, 150, 52, 0.38);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+.toc-act-link {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  padding: 4px 6px;
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--stone-text);
+  transition: color 200ms ease;
+}
+
+.toc-act-link:hover,
+.toc-act-link.is-active {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-color: var(--emerald-bright);
+}
+
+.toc-lozenge {
+  color: var(--emerald-bright);
+  font-size: 0.85rem;
+  user-select: none;
+}
+
+.chronicle-acts {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 32px) 96px;
+  display: grid;
+  gap: 54px;
+}
+
+.chronicle-act__header {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(207, 150, 52, 0.4);
+}
+
+.chronicle-act__header h2 {
+  font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+  color: var(--gold);
+}
+
+.chronicle-act__header p {
+  margin: 0;
+  max-width: 42rem;
+  color: var(--moss-muted);
+  font-style: italic;
+}
+
+.chronicle-list {
+  border-bottom: 1px solid rgba(207, 150, 52, 0.25);
+}
+
+.chronicle-item {
+  border-top: 1px solid rgba(207, 150, 52, 0.25);
+  padding: 1.05rem 0;
+  transition: background-color 240ms ease;
+}
+
+.chronicle-item.is-highlighted {
+  background: rgba(70, 140, 62, 0.14);
+  padding-inline: 14px;
+  margin-inline: -14px;
+}
+
+.chronicle-item summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: baseline;
+  gap: 1.15rem;
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: clamp(1.22rem, 2.2vw, 1.56rem);
+  color: var(--ivory);
+  padding: 0.2rem 0;
+}
+
+.chronicle-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.chronicle-item__num {
+  font-family: var(--f-body);
+  font-variant-caps: small-caps;
+  font-size: 0.98rem;
+  letter-spacing: 0.12em;
+  color: var(--emerald-bright);
+  min-width: 2.8rem;
+  flex-shrink: 0;
+}
+
+.chronicle-item__title {
+  flex: 1;
+  transition: color 200ms ease;
+}
+
+.chronicle-item summary:hover .chronicle-item__title {
+  color: var(--gold);
+}
+
+.chronicle-item summary::after {
+  content: "+";
+  margin-left: auto;
+  padding-left: 16px;
+  font-family: var(--f-display);
+  font-size: 1.65rem;
+  line-height: 1;
+  color: var(--bronze);
+  transition: transform 250ms var(--ease-dwarven), color 250ms ease;
+}
+
+.chronicle-item[open] summary::after {
+  transform: rotate(45deg);
+  color: var(--emerald-bright);
+}
+
+.chronicle-item__body {
+  padding: 0.8rem 0 0.4rem 3.95rem;
+}
+
+.chronicle-item__desc {
+  max-width: 42rem;
+  margin: 0 0 1rem;
+  color: var(--stone-text);
+}
+
+.chronicle-item__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 20px;
+  align-items: center;
+}
+
+.rec-btn {
+  appearance: none;
+  cursor: pointer;
+  padding: 6px 16px;
+  border: 1px solid rgba(207, 150, 52, 0.55);
+  background: linear-gradient(155deg, #2d5f29, #183616);
+  color: var(--ivory);
+  font-family: var(--f-body);
+  font-size: 0.96rem;
+  font-variant-caps: small-caps;
+  letter-spacing: 0.1em;
+  transition: background 200ms ease, border-color 200ms ease;
+}
+
+.rec-btn:hover,
+.rec-btn[aria-expanded="true"] {
+  border-color: var(--gold);
+  background: linear-gradient(155deg, #4b8f40, #285624);
+}
+
+.rec-ext-link {
+  font-variant-caps: small-caps;
+  font-size: 0.96rem;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  border-bottom: 1px solid rgba(207, 150, 52, 0.45);
+}
+
+.inline-player-wrap {
+  margin-top: 16px;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid rgba(207, 150, 52, 0.45);
+  background: #060907;
+}
+
+.inline-player-wrap[hidden] {
+  display: none;
+}
+
+.inline-player-wrap iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
   border: 0;
 }
-.chronicle-inline-player__footer {
-  background: #0d0d10;
-  color: #a1a1aa;
-  font: 11px var(--chronicle-heading-font, sans-serif);
+
+/* ==========================================================================
+   IV. MAPA WYBRZEŻA MIECZY — 2-COLUMN DWARVEN FORGE TABLE
+   ========================================================================== */
+
+.forge-table-wrap {
+  max-width: 1340px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 6vw, 130px) 96px clamp(16px, 3vw, 44px);
 }
-.chronicle-inline-player__footer a {
-  color: var(--inline-player-accent, var(--chronicle-accent, #bca06a));
-  text-decoration: none;
+
+.forge-table {
+  position: relative;
+  padding: 18px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 20px;
+  align-items: center;
+  border: 2px solid #594424;
+  background: linear-gradient(145deg, #1b221a, #0e1410 55%, #161d17);
+  box-shadow:
+    inset 0 0 0 2px #070b08,
+    inset 0 0 0 4px rgba(207, 150, 52, 0.35),
+    0 28px 64px rgba(0, 0, 0, 0.85);
 }
-.chronicle-inline-player__footer a:hover {
-  color: #fff;
+
+.sword-coast-map {
+  grid-column: 1;
+  width: 100%;
+  aspect-ratio: 1600 / 1040;
+  min-height: 440px;
+  max-height: 74svh;
+  background: #0b1416;
+  font-family: var(--f-body);
 }
-@media (max-width: 760px) {
-  .chronicle-record__players {
-    padding: 0 0.65rem 0.65rem;
+
+.sword-coast-map .leaflet-control-zoom {
+  border: 1px solid rgba(207, 150, 52, 0.55);
+  border-radius: 0;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.75);
+}
+
+.sword-coast-map .leaflet-control-zoom a {
+  background: #131b15;
+  color: var(--gold);
+  border-bottom: 1px solid rgba(207, 150, 52, 0.3);
+  border-radius: 0;
+  width: 34px;
+  height: 34px;
+  line-height: 34px;
+}
+
+.sword-coast-map .leaflet-control-zoom a:hover {
+  background: #254823;
+  color: var(--ivory);
+}
+
+.sword-coast-map .leaflet-tooltip.coast-tooltip {
+  background: #e2d5b4;
+  border: 1px solid var(--forest-ink);
+  border-radius: 0;
+  color: var(--iron-ink);
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: 0.96rem;
+  padding: 4px 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.78);
+}
+
+.sword-coast-map .leaflet-tooltip-top.coast-tooltip::before {
+  border-top-color: var(--forest-ink);
+}
+
+.coast-pin {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+}
+
+.coast-pin__core {
+  width: 14px;
+  height: 14px;
+  transform: rotate(45deg);
+  border: 2px solid var(--ivory);
+  box-shadow: 0 0 0 2px #070b08, 0 4px 12px rgba(0, 0, 0, 0.9);
+  transition: transform 200ms ease, border-color 200ms ease;
+}
+
+.coast-pin--emerald .coast-pin__core { background: var(--emerald-bright); }
+.coast-pin--gold .coast-pin__core { background: var(--bronze); }
+.coast-pin--crimson .coast-pin__core { background: var(--rust); }
+
+.coast-pin.is-selected .coast-pin__core,
+.coast-pin:hover .coast-pin__core {
+  transform: rotate(45deg) scale(1.28);
+  border-color: var(--gold);
+}
+
+.bronze-plaques {
+  grid-column: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bronze-plaque {
+  appearance: none;
+  cursor: pointer;
+  padding: 6px 13px;
+  border: 1px solid #7d602d;
+  background: linear-gradient(180deg, #1f281f, #101611);
+  color: var(--moss-muted);
+  font-family: var(--f-body);
+  font-size: 0.9rem;
+  font-variant-caps: small-caps;
+  letter-spacing: 0.08em;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.85);
+  transition: color 180ms ease, border-color 180ms ease, background 180ms ease;
+}
+
+.bronze-plaque.is-active {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: linear-gradient(180deg, #274a24, #142613);
+}
+
+.bronze-plaque--reset {
+  color: var(--ivory);
+}
+
+.bronze-plaque:hover {
+  border-color: var(--ivory);
+  color: var(--ivory);
+}
+
+.map-tablet {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: center;
+  width: 100%;
+  padding: 28px 24px 24px;
+}
+
+.map-tablet__rubric {
+  font-variant-caps: small-caps;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  color: var(--forest-ink);
+  margin-bottom: 4px;
+}
+
+.map-tablet h2 {
+  font-size: 1.55rem;
+  color: var(--iron-ink);
+  margin-bottom: 2px;
+}
+
+.map-tablet__cat {
+  font-style: italic;
+  font-size: 0.94rem;
+  color: var(--rust-ink);
+  margin-bottom: 10px;
+}
+
+.map-tablet__desc {
+  font-size: 0.96rem;
+  line-height: 1.55;
+  color: var(--iron-ink);
+  margin-bottom: 14px;
+}
+
+.map-tablet__sessions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.map-session-chip {
+  appearance: none;
+  cursor: pointer;
+  padding: 5px 12px;
+  border: 1px solid var(--forest-ink);
+  background: rgba(36, 87, 33, 0.12);
+  color: var(--forest-ink);
+  font-family: var(--f-body);
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.map-session-chip:hover {
+  background: var(--forest-ink);
+  color: var(--sand-light);
+}
+
+.map-tablet__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(74, 61, 41, 0.3);
+  font-size: 0.86rem;
+  color: var(--umber-soft);
+}
+
+.map-tablet__legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.leg-gem {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  transform: rotate(45deg);
+  border: 1px solid var(--iron-ink);
+}
+
+.leg-gem--emerald { background: var(--emerald-bright); }
+.leg-gem--gold { background: var(--bronze); }
+.leg-gem--crimson { background: var(--rust); }
+
+/* ==========================================================================
+   V. STATUS — BEVELED SANDSTONE TRIUMPH TABLETS (ZERO KPI CARDS / SAAS)
+   ========================================================================== */
+
+.victory-table {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 6vw, 130px) 96px clamp(20px, 4vw, 56px);
+  display: grid;
+  gap: 32px;
+}
+
+.triumph-tablet {
+  padding: clamp(30px, 4vw, 48px);
+}
+
+.triumph-seal {
+  display: inline-block;
+  float: right;
+  margin: 0 0 12px 18px;
+  padding: 7px 14px;
+  border: 3px double var(--forest-ink);
+  color: var(--forest-ink);
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: 1rem;
+  transform: rotate(-4deg);
+}
+
+.triumph-tablet h2 {
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  color: var(--forest-ink);
+  margin-bottom: 14px;
+}
+
+.triumph-tablet__lead {
+  max-width: 58ch;
+  color: var(--iron-ink);
+  margin-bottom: 16px;
+}
+
+.triumph-tablet__tally {
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid rgba(36, 87, 33, 0.35);
+  font-variant-caps: small-caps;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  color: var(--forest-ink);
+  font-weight: 700;
+}
+
+.relief-tablets-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  align-items: start;
+}
+
+.relief-tablet {
+  padding: 30px 28px 26px;
+}
+
+.relief-tablet h3 {
+  font-size: 1.48rem;
+  color: var(--rust-ink);
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+  border-bottom: 1.5px solid rgba(74, 61, 41, 0.35);
+}
+
+.milestone-list,
+.faction-stone-list,
+.hero-roster-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.milestone-list li {
+  padding: 11px 0 11px 18px;
+  border-bottom: 1px dashed rgba(74, 61, 41, 0.3);
+  position: relative;
+}
+
+.milestone-list li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.milestone-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 19px;
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  background: var(--forest-ink);
+}
+
+.milestone-list li[data-tone="gold"]::before { background: #8c6018; }
+.milestone-list li[data-tone="crimson"]::before { background: var(--rust-ink); }
+
+.milestone-list strong {
+  display: block;
+  color: var(--iron-ink);
+}
+
+.milestone-list span {
+  display: block;
+  font-size: 0.96rem;
+  color: var(--umber-soft);
+}
+
+.faction-stone-list li {
+  padding: 11px 0 11px 14px;
+  border-left: 3px solid var(--forest-ink);
+  border-bottom: 1px dashed rgba(74, 61, 41, 0.25);
+}
+
+.faction-stone-list li:last-child {
+  border-bottom: 0;
+}
+
+.faction-stone-list li[data-tone="gold"] { border-left-color: #8c6018; }
+.faction-stone-list li[data-tone="crimson"] { border-left-color: var(--rust-ink); }
+
+.faction-stone-list strong {
+  color: var(--iron-ink);
+  margin-right: 10px;
+}
+
+.faction-stone-list em {
+  font-variant-caps: small-caps;
+  font-style: normal;
+  font-size: 0.88rem;
+  color: var(--forest-ink);
+  font-weight: 700;
+}
+
+.faction-stone-list p {
+  margin: 3px 0 0;
+  font-size: 0.95rem;
+  color: var(--umber-soft);
+}
+
+.hero-roster-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.fate-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px;
+  border: 1px solid rgba(74, 61, 41, 0.34);
+  background: rgba(255, 249, 234, 0.3);
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+  transition: background 200ms ease, border-color 200ms ease;
+}
+
+.fate-row:hover {
+  border-color: var(--forest-ink);
+  background: rgba(36, 87, 33, 0.12);
+}
+
+.fate-row img {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  object-position: center 20%;
+  border: 1.5px solid var(--umber-soft);
+  flex-shrink: 0;
+}
+
+.fate-row__info strong {
+  display: block;
+  font-family: var(--f-display);
+  font-size: 1.15rem;
+  color: var(--iron-ink);
+}
+
+.fate-row__info small {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--umber-soft);
+}
+
+.fate-row__status {
+  margin-left: auto;
+  font-variant-caps: small-caps;
+  font-size: 0.86rem;
+  letter-spacing: 0.08em;
+  color: var(--forest-ink);
+  font-weight: 700;
+  border-bottom: 1px solid rgba(36, 87, 33, 0.5);
+}
+
+.acts-stone-ribbon {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.acts-stone-ribbon li {
+  padding-top: 12px;
+  border-top: 2px solid var(--umber-soft);
+}
+
+.acts-stone-ribbon li.is-complete {
+  border-top-color: var(--forest-ink);
+}
+
+.acts-stone-ribbon__num {
+  display: block;
+  font-variant-caps: small-caps;
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  color: var(--rust-ink);
+  font-weight: 700;
+}
+
+.acts-stone-ribbon strong {
+  display: block;
+  font-family: var(--f-display);
+  font-size: 1.12rem;
+  color: var(--iron-ink);
+  margin: 2px 0;
+}
+
+.acts-stone-ribbon small {
+  font-size: 0.88rem;
+  color: var(--umber-soft);
+}
+
+/* ==========================================================================
+   CARVED DWARVEN HEROIC STELE (<dialog>, MODERN WEB GUIDANCE)
+   ========================================================================== */
+
+dialog.stele-dialog {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  max-width: min(880px, 94vw);
+  width: 100%;
+  color: var(--iron-ink);
+}
+
+dialog.stele-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.stele-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(6, 10, 7, 0.9);
+  backdrop-filter: blur(6px);
+}
+
+dialog.stele-dialog[open] {
+  display: block;
+  animation: steleRise 400ms var(--ease-dwarven) both;
+}
+
+@keyframes steleRise {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
   }
-  .chronicle-inline-player__header,
-  .chronicle-inline-player__footer {
-    padding: 10px;
-    align-items: flex-start;
-  }
-  .chronicle-inline-player__title {
-    font-size: 14px;
-  }
-  .chronicle-inline-player__tag,
-  .chronicle-inline-player__footer {
-    font-size: 9px;
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }
 
+.stele-slab {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(220px, 330px) minmax(0, 1fr);
+  border: 3px solid #6b4e1e;
+  box-shadow: 0 32px 84px rgba(0, 0, 0, 0.94);
+  background: #0c120e;
+}
+
+.stele-close {
+  appearance: none;
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  z-index: 5;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(36, 87, 33, 0.55);
+  background: rgba(226, 213, 180, 0.88);
+  color: var(--forest-ink);
+  font-family: var(--f-display);
+  font-size: 1.55rem;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.stele-close:hover {
+  background: var(--forest-ink);
+  color: var(--sand-light);
+}
+
+.stele-slab__portrait {
+  min-height: 410px;
+  background: #070b08;
+  border-right: 3px solid #4d3917;
+}
+
+.stele-slab__portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.stele-slab__tablet {
+  position: relative;
+  padding: 36px 34px 30px;
+  background-color: var(--sand-light);
+  background-image: url("./res/graphics/sandstone-tablet.png");
+  background-size: 420px 420px;
+}
+
+.stele-seal {
+  display: inline-block;
+  float: right;
+  margin: 8px 34px 8px 12px;
+  padding: 4px 12px;
+  border: 2px double var(--forest-ink);
+  color: var(--forest-ink);
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  transform: rotate(-5deg);
+}
+
+.stele-rubric {
+  font-variant-caps: small-caps;
+  font-size: 0.88rem;
+  letter-spacing: 0.12em;
+  color: var(--umber-soft);
+  margin-bottom: 4px;
+}
+
+.stele-slab__tablet h1 {
+  font-size: clamp(1.9rem, 3.5vw, 2.7rem);
+  color: var(--iron-ink);
+  margin-bottom: 16px;
+}
+
+.stele-facts {
+  margin: 0 0 20px;
+  border-top: 1px solid rgba(74, 61, 41, 0.35);
+}
+
+.stele-facts > div {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(74, 61, 41, 0.22);
+}
+
+.stele-facts dt {
+  font-variant-caps: small-caps;
+  font-size: 0.92rem;
+  color: var(--umber-soft);
+}
+
+.stele-facts dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--iron-ink);
+}
+
+.stele-section {
+  margin-top: 16px;
+}
+
+.stele-section h2 {
+  font-size: 1.22rem;
+  color: var(--rust-ink);
+  margin-bottom: 6px;
+}
+
+.stele-section p {
+  margin: 0;
+  font-size: 0.98rem;
+  color: var(--iron-ink);
+}
+
+.stele-badges {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stele-badges li {
+  padding: 4px 12px;
+  border: 1px solid rgba(36, 87, 33, 0.48);
+  background: rgba(36, 87, 33, 0.1);
+  font-size: 0.92rem;
+  color: var(--forest-ink);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+
+.forge-footer {
+  position: relative;
+  z-index: 5;
+  border-top: 1px solid rgba(207, 150, 52, 0.24);
+  padding: 22px clamp(20px, 4vw, 48px) 32px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 28px;
+  font-variant-caps: small-caps;
+  letter-spacing: 0.14em;
+  font-size: 0.92rem;
+  color: var(--moss-muted);
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (<= 960px, <= 768px & <= 600px)
+   ========================================================================== */
+
+@media (max-width: 960px) {
+  .charter-columns,
+  .relief-triptych,
+  .relief-tablets-pair,
+  .acts-stone-ribbon {
+    grid-template-columns: 1fr;
+  }
+
+  .forge-table {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .sword-coast-map {
+    aspect-ratio: auto;
+    height: 54svh;
+    min-height: 360px;
+  }
+
+  .map-tablet {
+    grid-column: 1;
+    grid-row: auto;
+    width: 100%;
+  }
+
+  .stele-slab {
+    grid-template-columns: 1fr;
+  }
+
+  .stele-slab__portrait {
+    min-height: 260px;
+    max-height: 340px;
+    border-right: 0;
+    border-bottom: 3px solid #4d3917;
+  }
+}
+
+@media (max-width: 768px) {
+  .keystone-nav {
+    top: 0;
+    left: 0;
+    right: 0;
+    transform: none;
+    flex-direction: row;
+    justify-content: center;
+    align-items: stretch;
+    gap: 4px;
+    padding: 0 8px;
+  }
+
+  .keystone-btn {
+    min-width: 0;
+    padding: 8px 10px;
+    gap: 5px;
+    transform: translateY(-4px);
+    border-left: 0;
+    border-top: 0;
+    border-bottom: 2px solid rgba(207, 150, 52, 0.45);
+    clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 6px 100%);
+  }
+
+  .keystone-btn:hover {
+    transform: translateY(0);
+  }
+
+  .keystone-btn[aria-current="page"] {
+    transform: translateY(4px);
+    border-left: 0;
+    border-bottom: 3px solid var(--emerald-bright);
+  }
+
+  .keystone-rune {
+    display: none;
+  }
+
+  .keystone-name {
+    font-size: 0.78rem;
+  }
+
+  .vengrath-sigil {
+    top: 46px;
+    left: auto;
+    right: 12px;
+    bottom: auto;
+    font-size: 0.98rem;
+    padding: 4px 10px;
+    background: rgba(12, 18, 14, 0.86);
+    border: 1px solid rgba(207, 150, 52, 0.35);
+  }
+
+  .forge-audio {
+    left: 12px;
+    top: 44px;
+    bottom: auto;
+  }
+
+  .hearth-medallion {
+    width: 38px;
+    height: 38px;
+  }
+
+  .pane-head,
+  .hero-stage,
+  .charter-spread,
+  .forge-table-wrap,
+  .victory-table {
+    padding-inline: 20px;
+  }
+
+  .pane-head {
+    padding-top: 108px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-art {
+    background-position: 74% center;
+  }
+
+  .hero-scrim {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(12, 18, 14, 0.42) 0%,
+        rgba(12, 18, 14, 0.28) 28%,
+        rgba(12, 18, 14, 0.76) 62%,
+        rgba(12, 18, 14, 0.98) 100%
+      );
+  }
+
+  .hero-stage {
+    padding-top: 42svh;
+  }
+
+  .triumph-seal {
+    float: none;
+    margin: 0 0 14px;
+  }
+
+  /* Pure-CSS Accordion collapses cleanly vertically below 600px */
+  .roster-accordion {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .roster-panel,
+  .roster-accordion:hover .roster-panel,
+  .roster-accordion:focus-within .roster-panel,
+  .roster-accordion .roster-panel:hover,
+  .roster-accordion .roster-panel:focus-visible {
+    flex: none;
+    width: 100%;
+    min-height: 184px;
+  }
+
+  .roster-panel__name {
+    left: 20px;
+    top: 20px;
+    bottom: auto;
+    transform: none;
+    font-size: 1.7rem;
+  }
+
+  .roster-panel:hover .roster-panel__name,
+  .roster-panel:focus-visible .roster-panel__name {
+    transform: none;
+  }
+
+  .roster-panel__meta {
+    left: 20px;
+    right: 20px;
+    bottom: 16px;
+    opacity: 1;
+    transform: none;
+  }
+
+  .chronicle-item summary {
+    flex-wrap: wrap;
+    gap: 0.4rem 0.9rem;
+  }
+
+  .chronicle-item__body {
+    padding-left: 0;
+  }
+
+  .stele-slab__tablet {
+    padding: 24px 20px;
+  }
+}
+
+/* ==========================================================================
+   REDUCED MOTION
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+
+  .hero-art {
+    transform: none !important;
+  }
+}

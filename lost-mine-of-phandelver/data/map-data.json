@@ -1,0 +1,156 @@
+{
+  "bounds": {
+    "width": 1600,
+    "height": 1040
+  },
+  "regions": [
+    {
+      "id": "wybrzeze-neverwinter",
+      "name": "Wybrzeże Neverwinter",
+      "color": "#cf9634",
+      "description": "Kupieckie szlaki i warowne bramy północnego Wybrzeża Mieczy, z których wyruszyła karawana zaopatrzeniowa Gundrena Rockseekera.",
+      "coords": [
+        [910, 260],
+        [925, 455],
+        [665, 440],
+        [520, 390],
+        [560, 225],
+        [780, 240]
+      ]
+    },
+    {
+      "id": "las-neverwinter",
+      "name": "Las Neverwinter i Thundertree",
+      "color": "#72be50",
+      "description": "Gęsta, zielonozłota puszcza spowita wulkanicznym popiołem na skraju zrujnowanego Thundertree, w której wieży leże uwił sobie Zielony Smok.",
+      "coords": [
+        [900, 410],
+        [920, 1020],
+        [640, 1040],
+        [605, 455]
+      ]
+    },
+    {
+      "id": "ziemie-klogryzow",
+      "name": "Ziemie Kłogryzów",
+      "color": "#9e3528",
+      "description": "Zalesione parowy przy Trakcie Triboar i ukryte strażnice plemion goblinów, hobgoblinów oraz kłogryzów polujących na kupców.",
+      "coords": [
+        [755, 760],
+        [775, 1030],
+        [595, 1015],
+        [455, 685],
+        [490, 540],
+        [625, 580]
+      ]
+    },
+    {
+      "id": "dolina-phandalin",
+      "name": "Dolina Phandalin",
+      "color": "#e3bc6e",
+      "description": "Kopalniane miasteczko u podnóża wzgórz, w którym krzyżują się interesy górników, Sojuszu Lordów i zbirów z Czerwonego Piętna.",
+      "coords": [
+        [515, 620],
+        [530, 895],
+        [330, 915],
+        [305, 665],
+        [410, 575]
+      ]
+    },
+    {
+      "id": "gory-miecza",
+      "name": "Góry Miecza i Wave Echo Cave",
+      "color": "#72be50",
+      "description": "Strome granie kryjące starożytne sztolnie Paktu z Phandelver oraz legendarne komnaty Kuźni Zaklęć.",
+      "coords": [
+        [545, 960],
+        [560, 1390],
+        [155, 1425],
+        [140, 940],
+        [325, 890]
+      ]
+    }
+  ],
+  "trail": [
+    [815, 292],
+    [485, 625],
+    [395, 760],
+    [705, 525],
+    [700, 875],
+    [270, 1085]
+  ],
+  "locations": [
+    {
+      "id": "neverwinter",
+      "name": "Neverwinter",
+      "category": "Punkt wymarszu",
+      "tone": "gold",
+      "coords": [815, 292],
+      "sessions": ["R01"],
+      "description": "Portowa metropolia na północy Wybrzeża Mieczy. Stąd bohaterowie wyruszyli z wozem pełnym górniczych zapasów na południe ku Phandalin."
+    },
+    {
+      "id": "kryjowka-cragmaw",
+      "name": "Kryjówka Cragmaw",
+      "category": "Leże goblinoidów",
+      "tone": "crimson",
+      "coords": [485, 625],
+      "sessions": ["R01"],
+      "description": "Ukryta za krzakami przy Trakcie Triboar jaskinia z podziemnym strumieniem i śluzą, gdzie kłogryz Klarg przetrzymywał zrabowany ładunek."
+    },
+    {
+      "id": "phandalin",
+      "name": "Phandalin",
+      "category": "Osada górnicza",
+      "tone": "gold",
+      "coords": [395, 760],
+      "sessions": ["R02"],
+      "description": "Odbudowywane z ruin miasteczko poszukiwaczy złota i żelaza, które bohaterowie oczyścili z tyranii Czerwonego Piętna."
+    },
+    {
+      "id": "dwor-tresendarow",
+      "name": "Dwór Tresendarów",
+      "category": "Kryjówka Czerwonego Piętna",
+      "tone": "crimson",
+      "coords": [405, 805],
+      "sessions": ["R02"],
+      "description": "Spalona posiadłość na wschodnim wzgórzu nad Phandalin, pod którą kryły się piwnice ze szkieletami, szczeliną notica i warsztatem Glasstaffa."
+    },
+    {
+      "id": "thundertree",
+      "name": "Ruiny Thundertree",
+      "category": "Leże Zielonego Smoka",
+      "tone": "emerald",
+      "coords": [705, 525],
+      "sessions": ["R03"],
+      "description": "Opuszczona osada na skraju Lasu Neverwinter, nad którą wzbił się młody Zielony Smok. Tu Olgi, Arson i Chronius Mk. III zdobyli miano pogromców smoków."
+    },
+    {
+      "id": "zamek-cragmaw",
+      "name": "Zamek Cragmaw",
+      "category": "Twierdza goblinoidów",
+      "tone": "crimson",
+      "coords": [700, 875],
+      "sessions": ["R03"],
+      "description": "Zrujnowana siedmiowieżowa forteca w głębi puszczy, obsadzona przez wojowników króla Grola, kryjąca mapę drogi do zaginionej kopalni."
+    },
+    {
+      "id": "studnia-sowy",
+      "name": "Stara Studnia Sowy",
+      "category": "Pradawne ruiny",
+      "tone": "gold",
+      "coords": [455, 1140],
+      "sessions": ["R03"],
+      "description": "Kamienna strażnica dawnego imperium na wschodnich pustkowiach, strzegąca starych sekretów i szlaków wiodących ku Górom Miecza."
+    },
+    {
+      "id": "wave-echo-cave",
+      "name": "Wave Echo Cave",
+      "category": "Kuźnia Zaklęć",
+      "tone": "emerald",
+      "coords": [270, 1085],
+      "sessions": ["R04"],
+      "description": "Zaginiona kopalnia Paktu z Phandelver wypełniona szumem podziemnych fal i szmaragdowo-złotą magią starożytnej Kuźni Zaklęć."
+    }
+  ]
+}
