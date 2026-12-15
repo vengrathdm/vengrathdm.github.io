@@ -1,7 +1,7 @@
 
 /* Darkon hero and royal censor parchment */
 .hero-stage{position:relative;min-height:100svh;height:100svh;display:grid;align-items:center;overflow:hidden;background:var(--ink)}
-.hero-backdrop{position:absolute;inset:-4%;z-index:0;background-image:url("../sons-of-azalin2/res/graphics/darkon-hero-bg.png");background-size:cover;background-position:22% center;transform:scale(1.03)}
+.hero-backdrop{position:absolute;inset:-4%;z-index:0;background-image:url("/core/graphics/voronoi/echtra-midst-the-sidhe.webp");background-size:cover;background-position:22% center;transform:scale(1.03)}
 .hero-scrim{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(10,8,11,.84),rgba(10,8,11,.66) 24%,rgba(10,8,11,.38) 50%,rgba(10,8,11,.18) 72%,rgba(10,8,11,.68)),linear-gradient(180deg,rgba(10,8,11,.68),rgba(10,8,11,.18) 20%,rgba(10,8,11,.04) 55%,rgba(10,8,11,.48) 82%,rgba(10,8,11,.98))}
 .hero-grid{position:relative;z-index:3;width:100%;max-width:1320px;margin:0 auto;padding:clamp(92px,12svh,130px) clamp(20px,4vw,56px) clamp(56px,8svh,90px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);align-items:center;gap:clamp(28px,5vw,72px)}
 .hero-title{font-family:var(--sc);font-size:clamp(3.6rem,7.6vw,6.8rem);line-height:.92;color:var(--bone);text-shadow:0 6px 28px rgba(0,0,0,.96);margin:0 0 18px;letter-spacing:.02em}
