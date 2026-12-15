@@ -1189,3 +1189,9 @@ body>.dossier-roster>.dossier-roster-item span{
 
 /* Echtra palette: forest, fern, mist and old gold. */
 :root{--ink:#080e0b;--soot:#0c1612;--blood:#3f7a57;--blood2:#112219;--bone:#ece3cb;--dim:#a7ad9f;--brass:#c9a24a;--serif:'Cormorant Garamond',Georgia,serif;--sc:'Cinzel',Georgia,serif;--type:'Cormorant Garamond',Georgia,serif}
+
+.dossier-dialog .dossier-equipment-dock:empty{display:none!important}
+.dossier-dialog .dossier-archive-achievements{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.dossier-dialog .dossier-archive-achievements span{padding:5px 9px;border:1px solid rgba(217,189,131,.32);color:#e5d6b3;background:rgba(5,9,18,.55);font:10px var(--type);letter-spacing:.04em}
+.dossier-dialog .dossier-archive-history{margin-top:12px}
+.dossier-dialog .dossier-archive-history p{white-space:pre-wrap}
