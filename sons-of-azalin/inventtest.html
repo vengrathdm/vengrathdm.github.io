@@ -237,6 +237,10 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none!important;width:0!i
 *::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
 /* Place the stats block at the lower-left of the dossier on desktop. */
 @media(min-width:651px){#postaci .dossier-info{align-self:end;margin-bottom:clamp(8px,2vh,22px)}}
+/* Pin the stats block to the actual bottom edge of the dossier content area. */
+#postaci .dossier-inner{height:100%!important;min-height:0!important;box-sizing:border-box!important}
+#postaci .dossier-stage{flex:1 1 auto!important;min-height:0!important}
+#postaci .dossier-info{align-self:end!important;margin-bottom:0!important}
 /* Full-height portrait rail: each portrait overlaps the next instead of leaving clipped gaps. */
 body>.dossier-roster{
  position:fixed!important;z-index:9999!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;
