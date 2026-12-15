@@ -1,126 +1,77 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pl">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="Grupa awanturników zaprawionych w bojach przeniesiona została do przedziwnej krainy pełnej klątw, potężnych nieumarłych i opresji Dobrego Króla Azalina."
-    />
-    <meta name="theme-color" content="#08090d" />
-    <title>Sons of Azalin — Vengrath</title>
-    <link rel="preload" as="image" href="/core/graphics/voronoi/sons-of-azalin.webp" fetchpriority="high" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@400;500;600;700&amp;family=Voltaire&amp;family=Brygada+1918:wght@400;500;600;700&amp;display=swap"
-    />
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-      <link rel="stylesheet" href="./styles.css" />
-  </head>
-  <body class="sons-of-azalin-page campaign-startup-loading">
-    <header
-      class="subpage-hero"
-      id="campaign-hero"
-      style="--hero-background: url('/core/graphics/voronoi/sons-of-azalin.webp')"
-    >
-      <div class="subpage-hero__copy">
-        <p class="soa-hero-kicker">
-          D&amp;D · ARCHIWUM KAMPANII
-        </p>
-        <h1>
-          Sons of
-          <br />
-          <span class="soa-hero-title-accent">Azalin</span>
-        </h1>
-        <p class="soa-hero-lead">
-          Grupa awanturników zaprawionych w bojach przeniesiona została do przedziwnej krainy pełnej
-          klątw, potężnych nieumarłych i opresji Dobrego Króla Azalina.
-        </p>
-      </div>
-    </header>
-    <main class="ddc-content" aria-busy="true">
-      <section class="ddc-tab-panel" id="campaign" data-page-section="campaign">
-        <section class="ddc-card">
-          <div class="ddc-card-title">
-            <span>01</span><strong>AKTA KAMPANII</strong>
-          </div>
-          <div class="ddc-card-body">
-            <div class="ddc-intro-grid">
-              <article class="ddc-paper">
-                <div class="ddc-section-mark">RAVENLOFT · DARKON</div>
-                <h2 id="campaign-intro-title"></h2>
-                <div id="campaign-intro-copy"></div>
-              </article>
-              <aside class="ddc-case" aria-label="Dossier kampanii">
-                <div class="ddc-case-label">DOSSIER</div>
-                <div id="campaign-dossier"></div>
-              </aside>
-            </div>
-          </div>
-        </section>
-        <section class="ddc-party-portrait">
-          <div class="ddc-party-copy">
-            <div class="ddc-section-mark">ARCHIWUM</div>
-            <h2 id="party-title"></h2>
-            <p id="party-description"></p>
-          </div>
-          <figure class="ddc-party-image">
-            <img id="party-image" alt="Sons of Azalin" loading="lazy" />
-          </figure>
-        </section>
-      </section>
-      <section
-        class="ddc-tab-panel"
-        id="characters"
-        data-page-section="characters"
-        hidden
-      >
-        <section class="ddc-section ddc-character-intro">
-          <div class="ddc-section-mark" id="characters-kicker"></div>
-          <h2 id="characters-title"></h2>
-          <p id="characters-description"></p>
-        </section>
-        <div id="character-gallery" aria-live="polite"></div>
-      </section>
-      <section
-        class="ddc-tab-panel ddc-chronicle-panel"
-        id="chronicle"
-        data-page-section="chronicle"
-        hidden
-      >
-        <section class="ddc-section ddc-chronicle-intro">
-          <div class="ddc-section-mark" id="chronicle-kicker"></div>
-          <h2 id="chronicle-title"></h2>
-          <p id="chronicle-description"></p>
-        </section>
-        <section class="ddc-section ddc-chronicle-records">
-          <div id="campaign-chronicle" class="chronicle"></div>
-        </section>
-      </section>
-    </main>
-    <footer class="ddc-footer">
-      <span>VENGRATH · SONS OF AZALIN</span>
-      <a href="#campaign-hero">POWRÓT NA GÓRĘ ↑</a>
-    </footer>
-    <script type="module" src="./app.js"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0709">
+<title>Synowie Azalina</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Cormorant+SC:wght@500;700&family=Courier+Prime&display=swap" rel="stylesheet">
+
+<style>
+:root{--ink:#0a0709;--soot:#140d0f;--blood:#8a1626;--blood2:#5c0e1a;--bone:#ddd1b6;--dim:#9c917b;--brass:#a58d4c;--serif:'Cormorant Garamond',Georgia,serif;--sc:'Cormorant SC',Georgia,serif;--type:'Courier Prime',monospace;--ease:cubic-bezier(.65,0,.35,1)}
+*{box-sizing:border-box;margin:0}html,body{height:100%}body{background:var(--ink);color:var(--bone);font:400 1.2rem/1.85 var(--serif);overflow:hidden;padding-top:env(safe-area-inset-top,0px)}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.16;mix-blend-mode:overlay;background-image:repeating-radial-gradient(circle at 17% 23%,#fff 0 .5px,transparent .6px 3px),repeating-radial-gradient(circle at 83% 71%,#000 0 .6px,transparent .7px 4px)}
+#embers{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}main{position:fixed;inset:0;z-index:2}.view{position:absolute;inset:0;overflow-y:auto;padding:6svh 6vw 16svh;visibility:hidden;opacity:0}.view.on{visibility:visible;opacity:1}
+h1,h2,h3{font-family:var(--sc);font-weight:700;letter-spacing:.06em;line-height:1.15}h2{font-size:clamp(2.2rem,5vw,3.6rem);margin-bottom:1.2em;color:var(--bone)}h2:after{content:"";display:block;width:9rem;height:1px;margin-top:.8rem;background:linear-gradient(90deg,var(--blood) 0,var(--blood) 55%,rgba(138,22,38,.4) 80%,transparent)}.meta{font-family:var(--type);font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}mark{background:var(--blood2);color:var(--bone);padding-inline:.35em;margin-inline:-.35em}a{color:var(--brass)}
+#intro{padding:0;overflow:hidden}.hero{position:relative;height:100svh;display:grid;align-items:center;padding:0 8vw;background:radial-gradient(120% 90% at 78% 40%,#2a0d14 0,#1c0a10 30%,#110709 55%,#0a0709 85%)}.hero .art{position:absolute;right:3vw;bottom:9svh;height:84svh;width:auto;max-width:58vw;object-fit:contain;object-position:right bottom;will-change:transform;filter:drop-shadow(0 0 40px rgba(138,22,38,.45)) drop-shadow(0 20px 40px rgba(0,0,0,.85)) saturate(.9)}.hero:after{content:"";position:absolute;right:0;top:0;width:60%;height:100%;pointer-events:none;background:radial-gradient(ellipse 50% 55% at 62% 50%,rgba(138,22,38,.22),rgba(138,22,38,.12) 35%,rgba(138,22,38,.04) 65%,transparent)}.fog{position:absolute;inset:-20%;pointer-events:none;will-change:transform;background:radial-gradient(40% 25% at 20% 70%,rgba(160,150,140,.10),transparent 70%),radial-gradient(35% 22% at 70% 80%,rgba(160,150,140,.08),transparent 70%),radial-gradient(30% 20% at 50% 30%,rgba(120,110,110,.06),transparent 70%);animation:drift 40s ease-in-out infinite alternate}.fog.b{animation-duration:62s;animation-direction:alternate-reverse;opacity:.8}@keyframes drift{to{transform:translate3d(9%,-3%,0)}}.hero .txt{position:relative;z-index:3;max-width:34rem}.hero h1{font-size:clamp(3.2rem,8.5vw,7rem);text-shadow:0 0 60px rgba(138,22,38,.5)}.hero h1 span{display:block;font-size:.32em;letter-spacing:.5em;color:var(--blood);margin-bottom:.7em}.hero p{margin-top:1.6rem;font-style:italic;font-size:1.45rem;color:var(--bone)}.hero .stamp{margin-top:2.4rem;display:inline-block;font-family:var(--type);font-size:.85rem;letter-spacing:.2em;color:var(--blood);border:2px solid var(--blood);padding:.5em 1em;transform:rotate(-3deg);opacity:.85}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:center;gap:clamp(.6rem,3vw,2.2rem);padding:2.2rem 1rem calc(1.2rem + env(safe-area-inset-bottom,0px));background:linear-gradient(0deg,rgba(10,7,9,.97),rgba(10,7,9,.9) 25%,rgba(10,7,9,.6) 55%,rgba(10,7,9,.2) 80%,transparent)}.seal{all:unset;cursor:pointer;display:grid;justify-items:center;gap:.5rem;font-family:var(--sc);font-weight:700;letter-spacing:.12em;font-size:.95rem;color:var(--dim);transition:color .4s}.seal i{width:3.6rem;height:3.6rem;border-radius:48% 52% 50% 46%/52% 46% 54% 48%;display:grid;place-items:center;font-style:normal;font-size:1.5rem;color:rgba(0,0,0,.55);background:radial-gradient(circle at 35% 30%,#b3283b 0,var(--blood) 40%,var(--blood2));box-shadow:inset 0 0 0 4px rgba(0,0,0,.18),inset 0 2px 5px rgba(255,255,255,.18),0 6px 14px rgba(0,0,0,.7);transition:transform .5s var(--ease),filter .5s;filter:saturate(.45) brightness(.7)}.seal:hover i,.seal[aria-current=true] i{transform:translateY(-.5rem) rotate(-6deg) scale(1.08);filter:none}.seal[aria-current=true]{color:var(--bone)}.seal:focus-visible{outline:1px dashed var(--brass);outline-offset:6px}
+#bars{position:fixed;inset:0;z-index:60;pointer-events:none;display:flex;flex-direction:column}#bars b{flex:1;background:#050304;transform:scaleX(0);transform-origin:left;will-change:transform;position:relative}#bars b:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 80%,var(--blood2));opacity:.5}
+#postaci{padding:0}#postaci .wrap{padding:6svh 6vw 2svh}.acc{display:flex;width:100%;height:68svh}.p{flex:1;position:relative;overflow:hidden;cursor:pointer;transition:flex 600ms cubic-bezier(.65,0,.35,1);background:var(--c)}.acc:hover .p{flex:.75}.acc .p:hover{flex:3}.p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.9}.p:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(10,7,9,.92),rgba(10,7,9,.7) 25%,rgba(10,7,9,.3) 55%,rgba(10,7,9,.1))}.p h3{position:absolute;z-index:2;left:1.6rem;top:50%;font-size:clamp(1.4rem,2.6vw,2.2rem);white-space:nowrap;transform-origin:left center;transform:translateY(-50%);transition:transform 600ms cubic-bezier(.65,0,.35,1)}.acc:hover .p h3{transform:translateY(-50%) rotate(-90deg) translateX(-50%)}.acc .p:hover h3{transform:translateY(-50%) rotate(0)}.p small{position:absolute;z-index:2;left:1.6rem;bottom:1.4rem;opacity:0;transition:opacity .5s}.acc .p:hover small{opacity:1}.p.fallen img{filter:grayscale(1) contrast(.9) brightness(.6)}.p.fallen h3{text-decoration:line-through;text-decoration-color:var(--blood);text-decoration-thickness:2px}
+dialog{margin:auto;max-width:44rem;width:92vw;max-height:88svh;overflow:auto;border:1px solid var(--blood2);padding:2.4rem 2.2rem 2.6rem;color:var(--bone);background:linear-gradient(180deg,#1a1114,#150d10 50%,#100a0c);box-shadow:0 0 0 6px #0a0709,0 0 0 7px var(--brass),0 30px 90px #000}dialog::backdrop{background:rgba(5,3,4,.88)}dialog h3{font-size:2.4rem;margin:.4rem 0 1rem}dialog p{margin-top:1rem}dialog p:first-of-type:first-letter{font-family:var(--sc);float:left;font-size:4.6rem;line-height:.78;padding:.12em .1em 0 0;color:var(--blood)}dialog button{all:unset;cursor:pointer;float:right;font-family:var(--type);color:var(--dim);letter-spacing:.15em;font-size:.8rem}.fl{display:inline-block;margin-left:.6rem;color:var(--blood);border:1px solid var(--blood);padding:0 .5em;transform:rotate(-2deg)}
+.chron{max-width:42rem;margin:0 auto;position:relative;padding-left:3.4rem}.chron:before{content:"";position:absolute;left:1.15rem;top:5rem;bottom:0;border-left:2px dashed rgba(165,141,76,.4)}.tools{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin:-.6rem 0 2.2rem -3.4rem}.tools button{all:unset;cursor:pointer;font-family:var(--type);font-size:.8rem;letter-spacing:.18em;color:var(--brass);border-bottom:1px solid var(--brass);padding-bottom:.2rem}#prog{position:fixed;left:0;top:0;right:0;height:2px;z-index:46;background:var(--blood);transform:scaleX(0);transform-origin:left;display:none}.rv{opacity:0;transform:translateY(1.6rem);transition:opacity .9s var(--ease),transform .9s var(--ease)}.rv.in{opacity:1;transform:none}.act{position:relative;margin:5rem 0 2rem -3.4rem;padding:1.3rem 3.5rem 1.5rem 1.6rem;display:flex;align-items:center;gap:1.4rem;background:linear-gradient(90deg,#5c0e1a,#6d1120 40%,#7a1424 70%,#8a1626);clip-path:polygon(0 0,100% 0,calc(100% - 1.7rem) 50%,100% 100%,0 100%);box-shadow:0 10px 30px #000}.act b{font:700 3.4rem/1 var(--sc);color:rgba(10,7,9,.55)}.act div{font:700 1.7rem/1.2 var(--sc);letter-spacing:.1em;color:var(--bone)}.act em{display:block;font:italic 400 1.05rem var(--serif);letter-spacing:0;color:#e6b9b0;margin-top:.2rem}details{position:relative;border-top:1px solid rgba(165,141,76,.28)}details:last-child{border-bottom:1px solid rgba(165,141,76,.28)}.sl{position:absolute;left:-3.05rem;top:1.65rem;width:1.8rem;height:1.8rem;border-radius:48% 52% 50% 46%/52% 46% 54% 48%;background:radial-gradient(circle at 35% 30%,#b3283b,var(--blood2));box-shadow:inset 0 0 0 3px rgba(0,0,0,.2),0 3px 8px #000;filter:saturate(.4) brightness(.7);transition:transform .6s var(--ease),filter .6s}details[open] .sl,details:hover .sl{filter:none;transform:rotate(-14deg) scale(1.2)}summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:.2rem 1rem;padding:1.6rem 0;align-items:baseline}summary::-webkit-details-marker{display:none}summary strong{font:700 1.55rem/1.3 var(--sc);letter-spacing:.04em;transition:color .4s}summary:hover strong{color:var(--blood)}summary .meta{grid-row:2}summary:after{content:"+";grid-column:2;grid-row:1/3;font:300 2.2rem var(--serif);color:var(--brass);transition:transform .4s var(--ease)}details[open] summary:after{transform:rotate(45deg)}.body{padding:0 0 2.4rem;position:relative}details[open] .body{animation:unfold .8s var(--ease)}@keyframes unfold{from{opacity:0;clip-path:inset(0 0 100%);transform:translateY(-.8rem)}to{opacity:1;clip-path:inset(0);transform:none}}.body p{margin-bottom:1.2rem}.body p:first-child:first-letter{font-family:var(--sc);float:left;font-size:4.4rem;line-height:.8;padding:.1em .1em 0 0;color:var(--blood)}.body:after{content:"AKTA OTWARTE";position:absolute;right:0;top:-.4rem;font:.75rem var(--type);letter-spacing:.2em;color:var(--blood);border:1px solid var(--blood);padding:.1em .6em;transform:rotate(4deg);opacity:.55}.rd{background:#050304;color:transparent;cursor:pointer;padding-inline:.3em;margin-inline:-.3em;transition:background .6s,color .6s .2s;box-decoration-break:clone;-webkit-box-decoration-break:clone}.rd.open{background:rgba(138,22,38,.3);color:var(--bone)}.yt{display:inline-block;margin:.4rem 1rem 0 0;font:.85rem var(--type);letter-spacing:.1em;text-decoration:none;padding:.5rem 1rem;border:1px dashed var(--brass);transition:background .4s}.yt:hover{background:rgba(165,141,76,.15)}
+.archive-copy{max-width:48rem}.archive-copy p{margin:0 0 1.4rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:3rem 4vw;max-width:70rem}.card{padding:1.6rem 0 0;border-top:3px double var(--brass)}.card h3{font-size:1.5rem;margin-bottom:.8rem}.card li{margin:0 0 .7rem 1.1rem}.card li:marker{color:var(--blood)}.thread{height:.5rem;margin:.4rem 0 1.2rem;background:rgba(255,255,255,.07)}.thread span{display:block;height:100%;background:linear-gradient(90deg,var(--blood2),var(--blood) 60%,#b3283b)}
+#snd{all:unset;cursor:pointer;position:fixed;top:calc(1rem + env(safe-area-inset-top,0px));right:1.2rem;z-index:45;font-family:var(--type);font-size:.78rem;letter-spacing:.18em;color:var(--dim);padding:.3rem 0;border-bottom:1px solid var(--dim)}#snd[aria-pressed=true]{color:var(--bone);border-color:var(--blood)}
+@media(max-width:600px){body{font-size:1.1rem}.hero{padding:0 6vw;align-items:end;padding-bottom:26svh}.hero .art{height:64svh;max-width:none;right:-14vw;bottom:13svh;opacity:.5}.acc{flex-direction:column;height:72svh}.acc:hover .p h3,.acc .p:hover h3,.p h3{transform:translateY(-50%)}.p h3{left:1.2rem}.seal i{width:2.9rem;height:2.9rem}.seal{font-size:.78rem;letter-spacing:.06em}nav{gap:.4rem}.chron{padding-left:2.6rem}.chron:before{left:.8rem}.tools{margin-left:-2.6rem}.act{margin-left:-2.6rem;padding-right:2.6rem}.act b{font-size:2.4rem}.sl{left:-2.4rem}.body:after{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<canvas id="embers"></canvas>
+<button id="snd" aria-pressed="false">SZEPT ORGANÓW</button>
+<audio id="aud" src="./res/audio/Darkon.mp3" loop preload="none"></audio>
+<main>
+<section class="view on" id="intro"><div class="hero">
+<img class="art" id="art" src="/core/graphics/voronoi/sons-of-azalin.webp" alt="Mroczny portret kampanii Sons of Azalin" onerror="this.remove()">
+<div class="fog"></div><div class="fog b"></div>
+<div class="txt"><h1><span>DARKON</span>Synowie Azalina</h1><p>Grupa awanturników zaprawionych w bojach przeniesiona została do przedziwnej krainy pełnej klątw, potężnych nieumarłych i opresji Dobrego Króla Azalina.</p><div class="stamp">ARCHIWUM KAMPANII · PRZERWANA</div></div>
+</div></section>
+<section class="view" id="postaci"><div class="wrap"><h2>Galeria postaci</h2></div><div class="acc" id="acc"></div></section>
+<section class="view" id="kronika"><div class="chron"><h2>Kronika sesji</h2><div id="chron"></div></div></section>
+<section class="view" id="mapa"><h2>Dziedzictwo króla-tyrana</h2><div class="archive-copy"><p>Sons of Azalin to historia awanturników przeniesionych do Darkonu — krainy klątw, nieumarłych i bezwzględnych rządów Dobrego Króla Azalina.</p><p>Archiwum zachowuje sześć materiałów postaci i jedenaście wpisów z nagraniami. Pierwotny opis wspomina o dwunastu nagraniach, ale dwunastego wpisu nie ma w zachowanym pliku kroniki.</p><p>Kampania została przerwana po rozpadzie drużyny; jej zapis pozostaje świadectwem historii, która nie doczekała się finału.</p></div></section>
+<section class="view" id="status"><h2>Archiwum kampanii</h2><div class="grid" id="stat"></div></section>
+</main>
+<nav id="nav" aria-label="Nawigacja kampanii"></nav><div id="bars"></div>
+<dialog id="dlg"><button type="button" id="close">ZAMKNIJ ×</button><div id="dc"></div></dialog>
+
+<script>
+const POSTACIE=[{"n":"Emrys","k":"Viking · Druid · Human","img":"/core/portraits/char-0096.webp","poleg":false,"status":"Wycofana","player":"Viking","classes":"Druid","race":"Human","bio":["Brak zapisków."]},{"n":"Fauve","k":"wpoluwiatr · Paladin · Drow","img":"/core/portraits/char-0097.webp","poleg":false,"status":"Porzucona","player":"wpoluwiatr","classes":"Paladin","race":"Drow","bio":["Brak zapisków."]},{"n":"Vivienne","k":"Persephone · Barbarian · Human","img":"/core/portraits/char-0098.webp","poleg":false,"status":"Wycofana","player":"Persephone","classes":"Barbarian","race":"Human","bio":["Brak zapisków."]},{"n":"Kiara","k":"Maria · Cleric · Human","img":"/core/portraits/char-0099.webp","poleg":false,"status":"Porzucona","player":"Maria","classes":"Cleric","race":"Human","bio":["Brak zapisków."]},{"n":"Zenthyra","k":"Diana · Wizard · Dragonborn","img":"/core/portraits/char-0100.webp","poleg":false,"status":"Porzucona","player":"Diana","classes":"Wizard","race":"Dragonborn","bio":["Brak zapisków."]},{"n":"Sappho","k":"Monika · Bard · Half-Elf","img":"/core/portraits/char-0101.webp","poleg":false,"status":"Wycofana","player":"Monika","classes":"Bard","race":"Half-Elf","bio":["Brak zapisków."]}];
+const KRONIKA=[{"akt":"ARCHIWUM","tyt":"Nagrania zachowane","s":[{"t":"Droga do Sławy (prolog)","num":"S001","d":"","yt":["https://www.youtube.com/watch?v=EAdXA0oh2lo"],"txt":""},{"t":"Nieznajomy, Dwa Wampiry i Kurhan","num":"S002","d":"","yt":["https://www.youtube.com/watch?v=iHaFMZGi2pM"],"txt":""},{"t":"Dzwoniący o Północy","num":"S003","d":"","yt":["https://www.youtube.com/watch?v=8StWVaiEFns"],"txt":""},{"t":"Sala Patentowa","num":"S004","d":"","yt":["https://www.youtube.com/watch?v=yt3NGqtcf5o"],"txt":""},{"t":"Komu Bije Dzwon...?","num":"S005","d":"","yt":["https://www.youtube.com/watch?v=aH4xziAGAqs"],"txt":""},{"t":"Kargat w Mayvin!","num":"S006","d":"","yt":["https://www.youtube.com/watch?v=W0zEkWstmN0"],"txt":""},{"t":"Czerwony Las","num":"S007","d":"","yt":["https://www.youtube.com/watch?v=qLA6lFSeBuU"],"txt":""},{"t":"Posiadłość Hollowmere","num":"S008","d":"","yt":["https://www.youtube.com/watch?v=Py9LXwI5Ojg"],"txt":""},{"t":"Lord Hollowmere","num":"S009","d":"","yt":["https://www.youtube.com/watch?v=NmgX_dtYP5g"],"txt":""},{"t":"Corvia","num":"S010","d":"","yt":["https://www.youtube.com/watch?v=EU6M_0OHHmg"],"txt":""},{"t":"Bugbear i Hobgoblin","num":"S011","d":"","yt":["https://www.youtube.com/watch?v=zXmIJC5uMz8"],"txt":""}]}];
+const MIEJSCA=[
+{n:"Nartok",p:[58,52],t:"Stolica i tron Azalina. Wieże patrzą na ludzi tak samo jak ludzie na wieże."},
+{n:"Il Aluk",p:[40,30],t:"Miasto masek, w którym wszyscy mają cudze nazwiska."},
+{n:"Zatoka Martira",p:[30,75],t:"Mglisty port, z którego nie wypływają listy, tylko ludzie."},
+{n:"Rivalis",p:[72,28],t:"Dawny ośrodek szlachty, dziś zbiórka informatorów."},
+{n:"Góra Ghakis",p:[82,70],t:"Mówią, że pod nią trwa rytuał starszy niż królestwo."}];
+const STATUS={w:[["Sprawa zaginionych ksiąg",70],["Maskarada w Il Aluk",45],["Rytuał pod Ghakis",20]],f:[["Kargat","Policja króla-lisza. Słucha wszędzie, widzi wszystko."],["Cenzorzy Nartoku","Urzędnicy, którzy karzą za słowa."],["Ruch Ocalałych","Szepczą w piwnicach i drukują po nocy."]],o:["Imię Kasimira Drosa wykreślono z rejestrów.","Wiktor zna lokalizację tajnej drukarni.","Anselm nie złożył jeszcze trzeciej ofiary."]};
+const $=s=>document.querySelector(s),views=[...document.querySelectorAll(".view")],NAV=[["intro","Wstęp","I"],["postaci","Postacie","II"],["kronika","Kronika","III"],["mapa","Kampania","IV"],["status","Archiwum","V"]];
+$("#nav").innerHTML=NAV.map(([id,l,r])=>'<button class="seal" data-id="'+id+'"><i>'+r+'</i>'+l+'</button>').join("");
+$("#bars").innerHTML="<b></b>".repeat(7);const bars=[...document.querySelectorAll("#bars b")];let cur="intro",busy=false,mapInit=false;
+function show(id){const pg=$("#prog");if(pg)pg.style.display=id==="kronika"?"block":"none";views.forEach(v=>v.classList.toggle("on",v.id===id));document.querySelectorAll(".seal").forEach(s=>s.setAttribute("aria-current",s.dataset.id===id));$("#"+id).scrollTop=0;}
+function go(id,push=true){if(busy||id===cur)return;busy=true;const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;if(rm){show(id);cur=id;busy=false;return}bars.forEach((b,i)=>{b.style.transformOrigin="left";b.animate([{transform:"scaleX(0)"},{transform:"scaleX(1)"}],{duration:450,delay:i*55,easing:"cubic-bezier(.65,0,.35,1)",fill:"forwards"})});setTimeout(()=>{show(id);cur=id;if(push)history.replaceState(null,"","#"+id);bars.forEach((b,i)=>{b.style.transformOrigin="right";b.animate([{transform:"scaleX(1)"},{transform:"scaleX(0)"}],{duration:450,delay:i*55,easing:"cubic-bezier(.65,0,.35,1)",fill:"forwards"})});setTimeout(()=>busy=false,450+7*55)},450+6*55+80)}
+$("#nav").onclick=e=>{const b=e.target.closest(".seal");if(b)go(b.dataset.id)};addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(NAV.some(n=>n[0]===h))go(h,false)});
+$("#acc").innerHTML=POSTACIE.map((p,i)=>'<div class="p'+(p.poleg?' fallen':'')+'" style="--c:'+p.c+'" data-i="'+i+'" tabindex="0" role="button"><img src="'+p.img+'" alt="" onerror="this.remove()"><h3>'+p.n+'</h3><small class="meta">'+p.k+(p.poleg?' · poległ':'')+'</small></div>').join("");
+function open_(i){const p=POSTACIE[i];$("#dc").innerHTML='<span class="meta">'+p.status+'</span><h3>'+p.n+'</h3><p><strong>Gracz:</strong> '+p.player+'</p><p><strong>Klasa:</strong> '+p.classes+'</p><p><strong>Rasa:</strong> '+p.race+'</p><p>'+(p.bio[0]||"Brak zapisków.")+'</p>';$("#dlg").showModal()}
+$("#acc").onclick=e=>{const p=e.target.closest(".p");if(p)open_(p.dataset.i)};$("#acc").onkeydown=e=>{if((e.key==="Enter"||e.key===" ")&&e.target.dataset.i){e.preventDefault();open_(e.target.dataset.i)}};$("#close").onclick=()=>$("#dlg").close();$("#dlg").onclick=e=>{if(e.target===$("#dlg"))$("#dlg").close()};
+let n=0;const ROM=["I","II","III","IV","V","VI","VII","VIII"],fmt=t=>t.split("\n\n").map(p=>"<p>"+p.replace(/\|\|(.+?)\|\|/g,'<span class="rd" tabindex="0" title="Odtajnij">$1</span>')+"</p>").join("");
+$("#chron").innerHTML='<div class="tools rv"><span class="meta">Oryginalne wpisy sesji: '+KRONIKA.reduce((a,x)=>a+x.s.length,0)+'</span><button id="all">ROZWIŃ WSZYSTKO</button></div>'+KRONIKA.map((a,i)=>'<div class="act rv"><b>'+ROM[i]+'</b><div>'+a.akt+'<em>'+a.tyt+'</em></div></div>'+a.s.map(s=>{n++;return '<details class="rv"><summary><strong>'+s.t+'</strong><span class="meta">Sesja '+s.num+'</span><i class="sl"></i></summary><div class="body">'+(s.txt?fmt(s.txt):"") + s.yt.map((u,k)=>'<a class="yt" href="'+u+'" target="_blank" rel="noopener">NAGRANIE →</a>').join("")+'</div></details>'}).join("")).join("");
+$("#chron").onclick=e=>{const r=e.target.closest(".rd");if(r)r.classList.toggle("open")};$("#chron").onkeydown=e=>{if(e.key==="Enter"&&e.target.classList.contains("rd"))e.target.classList.toggle("open")};let allOn=false;$("#all").onclick=e=>{allOn=!allOn;document.querySelectorAll("#chron details").forEach(d=>d.open=allOn);document.querySelectorAll(".rd").forEach(r=>r.classList.toggle("open",allOn));e.target.textContent=allOn?"ZWIŃ WSZYSTKO":"ROZWIŃ WSZYSTKO"};
+const kv=$("#kronika"),io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{root:kv,threshold:.1});document.querySelectorAll(".rv").forEach(el=>io.observe(el));document.body.insertAdjacentHTML("beforeend",'<div id="prog"></div>');kv.addEventListener("scroll",()=>{$("#prog").style.transform="scaleX("+(kv.scrollTop/Math.max(1,kv.scrollHeight-kv.clientHeight))+")"},{passive:true});
+$("#stat").innerHTML='<div class="card"><h3>Postaci</h3><div class="meta">6 materiałów postaci</div></div><div class="card"><h3>Nagrania</h3><div class="meta">'+KRONIKA[0].s.length+' wpisów w kronice</div></div><div class="card"><h3>Status kampanii</h3><p>Kampania została przerwana po rozpadzie drużyny; jej zapis pozostaje świadectwem historii, która nie doczekała się finału.</p></div>';
+const aud=$("#aud"),snd=$("#snd");snd.onclick=()=>{const on=snd.getAttribute("aria-pressed")!=="true";if(on)aud.play().then(()=>snd.setAttribute("aria-pressed","true")).catch(()=>{});else{aud.pause();snd.setAttribute("aria-pressed","false")}};
+const art=$("#art");addEventListener("pointermove",e=>{if(art&&cur==="intro")art.style.transform="translate3d("+((e.clientX/innerWidth-.5)*-18)+"px,"+((e.clientY/innerHeight-.5)*-12)+"px,0) scale(1.04)"});
+const cv=$("#embers"),cx=cv.getContext("2d");let W,H;function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener("resize",rs);const P=Array.from({length:45},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.4,v:Math.random()*.4+.15,s:Math.random()*6}));if(!matchMedia("(prefers-reduced-motion:reduce)").matches)(function f(t){cx.clearRect(0,0,W,H);P.forEach(p=>{p.y-=p.v;p.x+=Math.sin(t/2000+p.s)*.3;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}cx.fillStyle="rgba("+(p.r>1.4?"190,60,50":"170,150,130")+","+(p.r>1.4?.55:.3)+")";cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.3);cx.fill()});requestAnimationFrame(f)})(0);
+show(NAV.some(n=>n[0]===location.hash.slice(1))?location.hash.slice(1):"intro");cur=document.querySelector(".view.on").id;
+</script>
+</body>
 </html>
