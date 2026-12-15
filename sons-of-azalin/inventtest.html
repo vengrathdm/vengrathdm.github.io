@@ -382,6 +382,21 @@ body>.dossier-roster>.dossier-roster-item span{
 @media(prefers-reduced-motion:reduce){#postaci #character-display{will-change:auto}}
 </style>
 
+<style>
+/* Transparent fisheye equipment dock, positioned between character identity and stats. */
+#postaci .dossier-inner{display:flex!important;flex-direction:column!important;gap:clamp(10px,1.4vh,18px)!important}
+#postaci .dossier-equipment-dock{display:grid;grid-template-columns:64px;grid-auto-rows:52px;gap:7px 10px;align-content:start;justify-content:start;align-self:flex-start;position:relative;z-index:4;padding:5px 12px 5px 5px;background:transparent;border:0;box-shadow:none;overflow:visible;perspective:500px;isolation:isolate}
+#postaci .dossier-equipment-dock--two{grid-template-columns:repeat(2,64px)}
+#postaci .dossier-equipment-dock .dossier-slot{width:52px!important;height:52px!important;min-height:0!important;padding:0!important;display:grid;place-items:center;position:relative;color:rgba(232,218,188,.88);background:transparent!important;border:0!important;border-radius:50%;box-shadow:none!important;backdrop-filter:none!important;transform:translateX(var(--dock-shift,0px)) scale(var(--dock-scale,1));transform-origin:center center;transition:transform .16s cubic-bezier(.2,.8,.2,1),color .16s,filter .16s;z-index:1;filter:drop-shadow(0 2px 5px rgba(0,0,0,.8))}
+#postaci .dossier-equipment-dock .dossier-slot:before{display:none!important;content:none!important}
+#postaci .dossier-equipment-dock .dossier-slot svg{width:29px!important;height:29px!important;stroke:currentColor;stroke-width:1.55;opacity:.88;transition:opacity .16s,filter .16s}
+#postaci .dossier-equipment-dock .dossier-slot:hover,#postaci .dossier-equipment-dock .dossier-slot[aria-expanded="true"]{color:#fff;filter:drop-shadow(0 0 9px rgba(217,189,131,.72)) drop-shadow(0 2px 5px #000);z-index:8}
+#postaci .dossier-equipment-dock .dossier-slot:hover svg,#postaci .dossier-equipment-dock .dossier-slot[aria-expanded="true"] svg{opacity:1}
+#postaci .dossier-stage{display:grid!important;grid-template-columns:minmax(205px,270px)!important;align-items:end!important;flex:1 1 auto;min-height:0}
+#postaci .dossier-info{grid-column:1!important;align-self:end!important;margin-bottom:clamp(12px,3vh,34px)!important}
+@media(max-width:900px){#postaci .dossier-stage{grid-template-columns:minmax(190px,1fr)!important}#postaci .dossier-equipment-dock{grid-template-columns:repeat(2,56px);grid-auto-rows:48px;gap:6px 8px}#postaci .dossier-equipment-dock:not(.dossier-equipment-dock--two){grid-template-columns:56px}#postaci .dossier-equipment-dock .dossier-slot{width:46px!important;height:46px!important}}
+@media(max-width:650px){#postaci .dossier-inner{gap:9px!important}#postaci .dossier-equipment-dock{grid-template-columns:repeat(2,48px);grid-auto-rows:42px;gap:5px 7px;padding:2px 8px 2px 2px}#postaci .dossier-equipment-dock:not(.dossier-equipment-dock--two){grid-template-columns:48px}#postaci .dossier-equipment-dock .dossier-slot{width:40px!important;height:40px!important}#postaci .dossier-equipment-dock .dossier-slot svg{width:23px!important;height:23px!important}#postaci .dossier-stage{grid-template-columns:minmax(0,1fr)!important}#postaci .dossier-info{grid-column:1!important;grid-row:auto!important;margin-bottom:0!important}}
+</style>
 </head>
 <body>
 <canvas id="embers"></canvas>
@@ -581,9 +596,8 @@ function renderDossier(i){
  const panel=$("#character-display"),portrait=p.img||"";
  panel.style.backgroundImage=portrait?'url("'+portrait.replace(/["\\]/g,"")+'")':"none";
  const stats=["Siła","Zręczność","Kondycja","Inteligencja","Mądrość","Charyzma"];
- const leftSlots=[["Broń główna","weapon"],["Pancerz","armor"],["Tarcza","shield"]];
- const rightSlots=[["Hełm","helm"],["Amulet","amulet"],["Pierścień","ring"],["Ekwipunek","pack"]];
- const slotButton=([name,icon],idx)=>'<button class="dossier-slot" type="button" data-slot="'+idx+'" aria-label="'+name+'" aria-expanded="false" style="--slot-tint:var(--sheet-gold)">'+dossierIcon(icon)+'<small>'+name+'</small></button>';
+ const equipmentSlots=[["Broń główna","weapon"],["Pancerz","armor"],["Tarcza","shield"],["Hełm","helm"],["Amulet","amulet"],["Pierścień","ring"],["Ekwipunek","pack"]];
+ const slotButton=([name,icon],idx)=>'<button class="dossier-slot" type="button" data-slot="'+idx+'" aria-label="'+dossierEscape(name)+'" aria-expanded="false" style="--slot-tint:var(--sheet-gold)">'+dossierIcon(icon)+'</button>';
  const rosterOrder=POSTACIE.map((other,j)=>({other,j})).sort((a,b)=>(a.j===i?-1:b.j===i?1:a.j-b.j));
  panel.innerHTML=`
  <div class="dossier-inner">
@@ -595,6 +609,9 @@ function renderDossier(i){
     <span class="dossier-subtitle">${dossierEscape(p.classes)} · ${dossierEscape(p.race)} · ${dossierEscape(p.status)}</span>
    </div>
   </div>
+  <nav class="dossier-equipment-dock${equipmentSlots.length>5?" dossier-equipment-dock--two":""}" aria-label="Wyposażenie postaci">
+   ${equipmentSlots.map(slotButton).join("")}
+  </nav>
   <div class="dossier-stage">
    <section class="dossier-info">
     
@@ -606,9 +623,6 @@ function renderDossier(i){
     <div class="dossier-info-title">Cechy</div>
     <div class="dossier-abilities">${stats.map((label,index)=>'<div class="dossier-ability"><span>'+label+'</span><b>'+p.stats[index]+'</b></div>').join("")}</div>
    </section>
-   <div class="dossier-slots dossier-slots--left">${leftSlots.map(slotButton).join("")}</div>
-   <div class="dossier-center-space" aria-hidden="true"></div>
-   <div class="dossier-slots dossier-slots--right">${rightSlots.map((slot,j)=>slotButton(slot,j+3)).join("")}</div>
    <nav class="dossier-roster" aria-label="Wszyscy bohaterowie">
     ${rosterOrder.map(({other,j})=>'<button class="dossier-roster-item" type="button" data-character="'+j+'" aria-label="Pokaż '+dossierEscape(other.n)+'"><img src="'+dossierEscape(other.img)+'" alt=""><span>'+dossierEscape(other.n)+'</span></button>').join("")}
    </nav>
@@ -709,11 +723,25 @@ function renderDossier(i){
   panel.style.opacity="1";panel.style.transform="none";
   rosterSwitching=false;
  }));
+ const dock=panel.querySelector(".dossier-equipment-dock");
+ const dockButtons=[...dock.querySelectorAll(".dossier-slot")];
+ const resetDock=()=>dockButtons.forEach(btn=>{btn.style.setProperty("--dock-scale","1");btn.style.setProperty("--dock-shift","0px");});
+ dock.addEventListener("pointermove",event=>{
+  const rect=dock.getBoundingClientRect(),pointerY=event.clientY-rect.top;
+  dockButtons.forEach(btn=>{
+   const b=btn.getBoundingClientRect(),center=b.top+b.height/2-rect.top;
+   const influence=Math.max(0,1-Math.abs(pointerY-center)/105),scale=1+influence*.72;
+   const direction=(b.left+b.width/2<rect.left+rect.width/2)?-1:1;
+   btn.style.setProperty("--dock-scale",scale.toFixed(3));
+   btn.style.setProperty("--dock-shift",(direction*influence*5).toFixed(1)+"px");
+  });
+ });
+ dock.addEventListener("pointerleave",resetDock);
  const pop=panel.querySelector("#dossier-item-popover");
  const close=()=>{pop.hidden=true;panel.querySelectorAll(".dossier-slot").forEach(btn=>btn.setAttribute("aria-expanded","false"));};
  pop.querySelector(".dossier-popover-close").onclick=close;
  panel.querySelectorAll("[data-slot]").forEach(btn=>btn.addEventListener("click",()=>{
-  const idx=Number(btn.dataset.slot),all=[...leftSlots,...rightSlots],slot=all[idx];
+  const idx=Number(btn.dataset.slot),slot=equipmentSlots[idx];
   panel.querySelectorAll(".dossier-slot").forEach(el=>el.setAttribute("aria-expanded","false"));
   btn.setAttribute("aria-expanded","true");
   pop.querySelector("#dossier-item-title").textContent=slot[0];
