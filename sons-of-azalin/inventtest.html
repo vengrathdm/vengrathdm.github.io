@@ -253,6 +253,8 @@ body>.dossier-roster>.dossier-roster-item{
  clip-path:polygon(0 0,100% 0,100% calc(100% - 2.14vw),0 100%);
 }
 body>.dossier-roster>.dossier-roster-item:last-child{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+body>.dossier-roster>.dossier-roster-item[aria-current="true"]{display:block!important;opacity:1!important}
+body>.dossier-roster>.dossier-roster-item[aria-current="true"] img{filter:saturate(1) brightness(1)}
 body>.dossier-roster>.dossier-roster-item:before,
 body>.dossier-roster>.dossier-roster-item:after{display:none!important}
 body>.dossier-roster>.dossier-roster-item img{
@@ -445,7 +447,7 @@ function renderDossier(i){
  const leftSlots=[["Broń główna","weapon"],["Pancerz","armor"],["Tarcza","shield"]];
  const rightSlots=[["Hełm","helm"],["Amulet","amulet"],["Pierścień","ring"],["Ekwipunek","pack"]];
  const slotButton=([name,icon],idx)=>'<button class="dossier-slot" type="button" data-slot="'+idx+'" aria-label="'+name+'" aria-expanded="false" style="--slot-tint:var(--sheet-gold)">'+dossierIcon(icon)+'<small>'+name+'</small></button>';
- const others=POSTACIE.map((other,j)=>({other,j})).filter(x=>x.j!==i);
+ const rosterOrder=[{other:p,j:i},...POSTACIE.map((other,j)=>({other,j})).filter(x=>x.j!==i)];
  panel.innerHTML=`
  <div class="dossier-inner">
   <div class="dossier-top">
@@ -472,7 +474,7 @@ function renderDossier(i){
    <div class="dossier-center-space" aria-hidden="true"></div>
    <div class="dossier-slots dossier-slots--right">${rightSlots.map((slot,j)=>slotButton(slot,j+3)).join("")}</div>
    <nav class="dossier-roster" aria-label="Pozostali bohaterowie">
-    ${others.map(({other,j})=>'<button class="dossier-roster-item" type="button" data-character="'+j+'" aria-label="Pokaż '+dossierEscape(other.n)+'"><img src="'+dossierEscape(other.img)+'" alt=""><span>'+dossierEscape(other.n)+'</span></button>').join("")}
+    ${rosterOrder.map(({other,j},index)=>'<button class="dossier-roster-item" type="button" data-character="'+j+'"'+(index===0?' aria-current="true"':'')+' aria-label="Pokaż '+dossierEscape(other.n)+'"><img src="'+dossierEscape(other.img)+'" alt=""><span>'+dossierEscape(other.n)+'</span></button>').join("")}
    </nav>
   </div>
   <section class="dossier-item-popover" id="dossier-item-popover" hidden role="dialog" aria-modal="false" aria-labelledby="dossier-item-title">
