@@ -59,7 +59,7 @@ function renderDossier(i){
  const panel=$("#character-display"),portrait=p.img||"";
  panel.style.backgroundImage=portrait?'url("'+portrait.replace(/["\\]/g,"")+'")':"none";
  const stats=["Siła","Zręczność","Kondycja","Inteligencja","Mądrość","Charyzma"];
- const itemButton=(item,idx)=>'<button class="dossier-slot" type="button" data-item="'+idx+'" aria-label="'+dossierEscape(item.name)+'" aria-expanded="false" style="--slot-tint:var(--sheet-gold)" title="'+dossierEscape(item.type)+'">'+(item.image?'<img class="dossier-item-icon" src="/sons-of-azalin/res/icons/'+encodeURIComponent(item.image)+'" alt="" aria-hidden="true">' : dossierIcon(item.icon))+'</button>';
+ const itemButton=(item,idx)=>'<button class="dossier-slot" type="button" data-item="'+idx+'" aria-label="'+dossierEscape(item.name)+'" aria-expanded="false" style="--slot-tint:var(--sheet-gold)" title="'+dossierEscape(item.type)+'">'+(item.image?'<img class="dossier-item-icon" src="/echtra-midst-the-sidhe/res/icons/'+encodeURIComponent(item.image)+'" alt="" aria-hidden="true">' : dossierIcon(item.icon))+'</button>';
  const rosterOrder=POSTACIE.map((other,j)=>({other,j})).sort((a,b)=>(a.j===i?-1:b.j===i?1:a.j-b.j));
  panel.innerHTML=`
  <div class="dossier-inner">
