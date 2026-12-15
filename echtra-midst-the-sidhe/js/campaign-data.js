@@ -17,6 +17,13 @@ const campaignData={characters:[
       "Ma siostrę z długimi czarnymi warkoczami, którą spotkali przy statku w Cuilfeorna.",
       "Pomocną dłoń podał Drogonowi, choć nie zawsze udaje się ją utrzymać."
     ],
+    "description": "Wysoki, uśmiechnięty, z blizną na ustach i kręconymi włosami w czerni i bieli. Wygląda na trzydzieści kilka lat, ale oczy świecą mu żółcią tam, gdzie nie sięga światło ogniska. W noc Samhain przyszedł w masce z jelenich czaszki, przebrany za Cernunnosa. Je za dziesięciu, ale nie tknie ani kropli miodu.",
+    "impression": "Wchodzi w tłum z rozpędem: pcha sanie dzieciom, zamiast przejść obok, i z miejsca wybiera, co zje.",
+    "ties": [
+      "Towarzyszy mu Maeve, od zawsze o krok za nim.",
+      "Ma siostrę z długimi czarnymi warkoczami, którą spotkali przy statku w Cuilfeorna.",
+      "Pomocną dłoń podał Drogonowi, choć nie zawsze udaje się ją utrzymać."
+    ],
     "level": null,
     "hp": null,
     "ac": null,
@@ -36,6 +43,13 @@ const campaignData={characters:[
     "bio": [
       "Pozornie humanoidalna, ale im dłużej się jej przyglądać, tym wyraźniej widać, że niekoniecznie. Wysoka, przygarbiona, ze szponami zamiast paznokci i oczami, które mienią się barwami niewystępującymi u ludzi. Na Samhain: płaszcz z krucich piór i drewniana maska z dziobem. Zawsze patrzy trochę za ciebie.",
       "Odskakuje przed dzieckiem w dyni szczerze, nie na żarty, a potem wręcza mu słodycze.",
+      "Jej matkami są stare wiedźmy. Jej siostry są nieśmiertelne, dopóki żyje jedna z nich.",
+      "Odebrała przekaz w świątyni Cailleach.",
+      "Nie rusza się daleko od Feichina."
+    ],
+    "description": "Pozornie humanoidalna, ale im dłużej się jej przyglądać, tym wyraźniej widać, że niekoniecznie. Wysoka, przygarbiona, ze szponami zamiast paznokci i oczami, które mienią się barwami niewystępującymi u ludzi. Na Samhain: płaszcz z krucich piór i drewniana maska z dziobem. Zawsze patrzy trochę za ciebie.",
+    "impression": "Odskakuje przed dzieckiem w dyni szczerze, nie na żarty, a potem wręcza mu słodycze.",
+    "ties": [
       "Jej matkami są stare wiedźmy. Jej siostry są nieśmiertelne, dopóki żyje jedna z nich.",
       "Odebrała przekaz w świątyni Cailleach.",
       "Nie rusza się daleko od Feichina."
@@ -63,6 +77,13 @@ const campaignData={characters:[
       "Czuje związek z ziemią silniejszy niż większość śmiertelników.",
       "Wraca do domu, który od dwóch lat wygląda inaczej, niż go zostawił."
     ],
+    "description": "Młody dragonborn, jak na smocze lata prawie dorosły. Smukły i wysoki, ma czarne łuski w fioletowe plamy. Na festyn przypiął do rogów gałęzie i przebrał się za zwykłego jelenia. Trzyma się na uboczu, obserwuje, kto przybywa, i zauważa to, czego inni nie dostrzegają.",
+    "impression": "Odwraca talerz z pieczonym prosiakiem, żeby nie patrzył na dziewczyny, gdy je jedzą.",
+    "ties": [
+      "Zdjęto z niego klątwę (nie obyło się bez bólu).",
+      "Czuje związek z ziemią silniejszy niż większość śmiertelników.",
+      "Wraca do domu, który od dwóch lat wygląda inaczej, niż go zostawił."
+    ],
     "level": null,
     "hp": null,
     "ac": null,
@@ -82,6 +103,12 @@ const campaignData={characters:[
     "bio": [
       "Niewysoki, spracowane dłonie, krzaczaste brwi i rudawe włosy zaczesane w warkocz. Nosi brodę splecioną w długą plecionkę i mnóstwo flakonów z drobnymi remedium. Wygląda groźnie do chwili, aż się odezwie. Wtedy okazuje się wyjątkowo sympatyczny.",
       "Odmawia przebrania, bo jest „za stary”. Straszy samym wyglądem, a dzieciom rozdaje owoce z torby i opowiada, jak to bywało.",
+      "Gdy patrzy na zrujnowaną twierdzę, liczy, ile pracy i kamienia trzeba, by ją odbudować.",
+      "Jego opowieści zaczynają się po pierwszym lokalnym piwie."
+    ],
+    "description": "Niewysoki, spracowane dłonie, krzaczaste brwi i rudawe włosy zaczesane w warkocz. Nosi brodę splecioną w długą plecionkę i mnóstwo flakonów z drobnymi remedium. Wygląda groźnie do chwili, aż się odezwie. Wtedy okazuje się wyjątkowo sympatyczny.",
+    "impression": "Odmawia przebrania, bo jest „za stary”. Straszy samym wyglądem, a dzieciom rozdaje owoce z torby i opowiada, jak to bywało.",
+    "ties": [
       "Gdy patrzy na zrujnowaną twierdzę, liczy, ile pracy i kamienia trzeba, by ją odbudować.",
       "Jego opowieści zaczynają się po pierwszym lokalnym piwie."
     ],
@@ -108,6 +135,13 @@ const campaignData={characters:[
       "Sam zdobył jelenie poroże, nikogo przy tym nie zabijając.",
       "Zna zaskakująco wiele języków jak na wiejskiego strażnika."
     ],
+    "description": "Młody, jasnowłosy, o błękitnych oczach, w kolczudze i z dwoma krótkimi mieczami przy pasie. Na plecach peleryna z herbem plemienia Czarnego Kruka. Strażnik z Airthin, który nie rozstaje się z beczułką airthińskiego miodu pitnego i lubi być tam, gdzie się coś dzieje.",
+    "impression": "Na Samhain jako wielki plaster miodu, później zdejmuje kostium, bo nie dało się w nim jeść. Częstuje miodem każdego.",
+    "ties": [
+      "Przegrał pojedynek z mistrzem areny, a potem go przepił.",
+      "Sam zdobył jelenie poroże, nikogo przy tym nie zabijając.",
+      "Zna zaskakująco wiele języków jak na wiejskiego strażnika."
+    ],
     "level": null,
     "hp": null,
     "ac": null,
@@ -128,6 +162,9 @@ const campaignData={characters:[
       "Elfka i druidka.",
       "Elfka, druidka."
     ],
+    "description": "Elfka i druidka.",
+    "impression": "Elfka, druidka.",
+    "ties": [],
     "level": null,
     "hp": null,
     "ac": null,
