@@ -65,7 +65,40 @@ dialog{margin:auto;max-width:44rem;width:92vw;max-height:88svh;overflow:auto;bor
 </div></section>
 <section class="view" id="postaci"><div class="wrap"><h2>Galeria postaci</h2></div><div class="acc" id="acc"></div></section>
 <section class="view" id="kronika"><div class="chron"><h2>Kronika sesji</h2><div id="chron"></div></div></section>
-<section class="view" id="mapa"><h2>Dziedzictwo króla-tyrana</h2><div class="archive-copy"><p>Sons of Azalin to historia awanturników przeniesionych do Darkonu — krainy klątw, nieumarłych i bezwzględnych rządów Dobrego Króla Azalina.</p><p>Archiwum zachowuje sześć materiałów postaci i jedenaście wpisów z nagraniami. Pierwotny opis wspomina o dwunastu nagraniach, ale dwunastego wpisu nie ma w zachowanym pliku kroniki.</p><p>Kampania została przerwana po rozpadzie drużyny; jej zapis pozostaje świadectwem historii, która nie doczekała się finału.</p></div></section>
+<section class="view" id="mapa">
+  <div class="map-head">
+    <h2>Mapa Darkonu</h2>
+    <p>Stół kartografa z terytoriami pod okiem Zamku Avernus, placówkami Kargatu i śladem drużyny od Mayvin po Corvię.</p>
+  </div>
+  <div class="cartographer-table">
+    <div class="table-frame">
+      <span class="brass-rivet brass-rivet--tl" aria-hidden="true"></span>
+      <span class="brass-rivet brass-rivet--tr" aria-hidden="true"></span>
+      <span class="brass-rivet brass-rivet--bl" aria-hidden="true"></span>
+      <span class="brass-rivet brass-rivet--br" aria-hidden="true"></span>
+      <div id="darkonMap" class="darkon-map" aria-label="Interaktywna mapa Darkonu"></div>
+      <div class="brass-plaques" role="toolbar" aria-label="Warstwy mapy Darkonu">
+        <button type="button" class="brass-plaque is-active" data-layer="regions" aria-pressed="true">Terytoria</button>
+        <button type="button" class="brass-plaque is-active" data-layer="trail" aria-pressed="true">Szlak</button>
+        <button type="button" class="brass-plaque is-active" data-layer="locations" aria-pressed="true">Miejsca</button>
+        <button type="button" id="mapResetView" class="brass-plaque brass-plaque--reset">Cały Darkon</button>
+      </div>
+      <aside id="mapInspector" class="dispatch-slip" aria-live="polite">
+        <div class="sheet-pin" aria-hidden="true"></div>
+        <div class="dispatch-slip__rubric">Wyciąg kartograficzny</div>
+        <h3 id="mapLocTitle">Zamek Avernus</h3>
+        <p id="mapLocCategory" class="dispatch-slip__cat">Siedziba władzy</p>
+        <p id="mapLocDesc" class="dispatch-slip__desc">Wybierz punkt na mapie, aby przeczytać zapiski wywiadu Kargatu i powiązane sesje.</p>
+        <div id="mapLocSessions" class="dispatch-slip__sessions"></div>
+        <div class="dispatch-legend">
+          <span><i class="leg-mark leg-mark--crimson"></i>Władza i groza</span>
+          <span><i class="leg-mark leg-mark--gold"></i>Ślad drużyny</span>
+          <span><i class="leg-mark leg-mark--steel"></i>Kargat</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
 <section class="view status-view" id="status">
   <div class="status-head">
     <h2>Stan kampanii</h2>
