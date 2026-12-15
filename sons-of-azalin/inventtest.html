@@ -363,14 +363,12 @@ body>.dossier-roster>.dossier-roster-item span{
 }
 </style>
 <style>
-/* Accordion-card camera zoom transition. */
+/* Restrained dossier transition: dissolve with a slight vertical reveal; artwork keeps its natural aspect ratio. */
 #postaci.is-dossier>.wrap,#postaci.is-dossier>#acc{display:none!important}
 #postaci.is-dossier>#character-display{display:block!important;animation:none!important}
 #postaci>#character-display[hidden]{display:none!important}
-.dossier-zoom-overlay{position:fixed!important;z-index:10001!important;margin:0!important;padding:0!important;overflow:hidden!important;transform-origin:top left!important;pointer-events:none!important;background:#080609!important;will-change:transform,border-radius}
-.dossier-zoom-overlay img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;opacity:1!important}
-.dossier-zoom-overlay:before{content:""!important;position:absolute!important;inset:0!important;z-index:1!important;background:linear-gradient(0deg,rgba(10,7,9,.92),rgba(10,7,9,.2) 60%,rgba(10,7,9,.05))!important}
-@media(prefers-reduced-motion:reduce){.dossier-zoom-overlay{display:none!important}}
+#postaci #character-display{will-change:opacity,transform}
+@media(prefers-reduced-motion:reduce){#postaci #character-display{will-change:auto}}
 </style>
 
 </head>
@@ -540,27 +538,24 @@ function open_(i){
  const activate=async()=>{
   const section=$("#postaci"),card=$("#acc .p[data-i='"+i+"']");
   if(!card)return;
-  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,rect=card.getBoundingClientRect();
-  const overlay=card.cloneNode(true);
-  overlay.className="dossier-zoom-overlay";
-  Object.assign(overlay.style,{left:rect.left+"px",top:rect.top+"px",width:rect.width+"px",height:rect.height+"px",transform:"none",flex:"none"});
-  overlay.removeAttribute("data-i");
-  document.body.appendChild(overlay);
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
   card.style.visibility="hidden";
   section.classList.add("is-dossier");
   renderDossier(i);
   const panel=$("#character-display");
-  panel.hidden=false;panel.style.opacity="0";
-  const finish=()=>{overlay.remove();panel.style.opacity="1";card.style.visibility="";};
-  if(reduce){finish();return;}
-  const sx=window.innerWidth/rect.width,sy=window.innerHeight/rect.height;
+  panel.hidden=false;
+  panel.style.opacity="0";
+  panel.style.transform="translateY(12px)";
+  if(reduce){panel.style.opacity="1";panel.style.transform="none";card.style.visibility="";return;}
   try{
-   await overlay.animate([
-    {transform:"translate(0,0) scale(1)",borderRadius:"2px"},
-    {transform:"translate("+(-rect.left)+"px,"+(-rect.top)+"px) scale("+sx+","+sy+")",borderRadius:"0px"}
-   ],{duration:1800,easing:"cubic-bezier(.68,0,.22,1)",fill:"forwards"}).finished;
-   overlay.animate([{opacity:1},{opacity:0}],{duration:500,easing:"ease-out"}).onfinish=finish;
-  }catch(_){finish();}
+   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+   await panel.animate([
+    {opacity:0,transform:"translateY(12px)",filter:"blur(2px)"},
+    {opacity:1,transform:"translateY(0)",filter:"blur(0px)"}
+   ],{duration:680,easing:"cubic-bezier(.22,.7,.25,1)",fill:"forwards"}).finished;
+  }catch(_){}
+  panel.style.opacity="1";panel.style.transform="none";
+  card.style.visibility="";
  };
  if(cur!=="postaci"){go("postaci");setTimeout(activate,1100);return;}
  activate();
@@ -654,20 +649,13 @@ function renderDossier(i){
    $("#acc").scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
   };
   if(reduce||!selected){restore();return;}
-  const rect=selected.getBoundingClientRect(),overlay=document.createElement("div");
-  overlay.className="dossier-zoom-overlay";
-  const img=document.createElement("img");img.src=p.img||"";img.alt="";
-  overlay.appendChild(img);
-  Object.assign(overlay.style,{left:"0px",top:"0px",width:window.innerWidth+"px",height:window.innerHeight+"px",transform:"none"});
-  document.body.appendChild(overlay);
-  panel.style.opacity="0";
   try{
-   await overlay.animate([
-    {transform:"translate(0,0) scale(1)",borderRadius:"0px"},
-    {transform:"translate("+rect.left+"px,"+rect.top+"px) scale("+rect.width/window.innerWidth+","+rect.height/window.innerHeight+")",borderRadius:"2px"}
-   ],{duration:1800,easing:"cubic-bezier(.68,0,.22,1)",fill:"forwards"}).finished;
+   await panel.animate([
+    {opacity:1,transform:"translateY(0)",filter:"blur(0px)"},
+    {opacity:0,transform:"translateY(10px)",filter:"blur(2px)"}
+   ],{duration:520,easing:"cubic-bezier(.4,0,.8,.4)",fill:"forwards"}).finished;
   }catch(_){}
-  overlay.remove();restore();
+  restore();
  };
  roster.querySelectorAll("[data-character]").forEach(btn=>btn.addEventListener("click",()=>renderDossier(Number(btn.dataset.character))));
  const pop=panel.querySelector("#dossier-item-popover");
