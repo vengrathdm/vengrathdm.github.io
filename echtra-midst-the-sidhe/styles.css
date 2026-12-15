@@ -371,3 +371,43 @@ footer .brand svg{filter:drop-shadow(0 0 14px rgba(236,208,138,.25))}
 .audio-toggle:hover,.audio-toggle:focus-visible{background:var(--gold);color:#080e0b}
 @media(max-width:760px){.archive-copy p{font-size:1rem}.audio-toggle{right:1rem;bottom:1rem}}
 .load-error{position:fixed;z-index:200;top:5rem;left:1rem;right:1rem;padding:1rem;background:#3a1515;color:#fff;border:1px solid #a44}
+
+/* ── Echtra character dossier engine ── */
+#postaci.is-dossier .wrap>.eyebrow,#postaci.is-dossier .wrap>.h,#postaci.is-dossier #cards{display:none}
+#postaci.is-dossier{padding:0!important;min-height:100svh}
+#postaci .echtra-dossier[hidden]{display:none}
+#postaci .echtra-dossier{--dossier-accent:var(--gold2);position:relative;isolation:isolate;min-height:calc(100svh - var(--nav-h));overflow:hidden;background:#080e0b;display:flex;color:var(--bone)}
+.echtra-dossier:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,10,7,.96),rgba(5,10,7,.78) 48%,rgba(5,10,7,.28)),linear-gradient(0deg,rgba(5,10,7,.82),transparent 55%);pointer-events:none}
+.echtra-dossier__backdrop{position:absolute;inset:0;z-index:-2;background-position:center 25%;background-size:cover;filter:saturate(.7);opacity:.72}
+.echtra-dossier__inner{width:100%;min-height:calc(100svh - var(--nav-h));padding:clamp(28px,5vw,76px);display:grid;grid-template-columns:minmax(0,1fr) 118px;grid-template-rows:auto 1fr;gap:28px}
+.echtra-dossier__identity{grid-column:1/-1;align-self:start}
+.echtra-dossier__kicker{font:500 11px var(--cin);letter-spacing:.24em;text-transform:uppercase;color:var(--gold2)}
+.echtra-dossier__identity h2{font:400 clamp(3rem,7vw,6.8rem)/.95 var(--uncial);margin:.6rem 0;color:var(--bone);text-shadow:0 4px 28px #000}
+.echtra-dossier__epithet{font-style:italic;font-size:clamp(1.1rem,2vw,1.5rem);color:#e5d6b3}
+.echtra-dossier__body{align-self:end;max-width:760px;display:grid;grid-template-columns:1fr 1fr;gap:24px 42px;padding-bottom:24px}
+.echtra-dossier__block{min-width:0}
+.echtra-dossier__block h3{font:500 10px var(--cin);letter-spacing:.2em;text-transform:uppercase;color:var(--gold2);margin-bottom:9px}
+.echtra-dossier__block p{font-size:1.04rem;line-height:1.55;color:#e5e0d2}
+.echtra-dossier__tags{display:flex;flex-wrap:wrap;gap:7px}
+.echtra-dossier__tags span{border:1px solid #c9a24a55;padding:4px 9px;color:#e7d5a9;font:500 10px var(--cin);letter-spacing:.08em}
+.echtra-dossier__roster{grid-column:2;grid-row:2;align-self:end;display:flex;flex-direction:column;gap:9px}
+.echtra-dossier__portrait{width:100%;height:clamp(72px,11vh,106px);padding:0;border:1px solid #c9a24a55;background:#080e0b;opacity:.72;overflow:hidden;cursor:pointer;position:relative}
+.echtra-dossier__portrait[aria-current=true]{display:none}
+.echtra-dossier__portrait img{width:100%;height:100%;object-fit:cover;object-position:center 24%}
+.echtra-dossier__portrait span{position:absolute;inset:auto 4px 5px;color:white;font:500 10px var(--cin);text-shadow:0 2px 6px #000}
+.echtra-dossier__close{position:absolute;right:clamp(18px,3vw,42px);top:clamp(18px,3vw,42px);z-index:3;border:1px solid #c9a24a66;background:#080e0bdc;color:var(--gold2);width:42px;height:42px;font-size:24px;cursor:pointer}
+.echtra-dossier__nav{display:flex;gap:12px;margin-top:12px}
+.echtra-dossier__nav button{border:1px solid #c9a24a66;background:#080e0bbd;padding:8px 14px;color:var(--gold2);font:500 10px var(--cin);letter-spacing:.1em;cursor:pointer}
+@media(max-width:700px){
+ #postaci.is-dossier .wrap{width:100%;padding:0}
+ #postaci .echtra-dossier{min-height:calc(100svh - var(--nav-h))}
+ .echtra-dossier__inner{min-height:calc(100svh - var(--nav-h));padding:calc(24px + var(--nav-h)) 18px 150px;display:block}
+ .echtra-dossier__identity h2{font-size:clamp(2.7rem,12vw,4.2rem);padding-right:36px}
+ .echtra-dossier__body{display:grid;grid-template-columns:1fr;gap:15px;margin-top:28px;padding:0 0 12px;max-height:34svh;overflow:auto}
+ .echtra-dossier__block p{font-size:.98rem}
+ .echtra-dossier__roster{position:absolute;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:row;gap:7px;overflow-x:auto;padding:5px}
+ .echtra-dossier__portrait{flex:0 0 58px;height:74px}
+ .echtra-dossier__portrait span{font-size:8px}
+ .echtra-dossier__close{top:14px;right:14px}
+}
+@media(prefers-reduced-motion:reduce){.echtra-dossier *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
