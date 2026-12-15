@@ -337,7 +337,11 @@ body>.dossier-roster>.dossier-roster-item span{
 /* Restore the original dossier information and equipment geometry. */
 #postaci .dossier-inner{
  padding-right:calc(8vw + clamp(24px,3vw,48px))!important;
- padding-bottom:clamp(112px,14vh,156px)!important;
+ padding-bottom:0!important;
+}
+#postaci .dossier-info{
+ align-self:end!important;
+ margin-bottom:0!important;
 }
 #postaci .dossier-stage{
  grid-template-columns:minmax(205px,270px) 64px minmax(100px,1fr) 64px!important;
@@ -354,7 +358,8 @@ body>.dossier-roster>.dossier-roster-item span{
 #postaci .dossier-slots{gap:clamp(12px,2.1vh,22px)!important}
 #postaci .dossier-slot{width:52px!important;height:52px!important;min-height:0!important;padding:0!important}
 @media(max-width:650px){
- #postaci .dossier-inner{padding-right:calc(8vw + 14px)!important;padding-bottom:clamp(116px,17vh,150px)!important}
+ #postaci .dossier-inner{padding-right:calc(8vw + 14px)!important;padding-bottom:0!important}
+ #postaci .dossier-info{align-self:end!important;margin-bottom:0!important}
  #postaci .dossier-stage{grid-template-columns:minmax(0,1fr) 46px 46px!important;gap:8px!important}
  #postaci .dossier-info{grid-column:1;grid-row:1 / span 2}
  #postaci .dossier-slots--left{grid-column:2;grid-row:1}
