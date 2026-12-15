@@ -268,8 +268,16 @@ body>.dossier-roster>.dossier-roster-item span{
  color:#f0eee8;font:600 8px/1.1 var(--type);letter-spacing:.025em;text-align:center;
  text-shadow:0 1px 5px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis
 }
-body>.dossier-roster>.dossier-roster-item[aria-current="true"]{display:none!important}
 
+/* Reserve the portrait rail's width for dossier content only; keep the artwork and its overlay full-bleed. */
+#postaci .character-display>.dossier-inner{
+ width:calc(100% - 8vw)!important;max-width:1500px!important;box-sizing:border-box;
+ margin-left:auto!important;margin-right:8vw!important;
+ padding-right:clamp(28px,5vw,76px)!important;
+}
+@media(max-width:650px){
+ #postaci .character-display>.dossier-inner{padding-right:14px!important}
+}
 /* Equipment: floating glass glyphs, deliberately staggered rather than boxed into columns. */
 </style>
 </head>
