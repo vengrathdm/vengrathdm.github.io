@@ -852,11 +852,13 @@ function renderDossier(i){
  const dockButtons=[...dock.querySelectorAll(".dossier-slot")];
  const resetDock=()=>dockButtons.forEach(btn=>{btn.style.setProperty("--dock-scale","1");btn.style.setProperty("--dock-shift","0px");});
  dock.addEventListener("pointermove",event=>{
-  const rect=dock.getBoundingClientRect(),pointerY=event.clientY-rect.top;
+  const rect=dock.getBoundingClientRect(),pointerX=event.clientX-rect.left,pointerY=event.clientY-rect.top;
   dockButtons.forEach(btn=>{
-   const b=btn.getBoundingClientRect(),center=b.top+b.height/2-rect.top;
-   const influence=Math.max(0,1-Math.abs(pointerY-center)/105),scale=1+influence*.72;
-   const direction=(b.left+b.width/2<rect.left+rect.width/2)?-1:1;
+   /* Use untransformed layout coordinates so magnification cannot feed back into the next distance calculation. */
+   const centerX=btn.offsetLeft+btn.offsetWidth/2,centerY=btn.offsetTop+btn.offsetHeight/2;
+   const distance=Math.hypot(pointerX-centerX,pointerY-centerY);
+   const influence=Math.max(0,1-distance/125),scale=1+influence*.72;
+   const direction=centerX<rect.width/2?-1:1;
    btn.style.setProperty("--dock-scale",scale.toFixed(3));
    btn.style.setProperty("--dock-shift",(direction*influence*5).toFixed(1)+"px");
   });
