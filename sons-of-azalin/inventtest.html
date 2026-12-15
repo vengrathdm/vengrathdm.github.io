@@ -51,11 +51,6 @@ dialog{margin:auto;max-width:44rem;width:92vw;max-height:88svh;overflow:auto;bor
 #postaci .dossier-kicker,#postaci .dossier-label{
   color:var(--dossier-gold);font:11px/1.5 var(--type);letter-spacing:.2em;text-transform:uppercase
 }
-#postaci .dossier-back{
-  appearance:none;border:1px solid rgba(188,160,106,.55);background:rgba(8,6,8,.72);
-  color:var(--bone);padding:10px 16px;font:11px var(--type);letter-spacing:.14em;cursor:pointer
-}
-#postaci .dossier-back:hover{background:#5c0e1a;border-color:var(--blood)}
 #postaci .dossier-heading{max-width:760px;margin:2.5vh 0 0}
 #postaci .dossier-heading h2{font-size:clamp(3rem,8vw,7.2rem);line-height:.95;margin:.35rem 0 .8rem;text-shadow:0 5px 35px #000}
 #postaci .dossier-heading h2:after{display:none}
@@ -121,8 +116,6 @@ dialog{margin:auto;max-width:44rem;width:92vw;max-height:88svh;overflow:auto;bor
 #postaci .dossier-heading h2:after{display:none}
 #postaci .dossier-subtitle{color:#e1e6f0;font:500 12px var(--type);letter-spacing:.13em;text-transform:uppercase}
 #postaci .dossier-level{color:var(--sheet-gold);font:600 13px var(--type);letter-spacing:.14em;text-transform:uppercase}
-#postaci .dossier-back{appearance:none;border:1px solid rgba(217,189,131,.4);background:rgba(5,9,18,.48);color:#eee8dc;padding:10px 14px;font:600 10px var(--type);letter-spacing:.13em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(8px)}
-#postaci .dossier-back:hover{background:rgba(60,47,30,.7);border-color:var(--sheet-gold)}
 #postaci .dossier-stage{display:grid;grid-template-columns:minmax(205px,270px) 64px minmax(100px,1fr) 64px 108px;gap:clamp(10px,1.35vw,22px);align-items:center;flex:1;min-height:0}
 #postaci .dossier-info{align-self:center;color:#f0eee8;text-shadow:0 2px 12px #000}
 #postaci .dossier-info-title{color:var(--sheet-gold);font:600 10px var(--type);letter-spacing:.2em;text-transform:uppercase;margin-bottom:12px}
@@ -572,8 +565,7 @@ function open_(i){
 }
 document.addEventListener("keydown",e=>{
  if(e.key==="Escape"&&$("#postaci").classList.contains("is-dossier")){
-  const back=$("#dossier-back");
-  if(back){e.preventDefault();back.click();}
+  e.preventDefault();closeDossier();
  }
 });
 function renderDossier(i){
@@ -594,7 +586,6 @@ function renderDossier(i){
     <span class="dossier-level">Poziom ${p.level}</span>
     <span class="dossier-subtitle">${dossierEscape(p.classes)} · ${dossierEscape(p.race)} · ${dossierEscape(p.status)}</span>
    </div>
-   <button class="dossier-back" type="button" id="dossier-back">← Powrót do postaci</button>
   </div>
   <div class="dossier-stage">
    <section class="dossier-info">
@@ -647,7 +638,7 @@ function renderDossier(i){
   roster.classList.toggle("dossier-roster--visible",visible);
  },{threshold:[0,.25,.5]});
  window.__dossierObserver.observe(panel);
- $("#dossier-back").onclick=async()=>{
+ const closeDossier=async()=>{
   const section=$("#postaci"),panel=$("#character-display"),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const selected=$("#acc .p[data-i='"+i+"']");
   const restore=()=>{
