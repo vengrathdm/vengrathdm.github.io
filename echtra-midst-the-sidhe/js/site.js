@@ -5,7 +5,7 @@ const { characters: POSTACIE, chronicle: KRONIKA } = window.SOA_CAMPAIGN_DATA;
 const $=s=>document.querySelector(s),views=[...document.querySelectorAll(".view")],NAV=[["intro","Wstęp","W","Samhain"],["postaci","Drużyna","D","Imbolc"],["kronika","Kronika","K","Ostara"],["mapa","Mapa","M","Beltane"],["status","Stan wyprawy","S","Lughnasadh"]];
 let cur="intro",pushHash=true;
 function show(id){if(id!=="postaci"){const section=$("#postaci"),panel=$("#character-display");if(section&&section.classList.contains("is-dossier")){document.querySelectorAll("body>.dossier-roster").forEach(el=>el.remove());if(window.__dossierObserver)window.__dossierObserver.disconnect();if(window.__dossierRosterResize){removeEventListener("resize",window.__dossierRosterResize);window.__dossierRosterResize=null;}if(panel){panel.hidden=true;panel.replaceChildren();panel.style.opacity="";}section.classList.remove("is-dossier");document.querySelectorAll("#acc .p").forEach(el=>el.style.visibility="");}}const pg=$("#prog");if(pg)pg.style.display=id==="kronika"?"block":"none";views.forEach(v=>v.classList.toggle("on",v.id===id));document.querySelectorAll(".seal").forEach(s=>s.setAttribute("aria-current",s.dataset.id===id));$("#"+id).scrollTop=0;if(id==="mapa");}
-function go(id,push=true){if(id===cur)return;pushHash=push;window.CelticKnot.go(id)}
+function go(id,push=true){if(id===cur)return Promise.resolve(false);pushHash=push;return window.CelticKnot.go(id)}
 addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(NAV.some(n=>n[0]===h))go(h,false)});
 $("#acc").innerHTML=POSTACIE.map((p,i)=>'<div class="p'+(p.poleg?' fallen':'')+'" style="--c:'+p.c+'" data-i="'+i+'" tabindex="0" role="button"><img src="'+p.img+'" alt="" onerror="this.remove()"><h3>'+p.n+'</h3><small class="meta">'+p.k+(p.poleg?' · poległ':'')+'</small></div>').join("");
 function dossierEscape(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
@@ -45,7 +45,7 @@ function open_(i){
   panel.style.opacity="1";panel.style.transform="none";
   card.style.visibility="";
  };
- if(cur!=="postaci"){go("postaci");setTimeout(activate,1100);return;}
+ if(cur!=="postaci"){go("postaci").then(activate);return;}
  activate();
 }
 document.addEventListener("keydown",e=>{
