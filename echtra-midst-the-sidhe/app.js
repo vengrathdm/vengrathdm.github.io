@@ -132,12 +132,9 @@ function sigil(name,col){const R=rng(hash(name)),n=3+(hash(name)%3),sw=1.6;let s
 const cards=$('#cards'),dlg=$('#dlg');let cur=0;
 CHARS.forEach((c,i)=>{const el=document.createElement('button');el.className='card rv';el.style.setProperty('--ac',c.ac);el.style.setProperty('--d',(i%3)*.1+'s');
  el.innerHTML=`<div class="art"><span class="no">${['I','II','III','IV','V','VI'][i]}</span>${c.img?`<img src="${esc(c.img)}" alt="${esc(c.n)}" loading="lazy">`:sigil(c.n,c.ac)}</div><div class="bd"><h3>${esc(c.n)}</h3><div class="ep">${esc(c.ep)}</div><p>${esc(c.imp)}</p><div class="tags">${c.tags.map(t=>`<i>${esc(t)}</i>`).join('')}</div><div class="more">Otwórz kartę</div></div>`;
- el.onclick=()=>openD(i);cards.appendChild(el);rvo.observe(el);
+ el.onclick=()=>window.EchtraDossier.open(i);cards.appendChild(el);rvo.observe(el);
  if(!REDUCE&&matchMedia('(hover:hover)').matches){el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(900px) rotateY(${x*7}deg) rotateX(${-y*7}deg) translateY(-4px)`});el.addEventListener('pointerleave',()=>el.style.transform='')}});
-function openD(i){cur=(i+CHARS.length)%CHARS.length;const c=CHARS[cur];
- dlg.innerHTML=`<div class="dl" style="--ac:${c.ac}"><button class="x" aria-label="Zamknij">×</button><div class="l"><div class="portrait-wrap">${c.img?`<img src="${esc(c.img)}" alt="${esc(c.n)}">`:sigil(c.n,c.ac)}</div></div><div class="r"><h3>${esc(c.n)}</h3><div class="ep">${esc(c.ep)}</div><p>${esc(c.d)}</p><h4>Pierwsze wrażenie</h4><p>${esc(c.imp)}</p><h4>Powiązania</h4><ul>${c.ties.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><div class="nav2"><button data-d="-1">← Poprzednia</button><button data-d="1">Następna →</button></div></div></div>`;
- if(!dlg.open)dlg.showModal();$('.x',dlg).onclick=()=>dlg.close();$$('.nav2 button',dlg).forEach(b=>b.onclick=()=>openD(cur+ +b.dataset.d));$('.dl',dlg).scrollTop=0}
-dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+window.EchtraDossier.init(CHARS,document.querySelector("#character-display"));
 
 /* ═════════════════ KRONIKA ═════════════════ */
 (function(){
