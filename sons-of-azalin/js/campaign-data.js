@@ -1,5 +1,13 @@
 /* Canonical campaign data for the Sons of Azalin site. */
-window.SOA_CAMPAIGN_DATA = Object.freeze({
+function deepFreeze(value) {
+  if (value && typeof value === "object" && !Object.isFrozen(value)) {
+    Object.values(value).forEach(deepFreeze);
+    Object.freeze(value);
+  }
+  return value;
+}
+
+const campaignData = {
   characters: Object.freeze([
   {
     "n": "Emrys Kled",
@@ -288,4 +296,21 @@ window.SOA_CAMPAIGN_DATA = Object.freeze({
     ]
   }
 ])
+};
+
+if (!Array.isArray(campaignData.characters) || !campaignData.characters.length) {
+  throw new Error("Campaign data must include at least one character.");
+}
+if (!Array.isArray(campaignData.chronicle)) {
+  throw new Error("Campaign chronicle data must be an array.");
+}
+campaignData.characters.forEach((character) => {
+  if (!character.n || !Array.isArray(character.stats) || character.stats.length !== 6) {
+    throw new Error("Invalid character data: " + (character.n || "unnamed"));
+  }
+  if (!Array.isArray(character.items)) {
+    throw new Error("Character equipment must be an array: " + character.n);
+  }
 });
+
+window.SOA_CAMPAIGN_DATA = deepFreeze(campaignData);
