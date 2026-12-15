@@ -259,9 +259,9 @@ body>.dossier-roster>.dossier-roster-item{
 }
 /* Portrait separators: a single diagonal slash rising from left to right. */
 body>.dossier-roster>.dossier-roster-item:before{
- content:"";position:absolute;z-index:5;left:50%;bottom:-1px;width:48px;height:1px;
- background:linear-gradient(90deg,transparent,rgba(218,198,157,.82) 24%,rgba(218,198,157,.82) 76%,transparent);
- transform:translateX(-50%) rotate(-35deg);transform-origin:center;pointer-events:none
+ content:"";position:absolute;z-index:10;left:-25%;bottom:0;width:150%;height:2px;
+ background:linear-gradient(90deg,transparent,rgba(218,198,157,.9) 18%,rgba(218,198,157,.9) 82%,transparent);
+ transform:rotate(-35deg);transform-origin:center;pointer-events:none
 }
 body>.dossier-roster>.dossier-roster-item:after{display:none!important}
 body>.dossier-roster>.dossier-roster-item:last-child:before{display:none}
