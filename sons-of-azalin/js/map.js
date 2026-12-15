@@ -54,7 +54,14 @@ function initDarkonMap(navigate){
     document.getElementById("mapResetView").addEventListener("click",()=>map.fitBounds(bounds,{padding:[4,4]}));
     map.fitBounds(bounds,{padding:[4,4]});
     requestAnimationFrame(()=>map.invalidateSize());
-  })().catch(error=>{darkonMapPromise=null;console.error("Nie udało się uruchomić mapy Darkonu:",error);});
+  })().catch(error=>{
+    if(darkonMapInstance){
+      darkonMapInstance.remove();
+      darkonMapInstance=null;
+    }
+    darkonMapPromise=null;
+    console.error("Nie udało się uruchomić mapy Darkonu:",error);
+  });
   return darkonMapPromise;
 }
 function updateMapInspector(loc,navigate){
