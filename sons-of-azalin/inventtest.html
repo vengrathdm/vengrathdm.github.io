@@ -550,6 +550,20 @@ body>.dossier-roster>.dossier-roster-item span{
  #postaci.is-dossier #character-display{height:100svh!important;min-height:100svh!important;max-height:100svh!important}
 }
 </style>
+<style id="mobile-dossier-final">
+/* Final mobile-only positioning, deliberately placed after every legacy dossier rule. */
+@media (max-width:650px){
+ #postaci.is-dossier #character-display{position:fixed!important;inset:0!important;width:100vw!important;height:100svh!important;min-height:100svh!important;max-height:100svh!important;overflow:hidden!important}
+ #postaci.is-dossier #character-display>.dossier-inner{position:relative!important;display:block!important;width:100%!important;height:100%!important;min-height:100%!important;max-height:100%!important;padding:calc(22px + env(safe-area-inset-top,0px)) 12px 0!important;margin:0!important;box-sizing:border-box!important}
+ #postaci.is-dossier #character-display>.dossier-inner>.dossier-top{position:relative!important;display:flex!important;width:100%!important;z-index:1!important}
+ #postaci.is-dossier #character-display>.dossier-inner>.dossier-stage{position:fixed!important;left:12px!important;right:104px!important;bottom:calc(145px + env(safe-area-inset-bottom,0px))!important;width:auto!important;display:block!important;margin:0!important;padding:0!important;min-height:0!important;z-index:10005!important}
+ #postaci.is-dossier #character-display .dossier-info{position:relative!important;width:100%!important;max-height:31svh!important;overflow-y:auto!important;margin:0!important;padding:10px 10px 11px!important;box-sizing:border-box!important}
+ #postaci.is-dossier #character-display>.dossier-inner>.dossier-equipment-dock{position:fixed!important;left:auto!important;right:12px!important;top:auto!important;bottom:calc(145px + env(safe-area-inset-bottom,0px))!important;transform:none!important;width:82px!important;max-width:82px!important;min-height:0!important;display:grid!important;grid-template-columns:repeat(2,39px)!important;grid-auto-rows:42px!important;gap:4px 2px!important;align-content:end!important;justify-content:center!important;justify-items:center!important;padding:0!important;margin:0!important;z-index:10006!important;overflow:visible!important;background:transparent!important;border:0!important;box-shadow:none!important}
+ #postaci.is-dossier #character-display .dossier-equipment-dock .dossier-slot{display:grid!important;place-items:center!important;position:relative!important;width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;padding:0!important;margin:0!important;opacity:1!important;visibility:visible!important}
+ #postaci.is-dossier #character-display .dossier-equipment-dock .dossier-slot img.dossier-item-icon{display:block!important;visibility:visible!important;width:34px!important;height:34px!important;max-width:34px!important;max-height:34px!important;object-fit:contain!important;opacity:1!important}
+ #postaci.is-dossier #character-display .dossier-equipment-dock .dossier-slot svg{display:block!important;width:32px!important;height:32px!important}
+}
+</style>
 </head>
 <body>
 <canvas id="embers"></canvas>
