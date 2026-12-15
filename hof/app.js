@@ -210,7 +210,8 @@ function setDossierCharacters(rows, achievementMap){
     img:character.portrait,
     ep:(Array.isArray(character.classes)?character.classes.join(" / "):character.classes||"")+(character.race?" · "+character.race:""),
     level:null, background:(character.campaigns||[]).join(", "),
-    hp:null,ac:null,speed:null,stats:["—","—","—","—","—","—"],items:[],
+    hp:(character.achievementIds||[]).length,ac:(character.campaigns||[]).length,speed:character.status,
+    stats:[character.player||"Nie podano",(character.classes||[]).join(", "),character.race||"—",(character.modules||[]).join(", "),(character.campaigns||[]).join(", "),character.status||"—"],items:[],
     earned:(character.achievementIds||[]).map(id=>achievementMap.get(id)).filter(Boolean)
   }));
 }
@@ -263,7 +264,7 @@ function renderDossier(i){
  const p=POSTACIE[i];if(!p)return;
  const panel=$("#dialog-content"),portrait=p.img||"";
  panel.style.backgroundImage=portrait?'url("'+portrait.replace(/["\\]/g,"")+'")':"none";
- const stats=["Siła","Zręczność","Kondycja","Inteligencja","Mądrość","Charyzma"];
+ const stats=["Gracz","Klasa","Rasa","Moduły","Kampanie","Status"];
  const itemButton=(item,idx)=>'<button class="dossier-slot" type="button" data-item="'+idx+'" aria-label="'+dossierEscape(item.name)+'" aria-expanded="false" style="--slot-tint:var(--sheet-gold)" title="'+dossierEscape(item.type)+'">'+(item.image?'<img class="dossier-item-icon" src="/echtra-midst-the-sidhe/res/icons/'+encodeURIComponent(item.image)+'" alt="" aria-hidden="true">' : dossierIcon(item.icon))+'</button>';
  const rosterOrder=POSTACIE.map((other,j)=>({other,j})).sort((a,b)=>(a.j===i?-1:b.j===i?1:a.j-b.j));
  panel.innerHTML=`
@@ -271,9 +272,9 @@ function renderDossier(i){
  <div class="dossier-inner">
   <div class="dossier-top">
    <div class="dossier-brand">
-    <span class="dossier-kicker">Echtra midst the Sidhe</span>
+    <span class="dossier-kicker">Vengrath · Archiwum postaci</span>
     <header class="dossier-heading"><h2>${dossierEscape(p.n)}</h2></header>
-    <span class="dossier-level">${p.level==null?"Poziom nieustalony":"Poziom "+p.level}</span>
+    <span class="dossier-level">Rekord ${dossierEscape(p.id||"")}</span>
     <span class="dossier-subtitle">${dossierEscape(p.race)} · ${dossierEscape(p.classes)} · ${dossierEscape(p.background)} · ${dossierEscape(p.status)}</span>
    </div>
   </div>
@@ -284,9 +285,9 @@ function renderDossier(i){
    <section class="dossier-info">
     
     <div class="dossier-vitals">
-     <div class="dossier-vital"><b>${p.hp??"—"}</b><span>HP</span></div>
-     <div class="dossier-vital"><b>${p.ac??"—"}</b><span>KP</span></div>
-     <div class="dossier-vital"><b>${p.speed?dossierEscape(p.speed):"—"}</b><span>Szybkość</span></div>
+     <div class="dossier-vital"><b>${p.hp??"—"}</b><span>Odznaczenia</span></div>
+     <div class="dossier-vital"><b>${p.ac??"—"}</b><span>Kampanie</span></div>
+     <div class="dossier-vital"><b>${p.speed?dossierEscape(p.speed):"—"}</b><span>Status</span></div>
     </div>
     <div class="dossier-info-title">Cechy</div>
     <div class="dossier-abilities">${stats.map((label,index)=>'<div class="dossier-ability"><span>'+label+'</span><b>'+(p.stats[index]??"—")+'</b></div>').join("")}</div>
@@ -298,6 +299,7 @@ function renderDossier(i){
     <div class="dossier-archive-line"><span>Kampanie</span><b>${dossierEscape((p.campaigns||[]).join(", ")||"Nie odnotowano")}</b></div>
     <div class="dossier-archive-line"><span>Moduły</span><b>${dossierEscape((p.modules||[]).join(", ")||"Nie odnotowano")}</b></div>
     <div class="dossier-archive-line"><span>Odznaczenia</span><b>${(p.earned||[]).length}</b></div>
+    <div class="dossier-archive-achievements">${(p.earned||[]).map(item=>'<span>'+dossierEscape(item.icon||"✦")+' '+dossierEscape(item.name||item.id)+'</span>').join("")||'<span>Brak zarejestrowanych odznaczeń</span>'}</div>
    </section>
    <section class="dossier-archive-history"><div class="dossier-info-title">Zapis kronikarski</div><p>${dossierEscape(p.history&&p.history!=="Brak zapisków."?p.history:"Nie zachowały się jeszcze zapiski z historii tej postaci.")}</p></section>
    <nav class="dossier-roster" aria-label="Wszyscy bohaterowie">
