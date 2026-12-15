@@ -530,7 +530,7 @@ function renderDossier(i){
    <div class="dossier-center-space" aria-hidden="true"></div>
    <div class="dossier-slots dossier-slots--right">${rightSlots.map((slot,j)=>slotButton(slot,j+3)).join("")}</div>
    <nav class="dossier-roster" aria-label="Pozostali bohaterowie">
-    \${rosterOrder.map(({other,j})=>'<button class="dossier-roster-item" type="button" data-character="'+j+'" aria-label="Pokaż '+dossierEscape(other.n)+'"><img src="'+dossierEscape(other.img)+'" alt=""><span>'+dossierEscape(other.n)+'</span></button>').join("")}
+    ${rosterOrder.map(({other,j})=>'<button class="dossier-roster-item" type="button" data-character="'+j+'" aria-label="Pokaż '+dossierEscape(other.n)+'"><img src="'+dossierEscape(other.img)+'" alt=""><span>'+dossierEscape(other.n)+'</span></button>').join("")}
    </nav>
   </div>
   <section class="dossier-item-popover" id="dossier-item-popover" hidden role="dialog" aria-modal="false" aria-labelledby="dossier-item-title">
