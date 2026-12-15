@@ -278,6 +278,23 @@ body>.dossier-roster>.dossier-roster-item span{
 @media(max-width:650px){
  #postaci .character-display>.dossier-inner{padding-right:14px!important}
 }
+/* Equipment details use the same pinned, irregular parchment slips as the campaign status section. */
+#postaci .dossier-item-popover{
+ position:absolute;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);
+ width:min(390px,calc(100% - 44px));box-sizing:border-box;padding:38px 30px 28px;
+ color:#33251f;background-color:#e2d4b8;
+ background-image:radial-gradient(ellipse at 50% 50%,rgba(255,248,232,.2),rgba(74,54,34,.24) 100%),url("../sons-of-azalin2/res/graphics/parchment-sheet.png");
+ background-size:auto,420px 420px;box-shadow:0 22px 48px rgba(0,0,0,.78);
+ border:0;border-radius:0;backdrop-filter:none;
+ clip-path:polygon(0% 1.4%,13% 0%,31% 1.2%,52% 0%,77% 1.4%,94% 0%,100% 1.5%,99.3% 50%,100% 98.5%,83% 100%,61% 98.6%,36% 100%,14% 98.5%,0% 100%);
+}
+#postaci .dossier-item-popover .sheet-pin{top:-8px;left:50%;z-index:2}
+#postaci .dossier-popover-close{right:13px;top:10px;color:#7a151b;font-size:25px;line-height:1}
+#postaci .dossier-popover-close:hover{color:#be2830}
+#postaci .dossier-popover-type{display:block;margin:0 28px 8px 0;color:#7a151b;font:600 10px/1.5 var(--type);letter-spacing:.14em;text-transform:uppercase}
+#postaci .dossier-item-popover h3{margin:0 24px 12px 0;color:#7a151b;font:600 clamp(23px,3vw,30px)/1.12 var(--sc)}
+#postaci .dossier-item-popover p{margin:0;color:#33251f;font:14px/1.65 var(--type)}
+#postaci .dossier-item-popover .dossier-empty{color:#665244;font-style:italic}
 /* Equipment: floating glass glyphs, deliberately staggered rather than boxed into columns. */
 </style>
 </head>
@@ -486,6 +503,7 @@ function renderDossier(i){
    </nav>
   </div>
   <section class="dossier-item-popover" id="dossier-item-popover" hidden role="dialog" aria-modal="false" aria-labelledby="dossier-item-title">
+   <div class="sheet-pin" aria-hidden="true"></div>
    <button class="dossier-popover-close" type="button" aria-label="Zamknij">×</button>
    <div class="dossier-popover-type">Wyposażenie · Szczegóły przedmiotu</div>
    <h3 id="dossier-item-title"></h3><p id="dossier-item-description"></p>
