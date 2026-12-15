@@ -99,96 +99,88 @@ dialog{margin:auto;max-width:44rem;width:92vw;max-height:88svh;overflow:auto;bor
 }
 </style>
 <style>
-/* INVENTTEST — polished character-view composition based on the supplied reference. */
+/* INVENTTEST — cinematic character dossier: free-floating stats, interactive equipment and portrait rail. */
 #postaci .character-display[hidden]{display:none}
 #postaci .character-display{
-  --dossier-gold:#e1bd79;--dossier-blue:#8fa9dc;
-  position:relative;isolation:isolate;display:block;width:100%;height:calc(100svh - 0px);
-  min-height:680px;margin-top:3rem;overflow:hidden;scroll-margin-top:0;
-  background-color:#080d1b;background-size:cover;background-position:center 24%;background-repeat:no-repeat;
-  border-top:1px solid rgba(198,173,126,.65);border-bottom:1px solid rgba(198,173,126,.45);
-  box-shadow:0 22px 65px #0009;
+ --sheet-gold:#d9bd83;--sheet-ice:#c9d8f1;--sheet-ink:#080b14;
+ position:relative;isolation:isolate;display:block;width:100%;height:100svh;min-height:690px;
+ margin-top:3rem;overflow:hidden;scroll-margin-top:0;background:#080b14 center 24%/cover no-repeat;
+ border-block:1px solid rgba(185,165,126,.38)
 }
-#postaci .character-display:before{
-  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
-  background:
-    linear-gradient(90deg,rgba(5,9,20,.96) 0%,rgba(5,9,20,.84) 22%,rgba(5,9,20,.3) 49%,rgba(5,9,20,.08) 72%,rgba(5,9,20,.62) 100%),
-    linear-gradient(0deg,rgba(4,7,15,.8),transparent 30%,rgba(4,7,15,.2));
-}
-#postaci .dossier-inner{
-  position:relative;z-index:1;width:100%;height:100%;min-height:680px;margin:0;
-  padding:clamp(22px,3vw,48px);display:flex;flex-direction:column;justify-content:space-between;gap:22px;
-}
-#postaci .dossier-top{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
-#postaci .dossier-brand{display:flex;flex-direction:column;gap:6px;max-width:min(65%,720px)}
-#postaci .dossier-kicker,#postaci .dossier-label{
-  color:var(--dossier-gold);font:600 10px/1.5 var(--type);letter-spacing:.2em;text-transform:uppercase
-}
+#postaci .character-display:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+ background:linear-gradient(90deg,rgba(4,7,15,.9) 0%,rgba(4,7,15,.72) 18%,rgba(4,7,15,.12) 48%,rgba(4,7,15,.22) 72%,rgba(4,7,15,.78) 100%),linear-gradient(0deg,rgba(3,5,11,.72),transparent 25%,rgba(3,5,11,.18))}
+#postaci .dossier-inner{position:relative;z-index:1;width:100%;height:100%;min-height:690px;padding:clamp(20px,2.4vw,38px);display:flex;flex-direction:column;gap:22px}
+#postaci .dossier-top{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}
+#postaci .dossier-brand{max-width:65%;display:flex;flex-direction:column;gap:5px;text-shadow:0 2px 14px #000}
+#postaci .dossier-kicker{color:var(--sheet-gold);font:600 10px var(--type);letter-spacing:.22em;text-transform:uppercase}
 #postaci .dossier-heading{margin:0}
-#postaci .dossier-heading h2{font-size:clamp(2.4rem,5vw,5.4rem);line-height:.96;letter-spacing:.015em;margin:0;text-shadow:0 4px 24px #000}
+#postaci .dossier-heading h2{margin:2px 0 0;font-size:clamp(2.5rem,5vw,5rem);line-height:.95;letter-spacing:.01em;text-shadow:0 4px 24px #000}
 #postaci .dossier-heading h2:after{display:none}
-#postaci .dossier-subtitle{display:block;color:#d4d8e2;font:500 clamp(11px,1vw,14px)/1.5 var(--type);letter-spacing:.12em;text-transform:uppercase;text-shadow:0 2px 8px #000}
-#postaci .dossier-back{
-  appearance:none;border:1px solid rgba(218,190,135,.55);background:rgba(7,12,24,.72);
-  color:#eee7d9;padding:11px 16px;font:600 10px var(--type);letter-spacing:.15em;text-transform:uppercase;
-  cursor:pointer;backdrop-filter:blur(8px);transition:background .2s,border-color .2s
-}
-#postaci .dossier-back:hover{background:rgba(73,53,28,.9);border-color:var(--dossier-gold)}
-#postaci .dossier-layout{
-  display:grid;grid-template-columns:minmax(245px,330px) minmax(200px,1fr) minmax(220px,300px);
-  align-items:end;gap:clamp(12px,2vw,28px);min-height:0;flex:1
-}
-#postaci .dossier-panel{
-  padding:clamp(16px,2vw,24px);background:linear-gradient(145deg,rgba(20,31,66,.91),rgba(9,15,34,.88));
-  border:1px solid rgba(143,169,220,.36);box-shadow:0 18px 50px #0008;
-  backdrop-filter:blur(12px);color:#f3f4fa
-}
-#postaci .dossier-panel--stats{align-self:end}
-#postaci .dossier-section-title{
-  color:#b8c8ed;font:600 10px var(--type);letter-spacing:.19em;text-transform:uppercase;
-  padding-bottom:11px;border-bottom:1px solid rgba(167,190,235,.22);margin-bottom:12px
-}
-#postaci .dossier-vitals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:19px}
-#postaci .dossier-vital{padding:10px 6px 9px;text-align:center;background:rgba(106,132,203,.14);border:1px solid rgba(157,181,235,.2)}
-#postaci .dossier-vital b{display:block;color:#fff;font:600 clamp(19px,2vw,27px)/1.1 var(--sc)}
-#postaci .dossier-vital span{display:block;margin-top:5px;color:#c1cbe1;font:9px var(--type);letter-spacing:.12em;text-transform:uppercase}
+#postaci .dossier-subtitle{color:#e1e6f0;font:500 12px var(--type);letter-spacing:.13em;text-transform:uppercase}
+#postaci .dossier-level{color:var(--sheet-gold);font:600 13px var(--type);letter-spacing:.14em;text-transform:uppercase}
+#postaci .dossier-back{appearance:none;border:1px solid rgba(217,189,131,.4);background:rgba(5,9,18,.48);color:#eee8dc;padding:10px 14px;font:600 10px var(--type);letter-spacing:.13em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(8px)}
+#postaci .dossier-back:hover{background:rgba(60,47,30,.7);border-color:var(--sheet-gold)}
+#postaci .dossier-stage{display:grid;grid-template-columns:minmax(205px,270px) 64px minmax(100px,1fr) 64px 108px;gap:clamp(10px,1.35vw,22px);align-items:center;flex:1;min-height:0}
+#postaci .dossier-info{align-self:center;color:#f0eee8;text-shadow:0 2px 12px #000}
+#postaci .dossier-info-title{color:var(--sheet-gold);font:600 10px var(--type);letter-spacing:.2em;text-transform:uppercase;margin-bottom:12px}
+#postaci .dossier-vitals{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px}
+#postaci .dossier-vital{padding:0 0 9px;border-bottom:1px solid rgba(217,189,131,.45);text-align:left}
+#postaci .dossier-vital b{display:block;color:#fff;font:600 clamp(21px,2vw,29px)/1.1 var(--sc)}
+#postaci .dossier-vital span{display:block;margin-top:5px;color:#c5cbd8;font:9px var(--type);letter-spacing:.13em;text-transform:uppercase}
 #postaci .dossier-abilities{display:grid;grid-template-columns:1fr;gap:0}
-#postaci .dossier-ability{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 2px;border-bottom:1px solid rgba(184,200,237,.14)}
-#postaci .dossier-ability:last-child{border-bottom:0}
-#postaci .dossier-ability span{color:#e0e5f1;font:500 13px var(--type);letter-spacing:.045em}
-#postaci .dossier-ability b{min-width:42px;text-align:right;color:#fff;font:600 16px var(--sc)}
-#postaci .dossier-character-space{min-height:180px;align-self:stretch}
-#postaci .dossier-side{align-self:end;display:flex;flex-direction:column;gap:12px}
-#postaci .dossier-meta{display:grid;grid-template-columns:1fr 1fr;gap:9px 14px}
-#postaci .dossier-meta div{padding:8px 0;border-bottom:1px solid rgba(184,200,237,.18)}
-#postaci .dossier-meta small{display:block;color:#aab8d5;font:9px var(--type);letter-spacing:.13em;text-transform:uppercase}
-#postaci .dossier-meta strong{display:block;margin-top:4px;color:#f4f1e9;font:500 14px var(--serif)}
-#postaci .dossier-equipment{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-#postaci .dossier-slot{
-  min-height:74px;padding:11px;background:linear-gradient(145deg,rgba(14,22,44,.92),rgba(8,13,28,.9));
-  border:1px solid rgba(151,177,229,.27);box-shadow:0 8px 20px #0005
-}
-#postaci .dossier-slot span{display:block;color:#9eb4e4;font:9px var(--type);letter-spacing:.14em;text-transform:uppercase}
-#postaci .dossier-slot strong{display:block;margin-top:7px;color:#f0ede5;font:500 13px var(--serif)}
-#postaci .dossier-note{padding:10px 12px;background:rgba(5,9,20,.78);border-left:2px solid #b28b56;color:#c2c8d6;font:11px/1.5 var(--type)}
-#postaci .dossier-note strong{color:#e5c78f}
-@media(max-width:980px){
+#postaci .dossier-ability{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid rgba(230,235,247,.16)}
+#postaci .dossier-ability span{color:#e5e8ef;font:500 13px var(--type);letter-spacing:.025em}
+#postaci .dossier-ability b{color:#fff;font:600 16px var(--sc)}
+#postaci .dossier-slots{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,2.6vh,27px)}
+#postaci .dossier-slot{width:58px;height:58px;position:relative;display:grid;place-items:center;padding:0;
+ color:var(--slot-tint,#aabbd7);background:linear-gradient(145deg,rgba(7,12,24,.82),rgba(4,7,15,.91));
+ border:1px solid color-mix(in srgb,var(--slot-tint,#aabbd7) 34%,transparent);
+ box-shadow:0 8px 24px #0007,inset 0 0 16px rgba(90,115,160,.09);backdrop-filter:blur(9px);
+ cursor:pointer;transition:transform .18s,border-color .18s,background .18s}
+#postaci .dossier-slot:before{content:"";position:absolute;inset:4px;border:1px solid rgba(210,221,242,.08);pointer-events:none}
+#postaci .dossier-slot:hover,#postaci .dossier-slot[aria-expanded="true"]{transform:translateY(-2px);border-color:var(--slot-tint,#d9bd83);background:linear-gradient(145deg,rgba(25,34,55,.94),rgba(6,10,20,.96));box-shadow:0 0 20px color-mix(in srgb,var(--slot-tint,#aabbd7) 22%,transparent),0 8px 24px #0008}
+#postaci .dossier-slot svg{width:27px;height:27px;stroke:currentColor;fill:none;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;opacity:.92}
+#postaci .dossier-slot small{position:absolute;left:50%;bottom:-15px;transform:translateX(-50%);white-space:nowrap;color:#c6cddd;font:8px var(--type);letter-spacing:.08em;text-shadow:0 2px 5px #000}
+#postaci .dossier-center-space{min-width:0;align-self:stretch}
+#postaci .dossier-roster{height:100%;display:flex;flex-direction:column;justify-content:center;gap:9px;min-width:0}
+#postaci .dossier-roster-item{position:relative;width:100%;height:clamp(72px,11vh,106px);padding:0;overflow:hidden;border:0;background:rgba(8,12,22,.25);cursor:pointer;opacity:.66;transition:opacity .2s,transform .2s;backdrop-filter:blur(9px)}
+#postaci .dossier-roster-item:hover{opacity:1;transform:translateX(-3px)}
+#postaci .dossier-roster-item img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 22%;filter:saturate(.72) brightness(.78)}
+#postaci .dossier-roster-item:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,10,19,.05),rgba(6,10,19,.55)),linear-gradient(0deg,rgba(4,7,14,.62),transparent 55%)}
+#postaci .dossier-roster-item span{position:absolute;z-index:1;left:7px;right:5px;bottom:6px;color:#f1eee8;font:600 9px var(--type);letter-spacing:.08em;text-align:left;text-shadow:0 2px 6px #000}
+#postaci .dossier-roster-item[aria-current="true"]{display:none}
+#postaci .dossier-item-popover{position:absolute;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);width:min(360px,calc(100% - 32px));padding:20px 22px;
+ color:#f0eee8;background:linear-gradient(145deg,rgba(16,25,43,.96),rgba(5,9,18,.97));
+ border:1px solid rgba(190,174,139,.55);box-shadow:0 20px 70px #000c;backdrop-filter:blur(18px)}
+#postaci .dossier-item-popover[hidden]{display:none}
+#postaci .dossier-popover-close{position:absolute;right:10px;top:8px;border:0;background:none;color:#c8cbd3;font-size:21px;cursor:pointer}
+#postaci .dossier-popover-type{color:var(--sheet-gold);font:600 9px var(--type);letter-spacing:.2em;text-transform:uppercase}
+#postaci .dossier-item-popover h3{margin:7px 25px 9px 0;color:#fff;font:600 23px var(--serif)}
+#postaci .dossier-item-popover p{margin:0;color:#cbd2df;font:13px/1.6 var(--type)}
+#postaci .dossier-item-popover .dossier-empty{color:#aab4c7;font-style:italic}
+@media(max-width:900px){
  #postaci .character-display{height:auto;min-height:100svh;background-position:60% center}
  #postaci .dossier-inner{min-height:100svh;height:auto}
- #postaci .dossier-layout{grid-template-columns:minmax(230px,330px) minmax(180px,1fr)}
- #postaci .dossier-character-space{display:none}
- #postaci .dossier-side{grid-column:2;grid-row:1}
- #postaci .dossier-panel--stats{grid-column:1;grid-row:1 / span 2}
+ #postaci .dossier-stage{grid-template-columns:minmax(190px,1fr) 58px minmax(50px,.5fr) 58px 82px;gap:9px}
+ #postaci .dossier-slot{width:52px;height:52px}
+ #postaci .dossier-roster-item{height:75px}
 }
 @media(max-width:650px){
  #postaci .character-display{min-height:100svh}
- #postaci .character-display:before{background:linear-gradient(90deg,rgba(5,9,20,.92),rgba(5,9,20,.62)),linear-gradient(0deg,rgba(4,7,15,.92),transparent 60%)}
- #postaci .dossier-inner{padding:20px 14px;gap:22px}
+ #postaci .character-display:before{background:linear-gradient(90deg,rgba(4,7,15,.91),rgba(4,7,15,.5)),linear-gradient(0deg,rgba(3,5,11,.88),transparent 65%)}
+ #postaci .dossier-inner{padding:18px 13px;gap:18px}
  #postaci .dossier-top{align-items:flex-start}
- #postaci .dossier-layout{display:flex;flex-direction:column;align-items:stretch}
- #postaci .dossier-panel--stats,#postaci .dossier-side{width:100%}
- #postaci .dossier-heading h2{font-size:clamp(2.5rem,12vw,4rem)}
- #postaci .dossier-meta{grid-template-columns:1fr 1fr}
+ #postaci .dossier-brand{max-width:75%}
+ #postaci .dossier-heading h2{font-size:clamp(2.3rem,11vw,3.8rem)}
+ #postaci .dossier-stage{grid-template-columns:minmax(0,1fr) 54px 54px;gap:10px;align-items:start}
+ #postaci .dossier-info{grid-column:1;grid-row:1 / span 2}
+ #postaci .dossier-slots--left{grid-column:2;grid-row:1}
+ #postaci .dossier-center-space{display:none}
+ #postaci .dossier-slots--right{grid-column:3;grid-row:1}
+ #postaci .dossier-roster{grid-column:1 / -1;grid-row:3;flex-direction:row;overflow-x:auto;justify-content:flex-start;padding:8px 0}
+ #postaci .dossier-roster-item{flex:0 0 76px;height:82px}
+ #postaci .dossier-slot{width:48px;height:48px}
+ #postaci .dossier-slot small{font-size:7px}
 }
 </style>
 </head>
@@ -342,60 +334,81 @@ function go(id,push=true){if(busy||id===cur)return;busy=true;const rm=matchMedia
 $("#nav").onclick=e=>{const b=e.target.closest(".seal");if(b)go(b.dataset.id)};addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(NAV.some(n=>n[0]===h))go(h,false)});
 $("#acc").innerHTML=POSTACIE.map((p,i)=>'<div class="p'+(p.poleg?' fallen':'')+'" style="--c:'+p.c+'" data-i="'+i+'" tabindex="0" role="button"><img src="'+p.img+'" alt="" onerror="this.remove()"><h3>'+p.n+'</h3><small class="meta">'+p.k+(p.poleg?' · poległ':'')+'</small></div>').join("");
 function dossierEscape(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+function dossierIcon(kind){
+ const paths={
+ weapon:'<path d="M5 19 19 5M14 5h5v5M4 20l4-1-3-3-1 4Z"/>',
+ armor:'<path d="M8 4 12 6 16 4 20 8 17 12 16 20H8L7 12 4 8 8 4Z"/><path d="m8 4 4 5 4-5M12 9v11"/>',
+ shield:'<path d="M12 3 19 6v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/>',
+ helm:'<path d="M4 14a8 8 0 0 1 16 0v3H4v-3Z"/><path d="M12 6v7m-5 4 1 3h8l1-3"/>',
+ amulet:'<path d="M7 4 12 2l5 2-1 7-4 8-4-8-1-7Z"/><circle cx="12" cy="9" r="2"/>',
+ ring:'<circle cx="12" cy="14" r="6"/><path d="m9 6 3-4 3 4-3 2-3-2Z"/>',
+ pack:'<path d="M8 6V4h8v2M6 7h12l1 13H5L6 7Z"/><path d="M9 7v5h6V7M9 16h6"/>'
+ };
+ return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(paths[kind]||paths.pack)+'</svg>';
+}
 function open_(i){
-  if(cur!=="postaci"){go("postaci");setTimeout(()=>renderDossier(i),1100);return;}
-  renderDossier(i);
+ if(cur!=="postaci"){go("postaci");setTimeout(()=>renderDossier(i),1100);return;}
+ renderDossier(i);
 }
 function renderDossier(i){
-  const p=POSTACIE[i];if(!p)return;
-  const panel=$("#character-display");
-  const portrait=p.img||"";
-  panel.style.backgroundImage=portrait?'url("'+portrait.replace(/["\\]/g,"")+'")':"none";
-  const stats=[["Siła","STR"],["Zręczność","DEX"],["Kondycja","CON"],["Inteligencja","INT"],["Mądrość","WIS"],["Charyzma","CHA"]];
-  const slots=[["Broń","—"],["Pancerz","—"],["Tarcza","—"],["Głowa","—"],["Akcesorium","—"],["Pozostałe","—"]];
-  panel.innerHTML=`
-    <div class="dossier-inner">
-      <div class="dossier-top">
-        <div class="dossier-brand">
-          <span class="dossier-kicker">Sons of Azalin · Karta postaci</span>
-          <header class="dossier-heading"><h2>${dossierEscape(p.n)}</h2></header>
-          <span class="dossier-subtitle">${dossierEscape(p.k)} · ${dossierEscape(p.status)}</span>
-        </div>
-        <button class="dossier-back" type="button" id="dossier-back">← Powrót do postaci</button>
-      </div>
-      <div class="dossier-layout">
-        <section class="dossier-panel dossier-panel--stats">
-          <div class="dossier-section-title">Podstawowe statystyki</div>
-          <div class="dossier-vitals">
-            <div class="dossier-vital"><b>—</b><span>HP</span></div>
-            <div class="dossier-vital"><b>—</b><span>AC</span></div>
-            <div class="dossier-vital"><b>—</b><span>Szybkość</span></div>
-          </div>
-          <div class="dossier-section-title">Cechy</div>
-          <div class="dossier-abilities">${stats.map(([label,abbr])=>'<div class="dossier-ability"><span>'+label+'</span><b>—</b></div>').join("")}</div>
-        </section>
-        <div class="dossier-character-space" aria-hidden="true"></div>
-        <aside class="dossier-side">
-          <section class="dossier-panel">
-            <div class="dossier-section-title">Informacje o bohaterze</div>
-            <div class="dossier-meta">
-              <div><small>Gracz</small><strong>${dossierEscape(p.player)}</strong></div>
-              <div><small>Status</small><strong>${dossierEscape(p.status)}</strong></div>
-              <div><small>Klasa</small><strong>${dossierEscape(p.classes)}</strong></div>
-              <div><small>Rasa</small><strong>${dossierEscape(p.race)}</strong></div>
-            </div>
-          </section>
-          <section class="dossier-panel">
-            <div class="dossier-section-title">Wyposażenie</div>
-            <div class="dossier-equipment">${slots.map(([label,value])=>'<div class="dossier-slot"><span>'+label+'</span><strong>'+value+'</strong></div>').join("")}</div>
-          </section>
-          <div class="dossier-note"><strong>Archiwum kampanii:</strong> statystyki i ekwipunek nie są jeszcze zapisane w danych tej postaci.</div>
-        </aside>
-      </div>
-    </div>`;
-  panel.hidden=false;
-  $("#dossier-back").onclick=()=>{$("#acc").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});};
-  panel.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+ const p=POSTACIE[i];if(!p)return;
+ const panel=$("#character-display"),portrait=p.img||"";
+ panel.style.backgroundImage=portrait?'url("'+portrait.replace(/["\\]/g,"")+'")':"none";
+ const stats=["Siła","Zręczność","Kondycja","Inteligencja","Mądrość","Charyzma"];
+ const leftSlots=[["Broń główna","weapon"],["Pancerz","armor"],["Tarcza","shield"]];
+ const rightSlots=[["Hełm","helm"],["Amulet","amulet"],["Pierścień","ring"],["Ekwipunek","pack"]];
+ const slotButton=([name,icon],idx)=>'<button class="dossier-slot" type="button" data-slot="'+idx+'" aria-label="'+name+'" aria-expanded="false" style="--slot-tint:var(--sheet-gold)">'+dossierIcon(icon)+'<small>'+name+'</small></button>';
+ const others=POSTACIE.map((other,j)=>({other,j})).filter(x=>x.j!==i);
+ panel.innerHTML=`
+ <div class="dossier-inner">
+  <div class="dossier-top">
+   <div class="dossier-brand">
+    <span class="dossier-kicker">Sons of Azalin · Karta postaci</span>
+    <header class="dossier-heading"><h2>${dossierEscape(p.n)}</h2></header>
+    <span class="dossier-level">Poziom —</span>
+    <span class="dossier-subtitle">${dossierEscape(p.classes)} · ${dossierEscape(p.race)} · ${dossierEscape(p.status)}</span>
+   </div>
+   <button class="dossier-back" type="button" id="dossier-back">← Powrót do postaci</button>
+  </div>
+  <div class="dossier-stage">
+   <section class="dossier-info">
+    <div class="dossier-info-title">Podstawowe statystyki</div>
+    <div class="dossier-vitals">
+     <div class="dossier-vital"><b>—</b><span>HP</span></div>
+     <div class="dossier-vital"><b>—</b><span>AC</span></div>
+     <div class="dossier-vital"><b>—</b><span>Szybkość</span></div>
+    </div>
+    <div class="dossier-info-title">Cechy</div>
+    <div class="dossier-abilities">${stats.map(label=>'<div class="dossier-ability"><span>'+label+'</span><b>—</b></div>').join("")}</div>
+   </section>
+   <div class="dossier-slots dossier-slots--left">${leftSlots.map(slotButton).join("")}</div>
+   <div class="dossier-center-space" aria-hidden="true"></div>
+   <div class="dossier-slots dossier-slots--right">${rightSlots.map((slot,j)=>slotButton(slot,j+3)).join("")}</div>
+   <nav class="dossier-roster" aria-label="Pozostali bohaterowie">
+    ${others.map(({other,j})=>'<button class="dossier-roster-item" type="button" data-character="'+j+'" aria-label="Pokaż '+dossierEscape(other.n)+'"><img src="'+dossierEscape(other.img)+'" alt=""><span>'+dossierEscape(other.n)+'</span></button>').join("")}
+   </nav>
+  </div>
+  <section class="dossier-item-popover" id="dossier-item-popover" hidden role="dialog" aria-modal="false" aria-labelledby="dossier-item-title">
+   <button class="dossier-popover-close" type="button" aria-label="Zamknij">×</button>
+   <div class="dossier-popover-type">Wyposażenie · Szczegóły przedmiotu</div>
+   <h3 id="dossier-item-title"></h3><p id="dossier-item-description"></p>
+  </section>
+ </div>`;
+ panel.hidden=false;
+ $("#dossier-back").onclick=()=>$("#acc").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+ panel.querySelectorAll("[data-character]").forEach(btn=>btn.addEventListener("click",()=>renderDossier(Number(btn.dataset.character))));
+ const pop=panel.querySelector("#dossier-item-popover");
+ const close=()=>{pop.hidden=true;panel.querySelectorAll(".dossier-slot").forEach(btn=>btn.setAttribute("aria-expanded","false"));};
+ pop.querySelector(".dossier-popover-close").onclick=close;
+ panel.querySelectorAll("[data-slot]").forEach(btn=>btn.addEventListener("click",()=>{
+  const idx=Number(btn.dataset.slot),all=[...leftSlots,...rightSlots],slot=all[idx];
+  panel.querySelectorAll(".dossier-slot").forEach(el=>el.setAttribute("aria-expanded","false"));
+  btn.setAttribute("aria-expanded","true");
+  pop.querySelector("#dossier-item-title").textContent=slot[0];
+  pop.querySelector("#dossier-item-description").innerHTML='<span class="dossier-empty">Brak przypisanego przedmiotu. Gdy ekwipunek tej postaci zostanie uzupełniony, tutaj pojawi się opis, właściwości i efekty przedmiotu.</span>';
+  pop.hidden=false;
+ }));
+ panel.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
 }
 $("#acc").onclick=e=>{const p=e.target.closest(".p");if(p)open_(p.dataset.i)};$("#statusRoster").onclick=e=>{const b=e.target.closest(".fate-row");if(b)open_(b.dataset.i)};$("#acc").onkeydown=e=>{if((e.key==="Enter"||e.key===" ")&&e.target.dataset.i){e.preventDefault();open_(e.target.dataset.i)}};$("#close").onclick=()=>$("#dlg").close();$("#dlg").onclick=e=>{if(e.target===$("#dlg"))$("#dlg").close()};
 let n=0;const ROM=["I","II","III","IV","V","VI","VII","VIII"],fmt=t=>t.split("\n\n").map(p=>"<p>"+p.replace(/\|\|(.+?)\|\|/g,'<span class="rd" tabindex="0" title="Odtajnij">$1</span>')+"</p>").join("");
