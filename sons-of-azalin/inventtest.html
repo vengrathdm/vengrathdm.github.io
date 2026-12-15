@@ -296,7 +296,34 @@ body>.dossier-roster>.dossier-roster-item span{
 #postaci .dossier-item-popover h3{margin:0 24px 12px 0;color:#7a151b;font:600 clamp(23px,3vw,30px)/1.12 var(--sc)}
 #postaci .dossier-item-popover p{margin:0;color:#33251f;font:14px/1.65 var(--type)}
 #postaci .dossier-item-popover .dossier-empty{color:#665244;font-style:italic}
-/* Equipment: floating glass glyphs, deliberately staggered rather than boxed into columns. */
+/* Equipment controls: icons only, with subtle asymmetric spacing. */
+#postaci .dossier-slot{
+ background:transparent!important;border:0!important;box-shadow:none!important;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+ outline:0!important;
+}
+#postaci .dossier-slot:before{display:none!important;content:none!important}
+#postaci .dossier-slot:hover,#postaci .dossier-slot[aria-expanded="true"]{
+ background:transparent!important;border:0!important;box-shadow:none!important;
+ transform:scale(1.12)!important;
+}
+#postaci .dossier-slots--left .dossier-slot{transform:translateX(10%)}
+#postaci .dossier-slots--left .dossier-slot:nth-child(2){transform:translate(13%,7px)}
+#postaci .dossier-slots--left .dossier-slot:nth-child(3){transform:translate(7%,-6px)}
+#postaci .dossier-slots--right .dossier-slot{transform:translateX(-10%)}
+#postaci .dossier-slots--right .dossier-slot:nth-child(2){transform:translate(-13%,6px)}
+#postaci .dossier-slots--right .dossier-slot:nth-child(3){transform:translate(-7%,-5px)}
+#postaci .dossier-slots--right .dossier-slot:nth-child(4){transform:translate(-12%,9px)}
+#postaci .dossier-slots--left .dossier-slot:hover,
+#postaci .dossier-slots--left .dossier-slot[aria-expanded="true"]{transform:translateX(10%) scale(1.12)!important}
+#postaci .dossier-slots--right .dossier-slot:hover,
+#postaci .dossier-slots--right .dossier-slot[aria-expanded="true"]{transform:translateX(-10%) scale(1.12)!important}
+/* Keep the pinned parchment beside the selected icon, never centered over the dossier. */
+#postaci .dossier-item-popover{
+ position:fixed!important;left:auto;top:auto;transform:none!important;
+ width:min(390px,calc(100vw - 32px));max-height: min(72vh,620px);overflow-y:auto;
+}
+
 </style>
 </head>
 <body>
@@ -548,6 +575,14 @@ function renderDossier(i){
   pop.querySelector("#dossier-item-title").textContent=slot[0];
   pop.querySelector("#dossier-item-description").innerHTML='<span class="dossier-empty">Brak przypisanego przedmiotu. Gdy ekwipunek tej postaci zostanie uzupełniony, tutaj pojawi się opis, właściwości i efekty przedmiotu.</span>';
   pop.hidden=false;
+  const anchor=btn.getBoundingClientRect(),cardWidth=Math.min(390,window.innerWidth-32),cardHeight=pop.getBoundingClientRect().height;
+  const gap=18,spaceRight=window.innerWidth-anchor.right,spaceLeft=anchor.left;
+  let left=spaceRight>=cardWidth+gap?anchor.right+gap:spaceLeft>=cardWidth+gap?anchor.left-cardWidth-gap:
+   (spaceRight>=spaceLeft?window.innerWidth-cardWidth-16:16);
+  left=Math.max(16,Math.min(left,window.innerWidth-cardWidth-16));
+  let top=anchor.top+anchor.height/2-cardHeight/2;
+  top=Math.max(16,Math.min(top,window.innerHeight-cardHeight-16));
+  pop.style.left=left+"px";pop.style.top=top+"px";
  }));
  panel.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
 }
