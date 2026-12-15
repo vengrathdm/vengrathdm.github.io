@@ -241,9 +241,9 @@ body>.dossier-roster{
  max-height:none!important;box-sizing:border-box;overflow:hidden!important;
  display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;
  gap:0!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;
- background:linear-gradient(90deg,rgba(8,13,25,.08),rgba(8,13,25,.28) 40%,rgba(8,13,25,.52));
- -webkit-backdrop-filter:blur(13px) saturate(.72);backdrop-filter:blur(13px) saturate(.72);
- box-shadow:-10px 0 32px rgba(0,0,0,.12);
+ background:transparent;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+ box-shadow:none;
  opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s ease,visibility .25s ease
 }
 body>.dossier-roster.dossier-roster--visible{opacity:1;visibility:visible;pointer-events:auto}
@@ -251,17 +251,19 @@ body>.dossier-roster>.dossier-roster-item{
  position:relative;display:block!important;box-sizing:border-box;flex:0 0 20%!important;
  width:100%!important;height:20%!important;min-height:0!important;max-height:20%!important;
  margin:0!important;padding:0!important;overflow:hidden;border:0!important;
- border-radius:0!important;background:rgba(9,14,26,.1)!important;box-shadow:none!important;
- opacity:.8;transform:none!important;transition:opacity .2s ease!important;
- -webkit-mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.38) 18%,#000 58%);
- mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.38) 18%,#000 58%)
+ border-radius:0!important;background:transparent!important;box-shadow:none!important;
+ opacity:1;transform:none!important;transition:opacity .2s ease!important;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+ -webkit-mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.22) 28%,rgba(0,0,0,.72) 72%,#000 100%);
+ mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.22) 28%,rgba(0,0,0,.72) 72%,#000 100%)
 }
-/* Replace horizontal portrait separators with a restrained diagonal slash. */
+/* Portrait separators: a single diagonal slash rising from left to right. */
 body>.dossier-roster>.dossier-roster-item:before{
- content:"";position:absolute;z-index:4;left:50%;bottom:-1px;width:34px;height:1px;
- background:linear-gradient(90deg,transparent,rgba(218,198,157,.68),transparent);
- transform:translateX(-50%) rotate(-38deg);transform-origin:center;pointer-events:none
+ content:"";position:absolute;z-index:5;left:50%;bottom:-1px;width:48px;height:1px;
+ background:linear-gradient(90deg,transparent,rgba(218,198,157,.82) 24%,rgba(218,198,157,.82) 76%,transparent);
+ transform:translateX(-50%) rotate(-35deg);transform-origin:center;pointer-events:none
 }
+body>.dossier-roster>.dossier-roster-item:after{display:none!important}
 body>.dossier-roster>.dossier-roster-item:last-child:before{display:none}
 body>.dossier-roster>.dossier-roster-item img{
  display:block;width:100%;height:100%;object-fit:cover;object-position:center 22%;
