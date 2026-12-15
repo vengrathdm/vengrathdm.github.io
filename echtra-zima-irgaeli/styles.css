@@ -1,1359 +1,1164 @@
+:root {
+  --glacial-abyss: #08131c;
+  --glacial-slate: #0e1f2d;
+  --glacial-ridge: #152a3a;
+  --hoarfrost-bone: #e4f0f8;
+  --frost-muted: #9db8ca;
+  --ice-glow: #7db4d4;
+  --ice-bright: #b4ddf2;
+  --samhain-ember: #d98c3a;
+  --tarnished-bronze: #9c5b1f;
 
-/* Localized from page/echtra-zima-irgaeli/sections/campaign/campaign.css */
+  --display: "Uncial Antiqua", Georgia, serif;
+  --carved: "Almendra SC", Georgia, serif;
+  --serif: "Brygada 1918", Georgia, serif;
+
+  --stone-seam: rgba(180, 221, 242, 0.24);
+  --bronze-seam: rgba(217, 140, 58, 0.52);
+  --bevel-shadow: 0 24px 56px rgba(2, 7, 11, 0.78), inset 0 1px 0 rgba(180, 221, 242, 0.16);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 html {
+  color-scheme: dark;
+  background: var(--glacial-abyss);
+  color: var(--hoarfrost-bone);
+  font-family: var(--serif);
   scroll-behavior: smooth;
 }
-.echtra-zima-irgaeli-page {
+
+body.ez-body {
   margin: 0;
-  min-height: 100vh;
-  background:
-    radial-gradient(ellipse at 78% 9%, #344a343b 0, transparent 35%),
-    radial-gradient(ellipse at 8% 65%, #6a57301a 0, transparent 32%),
-    var(--theme-base-1);
-  color: var(--theme-text-1);
-  font-family: var(--theme-font-2);
-  line-height: 1.6;
-}
-.echtra-zima-irgaeli-page::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 30;
-  pointer-events: none;
-  opacity: 0.09;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent 0,
-    transparent 3px,
-    rgba(255, 255, 255, 0.025) 4px
-  );
-}
-.echtra-zima-irgaeli-page .subpage-hero {
-  position: relative;
-  display: flex;
-  align-items: flex-end;
-  min-height: 100vh;
   min-height: 100svh;
-  overflow: hidden;
-  background: #080e0b;
+  background-color: var(--glacial-abyss);
+  background-image:
+    linear-gradient(180deg, rgba(8, 19, 28, 0.84) 0%, rgba(11, 24, 35, 0.78) 50%, rgba(8, 19, 28, 0.92) 100%),
+    url("./res/graphics/tex-frosted-slate.jpg");
+  background-size: 100% 100%, 420px 420px;
+  background-attachment: scroll, fixed;
+  color: var(--hoarfrost-bone);
+  line-height: 1.66;
+  overflow-x: clip;
+  padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
 }
-.echtra-zima-irgaeli-page .subpage-hero::before {
-  content: "";
+
+.sr-only {
   position: absolute;
-  inset: 0;
-  z-index: 0;
-  background: var(--hero-background, none) center/cover no-repeat;
-  filter: saturate(0.8) contrast(1.08);
-}
-.echtra-zima-irgaeli-page .subpage-hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background:
-    linear-gradient(
-      90deg,
-      rgba(5, 9, 6, 0.94),
-      rgba(5, 9, 6, 0.56) 48%,
-      rgba(5, 9, 6, 0.34)
-    ),
-    linear-gradient(0deg, rgba(5, 9, 6, 0.96), transparent 48%),
-    radial-gradient(
-      circle at 76% 42%,
-      transparent 0 17%,
-      rgba(5, 9, 6, 0.42) 70%
-    );
-}
-.echtra-zima-irgaeli-page .subpage-hero__copy {
-  display: block;
-  z-index: 3;
-  width: min(1320px, calc(100% - 40px));
-  box-sizing: border-box;
-  margin: 0 auto 100px;
-  padding: 0;
-  text-align: left;
-}
-.zima-navbar-mount {
-  position: fixed;
-  inset: 0 0 auto;
-  z-index: 1100;
-}
-.zima-hero-kicker {
-  margin: 0;
-  color: var(--theme-accent-2);
-  font: 500 10px/1.4 var(--theme-font-2);
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-}
-.echtra-zima-irgaeli-page .subpage-hero h1 {
-  margin: 24px 0 28px;
-  color: var(--theme-text-1);
-  font: 600 clamp(54px, 8.6vw, 124px)/0.86 var(--theme-font-1);
-  letter-spacing: -0.035em;
-  overflow-wrap: break-word;
-  text-transform: uppercase;
-  text-shadow: 0 25px 60px #000;
-}
-.echtra-zima-irgaeli-page .subpage-hero .zima-hero-title-accent {
-  color: var(--theme-title-accent);
-  font-family: var(--theme-font-3);
-  font-size: 0.95em;
-  font-weight: 500;
-  font-style: italic;
-  letter-spacing: -0.035em;
-  text-transform: none;
-}
-.zima-hero-lead {
-  max-width: 720px;
-  margin: 0 0 30px;
-  color: var(--theme-text-2);
-  font: 22px/1.35 var(--theme-font-3);
-}
-.zima-hero-mist-line {
-  position: absolute;
-  right: clamp(20px, 6vw, 90px);
-  bottom: 24px;
-  left: clamp(20px, 6vw, 90px);
-  z-index: 4;
-  height: 1px;
-  pointer-events: none;
-  border-top: 1px solid #c5a96a55;
-}
-.zima-hero-mist-line::after {
-  content: "✦";
-  position: absolute;
-  right: 0;
-  bottom: -10px;
-  color: var(--theme-accent-2);
-  font: 18px/1 var(--theme-font-4);
-}
-.ddc-content {
-  width: min(1220px, calc(100% - 48px));
-  margin: auto;
-  padding: 70px 0 100px;
-}
-.ddc-tab-panel[hidden] {
-  display: none;
-}
-.ddc-card {
-  border: 1px solid var(--theme-line-1);
-  background: linear-gradient(145deg, var(--theme-base-3), var(--theme-base-1));
-  box-shadow:
-    0 20px 65px #0008,
-    inset 0 1px #c5a96a16;
-}
-.ddc-card-title {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  padding: 18px 28px;
-  border-bottom: 1px solid var(--theme-line-1);
-  background: linear-gradient(90deg, var(--theme-base-4), var(--theme-base-2));
-}
-.ddc-card-title span {
-  color: var(--theme-accent-1);
-  font: 400 30px/1 var(--theme-font-1);
-}
-.ddc-card-title strong {
-  color: #e0d9c2;
-  font: 700 12px/1 var(--theme-font-4);
-  letter-spacing: 0.08em;
-}
-.ddc-card-body {
-  padding: 28px;
-}
-.ddc-intro-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(250px, 0.65fr);
-  gap: 26px;
-  align-items: stretch;
-}
-.ddc-paper {
-  position: relative;
-  min-width: 0;
-  padding: 40px;
-  border: 1px solid var(--theme-line-1);
-  background:
-    radial-gradient(ellipse at 100% 0, #78905a17, transparent 45%),
-    linear-gradient(135deg, var(--theme-base-4), var(--theme-base-2));
-  box-shadow: 0 20px 70px #0007;
-}
-.ddc-paper::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 35px;
   width: 1px;
-  height: 100%;
-  background: #c5a96a18;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
-.ddc-section-mark {
-  color: var(--theme-accent-2);
-  font: 400 13px/1 var(--theme-font-4);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-.ddc-paper h2,
-.ddc-section h2 {
-  margin: 12px 0 20px;
-  color: #e7eadb;
-  font: 400 clamp(36px, 4vw, 58px)/0.98 var(--theme-font-1);
-}
-.ddc-paper p {
-  max-width: 72ch;
-  margin: 0 0 14px;
-  color: var(--theme-text-2);
-  font: 16px/1.75 var(--theme-font-3);
-}
-.ddc-case {
-  min-width: 0;
-  padding: 28px;
-  border: 1px solid var(--theme-line-2);
-  background:
-    radial-gradient(ellipse at 100% 0, #7286501b, transparent 58%),
-    var(--theme-base-2);
-  box-shadow: 8px 8px 0 #050906;
-}
-.ddc-case-label {
-  margin-bottom: 5px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--theme-line-2);
-  color: var(--theme-accent-2);
-  font: 700 12px var(--theme-font-4);
-  letter-spacing: 0.06em;
-}
-.ddc-case-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 15px;
-  padding: 15px 0;
-  border-bottom: 1px solid #263a2a;
-  font-size: 13px;
-}
-.ddc-case-row span {
-  color: var(--theme-text-3);
-  letter-spacing: 1px;
-}
-.ddc-case-row strong {
-  color: #e1e2d2;
-  font: 600 14px var(--theme-font-2);
-  text-align: right;
-  overflow-wrap: anywhere;
-}
-.ddc-case-row .ddc-active {
-  color: var(--theme-accent-1);
-}
-.ddc-section {
-  margin-top: 82px;
-}
-.ddc-character-intro,
-.ddc-gallery-intro {
-  margin-top: 0;
-  margin-bottom: 28px;
-}
-.ddc-character-intro p,
-.ddc-gallery-intro p,
-.ddc-chronicle-intro p {
-  max-width: 72ch;
-  margin: 0;
-  color: var(--theme-text-3);
-  font-size: 15px;
-}
-.ddc-chronicle-panel .ddc-section {
-  margin-top: 0;
-}
-.ddc-chronicle-panel .ddc-chronicle-records {
-  margin-top: 28px;
-}
-.ddc-footer {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 24px 30px;
-  border-top: 1px solid var(--theme-line-1);
-  background: #070d09;
-  color: var(--theme-text-muted);
-  font: 12px var(--theme-font-2);
-  letter-spacing: 0.05em;
-}
-.ddc-footer a {
-  color: var(--theme-accent-2);
-  text-decoration: none;
-  font-family: var(--theme-font-4);
-}
-.ddc-footer a:hover,
-.ddc-footer a:focus-visible {
-  color: var(--theme-title-accent);
+
+:where(a, button, input, [tabindex]):focus-visible {
+  outline: 3px solid var(--samhain-ember);
   outline-offset: 3px;
 }
-@media (max-width: 900px) {
-  .ddc-intro-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-@media (max-width: 620px) {
-  .echtra-zima-irgaeli-page .subpage-hero {
-    min-height: 88vh;
-    min-height: 88svh;
-  }
-  .echtra-zima-irgaeli-page .subpage-hero__copy {
-    width: calc(100% - 40px);
-    margin-bottom: 85px;
-  }
-  .echtra-zima-irgaeli-page .subpage-hero h1 {
-    font-size: clamp(36px, 8.1vw, 56px);
-  }
-  .zima-hero-kicker {
-    font-size: 8px;
-    letter-spacing: 0.12em;
-  }
-  .zima-hero-lead {
-    font-size: 18px;
-  }
-  .zima-hero-mist-line {
-    right: 20px;
-    left: 20px;
-  }
-  .ddc-content {
-    width: calc(100% - 28px);
-    padding-top: 45px;
-  }
-  .ddc-card-body {
-    padding: 18px;
-  }
-  .ddc-card-title {
-    padding: 16px 18px;
-  }
-  .ddc-paper {
-    padding: 25px;
-  }
-  .ddc-paper::after {
-    display: none;
-  }
-  .ddc-case {
-    padding: 22px;
-  }
-  .ddc-footer {
-    display: block;
-  }
-  .ddc-footer a {
-    display: block;
-    margin-top: 8px;
-  }
+
+.winter-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100svh;
+  pointer-events: none;
 }
 
+/* Carved Waystone & Bog-Oak Navigation Bar */
+.waystone-bar {
+  position: fixed;
+  left: 10px;
+  right: 10px;
+  bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  z-index: 50;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 2px solid #2b4557;
+  box-shadow: 0 18px 42px rgba(2, 6, 10, 0.88), inset 0 1px 0 rgba(180, 221, 242, 0.2);
+  background-color: #0b1620;
+  background-image:
+    linear-gradient(90deg, rgba(8, 19, 28, 0.84) 0%, rgba(14, 31, 45, 0.76) 50%, rgba(8, 19, 28, 0.86) 100%),
+    url("./res/graphics/tex-bog-oak.png");
+  background-size: 100% 100%, cover;
+}
 
-/* Localized from page/echtra-zima-irgaeli/sections/gallery/gallery.css */
-.ddc-gallery-intro {
-  margin-top: 0;
+.waystone-slabs {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  flex: 1 1 auto;
+  justify-content: center;
+}
+
+.waystone-slab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1px solid rgba(125, 180, 212, 0.28);
+  background: linear-gradient(180deg, rgba(21, 42, 58, 0.78) 0%, rgba(10, 22, 32, 0.92) 100%);
+  color: var(--frost-muted);
+  font-family: var(--carved);
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: color 200ms ease, border-color 200ms ease, background-color 200ms ease, transform 150ms ease;
+}
+
+.waystone-slab:hover {
+  color: var(--hoarfrost-bone);
+  border-color: var(--ice-bright);
+}
+
+.waystone-slab:active {
+  transform: translateY(1px);
+}
+
+.waystone-slab[aria-current="page"] {
+  border-color: var(--samhain-ember);
+  background:
+    linear-gradient(180deg, rgba(156, 91, 31, 0.34) 0%, rgba(21, 42, 58, 0.96) 100%);
+  color: var(--hoarfrost-bone);
+  box-shadow: inset 0 0 18px rgba(217, 140, 58, 0.22);
+}
+
+.waystone-slab__rune {
+  color: var(--samhain-ember);
+  font-size: 1.15rem;
+}
+
+.waystone-clasps {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stone-clasp {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid rgba(157, 184, 202, 0.32);
+  background: linear-gradient(180deg, rgba(16, 33, 46, 0.9) 0%, rgba(8, 19, 28, 0.96) 100%);
+  color: var(--hoarfrost-bone);
+  font-family: var(--carved);
+  font-size: 0.92rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.stone-clasp:hover {
+  border-color: var(--ice-bright);
+}
+
+.stone-clasp--bronze {
+  border-color: var(--bronze-seam);
+}
+
+.ember-wick {
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--samhain-ember);
+  transform: rotate(45deg);
+  background: transparent;
+  transition: background-color 220ms ease, box-shadow 220ms ease;
+}
+
+.stone-clasp.is-playing .ember-wick {
+  background: var(--samhain-ember);
+  box-shadow: 0 0 10px rgba(217, 140, 58, 0.85);
+}
+
+.ogham-mark {
+  color: var(--ice-glow);
+  font-size: 1rem;
+}
+
+/* Sections */
+.ez-main {
+  position: relative;
+  z-index: 3;
+}
+
+.ez-section {
+  display: none;
+}
+
+.ez-section.is-active {
+  display: block;
+}
+
+.sanctuary-shell {
+  width: min(1200px, 100%);
+  margin-inline: auto;
+  padding: 28px 16px 36px;
+}
+
+.sanctuary-shell--tight {
+  padding-bottom: 14px;
+}
+
+/* Sculpted Knotwork Stone Relief Bands */
+.frieze-divider {
+  width: 100%;
+  height: 54px;
+  margin-bottom: 24px;
+  border-top: 1px solid rgba(125, 180, 212, 0.24);
+  border-bottom: 1px solid rgba(125, 180, 212, 0.24);
+  background-color: var(--glacial-abyss);
+  background-image:
+    linear-gradient(90deg, rgba(8, 19, 28, 0.9) 0%, rgba(8, 19, 28, 0.14) 18%, rgba(8, 19, 28, 0.14) 82%, rgba(8, 19, 28, 0.9) 100%),
+    url("./res/graphics/knotwork-frieze.png");
+  background-size: 100% 100%, auto 100%;
+  background-repeat: no-repeat, repeat-x;
+  background-position: center, center;
+}
+
+.frieze-lintel {
+  height: 24px;
+  margin: -10px -8px 16px;
+  border-bottom: 1px solid var(--bronze-seam);
+  background-image:
+    linear-gradient(90deg, rgba(8, 19, 28, 0.88) 0%, rgba(8, 19, 28, 0.12) 50%, rgba(8, 19, 28, 0.88) 100%),
+    url("./res/graphics/knotwork-frieze.png");
+  background-size: 100% 100%, auto 100%;
+  background-repeat: no-repeat, repeat-x;
+  background-position: center, center;
+}
+
+/* Typography & Bleeds */
+.carved-kicker {
+  margin: 0 0 8px;
+  font-family: var(--carved);
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  color: var(--samhain-ember);
+}
+
+.uncial-title {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(2.15rem, 6.2vw, 4.1rem);
+  font-weight: 400;
+  line-height: 1.08;
+  color: var(--hoarfrost-bone);
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.8);
+}
+
+.carved-heading {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(1.65rem, 4.2vw, 2.55rem);
+  font-weight: 400;
+  line-height: 1.14;
+  color: var(--hoarfrost-bone);
+}
+
+.carved-subheading {
+  margin: 0 0 12px;
+  font-family: var(--carved);
+  font-size: 1.35rem;
+  color: var(--ice-bright);
+}
+
+.carved-copy {
+  margin: 8px 0 0;
+  color: var(--frost-muted);
+  font-size: 1.04rem;
+  max-width: 66ch;
+}
+
+.frost-bleed {
+  display: inline-block;
+  padding-inline: 0.28em;
+  margin-inline: -0.28em;
+  background: linear-gradient(95deg, rgba(125, 180, 212, 0.24) 0%, rgba(217, 140, 58, 0.26) 100%);
+  border-bottom: 2px solid var(--samhain-ember);
+  color: var(--ice-bright);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Monumental Glacial Hero keeping the Celtic Frozen Tree artwork */
+.winter-hero {
+  position: relative;
+  min-height: 86svh;
+  display: flex;
+  align-items: flex-end;
+  padding: 56px 16px 36px;
+  border-bottom: 2px solid #2b4557;
+  overflow: hidden;
+  background: var(--glacial-abyss);
+}
+
+.winter-hero__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  pointer-events: none;
+}
+
+.winter-hero__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 19, 28, 0.14) 0%,
+    rgba(8, 19, 28, 0.24) 36%,
+    rgba(8, 19, 28, 0.68) 68%,
+    rgba(8, 19, 28, 0.94) 100%
+  );
+  pointer-events: none;
+}
+
+.ogham-column {
+  position: absolute;
+  top: 24px;
+  right: 16px;
+  z-index: 2;
+  writing-mode: vertical-rl;
+  font-size: 1.15rem;
+  letter-spacing: 0.22em;
+  color: rgba(180, 221, 242, 0.62);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+  pointer-events: none;
+}
+
+.slate-plaque {
+  position: relative;
+  border: 2px solid #2d4b60;
+  box-shadow: var(--bevel-shadow);
+  background-color: var(--glacial-slate);
+  background-image:
+    linear-gradient(160deg, rgba(14, 31, 45, 0.88) 0%, rgba(8, 19, 28, 0.95) 100%),
+    url("./res/graphics/tex-frosted-slate.jpg");
+  background-size: cover;
+}
+
+.winter-hero__copy {
+  z-index: 2;
+  width: min(700px, 100%);
+  padding: 24px 22px 26px;
+}
+
+.hero-lead {
+  margin: 14px 0 0;
+  color: var(--hoarfrost-bone);
+  font-size: 1.08rem;
+  font-style: italic;
+}
+
+.carved-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.carved-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 18px;
+  border: 1px solid rgba(180, 221, 242, 0.34);
+  background: linear-gradient(180deg, rgba(21, 42, 58, 0.92) 0%, rgba(10, 22, 32, 0.98) 100%);
+  color: var(--hoarfrost-bone);
+  font-family: var(--carved);
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(180, 221, 242, 0.22), 0 8px 18px rgba(0, 0, 0, 0.45);
+  transition: border-color 180ms ease, background-color 180ms ease, transform 150ms ease;
+}
+
+.carved-btn--sm {
+  min-height: 42px;
+  padding: 7px 14px;
+  font-size: 0.9rem;
+}
+
+.carved-btn:hover {
+  border-color: var(--ice-bright);
+}
+
+.carved-btn:active {
+  transform: translateY(1px);
+}
+
+.carved-btn--bronze {
+  border-color: var(--bronze-seam);
+  background: linear-gradient(180deg, rgba(156, 91, 31, 0.45) 0%, rgba(18, 28, 36, 0.96) 100%);
+}
+
+.carved-btn--frost {
+  border-color: rgba(125, 180, 212, 0.5);
+}
+
+/* Sanctuary Hearth Panorama & Interactive Ogham Circle */
+.omen-sanctuary {
+  display: grid;
+  gap: 20px;
   margin-bottom: 28px;
 }
-.zima-gallery {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-}
-.zima-gallery-card {
-  min-width: 0;
+
+.hearth-window {
+  position: relative;
+  min-height: 290px;
+  display: flex;
+  align-items: flex-end;
+  padding: 24px 20px;
+  border: 2px solid #2d4b60;
+  box-shadow: var(--bevel-shadow);
   overflow: hidden;
-  border: 1px solid var(--theme-line-1);
-  background: linear-gradient(155deg, var(--theme-base-4), var(--theme-base-2));
-  box-shadow: 0 18px 50px #0007;
+  background: var(--glacial-abyss);
 }
-.zima-gallery-card__image {
-  aspect-ratio: 4/3;
-  overflow: hidden;
-  margin: 0;
-  background: #080e0b;
-  border-bottom: 1px solid var(--theme-line-1);
+
+.hearth-window--compact {
+  min-height: 220px;
+  margin-bottom: 20px;
 }
-.zima-gallery-card__image img {
-  display: block;
+
+.hearth-window__img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center;
-  filter: saturate(0.85);
-}
-.zima-gallery-card__copy {
-  padding: 22px;
-}
-.zima-gallery-card__label {
-  color: var(--theme-accent-2);
-  font: 11px var(--theme-font-4);
-  letter-spacing: 0.06em;
-}
-.zima-gallery-card__copy h3 {
-  margin: 10px 0 0;
-  color: var(--theme-text-1);
-  font: 400 26px/1.1 var(--theme-font-1);
-  overflow-wrap: anywhere;
-}
-@media (max-width: 680px) {
-  .zima-gallery {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .zima-gallery-card__copy {
-    padding: 18px;
-  }
-}
-
-
-/* Localized from page/echtra-zima-irgaeli/sections/characters/characters.css */
-.ddc-character-intro {
-  margin-top: 0;
-  margin-bottom: 28px;
-}
-.ddc-character-intro p {
-  max-width: 72ch;
-  margin: 0;
-  color: var(--theme-text-3);
-  font-size: 15px;
-}
-.echtra-zima-irgaeli-page .character-gallery {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
-.echtra-zima-irgaeli-page .character-card {
-  min-width: 0;
-  overflow: hidden;
-  border: 1px solid var(--theme-line-1);
-  border-radius: 0;
-  background: linear-gradient(155deg, #1a281d, #0b120d 72%);
-  box-shadow: 0 18px 50px #0007;
-  color: var(--theme-text-1);
-}
-.echtra-zima-irgaeli-page .character-card:hover,
-.echtra-zima-irgaeli-page .character-card:focus-visible {
-  border-color: var(--theme-accent-2);
-  box-shadow:
-    0 26px 58px #0009,
-    0 0 32px #91a9781c;
-  transform: translateY(-3px);
-  outline-offset: 3px;
-}
-.echtra-zima-irgaeli-page .character-card__portrait {
-  position: relative;
-  aspect-ratio: 4/5;
-  overflow: hidden;
-  border-bottom: 1px solid #52664a;
-  background: #0b120d;
-}
-.echtra-zima-irgaeli-page .character-card__portrait img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
-  filter: saturate(0.8);
-}
-.echtra-zima-irgaeli-page .character-card__portrait::after {
-  content: "";
-  position: absolute;
-  inset: 18px;
-  border: 1px dashed #c5a96a70;
   pointer-events: none;
 }
-.echtra-zima-irgaeli-page .character-card__status {
+
+.hearth-window__scrim {
   position: absolute;
-  right: 0.65rem;
-  bottom: 0.65rem;
-  padding: 0.3rem 0.55rem;
-  border: 1px solid #ffffff40;
-  background: #080e0bcc;
-  color: var(--theme-accent-1);
-  font: 0.7rem var(--theme-font-2);
-  text-transform: uppercase;
-}
-.echtra-zima-irgaeli-page .character-card__achievements {
-  position: absolute;
-  top: 0.55rem;
-  left: 0.55rem;
-  right: 0.55rem;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem;
-}
-.echtra-zima-irgaeli-page .achievement-badge {
-  border-color: #c5a96a99;
-  background: #0c1510ef;
-  color: #e0c98d;
-}
-.echtra-zima-irgaeli-page .character-card__body {
-  display: grid;
-  gap: 0.65rem;
-  padding: 22px;
-}
-.echtra-zima-irgaeli-page .character-card h3 {
-  margin: 7px 0 2px;
-  color: #e7eadb;
-  font: 400 27px/1.1 var(--theme-font-1);
-  overflow-wrap: anywhere;
-}
-.echtra-zima-irgaeli-page .character-card__player {
-  margin: 0;
-  color: var(--theme-text-2);
-  font-size: 14px;
-  font-weight: 500;
-  overflow-wrap: anywhere;
-}
-.echtra-zima-irgaeli-page .character-card__row {
-  display: grid;
-  grid-template-columns: 4.5rem minmax(0, 1fr);
-  gap: 0.5rem;
-  font-size: 0.78rem;
-  line-height: 1.4;
-}
-.echtra-zima-irgaeli-page .character-card__label {
-  color: var(--theme-accent-2);
-  font: 0.7rem var(--theme-font-4);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-.echtra-zima-irgaeli-page .character-card__value {
-  min-width: 0;
-  color: var(--theme-text-2);
-  overflow-wrap: anywhere;
-}
-.echtra-zima-irgaeli-page .character-card__achievement-count {
-  margin: auto 0 0;
-  padding: 0.6rem 0.9rem;
-  border-top: 1px solid var(--theme-line-1);
-  color: var(--theme-text-3);
-  font-size: 0.72rem;
-}
-@media (max-width: 1000px) {
-  .echtra-zima-irgaeli-page .character-gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (max-width: 620px) {
-  .echtra-zima-irgaeli-page .character-gallery {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .echtra-zima-irgaeli-page .character-card__portrait {
-    aspect-ratio: 4/4.2;
-  }
-}
-
-
-/* Localized from page/echtra-zima-irgaeli/sections/chronicle/chronicle.css */
-.ddc-chronicle-panel .ddc-section {
-  margin-top: 0;
-}
-.ddc-chronicle-intro {
-  margin-bottom: 28px;
-}
-.ddc-chronicle-records {
-  border-top: 1px solid var(--theme-line-1);
-  padding-top: 20px;
-}
-#campaign-chronicle {
-  width: 100%;
-  margin-top: 4px;
-}
-#campaign-chronicle .chronicle-record {
-  border: 0;
-  border-bottom: 1px solid var(--theme-line-1);
-  border-radius: 0;
-  background: transparent;
-  color: var(--theme-text-1);
-}
-#campaign-chronicle .chronicle-record__header {
-  display: grid;
-  align-items: center;
-  gap: 15px;
-  min-height: 0;
-  padding: 18px 5px;
-  background: transparent;
-}
-#campaign-chronicle .chronicle-record__number {
-  color: #b7c99a;
-  font: 400 14px var(--theme-font-4);
-}
-#campaign-chronicle .chronicle-record__title {
-  min-width: 0;
-  color: #e7eadb;
-  font: 400 17px/1.4 var(--theme-font-2);
-  overflow-wrap: anywhere;
-}
-#campaign-chronicle .chronicle-record__recordings {
-  display: flex;
-  justify-content: flex-end;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-#campaign-chronicle .play-recording-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 104px;
-  padding: 9px 13px;
-  border: 1px solid #64784f;
-  border-radius: 0;
-  background: #111b13;
-  color: #d4bd82;
-  font: 700 10px/1.4 var(--theme-font-4);
-  letter-spacing: 0.04em;
-  text-decoration: none;
-  white-space: nowrap;
-  transition:
-    background-color 180ms ease,
-    color 180ms ease;
-}
-#campaign-chronicle .play-recording-button:hover,
-#campaign-chronicle .play-recording-button:focus-visible {
-  border-color: var(--theme-accent-2);
-  background: var(--theme-accent-2);
-  color: var(--theme-base-1);
-  outline-offset: 3px;
-}
-#campaign-chronicle .chronicle-record__description {
-  padding: 0 5px 18px 90px;
-  border-top: 0;
-  color: var(--theme-text-3);
-  font: 14px/1.6 var(--theme-font-2);
-}
-#campaign-chronicle .chronicle-record__description p {
-  margin: 0;
-  overflow-wrap: anywhere;
-}
-#campaign-chronicle .chronicle-record.is-expanded {
-  background: linear-gradient(110deg, #203122, #0e1710 75%);
-}
-@media (max-width: 760px) {
-  #campaign-chronicle .chronicle-record__header {
-    gap: 8px;
-  }
-  #campaign-chronicle .chronicle-record__recordings {
-    justify-content: flex-start;
-  }
-  #campaign-chronicle .chronicle-record__description {
-    padding: 0 5px 18px;
-  }
-}
-
-
-/* Localized from page/echtra-zima-irgaeli/theme-fonts.css */
-:root {
-  --theme-font-1: "Almendra SC", serif;
-  --theme-font-2: "Fira Sans Extra Condensed", sans-serif;
-  --theme-font-3: "Brygada 1918", Georgia, serif;
-  --theme-font-4: "Uncial Antiqua", serif;
-}
-
-/* BEGIN GENERATED THEME VARIABLES */
-:root {
-  --theme-base-1: #080e0b;
-  --theme-base1: #080e0b;
-  --theme-base-2: #0c1510;
-  --theme-base2: #0c1510;
-  --theme-base-3: #111c15;
-  --theme-base3: #111c15;
-  --theme-base-4: #142019;
-  --theme-base4: #142019;
-  --theme-base-5: #1a281d;
-  --theme-base5: #1a281d;
-  --theme-accent-1: #91a978;
-  --theme-accent1: #91a978;
-  --theme-accent-2: #c5a96a;
-  --theme-audio-color: #91a978;
-  --theme-accent2: #c5a96a;
-  --theme-text-1: #eee9dc;
-  --theme-text1: #eee9dc;
-  --theme-text-2: #d7d9ca;
-  --theme-text2: #d7d9ca;
-  --theme-text-3: #a8b3a1;
-  --theme-text3: #a8b3a1;
-  --theme-text-muted: #7d8a79;
-  --theme-textMuted: #7d8a79;
-  --theme-title-accent: #c8d2b9;
-  --theme-titleAccent: #c8d2b9;
-  --theme-line-1: #344638;
-  --theme-line1: #344638;
-  --theme-line-2: #4a5d4a;
-  --theme-line2: #4a5d4a;
-  --theme-nav-background: #0d1711;
-  --theme-navBackground: #0d1711;
-  --theme-nav-text: #c9d0c0;
-  --theme-navText: #c9d0c0;
-  --theme-nav-active-background: #1a2a1e;
-  --theme-navActiveBackground: #1a2a1e;
-  --theme-font-1: "Almendra SC", serif;
-  --theme-font-2: "Fira Sans Extra Condensed", sans-serif;
-  --theme-font-3: "Brygada 1918", Georgia, serif;
-  --campaign-accent: #c5a96a;
-  --chronicle-heading-font: var(--theme-font-1);
-}
-/* END GENERATED THEME VARIABLES */
-
-
-/* Localized from core/templates/CampaignPage/CampaignStartup.css */
-body.campaign-startup-loading > main,
-body.campaign-startup-loading > footer {
-  display: none !important;
-}
-
-.campaign-startup-kicker {
-  margin: 0 0 1rem;
-  color: var(--theme-accent-2, var(--campaign-accent, #bca06a));
-  font: 500 0.7rem/1.5 "DM Mono", monospace;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-}
-
-.campaign-startup-lead {
-  max-width: 50rem;
-  margin: 1.5rem 0 0;
-  color: var(--theme-text-2, #d7d2c8);
-  font: clamp(1.05rem, 1.8vw, 1.35rem) / 1.4 var(--theme-font-3, Georgia, serif);
-}
-
-/* Keep hero copy in its final layout until the page theme and web fonts are ready. */
-
-
-body.campaign-startup-loading .subpage-hero {
-  --hero-copy-ready: 0;
-}
-
-
-/* Avoid showing the static placeholder hero while campaign data and theme initialize. */
-
-
-
-/* Keep page content in its final layout while all campaign theme fonts load. */
-body.campaign-fonts-loading > main,
-body.campaign-fonts-loading > footer {
-  visibility: hidden !important;
-}
-
-
-/* Localized from core/templates/SubpageHero/SubpageHero.css */
-.subpage-hero {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 100%;
-  min-height: 100vh;
-  min-height: 100svh;
-  box-sizing: border-box;
-  overflow: hidden;
-  background:
-    linear-gradient(#080a0b55, #080a0b99),
-    var(--hero-background, linear-gradient(135deg, #171c1e, #0b0d0e));
-  background-position: center;
-  background-size: cover;
-  color: #f1f2f2;
-}
-
-.subpage-hero__copy {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  justify-items: var(--hero-copy-align, center);
-  gap: 2rem;
-  width: min(100%, 1200px);
-  box-sizing: border-box;
-  padding: clamp(1.5rem, 5vw, 5rem);
-  text-align: var(--hero-copy-text-align, center);
-  transform: translate(
-    var(--hero-copy-offset-x, 0px),
-    var(--hero-copy-offset-y, 0px)
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 19, 28, 0.14) 0%,
+    rgba(8, 19, 28, 0.36) 44%,
+    rgba(8, 19, 28, 0.88) 100%
   );
+  pointer-events: none;
 }
 
-.subpage-hero h1 {
+.hearth-window__caption {
+  position: relative;
+  z-index: 2;
+  max-width: 72ch;
+}
+
+.omen-circle-work {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.omen-stones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.omen-stone-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 112px;
+  padding: 16px 14px;
+  border: 2px solid #294456;
+  background-color: var(--glacial-slate);
+  background-image:
+    linear-gradient(175deg, rgba(21, 42, 58, 0.72) 0%, rgba(8, 19, 28, 0.92) 100%),
+    url("./res/graphics/archive-illustration.jpg");
+  background-size: cover;
+  background-position: center;
+  color: var(--frost-muted);
+  text-align: left;
+  cursor: pointer;
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 14px, 100% 100%, 0 100%, 0 14px);
+  transition: border-color 200ms ease, color 200ms ease, transform 180ms ease;
+}
+
+.omen-stone-btn:hover {
+  border-color: var(--ice-bright);
+  color: var(--hoarfrost-bone);
+}
+
+.omen-stone-btn.is-active {
+  border-color: var(--samhain-ember);
+  color: var(--hoarfrost-bone);
+  box-shadow: inset 0 0 28px rgba(217, 140, 58, 0.24);
+}
+
+.omen-stone-btn__ogham {
+  font-size: 1.05rem;
+  color: var(--ice-glow);
+  letter-spacing: 0.08em;
+}
+
+.omen-stone-btn.is-active .omen-stone-btn__ogham {
+  color: var(--samhain-ember);
+}
+
+.omen-stone-btn__title {
+  font-family: var(--carved);
+  font-size: 1.05rem;
+  line-height: 1.25;
+}
+
+.vellum-slab {
+  padding: 24px 22px;
+  border: 2px solid #2b4557;
+  box-shadow: var(--bevel-shadow);
+  background-color: #122331;
+  background-image:
+    linear-gradient(160deg, rgba(16, 33, 46, 0.88) 0%, rgba(10, 21, 30, 0.95) 100%),
+    url("./res/graphics/tex-vellum-frost.jpg");
+  background-size: cover;
+  background-blend-mode: normal, multiply;
+}
+
+.omen-tablet__ogham {
+  font-size: 1.25rem;
+  color: var(--samhain-ember);
+  letter-spacing: 0.14em;
+}
+
+.omen-tablet h3 {
+  margin: 8px 0 6px;
+  font-family: var(--display);
+  font-size: 1.65rem;
+  font-weight: 400;
+}
+
+.omen-tablet__place {
+  margin: 0 0 12px;
+  font-family: var(--carved);
+  color: var(--ice-bright);
+  font-size: 0.98rem;
+}
+
+/* Narrative Essay + Dossier + Carved Tree Relic */
+.lore-hearth-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+}
+
+.essay-copy {
+  display: grid;
+  gap: 14px;
+  margin-top: 14px;
+  font-size: 1.08rem;
+  color: #cfe0ec;
+}
+
+.essay-copy p {
   margin: 0;
-  color: var(--campaign-accent);
-  font:
-    clamp(2.5rem, 7vw, 7rem) / 1.05 var(--theme-font-1, Voltaire),
-    serif;
-  letter-spacing: 0.03em;
-  text-wrap: balance;
 }
 
-.subpage-hero__image {
+.stone-dossier {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--stone-seam);
+}
+
+.dossier-stones {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.dossier-stone {
+  padding: 12px 14px;
+  border: 1px solid var(--stone-seam);
+  background: rgba(8, 19, 28, 0.68);
+}
+
+.dossier-stone dt {
+  font-family: var(--carved);
+  font-size: 0.86rem;
+  color: var(--samhain-ember);
+}
+
+.dossier-stone dd {
+  margin: 3px 0 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--hoarfrost-bone);
+}
+
+.menhir-relic {
+  margin: 0;
+  border: 2px solid #2d4b60;
+  background-color: var(--glacial-slate);
+  background-image: url("./res/graphics/tex-bog-oak.png");
+  background-size: cover;
+  box-shadow: var(--bevel-shadow);
+  padding: 14px;
+}
+
+.menhir-relic__stone {
+  border: 1px solid var(--bronze-seam);
+  overflow: hidden;
+  background: #070e14;
+}
+
+.menhir-relic__stone img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
   display: block;
-  width: min(100%, 1000px);
-  max-height: 55svh;
-  object-fit: contain;
 }
 
-@media (max-width: 620px) {
-  .subpage-hero {
-    min-height: 100vh;
-    min-height: 100svh;
+.menhir-relic__caption {
+  padding-top: 12px;
+  display: grid;
+  gap: 4px;
+}
+
+.menhir-relic__caption strong {
+  font-family: var(--carved);
+  font-size: 1.2rem;
+  color: var(--ice-bright);
+}
+
+.menhir-relic__caption span {
+  font-size: 0.94rem;
+  color: var(--frost-muted);
+}
+
+/* Section 02: Pure-CSS Standing-Stone Accordion for ALL 7 Heroes */
+.section-carved-head {
+  margin-bottom: 12px;
+}
+
+.h-accordion {
+  display: flex;
+  width: 100%;
+  height: 76svh;
+  min-height: 560px;
+  max-height: 820px;
+  gap: 0;
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+  background: var(--glacial-abyss);
+}
+
+.h-accordion__panel {
+  position: relative;
+  flex: 1 1 0%;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 26px 22px;
+  border: 0;
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  background-color: var(--glacial-slate);
+  background-image: var(--panel-bg);
+  background-size: cover;
+  background-position: center 20%;
+  color: var(--hoarfrost-bone);
+  cursor: pointer;
+  overflow: hidden;
+  transition: flex 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.h-accordion__panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(8, 19, 28, 0.88) 0%,
+    rgba(14, 31, 45, 0.56) 52%,
+    rgba(8, 19, 28, 0.24) 100%
+  );
+  transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.h-accordion__heading {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(1.3rem, 2.5vw, 2.2rem);
+  font-weight: 400;
+  white-space: nowrap;
+  color: var(--hoarfrost-bone);
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.92);
+  transform-origin: left center;
+  transform: rotate(-90deg);
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1), color 300ms ease;
+}
+
+.h-accordion:hover .h-accordion__panel,
+.h-accordion:focus-within .h-accordion__panel {
+  flex: 0.7 1 0%;
+}
+
+.h-accordion .h-accordion__panel:hover,
+.h-accordion .h-accordion__panel:focus-visible,
+.h-accordion .h-accordion__panel:focus {
+  flex: 3.8 1 0%;
+}
+
+.h-accordion .h-accordion__panel:hover::before,
+.h-accordion .h-accordion__panel:focus-visible::before,
+.h-accordion .h-accordion__panel:focus::before {
+  opacity: 0.72;
+}
+
+.h-accordion .h-accordion__panel:hover .h-accordion__heading,
+.h-accordion .h-accordion__panel:focus-visible .h-accordion__heading,
+.h-accordion .h-accordion__panel:focus .h-accordion__heading {
+  transform: rotate(0deg);
+  color: var(--samhain-ember);
+}
+
+@media (max-width: 600px) {
+  .h-accordion {
+    flex-direction: column;
+    height: 78svh;
+    min-height: 540px;
+    max-height: none;
   }
 
-  .subpage-hero__copy {
-    gap: 1.25rem;
-    padding: 5rem 1.25rem 2rem;
+  .h-accordion__panel {
+    width: 100%;
+    padding: 12px 18px;
+    align-items: center;
   }
 
-  .subpage-hero__image {
-    max-height: 42svh;
+  .h-accordion__heading {
+    font-size: 1.32rem;
+    transform: rotate(0deg);
+  }
+
+  .h-accordion:hover .h-accordion__panel,
+  .h-accordion:focus-within .h-accordion__panel {
+    flex: 0.72 1 0%;
+  }
+
+  .h-accordion .h-accordion__panel:hover,
+  .h-accordion .h-accordion__panel:focus-visible,
+  .h-accordion .h-accordion__panel:focus {
+    flex: 3.4 1 0%;
   }
 }
 
+/* Section 03: Kronika Bog-Oak Tally-Staves & Carved Plaques */
+.bog-oak-ledge {
+  padding: 20px;
+  margin-bottom: 22px;
+  border: 2px solid #2e4859;
+  background-color: #0b1620;
+  background-image:
+    linear-gradient(175deg, rgba(14, 31, 45, 0.84) 0%, rgba(8, 19, 28, 0.94) 100%),
+    url("./res/graphics/tex-bog-oak.png");
+  background-size: cover;
+  box-shadow: var(--bevel-shadow);
+}
 
-/* Localized from core/templates/SubpageNavbar/SubpageNavbar.css */
-.subpage-navbar {
-  position: fixed !important;
-  inset: 0 0 auto;
-  z-index: 1100;
+.book-staves {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.stave-btn {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  padding: 0.7rem clamp(0.75rem, 2vw, 1.5rem);
-  background: transparent;
-  border-bottom: 1px solid transparent;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  transition:
-    background-color 180ms ease,
-    border-color 180ms ease,
-    backdrop-filter 180ms ease;
+  gap: 10px;
+  min-height: 46px;
+  padding: 8px 14px;
+  border: 1px solid rgba(125, 180, 212, 0.28);
+  background: rgba(8, 19, 28, 0.8);
+  color: var(--frost-muted);
+  font-family: var(--carved);
+  font-size: 0.96rem;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
 }
 
-.subpage-navbar.is-scrolled {
-  background: rgb(11 13 14 / 94%);
-  border-bottom-color: #292e31;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+.stave-btn:hover {
+  border-color: var(--ice-bright);
+  color: var(--hoarfrost-bone);
 }
 
-.subpage-navbar__left,
-.subpage-navbar__sections {
+.stave-btn.is-active {
+  border-color: var(--samhain-ember);
+  background: linear-gradient(90deg, rgba(156, 91, 31, 0.36) 0%, rgba(14, 31, 45, 0.95) 100%);
+  color: var(--hoarfrost-bone);
+}
+
+.stave-btn__ogham {
+  color: var(--samhain-ember);
+  font-size: 0.92rem;
+}
+
+.scribe-search-bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.6rem;
+  gap: 10px;
 }
 
-.subpage-navbar__sections {
+.vellum-search {
+  flex: 1 1 240px;
+}
+
+.vellum-search input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1px solid var(--stone-seam);
+  background: rgba(8, 19, 28, 0.86);
+  color: var(--hoarfrost-bone);
+  font-family: var(--serif);
+  font-size: 1rem;
+}
+
+.vellum-search input::placeholder {
+  color: var(--frost-muted);
+}
+
+.carved-count {
+  padding: 8px 14px;
+  border: 1px solid var(--bronze-seam);
+  background: rgba(8, 19, 28, 0.78);
+  font-family: var(--carved);
+  font-size: 0.92rem;
+  color: var(--ice-bright);
+}
+
+.chronicle-plaques {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.session-plaque {
+  display: grid;
+  gap: 12px;
+  padding: 18px 20px;
+  border: 2px solid #294456;
+  background-color: var(--glacial-slate);
+  background-image:
+    linear-gradient(155deg, rgba(16, 33, 46, 0.88) 0%, rgba(8, 19, 28, 0.95) 100%),
+    url("./res/graphics/tex-vellum-frost.jpg");
+  background-size: cover;
+  background-blend-mode: normal, multiply;
+  box-shadow: var(--bevel-shadow);
+}
+
+.session-plaque__top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  border-bottom: 1px solid var(--stone-seam);
+  padding-bottom: 8px;
+}
+
+.session-plaque__num {
+  font-family: var(--carved);
+  font-size: 1rem;
+  color: var(--samhain-ember);
+  letter-spacing: 0.08em;
+}
+
+.session-plaque__book {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.88rem;
+  color: var(--frost-muted);
+}
+
+.session-plaque h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 1.45rem;
+  font-weight: 400;
+  color: var(--hoarfrost-bone);
+}
+
+.session-plaque p {
+  margin: 0;
+  color: var(--frost-muted);
+  font-size: 0.98rem;
+}
+
+.session-plaque__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+/* Top-Layer Carved Stone & Bog-Oak Modals */
+.ez-modal {
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  width: min(780px, calc(100vw - 24px));
+  max-height: 90svh;
+  color: var(--hoarfrost-bone);
+  opacity: 0;
+  transform: translateY(18px) scale(0.98);
+  transition:
+    opacity 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    overlay 240ms allow-discrete,
+    display 240ms allow-discrete;
+}
+
+.ez-modal[open]:where(:not([data-closing])) {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@starting-style {
+  .ez-modal[open]:where(:not([data-closing])) {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+  }
+}
+
+.ez-modal::backdrop {
+  background: rgba(4, 10, 15, 0.84);
+  backdrop-filter: blur(5px);
+  opacity: 0;
+  transition:
+    opacity 240ms ease,
+    overlay 240ms allow-discrete,
+    display 240ms allow-discrete;
+}
+
+.ez-modal[open]:where(:not([data-closing]))::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .ez-modal[open]:where(:not([data-closing]))::backdrop {
+    opacity: 0;
+  }
+}
+
+.menhir-modal-frame {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  border: 2px solid #325166;
+  background-color: var(--glacial-slate);
+  background-image:
+    linear-gradient(155deg, rgba(16, 33, 46, 0.9) 0%, rgba(8, 19, 28, 0.97) 100%),
+    url("./res/graphics/archive-illustration.jpg");
+  background-size: cover;
+  background-position: center;
+  box-shadow: var(--bevel-shadow);
+  max-height: 90svh;
+  overflow: hidden;
+}
+
+.modal-clasp-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 4;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--bronze-seam);
+  background: #0b1620;
+  color: var(--hoarfrost-bone);
+  font-size: 1.45rem;
+  cursor: pointer;
+}
+
+.menhir-modal-frame__portrait img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+  border-bottom: 1px solid var(--bronze-seam);
+}
+
+.menhir-modal-frame__vellum {
+  padding: 22px;
+  overflow-y: auto;
+}
+
+.menhir-modal-frame__meta {
+  margin: 0 0 6px;
+  font-family: var(--carved);
+  color: var(--samhain-ember);
+}
+
+.menhir-modal-frame__role {
+  margin: 6px 0 12px;
+  font-style: italic;
+  color: var(--ice-bright);
+  font-size: 1.04rem;
+}
+
+.menhir-modal-frame__ach {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.menhir-modal-frame__bio p {
+  margin: 0 0 10px;
+  color: var(--frost-muted);
+}
+
+.bog-oak-video-frame {
+  position: relative;
+  border: 2px solid var(--bronze-seam);
+  background-color: #0b1620;
+  background-image:
+    linear-gradient(180deg, rgba(11, 22, 32, 0.92) 0%, rgba(8, 19, 28, 0.98) 100%),
+    url("./res/graphics/tex-bog-oak.png");
+  background-size: cover;
+  padding: 18px;
+  box-shadow: var(--bevel-shadow);
+}
+
+.bog-oak-video-frame__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-right: 48px;
+  margin-bottom: 14px;
+}
+
+.bog-oak-video-frame__stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--stone-seam);
+  background: #04090d;
+}
+
+.bog-oak-video-frame__stage iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.bog-oak-video-frame__foot {
+  margin-top: 14px;
+  display: flex;
   justify-content: flex-end;
 }
 
-@media (max-width: 760px) {
-  .subpage-navbar {
-    align-items: flex-start;
-    flex-direction: column;
+/* Scroll-Driven Reveals (opt-in when motion is preferred and timeline supported) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .scroll-reveal {
+      animation: frost-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 8% cover 26%;
+    }
+  }
+}
+
+@keyframes frost-reveal {
+  from {
+    opacity: 0.5;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Desktop Elevation */
+@media (min-width: 720px) {
+  .omen-circle-work {
+    grid-template-columns: 1.05fr 1fr;
+    align-items: stretch;
   }
 
-  .subpage-navbar__left,
-  .subpage-navbar__sections {
-    width: 100%;
-    flex-wrap: wrap;
+  .dossier-stones {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .subpage-navbar__sections {
-    justify-content: flex-start;
+  .book-staves {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .chronicle-plaques {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .menhir-modal-frame {
+    grid-template-columns: 280px 1fr;
+  }
+
+  .menhir-modal-frame__portrait img {
+    height: 100%;
+    min-height: 360px;
+    border-bottom: 0;
+    border-right: 1px solid var(--bronze-seam);
+  }
+}
+
+@media (min-width: 1024px) {
+  .lore-hearth-split {
+    grid-template-columns: 1.45fr 1fr;
+    align-items: start;
+  }
+
+  .winter-hero {
+    min-height: 88svh;
+    padding: 64px 44px 48px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .subpage-navbar {
-    transition: none;
-  }
-}
-
-
-/* Localized from core/templates/HomeButton/HomeButton.css */
-.vengrath-home-button {
-  display: inline-flex;
-  height: 3.1rem;
-  min-height: 3.1rem;
-  box-sizing: border-box;
-  align-items: center;
-  gap: 0.65rem;
-  padding: 0.55rem 0.9rem;
-  border: 1px solid #41474a;
-  border-radius: 999px;
-  background: #111416;
-  color: #f1f2f2;
-  text-decoration: none;
-  font:
-    1rem Voltaire,
-    sans-serif;
-  letter-spacing: 0.08em;
-  white-space: nowrap;
-}
-.vengrath-home-button img {
-  width: 1.65rem;
-  height: 1.65rem;
-  object-fit: contain;
-}
-.vengrath-home-button:hover,
-.vengrath-home-button:focus-visible {
-  border-color: #bca06a;
-  outline-offset: 3px;
-}
-
-
-/* Localized from core/templates/SubpageNavbar/NavbarButton/NavbarButton.css */
-.subpage-navbar-button {
-  padding: 0.55rem 0.9rem;
-  border: 1px solid var(--section-color);
-  background: transparent;
-  color: var(--section-color);
-  font:
-    1rem Voltaire,
-    sans-serif;
-  letter-spacing: 0.06em;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.subpage-navbar-button[aria-pressed="true"],
-.subpage-navbar-button:hover {
-  background: var(--section-color);
-  color: #0b0d0e;
-}
-.subpage-navbar-button:focus-visible {
-  outline: 2px solid var(--section-color);
-  outline-offset: 3px;
-}
-
-
-/* Localized from core/templates/CharacterCard/CharacterCard.css */
-.character-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  min-width: 0;
-  border: 1px solid #292e31;
-  background: #111416;
-  color: #f1f2f2;
-  cursor: pointer;
-  transition:
-    border-color 0.18s,
-    transform 0.18s;
-}
-.character-card:hover,
-.character-card:focus-visible {
-  border-color: #bca06a;
-  transform: translateY(-3px);
-  outline-offset: 3px;
-}
-.character-card__portrait {
-  position: relative;
-  aspect-ratio: 4/5;
-  overflow: hidden;
-  background: #1b2022;
-}
-.character-card__portrait img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.character-card__portrait::after {
-  content: "";
-  position: absolute;
-  inset: 0.45rem;
-  border: 1px solid #bca06a80;
-  pointer-events: none;
-  background: linear-gradient(
-    135deg,
-    #bca06a12,
-    transparent 22%,
-    transparent 78%,
-    #bca06a12
-  );
-}
-.character-card__status {
-  position: absolute;
-  right: 0.65rem;
-  bottom: 0.65rem;
-  padding: 0.3rem 0.55rem;
-  border: 1px solid #ffffff40;
-  background: #0b0d0edb;
-  font:
-    0.7rem "DM Mono",
-    monospace;
-  text-transform: uppercase;
-}
-.character-card__achievements {
-  position: absolute;
-  z-index: 2;
-  top: 0.55rem;
-  left: 0.55rem;
-  right: 0.55rem;
-  display: flex;
-  gap: 0.25rem;
-  flex-wrap: wrap;
-}
-.character-card__body {
-  padding: 0.9rem;
-  display: grid;
-  gap: 0.5rem;
-}
-.character-card h3 {
-  margin: 0;
-  font:
-    600 1.1rem "Space Grotesk",
-    sans-serif;
-}
-.character-card__player {
-  margin: 0;
-  color: #bca06a;
-  font-size: 0.84rem;
-}
-.character-card__row {
-  display: grid;
-  grid-template-columns: 4.5rem minmax(0, 1fr);
-  gap: 0.5rem;
-  font-size: 0.78rem;
-  line-height: 1.4;
-}
-.character-card__label {
-  color: #858b8e;
-  text-transform: uppercase;
-  font:
-    0.65rem "DM Mono",
-    monospace;
-}
-.character-card__value {
-  overflow-wrap: anywhere;
-}
-.character-card__achievement-count {
-  margin: auto 0 0;
-  padding: 0.6rem 0.9rem;
-  border-top: 1px solid #292e31;
-  color: #858b8e;
-  font-size: 0.72rem;
-}
-
-
-/* Localized from core/templates/CharacterCard/Achievements/Achievements.css */
-.achievement-badge {
-  display: inline-grid;
-  place-items: center;
-  width: 1.65rem;
-  height: 1.65rem;
-  border: 1px solid #bca06a99;
-  border-radius: 50%;
-  background: #111416ef;
-  color: #e0c78e;
-  font-size: 0.9rem;
-  cursor: help;
-}
-
-
-/* Localized from core/templates/CharacterGallery/CharacterGallery.css */
-.character-gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
-  gap: 1rem;
-}
-.character-gallery__empty {
-  padding: 2rem;
-  text-align: center;
-  color: #aeb3b5;
-  border: 1px dashed #41474a;
-}
-
-
-/* Localized from core/templates/Chronicle/Chronicle.css */
-.chronicle {
-  display: grid;
-  gap: 0;
-  width: 100%;
-  --chronicle-accent: #bca06a;
-}
-.chronicle:empty::after {
-  content: "Brak zapisanych sesji.";
-  display: block;
-  padding: 1.5rem;
-  color: #858b8e;
-  border: 1px dashed #41474a;
-}
-
-
-/* Localized from core/templates/Chronicle/ChronicleRecord/ChronicleRecord.css */
-.chronicle-record {
-  border: 1px solid #343a3d;
-  background: #111416;
-  color: #f1f2f2;
-}
-
-.chronicle-record + .chronicle-record {
-  border-top: 0;
-}
-
-.chronicle-record__header {
-  display: grid;
-  grid-template-columns: 4.2rem minmax(0, 1fr) auto auto;
-  grid-template-areas: "number title date recordings";
-  align-items: center;
-  gap: 1rem;
-  min-height: 4.2rem;
-  padding: 0.55rem 0.8rem;
-  cursor: pointer;
-}
-
-.chronicle-record__header:focus-visible {
-  outline: 2px solid var(--chronicle-accent);
-  outline-offset: -3px;
-}
-
-.chronicle-record__number {
-  grid-area: number;
-  color: var(--chronicle-accent);
-  font-family: var(--chronicle-heading-font, "Space Grotesk", sans-serif);
-  font-size: 1rem;
-  font-weight: 700;
-}
-
-.chronicle-record__title {
-  grid-area: title;
-  min-width: 0;
-  overflow-wrap: anywhere;
-  font-family: var(--chronicle-heading-font, "Space Grotesk", sans-serif);
-  font-size: 1.1rem;
-  font-weight: 700;
-}
-
-.chronicle-record__date {
-  grid-area: date;
-  color: var(--chronicle-accent);
-  font-family: var(--chronicle-heading-font, "Space Grotesk", sans-serif);
-  font-size: 0.85rem;
-  white-space: nowrap;
-}
-
-.chronicle-record__recordings {
-  grid-area: recordings;
-  display: flex;
-  gap: 0.4rem;
-  align-items: center;
-  justify-content: flex-end;
-  flex-wrap: wrap;
-}
-
-.chronicle-record__date[hidden],
-.chronicle-record__recordings[hidden] {
-  display: none;
-}
-
-.chronicle-record__description {
-  padding: 1rem 1.2rem 1.2rem 5.2rem;
-  border-top: 1px solid #292e31;
-  color: #c2c6c7;
-  line-height: 1.7;
-}
-
-.chronicle-record__description p {
-  margin: 0;
-  white-space: pre-line;
-}
-
-.chronicle-record.is-expanded .chronicle-record__header {
-  background: #ffffff04;
-}
-
-@media (max-width: 760px) {
-  .chronicle-record__header {
-    grid-template-columns: 2.5rem minmax(0, 1fr);
-    grid-template-areas:
-      "number title"
-      ". date"
-      ". recordings";
-    gap: 0.65rem;
+  html {
+    scroll-behavior: auto;
   }
 
-  .chronicle-record__date {
-    white-space: normal;
-  }
-
-  .chronicle-record__recordings {
-    justify-content: flex-start;
-  }
-
-  .chronicle-record__description {
-    padding: 1rem;
+  .h-accordion__panel,
+  .h-accordion__heading,
+  .ez-modal,
+  .ez-modal::backdrop {
+    transition-property: opacity, color, background-color, border-color;
   }
 }
-
-.chronicle-record__players {
-  display: grid;
-  grid-column: 1 / -1;
-  gap: 0.8rem;
-  padding: 0 0.8rem 0.8rem;
-}
-.chronicle-record__players:empty {
-  display: none;
-}
-.chronicle-inline-player {
-  min-width: 0;
-  overflow: hidden;
-  border: 2px solid var(--inline-player-accent, var(--chronicle-accent, #bca06a));
-  background: #111114;
-  color: #e4e4e7;
-  box-shadow: 0 10px 24px #0005;
-}
-.chronicle-inline-player[hidden] {
-  display: none;
-}
-.chronicle-inline-player__toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 2.5rem;
-  padding: 0.5rem 0.8rem;
-  border: 1px solid var(--chronicle-accent, #bca06a);
-  background: #111416;
-  color: var(--chronicle-accent, #bca06a);
-  cursor: pointer;
-  font: 1rem Voltaire, sans-serif;
-  white-space: nowrap;
-}
-.chronicle-inline-player__toggle:hover,
-.chronicle-inline-player__toggle:focus-visible {
-  background: var(--chronicle-accent, #bca06a);
-  color: #0b0d0e;
-  outline-offset: 3px;
-}
-.chronicle-inline-player__header,
-.chronicle-inline-player__footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 16px;
-}
-.chronicle-inline-player__header {
-  border-bottom: 1px solid #27272a;
-}
-.chronicle-inline-player__title {
-  min-width: 0;
-  color: #fff;
-  font: 17px var(--chronicle-heading-font, Voltaire, sans-serif);
-  overflow-wrap: anywhere;
-}
-.chronicle-inline-player__tag {
-  flex-shrink: 0;
-  padding: 5px 8px;
-  border: 1px solid var(--inline-player-accent, var(--chronicle-accent, #bca06a));
-  color: var(--inline-player-accent, var(--chronicle-accent, #bca06a));
-  font: 10px var(--chronicle-heading-font, sans-serif);
-  letter-spacing: 1px;
-}
-.chronicle-inline-player__video {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background: #000;
-}
-.chronicle-inline-player__video iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-.chronicle-inline-player__footer {
-  background: #0d0d10;
-  color: #a1a1aa;
-  font: 11px var(--chronicle-heading-font, sans-serif);
-}
-.chronicle-inline-player__footer a {
-  color: var(--inline-player-accent, var(--chronicle-accent, #bca06a));
-  text-decoration: none;
-}
-.chronicle-inline-player__footer a:hover {
-  color: #fff;
-}
-@media (max-width: 760px) {
-  .chronicle-record__players {
-    padding: 0 0.65rem 0.65rem;
-  }
-  .chronicle-inline-player__header,
-  .chronicle-inline-player__footer {
-    padding: 10px;
-    align-items: flex-start;
-  }
-  .chronicle-inline-player__title {
-    font-size: 14px;
-  }
-  .chronicle-inline-player__tag,
-  .chronicle-inline-player__footer {
-    font-size: 9px;
-  }
-}
-
-
-/* Localized from core/templates/Chronicle/PlayRecordingButton/PlayRecordingButton.css */
-.play-recording-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-  min-height: 2.5rem;
-  padding: 0.5rem 0.8rem;
-  border: 1px solid var(--chronicle-accent, #bca06a);
-  background: #111416;
-  color: var(--chronicle-accent, #bca06a);
-  font:
-    1rem Voltaire,
-    sans-serif;
-  text-decoration: none;
-  white-space: nowrap;
-}
-.play-recording-button:hover,
-.play-recording-button:focus-visible {
-  background: var(--chronicle-accent, #bca06a);
-  color: #0b0d0e;
-  outline-offset: 3px;
-}
-.play-recording-button__icon {
-  font-size: 0.75em;
-}
-
-
-/* Localized from core/templates/AudioPlayerButton/AudioPlayerButton.css */
-.audio-player-button {
-  position: fixed;
-  z-index: 1000;
-  right: 1.35rem;
-  bottom: 1.35rem;
-  width: 4.2rem;
-  height: 4.2rem;
-  border: 0;
-  border-radius: 50%;
-  background: #111416;
-  color: var(--player-color);
-  display: grid;
-  place-items: center;
-  box-shadow: 0 5px 24px #0008;
-  cursor: pointer;
-}
-.audio-player-ring {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: conic-gradient(
-    var(--player-color) var(--volume, 50%),
-    #6668 var(--volume, 50%)
-  );
-  mask: radial-gradient(
-    farthest-side,
-    transparent calc(100% - 4px),
-    #000 calc(100% - 3px)
-  );
-  touch-action: none;
-  cursor: ns-resize;
-}
-.audio-player-symbol {
-  font:
-    700 1.45rem/1 system-ui,
-    sans-serif;
-  pointer-events: none;
-}
-.audio-player-button:focus-visible {
-  outline: 2px solid var(--player-color);
-  outline-offset: 4px;
-}
-

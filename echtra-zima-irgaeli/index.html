@@ -1,132 +1,202 @@
 <!doctype html>
 <html lang="pl">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="Zima Irgaeli — zimowa opowieść o celtyckich legendach, Samhain, Cailleach i Sidhe."
-    />
-    <meta name="theme-color" content="#080e0b" />
-    <title>Echtra — Zima Irgaeli | Vengrath</title>
-    <link rel="preload" as="image" href="/core/graphics/voronoi/echtra-zima-irgaeli.webp" fetchpriority="high" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Almendra+SC&amp;family=Uncial+Antiqua&amp;family=Fira+Sans+Extra+Condensed:wght@400;500;600;700&amp;family=Brygada+1918:wght@400;500;600;700&amp;family=Voltaire&amp;display=swap"
-    />
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-      <link rel="stylesheet" href="./styles.css" />
-  </head>
-  <body class="echtra-zima-irgaeli-page campaign-startup-loading">
-    <header
-      class="subpage-hero"
-      id="campaign-hero"
-      style="--hero-background: url('/core/graphics/voronoi/echtra-zima-irgaeli.webp')"
-    >
-      <div class="subpage-hero__copy">
-        <p class="zima-hero-kicker">
-          D&amp;D · ECHTRA
-        </p>
-        <h1>
-          Echtra — Zima
-          <br />
-          <span class="zima-hero-title-accent">Irgaeli</span>
-        </h1>
-        <p class="zima-hero-lead">
-          Zima Irgaeli — opowieść o Samhain, Cailleach, Sidhe i drodze ku Krainom Wiecznej Zimy.
-        </p>
-      </div>
-    </header>
-    <main class="ddc-content" aria-busy="true">
-      <section class="ddc-tab-panel" id="campaign" data-page-section="campaign">
-        <section class="ddc-card">
-          <div class="ddc-card-title">
-            <span>01</span><strong>AKTA KAMPANII</strong>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Echtra — Zima Irgaeli · Sanktuarium Cailleach · Vengrath</title>
+  <meta name="description" content="Echtra — Zima Irgaeli: celtycka kronika zimy, Samhain, Kultu Cailleach, kręgu Sidhe i dwudziestu wypraw po Irgaelii." />
+  <meta name="theme-color" content="#08131c" />
+  <link rel="preload" as="image" href="/core/graphics/voronoi/echtra-zima-irgaeli.webp" fetchpriority="high" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almendra+SC&amp;family=Brygada+1918:ital,wght@0,400;0,600;0,700;1,400&amp;family=Uncial+Antiqua&amp;display=swap" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="ez-body">
+  <canvas id="winterCanvas" class="winter-canvas" aria-hidden="true"></canvas>
+
+  <!-- Carved Stone & Bog-Oak Waystone Navigation Bar -->
+  <div class="waystone-bar" id="waystoneNav" role="region" aria-label="Kamienie drogowskazów i instrumenty sanktuarium">
+    <a class="stone-clasp stone-clasp--home" href="/" aria-label="Powrót do Kręgu Vengrath">
+      <span class="ogham-mark" aria-hidden="true">᚛᚜</span>
+      <span>Powrót do Kręgu</span>
+    </a>
+
+    <nav class="waystone-slabs" id="navTabs" aria-label="Sekcje opowieści">
+      <button type="button" class="waystone-slab" data-go="intro" aria-current="page">
+        <span class="waystone-slab__rune" aria-hidden="true">ᚁ</span>
+        <span>Intro</span>
+      </button>
+      <button type="button" class="waystone-slab" data-go="postaci">
+        <span class="waystone-slab__rune" aria-hidden="true">ᚂ</span>
+        <span>Postaci</span>
+      </button>
+      <button type="button" class="waystone-slab" data-go="kronika">
+        <span class="waystone-slab__rune" aria-hidden="true">ᚃ</span>
+        <span>Kronika</span>
+      </button>
+    </nav>
+
+    <div class="waystone-clasps">
+      <button type="button" class="stone-clasp stone-clasp--bronze" id="audioToggleBtn" aria-label="Pieśń Morrigan — muzyka tła">
+        <span class="ember-wick" aria-hidden="true"></span>
+        <span id="audioBtnLabel">Pieśń Morrigan</span>
+      </button>
+      <button type="button" class="stone-clasp" id="snowToggleBtn">Uspokój zamieć</button>
+    </div>
+  </div>
+
+  <main id="mainContent" class="ez-main">
+    <!-- 01. INTRO -->
+    <section class="ez-section is-active" id="intro" data-page-section="intro" aria-label="Intro">
+      <div class="winter-hero" id="heroStage">
+        <img class="winter-hero__img" id="heroBgImg" src="/core/graphics/voronoi/echtra-zima-irgaeli.webp" alt="Białe celtyckie drzewo otoczone soplami lodu i plecionką w spękanym mroźnym kamieniu Irgaelii" fetchpriority="high" />
+        <div class="winter-hero__scrim" aria-hidden="true"></div>
+        <div class="ogham-column" aria-hidden="true">᚛ᚓᚉᚆᚈᚏᚐ · ᚘᚔᚋᚐ · ᚔᚏᚌᚐᚓᚂᚔ᚜</div>
+
+        <div class="slate-plaque winter-hero__copy">
+          <div class="frieze-lintel" aria-hidden="true"></div>
+          <p class="carved-kicker" id="heroKicker"></p>
+          <h1 class="uncial-title" id="heroTitle">Echtra — <span class="frost-bleed">Zima Irgaeli</span></h1>
+          <p class="hero-lead" id="heroLead"></p>
+          <div class="carved-actions">
+            <button type="button" class="carved-btn carved-btn--bronze" id="heroPostaciBtn" data-go="postaci">
+              <span aria-hidden="true">ᚂ</span> Siedem Kamieni Drużyny
+            </button>
+            <button type="button" class="carved-btn carved-btn--frost" id="heroKronikaBtn" data-go="kronika">
+              <span aria-hidden="true">ᚃ</span> Dwadzieścia Pieśni Zimy
+            </button>
           </div>
-          <div class="ddc-card-body">
-            <div class="ddc-intro-grid">
-              <article class="ddc-paper">
-                <div class="ddc-section-mark">O KAMPANII</div>
-                <h2 id="campaign-intro-title"></h2>
-                <div id="campaign-intro-copy"></div>
-              </article>
-              <aside class="ddc-case" aria-label="Dossier kampanii">
-                <div class="ddc-case-label">DOSSIER</div>
-                <div id="campaign-dossier"></div>
-              </aside>
+        </div>
+      </div>
+
+      <!-- Sanctuary Hearth Painting & Interactive Ogham Standing-Stone Circle -->
+      <div class="sanctuary-shell">
+        <div class="frieze-divider" aria-hidden="true"></div>
+
+        <section class="omen-sanctuary scroll-reveal" aria-label="Krąg Kamieni Oghamicznych">
+          <div class="hearth-window">
+            <img class="hearth-window__img" src="/core/graphics/voronoi/echtra-jesien-irgaeli.webp" alt="Celtyckie drzewo przejścia z jesieni Samhain ku zimie Irgaelii" loading="lazy" />
+            <div class="hearth-window__scrim" aria-hidden="true"></div>
+            <div class="hearth-window__caption">
+              <h2 class="carved-heading">Krąg <span class="frost-bleed">Zimowych Wróżb</span></h2>
+              <p class="carved-copy">Dotknij wybranego menhiru, by przywołać wyrytą w mrozie opowieść o losie Irgaelii.</p>
             </div>
           </div>
+
+          <div class="omen-circle-work">
+            <div class="omen-stones" id="omenStones" role="group" aria-label="Wybór kamienia oghamicznego"></div>
+            <article class="vellum-slab omen-tablet" id="omenTablet" aria-live="polite"></article>
+          </div>
         </section>
-      </section>
-      <section
-        class="ddc-tab-panel"
-        id="gallery"
-        data-page-section="gallery"
-        hidden
-      >
-        <section class="ddc-section ddc-gallery-intro">
-          <div class="ddc-section-mark" id="gallery-kicker"></div>
-          <h2 id="gallery-title"></h2>
-          <p id="gallery-description"></p>
+
+        <div class="frieze-divider" aria-hidden="true"></div>
+
+        <!-- Weathered Stone & Bog-Oak Chronicle Slab + Carved Basalt Tree -->
+        <section class="lore-hearth-split scroll-reveal" aria-label="Opowieść o Irgaelii i kamienne drzewo">
+          <div class="vellum-slab chronicle-essay">
+            <h2 class="carved-heading" id="introTitle"></h2>
+            <div class="essay-copy" id="introParagraphs"></div>
+
+            <div class="stone-dossier">
+              <h3 class="carved-subheading">Wyryte w Łupku</h3>
+              <dl class="dossier-stones" id="dossierList"></dl>
+            </div>
+          </div>
+
+          <figure class="menhir-relic" aria-label="Kamienne Drzewo Irgaelii">
+            <div class="menhir-relic__stone">
+              <img id="treeImage" src="./res/graphics/archive-illustration.jpg" alt="Relief czarnego celtyckiego drzewa wykuty w pękniętym kamieniu Irgaelii" loading="lazy" />
+            </div>
+            <figcaption class="menhir-relic__caption">
+              <strong id="treeTitle"></strong>
+              <span id="treeCaption"></span>
+            </figcaption>
+          </figure>
         </section>
-        <div
-          id="campaign-gallery"
-          class="zima-gallery"
-          aria-live="polite"
-        ></div>
-      </section>
-      <section
-        class="ddc-tab-panel"
-        id="characters"
-        data-page-section="characters"
-        hidden
-      >
-        <section class="ddc-section ddc-character-intro">
-          <div class="ddc-section-mark" id="characters-kicker"></div>
-          <h2 id="characters-title"></h2>
-          <p id="characters-description"></p>
-        </section>
-        <div id="character-gallery" aria-live="polite"></div>
-      </section>
-      <section
-        class="ddc-tab-panel ddc-chronicle-panel"
-        id="chronicle"
-        data-page-section="chronicle"
-        hidden
-      >
-        <section class="ddc-section ddc-chronicle-intro">
-          <div class="ddc-section-mark" id="chronicle-kicker"></div>
-          <h2 id="chronicle-title"></h2>
-          <p id="chronicle-description"></p>
-        </section>
-        <section class="ddc-section ddc-chronicle-records">
-          <div id="campaign-chronicle" class="chronicle"></div>
-        </section>
-      </section>
-    </main>
-    <footer class="ddc-footer">
-      <span>VENGRATH · ECHTRA — ZIMA IRGAELI</span
-      ><a href="#campaign-hero">POWRÓT NA GÓRĘ ↑</a>
-    </footer>
-    <script type="module" src="./app.js"></script>
-  </body>
+      </div>
+    </section>
+
+    <!-- 02. POSTACI -->
+    <section class="ez-section" id="postaci" data-page-section="postaci" aria-label="Postaci" hidden>
+      <div class="sanctuary-shell sanctuary-shell--tight">
+        <div class="frieze-divider" aria-hidden="true"></div>
+        <div class="section-carved-head">
+          <h2 class="carved-heading" id="charactersTitle">Siedem Kamieni Drużyny</h2>
+          <p class="carved-copy" id="charactersDescription"></p>
+        </div>
+      </div>
+
+      <!-- 7 Towering Weathered Standing-Stone Monoliths (Pure CSS Full-Width Accordion) -->
+      <div class="h-accordion" id="heroMenhirs" aria-label="Siedem menhirów postaci Irgaelii"></div>
+    </section>
+
+    <!-- 03. KRONIKA -->
+    <section class="ez-section" id="kronika" data-page-section="kronika" aria-label="Kronika" hidden>
+      <div class="sanctuary-shell">
+        <div class="frieze-divider" aria-hidden="true"></div>
+
+        <div class="hearth-window hearth-window--compact">
+          <img class="hearth-window__img" src="/core/graphics/voronoi/echtra-midst-the-sidhe.webp" alt="Celtyckie drzewo krainy Sidhe wyryte w mrocznym kamieniu" loading="lazy" />
+          <div class="hearth-window__scrim" aria-hidden="true"></div>
+          <div class="hearth-window__caption">
+            <h2 class="carved-heading" id="chronicleTitle">Dwudziestka zimy</h2>
+            <p class="carved-copy" id="chronicleDesc"></p>
+          </div>
+        </div>
+
+        <div class="bog-oak-ledge chronicle-forge">
+          <div class="book-staves" id="bookStaves" role="group" aria-label="Księgi zimy"></div>
+
+          <div class="scribe-search-bar">
+            <label class="vellum-search">
+              <span class="sr-only">Szukaj pieśni lub numeru wyprawy</span>
+              <input id="chronicleSearch" type="search" placeholder="Wyszukaj pieśń po numerze (np. S011) lub tytule..." autocomplete="off" />
+            </label>
+            <span class="carved-count" id="chronicleCounter">20 z 20 wypraw</span>
+            <button type="button" class="carved-btn carved-btn--sm" id="clearChronicleFilters" hidden>Odkryj wszystkie księgi</button>
+          </div>
+        </div>
+
+        <div class="chronicle-plaques" id="chronicleList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Character Weathered Winter-Vellum Modal -->
+  <dialog id="characterModal" class="ez-modal" closedby="any" aria-labelledby="modalCharName">
+    <div class="menhir-modal-frame">
+      <button type="button" class="modal-clasp-close" id="closeCharModal" aria-label="Zamknij kamień postaci">×</button>
+      <div class="menhir-modal-frame__portrait">
+        <img id="modalCharImg" src="" alt="" />
+      </div>
+      <div class="menhir-modal-frame__vellum">
+        <p class="menhir-modal-frame__meta" id="modalCharMeta"></p>
+        <h2 class="uncial-title" id="modalCharName"></h2>
+        <p class="menhir-modal-frame__role" id="modalCharRole"></p>
+        <div class="menhir-modal-frame__ach" id="modalCharAch"></div>
+        <div class="menhir-modal-frame__bio" id="modalCharBio"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Hearthside Inline YouTube Video Player Modal -->
+  <dialog id="videoModal" class="ez-modal ez-modal--video" closedby="any" aria-labelledby="videoModalTitle">
+    <div class="bog-oak-video-frame">
+      <div class="bog-oak-video-frame__head">
+        <div>
+          <span class="carved-kicker" id="videoModalNum"></span>
+          <h2 class="carved-heading" id="videoModalTitle"></h2>
+        </div>
+        <button type="button" class="modal-clasp-close" id="closeVideoModal" aria-label="Zgaś okno nagrania">×</button>
+      </div>
+      <div class="bog-oak-video-frame__stage" id="videoModalPlayerHost"></div>
+      <div class="bog-oak-video-frame__foot">
+        <a class="carved-btn carved-btn--bronze carved-btn--sm" id="videoModalDirect" href="#" target="_blank" rel="noopener noreferrer">Otwórz w YouTube ↗</a>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
 </html>

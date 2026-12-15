@@ -1,6 +1,7 @@
 {
+  "schemaVersion": 1,
   "campaign": {
-    "kicker": "D&D · ECHTRA",
+    "kicker": "Samhain · Cailleach · Krainy Wiecznej Zimy",
     "title": "Echtra — Zima Irgaeli",
     "lead": "Zima Irgaeli — opowieść o Samhain, Cailleach, Sidhe i drodze ku Krainom Wiecznej Zimy.",
     "introTitle": "Zima, która pamięta dawne imiona",
@@ -10,47 +11,49 @@
       "To opowieść o celtyckim folklorze, zobowiązaniach starszych niż pamięć i zimie, która nie jest jedynie porą roku."
     ],
     "dossier": [
-      [
-        "ILUSTRACJE",
-        "2"
-      ],
-      [
-        "NAGRANIA",
-        "20"
-      ],
-      [
-        "ŚWIAT",
-        "IRGAELIA"
-      ],
-      [
-        "STATUS",
-        "ZAKOŃCZONA"
-      ]
-    ]
+      { "label": "Świat", "value": "Irgaelia · Święta Ziemia Sidhe" },
+      { "label": "Kamienie i Zwoje", "value": "Siedem imion w kręgu zimy" },
+      { "label": "Pieśni w Kronice", "value": "Dwadzieścia zapisanych wypraw" },
+      { "label": "Pora", "value": "Samhain ku Krainom Wiecznej Zimy" },
+      { "label": "Status", "value": "Zakończona" }
+    ],
+    "treeTitle": "Kamienne Drzewo Irgaelii",
+    "treeCaption": "Prastary relief zamarzniętych korzeni i konarów strzegących przysiąg plemion.",
+    "treeImage": "./res/graphics/archive-illustration.jpg"
   },
-  "gallery": {
-    "kicker": "ILUSTRACJE",
-    "title": "Oblicza Irgaelii",
-    "description": "Grafiki towarzyszące tej zimowej opowieści.",
-    "items": [
-      {
-        "image": "/core/graphics/voronoi/echtra-zima-irgaeli.webp",
-        "label": "IRGAELIA",
-        "title": "Zima Irgaeli",
-        "alt": "Voronoi — Echtra - Zima Irgaeli"
-      },
-      {
-        "image": "./res/graphics/archive-illustration.jpg",
-        "label": "IRGAELIA",
-        "title": "Cerys Maria",
-        "alt": "Ilustracja zachowana ze starej strony Echtra - Zima Irgaeli"
-      }
-    ]
-  },
+  "winterOmens": [
+    {
+      "id": "omen-samhain",
+      "ogham": "᚛ᚄᚐᚋᚆᚐᚔᚅ᚜",
+      "title": "Samhain w Cúilfeorna",
+      "place": "Brama Jesieni i Zimy",
+      "body": "Gdy płoną ogniska Samhain, cienka zasłona między krainą śmiertelników a zaświatami uchyla się na jedną noc. To wtedy drużyna po raz pierwszy wchodzi na ścieżkę, z której nie ma prostego powrotu."
+    },
+    {
+      "id": "omen-sidhe",
+      "ogham": "᚛ᚄᚔᚇᚆᚓ᚜",
+      "title": "Błędne Ścieżki Sidhe",
+      "place": "Eornaigh i Comairle",
+      "body": "Prastare plemiona Sidhe nie uznają królewskich praw z kamienia — pamiętają wyłącznie przysięgi krwi, muzykę żelaza oraz cenę za przekroczenie Kruczej Przełęczy bez daru."
+    },
+    {
+      "id": "omen-cailleach",
+      "ogham": "᚛ᚉᚐᚔᚂᚂᚓᚐᚉᚆ᚜",
+      "title": "Kult Cailleach",
+      "place": "Kotlina Zmarzliny · Serce Zimy",
+      "body": "Córki Zimy niosą mróz głębszy niż zamieć. Pod szronem Kotliny Zmarzliny skrywają się tajemnice Kultu Cailleach, których przebudzenie odmieniło los całej północy."
+    },
+    {
+      "id": "omen-fomorian",
+      "ogham": "᚛ᚃᚑᚋᚑᚏ᚜",
+      "title": "Nadejście Fomorian",
+      "place": "Krainy Wiecznej Zimy",
+      "body": "Poza białą granicą lodowców czeka pradawna groza Fomorian. Ostatnie wyprawy drużyny prowadzą w sam środek ich domeny — ku ostatniej infiltracji i cenie przetrwania."
+    }
+  ],
   "characters": {
-    "kicker": "POSTACIE",
-    "title": "Bohaterowie zimy",
-    "description": "Postacie przypisane w katalogu do kampanii Echtra - Zima Irgaeli.",
+    "title": "Siedem Kamieni Drużyny",
+    "description": "Prastare imiona wyryte w mroźnym łupku — wybrane spośród śmiertelników, którzy przeszli przez Samhain aż ku Sercu Zimy.",
     "characterIds": [
       "char-0127",
       "char-0214",
@@ -59,6 +62,85 @@
       "char-0218",
       "char-0219",
       "char-0263"
+    ],
+    "fallbackCharacters": [
+      {
+        "id": "char-0127",
+        "character": "Cerys",
+        "player": "Maria",
+        "race": "Half-Elf",
+        "classes": ["Sorcerer"],
+        "status": "Porzucona",
+        "portrait": "/core/portraits/char-0127.webp",
+        "history": "Brak zapisków.",
+        "achievementIds": []
+      },
+      {
+        "id": "char-0214",
+        "character": "Brian",
+        "player": "Radek",
+        "race": "Half-Elf",
+        "classes": ["Wizard", "Rogue"],
+        "status": "Martwa",
+        "portrait": "/core/portraits/char-0214.webp",
+        "history": "Brak zapisków.",
+        "achievementIds": []
+      },
+      {
+        "id": "char-0215",
+        "character": "Eamon",
+        "player": "Mikołaj",
+        "race": "Half-Orc",
+        "classes": ["Barbarian"],
+        "status": "Martwa",
+        "portrait": "/core/portraits/char-0215.webp",
+        "history": "Brak zapisków.",
+        "achievementIds": []
+      },
+      {
+        "id": "char-0217",
+        "character": "Kailan Vael Rhaen",
+        "player": "Mags",
+        "race": "Elf",
+        "classes": ["Fighter"],
+        "status": "Martwa",
+        "portrait": "/core/portraits/char-0217.webp",
+        "history": "Brak zapisków.",
+        "achievementIds": []
+      },
+      {
+        "id": "char-0218",
+        "character": "Gerwilda Stitchbite",
+        "player": "Cezary",
+        "race": "Human",
+        "classes": ["Warlock"],
+        "status": "Wycofana",
+        "portrait": "/core/portraits/char-0218.webp",
+        "history": "Brak zapisków.",
+        "achievementIds": []
+      },
+      {
+        "id": "char-0219",
+        "character": "Indis",
+        "player": "Diana",
+        "race": "Half-Elf",
+        "classes": ["Cleric"],
+        "status": "Martwa",
+        "portrait": "/core/portraits/char-0219.webp",
+        "history": "Brak zapisków.",
+        "achievementIds": []
+      },
+      {
+        "id": "char-0263",
+        "character": "Xavier",
+        "player": "archangelss",
+        "race": "Dragonborn",
+        "classes": ["Monk"],
+        "status": "Porzucona",
+        "portrait": "/core/portraits/char-0263.webp",
+        "history": "Brak zapisków.",
+        "achievementIds": ["blazen"]
+      }
     ]
   }
 }
