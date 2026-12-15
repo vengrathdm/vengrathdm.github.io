@@ -65,7 +65,58 @@ dialog{margin:auto;max-width:44rem;width:92vw;max-height:88svh;overflow:auto;bor
 <section class="view" id="postaci"><div class="wrap"><h2>Galeria postaci</h2></div><div class="acc" id="acc"></div></section>
 <section class="view" id="kronika"><div class="chron"><h2>Kronika sesji</h2><div id="chron"></div></div></section>
 <section class="view" id="mapa"><h2>Dziedzictwo króla-tyrana</h2><div class="archive-copy"><p>Sons of Azalin to historia awanturników przeniesionych do Darkonu — krainy klątw, nieumarłych i bezwzględnych rządów Dobrego Króla Azalina.</p><p>Archiwum zachowuje sześć materiałów postaci i jedenaście wpisów z nagraniami. Pierwotny opis wspomina o dwunastu nagraniach, ale dwunastego wpisu nie ma w zachowanym pliku kroniki.</p><p>Kampania została przerwana po rozpadzie drużyny; jej zapis pozostaje świadectwem historii, która nie doczekała się finału.</p></div></section>
-<section class="view" id="status"><h2>Archiwum kampanii</h2><div class="grid" id="stat"></div></section>
+<section class="view status-view" id="status">
+  <div class="status-head">
+    <h2>Stan kampanii</h2>
+    <p>Zamknięte akta przerwanej wyprawy, siły strzegące porządku w Darkonie oraz losy sześciorga wędrowców.</p>
+  </div>
+  <div class="case-table">
+    <article class="verdict-scroll">
+      <div class="sheet-pin" aria-hidden="true"></div>
+      <div class="rubber-stamp" aria-hidden="true">Rozpad drużyny · Corvia</div>
+      <h3>Przerwana — Akta Zamknięte</h3>
+      <p class="verdict-scroll__lead">Wyprawa zatrzymała się po rozłamie drużyny na południowych rubieżach w okolicach Corvii. W archiwum Kargatu złożono jedenaście zachowanych nagrań oraz akta sześciorga wędrowców, których ślady urwały się w cieniu Zamku Avernus.</p>
+      <p class="verdict-scroll__ledger">Sześcioro wędrowców · Jedenaście zachowanych nagrań · Cztery akty kroniki · Jedna domena grozy</p>
+    </article>
+    <div class="slips-spread">
+      <section class="intel-slip intel-slip--left">
+        <div class="sheet-pin" aria-hidden="true"></div>
+        <h3>Nierozwiązane wątki</h3>
+        <ul class="ink-list">
+          <li data-tone="crimson"><strong>Tajemnica Sali Patentowej i pamięci</strong><span>Pochodzenie klątwy wymazującej przeszłość przybyszów nie zostało wyjaśnione.</span></li>
+          <li data-tone="crimson"><strong>Sieć agentów Kargatu w Mayvin</strong><span>Nocne uderzenie wampirycznej policji pozostawiło ślad donosicieli w dolinie.</span></li>
+          <li data-tone="gold"><strong>Układy rodu Hollowmere</strong><span>Prawdziwa cena maskarad i zobowiązań lorda Hollowmere wobec dworu pozostała w cieniu.</span></li>
+          <li data-tone="steel"><strong>Rozłam w Corvii</strong><span>Ostatnia potyczka na południu przerwała wspólną drogę drużyny przed powrotem na północ.</span></li>
+        </ul>
+      </section>
+      <section class="intel-slip intel-slip--right">
+        <div class="sheet-pin" aria-hidden="true"></div>
+        <h3>Siły Darkonu</h3>
+        <ul class="faction-ink-list">
+          <li data-tone="crimson"><strong>Tron Zamku Avernus</strong><em>Władza absolutna</em><p>Azalin Rex spogląda przez kryształową kulę na każdy bunt i zakazane imię.</p></li>
+          <li data-tone="steel"><strong>Kargat — Tajna Policja</strong><em>Cenzura i terror</em><p>Wampiryczni agenci w garnizonach Mayvin, Il Aluk i Kargu egzekwujący ciszę.</p></li>
+          <li data-tone="gold"><strong>Ród Hollowmere</strong><em>Arystokracja i maskarady</em><p>Zamknięty dwór za Czerwonym Lasem, w którym etykieta skrywa rytuały i pakty.</p></li>
+          <li data-tone="ash"><strong>Synowie Azalina</strong><em>Rozwiązana drużyna</em><p>Sześcioro awanturników przeniesionych wbrew woli — wycofanych lub porzuconych na szlaku.</p></li>
+        </ul>
+      </section>
+    </div>
+    <section class="intel-slip intel-slip--wide intel-slip--roll">
+      <div class="sheet-pin" aria-hidden="true"></div>
+      <h3>Losy drużyny</h3>
+      <ul id="statusRoster" class="parchment-roster" aria-live="polite"></ul>
+    </section>
+    <section class="intel-slip intel-slip--wide intel-slip--timeline">
+      <div class="sheet-pin" aria-hidden="true"></div>
+      <h3>Przebieg czterech aktów</h3>
+      <ol class="ink-timeline">
+        <li><span class="ink-timeline__num">Akt I</span><strong>Cień nad Szlakiem</strong><small>Sesje I–III</small></li>
+        <li><span class="ink-timeline__num">Akt II</span><strong>Cenzura i Kargat</strong><small>Sesje IV–VI</small></li>
+        <li><span class="ink-timeline__num">Akt III</span><strong>Czerwony Las i Krwawe Progi</strong><small>Sesje VII–IX</small></li>
+        <li class="is-broken"><span class="ink-timeline__num">Akt IV</span><strong>Rozłam w Corvii</strong><small>Sesje X–XI · Przerwana</small></li>
+      </ol>
+    </section>
+  </div>
+</section>
 </main>
 <nav id="nav" aria-label="Nawigacja kampanii"></nav><div id="bars"></div>
 <dialog id="dlg"><button type="button" id="close">ZAMKNIJ ×</button><div id="dc"></div></dialog>
@@ -88,12 +139,12 @@ function go(id,push=true){if(busy||id===cur)return;busy=true;const rm=matchMedia
 $("#nav").onclick=e=>{const b=e.target.closest(".seal");if(b)go(b.dataset.id)};addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(NAV.some(n=>n[0]===h))go(h,false)});
 $("#acc").innerHTML=POSTACIE.map((p,i)=>'<div class="p'+(p.poleg?' fallen':'')+'" style="--c:'+p.c+'" data-i="'+i+'" tabindex="0" role="button"><img src="'+p.img+'" alt="" onerror="this.remove()"><h3>'+p.n+'</h3><small class="meta">'+p.k+(p.poleg?' · poległ':'')+'</small></div>').join("");
 function open_(i){const p=POSTACIE[i];$("#dc").innerHTML='<span class="meta">'+p.status+'</span><h3>'+p.n+'</h3><p><strong>Gracz:</strong> '+p.player+'</p><p><strong>Klasa:</strong> '+p.classes+'</p><p><strong>Rasa:</strong> '+p.race+'</p><p>'+(p.bio[0]||"Brak zapisków.")+'</p>';$("#dlg").showModal()}
-$("#acc").onclick=e=>{const p=e.target.closest(".p");if(p)open_(p.dataset.i)};$("#acc").onkeydown=e=>{if((e.key==="Enter"||e.key===" ")&&e.target.dataset.i){e.preventDefault();open_(e.target.dataset.i)}};$("#close").onclick=()=>$("#dlg").close();$("#dlg").onclick=e=>{if(e.target===$("#dlg"))$("#dlg").close()};
+$("#acc").onclick=e=>{const p=e.target.closest(".p");if(p)open_(p.dataset.i)};$("#statusRoster").onclick=e=>{const b=e.target.closest(".fate-row");if(b)open_(b.dataset.i)};$("#acc").onkeydown=e=>{if((e.key==="Enter"||e.key===" ")&&e.target.dataset.i){e.preventDefault();open_(e.target.dataset.i)}};$("#close").onclick=()=>$("#dlg").close();$("#dlg").onclick=e=>{if(e.target===$("#dlg"))$("#dlg").close()};
 let n=0;const ROM=["I","II","III","IV","V","VI","VII","VIII"],fmt=t=>t.split("\n\n").map(p=>"<p>"+p.replace(/\|\|(.+?)\|\|/g,'<span class="rd" tabindex="0" title="Odtajnij">$1</span>')+"</p>").join("");
 $("#chron").innerHTML='<div class="tools rv"><span class="meta">Oryginalne wpisy sesji: '+KRONIKA.reduce((a,x)=>a+x.s.length,0)+'</span><button id="all">ROZWIŃ WSZYSTKO</button></div>'+KRONIKA.map((a,i)=>'<div class="act rv"><b>'+ROM[i]+'</b><div>'+a.akt+'<em>'+a.tyt+'</em></div></div>'+a.s.map(s=>{n++;return '<details class="rv"><summary><strong>'+s.t+'</strong><span class="meta">Sesja '+s.num+'</span><i class="sl"></i></summary><div class="body">'+(s.txt?fmt(s.txt):"") + s.yt.map((u,k)=>'<a class="yt" href="'+u+'" target="_blank" rel="noopener">NAGRANIE →</a>').join("")+'</div></details>'}).join("")).join("");
 $("#chron").onclick=e=>{const r=e.target.closest(".rd");if(r)r.classList.toggle("open")};$("#chron").onkeydown=e=>{if(e.key==="Enter"&&e.target.classList.contains("rd"))e.target.classList.toggle("open")};let allOn=false;$("#all").onclick=e=>{allOn=!allOn;document.querySelectorAll("#chron details").forEach(d=>d.open=allOn);document.querySelectorAll(".rd").forEach(r=>r.classList.toggle("open",allOn));e.target.textContent=allOn?"ZWIŃ WSZYSTKO":"ROZWIŃ WSZYSTKO"};
 const kv=$("#kronika"),io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{root:kv,threshold:.1});document.querySelectorAll(".rv").forEach(el=>io.observe(el));document.body.insertAdjacentHTML("beforeend",'<div id="prog"></div>');kv.addEventListener("scroll",()=>{$("#prog").style.transform="scaleX("+(kv.scrollTop/Math.max(1,kv.scrollHeight-kv.clientHeight))+")"},{passive:true});
-$("#stat").innerHTML='<div class="card"><h3>Postaci</h3><div class="meta">6 materiałów postaci</div></div><div class="card"><h3>Nagrania</h3><div class="meta">'+KRONIKA[0].s.length+' wpisów w kronice</div></div><div class="card"><h3>Status kampanii</h3><p>Kampania została przerwana po rozpadzie drużyny; jej zapis pozostaje świadectwem historii, która nie doczekała się finału.</p></div>';
+$("#statusRoster").innerHTML=POSTACIE.map(p=>'<li><button class="fate-row" type="button" data-i="'+POSTACIE.indexOf(p)+'"><img src="'+p.img+'" alt="" loading="lazy"><span class="fate-row__info"><strong>'+p.n+'</strong><small>'+p.race+' · '+p.classes+' · Gracz: '+p.player+'</small></span><span class="fate-row__status">'+p.status+'</span></button></li>').join("");
 const aud=$("#aud"),snd=$("#snd");snd.onclick=()=>{const on=snd.getAttribute("aria-pressed")!=="true";if(on)aud.play().then(()=>snd.setAttribute("aria-pressed","true")).catch(()=>{});else{aud.pause();snd.setAttribute("aria-pressed","false")}};
 const art=$("#art");addEventListener("pointermove",e=>{if(art&&cur==="intro")art.style.transform="translate3d("+((e.clientX/innerWidth-.5)*-18)+"px,"+((e.clientY/innerHeight-.5)*-12)+"px,0) scale(1.04)"});
 const cv=$("#embers"),cx=cv.getContext("2d");let W,H;function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener("resize",rs);const P=Array.from({length:45},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.4,v:Math.random()*.4+.15,s:Math.random()*6}));if(!matchMedia("(prefers-reduced-motion:reduce)").matches)(function f(t){cx.clearRect(0,0,W,H);P.forEach(p=>{p.y-=p.v;p.x+=Math.sin(t/2000+p.s)*.3;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}cx.fillStyle="rgba("+(p.r>1.4?"190,60,50":"170,150,130")+","+(p.r>1.4?.55:.3)+")";cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.3);cx.fill()});requestAnimationFrame(f)})(0);
