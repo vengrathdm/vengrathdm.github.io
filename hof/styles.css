@@ -1219,3 +1219,21 @@ body:has(#character-dialog.is-dossier)::-webkit-scrollbar,
   margin:0 0 0 auto!important;right:0!important;left:auto!important;bottom:0!important
  }
 }
+
+
+/* Keep the pointer visible and interactive across the entire fullscreen dossier surface. */
+.dossier-dialog.is-dossier,
+.dossier-dialog.is-dossier #character-display,
+.dossier-dialog.is-dossier #character-display>.dossier-inner{
+ cursor:default!important;
+ pointer-events:auto!important
+}
+.dossier-dialog.is-dossier #character-display>.dossier-inner>.dossier-stage{
+ pointer-events:auto!important
+}
+.dossier-dialog.is-dossier .dossier-close,
+.dossier-dialog.is-dossier .dossier-roster-item,
+.dossier-dialog.is-dossier .dossier-slot,
+.dossier-dialog.is-dossier .dossier-popover-close{
+ cursor:pointer!important
+}
