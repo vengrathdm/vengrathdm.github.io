@@ -259,9 +259,10 @@ document.addEventListener("keydown",e=>{
   e.preventDefault();e.stopPropagation();window.__closeDossier();
  }
 });
+function dossierPortraitPath(path){return String(path||"").replace("/core/portraits/","/core/portraits_wide/");}
 function renderDossier(i){
  const p=POSTACIE[i];if(!p)return;
- const panel=$("#dialog-content"),portrait=p.img||"";
+ const panel=$("#dialog-content"),portrait=dossierPortraitPath(p.img||"");
  panel.style.backgroundImage=portrait?'url("'+portrait.replace(/["\\]/g,"")+'")':"none";
  const stats=["Gracz","Klasa","Rasa","Moduły","Kampanie","Status"];
  const itemButton=(item,idx)=>'<button class="dossier-slot" type="button" data-item="'+idx+'" aria-label="'+dossierEscape(item.name)+'" aria-expanded="false" style="--slot-tint:var(--sheet-gold)" title="'+dossierEscape(item.type)+'">'+(item.image?'<img class="dossier-item-icon" src="/echtra-midst-the-sidhe/res/icons/'+encodeURIComponent(item.image)+'" alt="" aria-hidden="true">' : dossierIcon(item.icon))+'</button>';
@@ -294,7 +295,7 @@ function renderDossier(i){
 
    <section class="dossier-archive-history"><div class="dossier-info-title">Zapis kronikarski</div><p>${dossierEscape(p.history&&p.history!=="Brak zapisków."?p.history:"Nie zachowały się jeszcze zapiski z historii tej postaci.")}</p></section>
    <nav class="dossier-roster" aria-label="Wszyscy bohaterowie">
-    ${rosterOrder.map(({other,j})=>'<button class="dossier-roster-item" type="button" data-character="'+j+'" aria-label="Pokaż '+dossierEscape(other.n)+'"><img src="'+dossierEscape(other.img)+'" alt=""><span>'+dossierEscape(other.n)+'</span></button>').join("")}
+    ${rosterOrder.map(({other,j})=>'<button class="dossier-roster-item" type="button" data-character="'+j+'" aria-label="Pokaż '+dossierEscape(other.n)+'"><img src="'+dossierEscape(dossierPortraitPath(other.img))+'" alt=""><span>'+dossierEscape(other.n)+'</span></button>').join("")}
    </nav>
   </div>
   <section class="dossier-item-popover" id="dossier-item-popover" hidden role="dialog" aria-modal="false" aria-labelledby="dossier-item-title">
