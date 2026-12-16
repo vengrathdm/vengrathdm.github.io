@@ -292,14 +292,6 @@ function renderDossier(i){
     <div class="dossier-abilities">${stats.map((label,index)=>'<div class="dossier-ability"><span>'+label+'</span><b>'+(p.stats[index]??"—")+'</b></div>').join("")}</div>
    </section>
 
-   <section class="dossier-archive-record">
-    <div class="dossier-info-title">Akta archiwum</div>
-    <div class="dossier-archive-line"><span>Gracz</span><b>${dossierEscape(p.player||"Nie podano")}</b></div>
-    <div class="dossier-archive-line"><span>Kampanie</span><b>${dossierEscape((p.campaigns||[]).join(", ")||"Nie odnotowano")}</b></div>
-    <div class="dossier-archive-line"><span>Moduły</span><b>${dossierEscape((p.modules||[]).join(", ")||"Nie odnotowano")}</b></div>
-    <div class="dossier-archive-line"><span>Odznaczenia</span><b>${(p.earned||[]).length}</b></div>
-    <div class="dossier-archive-achievements">${(p.earned||[]).map(item=>'<span>'+dossierEscape(item.icon||"✦")+' '+dossierEscape(item.name||item.id)+'</span>').join("")||'<span>Brak zarejestrowanych odznaczeń</span>'}</div>
-   </section>
    <section class="dossier-archive-history"><div class="dossier-info-title">Zapis kronikarski</div><p>${dossierEscape(p.history&&p.history!=="Brak zapisków."?p.history:"Nie zachowały się jeszcze zapiski z historii tej postaci.")}</p></section>
    <nav class="dossier-roster" aria-label="Wszyscy bohaterowie">
     ${rosterOrder.map(({other,j})=>'<button class="dossier-roster-item" type="button" data-character="'+j+'" aria-label="Pokaż '+dossierEscape(other.n)+'"><img src="'+dossierEscape(other.img)+'" alt=""><span>'+dossierEscape(other.n)+'</span></button>').join("")}
