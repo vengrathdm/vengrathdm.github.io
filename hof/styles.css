@@ -1185,3 +1185,37 @@ body:before{position:fixed;inset:0;z-index:-1;content:"";pointer-events:none;opa
  .dossier-dialog.is-dossier #character-display .dossier-archive-history p{font-size:11px!important;line-height:1.45!important}
  .dossier-dialog .dossier-close{top:calc(12px + env(safe-area-inset-top,0px))!important;right:12px!important;left:auto!important}
 }
+
+
+/* Fullscreen dossier: suppress scrollbar chrome while retaining panel scrolling. */
+html:has(#character-dialog.is-dossier),
+body:has(#character-dialog.is-dossier),
+#character-dialog.is-dossier,
+#character-dialog.is-dossier *{
+ scrollbar-width:none!important;
+ -ms-overflow-style:none!important
+}
+html:has(#character-dialog.is-dossier)::-webkit-scrollbar,
+body:has(#character-dialog.is-dossier)::-webkit-scrollbar,
+#character-dialog.is-dossier::-webkit-scrollbar,
+#character-dialog.is-dossier *::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+
+/* Keep the chronicle panel fixed to the lower-right of the dossier scene. */
+.dossier-dialog.is-dossier #character-display>.dossier-inner>.dossier-stage{
+ display:flex!important;align-items:flex-end!important;justify-content:space-between!important
+}
+.dossier-dialog.is-dossier #character-display .dossier-info{margin-right:auto!important;align-self:flex-end!important}
+.dossier-dialog.is-dossier #character-display .dossier-archive-history{
+ margin-left:auto!important;margin-right:0!important;align-self:flex-end!important;
+ position:relative!important;right:0!important;left:auto!important;bottom:0!important
+}
+@media(max-width:650px){
+ .dossier-dialog.is-dossier #character-display>.dossier-inner>.dossier-stage{
+  display:flex!important;flex-direction:row!important;align-items:flex-end!important;
+  justify-content:space-between!important;left:10px!important;right:10px!important
+ }
+ .dossier-dialog.is-dossier #character-display .dossier-info{margin:0 auto 0 0!important}
+ .dossier-dialog.is-dossier #character-display .dossier-archive-history{
+  margin:0 0 0 auto!important;right:0!important;left:auto!important;bottom:0!important
+ }
+}
