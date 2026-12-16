@@ -236,6 +236,8 @@ function open_(i){
   section.classList.add("is-dossier");
   renderDossier(i);
   if(!section.open) section.showModal();
+  const siteCursor=document.querySelector(".site-cursor");
+  if(siteCursor&&siteCursor.parentElement!==section)section.appendChild(siteCursor);
   const panel=$("#dialog-content");
   panel.hidden=false;
   section.scrollTop=0;
@@ -343,6 +345,8 @@ function renderDossier(i){
    panel.hidden=true;panel.replaceChildren();panel.style.opacity="";panel.style.transform="";panel.style.backgroundImage="";
    section.classList.remove("is-dossier");
    document.querySelectorAll("#grid .character-card").forEach(el=>el.style.visibility="");
+   const siteCursor=section.querySelector(".site-cursor");
+   if(siteCursor)document.body.appendChild(siteCursor);
    section.close();
    section.scrollTop=0;
    $("#grid").scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
