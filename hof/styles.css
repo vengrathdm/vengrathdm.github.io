@@ -1165,7 +1165,7 @@ body:before{position:fixed;inset:0;z-index:-1;content:"";pointer-events:none;opa
 .dossier-dialog.is-dossier #character-display .dossier-vitals{margin-bottom:14px!important}
 @media(max-width:650px){
  .dossier-dialog.is-dossier #character-display>.dossier-inner>.dossier-stage{
-  left:10px!important;right:10px!important;bottom:calc(88px + env(safe-area-inset-bottom,0px))!important;
+  left:10px!important;right:10px!important;bottom:calc(160px + env(safe-area-inset-bottom,0px))!important;
   top:auto!important;display:flex!important;flex-direction:row!important;align-items:flex-end!important;
   justify-content:space-between!important;gap:8px!important;width:auto!important
  }
