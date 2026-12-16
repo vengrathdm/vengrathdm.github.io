@@ -1138,3 +1138,50 @@ body:before{position:fixed;inset:0;z-index:-1;content:"";pointer-events:none;opa
 .dossier-dialog .character-display{height:100dvh!important;min-height:100dvh!important;margin:0!important;overflow:visible!important;border:0!important}
 .dossier-dialog .dossier-inner{min-height:100dvh!important}
 .dossier-dialog.is-dossier{overflow:hidden!important}
+
+
+/* Hall of Fame dossier: two archival panels anchored to opposite lower corners. */
+.dossier-dialog .dossier-close{left:auto!important;right:18px!important;top:18px!important}
+.dossier-dialog.is-dossier #character-display>.dossier-inner>.dossier-stage{
+ position:fixed!important;left:clamp(18px,3vw,48px)!important;right:clamp(18px,3vw,48px)!important;
+ bottom:clamp(92px,10vh,126px)!important;top:auto!important;width:auto!important;
+ display:flex!important;flex-direction:row!important;align-items:flex-end!important;
+ justify-content:space-between!important;gap:24px!important;min-height:0!important;
+ margin:0!important;padding:0!important;z-index:10005!important;pointer-events:none!important
+}
+.dossier-dialog.is-dossier #character-display .dossier-info,
+.dossier-dialog.is-dossier #character-display .dossier-archive-history{
+ position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;
+ width:min(42vw,480px)!important;max-width:480px!important;max-height:34svh!important;
+ overflow:auto!important;box-sizing:border-box!important;margin:0!important;
+ padding:15px 18px!important;pointer-events:auto!important;
+ background:linear-gradient(145deg,rgba(5,9,17,.94),rgba(5,8,15,.86))!important;
+ border:1px solid rgba(217,189,131,.28)!important;box-shadow:0 8px 26px rgba(0,0,0,.38)!important;
+ -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)
+}
+.dossier-dialog.is-dossier #character-display .dossier-info{order:1!important;align-self:flex-end!important}
+.dossier-dialog.is-dossier #character-display .dossier-archive-history{order:2!important;align-self:flex-end!important}
+.dossier-dialog.is-dossier #character-display .dossier-archive-history p{margin:0!important;max-width:none!important}
+.dossier-dialog.is-dossier #character-display .dossier-vitals{margin-bottom:14px!important}
+@media(max-width:650px){
+ .dossier-dialog.is-dossier #character-display>.dossier-inner>.dossier-stage{
+  left:10px!important;right:10px!important;bottom:calc(88px + env(safe-area-inset-bottom,0px))!important;
+  top:auto!important;display:flex!important;flex-direction:row!important;align-items:flex-end!important;
+  justify-content:space-between!important;gap:8px!important;width:auto!important
+ }
+ .dossier-dialog.is-dossier #character-display .dossier-info,
+ .dossier-dialog.is-dossier #character-display .dossier-archive-history{
+  width:calc(50% - 4px)!important;max-width:none!important;max-height:34svh!important;
+  padding:9px 9px 10px!important;overflow-y:auto!important
+ }
+ .dossier-dialog.is-dossier #character-display .dossier-vitals{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px!important;margin:0 0 8px!important}
+ .dossier-dialog.is-dossier #character-display .dossier-vital b{font-size:clamp(17px,5vw,23px)!important}
+ .dossier-dialog.is-dossier #character-display .dossier-vital span{font-size:7px!important;letter-spacing:.04em!important}
+ .dossier-dialog.is-dossier #character-display .dossier-info-title{font-size:8px!important;letter-spacing:.12em!important;margin-bottom:5px!important}
+ .dossier-dialog.is-dossier #character-display .dossier-abilities{grid-template-columns:minmax(0,1fr)!important;column-gap:0!important}
+ .dossier-dialog.is-dossier #character-display .dossier-ability{padding:3px 0!important;gap:4px!important}
+ .dossier-dialog.is-dossier #character-display .dossier-ability span{font-size:9px!important}
+ .dossier-dialog.is-dossier #character-display .dossier-ability b{font-size:10px!important;text-align:right!important}
+ .dossier-dialog.is-dossier #character-display .dossier-archive-history p{font-size:11px!important;line-height:1.45!important}
+ .dossier-dialog .dossier-close{top:calc(12px + env(safe-area-inset-top,0px))!important;right:12px!important;left:auto!important}
+}
