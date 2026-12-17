@@ -9,7 +9,7 @@ function initDarkonMap(navigate){
   darkonMapPromise=(async()=>{
     if(!window.L)throw new Error("Leaflet nie został załadowany.");
     const dataUrl="../sons-of-azalin2/data/map-data.json";
-    const imageUrl="../sons-of-azalin2/res/graphics/darkon-map.png";
+    const imageUrl="./res/graphics/darkon-map.png";
     const response=await fetch(dataUrl);
     if(!response.ok)throw new Error("Nie udało się pobrać danych mapy: "+response.status);
     const data=await response.json();
