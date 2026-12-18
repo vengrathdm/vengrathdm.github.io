@@ -368,6 +368,7 @@ const CH=[
  {n:4,name:'Pchełka',cl:['Druid'],race:'Human',st:'Aktywna',story:'Brak zapisków.'},
  {n:5,name:'Eliasz',cl:['Sorcerer','Cleric'],race:'Aasimar',st:'Martwa',story:'Zginął w sesji 9, kiedy został z wiedźmami, by się z nimi targować. Drużyna pochowała go w pobliżu Starego Kościogrucha. W sesji 10 jego grób okazał się rozkopany, a nieumarły Eliasz zaatakował przyjaciół i został ponownie pokonany.'}];
 const BC={Aktywna:'#2f9a68',Martwa:'#8a8aa0'};
+const WIDE_PORT=n=>`/core/portraits_wide/char-000${n}.webp`;
 const dlg=$('#dlg');
 let dossierIndex=-1;
 const dossierEscape=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -389,7 +390,7 @@ function renderBaroviaDossier(index){
  const roster=CH.map((other,j)=>({other,j})).sort((a,b)=>(a.j===index?-1:b.j===index?1:a.j-b.j));
  const unknown='—';
  dlg.innerHTML=`<div class="barovia-dossier">
-  <article class="barovia-dossier-main" style="--character-portrait:url('${PORT(c.n)}');--character-status:${BC[c.st]||'#8a8aa0'}">
+  <article class="barovia-dossier-main" style="--character-portrait:url('${WIDE_PORT(c.n)}');--character-status:${BC[c.st]||'#8a8aa0'}">
    <button class="barovia-dossier-close" type="button" aria-label="Zamknij dossier">×</button>
    <div class="barovia-dossier-identity">
     <div class="barovia-dossier-kicker">Legends of Barovia · Karta bohatera · 0${index+1}</div>
@@ -420,7 +421,7 @@ function renderBaroviaDossier(index){
    </section>
   </article>
   <aside class="barovia-dossier-roster" aria-label="Wszyscy bohaterowie">
-   ${roster.map(({other,j})=>'<button class="barovia-roster-item '+(j===index?'is-current':'')+'" type="button" data-character="'+j+'" aria-label="Pokaż '+dossierEscape(other.name)+'"><img src="'+PORT(other.n)+'" alt=""><span>'+dossierEscape(other.name)+'</span></button>').join('')}
+   ${roster.map(({other,j})=>'<button class="barovia-roster-item '+(j===index?'is-current':'')+'" type="button" data-character="'+j+'" aria-label="Pokaż '+dossierEscape(other.name)+'"><img src="'+WIDE_PORT(other.n)+'" alt=""><span>'+dossierEscape(other.name)+'</span></button>').join('')}
   </aside>
  </div>`;
  if(!dlg.open)dlg.showModal();
