@@ -171,6 +171,47 @@ footer{position:relative;z-index:5;text-align:center;padding:10px 0 30px}footer 
 #map-viewport img{display:block;width:100%;height:100%;min-height:calc(min(82vh,1000px) - 24px);object-fit:contain;object-position:center}
 @media(max-width:900px){.hero{height:calc(100svh - 112px);min-height:620px}.hero .tx{left:14px;right:14px;bottom:30px;max-width:none;padding:26px 22px;background:linear-gradient(90deg,rgba(7,9,19,.94),rgba(7,9,19,.78))}.hero .art{order:initial;margin:0}.party-card{grid-template-columns:1fr}.party-card img{width:100%;height:auto;min-height:0;max-height:none;object-fit:contain}.party-card .copy{padding:26px 24px}#map-viewport{height:72vh}}
 
+
+/* ===== Character dossier: Barovia adaptation ===== */
+#dlg:has(.barovia-dossier){max-width:min(1240px,96vw);width:100%;max-height:92vh;overflow:visible}
+#dlg:has(.barovia-dossier)::backdrop{background:rgba(3,5,12,.92);backdrop-filter:blur(8px)}
+.barovia-dossier{position:relative;display:grid;grid-template-columns:104px minmax(0,1fr);min-height:min(760px,86vh);max-height:86vh;background:#080b17;border:1px solid rgba(211,166,74,.65);box-shadow:0 28px 80px rgba(0,0,0,.8);overflow:hidden}
+.barovia-dossier-close{all:unset;position:absolute;z-index:12;right:18px;top:10px;cursor:pointer;color:var(--gold2);font:400 42px/1 var(--disp);text-shadow:0 2px 8px #000}
+.barovia-dossier-close:hover{color:#fff}
+.barovia-dossier-close:focus-visible,.barovia-roster-item:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+.barovia-dossier-roster{position:relative;z-index:5;display:flex;flex-direction:column;background:#080b17;border-right:1px solid rgba(211,166,74,.35);overflow-y:auto}
+.barovia-roster-item{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:112px;padding:10px 6px;border-bottom:1px solid rgba(211,166,74,.2);color:var(--cream);font:700 11px var(--sc);letter-spacing:.08em;text-align:center;transition:background .25s,opacity .25s}
+.barovia-roster-item img{width:62px;height:62px;object-fit:cover;border-radius:50%;border:2px solid rgba(211,166,74,.45);filter:saturate(.8);transition:transform .3s,border-color .3s}
+.barovia-roster-item:hover,.barovia-roster-item.is-current{background:rgba(211,166,74,.12)}
+.barovia-roster-item.is-current img{border-color:var(--gold2);transform:scale(1.06);filter:none;box-shadow:0 0 18px rgba(211,166,74,.3)}
+.barovia-dossier-main{position:relative;isolation:isolate;min-width:0;overflow-y:auto;background:#0d1226}
+.barovia-dossier-main::before{content:"";position:absolute;inset:0;z-index:-2;background-image:var(--character-portrait);background-position:center 25%;background-size:cover;filter:saturate(.72);opacity:.38}
+.barovia-dossier-main::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(7,9,19,.9),rgba(7,9,19,.62) 58%,rgba(7,9,19,.35)),linear-gradient(0deg,#070913 0%,transparent 55%)}
+.barovia-dossier-content{position:relative;max-width:780px;padding:clamp(34px,6vw,76px);min-height:100%;display:flex;flex-direction:column;justify-content:center}
+.barovia-dossier-content h2{font-size:clamp(42px,7vw,82px);line-height:.98;color:var(--gold2);text-shadow:0 4px 0 #000,0 0 35px rgba(211,166,74,.3);margin:14px 0 18px}
+.barovia-dossier-tags{display:flex;flex-wrap:wrap;gap:7px}
+.barovia-dossier-tags .tag:last-child{border-color:var(--character-status);color:var(--cream)}
+.barovia-dossier-rule{height:1px;background:linear-gradient(90deg,var(--gold),transparent);margin:28px 0}
+.barovia-dossier-section-title{font:700 13px var(--sc);letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin:10px 0}
+.barovia-dossier-story{font-size:clamp(18px,2vw,22px);line-height:1.55;max-width:690px;color:#e5dcc7;margin:0}
+.barovia-dossier-vitals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:28px 0 18px;max-width:560px}
+.barovia-dossier-vitals div{padding:14px 10px;text-align:center;border:1px solid rgba(211,166,74,.35);background:rgba(7,9,19,.55)}
+.barovia-dossier-vitals b{display:block;font:700 34px/1 var(--disp);color:var(--gold2)}
+.barovia-dossier-vitals span{font:700 10px var(--sc);letter-spacing:.22em;color:var(--mute)}
+.barovia-dossier-note{color:var(--mute);font-size:16px;font-style:italic;margin:0;max-width:620px}
+.barovia-dossier-status{margin-top:30px;font:700 12px var(--sc);letter-spacing:.25em}
+@media(max-width:650px){
+ #dlg:has(.barovia-dossier){max-width:96vw;max-height:94vh}
+ .barovia-dossier{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);min-height:84vh;max-height:90vh}
+ .barovia-dossier-roster{grid-row:1;flex-direction:row;overflow-x:auto;overflow-y:hidden;border-right:0;border-bottom:1px solid rgba(211,166,74,.35)}
+ .barovia-roster-item{min-width:82px;min-height:88px;padding:7px 5px;font-size:9px}
+ .barovia-roster-item img{width:42px;height:42px}
+ .barovia-dossier-main{grid-row:2}
+ .barovia-dossier-content{padding:34px 22px 44px}
+ .barovia-dossier-content h2{font-size:clamp(38px,12vw,58px);padding-right:22px}
+ .barovia-dossier-close{top:7px;right:10px;font-size:34px}
+}
+@media(prefers-reduced-motion:reduce){.barovia-roster-item,.barovia-roster-item img{transition:none}}
 </style>
 </head>
 <body data-cursor-theme="heartwell">
@@ -279,10 +320,52 @@ const CH=[
  {n:5,name:'Eliasz',cl:['Sorcerer','Cleric'],race:'Aasimar',st:'Martwa',story:'Zginął w sesji 9, kiedy został z wiedźmami, by się z nimi targować. Drużyna pochowała go w pobliżu Starego Kościogrucha. W sesji 10 jego grób okazał się rozkopany, a nieumarły Eliasz zaatakował przyjaciół i został ponownie pokonany.'}];
 const BC={Aktywna:'#2f9a68',Martwa:'#8a8aa0'};
 const dlg=$('#dlg');
+let dossierIndex=-1;
+const dossierEscape=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+function renderBaroviaDossier(index){
+ const c=CH[index];if(!c)return;
+ dossierIndex=index;
+ const dead=c.st==='Martwa';
+ const roster=CH.map((other,j)=>({other,j})).sort((a,b)=>(a.j===index?-1:b.j===index?1:a.j-b.j));
+ dlg.innerHTML=`<div class="barovia-dossier">
+  <button class="barovia-dossier-close" type="button" aria-label="Zamknij dossier">×</button>
+  <aside class="barovia-dossier-roster" aria-label="Wszyscy bohaterowie">
+   ${roster.map(({other,j})=>`<button class="barovia-roster-item ${j===index?'is-current':''}" type="button" data-character="${j}" aria-label="Pokaż ${dossierEscape(other.name)}"><img src="${PORT(other.n)}" alt=""><span>${dossierEscape(other.name)}</span></button>`).join('')}
+  </aside>
+  <article class="barovia-dossier-main" style="--character-portrait:url('${PORT(c.n)}');--character-status:${BC[c.st]||'#8a8aa0'}">
+   <div class="barovia-dossier-wash"></div>
+   <div class="barovia-dossier-content">
+    <div class="k">Karta bohatera · 0${index+1}</div>
+    <h2>${dossierEscape(c.name)}</h2>
+    <div class="barovia-dossier-tags"><span class="tag">${dossierEscape(c.cl.join(' / '))}</span><span class="tag">${dossierEscape(c.race)}</span><span class="tag">${dossierEscape(c.st)}</span></div>
+    <div class="barovia-dossier-rule"></div>
+    <div class="barovia-dossier-section-title">Kronika postaci</div>
+    <p class="barovia-dossier-story">${dossierEscape(c.story)}</p>
+    <div class="barovia-dossier-vitals">
+     <div><b>—</b><span>HP</span></div><div><b>—</b><span>KP</span></div><div><b>—</b><span>POZIOM</span></div>
+    </div>
+    <div class="barovia-dossier-section-title">Cechy i wyposażenie</div>
+    <p class="barovia-dossier-note">Szczegółowe statystyki i ekwipunek nie zostały jeszcze zapisane w danych tej postaci.</p>
+    <div class="barovia-dossier-status" style="color:${BC[c.st]||'#a9a8c4'}">${dead?'†':'✦'} · ${dossierEscape(c.st)}</div>
+   </div>
+  </article>
+ </div>`;
+ dlg.showModal();
+ dlg.querySelector('.barovia-dossier-close').onclick=closeBaroviaDossier;
+ dlg.querySelectorAll('[data-character]').forEach(button=>button.addEventListener('click',()=>{
+  const next=Number(button.dataset.character);
+  if(next===dossierIndex)return;
+  const main=dlg.querySelector('.barovia-dossier-main');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){renderBaroviaDossier(next);return;}
+  main.animate([{opacity:1,transform:'translateX(0)'},{opacity:0,transform:'translateX(-10px)'}],{duration:160,easing:'ease-in',fill:'forwards'}).finished.then(()=>renderBaroviaDossier(next)).catch(()=>renderBaroviaDossier(next));
+ }));
+}
+function closeBaroviaDossier(){if(dlg.open)dlg.close();}
 CH.forEach((c,i)=>{const dead=c.st==='Martwa',b=document.createElement('button');b.className='ar rv'+(dead?' dead':'');b.style.transitionDelay=i*90+'ms';b.style.setProperty('--bc',BC[c.st]);b.setAttribute('aria-label',c.name);
  b.innerHTML=`<div class="fr"><img src="${PORT(c.n)}" alt="" loading="lazy" onerror="this.remove()"><div class="nm"><h3>${c.name}</h3><div class="cl">${c.cl.join(' / ').toUpperCase()} · ${c.race.toUpperCase()}</div></div><div class="em emb"></div></div><div class="bd">${dead?'†':'✦'}</div>`;
- b.onclick=()=>{dlg.innerHTML=`<div class="pnl sp"><div class="pi" style="background-image:url(${PORT(c.n)})" role="img" aria-label="Portret: ${c.name}"></div><div class="t"><button class="x" aria-label="Zamknij">×</button><div class="k">Karta bohatera № 0${i+1}</div><h2>${c.name}</h2><div class="tags" style="--bc:${BC[c.st]}"><span class="tag">${c.cl.join(' / ')}</span><span class="tag">${c.race}</span><span class="tag r">${c.st}</span></div><blockquote>${c.story}</blockquote><p style="color:var(--mute);font-style:italic">Pełna karta, relacje i zapiski pojawią się tutaj.</p></div></div>`;dlg.showModal();$('.x',dlg).onclick=()=>dlg.close()};$('#cg').appendChild(b)});
-dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+ b.onclick=()=>renderBaroviaDossier(i);$('#cg').appendChild(b)});
+dlg.addEventListener('click',e=>{if(e.target===dlg)closeBaroviaDossier()});
+dlg.addEventListener('cancel',e=>{e.preventDefault();closeBaroviaDossier()});
 
 /* ===== kronika (content.json, 17 sesji) ===== */
 const SE=[
