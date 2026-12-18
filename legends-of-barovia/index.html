@@ -646,7 +646,7 @@ let busy=0;
 function go(id,push=true,inst=false){
  if(!S.some(s=>s[0]===id))id='intro';
  if(!inst&&$('.pane.on').id===id)return;
- const sw=()=>{$$('.pane').forEach(p=>p.classList.toggle('on',p.id===id));$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.id===id));if(push)history.replaceState(null,'','#'+id);scrollTo(0,0);setTimeout(()=>{rv();if(id==='status')stat()},40)};
+ const sw=()=>{if(id!=='postaci'&&$('#postaci').classList.contains('is-dossier')){document.querySelectorAll('body>.dossier-roster').forEach(el=>el.remove());if(window.__dossierObserver)window.__dossierObserver.disconnect();if(window.__dossierRosterResize){removeEventListener('resize',window.__dossierRosterResize);window.__dossierRosterResize=null;}const panel=$('#character-display');panel.hidden=true;panel.replaceChildren();panel.style.opacity='';panel.style.transform='';panel.style.backgroundImage='';$('#postaci').classList.remove('is-dossier');$('#cg').querySelectorAll('.ar').forEach(el=>el.style.visibility='');window.__closeDossier=null;}$('.pane').forEach(p=>p.classList.toggle('on',p.id===id));$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.id===id));if(push)history.replaceState(null,'','#'+id);scrollTo(0,0);setTimeout(()=>{rv();if(id==='status')stat()},40)};
  if(inst||busy){sw();return}busy=1;const w=$('#rw');w.classList.remove('run');void w.offsetWidth;w.classList.add('run');setTimeout(sw,560);setTimeout(()=>busy=0,1400)}
 $$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));addEventListener('hashchange',()=>go(location.hash.slice(1),false));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
