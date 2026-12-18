@@ -277,6 +277,10 @@ html:has(#dlg[open])::-webkit-scrollbar,body:has(#dlg[open])::-webkit-scrollbar{
  .barovia-roster-item{flex:0 0 62px;width:62px;height:62px;min-height:62px;margin:0;clip-path:polygon(0 0,100% 0,100% calc(100% - 6px),0 100%);border-bottom:1px solid rgba(165,141,76,.9)!important}
  .barovia-roster-item:last-child{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
 }
+
+/* Keep the native system pointer visible throughout the modal dossier. */
+#dlg:has(.barovia-dossier),#dlg:has(.barovia-dossier) *{cursor:auto!important}
+#dlg:has(.barovia-dossier) button,#dlg:has(.barovia-dossier) a,[role="button"]{cursor:pointer!important}
 </style>
 </head>
 <body data-cursor-theme="heartwell">
