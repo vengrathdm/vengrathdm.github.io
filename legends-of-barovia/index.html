@@ -281,6 +281,9 @@ html:has(#dlg[open])::-webkit-scrollbar,body:has(#dlg[open])::-webkit-scrollbar{
 /* Keep the native system pointer visible throughout the modal dossier. */
 #dlg:has(.barovia-dossier),#dlg:has(.barovia-dossier) *{cursor:auto!important}
 #dlg:has(.barovia-dossier) button,#dlg:has(.barovia-dossier) a,[role="button"]{cursor:pointer!important}
+
+/* Full-viewport printed halftone treatment. Pointer events pass through unchanged. */
+.barovia-dossier::after{content:"";position:absolute;inset:0;z-index:40;pointer-events:none;background-image:radial-gradient(circle,rgba(0,0,0,.62) .75px,transparent 1px);background-size:5px 5px;background-position:0 0;opacity:.62;mix-blend-mode:multiply}
 </style>
 </head>
 <body data-cursor-theme="heartwell">
