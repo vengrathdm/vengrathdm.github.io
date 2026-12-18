@@ -283,7 +283,7 @@ html:has(#dlg[open])::-webkit-scrollbar,body:has(#dlg[open])::-webkit-scrollbar{
 #dlg:has(.barovia-dossier) button,#dlg:has(.barovia-dossier) a,[role="button"]{cursor:pointer!important}
 
 /* Full-viewport printed halftone treatment. Pointer events pass through unchanged. */
-.barovia-dossier::after{content:"";position:absolute;inset:0;z-index:40;pointer-events:none;background-image:radial-gradient(circle,rgba(0,0,0,.62) .75px,transparent 1px);background-size:5px 5px;background-position:0 0;opacity:.62;mix-blend-mode:multiply}
+.barovia-dossier::after{content:"";position:absolute;inset:0;z-index:40;pointer-events:none;background-image:radial-gradient(circle,rgba(0,0,0,.58) 1px,transparent 1.65px),radial-gradient(circle,rgba(0,0,0,.38) .7px,transparent 1.45px),radial-gradient(circle,rgba(0,0,0,.3) 1.25px,transparent 2px),radial-gradient(ellipse,rgba(0,0,0,.2) .8px,transparent 1.8px);background-size:9px 11px,13px 17px,19px 15px,27px 23px;background-position:1px 2px,6px 9px,12px 3px,4px 16px;opacity:.68;mix-blend-mode:multiply}
 </style>
 </head>
 <body data-cursor-theme="heartwell">
