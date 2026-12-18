@@ -261,6 +261,22 @@ footer{position:relative;z-index:5;text-align:center;padding:10px 0 30px}footer 
  .barovia-item-slot{min-height:52px}
 }
 @media(prefers-reduced-motion:reduce){.barovia-roster-item,.barovia-item-slot{transition:none}}
+
+/* Dossier viewport refinements: lock the document, keep the roster full-height, and use diagonal portrait cuts. */
+html:has(#dlg[open]),body:has(#dlg[open]){overflow:hidden!important;overscroll-behavior:none!important;scrollbar-width:none!important}
+html:has(#dlg[open])::-webkit-scrollbar,body:has(#dlg[open])::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+#dlg:has(.barovia-dossier){pointer-events:auto;overscroll-behavior:contain;touch-action:pan-y}
+.barovia-dossier-main,.barovia-dossier-roster{pointer-events:auto}
+.barovia-dossier-roster{height:100%;min-height:0;justify-content:stretch;gap:0;padding:0 9px;overflow-x:hidden;overflow-y:auto;scrollbar-width:none}
+.barovia-dossier-roster::-webkit-scrollbar{display:none}
+.barovia-roster-item{flex:1 1 0;height:auto;min-height:0;margin:0 0 -1px;clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),0 100%);border-bottom:1px solid rgba(165,141,76,.9)!important}
+.barovia-roster-item:last-child{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);border-bottom:0!important}
+.barovia-roster-item:after{background:linear-gradient(90deg,rgba(6,10,19,.05),rgba(6,10,19,.58)),linear-gradient(0deg,rgba(4,7,14,.68),transparent 60%)}
+@media(max-width:650px){
+ .barovia-dossier-roster{height:78px;min-height:78px;flex-direction:row;justify-content:flex-start;gap:8px;padding:7px 10px;overflow-x:auto;overflow-y:hidden}
+ .barovia-roster-item{flex:0 0 62px;width:62px;height:62px;min-height:62px;margin:0;clip-path:polygon(0 0,100% 0,100% calc(100% - 6px),0 100%);border-bottom:1px solid rgba(165,141,76,.9)!important}
+ .barovia-roster-item:last-child{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+}
 </style>
 </head>
 <body data-cursor-theme="heartwell">
