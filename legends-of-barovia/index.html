@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Legends of Barovia — Kampania</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Almendra:ital,wght@0,400;0,700;1,400&family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+SC:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Almendra:ital,wght@0,400;0,700;1,400&family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+SC:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cormorant+SC:wght@500;600;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#070913;--navy:#0d1226;--navy2:#161d3a;--cream:#f1e8d4;--gold:#d3a64a;--gold2:#efcb7a;--red:#c1272d;--emer:#1f7a52;--sap:#2f6bb8;--plum:#7a4390;--cop:#d2692c;--mute:#a9a8c4;
  --disp:"Almendra",Georgia,serif;--body:"Alegreya",Georgia,serif;--sc:"Alegreya SC",serif}
@@ -172,101 +172,116 @@ footer{position:relative;z-index:5;text-align:center;padding:10px 0 30px}footer 
 @media(max-width:900px){.hero{height:calc(100svh - 112px);min-height:620px}.hero .tx{left:14px;right:14px;bottom:30px;max-width:none;padding:26px 22px;background:linear-gradient(90deg,rgba(7,9,19,.94),rgba(7,9,19,.78))}.hero .art{order:initial;margin:0}.party-card{grid-template-columns:1fr}.party-card img{width:100%;height:auto;min-height:0;max-height:none;object-fit:contain}.party-card .copy{padding:26px 24px}#map-viewport{height:72vh}}
 
 
-/* ===== Fullscreen Barovia dossier — isolated from the campaign sections ===== */
-#dlg:has(.barovia-dossier){
- position:fixed!important;inset:0!important;margin:0!important;padding:0!important;
- width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;max-height:none!important;
- border:0!important;border-radius:0!important;overflow:hidden!important;background:#080b14!important;color:var(--cream);
-}
-#dlg:has(.barovia-dossier)::backdrop{background:rgba(2,4,10,.96);backdrop-filter:blur(8px)}
-.barovia-dossier{--sheet-gold:#d9bd83;--sheet-ink:#080b14;position:relative;display:grid;grid-template-columns:minmax(0,1fr) 112px;width:100%;height:100%;min-height:0;max-height:none;overflow:hidden;background:#080b14}
-.barovia-dossier-main{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;min-width:0;min-height:0;overflow:hidden;padding:clamp(22px,3vw,48px);background:#080b14}
-.barovia-dossier-main:before{content:"";position:absolute;inset:0;z-index:-2;background-image:var(--character-portrait);background-position:center 22%;background-size:cover;background-repeat:no-repeat;filter:saturate(.82);opacity:.86}
-.barovia-dossier-main:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(4,7,15,.9) 0%,rgba(4,7,15,.72) 30%,rgba(4,7,15,.22) 70%,rgba(4,7,15,.5) 100%),linear-gradient(0deg,rgba(3,5,11,.96),transparent 58%,rgba(3,5,11,.24))}
-.barovia-dossier-close{all:unset;position:absolute;z-index:20;right:24px;top:14px;cursor:pointer;color:var(--sheet-gold);font:400 42px/1 var(--disp);text-shadow:0 2px 8px #000}
-.barovia-dossier-close:hover{color:#fff}.barovia-dossier-close:focus-visible,.barovia-roster-item:focus-visible,.barovia-item-slot:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+/* ===== Barovia dossier — Sons of Azalin visual language ===== */
+#dlg:has(.barovia-dossier){position:fixed!important;inset:0!important;margin:0!important;padding:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;max-height:none!important;overflow:hidden!important;border:0!important;border-radius:0!important;background:#0a0709!important;color:#ddd1b6;font-family:'Cormorant Garamond',Georgia,serif}
+#dlg:has(.barovia-dossier)::backdrop{background:rgba(5,3,4,.94)}
+.barovia-dossier{--sheet-gold:#a58d4c;--sheet-ink:#0a0709;position:relative;display:grid;grid-template-columns:minmax(0,1fr) 108px;width:100%;height:100%;min-height:0;max-height:none;overflow:hidden;background:#0a0709}
+.barovia-dossier-main{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;min-width:0;min-height:0;overflow:hidden;padding:clamp(28px,5vw,76px);background:#0a0709;font-family:'Cormorant Garamond',Georgia,serif}
+.barovia-dossier-main:before{content:"";position:absolute;inset:0;z-index:-2;background-image:var(--character-portrait);background-position:center 22%;background-size:cover;background-repeat:no-repeat;filter:none;opacity:1}
+.barovia-dossier-main:after{content:"";position:absolute;inset:0;z-index:-1;background:none}
+.barovia-dossier-close{all:unset;position:absolute;z-index:20;right:28px;top:18px;cursor:pointer;color:#a58d4c;font:300 40px/1 'Courier Prime',monospace;text-shadow:0 2px 8px #000}
+.barovia-dossier-close:hover{color:#ddd1b6}
+.barovia-dossier-close:focus-visible,.barovia-roster-item:focus-visible,.barovia-item-slot:focus-visible{outline:1px dashed #a58d4c;outline-offset:5px}
 .barovia-dossier-identity{position:relative;z-index:2;max-width:min(760px,75%);text-shadow:0 2px 18px #000}
-.barovia-dossier-kicker{font:600 10px var(--sc);letter-spacing:.28em;text-transform:uppercase;color:var(--sheet-gold)}
-.barovia-dossier-identity h2{margin:8px 0 8px;color:#f5e5c4;font:700 clamp(46px,7vw,100px)/.92 var(--disp);text-shadow:0 5px 28px #000}
-.barovia-dossier-subtitle{color:#e4ddcf;font:600 12px var(--sc);letter-spacing:.15em;text-transform:uppercase}
-.barovia-dossier-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.barovia-dossier-tags .tag{margin:0;padding:6px 10px;font-size:10px;letter-spacing:.16em;background:rgba(5,8,15,.52);backdrop-filter:blur(8px)}
-.barovia-dossier-tags .tag:last-child{border-color:var(--character-status)}
-.barovia-dossier-lower{position:relative;z-index:2;display:grid;grid-template-columns:minmax(230px,330px) minmax(0,1fr);align-items:end;gap:clamp(18px,3vw,46px);width:min(1120px,100%);margin-top:24px}
-.barovia-dossier-panel{padding:18px 20px;background:linear-gradient(145deg,rgba(5,9,17,.91),rgba(5,8,15,.76));border:1px solid rgba(217,189,131,.32);box-shadow:0 12px 34px #0008;backdrop-filter:blur(12px)}
-.barovia-dossier-section-title{margin:0 0 12px;color:var(--sheet-gold);font:600 10px var(--sc);letter-spacing:.22em;text-transform:uppercase}
-.barovia-dossier-vitals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px}
-.barovia-dossier-vital{padding:0 0 8px;border-bottom:1px solid rgba(217,189,131,.42);text-align:center}
-.barovia-dossier-vital b{display:block;color:#fff;font:600 27px/1.1 var(--sc)}
-.barovia-dossier-vital span{display:block;margin-top:5px;color:#c5cbd8;font:9px var(--sc);letter-spacing:.13em;text-transform:uppercase}
-.barovia-dossier-abilities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
-.barovia-dossier-ability{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid rgba(230,235,247,.15);font:500 12px var(--sc);color:#e5e8ef}
-.barovia-dossier-ability b{color:#fff;font:600 15px var(--sc)}
+.barovia-dossier-kicker{font:600 10px/1.5 'Courier Prime',monospace;letter-spacing:.22em;text-transform:uppercase;color:#a58d4c}
+.barovia-dossier-identity h2{margin:10px 0 8px;color:#ddd1b6;font:700 clamp(54px,8vw,112px)/.86 'Cormorant SC',Georgia,serif;letter-spacing:.025em;text-shadow:0 5px 35px #000}
+.barovia-dossier-subtitle{color:#d0c3ad;font:italic 500 clamp(17px,2vw,24px)/1.2 'Cormorant Garamond',Georgia,serif;letter-spacing:.06em}
+.barovia-dossier-tags{display:flex;flex-wrap:wrap;gap:15px;margin-top:13px}
+.barovia-dossier-tags .tag{margin:0;padding:0;border:0!important;background:none!important;box-shadow:none!important;color:#b9ad99;font:600 10px 'Courier Prime',monospace;letter-spacing:.13em;text-transform:uppercase}
+.barovia-dossier-tags .tag:before{content:"/ ";color:#8a1626}
+.barovia-dossier-tags .tag:last-child{color:var(--character-status)}
+.barovia-dossier-lower{position:relative;z-index:2;display:grid;grid-template-columns:minmax(230px,330px) minmax(0,1fr);align-items:end;gap:clamp(26px,5vw,76px);width:min(1120px,100%);margin-top:24px}
+.barovia-dossier-panel{padding:0!important;background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+.barovia-dossier-section-title{margin:0 0 12px;color:#a58d4c;font:600 10px 'Courier Prime',monospace;letter-spacing:.2em;text-transform:uppercase}
+.barovia-dossier-vitals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:0 0 18px}
+.barovia-dossier-vital{padding:0 0 8px;border:0;border-bottom:1px solid rgba(165,141,76,.48);text-align:left}
+.barovia-dossier-vital b{display:block;color:#ddd1b6;font:600 32px/1.05 'Cormorant SC',Georgia,serif}
+.barovia-dossier-vital span{display:block;margin-top:5px;color:#9c917b;font:9px 'Courier Prime',monospace;letter-spacing:.13em;text-transform:uppercase}
+.barovia-dossier-abilities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.barovia-dossier-ability{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border:0;border-bottom:1px solid rgba(221,209,182,.13);font:500 13px 'Courier Prime',monospace;color:#ddd1b6}
+.barovia-dossier-ability b{color:#f0e7d6;font:600 16px 'Cormorant SC',Georgia,serif}
 .barovia-dossier-equipment-wrap{min-width:0}
-.barovia-dossier-equipment{display:grid;grid-template-columns:repeat(4,minmax(64px,82px));gap:10px;justify-content:start}
-.barovia-item-slot{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:82px;padding:8px 5px;color:#aabbd7;background:linear-gradient(145deg,rgba(7,12,24,.88),rgba(4,7,15,.94));border:1px solid rgba(217,189,131,.32);box-shadow:0 8px 24px #0007,inset 0 0 16px rgba(90,115,160,.09);backdrop-filter:blur(9px);cursor:pointer;transition:transform .18s,border-color .18s,background .18s}
-.barovia-item-slot:hover,.barovia-item-slot[aria-expanded=true]{transform:translateY(-3px);border-color:var(--sheet-gold);background:linear-gradient(145deg,rgba(25,34,55,.94),rgba(6,10,20,.96))}
-.barovia-item-slot svg{width:29px;height:29px;stroke:currentColor;fill:none;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
-.barovia-item-slot span{font:8px var(--sc);letter-spacing:.12em;text-transform:uppercase;color:#c6cddd;text-align:center}
-.barovia-dossier-story{max-width:640px;margin:14px 0 0;color:#e5dcc7;font:italic 16px/1.5 var(--body);text-shadow:0 2px 12px #000}
-.barovia-dossier-status{margin-top:12px;font:700 10px var(--sc);letter-spacing:.22em;text-transform:uppercase}
-.barovia-dossier-roster{position:relative;z-index:8;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:14px 10px;background:linear-gradient(180deg,rgba(5,8,15,.96),rgba(5,7,12,.99));border-left:1px solid rgba(217,189,131,.28);overflow-y:auto}
-.barovia-roster-item{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:block;width:100%;height:clamp(76px,12vh,112px);min-height:68px;overflow:hidden;border:1px solid rgba(217,189,131,.2);background:#080b14;opacity:.68;transition:opacity .2s,transform .2s,border-color .2s}
-.barovia-roster-item img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 22%;filter:saturate(.72) brightness(.78)}
-.barovia-roster-item span{position:absolute;left:0;right:0;bottom:0;padding:14px 4px 5px;color:#f1eee8;font:600 9px var(--sc);letter-spacing:.06em;text-align:center;background:linear-gradient(0deg,rgba(0,0,0,.92),transparent)}
+.barovia-dossier-equipment{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(18px,3vw,42px);justify-content:flex-start}
+.barovia-item-slot{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:52px;min-height:64px;padding:0;color:#b9ad99;background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;cursor:pointer;transition:color .2s,transform .2s}
+.barovia-item-slot:hover,.barovia-item-slot[aria-expanded=true]{transform:translateY(-3px);color:#ddd1b6}
+.barovia-item-slot svg{width:31px;height:31px;stroke:currentColor;fill:none;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+.barovia-item-slot span{font:8px 'Courier Prime',monospace;letter-spacing:.1em;text-transform:uppercase;color:#b9ad99}
+.barovia-dossier-story{max-width:640px;margin:14px 0 0;color:#ddd1b6;font:italic 18px/1.35 'Cormorant Garamond',Georgia,serif;text-shadow:0 2px 12px #000}
+.barovia-dossier-status{margin-top:12px;font:600 10px 'Courier Prime',monospace;letter-spacing:.2em;text-transform:uppercase}
+.barovia-dossier-roster{height:100%;display:flex;flex-direction:column;justify-content:center;gap:9px;min-width:0;padding:0 8px;background:rgba(8,12,22,.25);border:0!important;overflow-y:auto;backdrop-filter:blur(9px)}
+.barovia-roster-item{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:block;width:100%;height:clamp(72px,11vh,106px);min-height:68px;overflow:hidden;border:0!important;border-radius:0!important;background:rgba(8,12,22,.25)!important;box-shadow:none!important;opacity:.66;transition:opacity .2s,transform .2s;backdrop-filter:blur(9px)}
 .barovia-roster-item:hover{opacity:1;transform:translateX(-3px)}
-.barovia-roster-item.is-current{opacity:1;border-color:var(--sheet-gold);box-shadow:0 0 18px rgba(217,189,131,.2)}
-.barovia-roster-item.is-current img{filter:none}
-.barovia-item-popover{position:fixed;z-index:30;left:50%;top:50%;transform:translate(-50%,-50%);width:min(380px,calc(100vw - 32px));padding:24px;background:linear-gradient(145deg,rgba(16,25,43,.98),rgba(5,9,18,.99));border:1px solid rgba(190,174,139,.65);box-shadow:0 20px 70px #000c;backdrop-filter:blur(18px);color:#f0eee8}
+.barovia-roster-item img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 22%;filter:none;mask-image:none}
+.barovia-roster-item:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,10,19,.05),rgba(6,10,19,.55)),linear-gradient(0deg,rgba(4,7,14,.62),transparent 55%)}
+.barovia-roster-item span{position:absolute;z-index:1;left:7px;right:5px;bottom:16%;padding:0;color:#f1eee8;font:600 15px 'Courier Prime',monospace;letter-spacing:.04em;text-align:left;text-shadow:0 2px 6px #000}
+.barovia-roster-item.is-current{display:none}
+.barovia-item-popover{position:fixed;z-index:30;left:50%;top:50%;transform:translate(-50%,-50%);width:min(380px,calc(100vw - 32px));padding:22px 4px;background:rgba(10,7,9,.97)!important;border:0!important;border-top:1px solid #a58d4c!important;border-bottom:1px solid #a58d4c!important;box-shadow:none!important;backdrop-filter:blur(14px);color:#ddd1b6}
 .barovia-item-popover[hidden]{display:none}
-.barovia-item-popover button{all:unset;position:absolute;right:10px;top:7px;cursor:pointer;color:#c8cbd3;font-size:22px}
-.barovia-item-popover small{color:var(--sheet-gold);font:600 9px var(--sc);letter-spacing:.2em;text-transform:uppercase}
-.barovia-item-popover h3{margin:8px 25px 8px 0;color:#fff;font:600 23px var(--disp)}
-.barovia-item-popover p{margin:0;color:#cbd2df;font:13px/1.6 var(--body)}
+.barovia-item-popover button{all:unset;position:absolute;right:4px;top:4px;cursor:pointer;color:#9c917b;font:18px 'Courier Prime',monospace}
+.barovia-item-popover small{color:#a58d4c;font:600 9px 'Courier Prime',monospace;letter-spacing:.2em;text-transform:uppercase}
+.barovia-item-popover h3{margin:8px 25px 8px 0;color:#ddd1b6;font:600 26px 'Cormorant Garamond',Georgia,serif}
+.barovia-item-popover p{margin:0;color:#c5b9a5;font:13px/1.6 'Courier Prime',monospace}
 @media(max-width:850px){
  .barovia-dossier-main{padding:22px 18px 104px}
  .barovia-dossier-identity{max-width:100%;padding-right:34px}
  .barovia-dossier-main:before{background-position:58% center}
- .barovia-dossier-lower{grid-template-columns:minmax(0,1fr) 210px;gap:12px}
- .barovia-dossier-equipment{grid-template-columns:repeat(2,minmax(58px,1fr));gap:7px}
- .barovia-item-slot{min-height:68px}
- .barovia-dossier-panel{padding:13px}
+ .barovia-dossier-lower{grid-template-columns:minmax(0,1fr) 210px;gap:20px}
+ .barovia-dossier-equipment{gap:14px}
 }
 @media(max-width:650px){
  .barovia-dossier{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 78px}
  .barovia-dossier-main{padding:calc(22px + env(safe-area-inset-top,0px)) 13px calc(92px + env(safe-area-inset-bottom,0px));overflow-y:auto}
  .barovia-dossier-main:before{background-position:60% top;background-size:auto 68svh}
- .barovia-dossier-main:after{background:linear-gradient(180deg,rgba(4,7,15,.68),rgba(4,7,15,.78) 38%,rgba(4,7,15,.97) 78%,#080b14)}
+ .barovia-dossier-main:after{background:linear-gradient(180deg,rgba(7,5,7,.68),rgba(7,5,7,.78) 38%,rgba(7,5,7,.97) 78%,#0a0709)}
  .barovia-dossier-identity{max-width:100%;padding-right:30px}
- .barovia-dossier-identity h2{font-size:clamp(42px,12vw,64px)}
- .barovia-dossier-subtitle{font-size:10px}
- .barovia-dossier-lower{grid-template-columns:minmax(0,1fr) 104px;gap:8px;align-items:end;margin-top:24px}
- .barovia-dossier-panel{padding:10px 9px}
- .barovia-dossier-vitals{gap:5px;margin-bottom:10px}
- .barovia-dossier-vital b{font-size:22px}
+ .barovia-dossier-identity h2{font-size:clamp(44px,12vw,66px)}
+ .barovia-dossier-subtitle{font-size:17px}
+ .barovia-dossier-lower{grid-template-columns:minmax(0,1fr) 104px;gap:10px;align-items:end;margin-top:24px}
+ .barovia-dossier-vitals{gap:8px;margin-bottom:12px}
+ .barovia-dossier-vital b{font-size:26px}
  .barovia-dossier-vital span{font-size:8px}
  .barovia-dossier-abilities{gap:0 8px}
- .barovia-dossier-ability{font-size:10px;padding:5px 0}
- .barovia-dossier-ability b{font-size:12px}
- .barovia-dossier-equipment{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
- .barovia-item-slot{min-height:54px;padding:5px 2px;gap:3px}
+ .barovia-dossier-ability{font-size:9px;padding:5px 0}
+ .barovia-dossier-ability b{font-size:13px}
+ .barovia-dossier-equipment{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .barovia-item-slot{min-height:54px;gap:3px}
  .barovia-item-slot svg{width:24px;height:24px}
  .barovia-item-slot span{font-size:7px}
- .barovia-dossier-roster{grid-row:2;flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;padding:7px 10px;border-left:0;border-top:1px solid rgba(217,189,131,.28);overflow-x:auto;overflow-y:hidden}
+ .barovia-dossier-roster{grid-row:2;flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;padding:7px 10px;border-top:1px solid rgba(165,141,76,.28);overflow-x:auto;overflow-y:hidden}
  .barovia-roster-item{flex:0 0 62px;width:62px;height:62px;min-height:62px}
- .barovia-roster-item span{font-size:8px;padding:10px 2px 3px}
- .barovia-dossier-story{font-size:13px;line-height:1.4;margin-top:10px}
+ .barovia-roster-item span{font-size:9px;padding:0 2px 3px}
+ .barovia-dossier-story{font-size:15px;line-height:1.35;margin-top:10px}
  .barovia-dossier-close{top:8px;right:10px;font-size:34px}
 }
 @media(max-height:650px) and (min-width:651px){
  .barovia-dossier-main{padding:16px 24px}
- .barovia-dossier-identity h2{font-size:clamp(38px,6vh,64px)}
+ .barovia-dossier-identity h2{font-size:clamp(42px,6vh,68px)}
  .barovia-dossier-lower{margin-top:10px}
- .barovia-dossier-panel{padding:10px 14px}
  .barovia-dossier-vitals{margin-bottom:8px}
- .barovia-item-slot{min-height:60px}
+ .barovia-item-slot{min-height:52px}
 }
 @media(prefers-reduced-motion:reduce){.barovia-roster-item,.barovia-item-slot{transition:none}}
+
+/* Dossier viewport refinements: lock the document, keep the roster full-height, and use diagonal portrait cuts. */
+html:has(#dlg[open]),body:has(#dlg[open]){overflow:hidden!important;overscroll-behavior:none!important;scrollbar-width:none!important}
+html:has(#dlg[open])::-webkit-scrollbar,body:has(#dlg[open])::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+#dlg:has(.barovia-dossier){pointer-events:auto;overscroll-behavior:contain;touch-action:pan-y}
+.barovia-dossier-main,.barovia-dossier-roster{pointer-events:auto}
+.barovia-dossier-roster{height:100%;min-height:0;justify-content:stretch;gap:0;padding:0 9px;overflow-x:hidden;overflow-y:auto;scrollbar-width:none}
+.barovia-dossier-roster::-webkit-scrollbar{display:none}
+.barovia-roster-item{flex:1 1 0;height:auto;min-height:0;margin:0 0 -1px;clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),0 100%);border-bottom:1px solid rgba(165,141,76,.9)!important}
+.barovia-roster-item:last-child{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);border-bottom:0!important}
+.barovia-roster-item:after{background:linear-gradient(90deg,rgba(6,10,19,.05),rgba(6,10,19,.58)),linear-gradient(0deg,rgba(4,7,14,.68),transparent 60%)}
+@media(max-width:650px){
+ .barovia-dossier-roster{height:78px;min-height:78px;flex-direction:row;justify-content:flex-start;gap:8px;padding:7px 10px;overflow-x:auto;overflow-y:hidden}
+ .barovia-roster-item{flex:0 0 62px;width:62px;height:62px;min-height:62px;margin:0;clip-path:polygon(0 0,100% 0,100% calc(100% - 6px),0 100%);border-bottom:1px solid rgba(165,141,76,.9)!important}
+ .barovia-roster-item:last-child{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+}
+
+/* Keep the native system pointer visible throughout the modal dossier. */
+#dlg:has(.barovia-dossier),#dlg:has(.barovia-dossier) *{cursor:auto!important}
+#dlg:has(.barovia-dossier) button,#dlg:has(.barovia-dossier) a,[role="button"]{cursor:pointer!important}
+
 </style>
 </head>
 <body data-cursor-theme="heartwell">
@@ -374,6 +389,7 @@ const CH=[
  {n:4,name:'Pchełka',cl:['Druid'],race:'Human',st:'Aktywna',story:'Brak zapisków.'},
  {n:5,name:'Eliasz',cl:['Sorcerer','Cleric'],race:'Aasimar',st:'Martwa',story:'Zginął w sesji 9, kiedy został z wiedźmami, by się z nimi targować. Drużyna pochowała go w pobliżu Starego Kościogrucha. W sesji 10 jego grób okazał się rozkopany, a nieumarły Eliasz zaatakował przyjaciół i został ponownie pokonany.'}];
 const BC={Aktywna:'#2f9a68',Martwa:'#8a8aa0'};
+const WIDE_PORT=n=>`/core/portraits_wide/char-000${n}.webp`;
 const dlg=$('#dlg');
 let dossierIndex=-1;
 const dossierEscape=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -395,7 +411,7 @@ function renderBaroviaDossier(index){
  const roster=CH.map((other,j)=>({other,j})).sort((a,b)=>(a.j===index?-1:b.j===index?1:a.j-b.j));
  const unknown='—';
  dlg.innerHTML=`<div class="barovia-dossier">
-  <article class="barovia-dossier-main" style="--character-portrait:url('${PORT(c.n)}');--character-status:${BC[c.st]||'#8a8aa0'}">
+  <article class="barovia-dossier-main" style="--character-portrait:url('${WIDE_PORT(c.n)}');--character-status:${BC[c.st]||'#8a8aa0'}">
    <button class="barovia-dossier-close" type="button" aria-label="Zamknij dossier">×</button>
    <div class="barovia-dossier-identity">
     <div class="barovia-dossier-kicker">Legends of Barovia · Karta bohatera · 0${index+1}</div>
@@ -426,7 +442,7 @@ function renderBaroviaDossier(index){
    </section>
   </article>
   <aside class="barovia-dossier-roster" aria-label="Wszyscy bohaterowie">
-   ${roster.map(({other,j})=>'<button class="barovia-roster-item '+(j===index?'is-current':'')+'" type="button" data-character="'+j+'" aria-label="Pokaż '+dossierEscape(other.name)+'"><img src="'+PORT(other.n)+'" alt=""><span>'+dossierEscape(other.name)+'</span></button>').join('')}
+   ${roster.map(({other,j})=>'<button class="barovia-roster-item '+(j===index?'is-current':'')+'" type="button" data-character="'+j+'" aria-label="Pokaż '+dossierEscape(other.name)+'"><img src="'+WIDE_PORT(other.n)+'" alt=""><span>'+dossierEscape(other.name)+'</span></button>').join('')}
   </aside>
  </div>`;
  if(!dlg.open)dlg.showModal();
