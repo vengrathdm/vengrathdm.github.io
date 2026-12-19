@@ -21,6 +21,7 @@ function appendSvgFrame(portrait, statusKey) {
   const svg = document.createElementNS(ns, "svg");
   svg.setAttribute("class", "status-frame-svg");
   svg.setAttribute("viewBox", "0 0 220 310");
+  svg.setAttribute("preserveAspectRatio", "none");
   svg.setAttribute("fill", "none");
   svg.setAttribute("aria-hidden", "true");
   const uid = "hof-frame-" + (++portraitFrameSequence);
