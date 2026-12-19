@@ -207,18 +207,18 @@ function openCharacter(c) {
     esc(c.character) +
     '"><span>' +
     esc(c.status) +
-    '</span></div><div class="dialog-copy"><p class="dialog-kicker">PEŁNY REKORD POSTACI</p><h2>' +
+    '</span></div><div class="dialog-copy"><p class="dialog-meta-line"><span>' +
+    esc(c.race) +
+    '</span><span>' +
+    arr(c.classes).map(esc).join(", ") +
+    '</span><span>' +
+    arr(c.campaigns).map(esc).join(", ") +
+    '</span></p><h2>' +
     esc(c.character) +
     '</h2><p class="dialog-player">' +
     esc(c.player) +
-    "</p><dl><dt>Kampanie</dt><dd>" +
-    arr(c.campaigns).map(esc).join(", ") +
-    "</dd><dt>Moduły</dt><dd>" +
+    "</p><dl><dt>Moduły</dt><dd>" +
     arr(c.modules).map(esc).join(", ") +
-    "</dd><dt>Klasy</dt><dd>" +
-    arr(c.classes).map(esc).join(", ") +
-    "</dd><dt>Rasa</dt><dd>" +
-    esc(c.race) +
     "</dd><dt>Status</dt><dd>" +
     esc(c.status) +
     "</dd><dt>Osiągnięcia</dt><dd>" +
@@ -242,9 +242,9 @@ function openCharacter(c) {
       : "Brak zdobytych osiągnięć") +
     '</dd></dl><p class="dialog-status-explanation">' +
     esc(statusExplanations[c.status] || "Brak dodatkowego opisu statusu.") +
-    '</p><section class="dialog-history"><span>HISTORIA</span><p>' +
+    '</p></div><aside class="dialog-history"><span>HISTORIA</span><p>' +
     esc(c.history || "Brak zapisków.") +
-    "</p></section></div></div>";
+    "</p></aside></div>";
   $("characterDialog").showModal();
 }
 $("grid").addEventListener("characterselect", (e) =>
