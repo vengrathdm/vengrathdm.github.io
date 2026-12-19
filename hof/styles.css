@@ -472,7 +472,7 @@ footer a { color:var(--gold-lt); }
 /* Portrait viewport correction: all image transforms and overlays stay inside the frame opening. */
 .character-card__portrait { position:relative;overflow:hidden; }
 .character-card__portrait .portrait-frame-viewport {
-  position:absolute;inset:3.87% 3%;overflow:hidden;z-index:2;
+  position:absolute;inset:3.87% 5.45%;overflow:hidden;z-index:2;
   width:auto;height:auto;box-sizing:border-box;
 }
 .character-card__portrait .portrait-frame-viewport>img {
@@ -489,7 +489,7 @@ footer a { color:var(--gold-lt); }
 .character-card__portrait .portrait-frame-viewport .curator-veil { z-index:4; }
 .character-card__portrait .portrait-frame-viewport .sanctuary-glow,
 .character-card__portrait .portrait-frame-viewport .torch-aura { z-index:1; }
-.character-card__portrait .particle-layer { inset:3.87% 3%;overflow:hidden; }
+.character-card__portrait .particle-layer { inset:3.87% 5.45%;overflow:hidden; }
 .character-card.status-zwycieska .portrait-frame-viewport {
   clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px);
 }
