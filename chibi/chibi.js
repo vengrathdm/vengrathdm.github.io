@@ -86,6 +86,7 @@ async function loadGallery() {
     link.className = "chibi-link";
     link.type = "button";
     link.character = character;
+    link.style.zIndex = String(visible + 1);
     link.tabIndex = 0;
     link.setAttribute("aria-label", "Otwórz dossier: " + character.character);
     link.title = character.character;
