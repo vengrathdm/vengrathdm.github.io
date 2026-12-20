@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#858585">
+  <meta name="description" content="Galeria chibi bohaterów Vengrath.">
+  <title>Chibi Gallery — Vengrath</title>
+  <link rel="icon" href="/core/graphics/favicon/favicon.ico">
+  <link rel="stylesheet" href="./chibi.css">
+</head>
+<body>
+  <header class="gallery-header">
+    <a href="/hof/" aria-label="Powrót do Hall of Fame">HALL OF FAME</a>
+    <span id="gallery-count" aria-live="polite">ŁADOWANIE</span>
+  </header>
+  <main>
+    <div id="chibi-grid" class="chibi-grid" aria-label="Galeria postaci"></div>
+    <p id="gallery-error" class="gallery-error" hidden>Nie udało się wczytać galerii.</p>
+  </main>
+  <script type="module" src="./chibi.js"></script>
+</body>
+</html>
