@@ -121,7 +121,7 @@ fetch('/core/data/characters.json')
     return response.json();
   })
   .then(function(records){
-    var ids = ['char-0045','char-0046','char-0047','char-0048','char-0049'];
+    var ids = ['char-0133','char-0134','char-0135','char-0136','char-0137'];
     var players = ids.map(function(id){
       return records.find(function(character){ return character.id === id; });
     }).filter(Boolean).map(function(character){

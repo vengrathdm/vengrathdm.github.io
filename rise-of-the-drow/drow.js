@@ -204,7 +204,7 @@ card.innerHTML = '<p class="motto">Wybierz dom na pajęczynie.</p>';
 
 /* ---------- DRUŻYNA I KRONIKA ---------- */
 const roster = document.getElementById("roster");
-const rosterIds = ["char-0001", "char-0002", "char-0003", "char-0004"];
+const rosterIds = ["char-0274", "char-0275", "char-0276", "char-0277"];
 try {
   const catalog = await loadCharacterCatalog();
   const selected = rosterIds
