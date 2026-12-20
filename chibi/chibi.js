@@ -1,6 +1,19 @@
 const grid = document.getElementById("chibi-grid");
 const count = document.getElementById("gallery-count");
 const error = document.getElementById("gallery-error");
+const overlay = document.getElementById("dossier-overlay");
+const dossierFrame = document.getElementById("dossier-frame");
+const closeDossier = () => {
+  if (overlay.open) overlay.close();
+  dossierFrame.removeAttribute("src");
+};
+document.getElementById("dossier-close").addEventListener("click", closeDossier);
+overlay.addEventListener("click", event => {
+  if (event.target === overlay) closeDossier();
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && overlay.open) closeDossier();
+});
 
 async function loadGallery() {
   const [rosterResponse, charactersResponse] = await Promise.all([
@@ -18,9 +31,13 @@ async function loadGallery() {
   roster.forEach(entry => {
     const character = byId.get(entry.id);
     if (!character || !entry.image) return;
-    const link = document.createElement("a");
+    const link = document.createElement("button");
     link.className = "chibi-link";
-    link.href = "/hof/?character=" + encodeURIComponent(character.id);
+    link.type = "button";
+    link.addEventListener("click", () => {
+      dossierFrame.src = "/hof/?character=" + encodeURIComponent(character.id) + "&embed=1";
+      if (!overlay.open) overlay.showModal();
+    });
     link.setAttribute("aria-label", "Otwórz dossier: " + character.character);
     link.title = character.character;
 
