@@ -498,6 +498,11 @@ try {
   // Uczyń nazwy odznaczeń czytelnymi, zachowując ich identyfikatory jako wartości filtra.
   [...fields.achievement.options].slice(1).forEach((option) => { const item = achievements.get(option.value); if (item?.name) option.textContent = item.name; });
   render();
+  const requestedCharacter = new URLSearchParams(window.location.search).get("character");
+  if (requestedCharacter) {
+    const requested = characters.find((item) => item.id === requestedCharacter);
+    if (requested) openCharacter(requested);
+  }
 } catch (error) {
   console.error("Nie udało się wczytać archiwum Hall of Fame:", error);
   $("#load-error").hidden = false;
