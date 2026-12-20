@@ -180,6 +180,16 @@ function selectedRows() {
       && (!fields.status.value || character.status === fields.status.value);
   });
   const sortBy = $("#sort").value;
+  if (sortBy === "chronology-desc" || sortBy === "chronology-asc") {
+    const dir = sortBy === "chronology-desc" ? -1 : 1;
+    const idNum = (character) => {
+      const m = String(character.id || "").match(/(\d+)/);
+      return m ? Number(m[1]) : 0;
+    };
+    rows.sort((a, b) => (idNum(a) - idNum(b)) * dir
+      || String(a.character || "").localeCompare(String(b.character || ""), "pl", { sensitivity: "base" }));
+    return rows;
+  }
   const sortValue = (character) => {
     if (sortBy === "player") return String(character.player || "");
     if (sortBy === "module") return asArray(character.modules).join(", ");
@@ -463,7 +473,7 @@ function render() {
 function resetFilters() {
   $("#search").value = "";
   Object.values(fields).forEach((select) => { select.value = ""; });
-  $("#sort").value = "name";
+  $("#sort").value = "chronology-desc";
   render();
 }
 
