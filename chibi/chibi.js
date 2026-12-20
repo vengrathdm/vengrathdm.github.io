@@ -3,6 +3,7 @@ const count = document.getElementById("gallery-count");
 const error = document.getElementById("gallery-error");
 const overlay = document.getElementById("dossier-overlay");
 const dossierFrame = document.getElementById("dossier-frame");
+
 const closeDossier = () => {
   if (overlay.open) overlay.close();
   dossierFrame.removeAttribute("src");
@@ -14,6 +15,56 @@ overlay.addEventListener("click", event => {
 document.addEventListener("keydown", event => {
   if (event.key === "Escape" && overlay.open) closeDossier();
 });
+
+function openDossier(character) {
+  dossierFrame.src = "/hof/?character=" + encodeURIComponent(character.id) + "&embed=1";
+  if (!overlay.open) overlay.showModal();
+}
+
+// Build a compact alpha mask for each transparent WebP. Pointer hits are
+// tested against the actual non-transparent pixels, not the image rectangle.
+async function makeAlphaMask(image) {
+  await image.decode();
+  const canvas = document.createElement("canvas");
+  canvas.width = image.naturalWidth;
+  canvas.height = image.naturalHeight;
+  const context = canvas.getContext("2d", { willReadFrequently: true });
+  context.drawImage(image, 0, 0);
+  const rgba = context.getImageData(0, 0, canvas.width, canvas.height).data;
+  const mask = new Uint8Array(canvas.width * canvas.height);
+  for (let i = 0, p = 3; i < mask.length; i++, p += 4) {
+    mask[i] = rgba[p] > 24 ? 1 : 0;
+  }
+  return { width: canvas.width, height: canvas.height, mask };
+}
+
+function hitFigure(clientX, clientY) {
+  // Reverse DOM order: the visually uppermost figure wins overlapping hits.
+  const figures = [...grid.querySelectorAll(".chibi-link")].reverse();
+  for (const figure of figures) {
+    const rect = figure.getBoundingClientRect();
+    if (clientX < rect.left || clientX >= rect.right ||
+        clientY < rect.top || clientY >= rect.bottom) continue;
+    const image = figure.querySelector("img");
+    const alpha = image.alphaMask;
+    if (!alpha) continue;
+    const x = Math.min(alpha.width - 1, Math.floor((clientX - rect.left) / rect.width * alpha.width));
+    const y = Math.min(alpha.height - 1, Math.floor((clientY - rect.top) / rect.height * alpha.height));
+    if (alpha.mask[y * alpha.width + x]) return figure;
+  }
+  return null;
+}
+
+grid.addEventListener("pointerdown", event => {
+  const figure = hitFigure(event.clientX, event.clientY);
+  if (!figure) return;
+  event.preventDefault();
+  openDossier(figure.character);
+});
+grid.addEventListener("pointermove", event => {
+  grid.classList.toggle("over-figure", Boolean(hitFigure(event.clientX, event.clientY)));
+});
+grid.addEventListener("pointerleave", () => grid.classList.remove("over-figure"));
 
 async function loadGallery() {
   const [rosterResponse, charactersResponse] = await Promise.all([
@@ -28,31 +79,32 @@ async function loadGallery() {
   const fragment = document.createDocumentFragment();
   let visible = 0;
 
-  roster.forEach(entry => {
+  for (const entry of roster) {
     const character = byId.get(entry.id);
-    if (!character || !entry.image) return;
+    if (!character || !entry.image) continue;
     const link = document.createElement("button");
     link.className = "chibi-link";
     link.type = "button";
-    link.addEventListener("click", () => {
-      dossierFrame.src = "/hof/?character=" + encodeURIComponent(character.id) + "&embed=1";
-      if (!overlay.open) overlay.showModal();
-    });
+    link.character = character;
+    link.tabIndex = 0;
     link.setAttribute("aria-label", "Otwórz dossier: " + character.character);
     link.title = character.character;
 
     const image = document.createElement("img");
     image.src = entry.image;
-    image.alt = character.character;
-    image.loading = "lazy";
+    image.alt = "";
+    image.loading = "eager";
     image.decoding = "async";
-    image.width = 160;
-    image.height = 200;
+    image.draggable = false;
+    image.addEventListener("load", async () => {
+      try { image.alphaMask = await makeAlphaMask(image); }
+      catch (maskError) { console.warn("Nie udało się odczytać maski chibi:", entry.image, maskError); }
+    }, { once: true });
     image.addEventListener("error", () => link.remove(), { once: true });
     link.append(image);
     fragment.append(link);
     visible++;
-  });
+  }
 
   grid.replaceChildren(fragment);
   count.textContent = visible + (visible === 1 ? " POSTAĆ" : " POSTACI");
@@ -61,4 +113,12 @@ loadGallery().catch(errorValue => {
   console.error("Nie udało się wczytać galerii chibi:", errorValue);
   count.textContent = "BŁĄD";
   error.hidden = false;
+});
+
+// Keep the crowd usable without a mouse.
+grid.addEventListener("keydown", event => {
+  if ((event.key === "Enter" || event.key === " ") && event.target.matches(".chibi-link")) {
+    event.preventDefault();
+    openDossier(event.target.character);
+  }
 });
