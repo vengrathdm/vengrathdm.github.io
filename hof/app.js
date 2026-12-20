@@ -149,7 +149,6 @@ function applyStatusPortraitDesign(card, character) {
   } else if (statusKey === "wycofana") {
     const veil = document.createElement("div"); veil.className = "curator-veil"; viewport.insertBefore(veil, vignette);
   }
-  appendSvgFrame(portrait, statusKey);
 }
 
 function fillSelect(select, values, placeholder) {
