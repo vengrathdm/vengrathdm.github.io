@@ -160,16 +160,22 @@ function fillSelect(select, values, placeholder) {
   if ([...select.options].some((option) => option.value === current)) select.value = current;
 }
 
+const searchableText = new WeakMap();
+
 function selectedRows() {
   const query = normalize($("#search").value);
   const rows = characters.filter((character) => {
-    const earned = asArray(character.achievementIds).map((id) => achievements.get(id)).filter(Boolean);
-    const searchable = [
-      character.character, character.player, character.status, character.race,
-      ...asArray(character.campaigns), ...asArray(character.classes), ...asArray(character.modules),
-      ...earned.flatMap((item) => [item.name, item.description])
-    ].join(" ");
-    return (!query || normalize(searchable).includes(query))
+    let indexedText = searchableText.get(character);
+    if (indexedText === undefined) {
+      const earned = asArray(character.achievementIds).map((id) => achievements.get(id)).filter(Boolean);
+      indexedText = normalize([
+        character.character, character.player, character.status, character.race,
+        ...asArray(character.campaigns), ...asArray(character.classes), ...asArray(character.modules),
+        ...earned.flatMap((item) => [item.name, item.description])
+      ].join(" "));
+      searchableText.set(character, indexedText);
+    }
+    return (!query || indexedText.includes(query))
       && (!fields.player.value || character.player === fields.player.value)
       && (!fields.campaign.value || asArray(character.campaigns).includes(fields.campaign.value))
       && (!fields.module.value || asArray(character.modules).includes(fields.module.value))
@@ -458,13 +464,15 @@ function openCharacter(character) {
   if(index>=0) open_(index);
 }
 
+const characterIndex = new Map();
+
 function render() {
   const rows = selectedRows();
   $("#result-count").textContent = "WYŚWIETLANE: " + rows.length + " Z " + characters.length + " POSTACI";
   $("#empty-state").hidden = rows.length !== 0;
   const grid = $("#grid"); grid.replaceChildren();
   const fragment = document.createDocumentFragment();
-  rows.forEach((character) => { const card = createCharacterCard(character, achievements); card.dataset.characterIndex=String(characters.indexOf(character)); applyStatusPortraitDesign(card, character); fragment.append(card); });
+  rows.forEach((character) => { const card = createCharacterCard(character, achievements); card.dataset.characterIndex=String(characterIndex.get(character)); applyStatusPortraitDesign(card, character); fragment.append(card); });
   grid.append(fragment);
   updateStats(rows);
 }
@@ -486,6 +494,7 @@ $("#character-dialog").addEventListener("click", (event) => { if (event.target =
 try {
   const catalog = await loadCharacterCatalog();
   characters = catalog.characters;
+  characters.forEach((character, index) => characterIndex.set(character, index));
   achievements = catalog.achievements;
   setDossierCharacters(characters, achievements);
   fillSelect(fields.player, characters.map((item) => item.player), "Wszyscy gracze");
