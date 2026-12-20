@@ -94,6 +94,8 @@ main { padding:0 clamp(18px,4vw,64px); }
 .filter-actions button span { padding-left:8px; font-size:16px; }
 .character-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:22px; }
 .character-card {
+  content-visibility:auto;
+  contain-intrinsic-size:auto 26rem;
   position:relative; display:flex; flex-direction:column; min-width:0; overflow:hidden; cursor:pointer;
   color:var(--ink); background:var(--parchment);
   border:1px solid var(--darkblue); outline:1px solid var(--gold); outline-offset:3px;
