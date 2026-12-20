@@ -27,7 +27,8 @@ main { padding: 3px; }
 .chibi-link {
   display: flex; align-items: end; justify-content: center;
   min-width: 0; height: 78px; overflow: hidden;
-  border: 0; outline-offset: 2px;
+  padding: 0; border: 0; outline-offset: 2px;
+  appearance: none; -webkit-appearance: none; cursor: pointer;
   background: transparent;
   transition: transform 140ms ease, filter 140ms ease;
 }
