@@ -42,6 +42,12 @@ async function makeAlphaMask(image) {
 const figureTooltip = document.createElement("div");
 figureTooltip.className = "chibi-tooltip";
 figureTooltip.setAttribute("role", "tooltip");
+const tooltipPortrait = document.createElement("img");
+tooltipPortrait.className = "chibi-tooltip-portrait";
+tooltipPortrait.alt = "";
+const tooltipName = document.createElement("span");
+tooltipName.className = "chibi-tooltip-name";
+figureTooltip.append(tooltipPortrait, tooltipName);
 figureTooltip.hidden = true;
 document.body.append(figureTooltip);
 
@@ -64,7 +70,9 @@ function setFigureHover(figure) {
   figure.classList.add("is-hovered");
   hoverTimer = setTimeout(() => {
     if (hoveredFigure !== figure) return;
-    figureTooltip.textContent = figure.character.character;
+    tooltipPortrait.src = figure.character.portrait || "";
+    tooltipPortrait.hidden = !figure.character.portrait;
+    tooltipName.textContent = figure.character.character;
     const rect = figure.getBoundingClientRect();
     figureTooltip.hidden = false;
     const tooltipRect = figureTooltip.getBoundingClientRect();
@@ -73,7 +81,7 @@ function setFigureHover(figure) {
     const top = Math.max(8, rect.top - tooltipRect.height - 8);
     figureTooltip.style.left = left + "px";
     figureTooltip.style.top = top + "px";
-  }, 3000);
+  }, 600);
 }
 
 function applySearch() {
