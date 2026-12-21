@@ -1,5 +1,6 @@
 const grid = document.getElementById("chibi-grid");
 const count = document.getElementById("gallery-count");
+const search = document.getElementById("character-search");
 const error = document.getElementById("gallery-error");
 const overlay = document.getElementById("dossier-overlay");
 const dossierFrame = document.getElementById("dossier-frame");
@@ -75,6 +76,18 @@ function setFigureHover(figure) {
   }, 3000);
 }
 
+function applySearch() {
+  const query = search.value.trim().toLocaleLowerCase();
+  for (const figure of grid.querySelectorAll(".chibi-link")) {
+    const name = String(figure.character.character || "").toLocaleLowerCase();
+    const matches = !query || name.includes(query);
+    figure.classList.toggle("is-dimmed", !matches);
+    figure.setAttribute("aria-disabled", matches ? "false" : "true");
+  }
+}
+
+search.addEventListener("input", applySearch);
+
 function hitFigure(clientX, clientY) {
   // Reverse DOM order: the visually uppermost figure wins overlapping hits.
   const figures = [...grid.querySelectorAll(".chibi-link")].reverse();
@@ -87,7 +100,7 @@ function hitFigure(clientX, clientY) {
     if (!alpha) continue;
     const x = Math.min(alpha.width - 1, Math.floor((clientX - rect.left) / rect.width * alpha.width));
     const y = Math.min(alpha.height - 1, Math.floor((clientY - rect.top) / rect.height * alpha.height));
-    if (alpha.mask[y * alpha.width + x]) return figure;
+    if (alpha.mask[y * alpha.width + x] && !figure.classList.contains("is-dimmed")) return figure;
   }
   return null;
 }
@@ -119,6 +132,7 @@ async function loadGallery() {
   ]);
   const byId = new Map(characters.map(character => [character.id, character]));
   const fragment = document.createDocumentFragment();
+  const figures = [];
   let visible = 0;
 
   for (const entry of roster) {
@@ -128,7 +142,6 @@ async function loadGallery() {
     link.className = "chibi-link";
     link.type = "button";
     link.character = character;
-    link.style.zIndex = String(visible + 1);
     link.tabIndex = 0;
     link.setAttribute("aria-label", "Otwórz dossier: " + character.character);
 
@@ -144,11 +157,34 @@ async function loadGallery() {
     }, { once: true });
     image.addEventListener("error", () => link.remove(), { once: true });
     link.append(image);
-    fragment.append(link);
+    figures.push(link);
     visible++;
   }
 
+  // Shuffle the roster and assign loose, overlapping positions in a fresh crowd.
+  for (let i = figures.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [figures[i], figures[j]] = [figures[j], figures[i]];
+  }
+  const slots = [
+    { x: 25, y: 17 }, { x: 72, y: 13 },
+    { x: 17, y: 43 }, { x: 49, y: 38 }, { x: 82, y: 45 },
+    { x: 31, y: 70 }, { x: 70, y: 74 }
+  ];
+  figures.forEach((figure, index) => {
+    const slot = slots[index % slots.length];
+    const x = slot.x + (Math.random() * 14 - 7);
+    const y = slot.y + (Math.random() * 12 - 6);
+    const rotation = Math.random() * 14 - 7;
+    figure.style.left = x + "%";
+    figure.style.top = y + "%";
+    figure.style.zIndex = String(Math.floor(y * 10 + Math.random() * 100));
+    figure.style.transform = "translate(-50%, -50%) rotate(" + rotation.toFixed(1) + "deg)";
+    fragment.append(figure);
+  });
+
   grid.replaceChildren(fragment);
+  applySearch();
   count.textContent = visible + (visible === 1 ? " POSTAĆ" : " POSTACI");
 }
 loadGallery().catch(errorValue => {
