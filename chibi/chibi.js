@@ -38,6 +38,43 @@ async function makeAlphaMask(image) {
   return { width: canvas.width, height: canvas.height, mask };
 }
 
+const figureTooltip = document.createElement("div");
+figureTooltip.className = "chibi-tooltip";
+figureTooltip.setAttribute("role", "tooltip");
+figureTooltip.hidden = true;
+document.body.append(figureTooltip);
+
+let hoveredFigure = null;
+let hoverTimer = null;
+
+function clearFigureHover() {
+  if (hoverTimer !== null) clearTimeout(hoverTimer);
+  hoverTimer = null;
+  if (hoveredFigure) hoveredFigure.classList.remove("is-hovered");
+  hoveredFigure = null;
+  figureTooltip.hidden = true;
+}
+
+function setFigureHover(figure) {
+  if (figure === hoveredFigure) return;
+  clearFigureHover();
+  if (!figure) return;
+  hoveredFigure = figure;
+  figure.classList.add("is-hovered");
+  hoverTimer = setTimeout(() => {
+    if (hoveredFigure !== figure) return;
+    figureTooltip.textContent = figure.character.character;
+    const rect = figure.getBoundingClientRect();
+    figureTooltip.hidden = false;
+    const tooltipRect = figureTooltip.getBoundingClientRect();
+    const left = Math.max(8, Math.min(window.innerWidth - tooltipRect.width - 8,
+      rect.left + rect.width / 2 - tooltipRect.width / 2));
+    const top = Math.max(8, rect.top - tooltipRect.height - 8);
+    figureTooltip.style.left = left + "px";
+    figureTooltip.style.top = top + "px";
+  }, 3000);
+}
+
 function hitFigure(clientX, clientY) {
   // Reverse DOM order: the visually uppermost figure wins overlapping hits.
   const figures = [...grid.querySelectorAll(".chibi-link")].reverse();
@@ -62,9 +99,14 @@ grid.addEventListener("pointerdown", event => {
   openDossier(figure.character);
 });
 grid.addEventListener("pointermove", event => {
-  grid.classList.toggle("over-figure", Boolean(hitFigure(event.clientX, event.clientY)));
+  const figure = hitFigure(event.clientX, event.clientY);
+  grid.classList.toggle("over-figure", Boolean(figure));
+  setFigureHover(figure);
 });
-grid.addEventListener("pointerleave", () => grid.classList.remove("over-figure"));
+grid.addEventListener("pointerleave", () => {
+  grid.classList.remove("over-figure");
+  clearFigureHover();
+});
 
 async function loadGallery() {
   const [rosterResponse, charactersResponse] = await Promise.all([
@@ -89,7 +131,6 @@ async function loadGallery() {
     link.style.zIndex = String(visible + 1);
     link.tabIndex = 0;
     link.setAttribute("aria-label", "Otwórz dossier: " + character.character);
-    link.title = character.character;
 
     const image = document.createElement("img");
     image.src = entry.image;
