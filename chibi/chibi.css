@@ -46,7 +46,17 @@ main { padding: 8px 10px 24px; }
   cursor: inherit;
   pointer-events: none;
 }
+.chibi-link::before {
+  content: "";
+  position: absolute; z-index: 0; left: 24%; bottom: 1.5%;
+  width: 52%; height: 7%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(0,0,0,.42) 0%, rgba(0,0,0,.2) 48%, transparent 76%);
+  filter: blur(5px);
+  pointer-events: none;
+}
 .chibi-link img {
+  position: relative; z-index: 1;
   display: block; width: 100%; height: 100%;
   object-fit: contain; object-position: center bottom;
   user-select: none; -webkit-user-drag: none;
