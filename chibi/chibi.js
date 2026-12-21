@@ -176,17 +176,17 @@ async function loadGallery() {
     [figures[i], figures[j]] = [figures[j], figures[i]];
   }
   const slots = [
-    { x: 18, y: 17 }, { x: 76, y: 15 }, { x: 48, y: 25 },
-    { x: 12, y: 49 }, { x: 51, y: 51 }, { x: 87, y: 53 },
-    { x: 25, y: 83 }, { x: 66, y: 79 }, { x: 89, y: 85 }
+    { x: 34, y: 26 }, { x: 50, y: 23 }, { x: 66, y: 26 },
+    { x: 29, y: 46 }, { x: 50, y: 44 }, { x: 71, y: 46 },
+    { x: 34, y: 66 }, { x: 50, y: 68 }, { x: 66, y: 66 }
   ];
   figures.forEach((figure, index) => {
     const slot = slots[index % slots.length];
     // Positions and their small variation are percentages of the crowd stage,
     // so the same composition is retained at every viewport size.
     const position = {
-      x: slot.x + (Math.random() * 4 - 2),
-      y: slot.y + (Math.random() * 6 - 3)
+      x: slot.x + (Math.random() * 2 - 1),
+      y: slot.y + (Math.random() * 3 - 1.5)
     };
 
     figure.style.left = position.x + "%";
