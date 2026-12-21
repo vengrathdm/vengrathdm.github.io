@@ -141,45 +141,48 @@ grid.addEventListener("pointerleave", () => {
 });
 
 async function loadGallery() {
-  const [rosterResponse, charactersResponse] = await Promise.all([
-    fetch("./characters.json"),
-    fetch("/core/data/characters.json")
-  ]);
-  if (!rosterResponse.ok || !charactersResponse.ok) throw new Error("Gallery data unavailable");
-  const [roster, characters] = await Promise.all([
-    rosterResponse.json(), charactersResponse.json()
-  ]);
-  const byId = new Map(characters.map(character => [character.id, character]));
+  const charactersResponse = await fetch("/core/data/characters.json");
+  if (!charactersResponse.ok) throw new Error("Gallery data unavailable");
+  const characters = await charactersResponse.json();
+  // The character database is the source of truth. A chibi appears as soon
+  // as its matching /core/chibi/<id>.webp asset is added to the repository.
+  const uniqueCharacters = [...new Map(
+    characters.filter(character => character.id).map(character => [character.id, character])
+  ).values()];
   const fragment = document.createDocumentFragment();
   const figures = [];
-  let visible = 0;
 
-  for (const entry of roster) {
-    const character = byId.get(entry.id);
-    if (!character || !entry.image) continue;
+  const loadedFigures = await Promise.all(uniqueCharacters.map(async character => {
+    const imagePath = "/core/chibi/" + character.id + ".webp";
+    const image = new Image();
+    image.alt = "";
+    image.decoding = "async";
+    image.draggable = false;
+    image.src = imagePath;
+    try {
+      await image.decode();
+      image.alphaMask = await makeAlphaMask(image);
+    } catch (imageError) {
+      // Missing chibi files are expected while the gallery is being populated.
+      return null;
+    }
+
     const link = document.createElement("button");
     link.className = "chibi-link";
     link.type = "button";
     link.character = character;
     link.tabIndex = 0;
     link.setAttribute("aria-label", "Otwórz dossier: " + character.character);
-
-    const image = document.createElement("img");
-    image.src = entry.image;
-    image.alt = "";
-    image.loading = "eager";
-    image.decoding = "async";
-    image.draggable = false;
-    image.addEventListener("load", async () => {
-      try { image.alphaMask = await makeAlphaMask(image); }
-      catch (maskError) { console.warn("Nie udało się odczytać maski chibi:", entry.image, maskError); }
-    }, { once: true });
-    image.addEventListener("error", () => link.remove(), { once: true });
     link.append(image);
-    fragment.append(link);
-    figures.push(link);
-    visible++;
+    return link;
+  }));
+
+  for (const figure of loadedFigures) {
+    if (!figure) continue;
+    fragment.append(figure);
+    figures.push(figure);
   }
+  const visible = figures.length;
 
   // Shuffle the roster and assign loose, overlapping positions in a fresh crowd.
   for (let i = figures.length - 1; i > 0; i--) {
