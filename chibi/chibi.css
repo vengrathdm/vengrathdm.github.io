@@ -1,11 +1,15 @@
 :root {
   color-scheme: light;
   font-family: Arial, Helvetica, sans-serif;
-  background: #858585;
+  background: #858585 url("https://i.imgur.com/CG4bUEr.png") center top / cover fixed no-repeat;
 }
 * { box-sizing: border-box; }
 html, body { min-height: 100%; margin: 0; }
-body { background: #858585; color: #242424; }
+body {
+  min-height: 100vh;
+  background: transparent;
+  color: #242424;
+}
 .gallery-header {
   position: sticky; top: 0; z-index: 20;
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
