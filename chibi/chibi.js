@@ -176,9 +176,9 @@ async function loadGallery() {
     [figures[i], figures[j]] = [figures[j], figures[i]];
   }
   const slots = [
-    { x: 43.8, y: 42.3 }, { x: 50, y: 40.9 }, { x: 56.2, y: 42.6 },
-    { x: 41.9, y: 49.5 }, { x: 49.1, y: 48.1 }, { x: 56.7, y: 50 },
-    { x: 44.1, y: 56.2 }, { x: 50.9, y: 57.2 }, { x: 55.9, y: 55.8 }
+    { x: 41.4, y: 39.5 }, { x: 50, y: 37.2 }, { x: 58.6, y: 40 },
+    { x: 39.2, y: 49.3 }, { x: 48.8, y: 47.5 }, { x: 59.3, y: 50 },
+    { x: 42, y: 58.2 }, { x: 51.2, y: 59.4 }, { x: 58, y: 57.6 }
   ];
   figures.forEach((figure, index) => {
     const slot = slots[index % slots.length];
