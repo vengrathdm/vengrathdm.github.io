@@ -180,7 +180,9 @@ async function loadGallery() {
   const columns = Math.max(1, Math.ceil(Math.sqrt(total * 16 / 9)));
   const rows = Math.ceil(total / columns);
   const cellSize = 107;
-  const stageWidth = Math.max(Math.min(window.innerWidth - 20, 1100), columns * cellSize);
+  const baseStageWidth = Math.max(Math.min(window.innerWidth - 20, 1100), columns * cellSize);
+  // Scale the complete crowd composition down on desktop, preserving its proportions.
+  const stageWidth = baseStageWidth * (window.innerWidth >= 768 ? 0.9 : 1);
   const stageHeight = stageWidth * 9 / 16;
   const cellWidth = stageWidth / columns;
   const cellHeight = stageHeight / rows;
