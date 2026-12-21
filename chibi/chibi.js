@@ -210,7 +210,8 @@ async function loadGallery() {
     figure.style.left = position.x + "%";
     figure.style.top = position.y + "%";
     figure.style.zIndex = String(Math.floor(position.y * 10 + Math.random() * 100));
-    figure.style.transform = "translate(-50%, -50%)";
+    const scale = 0.9 + Math.random() * 0.24;
+    figure.style.transform = "translate(-50%, -50%) scale(" + scale.toFixed(3) + ")";
     fragment.append(figure);
   });
 
