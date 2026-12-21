@@ -180,38 +180,19 @@ async function loadGallery() {
     { x: 12, y: 49 }, { x: 51, y: 51 }, { x: 87, y: 53 },
     { x: 25, y: 83 }, { x: 66, y: 79 }, { x: 89, y: 85 }
   ];
-  const crowdWidth = grid.clientWidth;
-  const minCenterDistance = Math.min(150, crowdWidth * 0.25);
-  const placed = [];
-
   figures.forEach((figure, index) => {
     const slot = slots[index % slots.length];
-    let position = { x: slot.x, y: slot.y };
+    // Positions and their small variation are percentages of the crowd stage,
+    // so the same composition is retained at every viewport size.
+    const position = {
+      x: slot.x + (Math.random() * 4 - 2),
+      y: slot.y + (Math.random() * 6 - 3)
+    };
 
-    // Add small positional variation, but reject candidates that crowd
-    // another character's center too closely.
-    for (let attempt = 0; attempt < 80; attempt++) {
-      const candidate = {
-        x: slot.x + (Math.random() * 4 - 2),
-        y: slot.y + (Math.random() * 6 - 3)
-      };
-      const tooClose = placed.some(other => {
-        const dx = (candidate.x - other.x) / 100 * crowdWidth;
-        const dy = (candidate.y - other.y) / 100 * grid.clientHeight;
-        return Math.hypot(dx, dy) < minCenterDistance;
-      });
-      if (!tooClose) {
-        position = candidate;
-        break;
-      }
-    }
-
-    placed.push(position);
     figure.style.left = position.x + "%";
     figure.style.top = position.y + "%";
     figure.style.zIndex = String(Math.floor(position.y * 10 + Math.random() * 100));
-    const scale = 0.9 + Math.random() * 0.24;
-    figure.style.transform = "translate(-50%, -50%) scale(" + scale.toFixed(3) + ")";
+    figure.style.transform = "translate(-50%, -50%)";
     fragment.append(figure);
   });
 
