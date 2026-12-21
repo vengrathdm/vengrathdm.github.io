@@ -1,6 +1,9 @@
 const grid = document.getElementById("chibi-grid");
 const count = document.getElementById("gallery-count");
 const search = document.getElementById("character-search");
+const sortSelect = document.getElementById("character-sort");
+const filterType = document.getElementById("filter-type");
+const filterValue = document.getElementById("filter-value");
 const error = document.getElementById("gallery-error");
 const overlay = document.getElementById("dossier-overlay");
 const dossierFrame = document.getElementById("dossier-frame");
@@ -149,8 +152,8 @@ async function loadGallery() {
   const uniqueCharacters = [...new Map(
     characters.filter(character => character.id).map(character => [character.id, character])
   ).values()];
-  const fragment = document.createDocumentFragment();
-  const figures = [];
+  let figures = [];
+  let allFigures = [];
 
   const loadedFigures = await Promise.all(uniqueCharacters.map(async character => {
     const imagePath = "/core/chibi/" + character.id + ".webp";
@@ -179,16 +182,12 @@ async function loadGallery() {
 
   for (const figure of loadedFigures) {
     if (!figure) continue;
-    fragment.append(figure);
     figures.push(figure);
   }
   const visible = figures.length;
 
-  // Shuffle the roster and assign loose, overlapping positions in a fresh crowd.
-  for (let i = figures.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [figures[i], figures[j]] = [figures[j], figures[i]];
-  }
+  // Keep the loaded roster in canonical character-database order.
+  allFigures = [...figures];
   // Width-first responsive crowd layout: the viewport width sets the stage,
   // while the roster determines how far the stage extends vertically.
   const total = figures.length;
@@ -243,8 +242,96 @@ async function loadGallery() {
     });
   }
 
-  grid.replaceChildren(fragment);
-  layoutCrowd();
+  function shuffle(items) {
+    const result = [...items];
+    for (let i = result.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [result[i], result[j]] = [result[j], result[i]];
+    }
+    return result;
+  }
+
+  function characterIdNumber(character) {
+    const match = String(character.id || "").match(/(\\d+)$/);
+    return match ? Number(match[1]) : Number.MAX_SAFE_INTEGER;
+  }
+
+  function sortFigures(items) {
+    const sorted = [...items];
+    const byText = (a, b, getter) => String(getter(a) || "").localeCompare(
+      String(getter(b) || ""), undefined, { sensitivity: "base", numeric: true }
+    );
+    switch (sortSelect.value) {
+      case "player":
+        sorted.sort((a, b) => byText(a.character, b.character, c => c.player) ||
+          byText(a.character, b.character, c => c.character));
+        break;
+      case "race":
+        sorted.sort((a, b) => byText(a.character, b.character, c => c.race) ||
+          byText(a.character, b.character, c => c.character));
+        break;
+      case "class":
+        sorted.sort((a, b) => byText(a.character, b.character, c => (c.classes || []).join(", ")) ||
+          byText(a.character, b.character, c => c.character));
+        break;
+      case "random":
+        return shuffle(sorted);
+      case "chronology":
+      default:
+        sorted.sort((a, b) => characterIdNumber(a.character) - characterIdNumber(b.character));
+    }
+    return sorted;
+  }
+
+  function populateFilterValues() {
+    const type = filterType.value;
+    const previous = filterValue.value;
+    const values = new Set();
+    if (type !== "none") {
+      for (const figure of allFigures) {
+        const character = figure.character;
+        const raw = type === "campaign" ? character.campaigns :
+          type === "class" ? character.classes : character.race;
+        for (const value of (Array.isArray(raw) ? raw : [raw])) {
+          if (typeof value === "string" && value.trim()) values.add(value.trim());
+        }
+      }
+    }
+    filterValue.replaceChildren(new Option("Wybierz...", ""));
+    for (const value of [...values].sort((a, b) => a.localeCompare(b, undefined, { sensitivity: "base" }))) {
+      filterValue.add(new Option(value, value));
+    }
+    filterValue.disabled = type === "none" || values.size === 0;
+    if (values.has(previous)) filterValue.value = previous;
+  }
+
+  function renderGalleryView() {
+    const type = filterType.value;
+    const selected = filterValue.value;
+    const filtered = allFigures.filter(figure => {
+      if (type === "none" || !selected) return true;
+      const character = figure.character;
+      const raw = type === "campaign" ? character.campaigns :
+        type === "class" ? character.classes : character.race;
+      return (Array.isArray(raw) ? raw : [raw]).includes(selected);
+    });
+    figures = sortFigures(filtered);
+    const fragment = document.createDocumentFragment();
+    for (const figure of figures) fragment.append(figure);
+    grid.replaceChildren(fragment);
+    layoutCrowd();
+    applySearch();
+    count.textContent = figures.length + (figures.length === 1 ? " POSTAĆ" : " POSTACI");
+  }
+
+  sortSelect.addEventListener("change", renderGalleryView);
+  filterType.addEventListener("change", () => {
+    populateFilterValues();
+    renderGalleryView();
+  });
+  filterValue.addEventListener("change", renderGalleryView);
+  populateFilterValues();
+  renderGalleryView();
 
   // Observe the grid's actual column width, including changes caused by
   // viewport resizing or other layout changes that do not emit window resize.
@@ -258,8 +345,7 @@ async function loadGallery() {
   });
   gridResizeObserver.observe(grid);
 
-  applySearch();
-  count.textContent = visible + (visible === 1 ? " POSTAĆ" : " POSTACI");
+
 }
 loadGallery().catch(errorValue => {
   console.error("Nie udało się wczytać galerii chibi:", errorValue);
