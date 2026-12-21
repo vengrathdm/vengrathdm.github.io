@@ -18,15 +18,15 @@ body { background: #858585; color: #242424; }
 #gallery-count { opacity: .75; font-variant-numeric: tabular-nums; }
 main { padding: 8px 10px 24px; }
 .chibi-grid {
-  display: flex; flex-wrap: wrap; align-items: flex-end;
-  width: 100%; min-height: calc(100vh - 50px);
+  display: flex; flex-wrap: wrap; align-items: flex-end; align-content: flex-start;
+  width: min(100%, 1500px); min-height: calc(100vh - 50px); margin-inline: auto;
   isolation: isolate;
   cursor: default;
 }
 .chibi-link {
   position: relative; flex: 0 0 clamp(104px, 15vw, 178px);
   width: clamp(104px, 15vw, 178px); height: clamp(132px, 19vw, 220px);
-  margin: 0 0 -34px -32px; padding: 0;
+  margin: 0 0 -76px -76px; padding: 0;
   border: 0; outline-offset: -3px;
   appearance: none; -webkit-appearance: none;
   background: transparent; cursor: inherit;
@@ -47,12 +47,12 @@ main { padding: 8px 10px 24px; }
     flex-basis: clamp(132px, 12vw, 190px);
     width: clamp(132px, 12vw, 190px);
     height: clamp(168px, 15vw, 238px);
-    margin-left: -42px; margin-bottom: -48px;
+    margin-left: -96px; margin-bottom: -100px;
   }
   .chibi-link:first-child { margin-left: 0; }
 }
 @media (max-width: 480px) {
-  .chibi-link { flex-basis: 116px; width: 116px; height: 148px; margin-left: -29px; margin-bottom: -28px; }
+  .chibi-link { flex-basis: 116px; width: 116px; height: 148px; margin-left: -58px; margin-bottom: -58px; }
   .chibi-link:first-child { margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
