@@ -175,14 +175,11 @@ async function loadGallery() {
     const j = Math.floor(Math.random() * (i + 1));
     [figures[i], figures[j]] = [figures[j], figures[i]];
   }
-  // Use a staggered 16:9 grid with enough physical room between cells.
-  // At the maximum chibi width (198px), 132px cells keep horizontal overlap
-  // at or below 40%; the matching 16:9 cell height keeps vertical overlap
-  // below 60%. The stage grows beyond the viewport for large rosters.
+  // Use a staggered 16:9 grid. The stage grows beyond the viewport for large rosters.
   const total = figures.length;
   const columns = Math.max(1, Math.ceil(Math.sqrt(total * 16 / 9)));
   const rows = Math.ceil(total / columns);
-  const cellSize = 112.86;
+  const cellSize = 107;
   const stageWidth = Math.max(Math.min(window.innerWidth - 20, 1100), columns * cellSize);
   const stageHeight = stageWidth * 9 / 16;
   const cellWidth = stageWidth / columns;
