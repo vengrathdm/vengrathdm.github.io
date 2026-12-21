@@ -175,45 +175,54 @@ async function loadGallery() {
     const j = Math.floor(Math.random() * (i + 1));
     [figures[i], figures[j]] = [figures[j], figures[i]];
   }
-  // Use a staggered 16:9 grid. The stage grows beyond the viewport for large rosters.
+  // Width-first responsive crowd layout: the viewport width sets the stage,
+  // while the roster determines how far the stage extends vertically.
   const total = figures.length;
-  const columns = Math.max(1, Math.ceil(Math.sqrt(total * 16 / 9)));
-  const rows = Math.ceil(total / columns);
-  const cellSize = 107;
-  const baseStageWidth = Math.max(Math.min(window.innerWidth - 20, 1100), columns * cellSize);
-  // Scale the complete crowd composition down on desktop, preserving its proportions.
-  const stageWidth = baseStageWidth * (window.innerWidth >= 768 ? 0.9 : 1);
-  const stageHeight = stageWidth * 9 / 16;
-  const cellWidth = stageWidth / columns;
-  const cellHeight = stageHeight / rows;
-  grid.style.width = stageWidth + "px";
-  grid.style.aspectRatio = "16 / 9";
+  const cellSize = 90;
+  const rowPitch = 0.95;
+  const rowOffsets = Array.from({ length: Math.ceil(total / 2) }, () => Math.random() * 0.8 - 0.4);
+  const horizontalJitters = Array.from({ length: total }, () => Math.random() * 0.1 - 0.05);
+  const verticalJitters = Array.from({ length: total }, () => Math.random() * 0.1 - 0.05);
+  const depthJitters = Array.from({ length: total }, () => Math.floor(Math.random() * 100));
 
-  const rowOffsets = Array.from(
-    { length: rows },
-    () => (Math.random() * 0.8 - 0.4) * cellWidth
-  );
-  const positions = Array.from({ length: total }, (_, index) => {
-    const column = index % columns;
-    const row = Math.floor(index / columns);
-    const horizontalJitter = (Math.random() * 0.1 - 0.05) * cellWidth;
-    const verticalJitter = (Math.random() * 0.1 - 0.05) * cellHeight;
-    return {
-      x: 50 + ((column + 0.5) * cellWidth + rowOffsets[row] +
-        horizontalJitter - stageWidth / 2) / stageWidth * 100,
-      y: 50 + ((row + 0.5) * cellHeight + verticalJitter -
-        stageHeight / 2) / stageHeight * 100
-    };
-  });
-  figures.forEach((figure, index) => {
-    const position = positions[index];
-    figure.style.left = position.x + "%";
-    figure.style.top = position.y + "%";
-    figure.style.zIndex = String(Math.floor(position.y * 10 + Math.random() * 100));
-    figure.style.transform = "translate(-50%, -50%)";
-    fragment.append(figure);
-  });
+  function layoutCrowd() {
+    const stageWidth = Math.max(280, window.innerWidth - 20);
+    const columns = Math.max(1, Math.floor(stageWidth / cellSize));
+    const rows = Math.ceil(total / columns);
+    const cellWidth = stageWidth / columns;
+    const cellHeight = cellWidth * rowPitch;
+    const stageHeight = rows * cellHeight;
 
+    grid.style.width = stageWidth + "px";
+    grid.style.height = stageHeight + "px";
+    grid.style.aspectRatio = "auto";
+
+    figures.forEach((figure, index) => {
+      const column = index % columns;
+      const row = Math.floor(index / columns);
+      const rowOffset = rowOffsets[row] ?? 0;
+      const horizontalJitter = horizontalJitters[index];
+      const verticalJitter = verticalJitters[index];
+      const xPixels = (column + 0.5) * cellWidth +
+        rowOffset * cellWidth + horizontalJitter * cellWidth;
+      const yPixels = (row + 0.5) * cellHeight +
+        verticalJitter * cellHeight;
+      const x = Math.max(6, Math.min(94, xPixels / stageWidth * 100));
+      const y = yPixels / stageHeight * 100;
+
+      figure.style.left = x + "%";
+      figure.style.top = y + "%";
+      figure.style.zIndex = String(Math.floor(y * 10 + depthJitters[index]));
+      figure.style.transform = "translate(-50%, -50%)";
+    });
+  }
+
+  layoutCrowd();
+  let resizeTimer = null;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(layoutCrowd, 100);
+  });
   grid.replaceChildren(fragment);
   applySearch();
   count.textContent = visible + (visible === 1 ? " POSTAĆ" : " POSTACI");
