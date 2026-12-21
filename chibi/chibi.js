@@ -192,15 +192,18 @@ async function loadGallery() {
   function layoutCrowd() {
     const stageWidth = Math.max(280, window.innerWidth - 20);
     // Keep this in sync with .chibi-link's clamp(76px, 18cqw, 198px).
-    // Cell pitch now follows the rendered image width instead of remaining
-    // fixed, so narrower figures naturally pack into proportionally tighter cells.
+    // The 5% inset reserves an even perimeter without changing figure size.
     const imageWidth = Math.max(76, Math.min(stageWidth * 0.18, referenceImageWidth));
-    const cellWidth = imageWidth * referenceCellWidth / referenceImageWidth;
-    const columns = Math.max(1, Math.floor(stageWidth / cellWidth));
+    const nominalCellWidth = imageWidth * referenceCellWidth / referenceImageWidth;
+    const horizontalInset = stageWidth * 0.05;
+    const usableWidth = stageWidth - horizontalInset * 2;
+    const columns = Math.max(1, Math.floor(usableWidth / nominalCellWidth));
     const rows = Math.ceil(total / columns);
-    const cellWidthActual = stageWidth / columns;
+    const cellWidthActual = usableWidth / columns;
     const cellHeight = cellWidthActual * rowPitch;
-    const stageHeight = rows * cellHeight;
+    const contentHeight = rows * cellHeight;
+    const stageHeight = contentHeight / 0.9;
+    const verticalInset = stageHeight * 0.05;
 
     grid.style.width = stageWidth + "px";
     grid.style.height = stageHeight + "px";
@@ -212,9 +215,9 @@ async function loadGallery() {
       const rowOffset = rowOffsets[row];
       const horizontalJitter = horizontalJitters[index];
       const verticalJitter = verticalJitters[index];
-      const xPixels = (column + 0.5) * cellWidthActual +
+      const xPixels = horizontalInset + (column + 0.5) * cellWidthActual +
         rowOffset * cellWidthActual + horizontalJitter * cellWidthActual;
-      const yPixels = (row + 0.5) * cellHeight +
+      const yPixels = verticalInset + (row + 0.5) * cellHeight +
         verticalJitter * cellHeight;
       const x = xPixels / stageWidth * 100;
       const y = yPixels / stageHeight * 100;
