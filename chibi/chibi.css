@@ -53,20 +53,6 @@ main { padding: 8px 10px 24px; }
 .chibi-grid.over-figure { cursor: pointer; }
 .chibi-link:focus-visible { outline: 2px solid #fff; }
 .gallery-error { padding: 24px; text-align: center; color: #fff; }
-@media (min-width: 900px) {
-  main { padding: 10px 16px 30px; }
-  .chibi-link {
-    flex-basis: clamp(132px, 12vw, 190px);
-    width: clamp(132px, 12vw, 190px);
-    height: clamp(168px, 15vw, 238px);
-    margin-left: -96px; margin-bottom: -100px;
-  }
-  .chibi-link:first-child { margin-left: 0; }
-}
-@media (max-width: 480px) {
-  .chibi-link { flex-basis: 116px; width: 116px; height: 148px; margin-left: -58px; margin-bottom: -58px; }
-  .chibi-link:first-child { margin-left: 0; }
-}
 @media (prefers-reduced-motion: reduce) {
   .chibi-link { transition: none; }
 }
