@@ -166,6 +166,7 @@ async function loadGallery() {
     }, { once: true });
     image.addEventListener("error", () => link.remove(), { once: true });
     link.append(image);
+    fragment.append(link);
     figures.push(link);
     visible++;
   }
