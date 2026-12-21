@@ -178,19 +178,27 @@ async function loadGallery() {
   // Width-first responsive crowd layout: the viewport width sets the stage,
   // while the roster determines how far the stage extends vertically.
   const total = figures.length;
-  const cellSize = 90;
+  // Preserve the established desktop density: at the 198px maximum image
+  // width, the original 90px horizontal cell pitch remains unchanged.
+  const referenceImageWidth = 198;
+  const referenceCellWidth = 90;
   const rowPitch = 0.95;
-  const rowOffsets = Array.from({ length: Math.ceil(total / 2) }, () => Math.random() * 0.8 - 0.4);
+  const rowOffsets = Array.from({ length: total }, () => Math.random() * 0.8 - 0.4);
   const horizontalJitters = Array.from({ length: total }, () => Math.random() * 0.1 - 0.05);
   const verticalJitters = Array.from({ length: total }, () => Math.random() * 0.1 - 0.05);
   const depthJitters = Array.from({ length: total }, () => Math.floor(Math.random() * 100));
 
   function layoutCrowd() {
     const stageWidth = Math.max(280, window.innerWidth - 20);
-    const columns = Math.max(1, Math.floor(stageWidth / cellSize));
+    // Keep this in sync with .chibi-link's clamp(76px, 18cqw, 198px).
+    // Cell pitch now follows the rendered image width instead of remaining
+    // fixed, so narrower figures naturally pack into proportionally tighter cells.
+    const imageWidth = Math.max(76, Math.min(stageWidth * 0.18, referenceImageWidth));
+    const cellWidth = imageWidth * referenceCellWidth / referenceImageWidth;
+    const columns = Math.max(1, Math.floor(stageWidth / cellWidth));
     const rows = Math.ceil(total / columns);
-    const cellWidth = stageWidth / columns;
-    const cellHeight = cellWidth * rowPitch;
+    const cellWidthActual = stageWidth / columns;
+    const cellHeight = cellWidthActual * rowPitch;
     const stageHeight = rows * cellHeight;
 
     grid.style.width = stageWidth + "px";
@@ -200,14 +208,14 @@ async function loadGallery() {
     figures.forEach((figure, index) => {
       const column = index % columns;
       const row = Math.floor(index / columns);
-      const rowOffset = rowOffsets[row] ?? 0;
+      const rowOffset = rowOffsets[row];
       const horizontalJitter = horizontalJitters[index];
       const verticalJitter = verticalJitters[index];
-      const xPixels = (column + 0.5) * cellWidth +
-        rowOffset * cellWidth + horizontalJitter * cellWidth;
+      const xPixels = (column + 0.5) * cellWidthActual +
+        rowOffset * cellWidthActual + horizontalJitter * cellWidthActual;
       const yPixels = (row + 0.5) * cellHeight +
         verticalJitter * cellHeight;
-      const x = Math.max(6, Math.min(94, xPixels / stageWidth * 100));
+      const x = xPixels / stageWidth * 100;
       const y = yPixels / stageHeight * 100;
 
       figure.style.left = x + "%";
