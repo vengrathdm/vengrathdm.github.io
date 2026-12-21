@@ -18,21 +18,33 @@ body { background: #858585; color: #242424; }
 #gallery-count { opacity: .75; font-variant-numeric: tabular-nums; }
 main { padding: 8px 10px 24px; }
 .chibi-grid {
-  display: flex; flex-wrap: wrap; align-items: flex-end; align-content: flex-start;
-  width: min(100%, 1500px); min-height: calc(100vh - 50px); margin-inline: auto;
+  display: grid;
+  grid-template-columns: repeat(3, clamp(76px, 8vw, 126px));
+  grid-auto-rows: clamp(90px, 8.7vw, 138px);
+  align-items: start;
+  align-content: start;
+  width: min(100%, 378px);
+  min-height: calc(100vh - 50px);
+  margin-inline: auto;
   isolation: isolate;
   cursor: default;
 }
 .chibi-link {
-  position: relative; flex: 0 0 clamp(104px, 15vw, 178px);
-  width: clamp(104px, 15vw, 178px); height: clamp(132px, 19vw, 220px);
-  margin: 0 0 -76px -76px; padding: 0;
-  border: 0; outline-offset: -3px;
-  appearance: none; -webkit-appearance: none;
-  background: transparent; cursor: inherit;
+  position: relative;
+  width: clamp(116px, 12vw, 190px);
+  height: clamp(148px, 15vw, 238px);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline-offset: -3px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  cursor: inherit;
   pointer-events: none;
 }
-.chibi-link:first-child { margin-left: 0; }
+.chibi-link:nth-child(3n + 2),
+.chibi-link:nth-child(3n + 3) { margin-left: 0; }
 .chibi-link img {
   display: block; width: 100%; height: 100%;
   object-fit: contain; object-position: center bottom;
