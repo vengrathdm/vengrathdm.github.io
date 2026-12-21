@@ -83,6 +83,7 @@ function applySearch() {
     const matches = !query || name.includes(query);
     figure.classList.toggle("is-dimmed", !matches);
     figure.setAttribute("aria-disabled", matches ? "false" : "true");
+    figure.tabIndex = matches ? 0 : -1;
   }
 }
 
@@ -195,7 +196,7 @@ loadGallery().catch(errorValue => {
 
 // Keep the crowd usable without a mouse.
 grid.addEventListener("keydown", event => {
-  if ((event.key === "Enter" || event.key === " ") && event.target.matches(".chibi-link")) {
+  if ((event.key === "Enter" || event.key === " ") && event.target.matches(".chibi-link") && !event.target.classList.contains("is-dimmed")) {
     event.preventDefault();
     openDossier(event.target.character);
   }
