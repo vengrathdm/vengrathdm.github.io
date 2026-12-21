@@ -53,12 +53,19 @@ document.body.append(figureTooltip);
 
 let hoveredFigure = null;
 let hoverTimer = null;
+let hoveredOriginalZIndex = null;
 
 function clearFigureHover() {
   if (hoverTimer !== null) clearTimeout(hoverTimer);
   hoverTimer = null;
-  if (hoveredFigure) hoveredFigure.classList.remove("is-hovered");
+  if (hoveredFigure) {
+    hoveredFigure.classList.remove("is-hovered");
+    if (hoveredOriginalZIndex !== null) {
+      hoveredFigure.style.zIndex = hoveredOriginalZIndex;
+    }
+  }
   hoveredFigure = null;
+  hoveredOriginalZIndex = null;
   figureTooltip.hidden = true;
 }
 
@@ -70,6 +77,9 @@ function setFigureHover(figure) {
   figure.classList.add("is-hovered");
   hoverTimer = setTimeout(() => {
     if (hoveredFigure !== figure) return;
+    // Raise the figure only after the same 600ms delay as the tooltip.
+    hoveredOriginalZIndex = figure.style.zIndex;
+    figure.style.zIndex = "2147483647";
     tooltipPortrait.src = figure.character.portrait || "";
     tooltipPortrait.hidden = !figure.character.portrait;
     tooltipName.textContent = figure.character.character;
