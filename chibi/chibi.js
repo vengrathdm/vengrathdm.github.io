@@ -197,7 +197,6 @@ async function loadGallery() {
   const rowOffsets = Array.from({ length: total }, () => Math.random() * 0.8 - 0.4);
   const horizontalJitters = Array.from({ length: total }, () => Math.random() * 0.1 - 0.05);
   const verticalJitters = Array.from({ length: total }, () => Math.random() * 0.1 - 0.05);
-  const depthJitters = Array.from({ length: total }, () => Math.floor(Math.random() * 100));
 
   function layoutCrowd() {
     const stageWidth = Math.max(1, grid.clientWidth);
@@ -215,7 +214,7 @@ async function loadGallery() {
     const stageHeight = contentHeight / 0.9;
     const verticalInset = stageHeight * 0.05;
 
-    grid.style.width = stageWidth + "px";
+    grid.style.width = "100%";
     grid.style.height = stageHeight + "px";
     grid.style.aspectRatio = "auto";
 
@@ -234,18 +233,28 @@ async function loadGallery() {
 
       figure.style.left = x + "%";
       figure.style.top = y + "%";
-      figure.style.zIndex = String(Math.floor(y * 10 + depthJitters[index]));
+      // Row is the dominant depth key; within a row, lower displacement wins.
+      const withinRowDepth = Math.floor((verticalJitter + 0.05) * 10000);
+      figure.style.zIndex = String(row * 1000 + withinRowDepth);
       figure.style.transform = "translate(-50%, -50%)";
     });
   }
 
-  layoutCrowd();
-  let resizeTimer = null;
-  window.addEventListener("resize", () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(layoutCrowd, 100);
-  });
   grid.replaceChildren(fragment);
+  layoutCrowd();
+
+  // Observe the grid's actual column width, including changes caused by
+  // viewport resizing or other layout changes that do not emit window resize.
+  let lastStageWidth = grid.clientWidth;
+  const gridResizeObserver = new ResizeObserver(() => {
+    const currentWidth = grid.clientWidth;
+    if (currentWidth !== lastStageWidth) {
+      lastStageWidth = currentWidth;
+      layoutCrowd();
+    }
+  });
+  gridResizeObserver.observe(grid);
+
   applySearch();
   count.textContent = visible + (visible === 1 ? " POSTAĆ" : " POSTACI");
 }
