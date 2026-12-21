@@ -208,7 +208,7 @@ async function loadGallery() {
     const horizontalInset = stageWidth * 0.05;
     const usableWidth = stageWidth - horizontalInset * 2;
     const columns = Math.max(1, Math.floor(usableWidth / nominalCellWidth));
-    const rows = Math.ceil(figures.length / columns);
+    const rows = Math.max(1, Math.ceil(figures.length / columns));
     const cellWidthActual = usableWidth / columns;
     const cellHeight = cellWidthActual * rowPitch;
     const contentHeight = rows * cellHeight;
