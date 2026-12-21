@@ -176,11 +176,10 @@ async function loadGallery() {
     const slot = slots[index % slots.length];
     const x = slot.x + (Math.random() * 14 - 7);
     const y = slot.y + (Math.random() * 12 - 6);
-    const rotation = Math.random() * 14 - 7;
     figure.style.left = x + "%";
     figure.style.top = y + "%";
     figure.style.zIndex = String(Math.floor(y * 10 + Math.random() * 100));
-    figure.style.transform = "translate(-50%, -50%) rotate(" + rotation.toFixed(1) + "deg)";
+    figure.style.transform = "translate(-50%, -50%)";
     fragment.append(figure);
   });
 
