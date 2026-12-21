@@ -182,7 +182,7 @@ async function loadGallery() {
   const total = figures.length;
   const columns = Math.max(1, Math.ceil(Math.sqrt(total * 16 / 9)));
   const rows = Math.ceil(total / columns);
-  const cellSize = 125.4;
+  const cellSize = 112.86;
   const stageWidth = Math.max(Math.min(window.innerWidth - 20, 1100), columns * cellSize);
   const stageHeight = stageWidth * 9 / 16;
   const cellWidth = stageWidth / columns;
