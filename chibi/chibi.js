@@ -190,12 +190,12 @@ async function loadGallery() {
   allFigures = [...figures];
   // Width-first responsive crowd layout: the viewport width sets the stage,
   // while the roster determines how far the stage extends vertically.
-  const total = figures.length;
   // Preserve the established desktop density: at the 198px maximum image
   // width, the original 90px horizontal cell pitch remains unchanged.
   const referenceImageWidth = 198;
   const referenceCellWidth = 90;
   const rowPitch = 1.09725;
+  const total = allFigures.length;
   const rowOffsets = Array.from({ length: total }, () => Math.random() * 0.8 - 0.4);
   const horizontalJitters = Array.from({ length: total }, () => Math.random() * 0.1 - 0.05);
   const verticalJitters = Array.from({ length: total }, () => Math.random() * 0.1 - 0.05);
@@ -209,7 +209,7 @@ async function loadGallery() {
     const horizontalInset = stageWidth * 0.05;
     const usableWidth = stageWidth - horizontalInset * 2;
     const columns = Math.max(1, Math.floor(usableWidth / nominalCellWidth));
-    const rows = Math.ceil(total / columns);
+    const rows = Math.max(1, Math.ceil(figures.length / columns));
     const cellWidthActual = usableWidth / columns;
     const cellHeight = cellWidthActual * rowPitch;
     const contentHeight = rows * cellHeight;
@@ -252,7 +252,7 @@ async function loadGallery() {
   }
 
   function characterIdNumber(character) {
-    const match = String(character.id || "").match(/(\\d+)$/);
+    const match = String(character.id || "").match(/(\d+)$/);
     return match ? Number(match[1]) : Number.MAX_SAFE_INTEGER;
   }
 
