@@ -175,37 +175,32 @@ async function loadGallery() {
     const j = Math.floor(Math.random() * (i + 1));
     [figures[i], figures[j]] = [figures[j], figures[i]];
   }
-  const baseSlots = [
-    { x: 41.4, y: 39.5 }, { x: 50, y: 37.2 }, { x: 58.6, y: 40 },
-    { x: 39.2, y: 49.3 }, { x: 48.8, y: 47.5 }, { x: 59.3, y: 50 },
-    { x: 42, y: 58.2 }, { x: 51.2, y: 59.4 }, { x: 58, y: 57.6 }
-  ];
-
-  // Keep the original compact arrangement for nine figures. As the roster
-  // grows, expand the crowd's footprint and distribute figures across a
-  // progressively finer grid instead of stacking repeated copies at nine spots.
+  // Build a staggered grid whose overall footprint is approximately 16:9.
+  // Coordinates are percentages of the stage; its aspect ratio is accounted
+  // for when choosing the grid dimensions and the footprint height.
   const total = figures.length;
-  const expansion = Math.sqrt(Math.min(1, Math.max(0, (total - 9) / (270 - 9))));
-  const crowdWidth = 20 + 68 * expansion;
-  const crowdHeight = 22 + 62 * expansion;
-  const columns = Math.ceil(Math.sqrt(total * (crowdWidth / crowdHeight)));
+  const crowdWidth = 90;
+  const crowdHeight = 50.6;
+  const columns = Math.max(1, Math.ceil(Math.sqrt(total * 16 / 9)));
   const rows = Math.ceil(total / columns);
-  const positions = total <= 9
-    ? baseSlots.slice(0, total).map(slot => ({
-        x: slot.x + (Math.random() * 2 - 1),
-        y: slot.y + (Math.random() * 2.6 - 1.3)
-      }))
-    : Array.from({ length: total }, (_, index) => {
-        const column = index % columns;
-        const row = Math.floor(index / columns);
-        const cellWidth = crowdWidth / columns;
-        const cellHeight = crowdHeight / rows;
-        return {
-          x: 50 - crowdWidth / 2 + (column + 0.5) * cellWidth + (Math.random() - 0.5) * cellWidth * 0.5,
-          y: 48 - crowdHeight / 2 + (row + 0.5) * cellHeight + (Math.random() - 0.5) * cellHeight * 0.5
-        };
-      });
-
+  const cellWidth = crowdWidth / columns;
+  const cellHeight = crowdHeight / rows;
+  const rowOffsets = Array.from(
+    { length: rows },
+    () => (Math.random() * 0.8 - 0.4) * cellWidth
+  );
+  const positions = Array.from({ length: total }, (_, index) => {
+    const column = index % columns;
+    const row = Math.floor(index / columns);
+    const horizontalJitter = (Math.random() * 0.1 - 0.05) * cellWidth;
+    const verticalJitter = (Math.random() * 0.1 - 0.05) * cellHeight;
+    return {
+      x: 50 - crowdWidth / 2 + (column + 0.5) * cellWidth +
+        rowOffsets[row] + horizontalJitter,
+      y: 48 - crowdHeight / 2 + (row + 0.5) * cellHeight +
+        verticalJitter
+    };
+  });
   figures.forEach((figure, index) => {
     const position = positions[index];
     figure.style.left = position.x + "%";
