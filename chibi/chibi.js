@@ -200,7 +200,7 @@ async function loadGallery() {
   const depthJitters = Array.from({ length: total }, () => Math.floor(Math.random() * 100));
 
   function layoutCrowd() {
-    const stageWidth = Math.max(1, grid.parentElement.clientWidth);
+    const stageWidth = Math.max(1, grid.clientWidth);
     // Keep this in sync with .chibi-link's clamp(76px, 18cqw, 198px).
     // The 5% inset reserves an even perimeter without changing figure size.
     const imageWidth = Math.max(76, Math.min(stageWidth * 0.18, referenceImageWidth));
