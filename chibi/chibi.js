@@ -175,16 +175,21 @@ async function loadGallery() {
     const j = Math.floor(Math.random() * (i + 1));
     [figures[i], figures[j]] = [figures[j], figures[i]];
   }
-  // Build a staggered grid whose overall footprint is approximately 16:9.
-  // Coordinates are percentages of the stage; its aspect ratio is accounted
-  // for when choosing the grid dimensions and the footprint height.
+  // Use a staggered 16:9 grid with enough physical room between cells.
+  // At the maximum chibi width (198px), 132px cells keep horizontal overlap
+  // at or below 40%; the matching 16:9 cell height keeps vertical overlap
+  // below 60%. The stage grows beyond the viewport for large rosters.
   const total = figures.length;
-  const crowdWidth = 90;
-  const crowdHeight = 50.6;
   const columns = Math.max(1, Math.ceil(Math.sqrt(total * 16 / 9)));
   const rows = Math.ceil(total / columns);
-  const cellWidth = crowdWidth / columns;
-  const cellHeight = crowdHeight / rows;
+  const cellSize = 132;
+  const stageWidth = Math.max(Math.min(window.innerWidth - 20, 1100), columns * cellSize);
+  const stageHeight = stageWidth * 9 / 16;
+  const cellWidth = stageWidth / columns;
+  const cellHeight = stageHeight / rows;
+  grid.style.width = stageWidth + "px";
+  grid.style.aspectRatio = "16 / 9";
+
   const rowOffsets = Array.from(
     { length: rows },
     () => (Math.random() * 0.8 - 0.4) * cellWidth
@@ -195,10 +200,10 @@ async function loadGallery() {
     const horizontalJitter = (Math.random() * 0.1 - 0.05) * cellWidth;
     const verticalJitter = (Math.random() * 0.1 - 0.05) * cellHeight;
     return {
-      x: 50 - crowdWidth / 2 + (column + 0.5) * cellWidth +
-        rowOffsets[row] + horizontalJitter,
-      y: 48 - crowdHeight / 2 + (row + 0.5) * cellHeight +
-        verticalJitter
+      x: 50 + ((column + 0.5) * cellWidth + rowOffsets[row] +
+        horizontalJitter - stageWidth / 2) / stageWidth * 100,
+      y: 50 + ((row + 0.5) * cellHeight + verticalJitter -
+        stageHeight / 2) / stageHeight * 100
     };
   });
   figures.forEach((figure, index) => {
