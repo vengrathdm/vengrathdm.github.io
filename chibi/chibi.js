@@ -193,7 +193,7 @@ async function loadGallery() {
   // width, the original 90px horizontal cell pitch remains unchanged.
   const referenceImageWidth = 198;
   const referenceCellWidth = 90;
-  const rowPitch = 1.045;
+  const rowPitch = 1.09725;
   const rowOffsets = Array.from({ length: total }, () => Math.random() * 0.8 - 0.4);
   const horizontalJitters = Array.from({ length: total }, () => Math.random() * 0.1 - 0.05);
   const verticalJitters = Array.from({ length: total }, () => Math.random() * 0.1 - 0.05);
