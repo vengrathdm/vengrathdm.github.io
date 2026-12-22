@@ -206,7 +206,7 @@ async function loadGallery() {
     // The 5% inset reserves an even perimeter without changing figure size.
     const imageWidth = Math.max(76, Math.min(stageWidth * 0.18, referenceImageWidth));
     const nominalCellWidth = imageWidth * referenceCellWidth / referenceImageWidth;
-    const horizontalInset = stageWidth * 0.05;
+    const horizontalInset = stageWidth * 0.10;
     const usableWidth = stageWidth - horizontalInset * 2;
     const columns = Math.max(1, Math.floor(usableWidth / nominalCellWidth));
     const rows = Math.max(1, Math.ceil(figures.length / columns));
