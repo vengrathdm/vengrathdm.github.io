@@ -1,0 +1,286 @@
+/* Darkon: Korona Popiołu — style komponentów WebGL2:
+   1. Flow Tab Bar (#flowDock) — płynny szklany pasek nawigacji głównych widoków na dole ekranu
+   2. Plated Tab Bar (#platedCatHost) — anodowana tacka z chromowaną płytką na sprężynach w Kompendium */
+
+/* ======================================================================
+   1. FLOW TAB BAR — Floating Liquid-Glass Navigation Dock
+   ====================================================================== */
+.flow-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 4px;
+  transform: translate3d(-50%, 0, 0);
+  z-index: 27;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 420ms var(--ease), transform 480ms var(--ease), visibility 0s linear 0s;
+}
+body.is-loading .flow-dock,
+.flow-dock.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(-50%, 26px, 0);
+  transition: opacity 320ms var(--ease), transform 380ms var(--ease), visibility 0s linear 340ms;
+}
+
+.flow-dock__fit {
+  position: relative;
+  overflow: visible;
+}
+.flow-dock__gl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+.flow-dock__stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 960px;
+  height: 280px;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.flow-dock__icon {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 44px;
+  height: 44px;
+  color: #ffffff;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+.flow-dock__icon svg {
+  width: 44px;
+  height: 44px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.flow-dock__label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 120px;
+  text-align: center;
+  font: 500 14px "Geist", system-ui, sans-serif;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  will-change: transform, opacity, filter;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.flow-dock__nav {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.flow-dock__tab {
+  position: absolute;
+  width: 150px;
+  height: 124px;
+  border: 0;
+  border-radius: 46px;
+  background: transparent;
+  color: transparent;
+  cursor: pointer;
+  outline: none;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+.flow-dock__tab:focus-visible {
+  box-shadow: inset 0 0 0 2px rgba(251, 248, 238, 0.45);
+}
+
+/* Fallback if WebGL2 context cannot be created on the dock */
+.flow-dock.is-fallback {
+  bottom: 16px;
+  pointer-events: auto;
+}
+.flow-dock.is-fallback .flow-dock__gl,
+.flow-dock.is-fallback .flow-dock__icon,
+.flow-dock.is-fallback .flow-dock__label { display: none; }
+.flow-dock.is-fallback .flow-dock__fit { width: auto !important; height: auto !important; }
+.flow-dock.is-fallback .flow-dock__stage { position: static; width: auto; height: auto; transform: none !important; pointer-events: auto; }
+.flow-dock.is-fallback .flow-dock__nav {
+  position: static; display: flex; gap: 6px; padding: 6px;
+  background: rgba(15, 11, 8, 0.9); border: 1px solid var(--paper-25); border-radius: 999px; pointer-events: auto;
+}
+.flow-dock.is-fallback .flow-dock__tab {
+  position: static; width: auto; height: auto; padding: 8px 14px;
+  color: var(--paper-70); font-size: 12px; text-transform: uppercase; pointer-events: auto;
+}
+.flow-dock.is-fallback .flow-dock__tab[aria-current="page"] {
+  background: var(--paper); color: var(--ink);
+}
+
+/* Lift bottom-left Hall title on narrow screens so it sits cleanly above the floating Flow Tab Bar */
+@media (max-width: 1180px) {
+  .stage:not(.has-rail) .title {
+    --title-bottom: 128px;
+  }
+  .stage:not(.has-rail) .hint {
+    bottom: 128px;
+  }
+}
+@media (max-width: 767px), (orientation: landscape) and (max-height: 560px) {
+  .flow-dock {
+    bottom: calc(2px + var(--lift, 0px));
+  }
+  .stage:not(.has-rail) .title {
+    --title-bottom: 122px;
+  }
+}
+
+/* ======================================================================
+   2. PLATED TAB BAR — Anodised Tray & Stretchy Dual-Spring Chrome Plate
+   ====================================================================== */
+.plated-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+.plated-bar__wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  max-width: 100%;
+}
+.plated-bar__fit {
+  position: relative;
+  flex: none;
+}
+.plated-bar__gl,
+.plated-bar__ov {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+.plated-bar__grain {
+  position: absolute;
+  inset: 14% 7%;
+  border-radius: 36px;
+  opacity: 0.05;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.plated-bar__nav {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 640px;
+  height: 200px;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.plated-bar__tab {
+  position: absolute;
+  width: 104px;
+  height: 108px;
+  border: 0;
+  border-radius: 30px;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+.plated-bar__tab:focus-visible {
+  outline: 2px solid rgba(233, 237, 242, 0.65);
+  outline-offset: -8px;
+}
+
+/* Synchronized category captions aligned directly under the 5 slots of the anodised tray */
+.plated-bar__captions {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  width: 84%;
+  margin-top: -10px;
+  gap: 4px;
+}
+.plated-bar__cap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 2px;
+  text-align: center;
+  color: var(--paper-50);
+  transition: color 220ms var(--ease);
+}
+.plated-bar__cap.is-hover {
+  color: var(--paper-70);
+}
+.plated-bar__cap.is-active {
+  color: var(--paper);
+}
+.plated-bar__cap-name {
+  font-size: 11px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.plated-bar__cap.is-active .plated-bar__cap-name {
+  color: var(--gold);
+  font-weight: 500;
+}
+.plated-bar__cap-count {
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  color: var(--paper-40);
+}
+.plated-bar__cap.is-active .plated-bar__cap-count {
+  color: var(--paper-70);
+}
+
+/* Toolbar above the Kompendium workspace pairing Plated Tab Bar + Live Search */
+.lore-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 14px 22px 18px;
+  border: 1px solid var(--paper-25);
+  background: rgba(18, 14, 11, 0.9);
+}
+.lore-toolbar__search {
+  flex: 1 1 260px;
+  max-width: 360px;
+  margin-left: auto;
+}
+
+@media (max-width: 860px) {
+  .lore-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px 12px 16px;
+  }
+  .plated-bar {
+    align-items: center;
+    width: 100%;
+  }
+  .lore-toolbar__search {
+    max-width: none;
+    margin-left: 0;
+  }
+  .plated-bar__cap-name {
+    font-size: 9.5px;
+    letter-spacing: 0.01em;
+  }
+}

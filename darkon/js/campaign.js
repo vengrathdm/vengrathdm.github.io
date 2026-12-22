@@ -1,9 +1,15 @@
-/* Darkon: Korona Popiołu — widoki kampanii D&D 5e (Kompendium, Frakcje, Archetypy, Kampania). */
+/* Darkon: Korona Popiołu — kontroler widoków kampanii D&D 5e oraz pasków WebGL2:
+   - Flow Tab Bar (#flowDock): płynna szklana kropla nawigująca między Galerią 3D, Kompendium, Frakcjami, Archetypami i Kampanią
+   - Plated Tab Bar (#platedCatHost): anodowana tacka z chromowaną płytką filtrująca 5 kategorii akt Darkonu */
+
+import { initFlowTabBar } from './flow-bar.js';
+import { initPlatedTabBar } from './plated-bar.js';
 
 const compendium = document.getElementById('compendium');
 const compendiumClose = document.getElementById('compendiumClose');
 const stage = document.getElementById('stage');
-const tabButtons = [...document.querySelectorAll('[data-view-tab]')];
+const overlay = document.getElementById('overlay');
+const flowDockHost = document.getElementById('flowDock');
 const openButtons = [...document.querySelectorAll('[data-open-view]')];
 
 const VALID_VIEWS = new Set(['kompendium', 'frakcje', 'archetypy', 'status']);
@@ -18,6 +24,7 @@ let activeCategory = 'all';
 let searchQuery = '';
 let activeEntryId = null;
 let activeArchetypeId = null;
+let platedBar = null;
 
 function escapeHtml(value) {
   return String(value ?? '')
@@ -26,6 +33,32 @@ function escapeHtml(value) {
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;');
 }
+
+/* ---- Initialize Global Liquid-Glass Flow Tab Bar (#flowDock) ---- */
+const flowBar = initFlowTabBar(flowDockHost, {
+  onSelect(tabId) {
+    if (tabId === 'galeria') {
+      closeCompendium(false);
+    } else if (VALID_VIEWS.has(tabId)) {
+      openCompendium(tabId, false);
+    }
+  },
+});
+
+/* Sync #flowDock visibility: visible in 3D Hall at rest, in Finale, and inside #compendium;
+   tucks away only when #overlay (original painting dialog) is open or mid-film #rail is active while #compendium is closed. */
+function syncFlowDockVisibility() {
+  if (!flowDockHost) return;
+  const overlayOpen = overlay && !overlay.hidden;
+  const compendiumOpen = compendium && !compendium.hidden;
+  const railActive = stage && stage.classList.contains('has-rail');
+  const hide = overlayOpen || (!compendiumOpen && railActive);
+  flowDockHost.classList.toggle('is-hidden', Boolean(hide));
+}
+if (stage) new MutationObserver(syncFlowDockVisibility).observe(stage, { attributes: true, attributeFilter: ['class'] });
+if (overlay) new MutationObserver(syncFlowDockVisibility).observe(overlay, { attributes: true, attributeFilter: ['hidden', 'class'] });
+if (compendium) new MutationObserver(syncFlowDockVisibility).observe(compendium, { attributes: true, attributeFilter: ['hidden', 'class'] });
+syncFlowDockVisibility();
 
 async function ensureDataLoaded() {
   if (loaded) return;
@@ -45,7 +78,7 @@ async function ensureDataLoaded() {
   await loadPromise;
 }
 
-/* ---- 1. Kompendium Lore ---- */
+/* ---- 1. Kompendium Lore + Plated Tab Bar ---- */
 function getFilteredEntries() {
   if (!loreData?.entries) return [];
   const q = searchQuery.trim().toLocaleLowerCase('pl-PL');
@@ -64,26 +97,28 @@ function getFilteredEntries() {
   });
 }
 
-function renderLoreCategories() {
-  const host = document.getElementById('loreCats');
-  if (!host || !loreData?.categories) return;
-  host.innerHTML = loreData.categories.map((cat) => {
-    const count = cat.id === 'all'
-      ? loreData.entries.length
-      : loreData.entries.filter((e) => e.category === cat.id).length;
-    const isActive = cat.id === activeCategory;
-    return `<button type="button" class="lore-cat-btn${isActive ? ' is-active' : ''}" data-lore-cat="${escapeHtml(cat.id)}">
-      <span>${escapeHtml(cat.glyph)} ${escapeHtml(cat.label)}</span>
-      <span>${count}</span>
-    </button>`;
-  }).join('');
+function mountPlatedCategories() {
+  const host = document.getElementById('platedCatHost');
+  if (!host || !loreData?.categories || platedBar) return;
 
-  host.querySelectorAll('[data-lore-cat]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      activeCategory = btn.getAttribute('data-lore-cat') || 'all';
-      renderLoreCategories();
+  const tabs = loreData.categories.slice(0, 5).map((cat) => ({
+    id: cat.id,
+    label: cat.label,
+    fullLabel: cat.fullLabel || cat.label,
+    icon: cat.icon || 'house',
+    count: cat.id === 'all'
+      ? loreData.entries.length
+      : loreData.entries.filter((e) => e.category === cat.id).length,
+  }));
+
+  // Index 2 is "Klątwy" (Księga Imion & Godzina Requiem) -> receives the glowing gold dot
+  platedBar = initPlatedTabBar(host, {
+    tabs,
+    dotTab: 2,
+    onSelect(catId) {
+      activeCategory = catId || 'all';
       renderLoreListAndArticle();
-    });
+    },
   });
 }
 
@@ -98,7 +133,7 @@ function renderLoreListAndArticle() {
 
   if (!entries.length) {
     listHost.innerHTML = '<div style="padding:18px;font-size:13px;color:var(--paper-50);">Brak wpisów spełniających kryteria wyszukiwania.</div>';
-    reader.innerHTML = '<p style="color:var(--paper-60);font-size:14px;">Wyczyść filtr lub wpisz inne hasło, aby wyświetlić akta Darkonu.</p>';
+    reader.innerHTML = '<p style="color:var(--paper-60);font-size:14px;">Wyczyść filtr lub wybierz inną kategorię na chromowanym pasku powyżej.</p>';
     return;
   }
 
@@ -150,9 +185,9 @@ function renderLoreListAndArticle() {
       const tag = btn.getAttribute('data-lore-tag') || '';
       const input = document.getElementById('loreSearchInput');
       activeCategory = 'all';
+      platedBar?.setCategory('all');
       searchQuery = tag;
       if (input) input.value = tag;
-      renderLoreCategories();
       renderLoreListAndArticle();
     });
   });
@@ -304,7 +339,7 @@ function renderStatus() {
 }
 
 function renderAllViews() {
-  renderLoreCategories();
+  mountPlatedCategories();
   renderLoreListAndArticle();
   renderFactions();
   renderArchetypes();
@@ -323,44 +358,50 @@ function renderAllViews() {
 function setActiveTab(viewId) {
   if (!VALID_VIEWS.has(viewId)) viewId = 'kompendium';
   activeView = viewId;
-  tabButtons.forEach((btn) => {
-    const isSel = btn.getAttribute('data-view-tab') === viewId;
-    btn.setAttribute('aria-selected', String(isSel));
-  });
   for (const id of VALID_VIEWS) {
     const sec = document.getElementById(`view-${id}`);
     if (sec) sec.hidden = id !== viewId;
   }
   const body = document.getElementById('compendiumBody');
   if (body) body.scrollTop = 0;
+  if (viewId === 'kompendium') {
+    requestAnimationFrame(() => platedBar?.refreshLayout());
+  }
 }
 
-async function openCompendium(viewId = 'kompendium') {
+async function openCompendium(viewId = 'kompendium', syncDock = true) {
   await ensureDataLoaded();
   setActiveTab(viewId);
+  if (syncDock) flowBar?.setTab(activeView, false);
   if (compendium.hidden) {
     returnFocusEl = document.activeElement;
     compendium.hidden = false;
     document.body.classList.add('is-locked');
     stage.classList.add('is-veiled');
-    requestAnimationFrame(() => compendium.classList.add('is-on'));
+    requestAnimationFrame(() => {
+      compendium.classList.add('is-on');
+      platedBar?.refreshLayout();
+    });
   }
-  compendiumClose.focus({ preventScroll: true });
+  syncFlowDockVisibility();
   history.replaceState(null, '', `#${activeView}`);
 }
 
-function closeCompendium() {
+function closeCompendium(syncDock = true) {
+  if (syncDock) flowBar?.setTab('galeria', false);
   if (!compendium || compendium.hidden) return;
   compendium.classList.remove('is-on');
-  const ov = document.getElementById('overlay');
-  if (!ov || ov.hidden) {
+  if (!overlay || overlay.hidden) {
     document.body.classList.remove('is-locked');
     stage.classList.remove('is-veiled');
   }
   if (location.hash && VALID_VIEWS.has(location.hash.slice(1))) {
     history.replaceState(null, '', location.pathname + location.search);
   }
-  setTimeout(() => { compendium.hidden = true; }, 420);
+  setTimeout(() => {
+    compendium.hidden = true;
+    syncFlowDockVisibility();
+  }, 420);
   if (returnFocusEl && typeof returnFocusEl.focus === 'function') {
     returnFocusEl.focus({ preventScroll: true });
   }
@@ -368,48 +409,27 @@ function closeCompendium() {
 
 openButtons.forEach((btn) => {
   btn.addEventListener('click', () => {
-    openCompendium(btn.getAttribute('data-open-view') || 'kompendium');
-  });
-});
-
-tabButtons.forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const v = btn.getAttribute('data-view-tab') || 'kompendium';
-    setActiveTab(v);
-    history.replaceState(null, '', `#${v}`);
+    openCompendium(btn.getAttribute('data-open-view') || 'kompendium', true);
   });
 });
 
 if (compendiumClose) {
-  compendiumClose.addEventListener('click', closeCompendium);
+  compendiumClose.addEventListener('click', () => closeCompendium(true));
 }
 
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && compendium && !compendium.hidden) {
-    closeCompendium();
-  }
-  if (e.key === 'Tab' && compendium && !compendium.hidden) {
-    const focusables = [...compendium.querySelectorAll('a[href], button:not([disabled]), input:not([disabled])')]
-      .filter((el) => el.offsetParent !== null);
-    if (!focusables.length) return;
-    const first = focusables[0];
-    const last = focusables[focusables.length - 1];
-    if (e.shiftKey && document.activeElement === first) {
-      e.preventDefault();
-      last.focus();
-    } else if (!e.shiftKey && document.activeElement === last) {
-      e.preventDefault();
-      first.focus();
-    }
+    closeCompendium(true);
   }
 });
 
 // Open directly if URL hash targets a campaign view (#kompendium, #frakcje, #archetypy, #status)
 const initialHash = location.hash.replace(/^#/, '');
 if (VALID_VIEWS.has(initialHash)) {
-  openCompendium(initialHash);
+  openCompendium(initialHash, true);
 }
 window.addEventListener('hashchange', () => {
   const h = location.hash.replace(/^#/, '');
-  if (VALID_VIEWS.has(h)) openCompendium(h);
+  if (VALID_VIEWS.has(h)) openCompendium(h, true);
+  else if (h === 'galeria' || h === '') closeCompendium(true);
 });

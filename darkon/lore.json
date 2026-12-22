@@ -1,12 +1,11 @@
 {
   "schemaVersion": 1,
   "categories": [
-    { "id": "all", "label": "Wszystkie akta", "glyph": "◫" },
-    { "id": "azalin", "label": "Azalin Rex", "glyph": "♛" },
-    { "id": "klatwy", "label": "Klątwy i Zjawiska", "glyph": "◷" },
-    { "id": "geografia", "label": "Ziemie Darkonu", "glyph": "◈" },
-    { "id": "frakcje", "label": "Władza i Tajne Służby", "glyph": "⚑" },
-    { "id": "sesja0", "label": "Przewodnik Gracza", "glyph": "✦" }
+    { "id": "all", "label": "Wszystkie", "fullLabel": "Wszystkie akta", "icon": "house", "glyph": "◫" },
+    { "id": "azalin", "label": "Azalin Rex", "fullLabel": "Król-Lisz i Avernus", "icon": "crown", "glyph": "♛" },
+    { "id": "klatwy", "label": "Klątwy", "fullLabel": "Klątwy i Zjawiska", "icon": "bell", "glyph": "◷" },
+    { "id": "geografia", "label": "Ziemie", "fullLabel": "Ziemie Darkonu", "icon": "compass", "glyph": "◈" },
+    { "id": "frakcje", "label": "Władza", "fullLabel": "Władza i Sesja Zero", "icon": "chats-circle", "glyph": "⚑" }
   ],
   "entries": [
     {
@@ -168,7 +167,7 @@
     {
       "id": "lor-przewodnik",
       "title": "Przed Sesją Zero: Jak Zbudować Postać w Darkonie",
-      "category": "sesja0",
+      "category": "frakcje",
       "categoryLabel": "Przewodnik Gracza",
       "summary": "Wskazówki dla graczy: motyw podwójnej biografii, pamiątka odporna na Księgę Imion oraz miejsce drużyny w upadającym imperium.",
       "meta": [
