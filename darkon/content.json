@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "campaign": {
+    "id": "darkon",
+    "title": "Darkon — Korona Popiołu",
+    "subtitle": "Domena Króla-Lisza Azalina Rexa · Ravenloft",
+    "kicker": "D&D 5e · Ravenloft · Domena Grozy · W przygotowaniu",
+    "heroLead": "Trzy płótna w skarbcu Zamku Avernus. Jedno królestwo skute żelaznym prawem, rozdarte godziną Requiem i powoli pożerane przez Mgłę, gdy tron Króla-Lisza stoi pusty.",
+    "pillars": [
+      {
+        "tag": "Pycha Króla-Czarnoksiężnika",
+        "title": "Firan Zal’honan i Żelazne Państwo",
+        "body": "Zanim Mgły uformowały Darkon, Azalin nosił imię Firana Zal’honana — despotycznego arcymaga, który poświęcił własnego syna Irika w imię niezłomnego porządku i nieśmiertelności. W Ravenlofcie zbudował najpotężniejsze, najgęściej zaludnione królestwo Półpłaszczyzny Grozy: monarchię rejestrów, podatków, fałszywych bogów i tajnej policji Kargat."
+      },
+      {
+        "tag": "Zbrodnia Requiem",
+        "title": "Miasto, Które Zapłaciło za Ucieczkę Władcy",
+        "body": "Przez stulecia Azalin traktował całe królestwo wyłącznie jako laboratorium ucieczki z więzienia Mrocznych Mocy. W roku 750 BC jego Aparatura Zagłady w sercu stolicy Il Aluk eksplodowała falą nekrotycznej śmierci — w jednej godzinie przemieniając dziesiątki tysięcy poddanych w świadomych nieumarłych uwięzionych pod Całunem Nekropolii."
+      },
+      {
+        "tag": "Tragiczna Klątwa",
+        "title": "Umysł, Który Nie Pojmie Nowego Zaklęcia",
+        "body": "Mroczne Moce ukarały najbieglejszego czarnoksiężnika wiecznością stagnacji: Azalin Rex nie potrafi nauczyć się żadnej nowej sztuki magicznej, a każda próba rozbicia krat jego domeny obraca w popiół to, co sam wzniósł. Dziś tron w Zamku Avernus stoi opuszczony, nad niebem zamarła złota kometa zwana Łzą Króla, a rozpadający się Darkon czeka na tych, którzy odważą się sięgnąć po prawdę."
+      }
+    ],
+    "factions": [
+      {
+        "id": "kargat",
+        "sigil": "I · TAJNA POLICJA KORONY",
+        "name": "Kargat i Kargatane",
+        "seat": "Zamek Avernus · Ciche Kancelarie w Martira Bay i Nartoku",
+        "leaders": "Nieumarli komisarze Kargatu oraz śmiertelne komórki Kargatane",
+        "status": "Rozbita hierarchia prowadząca czystki w cieniu pustego tronu",
+        "summary": "Tajna służba powołana przez samego Azalina Rexa. W jej wyższych kręgach zasiadają wampiry, likantropy i widmowi inkwizytorzy; na ulicach działają śmiertelni informatorzy Kargatane, kuszeni obietnicą nieśmiertelności.",
+        "agenda": "Utrzymać iluzję, że Dobry Król Azalin nadal patrzy z wież Avernusu, wyłapać dezerterów i odnaleźć zaginionego monarchę, zanim rywalizujący watażkowie rozszarpią domenę.",
+        "playerHook": "Kargat posiada klucze do archiwów Księgi Imion — może być bezlitosnym prześladowcą drużyny lub niebezpiecznym patronem oferującym dostęp do zakazanych akt."
+      },
+      {
+        "id": "wieczny-porzadek",
+        "sigil": "II · KOŚCIÓŁ PAŃSTWOWY",
+        "name": "Wieczny Porządek",
+        "seat": "Bazyliki Popiołu wokół granic Nekropolii i Tempe w Rivalis",
+        "leaders": "Arcylektorzy Grobowych Dzwonów",
+        "status": "Schizma między dogmatykami a kapłanami słyszącymi głosy zza Całunu",
+        "summary": "Oficjalna religia Darkonu zaprojektowana osobiście przez Azalina przed wiekami. Głosi konieczność posłuszeństwa wobec Korony, która rzekomo powstrzymuje mityczną Godzinę Wniebowstąpienia — dzień, w którym umarli pochłoną świat żywych.",
+        "agenda": "Odprawiać nocne liturgie uspokajające granicę Całunu Nekropolii i ukryć przed ludem przerażający fakt: odkąd Il Aluk upadło, wymyśleni bogowie milczą, lecz coś z głębi Nekropolii zaczęło odpowiadać na modlitwy.",
+        "playerHook": "Świątynie Wiecznego Porządku skrywają katakumby pamiętające czasy sprzed rządów Azalina oraz relikwie chroniące przed wyssaniem duszy."
+      },
+      {
+        "id": "pretendenci",
+        "sigil": "III · ROZBITE DWORY",
+        "name": "Pretendenci Rozbitej Korony",
+        "seat": "Nekropolia · Zatoka Martira · Nevuchar Springs",
+        "leaders": "Rycerz Śmierci Darcalus Rex, Madame Eris, Elfi Dwór z Nevuchar",
+        "status": "Zimna wojna na rubieżach kurczącej się krainy",
+        "summary": "Gdy Azalin zniknął po drugim kataklizmie w Zamku Avernus, jedność Darkonu pękła. Zza Całunu przemawia mroczny Darcalus Rex żądający hołdu żywych miast, w Martira Bay nowe porządki zaprowadza tajemnicza Madame Eris, a lasy Nevuchar odcinają trakt królewski.",
+        "agenda": "Zająć arsenały, twierdze graniczne i odłamki Gwiezdnej Iglicy, by ogłosić się nowym Mrocznym Władcą Darkonu — nie rozumiejąc, że korona Azalina jest wyrokiem, nie nagrodą.",
+        "playerHook": "Każdy z pretendentów płaci złotem i przywilejami za ekspedycje w głąb ruin Avernusu oraz za artefakty pozostałe po Aparaturze Requiem."
+      },
+      {
+        "id": "krag-imion",
+        "sigil": "IV · PODZIEMIE PAMIĘCI",
+        "name": "Krąg Prawdziwych Imion",
+        "seat": "Ukryte introligatornie w Sidnarze, Mayvin i podziemiach Boggs",
+        "leaders": "Przebudzeni przybysze, zbiegli kronikarze i przemytnicy Mgły",
+        "status": "Zakonspirowana siatka tropiąca luki w klątwie Darkonu",
+        "summary": "Każdy obcy, który przekracza granicę Darkonu, po kilku tygodniach traci pamięć o dawnej ojczyźnie — kraina dopisuje mu fałszywy życiorys, rodzinny grób i wpis w Księdze Imion. Członkowie Kręgu odkryli sprzeczności we własnych wspomnieniach.",
+        "agenda": "Zabezpieczać przedmioty spoza Mgły, tatuować prawdziwe wspomnienia szyfrem odpornym na magię domeny i dotrzeć do skarbca Avernusu, gdzie spoczywa oryginał Księgi Imion.",
+        "playerHook": "Naturalny sojusznik bohaterów na początku kampanii — to dzięki Kręgowi postacie dowiadują się, że ich darkońska przeszłość została napisana cudzą ręką."
+      }
+    ]
+  },
+  "dossier": [
+    { "label": "System", "value": "D&D 5e · Poziomy 3–13 (gotycka intryga i ekspedycja)" },
+    { "label": "Domena Grozy", "value": "Darkon · Półpłaszczyzna Grozy (Ravenloft)" },
+    { "label": "Główny Antagonista", "value": "Król-Lisz Azalin Rex (Firan Zal’honan)" },
+    { "label": "Oś Fabularna", "value": "Księga Imion, Całun Nekropolii, Łza Króla i Zamek Avernus" },
+    { "label": "Ton Kampanii", "value": "Monumentalny gotyk, tajna policja, skradziona pamięć, ruina imperium" },
+    { "label": "Status", "value": "W przygotowaniu · Przed Sesją Zero" }
+  ],
+  "characters": [],
+  "originArchetypes": [
+    {
+      "id": "arch-wymazany",
+      "title": "Wymazany z Księgi Imion",
+      "role": "Przebudzony Przybysz · Tropiciel Własnego Cienia",
+      "image": "assets/archetypes/wymazany.webp",
+      "hook": "Obudziłeś się w gospodzie nad Zatoką Martira z kompletem darkońskich dokumentów cechowych napisanych Twoim własnym charakterem pisma. Sąsiedzi znają Twoje nazwisko od lat — lecz pod podszewką płaszcza znalazłeś przedmiot ze świata, którego nie ma na żadnej mapie Królestwa.",
+      "equipment": "Pęknięty obcy kompas wskazujący Zamek Avernus, dokument cechowy z pieczęcią korony, dziennik z wyblakłymi stronami",
+      "stolenMemory": "Pamiętasz melodię kołysanki i zapach morza o zupełnie innej barwie, lecz twarz osoby, której obiecałeś powrót, w każdym śnie zasłania szary dym."
+    },
+    {
+      "id": "arch-kargatane",
+      "title": "Dezerter Kargatane",
+      "role": "Były Kurier Tajnej Policji · Powiernik Ostatniej Depeszy",
+      "image": "assets/archetypes/kargatane.webp",
+      "hook": "Przez lata służyłeś śmiertelnemu skrzydłu tajnej policji Azalina, wierząc, że żelazny ład chroni kraj przed chaosem. W noc, gdy nad Avernusem rozbłysła Łza Króla, otrzymałeś zalakowany rozkaz likwidacji wszystkich świadków — z Twoim własnym nazwiskiem na ostatnim wierszu.",
+      "equipment": "Szyfrowany cylinder z laku Kargatu, srebrny sztylet w lasce, trzy fałszywe glejty podróżne",
+      "stolenMemory": "Oddałeś Kargatowi wspomnienie swojego prawdziwego rodzeństwa jako zastaw lojalności — wiesz tylko, że ktoś z Twojej krwi nadal żyje w granicach domeny."
+    },
+    {
+      "id": "arch-kaplan",
+      "title": "Liturg Pustego Ołtarza",
+      "role": "Schizmatyk Wiecznego Porządku · Słuchający Umarłych",
+      "image": "assets/archetypes/kaplan.webp",
+      "hook": "Odprawiałeś nocne egzekwie przy kordonie otaczającym Nekropolię. Odkryłeś tajne pisma dowodzące, że panteon Wiecznego Porządku został wymyślony przez Azalina jako narzędzie posłuszeństwa — a mimo to od miesiąca coś potężnego naprawdę odpowiada zza zielonego Całunu na Twoje modlitwy.",
+      "equipment": "Kadzielnica z czarnym srebrem, brewiarz z dopiskami Firana, fiolka popiołu z mostu Il Aluk",
+      "stolenMemory": "Nie pamiętasz nocy swoich święceń w starej katedrze Il Aluk — na wewnętrznej stronie dłoni nosisz wypalony znak klucza, którego nie ma w żadnym rytuale."
+    },
+    {
+      "id": "arch-ocalaly",
+      "title": "Naznaczony Całunem Nekropolii",
+      "role": "Uchodźca z Il Aluk · Rozszczepiony Między Życiem a Śmiercią",
+      "image": "assets/archetypes/ocalaly.webp",
+      "hook": "Byłeś na kamiennym moście Il Aluk w chwili, gdy Aparatura Requiem uderzyła w stolicę. Przeżyłeś tylko dlatego, że fala nekrotyczna zatrzymała się o krok od Ciebie — ale od tamtej godziny Twój cień porusza się o ułamek sekundy za późno, a umarli traktują Cię jak swojego.",
+      "equipment": "Mosiężna latarnia dusz z zielonkawym płomykiem, odłamek pozłacanego gzymsu z Il Aluk, rękawice kryjące szron na palcach",
+      "stolenMemory": "Ktoś wypchnął Cię poza granicę Całunu w ostatniej sekundzie katastrofy i został po tamtej stronie — pamiętasz uścisk dłoni, lecz nie imię wybawcy."
+    }
+  ],
+  "status": {
+    "badge": "W przygotowaniu · Przed Sesją Zero",
+    "headline": "Tron w Zamku Avernus czeka w cieniu nieruchomej komety",
+    "summary": "Kampania w Darkonie łączy gotycką intrygę polityczną, śledztwo wokół skradzionej tożsamości (Księga Imion) oraz wyprawę przez rozpadające się imperium Króla-Lisza Azalina Rexa — od portowych mgieł Zatoki Martira, przez szpiegowskie sieci Kargatu, aż po martwe ulice Nekropolii i skarbiec Avernusu.",
+    "metrics": [
+      { "value": "3–13", "label": "Zakres poziomów D&D 5e" },
+      { "value": "3 Akty", "label": "Struktura kampanii" },
+      { "value": "751 BC", "label": "Rok Kalendarza Barovii" },
+      { "value": "0", "label": "Rozegranych sesji" }
+    ],
+    "domainTensions": [
+      {
+        "name": "Rozrost Całunu Nekropolii (Dawne Il Aluk)",
+        "percent": 91,
+        "detail": "Granica szmaragdowej strefy śmierci przesuwa się o kilka kroków z każdą bezksiężycową nocą; żywi, którzy wejdą za kordon, rozpadają się na ciało i widmo."
+      },
+      {
+        "name": "Klątwa Księgi Imion (Erozja Pamięci Przybyszów)",
+        "percent": 86,
+        "detail": "Mgły i urzędowe rejestry Darkonu nadpisują wspomnienia obcych w ciągu kilku tygodni, wplatając ich w poddaństwo wobec nieobecnego Króla."
+      },
+      {
+        "name": "Czystki Kargatu i Siatki Kargatane",
+        "percent": 78,
+        "detail": "Nieumarli komisarze gorączkowo polują na każdego, kto bada zniknięcie Azalina lub zbiera odłamki Aparatury Zagłady."
+      },
+      {
+        "name": "Niestabilność Łzy Króla (Gwiezdnej Iglicy)",
+        "percent": 95,
+        "detail": "Złota kometa zatrzymana na niebie nad Avernusem drży przy każdym wstrząsie ziemi — gdy spadnie, Mgły pochłoną cały Darkon."
+      }
+    ],
+    "checklist": [
+      "Wybierz jeden z czterech archetypów darkońskich lub stwórz przybysza spoza Mgły i określ jedno wspomnienie, którego Księga Imion nie zdołała jeszcze całkowicie wymazać.",
+      "Ustal jedną pamiątkę materialną (kompas, list, medalion, bliznę rytualną), która przeczy oficjalnym dokumentom Twojej postaci w rejestrach Królestwa.",
+      "Zdecyduj, jaki stosunek ma Twoja postać do dawnego porządku Azalina: czy lęka się powrotu Króla-Lisza, czy jeszcze bardziej boi się tego, co wypełni próżnię po jego zniknięciu?",
+      "Przygotuj postać na połączenie śledztwa, dyplomacji z niebezpiecznymi frakcjami oraz gotyckich ekspedycji w głąb przeklętych ruin."
+    ],
+    "acts": [
+      {
+        "act": "Akt I · Poziomy 3–6",
+        "title": "Atrament w Księdze Imion",
+        "body": "Przebudzenie w Zatoce Martira. Drużyna odkrywa sprzeczności we własnych życiorysach, wpada na trop zbiegłego kuriera Kargatane i poznaje cenę żelaznego pokoju, na którym Azalin Rex wzniósł swoje imperium."
+      },
+      {
+        "act": "Akt II · Poziomy 6–10",
+        "title": "Za Całunem Nekropolii",
+        "body": "Wyprawa przez rozdarte prowincje Darkonu ku martwej stolicy Il Aluk. Sojusze z rozbitymi dworami, tajemnica fałszywych bogów Wiecznego Porządku i konfrontacja z Rycerzem Śmierci Darcalusem u stóp bezgłowych kolosów."
+      },
+      {
+        "act": "Akt III · Poziomy 10–13",
+        "title": "Zamek Avernus i Łza Króla",
+        "body": "Wejście na czarną grań Avernusu pod nieruchomą kometą. Otwarcie skarbca Księgi Imion, odkrycie prawdziwego planu Firana Zal’honana i ostateczny wybór: pozwolić imperium zapaść się we Mgłę czy zająć miejsce strażnika jego korony."
+      }
+    ]
+  }
+}

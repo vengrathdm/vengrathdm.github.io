@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Darkon: Korona Popiołu — Azalin Rex · Vengrath</title>
+  <meta name="description" content="Trzy płótna w skarbcu Zamku Avernus. Jedno królestwo. Cały żywot imperium Króla-Lisza Azalina Rexa w jednym przewinięciu oraz jawne kompendium kampanii D&amp;D 5e.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Darkon: Korona Popiołu — Azalin Rex · Vengrath">
+  <meta property="og:description" content="Trzy płótna. Jedno królestwo. Cały żywot imperium Króla-Lisza w jednym przewinięciu.">
+  <meta property="og:image" content="assets/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0f0b08">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230f0b08'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23fbf8ee' stroke-opacity='.45'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23c9a468'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/cormorant-unicase-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/cormorant-unicase-latin-ext-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/geist-full-300.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css?v=1">
+  <link rel="stylesheet" href="css/hero3d-responsive.css?v=1">
+  <link rel="stylesheet" href="css/campaign.css?v=1">
+  <style>
+    .scroll { height: 1450vh; }
+    .no-gl { position: fixed; inset: 0; z-index: 31; display: none; place-items: center; text-align: center; background: var(--ink); color: var(--paper-70); padding: 24px; }
+    .no-gl.is-on { display: grid; }
+  </style>
+</head>
+<body class="is-loading" data-cursor-mode="native">
+  <!-- Preloader -->
+  <div class="preloader" id="preloader" role="status" aria-live="polite">
+    <p class="preloader__top caps">Zamek Avernus · Kronika Darkonu, 579–751 BC</p>
+    <div class="preloader__frame" id="preFrame">
+      <p class="preloader__title display">Darkon<br>Korona Popiołu</p>
+    </div>
+    <div class="preloader__enter" id="preEnter" hidden>
+      <button class="btn-frame display" id="enterBtn" type="button">Wkrocz</button>
+      <button class="sound caps" type="button" data-sound-toggle aria-pressed="true">
+        <span class="sound__bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span data-sound-label>Dźwięk [wł.]</span>
+      </button>
+    </div>
+    <p class="preloader__count caps" id="preCount">000</p>
+    <p class="preloader__status caps" id="preStatus">Panowanie</p>
+    <p class="preloader__hint caps" id="preHint" hidden>Najlepiej na dużym ekranie. Przewijaj powoli.</p>
+  </div>
+
+  <!-- Fixed 3D Stage -->
+  <main class="stage" id="stage">
+    <canvas class="stage__canvas" id="gl" aria-hidden="true"></canvas>
+    <div class="fade fade--top" aria-hidden="true"></div>
+    <div class="fade fade--bottom" aria-hidden="true"></div>
+
+    <header class="header">
+      <nav class="header__nav caps" aria-label="Nawigacja kampanii Darkon">
+        <a class="header__home" href="/" aria-label="Powrót do strony głównej Vengrath">← Vengrath</a>
+        <span class="header__sep" aria-hidden="true">·</span>
+        <button class="header__link" type="button" data-open-view="kompendium">Kompendium</button>
+        <button class="header__link" type="button" data-open-view="frakcje">Frakcje</button>
+        <button class="header__link" type="button" data-open-view="archetypy">Archetypy</button>
+        <button class="header__link" type="button" data-open-view="status">Kampania</button>
+        <button class="header__link header__link--mobile" type="button" data-open-view="kompendium">Akta kampanii</button>
+      </nav>
+
+      <a class="header__logo display" href="#top" id="logo" aria-label="Darkon: Korona Popiołu — powrót na początek">Darkon<br>Korona Popiołu</a>
+
+      <button class="sound caps" type="button" data-sound-toggle aria-pressed="true">
+        <span class="sound__bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span data-sound-label>Dźwięk [wł.]</span>
+      </button>
+    </header>
+
+    <!-- Painting card (top right) -->
+    <button class="card" id="card" type="button" aria-label="Zobacz oryginalne płótno z galerii Avernusu">
+      <span class="card__img"><img id="cardImg" alt="" src="assets/paintings/consummation-thumb.webp"></span>
+      <span class="card__cap" id="cardCap">I/III, Żelazna Korona, 749 BC</span>
+    </button>
+
+    <!-- Scene texts rendered by js/hero3d.js from js/content3d.js -->
+    <div class="titles" id="titles"></div>
+    <div class="bodies" id="bodies"></div>
+    <div class="centers" id="centers"></div>
+
+    <div class="finale-actions" id="finaleActions">
+      <button class="btn-frame btn-frame--center display" id="againBtn" type="button">Obejrzyj ponownie</button>
+    </div>
+
+    <!-- Chapter rail (bottom left) -->
+    <nav class="rail" id="rail" aria-label="Rozdziały tryptyku">
+      <button class="rail__item" type="button" data-chapter="0">
+        <span class="rail__line"><i></i></span>
+        <span class="rail__row">
+          <img class="rail__thumb" alt="" src="assets/paintings/consummation-thumb.webp">
+          <span class="rail__view">Zobacz płótno</span>
+          <span class="rail__text"><span class="rail__meta">I/III — Zmierzch</span><span class="rail__name">749 BC<br>Żelazna Korona</span></span>
+        </span>
+      </button>
+      <button class="rail__item" type="button" data-chapter="1">
+        <span class="rail__line"><i></i></span>
+        <span class="rail__row">
+          <img class="rail__thumb" alt="" src="assets/paintings/destruction-thumb.webp">
+          <span class="rail__view">Zobacz płótno</span>
+          <span class="rail__text"><span class="rail__meta">II/III — Burza</span><span class="rail__name">750 BC<br>Godzina Requiem</span></span>
+        </span>
+      </button>
+      <button class="rail__item" type="button" data-chapter="2">
+        <span class="rail__line"><i></i></span>
+        <span class="rail__row">
+          <img class="rail__thumb" alt="" src="assets/paintings/desolation-thumb.webp">
+          <span class="rail__view">Zobacz płótno</span>
+          <span class="rail__text"><span class="rail__meta">III/III — Kometa</span><span class="rail__name">751 BC<br>Całun i Łza Króla</span></span>
+        </span>
+      </button>
+    </nav>
+
+    <p class="hint caps" id="hint">Przewijaj, aby<br><span id="hintWord">wkroczyć w płótno</span></p>
+  </main>
+
+  <!-- Original painting overlay -->
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="ovTitle" hidden>
+    <button class="overlay__close caps" type="button" id="ovClose">Zamknij <span>(Esc)</span></button>
+    <div class="overlay__left">
+      <p class="overlay__year" id="ovYear"></p>
+      <h2 class="overlay__title display" id="ovTitle"></h2>
+      <p class="overlay__label" id="ovLabel"></p>
+    </div>
+    <figure class="overlay__figure"><img id="ovImg" src="assets/paintings/consummation.webp" alt=""></figure>
+    <div class="overlay__right" id="ovText"></div>
+    <p class="overlay__note" id="ovNote">Oryginalne płótno ze skarbca Zamku Avernus. Podróż, przez którą przewijasz, jest wizją zapisanej w nim klątwy.</p>
+    <button class="sound sound--overlay caps" type="button" data-sound-toggle aria-pressed="true">
+      <span class="sound__bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span data-sound-label>Dźwięk [wł.]</span>
+    </button>
+  </div>
+
+  <!-- Full Vengrath Campaign Views Overlay (Kompendium, Frakcje, Archetypy, Status) -->
+  <div class="compendium" id="compendium" role="dialog" aria-modal="true" aria-labelledby="compendiumTitle" hidden>
+    <header class="compendium__header">
+      <div class="compendium__brand">
+        <a class="compendium__home caps" href="/">← Vengrath</a>
+        <span class="compendium__kicker caps">Ravenloft · Domena Azalina Rexa</span>
+        <h2 class="compendium__title display" id="compendiumTitle">Darkon — Akta Kampanii</h2>
+      </div>
+
+      <div class="compendium__tabs" role="tablist" aria-label="Widoki kampanii Darkon">
+        <button class="compendium__tab caps" type="button" role="tab" data-view-tab="kompendium" aria-selected="true">Kompendium</button>
+        <button class="compendium__tab caps" type="button" role="tab" data-view-tab="frakcje" aria-selected="false">Frakcje</button>
+        <button class="compendium__tab caps" type="button" role="tab" data-view-tab="archetypy" aria-selected="false">Archetypy</button>
+        <button class="compendium__tab caps" type="button" role="tab" data-view-tab="status" aria-selected="false">Kampania</button>
+      </div>
+
+      <div class="compendium__actions">
+        <button class="sound caps" type="button" data-sound-toggle aria-pressed="true">
+          <span class="sound__bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span data-sound-label>Dźwięk [wł.]</span>
+        </button>
+        <button class="compendium__close caps" type="button" id="compendiumClose">Galeria 3D <span>(Esc)</span></button>
+      </div>
+    </header>
+
+    <div class="compendium__body" id="compendiumBody">
+      <!-- 1. KOMPENDIUM LORE -->
+      <section class="cview" id="view-kompendium" role="tabpanel" aria-label="Kompendium Darkonu">
+        <div class="cview__intro">
+          <p class="cview__eyebrow caps">Archiwum Jawne · Przed Sesją Zero</p>
+          <h3 class="cview__heading display">Kompendium Darkonu</h3>
+          <p class="cview__lead">Jawne zapiski dla graczy o Królu-Liszu Azalinie Rexie, Księdze Imion wymazującej pamięć przybyszów, zagładzie Il Aluk i nieruchomej komecie nad Zamkiem Avernus.</p>
+        </div>
+
+        <div class="lore-grid">
+          <aside class="lore-sidebar" aria-label="Kategorie akt">
+            <label class="lore-search">
+              <span class="caps lore-search__label">Szukaj w aktach</span>
+              <input id="loreSearchInput" type="search" placeholder="np. Azalin, Księga Imion, Martira…" autocomplete="off">
+            </label>
+            <div class="lore-cats" id="loreCats"></div>
+          </aside>
+
+          <div class="lore-list-pane" aria-label="Spis haseł">
+            <div class="lore-list-pane__head caps">
+              <span>Hasła archiwalne</span>
+              <span id="loreCountBadge">0</span>
+            </div>
+            <div class="lore-list" id="loreEntryList"></div>
+          </div>
+
+          <article class="lore-article" id="loreReader" aria-live="polite"></article>
+        </div>
+      </section>
+
+      <!-- 2. FRAKCJE I DWORY -->
+      <section class="cview" id="view-frakcje" role="tabpanel" aria-label="Frakcje i tajne służby" hidden>
+        <div class="cview__intro">
+          <p class="cview__eyebrow caps">Siły Rozbitego Królestwa · Rok 751 BC</p>
+          <h3 class="cview__heading display">Frakcje i Dwory Darkonu</h3>
+          <p class="cview__lead">Odkąd tron w Zamku Avernus zamilkł, dawny aparat terroru, państwowy kościół umarłych i samozwańczy pretendenci walczą o dziedzictwo Króla-Lisza.</p>
+        </div>
+        <div class="factions-grid" id="factionsGrid"></div>
+      </section>
+
+      <!-- 3. ARCHETYPY POSTACI -->
+      <section class="cview" id="view-archetypy" role="tabpanel" aria-label="Archetypy postaci graczy" hidden>
+        <div class="cview__intro">
+          <p class="cview__eyebrow caps">Pochodzenia Bohaterów · D&amp;D 5e</p>
+          <h3 class="cview__heading display">Archetypy Skradzionej Pamięci</h3>
+          <p class="cview__lead">Cztery punkty wyjścia dla postaci rozpoczynających kampanię w Darkonie. Każdy bohater nosi w sobie ślad dawnego życia, którego Księga Imion nie zdołała do końca wymazać.</p>
+        </div>
+        <div class="archetypes-layout">
+          <div class="archetypes-cards" id="archetypesCards"></div>
+          <aside class="archetype-detail" id="archetypeDetail" aria-live="polite"></aside>
+        </div>
+      </section>
+
+      <!-- 4. KAMPANIA / STATUS -->
+      <section class="cview" id="view-status" role="tabpanel" aria-label="Status i założenia kampanii" hidden>
+        <div class="status-hero" id="statusHero"></div>
+
+        <div class="pillars-row" id="pillarsRow"></div>
+
+        <div class="status-columns">
+          <section class="status-box">
+            <p class="status-box__tag caps">Rejestr Domeny</p>
+            <h4 class="status-box__title display">Dossier Kampanii</h4>
+            <dl class="dossier-dl" id="dossierDl"></dl>
+          </section>
+
+          <section class="status-box">
+            <p class="status-box__tag caps">Zegar Zagłady</p>
+            <h4 class="status-box__title display">Napięcia Domeny</h4>
+            <div class="tensions-stack" id="tensionsStack"></div>
+          </section>
+        </div>
+
+        <div class="status-columns">
+          <section class="status-box">
+            <p class="status-box__tag caps">Przygotowanie Drużyny</p>
+            <h4 class="status-box__title display">Przed Sesją Zero</h4>
+            <ol class="checklist-ol" id="checklistOl"></ol>
+          </section>
+
+          <section class="status-box">
+            <p class="status-box__tag caps">Struktura Opowieści</p>
+            <h4 class="status-box__title display">Trzy Akty Kampanii</h4>
+            <div class="acts-stack" id="actsStack"></div>
+          </section>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Custom Museum Cursor -->
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <svg viewBox="0 0 16 16" fill="none">
+      <circle class="cursor__ring" cx="8" cy="8" r="7.75" stroke="#FBF8EE" stroke-opacity="0.25" stroke-width="0.5"></circle>
+      <circle class="cursor__dot" cx="8" cy="8" r="2" fill="#FBF8EE"></circle>
+    </svg>
+    <span class="cursor__touch"><img src="assets/ui/cursor-cross.svg" width="9" height="9" alt=""><span>Proszę nie dotykać płótna!</span></span>
+  </div>
+
+  <!-- Scroll timeline height -->
+  <div class="scroll" id="top" aria-hidden="true"></div>
+
+  <!-- WebGL 2 Fallback -->
+  <div class="no-gl caps" id="noGl"><p>Ta strona wymaga WebGL 2.<br>Otwórz ją w aktualnej przeglądarce ze wsparciem akceleracji 3D.</p></div>
+
+  <script type="module" src="js/hero3d.js?v=1"></script>
+  <script type="module" src="js/campaign.js?v=1"></script>
+</body>
+</html>
