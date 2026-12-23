@@ -286,11 +286,18 @@ async function loadGallery() {
     // Silhouette extraction is deliberately detached from image display.
     // The figure is usable by keyboard immediately; pointer hit-testing
     // becomes available as soon as its alpha mask finishes.
-    makeAlphaMask(image).then(mask => {
-      image.alphaMask = mask;
-    }).catch(maskError => {
-      console.warn("Could not prepare hit mask for " + character.id, maskError);
-    });
+    const prepareMask = () => {
+      makeAlphaMask(image).then(mask => {
+        image.alphaMask = mask;
+      }).catch(maskError => {
+        console.warn("Could not prepare hit mask for " + character.id, maskError);
+      });
+    };
+    if ("requestIdleCallback" in window) {
+      window.requestIdleCallback(prepareMask, { timeout: 1500 });
+    } else {
+      window.setTimeout(prepareMask, 0);
+    }
     return link;
   }
 
