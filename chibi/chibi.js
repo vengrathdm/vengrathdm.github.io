@@ -28,18 +28,22 @@ function openDossier(character) {
 // Build a compact alpha mask for each transparent WebP. Pointer hits are
 // tested against the actual non-transparent pixels, not the image rectangle.
 async function makeAlphaMask(image) {
-  await image.decode();
+  // Pointer hit-testing only needs a coarse silhouette. Downsampling here
+  // avoids allocating and scanning a full-resolution RGBA buffer per figure.
+  const scale = Math.min(1, 128 / image.naturalWidth, 164 / image.naturalHeight);
+  const width = Math.max(1, Math.round(image.naturalWidth * scale));
+  const height = Math.max(1, Math.round(image.naturalHeight * scale));
   const canvas = document.createElement("canvas");
-  canvas.width = image.naturalWidth;
-  canvas.height = image.naturalHeight;
+  canvas.width = width;
+  canvas.height = height;
   const context = canvas.getContext("2d", { willReadFrequently: true });
-  context.drawImage(image, 0, 0);
-  const rgba = context.getImageData(0, 0, canvas.width, canvas.height).data;
-  const mask = new Uint8Array(canvas.width * canvas.height);
+  context.drawImage(image, 0, 0, width, height);
+  const rgba = context.getImageData(0, 0, width, height).data;
+  const mask = new Uint8Array(width * height);
   for (let i = 0, p = 3; i < mask.length; i++, p += 4) {
     mask[i] = rgba[p] > 24 ? 1 : 0;
   }
-  return { width: canvas.width, height: canvas.height, mask };
+  return { width, height, mask };
 }
 
 const figureTooltip = document.createElement("div");
@@ -322,6 +326,7 @@ async function loadGallery() {
     layoutCrowd();
     applySearch();
     count.textContent = figures.length + (figures.length === 1 ? " POSTAĆ" : " POSTACI");
+    grid.setAttribute("aria-busy", "false");
   }
 
   sortSelect.addEventListener("change", renderGalleryView);
@@ -350,6 +355,7 @@ async function loadGallery() {
 loadGallery().catch(errorValue => {
   console.error("Nie udało się wczytać galerii chibi:", errorValue);
   count.textContent = "BŁĄD";
+  grid.setAttribute("aria-busy", "false");
   error.hidden = false;
 });
 
