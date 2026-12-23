@@ -130,6 +130,12 @@ dockToggle.addEventListener("click",()=>{const pinned=dock.classList.toggle("is-
 document.addEventListener("keydown",event=>{if(event.key==="Escape"&&dock.classList.contains("is-pinned")){dock.classList.remove("is-pinned");dockToggle.setAttribute("aria-expanded","false");dockToggle.focus();}});
 filterReset.addEventListener("click",()=>{currentSort="chronology";currentFilterType="none";currentFilterValue="";search.value="";renderSortOptions();renderFilterTypes();populateFilterValues();renderGalleryView();});
 
+// Render the dock controls immediately; character-dependent values are
+// populated once the roster data has loaded.
+renderSortOptions();
+renderFilterTypes();
+renderFilterValues([]);
+
 // Spatial buckets keep pointer hit-testing proportional to the few figures
 // near the pointer, rather than scanning the entire gallery on every move.
 const HIT_BUCKET_SIZE = 256;
@@ -398,8 +404,6 @@ async function loadGallery() {
     grid.setAttribute("aria-busy", "false");
   }
 
-  renderSortOptions();
-  renderFilterTypes();
   populateFilterValues();
   renderGalleryView();
 
