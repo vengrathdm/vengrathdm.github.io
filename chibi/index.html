@@ -13,14 +13,18 @@
   <link rel="stylesheet" href="./chibi.css">
 </head>
 <body>
-  <header class="gallery-header">
-    <a href="/hof/" aria-label="Powrót do Hall of Fame">HALL OF FAME</a>
-    <label class="gallery-search"><span class="sr-only">Szukaj postaci</span><input id="character-search" type="search" placeholder="SZUKAJ POSTACI..." autocomplete="off" spellcheck="false"></label>
-    <label class="gallery-control"><span>SORTUJ</span><select id="character-sort" aria-label="Sortuj postacie"><option value="chronology">Chronology</option><option value="player">Player</option><option value="random">Random</option><option value="race">Race</option><option value="class">Class</option></select></label>
-    <label class="gallery-control"><span>FILTER</span><select id="filter-type" aria-label="Rodzaj filtra"><option value="none">Wszystkie postacie</option><option value="campaign">Campaign</option><option value="class">Class</option><option value="race">Race</option></select></label>
-    <label class="gallery-control gallery-filter-value"><span class="sr-only">Wartość filtra</span><select id="filter-value" aria-label="Wartość filtra" disabled><option value="">Wybierz...</option></select></label>
-    <span id="gallery-count" aria-live="polite">ŁADOWANIE</span>
-  </header>
+  <header class="gallery-header"><a href="/hof/" aria-label="Powrót do Hall of Fame">HALL OF FAME</a><span class="gallery-header-caption">CHIBI ARCHIVE</span></header>
+  <aside class="gallery-dock" id="gallery-dock" aria-label="Gallery controls">
+    <button class="dock-rail" id="dock-toggle" type="button" aria-expanded="false" aria-controls="dock-content"><span class="dock-rail-mark" aria-hidden="true"></span><span class="dock-rail-label">FILTERS</span><span class="dock-rail-count" id="gallery-count" aria-live="polite">ŁADOWANIE</span></button>
+    <div class="dock-content" id="dock-content">
+      <div class="dock-heading"><span>GALLERY CONTROL</span><span class="dock-live">LIVE</span></div>
+      <label class="dock-search"><span>SEARCH CHARACTER</span><input id="character-search" type="search" placeholder="Type a name..." autocomplete="off" spellcheck="false"></label>
+      <section class="dock-section"><h2>SORT ORDER</h2><div class="dock-button-grid" id="sort-options"></div></section>
+      <section class="dock-section"><h2>FILTER BY</h2><div class="dock-button-grid" id="filter-types"></div></section>
+      <section class="dock-section"><h2>SELECT VALUE</h2><div class="dock-value-list" id="filter-values"><span class="dock-empty">Choose a filter category.</span></div></section>
+      <button class="dock-reset" id="filter-reset" type="button">RESET ALL FILTERS</button>
+    </div>
+  </aside>
   <main>
     <div id="chibi-grid" class="chibi-grid" aria-label="Galeria postaci" aria-busy="true"></div>
     <p id="gallery-error" class="gallery-error" hidden>Nie udało się wczytać galerii.</p>
