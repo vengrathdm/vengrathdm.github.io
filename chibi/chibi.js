@@ -229,10 +229,10 @@ async function loadGallery() {
   allFigures = [...figures];
   // Width-first responsive crowd layout: the viewport width sets the stage,
   // while the roster determines how far the stage extends vertically.
-  // Preserve the established desktop density: at the 198px maximum image
-  // width, the original 90px horizontal cell pitch remains unchanged.
+  // Keep the established image size while reducing horizontal cell pitch
+  // by 10%: 90px -> 81px at the 198px maximum image width.
   const referenceImageWidth = 198;
-  const referenceCellWidth = 90;
+  const referenceCellWidth = 81;
   const rowPitch = 1.09725;
   const total = allFigures.length;
   const rowOffsets = Array.from({ length: total }, () => Math.random() * 0.8 - 0.4);
