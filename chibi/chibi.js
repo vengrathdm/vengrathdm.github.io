@@ -155,8 +155,8 @@ function renderFilterValues(values){
   for(const value of matches){
     filterValues.append(makeDockOption(value,value,currentFilterValue===value,next=>{
       currentFilterValue=currentFilterValue===next?"":next;
-      renderFilterValues(values);
-      renderGalleryView();
+      renderFilterValues(availableFilterValues);
+      refreshGalleryView();
     }));
   }
 }
