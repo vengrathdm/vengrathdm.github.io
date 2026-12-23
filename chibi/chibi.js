@@ -153,7 +153,6 @@ function hitFigure(clientX, clientY) {
   if (!figures) return null;
   for (let i = figures.length - 1; i >= 0; i--) {
     const figure = figures[i];
-  for (const figure of figures) {
     const rect = figure.getBoundingClientRect();
     if (clientX < rect.left || clientX >= rect.right ||
         clientY < rect.top || clientY >= rect.bottom) continue;
