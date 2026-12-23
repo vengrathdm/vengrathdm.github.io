@@ -513,11 +513,9 @@ async function loadGallery() {
   populateFilterValues();
   renderGalleryView();
 
-  // The full roster is now decoded and laid out. Build hitboxes once, then
-  // attach pointer and keyboard interaction handlers.
+  // Final ordering and layout have changed; refresh the spatial hit index.
+  // Event handlers were attached before loading so early figures were usable.
   rebuildHitIndex();
-  interactionsEnabled = true;
-  enableGalleryInteractions();
 
   // Observe the grid's actual column width, including changes caused by
   // viewport resizing or other layout changes that do not emit window resize.
