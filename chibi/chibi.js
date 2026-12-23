@@ -134,6 +134,7 @@ filterReset.addEventListener("click",()=>{currentSort="chronology";currentFilter
 // near the pointer, rather than scanning the entire gallery on every move.
 const HIT_BUCKET_SIZE = 256;
 const hitBuckets = new Map();
+let interactionsEnabled = false;
 
 function rebuildHitIndex() {
   hitBuckets.clear();
@@ -182,21 +183,33 @@ function hitFigure(clientX, clientY) {
   return null;
 }
 
-grid.addEventListener("pointerdown", event => {
-  const figure = hitFigure(event.clientX, event.clientY);
-  if (!figure) return;
-  event.preventDefault();
-  openDossier(figure.character);
-});
-grid.addEventListener("pointermove", event => {
-  const figure = hitFigure(event.clientX, event.clientY);
-  grid.classList.toggle("over-figure", Boolean(figure));
-  setFigureHover(figure);
-});
-grid.addEventListener("pointerleave", () => {
-  grid.classList.remove("over-figure");
-  clearFigureHover();
-});
+function enableGalleryInteractions() {
+  grid.addEventListener("pointerdown", event => {
+    if (!interactionsEnabled) return;
+    const figure = hitFigure(event.clientX, event.clientY);
+    if (!figure) return;
+    event.preventDefault();
+    openDossier(figure.character);
+  });
+  grid.addEventListener("pointermove", event => {
+    if (!interactionsEnabled) return;
+    const figure = hitFigure(event.clientX, event.clientY);
+    grid.classList.toggle("over-figure", Boolean(figure));
+    setFigureHover(figure);
+  });
+  grid.addEventListener("pointerleave", () => {
+    grid.classList.remove("over-figure");
+    clearFigureHover();
+  });
+  grid.addEventListener("keydown", event => {
+    if ((event.key === "Enter" || event.key === " ") &&
+        event.target.matches(".chibi-link") &&
+        !event.target.classList.contains("is-dimmed")) {
+      event.preventDefault();
+      openDossier(event.target.character);
+    }
+  });
+}
 
 async function loadGallery() {
   const charactersResponse = await fetch("/core/data/characters.json");
@@ -210,7 +223,7 @@ async function loadGallery() {
   let figures = [];
   let allFigures = [];
 
-  const loadedFigures = await Promise.all(uniqueCharacters.map(async character => {
+  async function loadCharacterFigure(character) {
     const imagePath = "/core/chibi/" + character.id + ".webp";
     const image = new Image();
     image.alt = "";
@@ -221,19 +234,29 @@ async function loadGallery() {
       await image.decode();
       image.alphaMask = await makeAlphaMask(image);
     } catch (imageError) {
-      // Missing chibi files are expected while the gallery is being populated.
       return null;
     }
-
     const link = document.createElement("button");
     link.className = "chibi-link";
     link.type = "button";
     link.character = character;
-    link.tabIndex = 0;
+    link.tabIndex = -1;
     link.setAttribute("aria-label", "Otwórz dossier: " + character.character);
     link.append(image);
     return link;
-  }));
+  }
+
+  // Load a small roster-ordered batch at a time to cap concurrent decodes
+  // and alpha-mask work while preserving canonical character order.
+  const loadedFigures = [];
+  const LOAD_BATCH_SIZE = 4;
+  for (let start = 0; start < uniqueCharacters.length; start += LOAD_BATCH_SIZE) {
+    const batch = uniqueCharacters.slice(start, start + LOAD_BATCH_SIZE);
+    const results = await Promise.all(batch.map(loadCharacterFigure));
+    loadedFigures.push(...results);
+    const completed = Math.min(start + batch.length, uniqueCharacters.length);
+    galleryCount.textContent = "LOADING " + completed + " / " + uniqueCharacters.length;
+  }
 
   for (const figure of loadedFigures) {
     if (!figure) continue;
@@ -295,7 +318,7 @@ async function loadGallery() {
       figure.style.zIndex = String(row * 1000 + withinRowDepth);
       figure.style.transform = "translate(-50%, -50%)";
     });
-    rebuildHitIndex();
+    if (interactionsEnabled) rebuildHitIndex();
   }
 
   function shuffle(items) {
@@ -380,6 +403,12 @@ async function loadGallery() {
   populateFilterValues();
   renderGalleryView();
 
+  // The full roster is now decoded and laid out. Build hitboxes once, then
+  // attach pointer and keyboard interaction handlers.
+  rebuildHitIndex();
+  interactionsEnabled = true;
+  enableGalleryInteractions();
+
   // Observe the grid's actual column width, including changes caused by
   // viewport resizing or other layout changes that do not emit window resize.
   let lastStageWidth = grid.clientWidth;
@@ -401,10 +430,3 @@ loadGallery().catch(errorValue => {
   error.hidden = false;
 });
 
-// Keep the crowd usable without a mouse.
-grid.addEventListener("keydown", event => {
-  if ((event.key === "Enter" || event.key === " ") && event.target.matches(".chibi-link") && !event.target.classList.contains("is-dimmed")) {
-    event.preventDefault();
-    openDossier(event.target.character);
-  }
-});
