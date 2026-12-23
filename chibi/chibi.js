@@ -114,10 +114,45 @@ function applySearch() {
 
 search.addEventListener("input", applySearch);
 
+// Spatial buckets keep pointer hit-testing proportional to the few figures
+// near the pointer, rather than scanning the entire gallery on every move.
+const HIT_BUCKET_SIZE = 256;
+const hitBuckets = new Map();
+
+function rebuildHitIndex() {
+  hitBuckets.clear();
+  for (const figure of grid.querySelectorAll(".chibi-link")) {
+    const rect = figure.getBoundingClientRect();
+    const left = rect.left + window.scrollX;
+    const top = rect.top + window.scrollY;
+    const right = left + rect.width;
+    const bottom = top + rect.height;
+    const minX = Math.floor(left / HIT_BUCKET_SIZE);
+    const maxX = Math.floor(right / HIT_BUCKET_SIZE);
+    const minY = Math.floor(top / HIT_BUCKET_SIZE);
+    const maxY = Math.floor(bottom / HIT_BUCKET_SIZE);
+    for (let by = minY; by <= maxY; by++) {
+      for (let bx = minX; bx <= maxX; bx++) {
+        const key = bx + ":" + by;
+        let bucket = hitBuckets.get(key);
+        if (!bucket) hitBuckets.set(key, bucket = []);
+        bucket.push(figure);
+      }
+    }
+  }
+}
+
 function hitFigure(clientX, clientY) {
-  // Reverse DOM order: the visually uppermost figure wins overlapping hits.
-  const figures = [...grid.querySelectorAll(".chibi-link")].reverse();
-  for (const figure of figures) {
+  const pageX = clientX + window.scrollX;
+  const pageY = clientY + window.scrollY;
+  const key = Math.floor(pageX / HIT_BUCKET_SIZE) + ":" +
+    Math.floor(pageY / HIT_BUCKET_SIZE);
+  // Buckets are populated in DOM order; reverse preserves the previous
+  // topmost-first hit-testing behavior.
+  const figures = hitBuckets.get(key);
+  if (!figures) return null;
+  for (let i = figures.length - 1; i >= 0; i--) {
+    const figure = figures[i];
     const rect = figure.getBoundingClientRect();
     if (clientX < rect.left || clientX >= rect.right ||
         clientY < rect.top || clientY >= rect.bottom) continue;
@@ -244,6 +279,7 @@ async function loadGallery() {
       figure.style.zIndex = String(row * 1000 + withinRowDepth);
       figure.style.transform = "translate(-50%, -50%)";
     });
+    rebuildHitIndex();
   }
 
   function shuffle(items) {

@@ -125,6 +125,7 @@ main {
 .chibi-link:focus-visible { outline: 2px solid #fff; }
 .gallery-error { padding: 24px; text-align: center; color: #fff; }
 @media (max-width: 520px) {
+  :root { background-attachment: scroll; }
   .gallery-header { flex-wrap: wrap; justify-content: flex-start; gap: 7px; padding: 7px 8px; }
   .gallery-header > a { font-size: 9px; white-space: nowrap; }
   .gallery-search { flex: 1 1 150px; max-width: none; }
