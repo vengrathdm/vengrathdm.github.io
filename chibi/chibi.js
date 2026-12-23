@@ -287,13 +287,44 @@ async function loadGallery() {
   }
 
   // Load a small roster-ordered batch at a time to cap concurrent decodes
-  // and alpha-mask work while preserving canonical character order.
+  // and alpha-mask work while preserving canonical character order. Each
+  // completed batch is placed immediately; the final layout and hit index
+  // are still rebuilt once the full roster is ready.
   const loadedFigures = [];
   const LOAD_BATCH_SIZE = 4;
+  function layoutLoadingFigures() {
+    const stageWidth = Math.max(1, grid.clientWidth);
+    const imageWidth = Math.max(76, Math.min(stageWidth * 0.18, 198));
+    const cellWidth = imageWidth * 81 / 198;
+    const inset = stageWidth * 0.10;
+    const usableWidth = stageWidth - inset * 2;
+    const columns = Math.max(1, Math.floor(usableWidth / cellWidth));
+    const actualCellWidth = usableWidth / columns;
+    const cellHeight = actualCellWidth * 1.09725;
+    const rows = Math.max(1, Math.ceil(loadedFigures.filter(Boolean).length / columns));
+    const stageHeight = Math.max(1, rows * cellHeight / 0.9);
+    grid.style.width = "100%";
+    grid.style.height = stageHeight + "px";
+    grid.style.aspectRatio = "auto";
+    loadedFigures.forEach((figure, index) => {
+      if (!figure) return;
+      const column = index % columns;
+      const row = Math.floor(index / columns);
+      figure.style.left = ((inset + (column + 0.5) * actualCellWidth) / stageWidth * 100) + "%";
+      figure.style.top = (((stageHeight * 0.05) + (row + 0.5) * cellHeight) / stageHeight * 100) + "%";
+      figure.style.transform = "translate(-50%, -50%)";
+      figure.style.zIndex = String(row * 1000);
+    });
+  }
+
   for (let start = 0; start < uniqueCharacters.length; start += LOAD_BATCH_SIZE) {
     const batch = uniqueCharacters.slice(start, start + LOAD_BATCH_SIZE);
     const results = await Promise.all(batch.map(loadCharacterFigure));
     loadedFigures.push(...results);
+    const fragment = document.createDocumentFragment();
+    for (const figure of results) if (figure) fragment.append(figure);
+    grid.append(fragment);
+    layoutLoadingFigures();
     const completed = Math.min(start + batch.length, uniqueCharacters.length);
     galleryCount.textContent = "LOADING " + completed + " / " + uniqueCharacters.length;
   }
