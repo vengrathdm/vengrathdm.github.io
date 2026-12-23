@@ -272,7 +272,6 @@ async function loadGallery() {
     image.src = imagePath;
     try {
       await image.decode();
-      image.alphaMask = await makeAlphaMask(image);
     } catch (imageError) {
       return null;
     }
@@ -280,18 +279,29 @@ async function loadGallery() {
     link.className = "chibi-link";
     link.type = "button";
     link.character = character;
-    link.tabIndex = -1;
+    link.tabIndex = 0;
     link.setAttribute("aria-label", "Otwórz dossier: " + character.character);
     link.append(image);
+
+    // Silhouette extraction is deliberately detached from image display.
+    // The figure is usable by keyboard immediately; pointer hit-testing
+    // becomes available as soon as its alpha mask finishes.
+    makeAlphaMask(image).then(mask => {
+      image.alphaMask = mask;
+    }).catch(maskError => {
+      console.warn("Could not prepare hit mask for " + character.id, maskError);
+    });
     return link;
   }
 
-  // Load a small roster-ordered batch at a time to cap concurrent decodes
-  // and alpha-mask work while preserving canonical character order. Each
-  // completed batch is placed immediately; the final layout and hit index
-  // are still rebuilt once the full roster is ready.
-  const loadedFigures = [];
-  const LOAD_BATCH_SIZE = 4;
+  // Images are decoded and displayed independently. A small worker pool
+  // limits simultaneous image decodes, while each completed image is
+  // appended immediately instead of waiting for the slowest item in a batch.
+  const loadedFigures = new Array(uniqueCharacters.length);
+  const LOAD_CONCURRENCY = 6;
+  let nextCharacterIndex = 0;
+  let completed = 0;
+
   function layoutLoadingFigures() {
     const stageWidth = Math.max(1, grid.clientWidth);
     const imageWidth = Math.max(76, Math.min(stageWidth * 0.18, 198));
@@ -301,7 +311,7 @@ async function loadGallery() {
     const columns = Math.max(1, Math.floor(usableWidth / cellWidth));
     const actualCellWidth = usableWidth / columns;
     const cellHeight = actualCellWidth * 1.09725;
-    const rows = Math.max(1, Math.ceil(loadedFigures.filter(Boolean).length / columns));
+    const rows = Math.max(1, Math.ceil(uniqueCharacters.length / columns));
     const stageHeight = Math.max(1, rows * cellHeight / 0.9);
     grid.style.width = "100%";
     grid.style.height = stageHeight + "px";
@@ -315,19 +325,33 @@ async function loadGallery() {
       figure.style.transform = "translate(-50%, -50%)";
       figure.style.zIndex = String(row * 1000);
     });
+    if (interactionsEnabled) rebuildHitIndex();
   }
 
-  for (let start = 0; start < uniqueCharacters.length; start += LOAD_BATCH_SIZE) {
-    const batch = uniqueCharacters.slice(start, start + LOAD_BATCH_SIZE);
-    const results = await Promise.all(batch.map(loadCharacterFigure));
-    loadedFigures.push(...results);
-    const fragment = document.createDocumentFragment();
-    for (const figure of results) if (figure) fragment.append(figure);
-    grid.append(fragment);
-    layoutLoadingFigures();
-    const completed = Math.min(start + batch.length, uniqueCharacters.length);
-    galleryCount.textContent = "LOADING " + completed + " / " + uniqueCharacters.length;
+  async function loadWorker() {
+    while (true) {
+      const index = nextCharacterIndex++;
+      if (index >= uniqueCharacters.length) return;
+      const figure = await loadCharacterFigure(uniqueCharacters[index]);
+      loadedFigures[index] = figure;
+      if (figure) {
+        grid.append(figure);
+        layoutLoadingFigures();
+      }
+      completed++;
+      galleryCount.textContent = "LOADING " + completed + " / " + uniqueCharacters.length;
+    }
   }
+
+  // Enable the event delegation before loading. Each newly positioned figure
+  // is added to the spatial index; its pointer hit-test activates when its
+  // asynchronously generated alpha mask becomes available.
+  interactionsEnabled = true;
+  enableGalleryInteractions();
+  await Promise.all(Array.from(
+    { length: Math.min(LOAD_CONCURRENCY, uniqueCharacters.length) },
+    () => loadWorker()
+  ));
 
   for (const figure of loadedFigures) {
     if (!figure) continue;
