@@ -13,6 +13,10 @@ let currentSort = "chronology";
 let currentFilterType = "none";
 let currentFilterValue = "";
 let availableFilterValues = [];
+let refreshGalleryView = () => {};
+let refreshFilterValues = () => {};
+let refreshSortOptions = () => {};
+let refreshFilterTypes = () => {};
 const error = document.getElementById("gallery-error");
 const overlay = document.getElementById("dossier-overlay");
 const dossierFrame = document.getElementById("dossier-frame");
@@ -121,17 +125,15 @@ function applySearch() {
   }
 }
 
-search.addEventListener("input", () => {
-  if (typeof renderGalleryView === "function") renderGalleryView();
-});
+search.addEventListener("input", () => refreshGalleryView());
 filterValueSearch.addEventListener("input", () => {
   renderFilterValues(availableFilterValues);
 });
 const sortChoices=[["chronology","Chronology"],["player","Player"],["random","Random"],["race","Race"],["class","Class"]];
 const filterChoices=[["none","All characters"],["campaign","Campaign"],["class","Class"],["race","Race"]];
 function makeDockOption(value,label,selected,onSelect){const button=document.createElement("button");button.type="button";button.className="dock-option";button.setAttribute("aria-pressed",selected?"true":"false");const dot=document.createElement("span");dot.className="dock-option-indicator";dot.setAttribute("aria-hidden","true");const caption=document.createElement("span");caption.className="dock-option-label";caption.textContent=label;button.append(dot,caption);button.addEventListener("click",()=>onSelect(value));return button;}
-function renderSortOptions(){sortOptions.replaceChildren();for(const [value,label] of sortChoices)sortOptions.append(makeDockOption(value,label,currentSort===value,next=>{currentSort=next;renderSortOptions();renderGalleryView();}));}
-function renderFilterTypes(){filterTypes.replaceChildren();for(const [value,label] of filterChoices)filterTypes.append(makeDockOption(value,label,currentFilterType===value,next=>{currentFilterType=next;currentFilterValue="";populateFilterValues();renderFilterTypes();renderGalleryView();}));}
+function renderSortOptions(){sortOptions.replaceChildren();for(const [value,label] of sortChoices)sortOptions.append(makeDockOption(value,label,currentSort===value,next=>{currentSort=next;renderSortOptions();refreshGalleryView();}));}
+function renderFilterTypes(){filterTypes.replaceChildren();for(const [value,label] of filterChoices)filterTypes.append(makeDockOption(value,label,currentFilterType===value,next=>{currentFilterType=next;currentFilterValue="";refreshFilterValues();renderFilterTypes();refreshGalleryView();}));}
 function renderFilterValues(values){
   filterValues.replaceChildren();
   if(currentFilterType==="none"||!values.length){
@@ -160,7 +162,7 @@ function renderFilterValues(values){
 }
 dockToggle.addEventListener("click",()=>{const pinned=dock.classList.toggle("is-pinned");dockToggle.setAttribute("aria-expanded",pinned?"true":"false");});
 document.addEventListener("keydown",event=>{if(event.key==="Escape"&&dock.classList.contains("is-pinned")){dock.classList.remove("is-pinned");dockToggle.setAttribute("aria-expanded","false");dockToggle.focus();}});
-filterReset.addEventListener("click",()=>{currentSort="chronology";currentFilterType="none";currentFilterValue="";search.value="";filterValueSearch.value="";renderSortOptions();renderFilterTypes();populateFilterValues();renderGalleryView();});
+filterReset.addEventListener("click",()=>{currentSort="chronology";currentFilterType="none";currentFilterValue="";search.value="";filterValueSearch.value="";refreshSortOptions();refreshFilterTypes();refreshFilterValues();refreshGalleryView();});
 
 // Render the dock controls immediately; character-dependent values are
 // populated once the roster data has loaded.
@@ -415,6 +417,11 @@ async function loadGallery() {
     currentFilterValue = values.has(previous) ? previous : "";
     renderFilterValues(availableFilterValues);
   }
+
+  refreshGalleryView = renderGalleryView;
+  refreshFilterValues = populateFilterValues;
+  refreshSortOptions = renderSortOptions;
+  refreshFilterTypes = renderFilterTypes;
 
   function renderGalleryView() {
     const type = currentFilterType;
