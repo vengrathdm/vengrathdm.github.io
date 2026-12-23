@@ -4,6 +4,7 @@ const search = document.getElementById("character-search");
 const sortOptions = document.getElementById("sort-options");
 const filterTypes = document.getElementById("filter-types");
 const filterValues = document.getElementById("filter-values");
+const filterValueSearch = document.getElementById("filter-value-search");
 const dock = document.getElementById("gallery-dock");
 const dockToggle = document.getElementById("dock-toggle");
 const filterReset = document.getElementById("filter-reset");
@@ -11,6 +12,7 @@ const galleryCount = document.getElementById("gallery-count");
 let currentSort = "chronology";
 let currentFilterType = "none";
 let currentFilterValue = "";
+let availableFilterValues = [];
 const error = document.getElementById("gallery-error");
 const overlay = document.getElementById("dossier-overlay");
 const dossierFrame = document.getElementById("dossier-frame");
@@ -119,16 +121,46 @@ function applySearch() {
   }
 }
 
-search.addEventListener("input", applySearch);
+search.addEventListener("input", () => {
+  if (typeof renderGalleryView === "function") renderGalleryView();
+});
+filterValueSearch.addEventListener("input", () => {
+  renderFilterValues(availableFilterValues);
+});
 const sortChoices=[["chronology","Chronology"],["player","Player"],["random","Random"],["race","Race"],["class","Class"]];
 const filterChoices=[["none","All characters"],["campaign","Campaign"],["class","Class"],["race","Race"]];
 function makeDockOption(value,label,selected,onSelect){const button=document.createElement("button");button.type="button";button.className="dock-option";button.setAttribute("aria-pressed",selected?"true":"false");const dot=document.createElement("span");dot.className="dock-option-indicator";dot.setAttribute("aria-hidden","true");const caption=document.createElement("span");caption.className="dock-option-label";caption.textContent=label;button.append(dot,caption);button.addEventListener("click",()=>onSelect(value));return button;}
 function renderSortOptions(){sortOptions.replaceChildren();for(const [value,label] of sortChoices)sortOptions.append(makeDockOption(value,label,currentSort===value,next=>{currentSort=next;renderSortOptions();renderGalleryView();}));}
 function renderFilterTypes(){filterTypes.replaceChildren();for(const [value,label] of filterChoices)filterTypes.append(makeDockOption(value,label,currentFilterType===value,next=>{currentFilterType=next;currentFilterValue="";populateFilterValues();renderFilterTypes();renderGalleryView();}));}
-function renderFilterValues(values){filterValues.replaceChildren();if(currentFilterType==="none"||!values.length){const empty=document.createElement("span");empty.className="dock-empty";empty.textContent=currentFilterType==="none"?"Choose a filter category.":"No values available.";filterValues.append(empty);return;}for(const value of values)filterValues.append(makeDockOption(value,value,currentFilterValue===value,next=>{currentFilterValue=currentFilterValue===next?"":next;renderFilterValues(values);renderGalleryView();}));}
+function renderFilterValues(values){
+  filterValues.replaceChildren();
+  if(currentFilterType==="none"||!values.length){
+    const empty=document.createElement("span");
+    empty.className="dock-empty";
+    empty.textContent=currentFilterType==="none"?"Choose a filter category.":"No values available.";
+    filterValues.append(empty);
+    return;
+  }
+  const query=filterValueSearch.value.trim().toLocaleLowerCase();
+  const matches=values.filter(value=>value.toLocaleLowerCase().includes(query));
+  if(!matches.length){
+    const empty=document.createElement("span");
+    empty.className="dock-empty";
+    empty.textContent="No matching values.";
+    filterValues.append(empty);
+    return;
+  }
+  for(const value of matches){
+    filterValues.append(makeDockOption(value,value,currentFilterValue===value,next=>{
+      currentFilterValue=currentFilterValue===next?"":next;
+      renderFilterValues(values);
+      renderGalleryView();
+    }));
+  }
+}
 dockToggle.addEventListener("click",()=>{const pinned=dock.classList.toggle("is-pinned");dockToggle.setAttribute("aria-expanded",pinned?"true":"false");});
 document.addEventListener("keydown",event=>{if(event.key==="Escape"&&dock.classList.contains("is-pinned")){dock.classList.remove("is-pinned");dockToggle.setAttribute("aria-expanded","false");dockToggle.focus();}});
-filterReset.addEventListener("click",()=>{currentSort="chronology";currentFilterType="none";currentFilterValue="";search.value="";renderSortOptions();renderFilterTypes();populateFilterValues();renderGalleryView();});
+filterReset.addEventListener("click",()=>{currentSort="chronology";currentFilterType="none";currentFilterValue="";search.value="";filterValueSearch.value="";renderSortOptions();renderFilterTypes();populateFilterValues();renderGalleryView();});
 
 // Render the dock controls immediately; character-dependent values are
 // populated once the roster data has loaded.
@@ -379,27 +411,39 @@ async function loadGallery() {
         for (const value of (Array.isArray(raw) ? raw : [raw])) if (typeof value === "string" && value.trim()) values.add(value.trim());
       }
     }
-    const sortedValues = [...values].sort((a,b)=>a.localeCompare(b,undefined,{sensitivity:"base"}));
+    availableFilterValues = [...values].sort((a,b)=>a.localeCompare(b,undefined,{sensitivity:"base"}));
     currentFilterValue = values.has(previous) ? previous : "";
-    renderFilterValues(sortedValues);
+    renderFilterValues(availableFilterValues);
   }
 
   function renderGalleryView() {
     const type = currentFilterType;
     const selected = currentFilterValue;
+    const query = search.value.trim().toLocaleLowerCase();
     const filtered = allFigures.filter(figure => {
-      if (type === "none" || !selected) return true;
       const character = figure.character;
-      const raw = type === "campaign" ? character.campaigns :
-        type === "class" ? character.classes : character.race;
-      return (Array.isArray(raw) ? raw : [raw]).includes(selected);
+      if (type !== "none" && selected) {
+        const raw = type === "campaign" ? character.campaigns :
+          type === "class" ? character.classes : character.race;
+        const values = (Array.isArray(raw) ? raw : [raw]).filter(value => typeof value === "string");
+        if (!values.includes(selected)) return false;
+      }
+      if (query) {
+        const searchable = [character.character, character.player, character.id]
+          .filter(Boolean).join(" ").toLocaleLowerCase();
+        if (!searchable.includes(query)) return false;
+      }
+      return true;
     });
     figures = sortFigures(filtered);
     const fragment = document.createDocumentFragment();
-    for (const figure of figures) fragment.append(figure);
+    for (const figure of figures) {
+      figure.classList.remove("is-dimmed");
+      figure.setAttribute("aria-disabled", "false");
+      fragment.append(figure);
+    }
     grid.replaceChildren(fragment);
     layoutCrowd();
-    applySearch();
     galleryCount.textContent = figures.length + (figures.length === 1 ? " POSTAĆ" : " POSTACI");
     grid.setAttribute("aria-busy", "false");
   }
