@@ -1,9 +1,16 @@
 const grid = document.getElementById("chibi-grid");
 const count = document.getElementById("gallery-count");
 const search = document.getElementById("character-search");
-const sortSelect = document.getElementById("character-sort");
-const filterType = document.getElementById("filter-type");
-const filterValue = document.getElementById("filter-value");
+const sortOptions = document.getElementById("sort-options");
+const filterTypes = document.getElementById("filter-types");
+const filterValues = document.getElementById("filter-values");
+const dock = document.getElementById("gallery-dock");
+const dockToggle = document.getElementById("dock-toggle");
+const filterReset = document.getElementById("filter-reset");
+const galleryCount = document.getElementById("gallery-count");
+let currentSort = "chronology";
+let currentFilterType = "none";
+let currentFilterValue = "";
 const error = document.getElementById("gallery-error");
 const overlay = document.getElementById("dossier-overlay");
 const dossierFrame = document.getElementById("dossier-frame");
@@ -113,6 +120,15 @@ function applySearch() {
 }
 
 search.addEventListener("input", applySearch);
+const sortChoices=[["chronology","Chronology"],["player","Player"],["random","Random"],["race","Race"],["class","Class"]];
+const filterChoices=[["none","All characters"],["campaign","Campaign"],["class","Class"],["race","Race"]];
+function makeDockOption(value,label,selected,onSelect){const button=document.createElement("button");button.type="button";button.className="dock-option";button.setAttribute("aria-pressed",selected?"true":"false");const dot=document.createElement("span");dot.className="dock-option-indicator";dot.setAttribute("aria-hidden","true");const caption=document.createElement("span");caption.className="dock-option-label";caption.textContent=label;button.append(dot,caption);button.addEventListener("click",()=>onSelect(value));return button;}
+function renderSortOptions(){sortOptions.replaceChildren();for(const [value,label] of sortChoices)sortOptions.append(makeDockOption(value,label,currentSort===value,next=>{currentSort=next;renderSortOptions();renderGalleryView();}));}
+function renderFilterTypes(){filterTypes.replaceChildren();for(const [value,label] of filterChoices)filterTypes.append(makeDockOption(value,label,currentFilterType===value,next=>{currentFilterType=next;currentFilterValue="";populateFilterValues();renderFilterTypes();renderGalleryView();}));}
+function renderFilterValues(values){filterValues.replaceChildren();if(currentFilterType==="none"||!values.length){const empty=document.createElement("span");empty.className="dock-empty";empty.textContent=currentFilterType==="none"?"Choose a filter category.":"No values available.";filterValues.append(empty);return;}for(const value of values)filterValues.append(makeDockOption(value,value,currentFilterValue===value,next=>{currentFilterValue=currentFilterValue===next?"":next;renderFilterValues(values);renderGalleryView();}));}
+dockToggle.addEventListener("click",()=>{const pinned=dock.classList.toggle("is-pinned");dockToggle.setAttribute("aria-expanded",pinned?"true":"false");});
+document.addEventListener("keydown",event=>{if(event.key==="Escape"&&dock.classList.contains("is-pinned")){dock.classList.remove("is-pinned");dockToggle.setAttribute("aria-expanded","false");dockToggle.focus();}});
+filterReset.addEventListener("click",()=>{currentSort="chronology";currentFilterType="none";currentFilterValue="";search.value="";renderSortOptions();renderFilterTypes();populateFilterValues();renderGalleryView();});
 
 // Spatial buckets keep pointer hit-testing proportional to the few figures
 // near the pointer, rather than scanning the entire gallery on every move.
@@ -301,7 +317,7 @@ async function loadGallery() {
     const byText = (a, b, getter) => String(getter(a) || "").localeCompare(
       String(getter(b) || ""), undefined, { sensitivity: "base", numeric: true }
     );
-    switch (sortSelect.value) {
+    switch (currentSort) {
       case "player":
         sorted.sort((a, b) => byText(a.character, b.character, c => c.player) ||
           byText(a.character, b.character, c => c.character));
@@ -324,30 +340,24 @@ async function loadGallery() {
   }
 
   function populateFilterValues() {
-    const type = filterType.value;
-    const previous = filterValue.value;
+    const type = currentFilterType;
+    const previous = currentFilterValue;
     const values = new Set();
     if (type !== "none") {
       for (const figure of allFigures) {
         const character = figure.character;
-        const raw = type === "campaign" ? character.campaigns :
-          type === "class" ? character.classes : character.race;
-        for (const value of (Array.isArray(raw) ? raw : [raw])) {
-          if (typeof value === "string" && value.trim()) values.add(value.trim());
-        }
+        const raw = type === "campaign" ? character.campaigns : type === "class" ? character.classes : character.race;
+        for (const value of (Array.isArray(raw) ? raw : [raw])) if (typeof value === "string" && value.trim()) values.add(value.trim());
       }
     }
-    filterValue.replaceChildren(new Option("Wybierz...", ""));
-    for (const value of [...values].sort((a, b) => a.localeCompare(b, undefined, { sensitivity: "base" }))) {
-      filterValue.add(new Option(value, value));
-    }
-    filterValue.disabled = type === "none" || values.size === 0;
-    if (values.has(previous)) filterValue.value = previous;
+    const sortedValues = [...values].sort((a,b)=>a.localeCompare(b,undefined,{sensitivity:"base"}));
+    currentFilterValue = values.has(previous) ? previous : "";
+    renderFilterValues(sortedValues);
   }
 
   function renderGalleryView() {
-    const type = filterType.value;
-    const selected = filterValue.value;
+    const type = currentFilterType;
+    const selected = currentFilterValue;
     const filtered = allFigures.filter(figure => {
       if (type === "none" || !selected) return true;
       const character = figure.character;
@@ -361,16 +371,12 @@ async function loadGallery() {
     grid.replaceChildren(fragment);
     layoutCrowd();
     applySearch();
-    count.textContent = figures.length + (figures.length === 1 ? " POSTAĆ" : " POSTACI");
+    galleryCount.textContent = figures.length + (figures.length === 1 ? " POSTAĆ" : " POSTACI");
     grid.setAttribute("aria-busy", "false");
   }
 
-  sortSelect.addEventListener("change", renderGalleryView);
-  filterType.addEventListener("change", () => {
-    populateFilterValues();
-    renderGalleryView();
-  });
-  filterValue.addEventListener("change", renderGalleryView);
+  renderSortOptions();
+  renderFilterTypes();
   populateFilterValues();
   renderGalleryView();
 
@@ -390,7 +396,7 @@ async function loadGallery() {
 }
 loadGallery().catch(errorValue => {
   console.error("Nie udało się wczytać galerii chibi:", errorValue);
-  count.textContent = "BŁĄD";
+  galleryCount.textContent = "BŁĄD";
   grid.setAttribute("aria-busy", "false");
   error.hidden = false;
 });
