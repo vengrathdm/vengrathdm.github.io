@@ -1,0 +1,46 @@
+name: Sync group portrait artwork manifest
+
+on:
+  push:
+    paths:
+      - "core/chibi/**"
+      - "core/data/characters.json"
+      - ".github/workflows/sync-groupportrait-manifest.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: groupportrait-artwork-manifest
+  cancel-in-progress: true
+
+jobs:
+  sync-manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Generate artwork manifest
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          artwork_dir = Path("core/chibi")
+          ids = sorted(path.stem for path in artwork_dir.glob("*.webp"))
+          output = Path("groupportrait/artwork-manifest.json")
+          output.write_text(json.dumps(ids, indent=2) + "\n", encoding="utf-8")
+          print(f"Indexed {len(ids)} artwork files.")
+          PY
+      - name: Commit manifest when changed
+        run: |
+          if git diff --quiet -- groupportrait/artwork-manifest.json; then
+            echo "Artwork manifest is already current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add groupportrait/artwork-manifest.json
+          git commit -m "Sync group portrait artwork manifest"
+          git push
