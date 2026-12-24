@@ -180,7 +180,7 @@ function update() {
 $$("#views [data-view]").forEach(b => b.onclick = () => { view = b.dataset.view; draw(); });
 $("#group").onchange = draw;
 $("#clear").onclick = () => { for (const k in F) F[k] = $(`[data-f=${k}]`).value = ""; update(); };
-$("#fate").onclick = () => list.length && show(list[Math.random() * list.length | 0]);
+
 addEventListener("resize", () => view !== "deck" && fit());
 update();
 const linked = CHARACTERS.find(c => "#" + c.no === location.hash);
