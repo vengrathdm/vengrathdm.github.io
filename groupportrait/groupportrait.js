@@ -107,7 +107,7 @@ function closeDossier(){
   if($("dossier-dialog").open)$("dossier-dialog").close();
   state.selected=null;renderSelection();
 }
-function reset(){search.value="";Object.values(filters).forEach(select=>select.value="");$("sort").value="chronology";closeInspector();render()}
+function reset(){search.value="";Object.values(filters).forEach(select=>select.value="");$("sort").value="chronology";if($("dossier-dialog").open)closeDossier();render()}
 async function init(){
   try{
     const [response,manifestResponse]=await Promise.all([
