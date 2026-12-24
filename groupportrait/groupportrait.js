@@ -60,21 +60,53 @@ function render(){
   grid.hidden=list.length===0;
   for(const card of grid.children)card.setAttribute("aria-pressed",card.dataset.id===state.selected?"true":"false");
 }
-function selectCharacter(character,card){
+let activeDossierTab="profile";
+function currentDossierList(){return sortedCharacters()}
+function renderDossierTab(character){
+  const content=$("dossier-content");
+  const chips=items=>items.length?'<div class="dossier-chip-list">'+items.map(item=>'<span class="dossier-chip">'+safe(item)+'</span>').join("")+'</div>':'<p class="dossier-empty">No entries recorded.</p>';
+  const fact=(label,value)=>'<div class="dossier-fact"><span>'+safe(label)+'</span><strong>'+safe(value||"Not recorded")+'</strong></div>';
+  if(activeDossierTab==="profile"){
+    content.innerHTML='<span class="dossier-section-label">AT A GLANCE</span><p class="dossier-lead">'+safe(character.history&&character.history!=="Brak zapisków."?character.history:"A character in the Vengrath chronicles.")+'</p><div class="dossier-facts">'+fact("PLAYER",character.player)+fact("STATUS",character.status)+fact("RACE",character.race)+fact("CLASS",valuesOf(character.classes).join(" / "))+'</div>';
+  }else if(activeDossierTab==="history"){
+    content.innerHTML='<span class="dossier-section-label">CHRONICLE NOTES</span><p class="dossier-copy">'+safe(character.history||"No history has been recorded for this character.")+'</p>';
+  }else if(activeDossierTab==="campaigns"){
+    content.innerHTML='<span class="dossier-section-label">CAMPAIGNS</span>'+chips(valuesOf(character.campaigns))+'<span class="dossier-section-label">MODULES</span>'+chips(valuesOf(character.modules));
+  }else{
+    content.innerHTML='<span class="dossier-section-label">CHARACTER RECORD</span><div class="dossier-facts">'+fact("PLAYER",character.player)+fact("RACE",character.race)+fact("CLASS",valuesOf(character.classes).join(" / "))+fact("STATUS",character.status)+fact("ID",character.id)+fact("ACHIEVEMENTS",valuesOf(character.achievementIds).join(", "))+'</div>';
+  }
+  for(const tab of document.querySelectorAll(".dossier-tabs [data-tab]"))tab.setAttribute("aria-selected",tab.dataset.tab===activeDossierTab?"true":"false");
+}
+function selectCharacter(character){
   state.selected=character.id;
-  $("inspector-name").textContent=character.character||character.id;
-  $("inspector-player").textContent=character.player?"Played by "+character.player:"";
-  const image=$("inspector-image");const art=$("inspector").querySelector(".inspector-art");image.alt=character.character||"";
-  image.onload=()=>art.classList.remove("no-image");image.onerror=()=>art.classList.add("no-image");
-  image.src="/core/chibi/"+encodeURIComponent(character.id)+".webp";
-  const meta=[["PLAYER",character.player],["CAMPAIGN",valuesOf(character.campaigns).join(", ")],["RACE",character.race],["CLASS",valuesOf(character.classes).join(" / ")],["STATUS",character.status],["ID",character.id]].filter(([,value])=>value);
-  $("inspector-meta").innerHTML=meta.map(([label,value])=>'<div><dt>'+safe(label)+'</dt><dd>'+safe(value)+'</dd></div>').join("");
-  $("dossier-link").href="/hof/?character="+encodeURIComponent(character.id);
-  $("inspector").setAttribute("aria-hidden","false");document.querySelector(".gallery-layout").classList.add("has-selection");
+  const list=currentDossierList();
+  const index=list.findIndex(item=>item.id===character.id);
+  $("dossier-index").textContent=String(index+1).padStart(3,"0")+" / "+String(list.length).padStart(3,"0");
+  $("dossier-name").textContent=character.character||character.id;
+  $("dossier-subtitle").textContent=[character.race,valuesOf(character.classes).join(" / ")].filter(Boolean).join(" · ")||"VENGRATH CHARACTER";
+  $("dossier-footer-id").textContent=String(character.id||"").toUpperCase();
+  $("dossier-full-link").href="/hof/?character="+encodeURIComponent(character.id);
+  const hero=$("dossier-hero"),image=$("dossier-image");
+  hero.classList.remove("no-art");
+  image.onload=()=>hero.classList.remove("no-art");
+  image.onerror=()=>hero.classList.add("no-art");
+  image.src="/core/portraits/"+encodeURIComponent(character.id)+".webp";
+  activeDossierTab="profile";renderDossierTab(character);
+  $("dossier-dialog").showModal();
   renderSelection();
 }
+function moveDossier(direction){
+  const list=currentDossierList();
+  const index=list.findIndex(item=>item.id===state.selected);
+  if(!list.length)return;
+  const next=list[(index+direction+list.length)%list.length];
+  if(next)selectCharacter(next);
+}
 function renderSelection(){for(const card of grid.children)card.setAttribute("aria-pressed",card.dataset.id===state.selected?"true":"false")}
-function closeInspector(){state.selected=null;$("inspector").setAttribute("aria-hidden","true");document.querySelector(".gallery-layout").classList.remove("has-selection");renderSelection()}
+function closeDossier(){
+  if($("dossier-dialog").open)$("dossier-dialog").close();
+  state.selected=null;renderSelection();
+}
 function reset(){search.value="";Object.values(filters).forEach(select=>select.value="");$("sort").value="chronology";closeInspector();render()}
 async function init(){
   try{
@@ -106,9 +138,16 @@ async function init(){
 }
 let searchFrame=0;search.addEventListener("input",()=>{cancelAnimationFrame(searchFrame);searchFrame=requestAnimationFrame(render)});
 Object.values(filters).forEach(select=>select.addEventListener("change",render));
-$("sort").addEventListener("change",render);$("reset").addEventListener("click",reset);$("empty-reset").addEventListener("click",reset);$("inspector-close").addEventListener("click",closeInspector);
-document.addEventListener("keydown",event=>{if(event.key==="/"&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){event.preventDefault();search.focus()}if(event.key==="Escape")closeInspector()});
-$("dossier-link").addEventListener("click",event=>{event.preventDefault();if(!state.selected)return;$("dossier-frame").src=event.currentTarget.href;$("dossier-dialog").showModal()});
-$("dossier-close").addEventListener("click",()=>{$("dossier-dialog").close();$("dossier-frame").removeAttribute("src")});
-$("dossier-dialog").addEventListener("click",event=>{if(event.target===$("dossier-dialog")){$("dossier-dialog").close();$("dossier-frame").removeAttribute("src")}});
+$("sort").addEventListener("change",render);$("reset").addEventListener("click",reset);$("empty-reset").addEventListener("click",reset);
+document.addEventListener("keydown",event=>{if(event.key==="/"&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){event.preventDefault();search.focus()}if(event.key==="Escape"&&$("dossier-dialog").open)closeDossier();if($("dossier-dialog").open&&event.key==="ArrowLeft")moveDossier(-1);if($("dossier-dialog").open&&event.key==="ArrowRight")moveDossier(1)});
+document.querySelectorAll(".dossier-tabs [data-tab]").forEach(tab=>tab.addEventListener("click",()=>{
+  activeDossierTab=tab.dataset.tab;
+  const character=state.characters.find(item=>item.id===state.selected);
+  if(character)renderDossierTab(character);
+}));
+$("dossier-close").addEventListener("click",closeDossier);
+$("dossier-previous").addEventListener("click",()=>moveDossier(-1));
+$("dossier-next").addEventListener("click",()=>moveDossier(1));
+$("dossier-dialog").addEventListener("click",event=>{if(event.target===$("dossier-dialog"))closeDossier()});
+$("dossier-dialog").addEventListener("close",()=>{state.selected=null;renderSelection()});
 init();
