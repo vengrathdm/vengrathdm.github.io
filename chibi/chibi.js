@@ -279,6 +279,7 @@ async function loadGallery() {
     link.className = "chibi-link";
     link.type = "button";
     link.character = character;
+    link.rosterIndex = uniqueCharacters.findIndex(item => item.id === character.id);
     link.tabIndex = 0;
     link.setAttribute("aria-label", "Otwórz dossier: " + character.character);
     link.append(image);
@@ -375,7 +376,7 @@ async function loadGallery() {
   const referenceImageWidth = 198;
   const referenceCellWidth = 81;
   const rowPitch = 1.09725;
-  const total = allFigures.length;
+  const total = uniqueCharacters.length;
   const rowOffsets = Array.from({ length: total }, () => Math.random() * 0.8 - 0.4);
   const horizontalJitters = Array.from({ length: total }, () => Math.random() * 0.1 - 0.05);
   const verticalJitters = Array.from({ length: total }, () => Math.random() * 0.1 - 0.05);
@@ -389,7 +390,10 @@ async function loadGallery() {
     const horizontalInset = stageWidth * 0.10;
     const usableWidth = stageWidth - horizontalInset * 2;
     const columns = Math.max(1, Math.floor(usableWidth / nominalCellWidth));
-    const rows = Math.max(1, Math.ceil(figures.length / columns));
+    const preserveRosterSlots = currentSort === "chronology" &&
+      currentFilterType === "none" && !currentFilterValue && !search.value.trim();
+    const layoutCount = preserveRosterSlots ? uniqueCharacters.length : figures.length;
+    const rows = Math.max(1, Math.ceil(layoutCount / columns));
     const cellWidthActual = usableWidth / columns;
     const cellHeight = cellWidthActual * rowPitch;
     const contentHeight = rows * cellHeight;
@@ -401,11 +405,15 @@ async function loadGallery() {
     grid.style.aspectRatio = "auto";
 
     figures.forEach((figure, index) => {
-      const column = index % columns;
-      const row = Math.floor(index / columns);
+      // In the unfiltered chronological view, retain each character's
+      // original roster slot. Missing artwork therefore leaves a visible gap
+      // instead of pulling later figures forward to fill it.
+      const slot = preserveRosterSlots ? figure.rosterIndex : index;
+      const column = slot % columns;
+      const row = Math.floor(slot / columns);
       const rowOffset = rowOffsets[row];
-      const horizontalJitter = horizontalJitters[index];
-      const verticalJitter = verticalJitters[index];
+      const horizontalJitter = horizontalJitters[slot];
+      const verticalJitter = verticalJitters[slot];
       const xPixels = horizontalInset + (column + 0.5) * cellWidthActual +
         rowOffset * cellWidthActual + horizontalJitter * cellWidthActual;
       const yPixels = verticalInset + (row + 0.5) * cellHeight +
