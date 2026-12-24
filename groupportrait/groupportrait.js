@@ -64,8 +64,9 @@ function selectCharacter(character,card){
   state.selected=character.id;
   $("inspector-name").textContent=character.character||character.id;
   $("inspector-player").textContent=character.player?"Played by "+character.player:"";
-  const image=$("inspector-image");const art=$("inspector").querySelector(".inspector-art");image.src="/core/chibi/"+encodeURIComponent(character.id)+".webp";image.alt=character.character||"";
+  const image=$("inspector-image");const art=$("inspector").querySelector(".inspector-art");image.alt=character.character||"";
   image.onload=()=>art.classList.remove("no-image");image.onerror=()=>art.classList.add("no-image");
+  image.src="/core/chibi/"+encodeURIComponent(character.id)+".webp";
   const meta=[["PLAYER",character.player],["CAMPAIGN",valuesOf(character.campaigns).join(", ")],["RACE",character.race],["CLASS",valuesOf(character.classes).join(" / ")],["STATUS",character.status],["ID",character.id]].filter(([,value])=>value);
   $("inspector-meta").innerHTML=meta.map(([label,value])=>'<div><dt>'+safe(label)+'</dt><dd>'+safe(value)+'</dd></div>').join("");
   $("dossier-link").href="/hof/?character="+encodeURIComponent(character.id);
