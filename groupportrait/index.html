@@ -54,26 +54,33 @@
 
         <div class="gallery-layout">
           <section id="portrait-grid" class="portrait-grid" aria-label="Character portraits" aria-busy="true"></section>
-          <aside id="inspector" class="inspector" aria-label="Selected character" aria-hidden="true">
-            <button id="inspector-close" class="inspector-close" type="button" aria-label="Close character details">×</button>
-            <div class="inspector-art"><img id="inspector-image" alt=""><div id="inspector-placeholder" class="inspector-placeholder">ARTWORK<br>NOT FOUND</div></div>
-            <div class="inspector-content">
-              <span class="inspector-kicker">CHARACTER DOSSIER</span>
-              <h2 id="inspector-name">Select a character</h2>
-              <p id="inspector-player" class="inspector-player"></p>
-              <dl id="inspector-meta"></dl>
-              <a id="dossier-link" class="dossier-link" href="/hof/" target="_blank" rel="noopener">Open dossier <span>↗</span></a>
-            </div>
-          </aside>
+
         </div>
         <div id="empty-state" class="empty-state" hidden><span>NO MATCHES FOUND</span><p>Try adjusting your search or filters.</p><button id="empty-reset" type="button">Clear filters</button></div>
       </section>
     </main>
     <footer class="footer"><span>VENGRATH · CHARACTER ARCHIVE</span><span id="footer-status">ROSTER SYNCHRONIZED</span></footer>
   </div>
-  <dialog id="dossier-dialog" class="dossier-dialog">
+  <dialog id="dossier-dialog" class="dossier-dialog" aria-label="Character dossier">
     <button id="dossier-close" class="dossier-close" type="button" aria-label="Close dossier">×</button>
-    <iframe id="dossier-frame" title="Character dossier" loading="lazy"></iframe>
+    <button id="dossier-previous" class="dossier-nav dossier-previous" type="button" aria-label="Previous character">‹</button>
+    <article class="dossier-card">
+      <header class="dossier-hero" id="dossier-hero">
+        <img id="dossier-image" alt="">
+        <div class="dossier-hero-shade"></div>
+        <div class="dossier-topline"><span>VENGRATH ARCHIVE</span><span id="dossier-index">001 / 297</span></div>
+        <div class="dossier-title"><span class="dossier-kicker">CHARACTER DOSSIER</span><h2 id="dossier-name"></h2><p id="dossier-subtitle"></p></div>
+      </header>
+      <nav class="dossier-tabs" role="tablist" aria-label="Character dossier sections">
+        <button type="button" role="tab" aria-selected="true" data-tab="profile">Profile</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="history">History</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="campaigns">Campaigns</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="details">Details</button>
+      </nav>
+      <section id="dossier-content" class="dossier-content" role="tabpanel"></section>
+      <footer class="dossier-footer"><span id="dossier-footer-id">CHAR-0001</span><a id="dossier-full-link" href="/hof/" target="_blank" rel="noopener">FULL HALL OF FAME ENTRY <span>↗</span></a></footer>
+    </article>
+    <button id="dossier-next" class="dossier-nav dossier-next" type="button" aria-label="Next character">›</button>
   </dialog>
 </body>
 </html>
