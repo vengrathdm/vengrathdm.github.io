@@ -279,7 +279,6 @@ async function loadGallery() {
     link.className = "chibi-link";
     link.type = "button";
     link.character = character;
-    link.rosterIndex = uniqueCharacters.findIndex(item => item.id === character.id);
     link.tabIndex = 0;
     link.setAttribute("aria-label", "Otwórz dossier: " + character.character);
     link.append(image);
@@ -343,6 +342,7 @@ async function loadGallery() {
       const figure = await loadCharacterFigure(uniqueCharacters[index]);
       loadedFigures[index] = figure;
       if (figure) {
+        figure.rosterIndex = index;
         grid.append(figure);
         layoutLoadingFigures();
       }
