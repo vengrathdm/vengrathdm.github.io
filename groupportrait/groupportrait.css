@@ -55,3 +55,11 @@
 .dossier-next{right:calc(50% - min(215px,calc((100vw - 42px)/2)) - 76px)}
 @media(max-width:650px){.dossier-dialog{padding:10px}.dossier-card{width:min(430px,calc(100vw - 20px));height:min(720px,calc(100dvh - 20px));border-radius:8px}.dossier-hero{flex-basis:48%;min-height:210px}.dossier-close{top:13px;right:13px;width:34px;height:34px}.dossier-nav{top:auto;bottom:12px;width:38px;height:38px;transform:none;background:rgba(17,18,22,.9)}.dossier-nav:hover{transform:scale(1.05)}.dossier-previous{left:calc(50% - 88px)}.dossier-next{right:calc(50% - 88px)}.dossier-content{padding:17px 19px}.dossier-footer{padding:0 13px;font-size:7px}}
 @media(max-height:560px) and (min-width:651px){.dossier-card{height:calc(100dvh - 24px);width:min(390px,calc(100vw - 100px))}.dossier-hero{flex-basis:45%;min-height:160px}.dossier-content{padding-top:12px;padding-bottom:10px}.dossier-tabs{flex-basis:40px}.dossier-footer{flex-basis:36px}}
+
+
+@media(min-width:651px){
+  .dossier-close{top:calc(50% - min(345px, (100dvh - 48px)/2) + 10px);right:calc(50% - min(215px, (100vw - 42px)/2) + 10px)}
+}
+@media(max-width:650px){
+  .dossier-close{top:16px;right:calc(50% - min(215px, (100vw - 20px)/2) + 9px)}
+}
