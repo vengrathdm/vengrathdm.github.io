@@ -14,7 +14,7 @@ h1{margin:0;font:400 clamp(1.7rem,4vw,2.9rem)/1.2 "Limelight",serif;color:var(--
 #views button{font:500 1rem "Josefin Sans",sans-serif;padding:4px 14px;color:#a89f89;transition:color .3s,text-shadow .3s}
 #views button+button::before{content:"✦";color:var(--gold);font-size:.6em;margin-right:28px;margin-left:-28px;position:relative;left:-0px}
 #views button+button{margin-left:14px}
-#views button:hover,body[data-view=crowd] [data-view=crowd],body[data-view=deck] [data-view=deck],body:is([data-view=atlas],[data-view=bonefires]) :is([data-view=atlas],[data-view=bonefires]){color:var(--pale);text-shadow:0 0 12px var(--gold)}
+#views button:hover,body[data-view=crowd] [data-view=crowd],body[data-view=deck] [data-view=deck],body[data-view=atlas] [data-view=atlas],body[data-view=bonefires] [data-view=bonefires]{color:var(--pale);text-shadow:0 0 12px var(--gold)}
 .spell{display:inline-flex;flex-wrap:wrap;justify-content:center;margin-top:8px;border-block:1px solid var(--line);background:linear-gradient(90deg,transparent,#d4af3714,transparent)}
 .spell label{display:flex;flex-direction:column;padding:3px 16px;border-right:1px solid var(--line);font-style:italic;font-size:14px;color:var(--gold)}
 .spell select,.spell input{font-size:18px;color:var(--ivory);text-align:center;padding:0;width:8.5em;min-height:26px;font-style:normal}
