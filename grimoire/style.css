@@ -351,3 +351,65 @@ dd button:hover{color:#5a3347}
 .soul small{
  color:#263729;
 }
+
+/* Three-way Art Nouveau liquid switcher for Gathering / Gallery / Star Atlas. */
+.nav-filter-defs{position:absolute;width:0;height:0;overflow:hidden}
+#views{
+ position:relative;isolation:isolate;
+ display:flex;align-items:stretch;
+ width:min(720px,94%);
+ margin:0 auto;
+ padding:7px;
+ border:1.5px solid #8c6a24;
+ border-radius:48% 48% 42% 42% / 30% 30% 28% 28%;
+ background:
+  radial-gradient(ellipse at 50% 0%,#fff8df 0%,transparent 68%),
+  #eadcb6;
+ box-shadow:inset 0 0 0 2px #6f7f4f88,inset 0 0 0 6px #eadcb6,0 5px 0 #2c3b2e20;
+ overflow:visible;
+}
+#views::before{
+ content:"";position:absolute;z-index:-1;
+ top:9px;bottom:9px;left:8px;
+ width:calc((100% - 16px)/3);
+ border:1px solid #8c6a24;
+ border-radius:48% 42% 46% 40% / 44% 40% 48% 42%;
+ background:linear-gradient(145deg,#b65d68,#913e55 70%,#79384d);
+ box-shadow:inset 0 1px 2px #f7d9bb88,0 2px 5px #5a334755;
+ filter:url(#nav-goo);
+ transform:translateX(0) scale(1);
+ transform-origin:center;
+ transition:transform .68s cubic-bezier(.2,1.55,.45,1),background .3s;
+}
+body[data-view=deck] #views::before{transform:translateX(100%) scale(1.015,.96)}
+body[data-view=atlas] #views::before{transform:translateX(200%) scale(1,1.02)}
+#views button{
+ position:relative;z-index:1;flex:1;min-width:0;
+ padding:13px 10px;
+ color:#354638;
+ font:400 clamp(15px,2.1vw,21px)/1.1 "Federant","Voltaire",serif;
+ letter-spacing:.025em;text-align:center;
+ text-shadow:none;
+ border:0;background:transparent;
+ transition:color .22s ease,text-shadow .22s ease;
+}
+#views button+button{margin:0}
+#views button+button::before{
+ content:"❧";position:absolute;left:0;top:50%;
+ transform:translate(-50%,-50%);
+ margin:0;color:#8c6a24;font:18px Georgia,serif;
+}
+#views button:hover{color:#79384d;text-shadow:none}
+body[data-view=crowd] #views [data-view=crowd],
+body[data-view=deck] #views [data-view=deck],
+body[data-view=atlas] #views [data-view=atlas]{
+ color:#fff1d2;text-shadow:0 1px 2px #542c3a;
+ text-decoration:none;
+}
+#views button:focus-visible{outline:2px dashed #8c6a24;outline-offset:3px;border-radius:30px}
+@media(max-width:700px){
+ #views{width:100%;padding:5px;border-radius:34px 34px 24px 24px}
+ #views::before{top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/3)}
+ #views button{padding:10px 4px;font-size:clamp(13px,3.4vw,17px)}
+ #views button+button::before{content:"";width:1px;height:48%;background:#8c6a2466;transform:translateY(-50%)}
+}
