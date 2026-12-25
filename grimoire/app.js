@@ -165,7 +165,6 @@ addEventListener("keydown", e => {
 
 function draw() {
   document.body.dataset.view = view;
-  setGooView(view === "deck" ? 1 : view === "atlas" ? 2 : 0);
   $$(".ring").forEach(r => r.remove());
   if (view === "deck") return deal();
   $("#deck").replaceChildren();
@@ -179,48 +178,7 @@ function update() {
   $("#count").textContent = list.length ? `${list.length} of ${CHARACTERS.length} souls answer.` : "No soul answers. Loosen the spell.";
   draw();
 }
-
-/* Goo selector motion runs only while the highlight is moving. */
-const gooStage=$("#goo-stage"),gooBlobs=$("#goo-blobs"),gooFill=$("#goo-fill");
-let gooIndex=0,gooGoal=120,gooFrame=0,gooLast=0,gooDrag=false,gooDownX=0;
-const gooX=[120,300,480],gooColors=[[157,69,88],[150,104,28],[72,58,110]];
-const gooCalm=matchMedia("(prefers-reduced-motion: reduce)");
-const gooEls=gooBlobs?Array.from({length:13},()=>gooBlobs.appendChild(document.createElementNS("http://www.w3.org/2000/svg","ellipse"))):[];
-const gooLead={x:120,v:0},gooTrail={x:120,v:0};
-function gooSet(el,x,y,rx,ry){el.setAttribute("cx",x);el.setAttribute("cy",y);el.setAttribute("rx",Math.max(0,rx));el.setAttribute("ry",Math.max(0,ry))}
-function gooSpring(s,k,d,dt){s.v+=(k*(gooGoal-s.x)-d*s.v)*dt;s.x+=s.v*dt}
-function gooPaint(now){
- const dt=Math.min(.05,(now-gooLast)/1000||0);gooLast=now;
- if(gooCalm.matches){gooLead.x=gooTrail.x=gooGoal;gooLead.v=gooTrail.v=0}
- else for(let i=0;i<4;i++){gooSpring(gooLead,230,21,dt/4);gooSpring(gooTrail,85,15,dt/4)}
- const distance=Math.abs(gooLead.x-gooTrail.x),thin=Math.min(1,distance/220),squash=Math.min(.22,Math.abs(gooLead.v)/3500);
- gooSet(gooEls[0],gooLead.x,100,(70-30*thin)*(1+squash),(43-9*thin)*(1-squash));
- gooSet(gooEls[1],gooTrail.x,100,70-42*thin,43-17*thin);
- for(let i=0;i<11;i++){const u=(i+.5)/11,x=gooTrail.x+(gooLead.x-gooTrail.x)*u,r=(40-thin*13)*(1-.4*thin*Math.sin(Math.PI*u));gooSet(gooEls[i+2],x+(u-.5)*64*(1-thin),100+Math.sin(u*9+now/1000*9)*7*thin,r*.9,r)}
- const p=Math.max(0,Math.min(2,(gooLead.x+gooTrail.x-240)/360)),a=Math.min(1,Math.floor(p)),f=p-a;
- gooFill.setAttribute("flood-color",`rgb(${gooColors[a].map((v,k)=>Math.round(v+(gooColors[a+1][k]-v)*f))})`);
- const low=Math.min(gooLead.x,gooTrail.x)-48,high=Math.max(gooLead.x,gooTrail.x)+48;
- $$("#views button").forEach((b,i)=>{b.style.color=gooX[i]>low&&gooX[i]<high?"#fbf0cf":"#2d3b2c";b.setAttribute("aria-checked",i===gooIndex)});
- if(!gooCalm.matches&&(Math.abs(gooGoal-gooLead.x)>.25||Math.abs(gooLead.v)>.2||Math.abs(gooGoal-gooTrail.x)>.25||Math.abs(gooTrail.v)>.2))gooFrame=requestAnimationFrame(gooPaint);
- else {gooLead.x=gooTrail.x=gooGoal;gooLead.v=gooTrail.v=0}
-}
-function setGooView(i){
- gooIndex=Math.max(0,Math.min(2,i));gooGoal=gooX[gooIndex];
- $$("#views button").forEach((b,j)=>{b.tabIndex=j===gooIndex?0:-1;b.setAttribute("aria-checked",j===gooIndex)});
- if(gooFrame)cancelAnimationFrame(gooFrame);
- gooLast=performance.now();gooFrame=requestAnimationFrame(gooPaint);
-}
-if(gooStage){
- const coord=e=>(e.clientX-gooStage.getBoundingClientRect().left)/gooStage.getBoundingClientRect().width*660-30;
- const nearest=x=>Math.max(0,Math.min(2,Math.round((x-120)/180)));
- gooStage.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;gooDrag=true;gooDownX=e.clientX;gooStage.setPointerCapture(e.pointerId);setGooView(nearest(coord(e)))});
- gooStage.addEventListener("pointermove",e=>{if(!gooDrag||Math.abs(e.clientX-gooDownX)<6)return;gooGoal=Math.max(120,Math.min(480,coord(e)));gooIndex=nearest(gooGoal);$$("#views button").forEach((b,j)=>b.setAttribute("aria-checked",j===gooIndex));if(!gooFrame){gooLast=performance.now();gooFrame=requestAnimationFrame(gooPaint)}});
- const release=()=>{if(gooDrag){gooDrag=false;setGooView(gooIndex)}};
- gooStage.addEventListener("pointerup",release);gooStage.addEventListener("pointercancel",release);
- gooStage.addEventListener("keydown",e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();setGooView((gooIndex+d+3)%3);$("#views button[aria-checked=true]").focus()}});
-}
-
-$("#views [data-view]").forEach(b => b.onclick = () => { view = b.dataset.view; draw(); });
+$$("#views [data-view]").forEach(b => b.onclick = () => { view = b.dataset.view; draw(); });
 $("#group").onchange = draw;
 $("#clear").onclick = () => { for (const k in F) F[k] = $(`[data-f=${k}]`).value = ""; update(); };
 
