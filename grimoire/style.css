@@ -295,3 +295,59 @@ dd button:hover{color:#5a3347}
  .lore{border-radius:0 26px 0 26px}
  .relic{border-radius:50% 50% 0 0/30% 30% 0 0}
 }
+
+/* High-contrast botanical dropdowns and readable character hover labels. */
+.spell select,
+#by select{
+ color:#111!important;
+ background-color:#f8f1de;
+ border:1px solid #8a9a6b;
+ border-radius:0 10px 0 10px;
+ padding:3px 8px;
+}
+.spell select option,
+#by select option{
+ color:#111;
+ background:#f8f1de;
+ padding:8px 12px;
+}
+.spell select option:checked,
+.spell select option:hover,
+#by select option:checked,
+#by select option:hover{
+ color:#111;
+ background:#e4d7b8;
+}
+@supports (appearance:base-select){
+ .spell select,
+ #by select{appearance:base-select}
+ .spell select::picker(select),
+ #by select::picker(select){
+  appearance:base-select;
+  color:#111;
+  background:#f8f1de;
+  border:1px solid #8a9a6b;
+  border-radius:0 16px 0 16px;
+  padding:7px;
+  box-shadow:0 12px 28px #2c3b2e30;
+  scrollbar-color:#8a9a6b #eee4cc;
+  scrollbar-width:thin;
+ }
+ .spell select::picker(select)::-webkit-scrollbar,
+ #by select::picker(select)::-webkit-scrollbar{width:10px}
+ .spell select::picker(select)::-webkit-scrollbar-track,
+ #by select::picker(select)::-webkit-scrollbar-track{background:#eee4cc;border-radius:8px}
+ .spell select::picker(select)::-webkit-scrollbar-thumb,
+ #by select::picker(select)::-webkit-scrollbar-thumb{background:#8a9a6b;border:2px solid #eee4cc;border-radius:8px}
+ .spell select::picker-icon,
+ #by select::picker-icon{color:#4f7d78}
+}
+.soul span{
+ background:#fff8e8;
+ color:#263729;
+ border:1px solid #c79a3f;
+ box-shadow:4px 5px 0 #2c3b2e20;
+}
+.soul small{
+ color:#263729;
+}
