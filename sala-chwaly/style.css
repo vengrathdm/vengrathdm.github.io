@@ -14,7 +14,7 @@ h1{margin:0;font:400 clamp(1.7rem,4vw,2.9rem)/1.2 "Limelight",serif;color:var(--
 #views button{font:500 1rem "Josefin Sans",sans-serif;padding:4px 14px;color:#a89f89;transition:color .3s,text-shadow .3s}
 #views button+button::before{content:"✦";color:var(--gold);font-size:.6em;margin-right:28px;margin-left:-28px;position:relative;left:-0px}
 #views button+button{margin-left:14px}
-#views button:hover,body[data-view=crowd] [data-view=crowd],body[data-view=deck] [data-view=deck],body[data-view=atlas] [data-view=atlas]{color:var(--pale);text-shadow:0 0 12px var(--gold)}
+#views button:hover,body[data-view=crowd] [data-view=crowd],body[data-view=deck] [data-view=deck],body:is([data-view=atlas],[data-view=bonefires]) :is([data-view=atlas],[data-view=bonefires]){color:var(--pale);text-shadow:0 0 12px var(--gold)}
 .spell{display:inline-flex;flex-wrap:wrap;justify-content:center;margin-top:8px;border-block:1px solid var(--line);background:linear-gradient(90deg,transparent,#d4af3714,transparent)}
 .spell label{display:flex;flex-direction:column;padding:3px 16px;border-right:1px solid var(--line);font-style:italic;font-size:14px;color:var(--gold)}
 .spell select,.spell input{font-size:18px;color:var(--ivory);text-align:center;padding:0;width:8.5em;min-height:26px;font-style:normal}
@@ -26,7 +26,7 @@ select{justify-content:center;gap:8px}
 option{background:var(--ink);padding:3px 14px}option:checked,option:hover{background:#d4af3726;color:var(--pale)}option::checkmark{display:none}
 header p{margin:4px;font-style:italic;color:#a89f89}
 #by select{color:var(--pale);border-bottom:1px solid var(--line)}
-body:not([data-view=atlas]) #by{display:none}
+body:not(:is([data-view=atlas],[data-view=bonefires])) #by{display:none}
 main{flex:1;min-height:0;position:relative}
 #sky,#deck{position:absolute;inset:0}
 body[data-view=deck] #sky,body:not([data-view=deck]) #deck{display:none}
@@ -44,10 +44,10 @@ body[data-view=deck] #sky,body:not([data-view=deck]) #deck{display:none}
 .soul:hover span,.soul:focus-visible span{opacity:1}
 .soul:hover .fig,.soul:focus-visible .fig{translate:0 -20px;filter:brightness(1.12) drop-shadow(0 0 10px var(--pale))}
 .orb{display:none;width:46px;height:46px;left:-23px;top:-23px;border-radius:50%;object-fit:cover;object-position:55% 25%;border:1px solid var(--pale);padding:2px;background:var(--ink)}
-[data-view=atlas] .fig{display:none}[data-view=atlas] .orb{display:block}
-[data-view=atlas] .soul i{width:46px;height:46px;left:-23px;bottom:-23px}
-[data-view=atlas] .soul span{bottom:36px}
-[data-view=atlas] .soul:hover .orb{scale:1.9;box-shadow:0 0 28px var(--gold)}
+ :is([data-view=atlas],[data-view=bonefires]) .fig{display:none} :is([data-view=atlas],[data-view=bonefires]) .orb{display:block}
+ :is([data-view=atlas],[data-view=bonefires]) .soul i{width:46px;height:46px;left:-23px;bottom:-23px}
+ :is([data-view=atlas],[data-view=bonefires]) .soul span{bottom:36px}
+ :is([data-view=atlas],[data-view=bonefires]) .soul:hover .orb{scale:1.9;box-shadow:0 0 28px var(--gold)}
 .ring{position:absolute;border-radius:50%;border:1px solid var(--line);outline:1px dashed var(--line);outline-offset:10px;background:radial-gradient(#d4af3712,transparent 70%);display:flex;justify-content:center;white-space:nowrap;font:500 34px/0 "Josefin Sans",sans-serif;color:var(--pale);text-shadow:0 0 8px var(--ink)}
 #zoom{position:absolute;right:56px;bottom:10px;z-index:2;border:1px solid var(--line);background:#080807cc;border-radius:30px;padding:0 10px}#zoom button{padding:4px 9px;color:var(--pale)}
 #deck{overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:40px 34px;padding:24px 4vw;align-content:start;scrollbar-color:var(--line) transparent}
