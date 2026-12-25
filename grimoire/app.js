@@ -200,13 +200,13 @@ function gooPaint(now){
  const p=Math.max(0,Math.min(2,(gooLead.x+gooTrail.x-240)/360)),a=Math.min(1,Math.floor(p)),f=p-a;
  gooFill.setAttribute("flood-color",`rgb(${gooColors[a].map((v,k)=>Math.round(v+(gooColors[a+1][k]-v)*f))})`);
  const low=Math.min(gooLead.x,gooTrail.x)-48,high=Math.max(gooLead.x,gooTrail.x)+48;
- $("#views button").forEach((b,i)=>{b.style.color=gooX[i]>low&&gooX[i]<high?"#fbf0cf":"#2d3b2c";b.setAttribute("aria-pressed",i===gooIndex)});
+ $("[#views button]").forEach((b,i)=>{b.style.color=gooX[i]>low&&gooX[i]<high?"#fbf0cf":"#2d3b2c";b.setAttribute("aria-checked",i===gooIndex)});
  if(!gooCalm.matches&&(Math.abs(gooGoal-gooLead.x)>.25||Math.abs(gooLead.v)>.2||Math.abs(gooGoal-gooTrail.x)>.25||Math.abs(gooTrail.v)>.2))gooFrame=requestAnimationFrame(gooPaint);
  else {gooLead.x=gooTrail.x=gooGoal;gooLead.v=gooTrail.v=0}
 }
 function setGooView(i){
  gooIndex=Math.max(0,Math.min(2,i));gooGoal=gooX[gooIndex];
- $("#views button").forEach((b,j)=>{b.tabIndex=j===gooIndex?0:-1;b.setAttribute("aria-pressed",j===gooIndex)});
+ $("[#views button]").forEach((b,j)=>{b.tabIndex=j===gooIndex?0:-1;b.setAttribute("aria-checked",j===gooIndex)});
  if(gooFrame)cancelAnimationFrame(gooFrame);
  gooLast=performance.now();gooFrame=requestAnimationFrame(gooPaint);
 }
@@ -214,10 +214,10 @@ if(gooStage){
  const coord=e=>(e.clientX-gooStage.getBoundingClientRect().left)/gooStage.getBoundingClientRect().width*660-30;
  const nearest=x=>Math.max(0,Math.min(2,Math.round((x-120)/180)));
  gooStage.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;gooDrag=true;gooDownX=e.clientX;gooStage.setPointerCapture(e.pointerId);setGooView(nearest(coord(e)))});
- gooStage.addEventListener("pointermove",e=>{if(!gooDrag||Math.abs(e.clientX-gooDownX)<6)return;gooGoal=Math.max(120,Math.min(480,coord(e)));gooIndex=nearest(gooGoal);$("#views button").forEach((b,j)=>b.setAttribute("aria-pressed",j===gooIndex));if(!gooFrame){gooLast=performance.now();gooFrame=requestAnimationFrame(gooPaint)}});
+ gooStage.addEventListener("pointermove",e=>{if(!gooDrag||Math.abs(e.clientX-gooDownX)<6)return;gooGoal=Math.max(120,Math.min(480,coord(e)));gooIndex=nearest(gooGoal);$("[#views button]").forEach((b,j)=>b.setAttribute("aria-checked",j===gooIndex));if(!gooFrame){gooLast=performance.now();gooFrame=requestAnimationFrame(gooPaint)}});
  const release=()=>{if(gooDrag){gooDrag=false;setGooView(gooIndex)}};
  gooStage.addEventListener("pointerup",release);gooStage.addEventListener("pointercancel",release);
- gooStage.addEventListener("keydown",e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();setGooView((gooIndex+d+3)%3);$("#views button[aria-pressed=true]").focus()}});
+ gooStage.addEventListener("keydown",e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();setGooView((gooIndex+d+3)%3);$("#views button[aria-checked=true]").focus()}});
 }
 
 $("#views [data-view]").forEach(b => b.onclick = () => { view = b.dataset.view; draw(); });
