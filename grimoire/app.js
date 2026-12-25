@@ -162,8 +162,68 @@ addEventListener("keydown", e => {
   if (e.key === "ArrowLeft") step(-1);
 });
 
+
+/* Animated liquid highlight for the three section tabs. */
+const navStage=$("#nav-stage"), navBlobs=$("#nav-blobs"), navFill=$("#nav-fill");
+if(navStage&&navBlobs&&navFill){
+ const navX=[120,300,480], navColors=[[157,69,88],[150,104,28],[72,58,110]];
+ const navButtons=[...navStage.querySelectorAll("button")];
+ const navCalm=matchMedia("(prefers-reduced-motion: reduce)");
+ const navEllipses=Array.from({length:13},()=>navBlobs.appendChild(document.createElementNS("http://www.w3.org/2000/svg","ellipse")));
+ const navLead={x:120,v:0},navTrail={x:120,v:0};
+ let navSelected=0,navGoal=120,navDrag=false,navLast=performance.now(),navStartX=0;
+ const navSpring=(s,k,c,dt)=>{s.v+=(k*(navGoal-s.x)-c*s.v)*dt;s.x+=s.v*dt};
+ const navSet=(el,x,y,rx,ry)=>{el.setAttribute("cx",x);el.setAttribute("cy",y);el.setAttribute("rx",Math.max(0,rx));el.setAttribute("ry",Math.max(0,ry))};
+ function navSelect(i,focus=false){
+  navSelected=Math.max(0,Math.min(2,i));navGoal=navX[navSelected];
+  navButtons.forEach((b,j)=>{b.setAttribute("aria-pressed",j===navSelected);b.tabIndex=j===navSelected?0:-1});
+  if(focus)navButtons[navSelected].focus();
+ }
+ function navFrame(now){
+  const dt=Math.min(.05,(now-navLast)/1000);navLast=now;
+  if(navCalm.matches){navLead.x=navTrail.x=navGoal;navLead.v=navTrail.v=0}
+  else for(let i=0;i<4;i++){navSpring(navLead,230,21,dt/4);navSpring(navTrail,85,15,dt/4)}
+  const t=navCalm.matches?0:now/1000,d=Math.abs(navLead.x-navTrail.x),thin=Math.min(1,d/220),sq=Math.min(.22,Math.abs(navLead.v)/3500);
+  navSet(navEllipses[0],navLead.x,100,(70-30*thin)*(1+sq),(43-9*thin)*(1-sq));
+  navSet(navEllipses[1],navTrail.x,100,70-42*thin,43-17*thin);
+  for(let i=0;i<11;i++){
+   const u=(i+.5)/11,x=navTrail.x+(navLead.x-navTrail.x)*u;
+   const r=(40-thin*13)*(1-.4*thin*Math.sin(Math.PI*u));
+   const y=100+Math.sin(u*9+t*9)*7*thin+Math.sin(t*1.7+i)*1.5;
+   const spread=(u-.5)*64*(1-thin);
+   navSet(navEllipses[i+2],x+spread,y,r*.9,r+Math.sin(t*2.3+i*1.3)*1.4);
+  }
+  const p=Math.max(0,Math.min(2,(navLead.x+navTrail.x-240)/360)),a0=Math.min(1,Math.floor(p)),f=p-a0;
+  navFill.setAttribute("flood-color",`rgb(${navColors[a0].map((v,k)=>Math.round(v+(navColors[a0+1][k]-v)*f))})`);
+  const lo=Math.min(navLead.x,navTrail.x)-48,hi=Math.max(navLead.x,navTrail.x)+48;
+  navButtons.forEach((b,j)=>b.style.color=navX[j]>lo&&navX[j]<hi?"#fbf0cf":"#2d3b2c");
+  requestAnimationFrame(navFrame);
+ }
+ const navCoord=e=>{const r=navStage.getBoundingClientRect();return (e.clientX-r.left)/r.width*660-30};
+ const navNearest=x=>Math.max(0,Math.min(2,Math.round((x-120)/180)));
+ navStage.addEventListener("pointerdown",e=>{
+  if(e.target.closest("button"))return;
+  navDrag=true;navStartX=e.clientX;navStage.setPointerCapture(e.pointerId);navSelect(navNearest(navCoord(e)));
+ });
+ navStage.addEventListener("pointermove",e=>{
+  if(!navDrag||Math.abs(e.clientX-navStartX)<6)return;
+  navGoal=Math.max(120,Math.min(480,navCoord(e)));navSelect(navNearest(navGoal));navGoal=Math.max(120,Math.min(480,navCoord(e)));
+ });
+ const navRelease=()=>{if(navDrag){navDrag=false;navGoal=navX[navSelected]}};
+ navStage.addEventListener("pointerup",navRelease);navStage.addEventListener("pointercancel",navRelease);
+ navButtons.forEach((b,i)=>b.addEventListener("click",()=>navSelect(i)));
+ navStage.addEventListener("keydown",e=>{
+  const step={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];
+  if(step){e.preventDefault();navSelect((navSelected+step+3)%3,true)}
+ });
+ window.setNavGoo=navSelect;
+ navSelect(document.body.dataset.view==="deck"?1:document.body.dataset.view==="atlas"?2:0);
+ requestAnimationFrame(navFrame);
+}
+
 function draw() {
   document.body.dataset.view = view;
+  if (window.setNavGoo) window.setNavGoo(view === "deck" ? 1 : view === "atlas" ? 2 : 0);
   $$(".ring").forEach(r => r.remove());
   if (view === "deck") return deal();
   $("#deck").replaceChildren();
