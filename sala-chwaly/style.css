@@ -115,3 +115,6 @@ body[data-view=bonefires] .soul i{width:100px;height:165px;left:-50px;bottom:-82
 body[data-view=bonefires] .soul span{bottom:122.5px;}
 body[data-view=bonefires] .soul:hover .fig,
 body[data-view=bonefires] .soul:focus-visible .fig{translate:0 -20px;filter:brightness(1.12) drop-shadow(0 0 10px var(--pale));}
+
+/* Let names above Atlas and Bonefires circles wrap instead of forcing a single line. */
+:is(body[data-view=atlas],body[data-view=bonefires]) .soul span{width:min(220px,calc(100vw - 32px));white-space:normal;text-align:center;line-height:1.25;overflow-wrap:anywhere;}
