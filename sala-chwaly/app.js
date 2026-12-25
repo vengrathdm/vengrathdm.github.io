@@ -45,8 +45,8 @@ const nodes = new Map(CHARACTERS.map((c, i) => {
   return [c, b];
 }));
 
-function place(c, x, y, s, z) {
-  const b = nodes.get(c);
+function place(c, x, y, s, z, target = nodes.get(c)) {
+  const b = target;
   b.classList.remove("gone");
   b.style.transform = `translate(${x}px,${y}px) scale(${s})`;
   b.style.zIndex = z;
@@ -64,9 +64,13 @@ function crowd() {
 }
 function atlas() {
   const by = $("#group").value, groups = {};
-  list.forEach(c => (groups[T[by](c)[0] ?? "Unknown"] ||= []).push(c));
+  list.forEach(c => {
+    const values = [...new Set(T[by](c))];
+    (values.length ? values : ["Unknown"]).forEach(value => (groups[value] ||= []).push(c));
+  });
   const all = Object.entries(groups).sort((a, b) => b[1].length - a[1].length);
   const cell = Math.sqrt(all[0]?.[1].length || 1) * 68 + 180, cols = Math.ceil(Math.sqrt(all.length * 1.7)) || 1;
+  const placed = new Set();
   all.forEach(([name, members], j) => {
     const x = (j % cols + .5) * cell, y = (Math.floor(j / cols) + .5) * cell, baseD = Math.sqrt(members.length) * 68 + 70, d = baseD * (view === "bonefires" ? 1.2 : 1);
     const ring = document.createElement("div");
@@ -76,8 +80,16 @@ function atlas() {
     world.prepend(ring);
     members.forEach((c, i) => {
       const a = i * 2.39996, q = 34 * Math.sqrt(i);
+      let node = nodes.get(c);
+      if (placed.has(c)) {
+        node = node.cloneNode(true);
+        node.classList.add("atlas-copy");
+        node.onclick = e => (moved < 8 || !e.detail) && show(c);
+        world.append(node);
+      }
+      placed.add(c);
       // Bonefires depth follows vertical position: characters higher on the page sit behind lower ones.
-      place(c, x + q * Math.cos(a), y + q * Math.sin(a), 1, view === "bonefires" ? Math.round(y + q * Math.sin(a)) : 2);
+      place(c, x + q * Math.cos(a), y + q * Math.sin(a), 1, view === "bonefires" ? Math.round(y + q * Math.sin(a)) : 2, node);
     });
   });
   return [cols * cell, Math.ceil(all.length / cols) * cell || 1];
@@ -168,6 +180,7 @@ function draw() {
   $$(".ring").forEach(r => r.remove());
   if (view === "deck") return deal();
   $("#deck").replaceChildren();
+  world.querySelectorAll(".atlas-copy").forEach(b => b.remove());
   nodes.forEach(b => b.classList.add("gone"));
   size = view === "crowd" ? crowd() : atlas();
   fit();
