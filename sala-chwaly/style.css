@@ -106,3 +106,12 @@ img,svg, picture, .soul, .card{
 img{
   pointer-events:none;
 }
+
+
+/* Bonefires: retain the Star Atlas layout, but use unframed chibi artwork. */
+body[data-view=bonefires] .fig{display:block;width:170px;max-width:none;left:-85px;bottom:0;scale:var(--flip,1) 1;filter:brightness(var(--dim)) saturate(var(--dim));}
+body[data-view=bonefires] .orb{display:none;}
+body[data-view=bonefires] .soul i{width:100px;height:165px;left:-50px;bottom:0;}
+body[data-view=bonefires] .soul span{bottom:205px;}
+body[data-view=bonefires] .soul:hover .fig,
+body[data-view=bonefires] .soul:focus-visible .fig{translate:0 -20px;filter:brightness(1.12) drop-shadow(0 0 10px var(--pale));}
