@@ -85,3 +85,54 @@ dt{font:400 13px "Fira Sans",sans-serif;letter-spacing:.1em;text-transform:upper
 input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:text}
 img,svg,picture,.soul,.card{-webkit-user-drag:none;user-drag:none}
 img{pointer-events:none}
+
+
+/* Art Nouveau: botanical curves, organic frames and flowing ornament. */
+:root{
+ --line:#b99a5877;
+ --arch:none;
+ --frame:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 125' preserveAspectRatio='none' fill='none' stroke='%23b99a58'%3E%3Cpath vector-effect='non-scaling-stroke' stroke-width='1.5' d='M4 125V55C4 18 23 3 50 3s46 15 46 52v70M10 125V57C10 25 26 10 50 10s40 15 40 47v68'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M4 82c12-2 12-18 2-23 13-3 17 10 9 18M96 82c-12-2-12-18-2-23-13-3-17 10-9 18M50 3c-7 8-7 15 0 21 7-6 7-13 0-21ZM50 10c-3 4-3 8 0 11 3-3 3-7 0-11Z'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M4 111c12-2 14 7 9 14M96 111c-12-2-14 7-9 14'/%3E%3C/svg%3E")
+}
+body{background:radial-gradient(ellipse at 50% 0,#18231b,var(--ink) 74%)}
+body::after{inset:12px;border:1px solid var(--gold);outline:0;border-radius:34px 5px 34px 5px}
+.corner{width:86px;height:86px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 86 86' fill='none' stroke='%23b99a58' stroke-width='1.2'%3E%3Cpath d='M4 86C4 46 18 18 86 4M10 86C10 51 24 24 86 10M4 60C18 59 22 47 17 36 34 39 38 55 25 65M16 40C22 23 39 20 48 30 39 32 34 39 35 48M43 18C47 4 62 3 69 11 58 12 53 18 53 27M26 70c-2-12 9-21 20-18-6 7-6 13-2 20M58 31c-2-11 7-18 17-15-6 5-7 11-4 17'/%3E%3Cpath fill='%23b99a58' stroke='none' d='M47 29c7-8 15-7 18-2-7 0-11 4-13 10-4-1-6-4-5-8ZM19 58c-7-8-5-16 1-19 0 7 4 11 10 13-1 4-5 7-11 6Z'/%3E%3C/svg%3E")}
+.corner:nth-of-type(2){rotate:90deg}.corner:nth-of-type(3){rotate:-90deg}.corner:nth-of-type(4){rotate:180deg}
+#views button{font-family:"Voltaire",serif;font-size:1.08rem;letter-spacing:.1em;text-transform:none}
+#views button+button::before{content:"❧";font-size:1rem;font-family:serif;margin-right:22px;margin-left:-25px;color:var(--emerald-light)}
+#views button:hover,body[data-view=crowd] [data-view=crowd],body[data-view=deck] [data-view=deck],body[data-view=atlas] [data-view=atlas]{text-shadow:0 0 12px #b99a5855}
+.spell{border:1px solid var(--line);border-radius:24px 4px 24px 4px;padding:7px 12px;background:linear-gradient(110deg,#315b491c,transparent 35%,#b99a5810)}
+.spell label{border-right:1px solid #b99a5833;font-style:normal}
+.spell label:first-child{padding-left:12px}
+.spell label:last-of-type{border-right:0}
+.spell label{font-size:11px;letter-spacing:.09em}
+#clear{font-family:"Voltaire",serif;font-size:15px;letter-spacing:.08em;text-transform:none}
+#sky{background:radial-gradient(circle 240px at var(--mx) var(--my),#dfc98f12,transparent),radial-gradient(1px 1px at 30px 40px,#fff9,transparent) 0 0/170px 190px,radial-gradient(1px 1px at 90px 120px,#fff6,transparent) 0 0/230px 210px}
+[data-view=crowd] #sky::before{background:linear-gradient(transparent 62%,#090a09 94%),radial-gradient(ellipse at 50% 100%,#315b4930,transparent 48%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 180' fill='none' stroke='%23b99a58' stroke-opacity='.23'%3E%3Cpath d='M0 180C95 170 95 92 170 88c36-2 50 24 38 47-13 24-48 12-39-8 5-11 19-9 20-1M600 180C505 170 505 92 430 88c-36-2-50 24-38 47 13 24 48 12 39-8-5-11-19-9-20-1M170 88c-4-33 20-54 44-44-17 10-19 25-8 38M430 88c4-33-20-54-44-44 17 10 19 25 8 38M286 180c-18-35-13-65 14-83 27 18 32 48 14 83M300 97c-20-22-17-44 0-57 17 13 20 35 0 57'/%3E%3C/svg%3E") center bottom/100% auto no-repeat}
+.soul span{border-radius:18px 3px 18px 3px;outline:0;box-shadow:0 5px 24px #0008}
+.orb{border-radius:50% 50% 44% 44%;border:1px solid var(--gold);outline:1px solid #b99a5844;outline-offset:3px}
+.ring{border-style:solid;outline:1px dotted var(--emerald-light);outline-offset:9px;background:radial-gradient(#315b491c,transparent 70%)}
+#zoom{border-radius:18px 3px 18px 3px;background:#090d0beF}
+#zoom button{font-family:"Voltaire",serif}
+.card{padding:0 0 9px}
+.card img{mask:none;border-radius:48% 48% 5px 5px/27% 27% 5px 5px;outline:1px solid var(--gold);outline-offset:4px}
+.card::before{content:"";position:absolute;top:-5px;left:0;width:100%;aspect-ratio:4/5;pointer-events:none;background:var(--frame) 0 0/100% 100%;opacity:.9}
+.card em{font-size:16px;letter-spacing:.12em}
+.card strong{font-size:1.45rem}
+.card:hover{filter:drop-shadow(0 0 12px #b99a5866)}
+#vision{background:radial-gradient(ellipse at 50% 0,#142019,var(--ink) 78%)}
+.lore,.relic{border:1px solid var(--gold);outline:1px solid #b99a5855;outline-offset:5px;border-radius:34px 5px 34px 5px;background:#090d0beF}
+.lore{text-align:center}
+.lore h2{font-size:2.55rem}
+.relic{border-radius:50% 50% 8px 8px/25% 25% 8px 8px;padding:24px 12px 12px}
+#vision nav button{border-radius:50% 50% 42% 42%;background:#090d0beF}
+#vision nav button:hover{background:var(--emerald)}
+.lore li{border-radius:14px 3px 14px 3px}
+@media(max-width:700px){
+ body::after{inset:5px}
+ .corner{width:48px;height:48px}
+ #views button{font-size:.85rem}
+ #views button+button::before{display:none}
+ .spell{border-radius:18px 3px 18px 3px;padding:5px}
+ .card::before{top:-3px}
+ .lore,.relic{border-radius:24px 4px 24px 4px}
+}
