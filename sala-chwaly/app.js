@@ -68,7 +68,7 @@ function atlas() {
   const all = Object.entries(groups).sort((a, b) => b[1].length - a[1].length);
   const cell = Math.sqrt(all[0]?.[1].length || 1) * 68 + 180, cols = Math.ceil(Math.sqrt(all.length * 1.7)) || 1;
   all.forEach(([name, members], j) => {
-    const x = (j % cols + .5) * cell, y = (Math.floor(j / cols) + .5) * cell, d = Math.sqrt(members.length) * 68 + 70;
+    const x = (j % cols + .5) * cell, y = (Math.floor(j / cols) + .5) * cell, baseD = Math.sqrt(members.length) * 68 + 70, d = baseD * (view === "bonefires" ? 1.2 : 1);
     const ring = document.createElement("div");
     ring.className = "ring";
     ring.textContent = `${name}, ${members.length}`;
