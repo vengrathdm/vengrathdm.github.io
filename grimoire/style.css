@@ -535,3 +535,43 @@ body[data-view=atlas] #views [data-view=atlas]{
  .goo-stage{width:100%;height:clamp(82px,18vw,108px);margin-bottom:2px}
  #views button{font-size:5.1cqw}
 }
+
+
+/* Use the reference component's native 660:260 proportions and button geometry. */
+.goo-stage{
+ position:relative;isolation:isolate;
+ width:min(94vw,720px);
+ height:auto;
+ margin:0 auto 5px;
+ container-type:inline-size;
+ touch-action:pan-y;
+ user-select:none;
+ cursor:pointer;
+}
+.goo-art{display:block;width:100%;height:auto;overflow:visible;pointer-events:none}
+#views{
+ position:absolute;top:33.8%;left:0;width:100%;height:32.4%;
+ display:block;margin:0;padding:0;border:0;border-radius:0;
+ background:none;box-shadow:none;overflow:visible;
+}
+#views::before{content:none!important}
+#views button{
+ position:absolute;top:0;height:100%;width:24%;
+ margin:0;padding:0;border:0;border-radius:50%;
+ background:none;color:#2d3b2c;
+ font:400 5.4cqw/1 "Federant","Palatino Linotype",Georgia,serif;
+ letter-spacing:0;text-align:center;white-space:nowrap;
+ transition:none;
+}
+#views button:nth-child(1){left:11.8%}
+#views button:nth-child(2){left:39.1%}
+#views button:nth-child(3){left:66.4%}
+#views button+button{margin:0}
+#views button+button::before{content:none}
+#views button:hover{color:#2d3b2c}
+#views button:focus-visible{outline:2px dashed #8c6a24;outline-offset:4px}
+#views button[aria-pressed=true]{color:#fbf0cf}
+@media(max-width:700px){
+ .goo-stage{width:min(96vw,720px);margin-bottom:3px}
+ #views button{font-size:5.1cqw}
+}
