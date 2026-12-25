@@ -79,7 +79,8 @@ function atlas() {
     ring.style.cssText = `left:${x - d / 2}px;top:${y - d / 2}px;width:${d}px;height:${d}px`;
     world.prepend(ring);
     members.forEach((c, i) => {
-      const a = i * 2.39996, q = 34 * Math.sqrt(i);
+      // Golden-angle spacing with square-root radius distributes members evenly by area.
+      const a = i * 2.39996, q = Math.max(0, d / 2 - 45) * Math.sqrt((i + .5) / members.length);
       let node = nodes.get(c);
       if (placed.has(c)) {
         node = node.cloneNode(true);
@@ -88,6 +89,7 @@ function atlas() {
         world.append(node);
       }
       placed.add(c);
+      node.style.setProperty("--label-bottom", `${d / 2 + 50}px`);
       // Bonefires depth follows vertical position: characters higher on the page sit behind lower ones.
       place(c, x + q * Math.cos(a), y + q * Math.sin(a), 1, view === "bonefires" ? Math.round(y + q * Math.sin(a)) : 2, node);
     });
