@@ -164,7 +164,8 @@ addEventListener("keydown", e => {
 
 
 function draw() {
-  document.body.dataset.view = view;\n  setGooView(view === "deck" ? 1 : view === "atlas" ? 2 : 0);
+  document.body.dataset.view = view;
+  setGooView(view === "deck" ? 1 : view === "atlas" ? 2 : 0);
   $$(".ring").forEach(r => r.remove());
   if (view === "deck") return deal();
   $("#deck").replaceChildren();
@@ -218,7 +219,8 @@ if(gooStage){
  gooStage.addEventListener("pointerup",release);gooStage.addEventListener("pointercancel",release);
  gooStage.addEventListener("keydown",e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();setGooView((gooIndex+d+3)%3);$("#views button[aria-pressed=true]").focus()}});
 }
-\n$("#views [data-view]").forEach(b => b.onclick = () => { view = b.dataset.view; draw(); });
+
+$("#views [data-view]").forEach(b => b.onclick = () => { view = b.dataset.view; draw(); });
 $("#group").onchange = draw;
 $("#clear").onclick = () => { for (const k in F) F[k] = $(`[data-f=${k}]`).value = ""; update(); };
 
