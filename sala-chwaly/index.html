@@ -1,25 +1,25 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Gathering</title>
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zgromadzenie</title>
 <link href="https://fonts.googleapis.com/css2?family=Limelight&family=Josefin+Sans:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"></head><body data-view="crowd">
 <i class="corner"></i><i class="corner"></i><i class="corner"></i><i class="corner"></i>
 <header>
- <nav id="views"><button data-view="crowd">The Gathering</button><button data-view="deck">The Gallery</button><button data-view="atlas">The Star Atlas</button><button data-view="bonefires">Bonefires</button></nav>
+ <nav id="views"><button data-view="crowd">Zgromadzenie</button><button data-view="deck">Galeria</button><button data-view="atlas">Atlas</button><button data-view="bonefires">Ogniska</button></nav>
  <div class="spell">
-  <label>Race<select data-f="race"><option value="">All</option></select></label>
-  <label>Class<select data-f="class"><option value="">All</option></select></label>
-  <label>Player<select data-f="player"><option value="">All</option></select></label>
-  <label>Campaign<select data-f="campaign"><option value="">All</option></select></label>
-  <label>Module<select data-f="module"><option value="">All</option></select></label>
+  <label>Rasa<select data-f="race"><option value="">Wszystkie</option></select></label>
+  <label>Klasa<select data-f="class"><option value="">All</option></select></label>
+  <label>Gracz<select data-f="player"><option value="">All</option></select></label>
+  <label>Kampania<select data-f="campaign"><option value="">All</option></select></label>
+  <label>Moduł<select data-f="module"><option value="">All</option></select></label>
   <label>Status<select data-f="status"><option value="">All</option></select></label>
-  <label>Name<input data-f="name" placeholder="Seek a name"></label>
-  <label>Number<input data-f="id" placeholder="0001" size="4"></label>
-  <button id="clear">Clear</button>
+  <label>Imię<input data-f="name" placeholder="Szukaj imienia"></label>
+  <label>Numer<input data-f="id" placeholder="0001" size="4"></label>
+  <button id="clear">Wyczyść</button>
  </div>
- <p><span id="count" aria-live="polite"></span> <label id="by">Constellations by <select id="group"><option value="campaign">campaign</option><option value="module">module</option><option value="status">status</option><option value="race">race</option><option value="class">first class</option><option value="player">player</option></select></label></p>
+ <p><span id="count" aria-live="polite"></span> <label id="by">Konstelacje według <select id="group"><option value="campaign">kampanii</option><option value="module">modułu</option><option value="status">statusu</option><option value="race">rasy</option><option value="class">pierwszej klasy</option><option value="player">gracza</option></select></label></p>
 </header>
 <main>
- <section id="sky"><div id="world"></div><div id="zoom"><button data-z="1.35">+</button><button data-z=".74">−</button><button data-z="0">whole sky</button></div></section>
+ <section id="sky"><div id="world"></div><div id="zoom"><button data-z="1.35">+</button><button data-z=".74">−</button><button data-z="0">całe niebo</button></div></section>
  <section id="deck"></section>
 </main>
 <div id="vision" role="dialog" aria-modal="true" hidden></div>
