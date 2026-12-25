@@ -3,39 +3,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Federant&family=Voltaire&family=Fira+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"></head><body data-view="crowd">
 <i class="corner"></i><i class="corner"></i><i class="corner"></i><i class="corner"></i>
-<div class="nav-stage" id="nav-stage">
- <svg class="nav-art" viewBox="-30 -30 660 260" aria-hidden="true">
-  <defs>
-   <filter id="nav-goo" filterUnits="userSpaceOnUse" x="-30" y="-30" width="660" height="260" color-interpolation-filters="sRGB">
-    <feGaussianBlur in="SourceGraphic" stdDeviation="9"/>
-    <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 26 -12" result="g"/>
-    <feFlood id="nav-fill" flood-color="#9d4558"/><feComposite in2="g" operator="in" result="body"/>
-    <feMorphology in="g" operator="dilate" radius="3.5"/>
-    <feColorMatrix values="0 0 0 0 .66  0 0 0 0 .5  0 0 0 0 .17  0 0 0 1 0" result="rim"/>
-    <feMorphology in="g" operator="erode" radius="5" result="in1"/>
-    <feMorphology in="g" operator="erode" radius="6.5" result="in2"/>
-    <feComposite in="in1" in2="in2" operator="out"/>
-    <feColorMatrix values="0 0 0 0 .95  0 0 0 0 .87  0 0 0 0 .66  0 0 0 .75 0" result="line"/>
-    <feMerge><feMergeNode in="rim"/><feMergeNode in="body"/><feMergeNode in="line"/></feMerge>
-   </filter>
-   <g id="nav-vine" fill="none" stroke="#8c6a24" stroke-linecap="round">
-    <path stroke-width="3" d="M300 8C270 8 262-22 232-18C208-14 214 12 232 6C244 1 238-10 230-6M262-4C200 34 120-8 56 18C10 36-20 70-14 100"/>
-    <path stroke-width="1.5" d="M150 13C120-12 82-6 84 10C86 22 102 18 98 9M30 34C2 24-18 40-12 54C-6 66 8 56 0 49"/>
-    <path fill="#8c6a24" stroke="none" d="M186 12C170-8 150-10 138-6C150 8 166 16 186 12ZM300-24C312-10 312 0 300 8C288 0 288-10 300-24Z"/>
-   </g>
-  </defs>
-  <path fill="#eadcb6" stroke="#8c6a24" stroke-width="5" d="M60 30C150 30 200 8 300 8S450 30 540 30C580 30 592 62 592 100S580 170 540 170C450 170 400 192 300 192S150 170 60 170C20 170 8 138 8 100S20 30 60 30Z"/>
-  <path fill="none" stroke="#6f7f4f" stroke-width="1.5" d="M62 39C150 39 205 18 300 18S450 39 538 39C572 39 582 66 582 100S572 161 538 161C450 161 395 182 300 182S150 161 62 161C28 161 18 134 18 100S28 39 62 39Z"/>
-  <g><use href="#nav-vine"/><use href="#nav-vine" transform="matrix(-1 0 0 1 600 0)"/><use href="#nav-vine" transform="matrix(1 0 0 -1 0 200)"/><use href="#nav-vine" transform="matrix(-1 0 0 -1 600 200)"/></g>
-  <g fill="none" stroke="#6f7f4f" stroke-width="2" stroke-linecap="round"><path d="M210 52C192 80 228 116 210 148M390 52C372 80 408 116 390 148"/></g>
-  <g id="nav-blobs" filter="url(#nav-goo)" fill="#000"></g>
- </svg>
+<header>
  <nav id="views" aria-label="Sections">
   <button data-view="crowd">The Gathering</button>
   <button data-view="deck">The Gallery</button>
   <button data-view="atlas">The Star Atlas</button>
  </nav>
-</div>
  <div class="spell">
   <label>Race<select data-f="race"><option value="">All</option></select></label>
   <label>Class<select data-f="class"><option value="">All</option></select></label>
