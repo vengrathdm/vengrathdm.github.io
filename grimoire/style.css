@@ -136,3 +136,162 @@ body::after{inset:12px;border:1px solid var(--gold);outline:0;border-radius:34px
  .card::before{top:-3px}
  .lore,.relic{border-radius:24px 4px 24px 4px}
 }
+
+
+/* Botanical garden direction, drawn from the supplied visual references. */
+:root{
+ --ink:#2c3b2e;--blue:#354638;--ivory:#f1e8d0;--gold:#c79a3f;--pale:#5a3347;
+ --emerald:#4f7d78;--emerald-light:#8a9a6b;--line:#8a9a6b77;
+}
+html{background:var(--ivory)}
+body{
+ color:var(--ink);
+ background:
+  radial-gradient(ellipse at 12% 8%,rgba(217,152,138,.2),transparent 42%),
+  radial-gradient(ellipse at 88% 72%,rgba(79,125,120,.16),transparent 48%),
+  #f1e8d0;
+ font-family:"Fira Sans",sans-serif;
+}
+body::before{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.10;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E")
+}
+body::after{
+ inset:12px;border:1px solid #c79a3f99;outline:0;border-radius:0 30px 0 30px;z-index:1500
+}
+.corner{
+ width:92px;height:92px;opacity:.8;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 92' fill='none' stroke='%238a9a6b' stroke-width='1.5'%3E%3Cpath d='M3 92C4 48 20 18 92 3M10 92C11 55 27 27 92 10M4 62c15-2 22-16 14-29 17 4 22 20 9 32M17 38c2-17 17-24 29-14-12 3-17 11-16 22M45 18C51 4 68 2 76 12 63 13 56 21 56 31M27 72c-2-12 9-22 21-19-7 7-7 14-2 21M59 34c-2-11 8-19 18-16-7 6-7 12-4 18'/%3E%3Cellipse cx='34' cy='48' rx='5' ry='10' transform='rotate(-38 34 48)' fill='%23d9988a' stroke='none'/%3E%3Cellipse cx='64' cy='25' rx='5' ry='10' transform='rotate(35 64 25)' fill='%23c79a3f' stroke='none'/%3E%3C/svg%3E"
+}
+.corner:nth-of-type(2){rotate:90deg}.corner:nth-of-type(3){rotate:-90deg}.corner:nth-of-type(4){rotate:180deg}
+header,main{z-index:1}
+header{padding-top:16px}
+#views button{
+ color:#65705c;font-family:"Voltaire",serif;font-size:1.16rem;
+ letter-spacing:.045em;text-transform:none;padding:7px 16px
+}
+#views button+button::before{
+ content:"❧";color:#c79a3f;font:1rem Georgia,serif;
+ margin-right:25px;margin-left:-25px
+}
+#views button:hover,body[data-view=crowd] [data-view=crowd],body[data-view=deck] [data-view=deck],body[data-view=atlas] [data-view=atlas]{
+ color:#5a3347;text-shadow:none
+}
+body[data-view=crowd] [data-view=crowd],body[data-view=deck] [data-view=deck],body[data-view=atlas] [data-view=atlas]{
+ text-decoration:underline;text-decoration-color:#c79a3f;text-decoration-thickness:1px;text-underline-offset:7px
+}
+.spell{
+ border:1px solid #8a9a6b99;border-radius:0 22px 0 22px;
+ background:#f8f1debb;padding:7px 10px;
+ box-shadow:5px 6px 0 #8a9a6b22
+}
+.spell label{
+ color:#4f7d78;border-right:1px solid #8a9a6b55;
+ font-size:11px;font-style:normal;letter-spacing:.1em;text-transform:uppercase
+}
+.spell select,.spell input{color:#2c3b2e;font:400 16px "Fira Sans",sans-serif}
+.spell input::placeholder{color:#8b8b76}
+#clear{color:#5a3347;font:400 16px "Voltaire",serif;text-transform:none;letter-spacing:.03em}
+select,::picker(select){appearance:auto}
+select{background:transparent}
+::picker(select){background:#f8f1de;color:#2c3b2e;border:1px solid #c79a3f;border-radius:0 16px;padding:8px;box-shadow:0 12px 30px #2c3b2e22}
+option{background:#f8f1de;color:#2c3b2e}
+option:checked,option:hover{background:#d9988a44;color:#5a3347}
+::picker-icon{color:#4f7d78}
+header p{color:#65705c;font-style:italic}
+#by select{color:#5a3347;border-bottom:1px solid #c79a3f}
+#sky{
+ background:
+  radial-gradient(ellipse at 50% 100%,#8a9a6b18,transparent 55%),
+  radial-gradient(1px 1px at 30px 40px,#4f7d7828,transparent) 0 0/170px 190px,
+  radial-gradient(1px 1px at 90px 120px,#5a334722,transparent) 0 0/230px 210px
+}
+[data-view=crowd] #sky::before{
+ background:
+  linear-gradient(transparent 62%,#f1e8d0 100%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 700 190' fill='none' stroke='%238a9a6b' stroke-opacity='.45' stroke-width='2'%3E%3Cpath d='M0 190C75 174 70 104 135 100c32-2 46 20 33 39-12 17-37 10-30-5 5-9 16-6 17 0M700 190c-75-16-70-86-135-90-32-2-46 20-33 39 12 17 37 10 30-5-5-9-16-6-17 0M135 100c-3-30 17-47 38-39-14 8-16 21-7 33M565 100c3-30-17-47-38-39 14 8 16 21 7 33M305 190c-20-35-9-64 45-88 54 24 65 53 45 88M350 102c-25-20-22-43 0-58 22 15 25 38 0 58'/%3E%3Cpath d='M350 102c-9-25-3-40 0-58 3 18 9 33 0 58' stroke='%23c79a3f'/%3E%3C/svg%3E") center bottom/100% auto no-repeat
+}
+.fig{filter:brightness(var(--dim)) saturate(calc(var(--dim) * .85))}
+.soul span{
+ background:#f8f1de;border:1px solid #c79a3f;outline:1px solid #8a9a6b55;
+ color:#5a3347;border-radius:0 18px 0 18px;box-shadow:5px 6px 0 #2c3b2e18;
+ font-family:"Voltaire",serif
+}
+.soul small{color:#4f7d78;font-family:"Fira Sans",sans-serif}
+.soul:hover .fig,.soul:focus-visible .fig{filter:brightness(1.08) drop-shadow(0 8px 12px #2c3b2e55)}
+.orb{background:#f8f1de;border:2px solid #c79a3f;outline:1px solid #8a9a6b;outline-offset:3px}
+.ring{
+ border:1px solid #8a9a6b99;outline:1px dashed #c79a3f99;
+ background:radial-gradient(#4f7d7814,transparent 70%);
+ color:#5a3347;text-shadow:0 1px 2px #f1e8d0;
+ font-family:"Voltaire",serif
+}
+#zoom{
+ right:24px;bottom:16px;background:#f8f1deee;border:1px solid #8a9a6b;
+ border-radius:0 16px 0 16px;box-shadow:4px 5px 0 #2c3b2e22
+}
+#zoom button{color:#2c3b2e;font-family:"Voltaire",serif}
+#zoom button:hover{color:#5a3347}
+#deck{
+ scrollbar-color:#8a9a6b transparent;
+ grid-template-columns:repeat(auto-fill,minmax(190px,1fr));
+ gap:34px 30px;padding:28px 4vw
+}
+.card{
+ padding:0 0 12px;color:#2c3b2e;
+ transition:transform .3s,filter .3s
+}
+.card img{
+ mask:none;border-radius:0 46% 0 46%;
+ outline:1px solid #2c3b2e;outline-offset:5px;
+ box-shadow:7px 8px 0 #8a9a6b55
+}
+.card::before{
+ top:-6px;left:0;width:100%;height:auto;aspect-ratio:4/5;
+ background:var(--frame) 0 0/100% 100%;opacity:.9
+}
+.card em{color:#4f7d78;font:400 16px "Voltaire",serif;letter-spacing:.08em}
+.card strong{color:#5a3347;font:400 1.5rem "Voltaire",serif}
+.card small{color:#65705c;font:400 14px "Fira Sans",sans-serif}
+.card:hover{filter:drop-shadow(0 8px 10px #2c3b2e25)}
+#vision{
+ background:
+  radial-gradient(ellipse at 12% 8%,#d9988a20,transparent 42%),
+  radial-gradient(ellipse at 90% 72%,#4f7d7820,transparent 48%),
+  #f1e8d0
+}
+.scene{background:#d8d0b9}
+.lore,.relic{
+ background:#f8f1deee;border:1.5px solid #2c3b2e;
+ outline:1px solid #c79a3f;outline-offset:-8px;
+ box-shadow:8px 9px 0 #8a9a6b55;backdrop-filter:blur(8px)
+}
+.lore{color:#2c3b2e;border-radius:0 46px 0 46px}
+.lore em{color:#4f7d78}
+.lore h2{color:#5a3347;font:400 2.5rem/1.05 "Voltaire",serif}
+dl{border-top:1px solid #c79a3f}
+dt{color:#4f7d78;font:400 12px "Fira Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+dd{color:#2c3b2e;font:400 15px "Fira Sans",sans-serif}
+dd button:hover{color:#5a3347}
+.relic{border-radius:50% 50% 0 0/30% 30% 0 0}
+#vision nav button{
+ color:#5a3347;background:#f8f1de;border:1px solid #2c3b2e;
+ box-shadow:3px 4px 0 #8a9a6b55
+}
+#vision nav button:hover{background:#2c3b2e;color:#f8f1de}
+.lore li{border:1px solid #8a9a6b;border-radius:0 12px 0 12px;color:#4f7d78}
+.story{color:#2c3b2e;border-top:1px solid #c79a3f}
+@media(max-width:700px){
+ body{padding:7px}
+ body::after{inset:5px}
+ .corner{width:48px;height:48px}
+ #views button{font-size:.92rem;padding:3px 7px}
+ #views button+button::before{display:none}
+ .spell{border-radius:0 16px 0 16px;padding:5px}
+ .spell label{padding:2px 4px;font-size:10px}
+ .spell select,.spell input,.spell input[size]{font-size:14px}
+ #deck{gap:24px 16px;padding:18px 4vw}
+ .card img{outline-offset:3px}
+ .lore{border-radius:0 26px 0 26px}
+ .relic{border-radius:50% 50% 0 0/30% 30% 0 0}
+}
