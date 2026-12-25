@@ -76,7 +76,8 @@ function atlas() {
     world.prepend(ring);
     members.forEach((c, i) => {
       const a = i * 2.39996, q = 34 * Math.sqrt(i);
-      place(c, x + q * Math.cos(a), y + q * Math.sin(a), 1, 2);
+      // Bonefires depth follows vertical position: characters higher on the page sit behind lower ones.
+      place(c, x + q * Math.cos(a), y + q * Math.sin(a), 1, view === "bonefires" ? Math.round(y + q * Math.sin(a)) : 2);
     });
   });
   return [cols * cell, Math.ceil(all.length / cols) * cell || 1];
