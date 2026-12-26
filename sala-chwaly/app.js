@@ -46,7 +46,7 @@ const T = { race: c => [c.race], class: c => c.classes, player: c => [c.player],
 const LABELS = { race: "Rasa", class: "Klasa", player: "Gracz", campaign: "Kampania", module: "Moduł", status: "Status" };
 const F = Object.fromEntries([...Object.keys(T), "name", "id"].map(k => [k, ""]));
 const sky = $("#sky"), world = $("#world"), vision = $("#vision");
-let view = "crowd", list = CHARACTERS, cam = { x: 0, y: 0, s: 1 }, size = [1, 1], current, moved = 0, lastFocus = null, skyRect = sky.getBoundingClientRect(), filterTimer = 0, moveRaf = 0, resizeRaf = 0, pendingPointer = null;
+let view = "crowd", list = CHARACTERS, cam = { x: 0, y: 0, s: 1 }, size = [1, 1], current, moved = 0, lastFocus = null, skyRect = sky.getBoundingClientRect(), filterTimer = 0, upgradeTimer = 0, moveRaf = 0, resizeRaf = 0, pendingPointer = null;
 
 for (const k in T) [...new Set(CHARACTERS.flatMap(T[k]))].sort((a, b) => String(a).localeCompare(b, "pl")).forEach(v => $(`[data-f=${k}]`).add(new Option(v, v)));
 $$("[data-f]").forEach(el => {
@@ -153,7 +153,33 @@ function atlas() {
   return [cols * cell, Math.ceil(all.length / cols) * cell || 1];
 }
 
-const apply = () => world.style.transform = `translate(${cam.x}px,${cam.y}px) scale(${cam.s})`;
+const apply = () => { world.style.transform = `translate(${cam.x}px,${cam.y}px) scale(${cam.s})`; scheduleUpgrade(); };
+function scheduleUpgrade() {
+  if (!CONFIG.thumbs || (view !== "crowd" && view !== "bonefires")) return;
+  clearTimeout(upgradeTimer);
+  upgradeTimer = setTimeout(upgradeVisibleChibis, 150);
+}
+function upgradeVisibleChibis() {
+  if (!CONFIG.thumbs || (view !== "crowd" && view !== "bonefires")) return;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  if (170 * cam.s * dpr <= 360) return;
+  const pad = 120;
+  world.querySelectorAll(".soul:not(.gone)").forEach(b => {
+    const img = b.querySelector(".fig");
+    const full = img?.dataset.alt;
+    if (!full || img.dataset.hiRes) return;
+    const r = img.getBoundingClientRect();
+    if (r.right < skyRect.left - pad || r.left > skyRect.right + pad || r.bottom < skyRect.top - pad || r.top > skyRect.bottom + pad) return;
+    img.dataset.hiRes = "1";
+    const probe = new Image();
+    probe.decoding = "async";
+    probe.onload = () => {
+      img.src = full;
+      delete img.dataset.alt;
+    };
+    probe.src = full;
+  });
+}
 function fit() {
   const w = sky.clientWidth, h = sky.clientHeight, [W, H] = size;
   cam.s = Math.min(w / W, h / H, 1.6);
