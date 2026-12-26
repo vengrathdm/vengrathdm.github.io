@@ -53,7 +53,22 @@ function place(c, x, y, s, z, target = nodes.get(c)) {
   b.style.setProperty("--dim", .35 + .65 * s);
 }
 function crowd() {
-  const cols = Math.max(1, Math.ceil(Math.sqrt(list.length * 1.1 * sky.clientWidth / sky.clientHeight))), rows = Math.ceil(list.length / cols);
+  // Choose the column count whose resulting layout is closest to a 16:9 world.
+  // Evaluate the actual dimensions (including margins and the final partial row),
+  // rather than estimating from the viewport's current aspect ratio.
+  const targetRatio = 16 / 9;
+  let cols = 1, rows = list.length, bestError = Infinity;
+  for (let candidate = 1; candidate <= Math.max(1, list.length); candidate++) {
+    const candidateRows = Math.ceil(list.length / candidate);
+    const candidateW = candidate * 90 + 140;
+    const candidateH = candidateRows * 78 + 250;
+    const error = Math.abs(Math.log((candidateW / candidateH) / targetRatio));
+    if (error < bestError) {
+      bestError = error;
+      cols = candidate;
+      rows = candidateRows;
+    }
+  }
   const W = cols * 90 + 140, H = rows * 78 + 250;
   list.forEach((c, i) => {
     const r = Math.floor(i / cols), n = Math.min(cols, list.length - r * cols);
