@@ -27,8 +27,6 @@ Vengrath is a GitHub Pages site containing a main discovery/home page, shared si
 | Canonical achievement data | [`core/data/achievements.json`](./core/data/achievements.json) |
 | Shared site assets and utilities | [`core/`](./core/) |
 | Vengrath UI component library | [`vengrath-ui/`](./vengrath-ui/) |
-| Novel authoring application | [`VVNovelMaker/`](./VVNovelMaker/) |
-| Couple application | [`CoupleApp/`](./CoupleApp/) |
 | GitHub Pages build/deploy workflow | [`.github/workflows/pages.yml`](./.github/workflows/pages.yml) |
 | Pages build/assembly scripts | [`scripts/`](./scripts/) |
 
@@ -49,8 +47,6 @@ The repository is grouped below by functional category. File counts include all 
 
 | Directory | Contents / navigation hint | Files |
 |---|---|---:|
-| [`CoupleApp/`](./CoupleApp/) | Couple-focused web application and Supabase backend functions/migrations. | 13 |
-| [`VVNovelMaker/`](./VVNovelMaker/) | Visual novel authoring application, including Electron wrapper, React/TypeScript source, runtime engines and tests. | 38 |
 | [`charactermancer/`](./charactermancer/) | Character-building and character-management tool. | 11 |
 | [`desktop-tools/`](./desktop-tools/) | Desktop application and tooling sources. | 6 |
 | [`lulupdfprep/`](./lulupdfprep/) | PDF preparation utility. | 1 |
@@ -754,7 +750,6 @@ vengrathdm.github.io/
     - d3-delaunay-6.0.4.min.js (18.6 KB)
     - D3-DELAUNAY-LICENSE.txt (757 B)
     - load-d3-delaunay.js (705 B)
-- CoupleApp/
   - supabase/
     - .temp/
       - cli-latest (6 B)
@@ -1760,7 +1755,6 @@ vengrathdm.github.io/
   - package-lock.json (7.3 KB)
   - package.json (1020 B)
   - README.md (5.3 KB)
-- VVNovelMaker/
   - electron/
     - main.ts (2.3 KB)
     - preload.ts (355 B)
