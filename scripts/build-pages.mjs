@@ -16,6 +16,7 @@ const excludedDirectories = new Set([
   "scripts",
   "VVNovelMaker",
   "CoupleApp",
+  "supabase",
 ]);
 const excludedFiles = new Set([".editorconfig", ".gitignore", "README.md"]);
 
@@ -68,7 +69,6 @@ function installCursorRuntime(directory) {
 }
 
 installCursorRuntime(outputRoot);
-
 
 const referenceErrors = checkPagesReferences(outputRoot);
 const campaignDataIssues = validateSitePages(outputRoot);
