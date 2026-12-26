@@ -17,8 +17,6 @@ changing the URL layout:
 ├── core/                          # Shared site data, assets, templates, utilities
 ├── <page-slug>/                   # Campaigns, lore, archives, maps, and browser tools
 ├── vengrath-ui/                   # UI library source, build, and demos
-├── VVNovelMaker/                  # Novel authoring application source
-├── CoupleApp/, supabase/          # Couple application and its backend project
 ├── desktop-tools/                 # Windows desktop application sources
 ├── experiments/                   # Prototypes and exploratory pages
 ├── scripts/                       # Site assembly and repository automation
