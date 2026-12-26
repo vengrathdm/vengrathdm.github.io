@@ -18,24 +18,6 @@ const STANDALONE_PAGES = [
     image: null
   },
   {
-    id: "couple-app",
-    title: "CoupleApp",
-    url: "/CoupleApp/",
-    group: "Aplikacje i Eksperymenty",
-    description: "Dedykowana aplikacja webowa w repozytorium.",
-    tags: ["Aplikacja"],
-    image: null
-  },
-  {
-    id: "vvnovel-maker",
-    title: "VVNovelMaker",
-    url: "/VVNovelMaker/",
-    group: "Aplikacje i Eksperymenty",
-    description: "Narzędzie do tworzenia i odtwarzania powieści wizualnych.",
-    tags: ["Narzędzie", "Aplikacja"],
-    image: null
-  },
-  {
     id: "experiments-uiux",
     title: "Eksperymenty UI/UX (galeria makiet)",
     url: "/experiments/UIUX/",
