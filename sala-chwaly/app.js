@@ -3,47 +3,87 @@ const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s)
 const CONFIG = {
   data: "characters.json",
   core: "/core/",          // holds portraits/, portraits_wide/, chibi/
-  thumbs: false,           // true after running make_thumbs.py
+  thumbs: true,            // generated into /core/thumbs/
   emptyHistory: "Brak zapisków.",
   achievements: {}         // optional display names: { "pogromca-smokow": "Pogromca Smoków" }
 };
+const fold = s => String(s).toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replaceAll("ł", "l");
 const CHARACTERS = await fetch(CONFIG.data)
   .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-  .then(d => d.map(c => ({ ...c, name: c.character, no: c.id.replace(/\D/g, ""), classes: c.classes || [], campaigns: c.campaigns || [], modules: c.modules || [], achievementIds: c.achievementIds || [] })))
-  .catch(e => { document.querySelector("#count").textContent = `The register could not be opened (${CONFIG.data}: ${e.message}).`; throw e; });
+  .then(d => d.map(c => ({
+    ...c,
+    name: c.character,
+    nameFold: fold(c.character),
+    no: c.id.replace(/\D/g, ""),
+    classes: c.classes || [],
+    campaigns: c.campaigns || [],
+    modules: c.modules || [],
+    achievementIds: c.achievementIds || [],
+    history: c.history || CONFIG.emptyHistory
+  })))
+  .catch(e => { document.querySelector("#count").textContent = `Nie udało się otworzyć rejestru (${CONFIG.data}: ${e.message}).`; throw e; });
 
 const art = (dir, c) => (dir === "portraits" && c.portrait) || `${CONFIG.core}${dir}/${c.id}.webp`;
-const thumb = (dir, c) => CONFIG.thumbs ? `${CONFIG.core}thumbs/${dir}/${c.id}.webp` : art(dir, c);
+const thumb = (dir, c) => {
+  if (!CONFIG.thumbs) return art(dir, c);
+  if (dir === "portraits" && c.portrait) {
+    return c.portrait.replace(`${CONFIG.core}portraits/`, `${CONFIG.core}thumbs/portraits/`);
+  }
+  return `${CONFIG.core}thumbs/${dir}/${c.id}.webp`;
+};
 const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => `&#${ch.charCodeAt(0)};`);
-const fold = s => String(s).toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replaceAll("ł", "l");
 const MISSING = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 150" fill="none" stroke="#d4af37"><path d="M60 25 100 75 60 125 20 75ZM60 45 84 75 60 105 36 75Z"/></svg>');
 addEventListener("error", e => {
   const img = e.target;
   if (img.tagName !== "IMG" || img.src === MISSING) return;
-  img.parentElement.querySelectorAll("source").forEach(s => s.remove());
+  img.parentElement?.querySelectorAll("source").forEach(s => s.remove());
   const alt = img.dataset.alt;
   delete img.dataset.alt;
   img.src = alt || MISSING;
 }, true);
 const rnd = n => Math.abs(Math.sin(n * 127.1) * 43758.5453) % 1;
 const T = { race: c => [c.race], class: c => c.classes, player: c => [c.player], campaign: c => c.campaigns, module: c => c.modules, status: c => [c.status] };
+const LABELS = { race: "Rasa", class: "Klasa", player: "Gracz", campaign: "Kampania", module: "Moduł", status: "Status" };
 const F = Object.fromEntries([...Object.keys(T), "name", "id"].map(k => [k, ""]));
 const sky = $("#sky"), world = $("#world"), vision = $("#vision");
-let view = "crowd", list = CHARACTERS, cam = { x: 0, y: 0, s: 1 }, size = [1, 1], current, moved = 0;
+let view = "crowd", list = CHARACTERS, cam = { x: 0, y: 0, s: 1 }, size = [1, 1], current, moved = 0, lastFocus = null, skyRect = sky.getBoundingClientRect(), filterTimer = 0, moveRaf = 0, resizeRaf = 0, pendingPointer = null;
 
 for (const k in T) [...new Set(CHARACTERS.flatMap(T[k]))].sort((a, b) => String(a).localeCompare(b, "pl")).forEach(v => $(`[data-f=${k}]`).add(new Option(v, v)));
-$$("[data-f]").forEach(el => el.oninput = () => { F[el.dataset.f] = el.value; update(); });
+$$("[data-f]").forEach(el => {
+  const isText = el.tagName === "INPUT";
+  el.oninput = () => {
+    F[el.dataset.f] = el.value;
+    if (!isText) { update(); return; }
+    clearTimeout(filterTimer);
+    filterTimer = setTimeout(update, 120);
+  };
+});
 
-const nodes = new Map(CHARACTERS.map((c, i) => {
+const nodes = new Map(CHARACTERS.map(c => {
   const b = document.createElement("button");
   b.className = "soul";
   b.setAttribute("aria-label", c.name);
-  b.innerHTML = `<img class="fig" loading="lazy" decoding="async" draggable="false" src="${thumb("chibi", c)}" data-alt="${CONFIG.thumbs ? art("chibi", c) : ""}" alt=""><img class="orb" loading="lazy" draggable="false" src="${esc(thumb("portraits", c))}" alt=""><i></i><span>${esc(c.name)}<small>${esc(c.race + " " + c.classes.join(" and "))}</small></span>`;
+  b.innerHTML = `<img class="fig" loading="lazy" decoding="async" draggable="false" src="${esc(thumb("chibi", c))}" data-alt="${CONFIG.thumbs ? esc(art("chibi", c)) : ""}" alt=""><i></i><span>${esc(c.name)}<small>${esc(c.race + " · " + c.classes.join(", "))}</small></span>`;
   b.style.setProperty("--flip", 1);
-  b.onclick = e => (moved < 8 || !e.detail) && show(c);
+  b.onclick = e => (moved < 8 || !e.detail) && show(c, b);
   world.append(b);
   return [c, b];
 }));
+
+function ensureOrbs() {
+  nodes.forEach((b, c) => {
+    if (b.querySelector(".orb")) return;
+    const img = document.createElement("img");
+    img.className = "orb";
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.draggable = false;
+    img.alt = "";
+    img.src = thumb("portraits", c);
+    if (CONFIG.thumbs) img.dataset.alt = art("portraits", c);
+    b.insertBefore(img, b.querySelector("i"));
+  });
+}
 
 function place(c, x, y, s, z, target = nodes.get(c)) {
   const b = target;
@@ -78,10 +118,11 @@ function crowd() {
   return [W, H];
 }
 function atlas() {
+  if (view === "atlas") ensureOrbs();
   const by = $("#group").value, groups = {};
   list.forEach(c => {
     const values = [...new Set(T[by](c))];
-    (values.length ? values : ["Unknown"]).forEach(value => (groups[value] ||= []).push(c));
+    (values.length ? values : ["Nieznane"]).forEach(value => (groups[value] ||= []).push(c));
   });
   const all = Object.entries(groups).sort((a, b) => b[1].length - a[1].length);
   const cell = Math.sqrt(all[0]?.[1].length || 1) * 68 + 180, cols = Math.ceil(Math.sqrt(all.length * 1.7)) || 1;
@@ -122,23 +163,32 @@ function zoom(f, px = sky.clientWidth / 2, py = sky.clientHeight / 2) {
   const s = Math.min(4, Math.max(.06, cam.s * f)), k = s / cam.s;
   cam = { s, x: px - (px - cam.x) * k, y: py - (py - cam.y) * k }; apply();
 }
-const local = (x, y) => { const r = sky.getBoundingClientRect(); return [x - r.left, y - r.top]; };
+const local = (x, y) => [x - skyRect.left, y - skyRect.top];
 sky.addEventListener("wheel", e => { e.preventDefault(); zoom(Math.exp(-e.deltaY * .0015), ...local(e.clientX, e.clientY)); }, { passive: false });
 const fingers = new Map();
 sky.onpointerdown = e => { if (e.target.closest("#zoom")) return; fingers.set(e.pointerId, e); moved = fingers.size > 1 ? 99 : 0; };
 addEventListener("pointermove", e => {
-  const [mx, my] = local(e.clientX, e.clientY);
-  sky.style.setProperty("--mx", mx + "px"); sky.style.setProperty("--my", my + "px");
   const old = fingers.get(e.pointerId);
-  if (!old) return;
-  const other = [...fingers.values()].find(p => p.pointerId !== e.pointerId);
-  const dx = e.clientX - old.clientX, dy = e.clientY - old.clientY;
-  if (other) {
-    const dist = p => Math.hypot(p.clientX - other.clientX, p.clientY - other.clientY);
-    zoom(dist(e) / (dist(old) || 1), ...local((e.clientX + other.clientX) / 2, (e.clientY + other.clientY) / 2));
-  } else { cam.x += dx; cam.y += dy; apply(); }
-  moved += Math.abs(dx) + Math.abs(dy);
-  fingers.set(e.pointerId, e);
+  if (old) {
+    const other = [...fingers.values()].find(p => p.pointerId !== e.pointerId);
+    const dx = e.clientX - old.clientX, dy = e.clientY - old.clientY;
+    if (other) {
+      const dist = p => Math.hypot(p.clientX - other.clientX, p.clientY - other.clientY);
+      zoom(dist(e) / (dist(old) || 1), ...local((e.clientX + other.clientX) / 2, (e.clientY + other.clientY) / 2));
+    } else { cam.x += dx; cam.y += dy; apply(); }
+    moved += Math.abs(dx) + Math.abs(dy);
+    fingers.set(e.pointerId, e);
+  }
+  if (view === "deck" || !vision.hidden) return;
+  pendingPointer = [e.clientX, e.clientY];
+  if (moveRaf) return;
+  moveRaf = requestAnimationFrame(() => {
+    moveRaf = 0;
+    if (!pendingPointer) return;
+    const [mx, my] = local(pendingPointer[0], pendingPointer[1]);
+    sky.style.setProperty("--mx", mx + "px");
+    sky.style.setProperty("--my", my + "px");
+  });
 });
 ["pointerup", "pointercancel"].forEach(t => addEventListener(t, e => fingers.delete(e.pointerId)));
 $$("[data-z]").forEach(b => b.onclick = () => +b.dataset.z ? zoom(+b.dataset.z) : fit());
@@ -150,8 +200,8 @@ function deal() {
     const b = document.createElement("button");
     b.className = "card";
     b.style.setProperty("--r", (rnd(i) - .5) * 5 + "deg");
-    b.innerHTML = `<em>${roman(+c.no)}</em><img loading="lazy" decoding="async" src="${esc(thumb("portraits", c))}" data-alt="${esc(art("portraits", c))}" alt=""><strong>${esc(c.name)}</strong><small>${esc(c.race + " " + c.classes.join(" and "))}</small><small>${esc(c.status)}</small>`;
-    b.onclick = () => show(c);
+    b.innerHTML = `<em>${roman(+c.no)}</em><img loading="lazy" decoding="async" src="${esc(thumb("portraits", c))}" data-alt="${esc(art("portraits", c))}" alt=""><strong>${esc(c.name)}</strong><small>${esc(c.race + " · " + c.classes.join(", "))}</small><small>${esc(c.status)}</small>`;
+    b.onclick = () => show(c, b);
     b.onpointermove = e => {
       const r = b.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
       b.style.transform = `perspective(700px) rotateY(${(x - .5) * 18}deg) rotateX(${(.5 - y) * 14}deg) scale(1.05)`;
@@ -162,27 +212,33 @@ function deal() {
   }));
 }
 
-function show(c) {
+function show(c, trigger = null) {
+  if (trigger) lastFocus = trigger;
   current = c;
-  const facts = Object.keys(T).map(k => `<dt>${k[0].toUpperCase() + k.slice(1)}</dt><dd>${T[k](c).map(v => `<button data-k="${k}">${esc(v)}</button>`).join(" ")}</dd>`).join("");
+  const facts = Object.keys(T).map(k => `<dt>${LABELS[k]}</dt><dd>${T[k](c).map(v => `<button data-k="${k}">${esc(v)}</button>`).join(" ")}</dd>`).join("");
   const seals = c.achievementIds.map(a => `<li>${esc(CONFIG.achievements[a] || a.replaceAll("-", " "))}</li>`).join("");
   const story = c.history && c.history !== CONFIG.emptyHistory ? `<p class="story">${esc(c.history)}</p>` : "";
-  vision.innerHTML = `<picture><source media="(max-aspect-ratio:1/1)" srcset="${esc(art("portraits", c))}"><img class="scene" src="${art("portraits_wide", c)}" data-alt="${esc(art("portraits", c))}" alt="Portrait of ${esc(c.name)}"></picture>
+  vision.innerHTML = `<picture><source media="(max-aspect-ratio:1/1)" srcset="${esc(art("portraits", c))}"><img class="scene" src="${art("portraits_wide", c)}" data-alt="${esc(art("portraits", c))}" alt="Portret: ${esc(c.name)}"></picture>
   <article class="lore"><em>${roman(+c.no)}</em><h2>${esc(c.name)}</h2><dl>${facts}</dl>${seals && `<ul>${seals}</ul>`}${story}</article>
-  <figure class="relic"><img src="${art("chibi", c)}" alt="${esc(c.name)}, full figure"></figure>
-  <nav><button data-go="-1" aria-label="Previous">‹</button><button data-go="0" aria-label="Close">✕</button><button data-go="1" aria-label="Next">›</button></nav>`;
+  <figure class="relic"><img src="${art("chibi", c)}" alt="${esc(c.name)}, cała postać"></figure>
+  <nav><button data-go="-1" aria-label="Poprzednia">‹</button><button data-go="0" aria-label="Zamknij">✕</button><button data-go="1" aria-label="Następna">›</button></nav>`;
   vision.hidden = false;
   vision.querySelector('[data-go="0"]').focus();
   history.replaceState(null, "", "#" + c.no);
 }
-const close = () => { vision.hidden = true; history.replaceState(null, "", location.pathname); };
+const close = (restoreFocus = true) => {
+  vision.hidden = true;
+  history.replaceState(null, "", location.pathname);
+  if (restoreFocus && lastFocus?.isConnected) lastFocus.focus();
+  lastFocus = null;
+};
 function step(d) {
   const pool = list.length ? list : CHARACTERS;
   show(pool[(pool.indexOf(current) + d + pool.length) % pool.length]);
 }
 vision.onclick = e => {
   const { k, go } = e.target.dataset;
-  if (k) { F[k] = $(`[data-f=${k}]`).value = e.target.textContent; close(); update(); }
+  if (k) { F[k] = $(`[data-f=${k}]`).value = e.target.textContent; close(false); update(); }
   else if (go !== undefined) +go ? step(+go) : close();
 };
 addEventListener("keydown", e => {
@@ -200,19 +256,28 @@ function draw() {
   world.querySelectorAll(".atlas-copy").forEach(b => b.remove());
   nodes.forEach(b => b.classList.add("gone"));
   size = view === "crowd" ? crowd() : atlas();
+  skyRect = sky.getBoundingClientRect();
   fit();
 }
 function update() {
+  const nameQuery = fold(F.name);
   list = CHARACTERS.filter(c => Object.keys(T).every(k => !F[k] || T[k](c).includes(F[k]))
-    && fold(c.name).includes(fold(F.name)) && c.no.includes(F.id));
-  $("#count").textContent = list.length ? `${list.length} of ${CHARACTERS.length} souls answer.` : "No soul answers. Loosen the spell.";
+    && (!nameQuery || c.nameFold.includes(nameQuery)) && (!F.id || c.no.includes(F.id)));
+  $("#count").textContent = list.length ? `Odpowiada ${list.length} z ${CHARACTERS.length} dusz.` : "Żadna dusza nie odpowiada. Poluzuj zaklęcie.";
   draw();
 }
 $$("#views [data-view]").forEach(b => b.onclick = () => { view = b.dataset.view; draw(); });
 $("#group").onchange = draw;
-$("#clear").onclick = () => { for (const k in F) F[k] = $(`[data-f=${k}]`).value = ""; update(); };
+$("#clear").onclick = () => { clearTimeout(filterTimer); for (const k in F) F[k] = $(`[data-f=${k}]`).value = ""; update(); };
 
-addEventListener("resize", () => view !== "deck" && fit());
+addEventListener("resize", () => {
+  if (resizeRaf) return;
+  resizeRaf = requestAnimationFrame(() => {
+    resizeRaf = 0;
+    skyRect = sky.getBoundingClientRect();
+    if (view !== "deck") fit();
+  });
+});
 update();
 const linked = CHARACTERS.find(c => "#" + c.no === location.hash);
 if (linked) show(linked);

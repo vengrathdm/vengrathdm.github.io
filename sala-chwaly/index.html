@@ -1,17 +1,19 @@
 <!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Zgromadzenie</title>
-<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Josefin+Sans:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Josefin+Sans:ital,wght@0,300;0,400;0,500;1,300;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"></head><body data-view="crowd">
 <i class="corner"></i><i class="corner"></i><i class="corner"></i><i class="corner"></i>
 <header>
  <nav id="views"><button data-view="crowd">Zgromadzenie</button><button data-view="deck">Galeria</button><button data-view="atlas">Atlas</button><button data-view="bonefires">Ogniska</button></nav>
  <div class="spell">
   <label>Rasa<select data-f="race"><option value="">Wszystkie</option></select></label>
-  <label>Klasa<select data-f="class"><option value="">All</option></select></label>
-  <label>Gracz<select data-f="player"><option value="">All</option></select></label>
-  <label>Kampania<select data-f="campaign"><option value="">All</option></select></label>
-  <label>Moduł<select data-f="module"><option value="">All</option></select></label>
-  <label>Status<select data-f="status"><option value="">All</option></select></label>
+  <label>Klasa<select data-f="class"><option value="">Wszystkie</option></select></label>
+  <label>Gracz<select data-f="player"><option value="">Wszyscy</option></select></label>
+  <label>Kampania<select data-f="campaign"><option value="">Wszystkie</option></select></label>
+  <label>Moduł<select data-f="module"><option value="">Wszystkie</option></select></label>
+  <label>Status<select data-f="status"><option value="">Wszystkie</option></select></label>
   <label>Imię<input data-f="name" placeholder="Szukaj imienia"></label>
   <label>Numer<input data-f="id" placeholder="0001" size="4"></label>
   <button id="clear">Wyczyść</button>
