@@ -3,7 +3,7 @@ name: Sync group portrait artwork manifest
 on:
   push:
     paths:
-      - "core/chibi/**"
+      - "core/media/chibi/**"
       - "core/data/characters.json"
       - ".github/workflows/sync-groupportrait-manifest.yml"
   workflow_dispatch:
@@ -27,7 +27,7 @@ jobs:
           import json
           from pathlib import Path
 
-          artwork_dir = Path("core/chibi")
+          artwork_dir = Path("core/media/chibi")
           ids = sorted(path.stem for path in artwork_dir.glob("*.webp"))
           output = Path("groupportrait/artwork-manifest.json")
           output.write_text(json.dumps(ids, indent=2) + "\n", encoding="utf-8")

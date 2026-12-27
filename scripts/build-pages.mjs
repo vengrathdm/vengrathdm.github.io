@@ -6,6 +6,12 @@ import { validateSitePages } from "./validate-site-pages.mjs";
 
 const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const outputRoot = path.join(repositoryRoot, "dist");
+const categorizedDirectories = new Set([
+  "archives",
+  "campaigns",
+  "lore",
+  "tools",
+]);
 const excludedDirectories = new Set([
   ".git",
   ".github",
@@ -14,9 +20,6 @@ const excludedDirectories = new Set([
   "build-reports",
   "node_modules",
   "scripts",
-  "VVNovelMaker",
-  "CoupleApp",
-  "supabase",
 ]);
 const excludedFiles = new Set([".editorconfig", ".gitignore", "README.md"]);
 
@@ -27,13 +30,32 @@ if (!outputRoot.startsWith(`${repositoryRoot}${path.sep}`)) {
 fs.rmSync(outputRoot, { recursive: true, force: true });
 fs.mkdirSync(outputRoot, { recursive: true });
 
+const copiedTopLevel = new Map();
+
+function copyEntry(source, name, originLabel) {
+  if (copiedTopLevel.has(name)) {
+    throw new Error(
+      `Duplicate published slug "${name}" from ${originLabel} (already mapped from ${copiedTopLevel.get(name)}).`,
+    );
+  }
+  copiedTopLevel.set(name, originLabel);
+  fs.cpSync(source, path.join(outputRoot, name), { recursive: true });
+}
+
 for (const entry of fs.readdirSync(repositoryRoot, { withFileTypes: true })) {
   if (entry.isDirectory() && excludedDirectories.has(entry.name)) continue;
   if (entry.isFile() && excludedFiles.has(entry.name)) continue;
 
   const source = path.join(repositoryRoot, entry.name);
-  const destination = path.join(outputRoot, entry.name);
-  fs.cpSync(source, destination, { recursive: true });
+  if (entry.isDirectory() && categorizedDirectories.has(entry.name)) {
+    for (const child of fs.readdirSync(source, { withFileTypes: true })) {
+      if (!child.isDirectory()) continue;
+      copyEntry(path.join(source, child.name), child.name, `${entry.name}/${child.name}`);
+    }
+    continue;
+  }
+
+  copyEntry(source, entry.name, entry.name);
 }
 
 const cursorScript = '<script src="/core/cursor/cursor.js" defer data-site-cursor-engine></script>';

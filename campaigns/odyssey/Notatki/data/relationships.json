@@ -1,0 +1,2975 @@
+{
+  "schemaVersion": 1,
+  "metadata": {
+    "id": "odyssey-relations",
+    "name": "Odyssey of the Dragonlords — pełna mapa relacji",
+    "updatedAt": "2026-11-25",
+    "layoutModes": {
+      "complete": "force"
+    },
+    "relationshipTypes": [
+      {
+        "name": "RODZINNE",
+        "description": "Pokrewieństwo i związki",
+        "color": "#b98a4d",
+        "lineStyle": "solid",
+        "direction": "mutual"
+      },
+      {
+        "name": "BOSKIE",
+        "description": "Relacje boskie, patronat i kult",
+        "color": "#8a6caa",
+        "lineStyle": "solid",
+        "direction": "towards"
+      },
+      {
+        "name": "POLITYCZNE",
+        "description": "Władza, sojusze i rywalizacja",
+        "color": "#397082",
+        "lineStyle": "solid",
+        "direction": "towards"
+      },
+      {
+        "name": "ORGANIZACYJNE",
+        "description": "Przynależność i działalność organizacji",
+        "color": "#6e987b",
+        "lineStyle": "dashed",
+        "direction": "towards"
+      },
+      {
+        "name": "GEOGRAFICZNE",
+        "description": "Położenie i powiązania geograficzne",
+        "color": "#6b91b2",
+        "lineStyle": "dotted",
+        "direction": "towards"
+      },
+      {
+        "name": "HISTORYCZNE",
+        "description": "Wydarzenia historyczne i udział",
+        "color": "#a77a56",
+        "lineStyle": "dashed",
+        "direction": "towards"
+      },
+      {
+        "name": "OSOBISTE",
+        "description": "Relacje osobiste, służba i konflikty",
+        "color": "#b66b68",
+        "lineStyle": "solid",
+        "direction": "towards"
+      }
+    ],
+    "notes": "Mapa oparta na Campaign Book (Appendix D: Dramatis Personae oraz rozdziały 1–12) i osobno oznaczonych wpisach Kroniki kampanii. Relacje źródłowe są opisane w notatkach krawędzi. Wpisy z Kroniki niepotwierdzone w podręczniku są oznaczone jako wymagające potwierdzenia przy stole.",
+    "savedViews": []
+  },
+  "entities": [
+    {
+      "id": "ody-char-0138",
+      "type": "Person",
+      "name": "Rina",
+      "imageUrl": "/core/media/portraits/char-0138.webp",
+      "color": "#355c6d",
+      "borderColor": "#d9b66f",
+      "lineStyle": "solid",
+      "notes": "Gracz: wpoluwiatr · Siren · Sorcerer / Warlock · Status: Zwycięska",
+      "fields": {
+        "Player": "wpoluwiatr",
+        "Status": "Zwycięska",
+        "Race": "Siren",
+        "Class": "Sorcerer / Warlock"
+      },
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 818,
+          "y": 1079
+        }
+      },
+      "position": {
+        "x": 350,
+        "y": 160
+      }
+    },
+    {
+      "id": "ody-char-0139",
+      "type": "Person",
+      "name": "Theron",
+      "imageUrl": "/core/media/portraits/char-0139.webp",
+      "color": "#355c6d",
+      "borderColor": "#d9b66f",
+      "lineStyle": "solid",
+      "notes": "Gracz: shrimphead · Human · Paladin · Status: Wycofana",
+      "fields": {
+        "Player": "shrimphead",
+        "Status": "Wycofana",
+        "Race": "Human",
+        "Class": "Paladin"
+      },
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 476,
+          "y": 1079
+        }
+      },
+      "position": {
+        "x": 680,
+        "y": 160
+      }
+    },
+    {
+      "id": "ody-char-0140",
+      "type": "Person",
+      "name": "Xavier",
+      "imageUrl": "/core/media/portraits/char-0140.webp",
+      "color": "#355c6d",
+      "borderColor": "#d9b66f",
+      "lineStyle": "solid",
+      "notes": "Gracz: archangelss · Siren · Cleric · Status: Zwycięska",
+      "fields": {
+        "Player": "archangelss",
+        "Status": "Zwycięska",
+        "Race": "Siren",
+        "Class": "Cleric"
+      },
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 134,
+          "y": 1079
+        }
+      },
+      "position": {
+        "x": 1010,
+        "y": 160
+      }
+    },
+    {
+      "id": "ody-char-0141",
+      "type": "Person",
+      "name": "Xastar",
+      "imageUrl": "/core/media/portraits/char-0141.webp",
+      "color": "#355c6d",
+      "borderColor": "#d9b66f",
+      "lineStyle": "solid",
+      "notes": "Gracz: lecpowode · Minotaur · Fighter · Status: Zwycięska",
+      "fields": {
+        "Player": "lecpowode",
+        "Status": "Zwycięska",
+        "Race": "Minotaur",
+        "Class": "Fighter"
+      },
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": -208,
+          "y": 1079
+        }
+      },
+      "position": {
+        "x": 350,
+        "y": 410
+      }
+    },
+    {
+      "id": "ody-char-0142",
+      "type": "Person",
+      "name": "Vespera",
+      "imageUrl": "/core/media/portraits/char-0142.webp",
+      "color": "#355c6d",
+      "borderColor": "#d9b66f",
+      "lineStyle": "solid",
+      "notes": "Gracz: Maria · Nymph · Paladin · Status: Zwycięska",
+      "fields": {
+        "Player": "Maria",
+        "Status": "Zwycięska",
+        "Race": "Nymph",
+        "Class": "Paladin"
+      },
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 818,
+          "y": 737
+        }
+      },
+      "position": {
+        "x": 680,
+        "y": 410
+      }
+    },
+    {
+      "id": "ody-char-0143",
+      "type": "Person",
+      "name": "Zander",
+      "imageUrl": "/core/media/portraits/char-0143.webp",
+      "color": "#355c6d",
+      "borderColor": "#d9b66f",
+      "lineStyle": "solid",
+      "notes": "Gracz: Koar · Half-Orc · Bard · Status: Wycofana",
+      "fields": {
+        "Player": "Koar",
+        "Status": "Wycofana",
+        "Race": "Half-Orc",
+        "Class": "Bard"
+      },
+      "customFields": [],
+      "positions": {
+        "complete": {
+          "x": 476,
+          "y": 737
+        }
+      },
+      "position": {
+        "x": 1010,
+        "y": 410
+      }
+    },
+    {
+      "id": "ody-titan-thylea",
+      "type": "Person",
+      "name": "Thylea",
+      "imageUrl": "",
+      "color": "#315c6d",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Elder goddess and Mother of All; created the land as a refuge for nature and fey. Takes the form of a colossal world-tree at the heart of the sacred forest.",
+      "fields": {
+        "Affiliation": "Elder Titans"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-titan-kentimane",
+      "type": "Person",
+      "name": "Kentimane",
+      "imageUrl": "",
+      "color": "#315c6d",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Husband and guardian of Thylea; personification of destructive natural forces. His sleeping body manifests as colossal stone arms across the land.",
+      "fields": {
+        "Affiliation": "Elder Titans"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-titan-sydon",
+      "type": "Person",
+      "name": "Sydon",
+      "imageUrl": "",
+      "color": "#315c6d",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Twin Titan; Lord of Storms and Oceans. Seeks dominion over Thylea and demands worship and sacrifice.",
+      "fields": {
+        "Affiliation": "Titans"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-titan-lutheria",
+      "type": "Person",
+      "name": "Lutheria",
+      "imageUrl": "",
+      "color": "#315c6d",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Twin Titan; Lady of Dreams and Death. Sister-wife of Sydon; seeks souls and the transformation of mortals into beasts.",
+      "fields": {
+        "Affiliation": "Titans"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-god-mytros",
+      "type": "Person",
+      "name": "Mytros",
+      "imageUrl": "",
+      "color": "#315c6d",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Goddess of Dawn, Silver Queen; ancient silver dragon Balmytria. Ascended after sacrificing herself to protect Mytros and forge the Oath of Peace.",
+      "fields": {
+        "Affiliation": "Five Gods"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-god-volkan",
+      "type": "Person",
+      "name": "Volkan",
+      "imageUrl": "",
+      "color": "#315c6d",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "God of Forges; ancient bronze dragon and husband of Balmytria. Father of Kyrah, Pythor, Vallus and Narsus.",
+      "fields": {
+        "Affiliation": "Five Gods"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-god-pythor",
+      "type": "Person",
+      "name": "Pythor",
+      "imageUrl": "",
+      "color": "#315c6d",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "God of Battle; king of Estoria. Ancient bronze dragon; father of Hexia and other demigod offspring.",
+      "fields": {
+        "Affiliation": "Five Gods"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-god-kyrah",
+      "type": "Person",
+      "name": "Kyrah",
+      "imageUrl": "",
+      "color": "#315c6d",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Goddess of Music and Poetry; trickster and court poet of Mytros. Formerly a bronze dragon, oathsworn mount of Estor Arkelander.",
+      "fields": {
+        "Affiliation": "Five Gods"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-god-vallus",
+      "type": "Person",
+      "name": "Vallus",
+      "imageUrl": "",
+      "color": "#315c6d",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Goddess of Wisdom; queen of Mytros and wife of King Acastus. Daughter of Mytros and Volkan.",
+      "fields": {
+        "Affiliation": "Five Gods"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-god-narsus",
+      "type": "Person",
+      "name": "Narsus",
+      "imageUrl": "",
+      "color": "#315c6d",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Forgotten God of Beauty; one of the original bronze dragons in Volkan and Balmytria's family; oathsworn of Jasena Ventrak.",
+      "fields": {
+        "Affiliation": "Forgotten Gods"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-god-helios",
+      "type": "Person",
+      "name": "Helios",
+      "imageUrl": "",
+      "color": "#315c6d",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Forgotten God of the Sun; associated with the Garden of Helios.",
+      "fields": {
+        "Affiliation": "Forgotten Gods"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-npc-acastus",
+      "type": "Person",
+      "name": "Król Acastus",
+      "imageUrl": "",
+      "color": "#315c6d",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "King of Mytros, last surviving Arkelander descendant; married to Vallus. Ambitious and insecure; secretly aided by Lutheria and allied with the Order of Sydon.",
+      "fields": {},
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-npc-estor",
+      "type": "Person",
+      "name": "Estor Arkelander",
+      "imageUrl": "",
+      "color": "#315c6d",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Dragonlord and captain of the ghost ship Ultros; oathsworn of Kyrah. Cursed by Lutheria to roam the oceans as a ghost; haunts Acastus's dreams.",
+      "fields": {},
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-npc-adonis",
+      "type": "Person",
+      "name": "Adonis Neurdagon",
+      "imageUrl": "",
+      "color": "#315c6d",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Dragonlord, oathsworn of Pythor; lover and partner of Aesop. Rescued Aesop and founded the Neurdagon dynasty; killed in the final stand of the Dragonlords.",
+      "fields": {},
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-npc-aesop",
+      "type": "Person",
+      "name": "Aesop",
+      "imageUrl": "",
+      "color": "#315c6d",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Elven priest and Keeper of the Dragon Shrine in Estoria; lover of Adonis Neurdagon and advocate for restoring the Dragonlords.",
+      "fields": {},
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-npc-versi",
+      "type": "Person",
+      "name": "Wieszczka Versi",
+      "imageUrl": "",
+      "color": "#315c6d",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Water nymph, daughter of Sydon and Delphea. Prophecies the Dragonlords and Five Gods; brokered the meeting that led to the Oath of Peace.",
+      "fields": {},
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-npc-delphea",
+      "type": "Person",
+      "name": "Delphea",
+      "imageUrl": "",
+      "color": "#315c6d",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Naiad; mother of Versi and former partner of Sydon.",
+      "fields": {},
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-npc-darien",
+      "type": "Person",
+      "name": "Darien",
+      "imageUrl": "",
+      "color": "#315c6d",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Rightful heir to the Amazon throne on Themis; daughter of Queen Thesilea. Imprisoned by the medusae who usurped her family.",
+      "fields": {},
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-npc-thesilea",
+      "type": "Person",
+      "name": "Królowa Thesilea",
+      "imageUrl": "",
+      "color": "#315c6d",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Amazon queen of Themis and mother of Darien; one of the three matriarchs murdered by usurping medusae.",
+      "fields": {},
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-npc-helen",
+      "type": "Person",
+      "name": "Królowa Helen",
+      "imageUrl": "",
+      "color": "#315c6d",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Ruler of Aresia; sovereign of the rival kingdom to Mytros.",
+      "fields": {},
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-npc-kruul",
+      "type": "Person",
+      "name": "Król Kruul",
+      "imageUrl": "",
+      "color": "#315c6d",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "King of the centaurs; encountered during the heroes' labors.",
+      "fields": {},
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-npc-anora",
+      "type": "Person",
+      "name": "Anora",
+      "imageUrl": "",
+      "color": "#315c6d",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "A named figure in the campaign's recorded sessions; details of her role in the sourcebook/campaign need table-specific confirmation.",
+      "fields": {},
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-npc-xander",
+      "type": "Person",
+      "name": "Xander Huorath",
+      "imageUrl": "",
+      "color": "#315c6d",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Greatest of the Dragonlords; Balmytria's oathsworn rider. His tomb lies in the Necropolis at Telamok.",
+      "fields": {},
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-npc-taran",
+      "type": "Person",
+      "name": "Taran Neurdagon",
+      "imageUrl": "",
+      "color": "#315c6d",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Descendant of Adonis Neurdagon; member of the surviving Neurdagon dynasty in Mytros.",
+      "fields": {},
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-npc-gaius",
+      "type": "Person",
+      "name": "Gaius",
+      "imageUrl": "",
+      "color": "#315c6d",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Named NPC in the Dramatis Personae; associated with the campaign's mortal cast. Details should be confirmed against the relevant encounter.",
+      "fields": {},
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-npc-loreus",
+      "type": "Person",
+      "name": "Loreus",
+      "imageUrl": "",
+      "color": "#315c6d",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Named NPC in the Dramatis Personae; details and campaign role recorded in the sourcebook.",
+      "fields": {},
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-npc-moxena",
+      "type": "Person",
+      "name": "Moxena",
+      "imageUrl": "",
+      "color": "#315c6d",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Named NPC in the Dramatis Personae; details and campaign role recorded in the sourcebook.",
+      "fields": {},
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-npc-nessa",
+      "type": "Person",
+      "name": "Nessa",
+      "imageUrl": "",
+      "color": "#315c6d",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Named NPC in the Dramatis Personae; details and campaign role recorded in the sourcebook.",
+      "fields": {},
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-npc-pholon",
+      "type": "Person",
+      "name": "Pholon",
+      "imageUrl": "",
+      "color": "#315c6d",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Named NPC in the Dramatis Personae; details and campaign role recorded in the sourcebook.",
+      "fields": {},
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-npc-steros",
+      "type": "Person",
+      "name": "Steros",
+      "imageUrl": "",
+      "color": "#315c6d",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Jancan cyclops artificer from Praxys; skilled craftsman and wielder of a magic monocle. His father was captured by Amazons on Themis.",
+      "fields": {},
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-npc-chondrus",
+      "type": "Person",
+      "name": "Chondrus",
+      "imageUrl": "",
+      "color": "#315c6d",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Tiefling NPC listed in the Dramatis Personae.",
+      "fields": {},
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-npc-hexia",
+      "type": "Person",
+      "name": "Hexia",
+      "imageUrl": "",
+      "color": "#315c6d",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Dragon associated with Pythor; his former wife and mother of his children.",
+      "fields": {},
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-npc-icarus",
+      "type": "Person",
+      "name": "Icarus",
+      "imageUrl": "",
+      "color": "#315c6d",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Adult silver dragon mount of King Acastus; aged unnaturally quickly from an egg.",
+      "fields": {},
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-npc-rizon",
+      "type": "Person",
+      "name": "Rizon Phobas",
+      "imageUrl": "",
+      "color": "#315c6d",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Dragonlord and oathsworn of Volkan; chronicler/voice quoted in the account of the First War.",
+      "fields": {},
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-npc-jasena",
+      "type": "Person",
+      "name": "Jasena Ventrak",
+      "imageUrl": "",
+      "color": "#315c6d",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Dragonlord and oathsworn of Narsus.",
+      "fields": {},
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-npc-estoria-priest",
+      "type": "Person",
+      "name": "Smocza Świątynia Aesopa",
+      "imageUrl": "",
+      "color": "#315c6d",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Dragonlord memorial and archive maintained by Aesop in Estoria.",
+      "fields": {
+        "Affiliation": "Estoria"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-faction-dragonlords",
+      "type": "Faction",
+      "name": "Zakon Smoczych Władców",
+      "imageUrl": "",
+      "color": "#1c5265",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Ancient order of dragon-riding champions who led the First War; heroes are called to restore the order.",
+      "fields": {},
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-faction-centaurs",
+      "type": "Faction",
+      "name": "Centaury z Thylei",
+      "imageUrl": "",
+      "color": "#1c5265",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Native tribes of the steppes; fought the Dragonlords in the First War; fiercely loyal to native gods.",
+      "fields": {},
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-faction-amazons",
+      "type": "Faction",
+      "name": "Amazonki z Themis",
+      "imageUrl": "",
+      "color": "#1c5265",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Warrior society of Themis; their matriarchal throne was usurped by medusae.",
+      "fields": {},
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-faction-order-sydon",
+      "type": "Faction",
+      "name": "Zakon Sydona",
+      "imageUrl": "",
+      "color": "#1c5265",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Zealous order that serves Sydon, influences Mytros politics and seeks to enforce his worship.",
+      "fields": {},
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-faction-snake",
+      "type": "Faction",
+      "name": "Kult Węża",
+      "imageUrl": "",
+      "color": "#1c5265",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Thieves' guild operating in Mytros, headquartered in the aqueducts.",
+      "fields": {},
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-faction-oldwood",
+      "type": "Faction",
+      "name": "Druidzi ze Starego Boru",
+      "imageUrl": "",
+      "color": "#1c5265",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Druidic order devoted to the Mother Goddess Thylea; oppose mortal encroachment on the Heartlands.",
+      "fields": {},
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-faction-five",
+      "type": "Faction",
+      "name": "Pięciu Bogów",
+      "imageUrl": "",
+      "color": "#1c5265",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Pantheon of Mytros, Volkan, Pythor, Kyrah and Vallus; divine patrons of settler civilization.",
+      "fields": {},
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-faction-titans",
+      "type": "Faction",
+      "name": "Tytani",
+      "imageUrl": "",
+      "color": "#1c5265",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Native divine powers of Thylea, including the Elder Titans and their children.",
+      "fields": {},
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-inst-temple-five",
+      "type": "Institution",
+      "name": "Świątynia Pięciu",
+      "imageUrl": "",
+      "color": "#315c6d",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Oldest civic building in Mytros; religious and political council seat.",
+      "fields": {},
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-inst-oracle-temple",
+      "type": "Institution",
+      "name": "Świątynia Wyroczni",
+      "imageUrl": "",
+      "color": "#315c6d",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Temple and hot springs south of Estoria; home of Versi.",
+      "fields": {},
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-inst-dragon-shrine",
+      "type": "Institution",
+      "name": "Smocza Świątynia w Estorii",
+      "imageUrl": "",
+      "color": "#315c6d",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Aesop's shrine preserving Dragonlord history and prophecies.",
+      "fields": {},
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-thylea",
+      "type": "Location",
+      "name": "Thylea",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "The Lost Land; continent and archipelago at the center of the campaign.",
+      "fields": {
+        "Location type": "Region / site",
+        "Area": "Thylea"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-forgotten-sea",
+      "type": "Location",
+      "name": "Zapomniane Morze",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Vast ocean surrounding Thylea.",
+      "fields": {
+        "Location type": "Region / site",
+        "Area": "Thylea"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-heartlands",
+      "type": "Location",
+      "name": "Ziemie Centralne",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Central settled region of Thylea.",
+      "fields": {
+        "Location type": "Region / site",
+        "Area": "Thylea"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-oldwood",
+      "type": "Location",
+      "name": "Stary Bór",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Ancient forest and sacred grove of the druids.",
+      "fields": {
+        "Location type": "Region / site",
+        "Area": "Thylea"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-mytros-city",
+      "type": "Location",
+      "name": "Miasto Mytros",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Largest city and political, commercial and religious center of Thylea.",
+      "fields": {
+        "Location type": "Region / site",
+        "Area": "Kingdom of Mytros"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-estoria",
+      "type": "Location",
+      "name": "Miasto Estoria",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Ancient stronghold ruled by Pythor; home of the Dragon Shrine and Mithral Forge.",
+      "fields": {
+        "Location type": "Region / site",
+        "Area": "Kingdom of Estoria"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-aresia",
+      "type": "Location",
+      "name": "Miasto Aresia",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Eastern warrior kingdom and long-standing rival of Mytros.",
+      "fields": {
+        "Location type": "Region / site",
+        "Area": "Kingdom of Aresia"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-telamok",
+      "type": "Location",
+      "name": "Nekropolia w Telamok",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Ancient necropolis and site of Xander Huorath's tomb.",
+      "fields": {
+        "Location type": "Region / site",
+        "Area": "Thylea"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-xander-tomb",
+      "type": "Location",
+      "name": "Grobowiec Xandera",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Tomb of the Dragonlord Xander Huorath in Telamok.",
+      "fields": {
+        "Location type": "Region / site",
+        "Area": "Thylea"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-mithral-forge",
+      "type": "Location",
+      "name": "Mithralowa Kuźnia",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Ancient forge in Estoria, connected with Volkan and Steros.",
+      "fields": {
+        "Location type": "Region / site",
+        "Area": "Thylea"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-mossy-temple",
+      "type": "Location",
+      "name": "Omszała Świątynia",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Ancient temple in the Great Labors region.",
+      "fields": {
+        "Location type": "Region / site",
+        "Area": "Thylea"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-ultros",
+      "type": "Location",
+      "name": "Ultros",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Ghost ship associated with Estor Arkelander and the Dragonlords.",
+      "fields": {
+        "Location type": "Region / site",
+        "Area": "Thylea"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-cerulean-gulf",
+      "type": "Location",
+      "name": "Szafirowa Zatoka",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Central gulf and island region of Thylea.",
+      "fields": {
+        "Location type": "Region / site",
+        "Area": "Thylea"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-island-fates",
+      "type": "Location",
+      "name": "Wyspa Przeznaczenia",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Island in the Cerulean Gulf.",
+      "fields": {
+        "Location type": "Region / site",
+        "Area": "Thylea"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-island-exiles",
+      "type": "Location",
+      "name": "Wyspa Wygnańców",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Island in the Cerulean Gulf.",
+      "fields": {
+        "Location type": "Region / site",
+        "Area": "Thylea"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-chimera",
+      "type": "Location",
+      "name": "Wyspa Chimery",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Island in the Cerulean Gulf.",
+      "fields": {
+        "Location type": "Region / site",
+        "Area": "Thylea"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-scorpion",
+      "type": "Location",
+      "name": "Wyspa Skorpiona",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Island in the Cerulean Gulf.",
+      "fields": {
+        "Location type": "Region / site",
+        "Area": "Thylea"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-indigo",
+      "type": "Location",
+      "name": "Indygowa Wyspa",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Island in the Cerulean Gulf.",
+      "fields": {
+        "Location type": "Region / site",
+        "Area": "Thylea"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-fire",
+      "type": "Location",
+      "name": "Wyspa Ognia",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Island of the lizard king and Steros's father.",
+      "fields": {
+        "Location type": "Region / site",
+        "Area": "Thylea"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-yonder",
+      "type": "Location",
+      "name": "Wyspa Yonder",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Island in the Cerulean Gulf.",
+      "fields": {
+        "Location type": "Region / site",
+        "Area": "Thylea"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-themis",
+      "type": "Location",
+      "name": "Wyspa Themis",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Amazon island; home of Darien and the usurping medusae.",
+      "fields": {
+        "Location type": "Region / site",
+        "Area": "Thylea"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-dragon-island",
+      "type": "Location",
+      "name": "Wyspa Smoka",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Island in the Forgotten Sea.",
+      "fields": {
+        "Location type": "Region / site",
+        "Area": "Thylea"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-time",
+      "type": "Location",
+      "name": "Wyspa Czasu",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Island in the Forgotten Sea.",
+      "fields": {
+        "Location type": "Region / site",
+        "Area": "Thylea"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-typhon",
+      "type": "Location",
+      "name": "Tyfon, Paszcza",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Massive sea-monster location/landmark in the Forgotten Sea.",
+      "fields": {
+        "Location type": "Region / site",
+        "Area": "Thylea"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-rocs",
+      "type": "Location",
+      "name": "Gniazdo Roka",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Roc aerie in the Forgotten Sea.",
+      "fields": {
+        "Location type": "Region / site",
+        "Area": "Thylea"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-helios",
+      "type": "Location",
+      "name": "Ogród Heliosa",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Forgotten Sea location associated with Helios.",
+      "fields": {
+        "Location type": "Region / site",
+        "Area": "Thylea"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-praxys",
+      "type": "Location",
+      "name": "Praxys, Wieża Sydona",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Stronghold of Sydon; located above the sea.",
+      "fields": {
+        "Location type": "Region / site",
+        "Area": "Thylea"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-hypnos",
+      "type": "Location",
+      "name": "Hypnos, Tron Snów",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Lutheria's domain and throne in the Nether Sea.",
+      "fields": {
+        "Location type": "Region / site",
+        "Area": "Thylea"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-prison-cube",
+      "type": "Location",
+      "name": "Więzienny Sześcian",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Prison location in the Nether Sea.",
+      "fields": {
+        "Location type": "Region / site",
+        "Area": "Thylea"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-nether-sea",
+      "type": "Location",
+      "name": "Morze Podziemne",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Underworld sea and realm of Lutheria.",
+      "fields": {
+        "Location type": "Region / site",
+        "Area": "Thylea"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-sunken-city",
+      "type": "Location",
+      "name": "Zatopione Miasto",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Sunken kingdom location in the campaign's later chapters.",
+      "fields": {
+        "Location type": "Region / site",
+        "Area": "Thylea"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-aresia-prison",
+      "type": "Location",
+      "name": "Twierdza Więzienna Zakrotha",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Prison fort in Aresia's sphere.",
+      "fields": {
+        "Location type": "Region / site",
+        "Area": "Thylea"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-karpathos",
+      "type": "Location",
+      "name": "Grobowiec Karpathosa",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Tomb in the Aresian chapter.",
+      "fields": {
+        "Location type": "Region / site",
+        "Area": "Thylea"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-embarkion",
+      "type": "Location",
+      "name": "Embarkion",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Place named in the recorded campaign chronicle; sourcebook location association not fully confirmed.",
+      "fields": {
+        "Location type": "Region / site",
+        "Area": "Thylea"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-yonder-campaign",
+      "type": "Location",
+      "name": "Wyspa Yonder",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Campaign chronicle name variant of Island of Yonder.",
+      "fields": {
+        "Location type": "Region / site",
+        "Area": "Thylea"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-island-time-campaign",
+      "type": "Location",
+      "name": "Wyspa Czasu",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Campaign chronicle name variant of Island of Time.",
+      "fields": {
+        "Location type": "Region / site",
+        "Area": "Thylea"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-rocs-campaign",
+      "type": "Location",
+      "name": "Gniazdo Roców",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Campaign chronicle name variant of Aerie of the Roc.",
+      "fields": {
+        "Location type": "Region / site",
+        "Area": "Thylea"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-indigo-campaign",
+      "type": "Location",
+      "name": "Klify Indygo",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Campaign chronicle reference; verify whether this is a distinct site from Indigo Island.",
+      "fields": {
+        "Location type": "Region / site",
+        "Area": "Thylea"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-helios-campaign",
+      "type": "Location",
+      "name": "Ogród Heliosa",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Campaign chronicle name variant of Garden of Helios.",
+      "fields": {
+        "Location type": "Region / site",
+        "Area": "Thylea"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-fates-campaign",
+      "type": "Location",
+      "name": "Wyspa Losów",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Campaign chronicle name variant of Island of the Fates.",
+      "fields": {
+        "Location type": "Region / site",
+        "Area": "Thylea"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-mytros-campaign",
+      "type": "Location",
+      "name": "Mytros",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Campaign chronicle's city reference.",
+      "fields": {
+        "Location type": "Region / site",
+        "Area": "Thylea"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-event-first-war",
+      "type": "Event",
+      "name": "Pierwsza Wojna",
+      "imageUrl": "",
+      "color": "#7c647f",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "War between the Dragonlords and the Titans; ended with the appearance of the Five Gods and the Oath of Peace.",
+      "fields": {},
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-event-oath",
+      "type": "Event",
+      "name": "Przysięga Pokoju",
+      "imageUrl": "",
+      "color": "#7c647f",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Five-hundred-year truce between the Five Gods and Titans, negotiated with Versi.",
+      "fields": {},
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-event-prophecy",
+      "type": "Event",
+      "name": "Przepowiednia Wyroczni",
+      "imageUrl": "",
+      "color": "#7c647f",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Prophecy of the Doom of Thylea and the heroes' quest to avert it.",
+      "fields": {},
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-event-apokalypsis",
+      "type": "Event",
+      "name": "Apokalypsis",
+      "imageUrl": "",
+      "color": "#7c647f",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Final cataclysmic conflict involving the Nether Titans and the fate of Thylea.",
+      "fields": {},
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-object-oath-scroll",
+      "type": "Object",
+      "name": "Zwój Przysięgi Pokoju",
+      "imageUrl": "",
+      "color": "#b87942",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Scroll delivered by Damon and containing the Oath of Peace.",
+      "fields": {},
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-object-pythor-hammer",
+      "type": "Object",
+      "name": "Młot Pythora",
+      "imageUrl": "",
+      "color": "#b87942",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Relic associated with Pythor and the Mithral Forge.",
+      "fields": {},
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-object-golden-heart",
+      "type": "Object",
+      "name": "Złote Serce",
+      "imageUrl": "",
+      "color": "#b87942",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Important artifact/quest object in the Cerulean Gulf chapter.",
+      "fields": {},
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-object-antikythera",
+      "type": "Object",
+      "name": "Mechanizmy z Antykithiry",
+      "imageUrl": "",
+      "color": "#b87942",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Components sought during the heroes' voyage.",
+      "fields": {},
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-arkelon-river",
+      "type": "Location",
+      "name": "Rzeka Arkelon",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "River bordering the northern approaches to Estoria and the centaur-haunted steppes.",
+      "fields": {
+        "Location type": "Campaign site",
+        "Area": "Heartlands"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-greater-steppes",
+      "type": "Location",
+      "name": "Wielkie Stepy",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Vast northern grasslands and traditional territory of centaur tribes.",
+      "fields": {
+        "Location type": "Campaign site",
+        "Area": "Thylea"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-heartlands-woods",
+      "type": "Location",
+      "name": "Ziemie Centralne",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Settled central region of Thylea, including Mytros and surrounding settlements.",
+      "fields": {
+        "Location type": "Campaign site",
+        "Area": "Mytros region"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-sour-vintage",
+      "type": "Location",
+      "name": "Kwaśne Winobranie",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Opening adventure location and vineyard where the heroes begin their first labor.",
+      "fields": {
+        "Location type": "Campaign site",
+        "Area": "Estoria region"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-great-games",
+      "type": "Location",
+      "name": "Wielkie Igrzyska",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Arena and festival grounds outside Mytros, site of the annual games.",
+      "fields": {
+        "Location type": "Campaign site",
+        "Area": "Mytros"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-ultros-harbor",
+      "type": "Location",
+      "name": "Port Mytros",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Harbor where the ghost ship Ultros is encountered.",
+      "fields": {
+        "Location type": "Campaign site",
+        "Area": "Mytros"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-zakroth",
+      "type": "Location",
+      "name": "Twierdza Więzienna Zakrotha",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Prison fort featured in the New Pantheon chapter.",
+      "fields": {
+        "Location type": "Campaign site",
+        "Area": "Aresia region"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-sunken-kingdom",
+      "type": "Location",
+      "name": "Zatopione Królestwo",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Submerged kingdom explored in the campaign's eleventh chapter.",
+      "fields": {
+        "Location type": "Campaign site",
+        "Area": "Nether Sea"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-temple-district",
+      "type": "Location",
+      "name": "Dzielnica Świątynna",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "District of the Sunken City explored in the Sunken Kingdom chapter.",
+      "fields": {
+        "Location type": "Campaign site",
+        "Area": "Sunken City"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-chasm",
+      "type": "Location",
+      "name": "Rozpadlina",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Major site within the Sunken City.",
+      "fields": {
+        "Location type": "Campaign site",
+        "Area": "Sunken City"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-empyrean-palace",
+      "type": "Location",
+      "name": "Pałac Empiryjski",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Finale location in Apokalypsis.",
+      "fields": {
+        "Location type": "Campaign site",
+        "Area": "Thylea"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-silver-colossus",
+      "type": "Location",
+      "name": "Kolos Mytros",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Colossal guardian statue protecting Mytros; one of the twin Colossi.",
+      "fields": {
+        "Location type": "Campaign site",
+        "Area": "Mytros"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-estoria-palace",
+      "type": "Location",
+      "name": "Pałac Estorii",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Pythor's royal palace overlooking the farmlands of Estoria.",
+      "fields": {
+        "Location type": "Campaign site",
+        "Area": "Estoria"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-loc-temple-five",
+      "type": "Location",
+      "name": "Świątynia Pięciu",
+      "imageUrl": "",
+      "color": "#397082",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "Central temple and civic meeting place in Mytros.",
+      "fields": {
+        "Location type": "Campaign site",
+        "Area": "Mytros"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    },
+    {
+      "id": "ody-faction-prophecy-heroes",
+      "type": "Faction",
+      "name": "Bohaterowie Przepowiedni",
+      "imageUrl": "",
+      "color": "#1c5265",
+      "borderColor": "#e4c078",
+      "lineStyle": "solid",
+      "notes": "The mortal heroes chosen by Versi to avert the Doom of Thylea and confront the Titans.",
+      "fields": {
+        "Purpose": "Fulfil the Oracle's prophecy"
+      },
+      "customFields": [],
+      "positions": {},
+      "position": null
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rel-1",
+      "source": "ody-titan-thylea",
+      "target": "ody-titan-kentimane",
+      "type": "Małżonek",
+      "note": "Kentimane is Thylea's husband.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-2",
+      "source": "ody-titan-thylea",
+      "target": "ody-loc-thylea",
+      "type": "Stworzył",
+      "note": "Thylea created the land that bears her name.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-3",
+      "source": "ody-titan-thylea",
+      "target": "ody-loc-oldwood",
+      "type": "Święta kraina",
+      "note": "The Oldwood's druids worship Thylea.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-4",
+      "source": "ody-titan-kentimane",
+      "target": "ody-loc-thylea",
+      "type": "Strzeże",
+      "note": "Kentimane is the guardian of Thylea.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-5",
+      "source": "ody-titan-sydon",
+      "target": "ody-titan-lutheria",
+      "type": "Rodzeństwo i małżeństwo",
+      "note": "The Twin Titans are sister-wife and brother-husband.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-6",
+      "source": "ody-titan-sydon",
+      "target": "ody-loc-praxys",
+      "type": "Rządzi z",
+      "note": "Sydon surveys the world from Praxys.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-7",
+      "source": "ody-titan-lutheria",
+      "target": "ody-loc-nether-sea",
+      "type": "Rządzi",
+      "note": "Lutheria's underworld domain.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-8",
+      "source": "ody-titan-lutheria",
+      "target": "ody-loc-hypnos",
+      "type": "Przebywa w",
+      "note": "Lutheria's throne of dreams.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-9",
+      "source": "ody-titan-sydon",
+      "target": "ody-npc-versi",
+      "type": "Ojciec",
+      "note": "Versi is Sydon's daughter.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-10",
+      "source": "ody-npc-delphea",
+      "target": "ody-npc-versi",
+      "type": "Matka",
+      "note": "Delphea is Versi's mother.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-11",
+      "source": "ody-god-mytros",
+      "target": "ody-god-volkan",
+      "type": "Małżonek",
+      "note": "Mytros/Balmytria and Volkan were spouses.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-12",
+      "source": "ody-god-mytros",
+      "target": "ody-god-pythor",
+      "type": "Rodzic",
+      "note": "Pythor is their son.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-13",
+      "source": "ody-god-mytros",
+      "target": "ody-god-vallus",
+      "type": "Rodzic",
+      "note": "Vallus is their daughter.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-14",
+      "source": "ody-god-volkan",
+      "target": "ody-god-kyrah",
+      "type": "Rodzic",
+      "note": "Kyrah is their daughter.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-15",
+      "source": "ody-god-volkan",
+      "target": "ody-god-narsus",
+      "type": "Rodzic",
+      "note": "Narsus is their child.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-16",
+      "source": "ody-god-volkan",
+      "target": "ody-god-pythor",
+      "type": "Rodzic",
+      "note": "Pythor is their son.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-17",
+      "source": "ody-god-volkan",
+      "target": "ody-god-vallus",
+      "type": "Rodzic",
+      "note": "Vallus is their daughter.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-18",
+      "source": "ody-god-pythor",
+      "target": "ody-loc-estoria",
+      "type": "Rządzi",
+      "note": "Pythor is king of Estoria.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-19",
+      "source": "ody-god-vallus",
+      "target": "ody-loc-mytros-city",
+      "type": "Rządzi",
+      "note": "Vallus serves as queen and patron goddess of Mytros.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-20",
+      "source": "ody-npc-acastus",
+      "target": "ody-loc-mytros-city",
+      "type": "Rządzi",
+      "note": "Acastus is king of Mytros.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-21",
+      "source": "ody-npc-acastus",
+      "target": "ody-god-vallus",
+      "type": "Małżonek",
+      "note": "Acastus is married to Vallus.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-22",
+      "source": "ody-npc-acastus",
+      "target": "ody-titan-lutheria",
+      "type": "Potajemnie wspierany przez",
+      "note": "Lutheria secretly gave Acastus dragon eggs.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-23",
+      "source": "ody-npc-acastus",
+      "target": "ody-faction-order-sydon",
+      "type": "Polega na",
+      "note": "Acastus depends on the Order of Sydon to maintain peace with the Titans.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-24",
+      "source": "ody-npc-acastus",
+      "target": "ody-npc-estor",
+      "type": "Potomek",
+      "note": "Acastus is a descendant of Estor Arkelander.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-25",
+      "source": "ody-npc-acastus",
+      "target": "ody-npc-icarus",
+      "type": "Dosiada",
+      "note": "Icarus is Acastus's dragon mount.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-26",
+      "source": "ody-npc-estor",
+      "target": "ody-god-kyrah",
+      "type": "Zaprzysiężony wobec",
+      "note": "Estor was Kyrah's Dragonlord rider.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-27",
+      "source": "ody-npc-estor",
+      "target": "ody-loc-ultros",
+      "type": "Dowodzi",
+      "note": "Estor is captain of the ghost ship Ultros.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-28",
+      "source": "ody-titan-lutheria",
+      "target": "ody-npc-estor",
+      "type": "Przeklął",
+      "note": "Lutheria cursed Estor to roam the oceans as a ghost.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-29",
+      "source": "ody-npc-adonis",
+      "target": "ody-god-pythor",
+      "type": "Zaprzysiężony wobec",
+      "note": "Adonis was Pythor's Dragonlord rider.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-30",
+      "source": "ody-npc-aesop",
+      "target": "ody-npc-adonis",
+      "type": "Kochanek",
+      "note": "Aesop and Adonis were lovers.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-31",
+      "source": "ody-npc-adonis",
+      "target": "ody-npc-taran",
+      "type": "Przodek",
+      "note": "Adonis founded the Neurdagon dynasty.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-32",
+      "source": "ody-npc-aesop",
+      "target": "ody-inst-dragon-shrine",
+      "type": "Opiekun",
+      "note": "Aesop maintains the Dragon Shrine.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-33",
+      "source": "ody-inst-dragon-shrine",
+      "target": "ody-loc-estoria",
+      "type": "Znajduje się w",
+      "note": "The shrine is in Estoria.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-34",
+      "source": "ody-npc-xander",
+      "target": "ody-god-mytros",
+      "type": "Zaprzysiężony wobec",
+      "note": "Xander Huorath was Balmytria's rider.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-35",
+      "source": "ody-npc-xander",
+      "target": "ody-loc-xander-tomb",
+      "type": "Pochowany w",
+      "note": "Xander's tomb is in Telamok.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-36",
+      "source": "ody-loc-xander-tomb",
+      "target": "ody-loc-telamok",
+      "type": "Znajduje się w",
+      "note": "Tomb lies in the Necropolis at Telamok.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-37",
+      "source": "ody-npc-versi",
+      "target": "ody-inst-oracle-temple",
+      "type": "Mieszka w",
+      "note": "Versi dwells at the Temple of the Oracle.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-38",
+      "source": "ody-inst-oracle-temple",
+      "target": "ody-loc-estoria",
+      "type": "Na południe od",
+      "note": "The temple lies south of Estoria.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-39",
+      "source": "ody-npc-versi",
+      "target": "ody-event-oath",
+      "type": "Doprowadził do",
+      "note": "Versi arranged the meeting that forged the Oath of Peace.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-40",
+      "source": "ody-faction-five",
+      "target": "ody-event-oath",
+      "type": "Złożył przysięgę",
+      "note": "The Five Gods swore the Oath of Peace.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-41",
+      "source": "ody-faction-titans",
+      "target": "ody-event-oath",
+      "type": "Złożył przysięgę",
+      "note": "The Titans swore the Oath of Peace.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-42",
+      "source": "ody-faction-dragonlords",
+      "target": "ody-event-first-war",
+      "type": "Walczył w",
+      "note": "Dragonlords led the First War against the Titans.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-43",
+      "source": "ody-faction-titans",
+      "target": "ody-event-first-war",
+      "type": "Walczył w",
+      "note": "The Titans fought the Dragonlords.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-44",
+      "source": "ody-event-first-war",
+      "target": "ody-event-oath",
+      "type": "Po którym nastąpiła",
+      "note": "The First War ended with the Oath of Peace.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-45",
+      "source": "ody-npc-thesilea",
+      "target": "ody-npc-darien",
+      "type": "Matka",
+      "note": "Thesilea is Darien's mother.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-46",
+      "source": "ody-npc-darien",
+      "target": "ody-loc-themis",
+      "type": "Dziedzic",
+      "note": "Darien is heir to the Amazon throne on Themis.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-47",
+      "source": "ody-faction-amazons",
+      "target": "ody-loc-themis",
+      "type": "Ma siedzibę na",
+      "note": "The Amazons dwell on Themis.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-48",
+      "source": "ody-npc-steros",
+      "target": "ody-loc-praxys",
+      "type": "Urodził się i wychował w",
+      "note": "Steros was born and raised among cyclopes at Praxys.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-49",
+      "source": "ody-npc-steros",
+      "target": "ody-loc-themis",
+      "type": "Szuka ojca na",
+      "note": "Steros seeks to rescue his father from Amazons on Themis.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-50",
+      "source": "ody-npc-steros",
+      "target": "ody-titan-sydon",
+      "type": "Służy",
+      "note": "Steros was sent by Sydon to replace his captured father.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-51",
+      "source": "ody-faction-order-sydon",
+      "target": "ody-titan-sydon",
+      "type": "Oddaje cześć",
+      "note": "The Order venerates Sydon above all other gods.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-52",
+      "source": "ody-faction-snake",
+      "target": "ody-loc-mytros-city",
+      "type": "Działa w",
+      "note": "The Cult of the Snake operates in Mytros.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-53",
+      "source": "ody-faction-oldwood",
+      "target": "ody-loc-oldwood",
+      "type": "Zamieszkuje",
+      "note": "The druids maintain a grove in the Oldwood.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-54",
+      "source": "ody-inst-temple-five",
+      "target": "ody-loc-mytros-city",
+      "type": "Znajduje się w",
+      "note": "The Temple of the Five stands in Mytros.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-55",
+      "source": "ody-faction-five",
+      "target": "ody-inst-temple-five",
+      "type": "Czczony w",
+      "note": "Temple of the Five is dedicated to the pantheon.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-56",
+      "source": "ody-npc-helen",
+      "target": "ody-loc-aresia",
+      "type": "Rządzi",
+      "note": "Queen Helen rules Aresia.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-57",
+      "source": "ody-loc-aresia",
+      "target": "ody-loc-mytros-city",
+      "type": "Rywalizuje z",
+      "note": "The kingdoms have a long history of wars.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-58",
+      "source": "ody-god-helios",
+      "target": "ody-loc-helios",
+      "type": "Powiązany z",
+      "note": "The Garden of Helios is named for Helios.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-59",
+      "source": "ody-object-oath-scroll",
+      "target": "ody-event-oath",
+      "type": "Dokumentuje",
+      "note": "The scroll contains the Oath of Peace.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-60",
+      "source": "ody-object-golden-heart",
+      "target": "ody-loc-cerulean-gulf",
+      "type": "Znajduje się w regionie",
+      "note": "The Golden Heart is part of the Cerulean Gulf chapter.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-61",
+      "source": "ody-loc-cerulean-gulf",
+      "target": "ody-loc-forgotten-sea",
+      "type": "Część",
+      "note": "The Cerulean Gulf lies within the Forgotten Sea.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-62",
+      "source": "ody-loc-themis",
+      "target": "ody-loc-cerulean-gulf",
+      "type": "Wyspa na",
+      "note": "Themis is an island in the Cerulean Gulf.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-63",
+      "source": "ody-loc-island-fates",
+      "target": "ody-loc-cerulean-gulf",
+      "type": "Wyspa na",
+      "note": "",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-64",
+      "source": "ody-loc-island-exiles",
+      "target": "ody-loc-cerulean-gulf",
+      "type": "Wyspa na",
+      "note": "",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-65",
+      "source": "ody-loc-chimera",
+      "target": "ody-loc-cerulean-gulf",
+      "type": "Wyspa na",
+      "note": "",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-66",
+      "source": "ody-loc-scorpion",
+      "target": "ody-loc-cerulean-gulf",
+      "type": "Wyspa na",
+      "note": "",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-67",
+      "source": "ody-loc-indigo",
+      "target": "ody-loc-cerulean-gulf",
+      "type": "Wyspa na",
+      "note": "",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-68",
+      "source": "ody-loc-fire",
+      "target": "ody-loc-cerulean-gulf",
+      "type": "Wyspa na",
+      "note": "",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-69",
+      "source": "ody-loc-yonder",
+      "target": "ody-loc-cerulean-gulf",
+      "type": "Wyspa na",
+      "note": "",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-70",
+      "source": "ody-loc-dragon-island",
+      "target": "ody-loc-forgotten-sea",
+      "type": "Wyspa na",
+      "note": "",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-71",
+      "source": "ody-loc-time",
+      "target": "ody-loc-forgotten-sea",
+      "type": "Wyspa na",
+      "note": "",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-72",
+      "source": "ody-loc-rocs",
+      "target": "ody-loc-forgotten-sea",
+      "type": "Punkt orientacyjny na",
+      "note": "",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-73",
+      "source": "ody-loc-typhon",
+      "target": "ody-loc-forgotten-sea",
+      "type": "Punkt orientacyjny na",
+      "note": "",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-74",
+      "source": "ody-loc-praxys",
+      "target": "ody-loc-forgotten-sea",
+      "type": "Warownia góruje nad",
+      "note": "",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-75",
+      "source": "ody-loc-nether-sea",
+      "target": "ody-loc-hypnos",
+      "type": "Zawiera",
+      "note": "",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-76",
+      "source": "ody-loc-nether-sea",
+      "target": "ody-loc-prison-cube",
+      "type": "Zawiera",
+      "note": "",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-77",
+      "source": "ody-npc-rizon",
+      "target": "ody-god-volkan",
+      "type": "Zaprzysiężony wobec",
+      "note": "Rizon was Volkan's Dragonlord rider.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-78",
+      "source": "ody-npc-jasena",
+      "target": "ody-god-narsus",
+      "type": "Zaprzysiężony wobec",
+      "note": "Jasena was Narsus's Dragonlord rider.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-79",
+      "source": "ody-char-0138",
+      "target": "ody-faction-prophecy-heroes",
+      "type": "Należy do",
+      "note": "Campaign player character; player-party membership, not an NPC/sourcebook identity claim.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-80",
+      "source": "ody-char-0139",
+      "target": "ody-faction-prophecy-heroes",
+      "type": "Należy do",
+      "note": "Campaign player character; player-party membership, not an NPC/sourcebook identity claim.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-81",
+      "source": "ody-char-0140",
+      "target": "ody-faction-prophecy-heroes",
+      "type": "Należy do",
+      "note": "Campaign player character; player-party membership, not an NPC/sourcebook identity claim.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-82",
+      "source": "ody-char-0141",
+      "target": "ody-faction-prophecy-heroes",
+      "type": "Należy do",
+      "note": "Campaign player character; player-party membership, not an NPC/sourcebook identity claim.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-83",
+      "source": "ody-char-0142",
+      "target": "ody-faction-prophecy-heroes",
+      "type": "Należy do",
+      "note": "Campaign player character; player-party membership, not an NPC/sourcebook identity claim.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-84",
+      "source": "ody-char-0143",
+      "target": "ody-faction-prophecy-heroes",
+      "type": "Należy do",
+      "note": "Campaign player character; player-party membership, not an NPC/sourcebook identity claim.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-85",
+      "source": "ody-faction-prophecy-heroes",
+      "target": "ody-npc-versi",
+      "type": "Wybrany przez",
+      "note": "Versi's prophecy calls the heroes together.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-86",
+      "source": "ody-faction-prophecy-heroes",
+      "target": "ody-event-prophecy",
+      "type": "Wypełnia",
+      "note": "The heroes are tasked with averting the Doom of Thylea.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-87",
+      "source": "ody-loc-arkelon-river",
+      "target": "ody-loc-estoria",
+      "type": "W pobliżu",
+      "note": "Estoria stands near the Arkelon River and the northern steppes.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-88",
+      "source": "ody-loc-greater-steppes",
+      "target": "ody-loc-estoria",
+      "type": "Na północ od",
+      "note": "The steppes lie beyond the Arkelon River.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-89",
+      "source": "ody-loc-sour-vintage",
+      "target": "ody-loc-estoria",
+      "type": "W pobliżu",
+      "note": "Opening adventure begins in the Estoria region.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-90",
+      "source": "ody-loc-great-games",
+      "target": "ody-loc-mytros-city",
+      "type": "Poza",
+      "note": "The annual Great Games are held outside Mytros.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-91",
+      "source": "ody-loc-ultros",
+      "target": "ody-loc-ultros-harbor",
+      "type": "Przybywa do",
+      "note": "The ghost ship enters the harbor of Mytros.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-92",
+      "source": "ody-loc-zakroth",
+      "target": "ody-loc-aresia",
+      "type": "W regionie",
+      "note": "Prison fort appears in the Aresia chapter.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-93",
+      "source": "ody-loc-karpathos",
+      "target": "ody-loc-aresia",
+      "type": "W regionie",
+      "note": "Tomb appears in the Aresia chapter.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-94",
+      "source": "ody-loc-sunken-kingdom",
+      "target": "ody-loc-sunken-city",
+      "type": "Obejmuje",
+      "note": "The Sunken City is the central location of the Sunken Kingdom chapter.",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-95",
+      "source": "ody-loc-temple-district",
+      "target": "ody-loc-sunken-city",
+      "type": "Dzielnica",
+      "note": "",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-96",
+      "source": "ody-loc-chasm",
+      "target": "ody-loc-sunken-city",
+      "type": "Miejsce w obrębie",
+      "note": "",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-97",
+      "source": "ody-loc-empyrean-palace",
+      "target": "ody-event-apokalypsis",
+      "type": "Miejsce wydarzenia",
+      "note": "",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-98",
+      "source": "ody-loc-silver-colossus",
+      "target": "ody-loc-mytros-city",
+      "type": "Chroni",
+      "note": "",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-99",
+      "source": "ody-loc-estoria-palace",
+      "target": "ody-loc-estoria",
+      "type": "Znajduje się w",
+      "note": "",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    },
+    {
+      "id": "rel-100",
+      "source": "ody-inst-temple-five",
+      "target": "ody-loc-temple-five",
+      "type": "Znajduje się w",
+      "note": "",
+      "color": "#b98a4d",
+      "lineStyle": "solid",
+      "direction": "towards"
+    }
+  ]
+}
