@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ghoul Hour — Vengrath</title>
+  <meta name="description" content="Ghoul Hour to mroczne fantasy o śladach nekromancji, nieumarłych i zagrożeniach kryjących się na północnych rubieżach. Wyprawa zaczyna się w Rimefall, gdzie sprawa zaginionych podatków prowadzi bohaterów ku niepokojącym odkryciom.">
+  <meta name="theme-color" content="#060a0f">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;700;900&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+  <noscript><style>.dark { display: none; }</style></noscript>
+  <style>
+    @property --r { syntax: "<length>"; inherits: false; initial-value: 150vmax; }
+    :root {
+      --hero: url("/ghoul-hour/res/hero.jpg");
+      --void: #060a0f;
+      --fog: #0d1b24;
+      --teal: #1c4a58;
+      --frost: #a9d6e0;
+      --violet: #4a2370;
+      --magenta: #e04bbd;
+      --mag-hi: #ff7fe0;
+      --amber: #ffc46b;
+      --bone: #e9e4d8;
+      --f-display: "Grenze Gotisch", "Georgia", serif;
+      --f-body: "IM Fell English", "Georgia", serif;
+      --x: 50%; --y: 40px;
+    }
+    * { box-sizing: border-box; margin: 0; }
+    html { scroll-behavior: smooth; }
+    body { font: 400 20px/1.7 var(--f-body); color: var(--bone); background: var(--void); min-height: 100vh; }
+    body::before { content: ""; position: fixed; inset: -20px; z-index: -2; background: var(--hero) 50% 50% / cover; filter: blur(16px) saturate(.9); opacity: .24; }
+    body::after { content: ""; position: fixed; inset: 0; z-index: -1; background: radial-gradient(ellipse at 50% 30%, transparent 20%, var(--void) 95%); pointer-events: none; }
+    a { color: var(--mag-hi); }
+    :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+    #wisps { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
+    main { position: relative; z-index: 1; }
+    .deck[hidden] { display: none; }
+    .deck { animation: rise .9s ease-out; }
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+
+    /* Lights-out transition (also the entrance) */
+    .dark {
+      position: fixed; inset: 0; z-index: 300; background: #03050a; pointer-events: none;
+      -webkit-mask: radial-gradient(circle at var(--x) var(--y), transparent var(--r), #000 calc(var(--r) + 60px));
+      mask: radial-gradient(circle at var(--x) var(--y), transparent var(--r), #000 calc(var(--r) + 60px));
+      transition: --r .8s cubic-bezier(.6, 0, .4, 1);
+    }
+    .dark.close { --r: 0px; }
+    .dark.slow { transition-duration: 2.6s; transition-timing-function: cubic-bezier(.3, 0, .2, 1); }
+
+    /* Lantern navigation */
+    .rail { position: fixed; top: 0; left: 0; right: 0; z-index: 80; display: flex; justify-content: center; gap: clamp(8px, 3vw, 46px); padding: 0 12px; pointer-events: none; }
+    .rail::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, transparent, #4a3a2a 15%, #4a3a2a 85%, transparent); }
+    .rail::after { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 130px; z-index: -1; background: linear-gradient(rgba(6, 10, 15, .92) 30%, transparent); pointer-events: none; }
+    .lamp { position: relative; width: 64px; padding: 0; cursor: pointer; background: none; border: 0; color: var(--bone); pointer-events: auto; text-align: center; }
+    .lamp .sw { display: block; transform-origin: 50% 0; animation: sway 5.5s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -.9s); }
+    .lamp:hover .sw { animation-duration: 1.8s; }
+    @keyframes sway { from { rotate: -3.5deg; } to { rotate: 3.5deg; } }
+    .lamp .cord { display: block; width: 2px; height: 24px; margin: 0 auto; background: #4a3a2a; }
+    .lamp svg { width: 44px; display: block; margin: 0 auto; overflow: visible; transition: filter .6s; }
+    .lamp .glass { fill: #14262f; stroke: #5b7480; stroke-width: 1.5; transition: fill .6s; }
+    .lamp .rib { fill: none; stroke: var(--magenta); stroke-width: 3; stroke-linecap: round; }
+    .lamp b { display: block; margin-top: 6px; font: 500 12px var(--f-display); letter-spacing: .12em; text-transform: uppercase; color: #8aa3ad; transition: color .4s; text-shadow: 0 1px 6px #000; }
+    .lamp:hover .glass { fill: #6b5a38; }
+    .lamp[aria-current="true"] svg { filter: drop-shadow(0 0 14px rgba(255, 196, 107, .9)); animation: flick 3.4s infinite; }
+    .lamp[aria-current="true"] .glass { fill: #ffd68a; stroke: var(--amber); }
+    .lamp[aria-current="true"] b { color: var(--amber); }
+    .lamp[aria-current="true"]::after { content: ""; position: absolute; top: 30px; left: 50%; width: 220px; height: 220px; translate: -50% 0; background: radial-gradient(circle, rgba(255, 196, 107, .2), transparent 65%); pointer-events: none; }
+    @keyframes flick { 0%, 100% { opacity: 1; } 45% { opacity: .85; } 50% { opacity: 1; } 78% { opacity: .9; } }
+    .home { position: fixed; bottom: 16px; left: 18px; z-index: 81; font: 500 13px var(--f-display); letter-spacing: .25em; text-decoration: none; color: #8aa3ad; }
+
+    /* Hero */
+    .hero { --mx: 0; --my: 0; position: relative; height: 100vh; height: 100dvh; min-height: 560px; overflow: hidden; display: grid; place-items: start center; text-align: center; padding-top: max(24vh, 170px); }
+    .art { position: absolute; inset: -5%; background: var(--hero) 50% 58% / cover; transform: translate(calc(var(--mx) * -14px), calc(var(--my) * -10px)) scale(1.04); transition: transform .5s ease-out; animation: dawn 3.5s ease-out both; }
+    @keyframes dawn { from { filter: brightness(.15) saturate(.4); } }
+    .glow { position: absolute; bottom: 0; width: 46%; height: 36%; mix-blend-mode: screen; animation: breathe 5s ease-in-out infinite; pointer-events: none; }
+    .glow.l { left: 0; background: radial-gradient(ellipse at 30% 80%, rgba(224, 75, 189, .5), transparent 65%); }
+    .glow.r { right: 0; background: radial-gradient(ellipse at 70% 90%, rgba(224, 75, 189, .5), transparent 65%); animation-delay: -2.5s; }
+    @keyframes breathe { 50% { opacity: .45; } }
+    .mist { position: absolute; inset: 0; background: radial-gradient(ellipse 40% 12% at 20% 55%, rgba(169, 214, 224, .22), transparent), radial-gradient(ellipse 45% 10% at 75% 68%, rgba(169, 214, 224, .18), transparent), radial-gradient(ellipse 35% 9% at 50% 82%, rgba(169, 214, 224, .2), transparent); width: 200%; animation: drift 70s linear infinite; pointer-events: none; }
+    @keyframes drift { to { transform: translateX(-50%); } }
+    .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(6, 10, 15, .55), transparent 35%, transparent 60%, var(--void)); pointer-events: none; }
+    .hero-copy { position: relative; z-index: 2; padding: 0 20px; }
+    .kicker { font: 500 14px var(--f-display); letter-spacing: .45em; color: var(--frost); text-transform: uppercase; animation: rise 2s 2.4s both; }
+    .hero h1 { font: 900 clamp(4rem, 16vw, 11.5rem)/.85 var(--f-display); letter-spacing: .02em; text-transform: uppercase; margin: 12px 0 0; color: var(--bone); text-shadow: 0 0 40px rgba(224, 75, 189, .55), 0 4px 30px #000; animation: rise 2s 2.2s both; }
+    .hero h1 .l2 { display: block; color: var(--mag-hi); }
+    .clock { display: inline-block; width: .74em; height: .74em; vertical-align: -.02em; margin: 0 .02em; }
+    .clock svg { width: 100%; height: 100%; overflow: visible; }
+    .hand { transform-origin: 0 0; }
+    .hand.m { animation: tick 60s steps(60) infinite; }
+    @keyframes tick { to { rotate: 360deg; } }
+    .tag { max-width: 40ch; margin: 22px auto 0; font-size: 1.3rem; font-style: italic; text-shadow: 0 2px 16px #000; animation: rise 2s 2.8s both; }
+    .btn { display: inline-block; margin-top: 26px; padding: 10px 34px; font: 700 16px var(--f-display); letter-spacing: .2em; text-transform: uppercase; text-decoration: none; color: var(--bone); border: 1px solid var(--magenta); background: rgba(224, 75, 189, .14); box-shadow: 0 0 24px rgba(224, 75, 189, .35); transition: .3s; animation: rise 2s 3s both; }
+    .btn:hover { background: var(--magenta); box-shadow: 0 0 40px rgba(255, 127, 224, .7); }
+
+    /* Common */
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 150px 28px 130px; }
+    .intro .wrap { padding-top: 80px; }
+    h2 { font: 900 clamp(2.4rem, 6vw, 4rem)/1 var(--f-display); letter-spacing: .03em; }
+    h2 + .ribbon { display: block; height: 3px; width: 160px; margin: 10px 0 44px; background: linear-gradient(90deg, var(--magenta), transparent); box-shadow: 0 0 14px var(--magenta); }
+    h3 { font: 700 1.5rem/1.1 var(--f-display); letter-spacing: .03em; color: var(--bone); }
+    .eyebrow { font: 500 13px var(--f-display); letter-spacing: .4em; text-transform: uppercase; color: var(--frost); margin-bottom: 6px; }
+    .frost { background: rgba(13, 27, 36, .62); backdrop-filter: blur(8px); border: 1px solid rgba(169, 214, 224, .2); border-top: 2px solid var(--magenta); box-shadow: 0 20px 50px rgba(0, 0, 0, .5); }
+    .hook { padding: 70px 0 10px; max-width: 860px; }
+    .hook blockquote { font: 700 clamp(1.9rem, 4.6vw, 3.2rem)/1.15 var(--f-display); color: var(--bone); }
+    .hook blockquote::before { content: "“"; color: var(--magenta); }
+    .hook blockquote::after { content: "”"; color: var(--magenta); }
+    .hook p { margin-top: 18px; max-width: 62ch; color: #c9d6da; }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .chips span { font: 500 14px var(--f-display); letter-spacing: .14em; text-transform: uppercase; padding: 4px 16px; border: 1px solid rgba(169, 214, 224, .35); color: var(--frost); }
+    .lore { columns: 2 320px; column-gap: 54px; margin: 70px 0 20px; max-width: 940px; }
+    .lore p { margin-bottom: 1em; }
+    .lore p:first-child::first-letter { font: 900 4.6rem/.8 var(--f-display); float: left; margin: 6px 12px 0 0; color: var(--mag-hi); }
+    .parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; margin-top: 18px; counter-reset: p; }
+    .part { padding: 26px 26px 24px; position: relative; transition: transform .35s, box-shadow .35s; }
+    .part:hover { transform: translateY(-6px); box-shadow: 0 24px 50px rgba(224, 75, 189, .22); }
+    .part .no { position: absolute; top: 10px; right: 18px; font: 900 3.4rem/1 var(--f-display); color: rgba(224, 75, 189, .22); }
+    .part p { margin-top: 8px; font-size: .98rem; color: #c3d2d7; }
+    .circle { display: grid; grid-template-columns: minmax(300px, 520px) 1fr; gap: 34px; align-items: center; margin-top: 10px; }
+    .circle svg { width: 100%; overflow: visible; }
+    .ring-spin { transform-origin: 260px 260px; animation: turn 120s linear infinite; }
+    @keyframes turn { to { rotate: 360deg; } }
+    .seal { cursor: pointer; }
+    .seal circle.bg { fill: #0b1820; stroke: var(--c); stroke-width: 2.5; transition: .3s; }
+    .seal:hover circle.bg, .seal.sel circle.bg { fill: color-mix(in srgb, var(--c) 28%, #0b1820); filter: drop-shadow(0 0 14px var(--c)); }
+    .seal.dead { opacity: .35; }
+    .seal.dead .crack { display: block; }
+    .crack { display: none; stroke: var(--bone); stroke-width: 2; fill: none; }
+    .seal text { font: 700 17px var(--f-display); fill: var(--bone); text-anchor: middle; pointer-events: none; }
+    .info { padding: 30px 30px 28px; min-height: 220px; }
+    .info .ep { font: italic 1.15rem var(--f-body); color: var(--c, var(--mag-hi)); margin: 2px 0 12px; }
+    .info .loc { font: 500 13px var(--f-display); letter-spacing: .25em; text-transform: uppercase; color: var(--frost); margin-top: 14px; }
+
+    /* Postaci */
+    .sub { margin: 0 0 24px; }
+    .sub + .tags { margin-bottom: 36px; }
+    .tags { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 24px 20px; padding-top: 14px; }
+    .tagc { position: relative; cursor: pointer; text-align: center; color: inherit; font: inherit; border: 0; padding: 34px 14px 20px; background: rgba(13, 27, 36, .75); clip-path: polygon(0 12px, 38% 12px, 42% 0, 58% 0, 62% 12px, 100% 12px, 100% 100%, 0 100%); transform-origin: 50% 0; transition: transform .4s, background .3s; border-bottom: 2px solid transparent; }
+    .tagc::before { content: ""; position: absolute; left: 50%; top: 14px; width: 12px; height: 12px; translate: -50% 0; border-radius: 50%; background: var(--void); border: 2px solid var(--magenta); }
+    .tagc:hover { transform: rotate(-2.5deg); background: rgba(40, 24, 62, .85); }
+    .tagc[aria-selected="true"] { background: rgba(74, 35, 112, .75); box-shadow: inset 0 -3px 0 var(--mag-hi); }
+    .tagc .mono { display: grid; place-items: center; width: 62px; height: 62px; margin: 6px auto 10px; border-radius: 50%; border: 1px solid var(--magenta); font: 900 1.9rem var(--f-display); color: var(--mag-hi); box-shadow: 0 0 20px rgba(224, 75, 189, .35); }
+    .tagc strong { display: block; font: 700 1.1rem/1.15 var(--f-display); }
+    .tagc span { display: block; font-size: .85rem; color: #9eb4bc; margin-top: 3px; line-height: 1.3; }
+    .dos { padding: 34px 38px; margin: 0 0 54px; display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+    .dos .q { font-style: italic; border-left: 2px solid var(--magenta); padding-left: 16px; margin: 12px 0; }
+    .dos small { display: block; font: 500 12px var(--f-display); letter-spacing: .3em; text-transform: uppercase; color: var(--frost); margin-bottom: 4px; }
+    .dos .row { margin-bottom: 14px; }
+    .scores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .scores div { text-align: center; padding: 8px 4px; border: 1px solid rgba(169, 214, 224, .25); }
+    .scores b { display: block; font: 900 1.7rem/1 var(--f-display); color: var(--mag-hi); }
+    .scores i { font: normal 500 11px var(--f-display); letter-spacing: .2em; color: var(--frost); }
+
+    /* Kronika */
+    .thread { position: relative; padding-left: 110px; }
+    .thread::before { content: ""; position: absolute; left: 44px; top: 0; bottom: 0; width: 2px; background: linear-gradient(var(--magenta), rgba(169, 214, 224, .3)); box-shadow: 0 0 12px var(--magenta); }
+    .entry { position: relative; margin-bottom: 26px; }
+    .entry .face { position: absolute; left: -110px; top: 6px; width: 90px; height: 90px; }
+    .entry .face svg { width: 100%; background: var(--void); border-radius: 50%; overflow: visible; }
+    .entry .hh, .entry .mm { transform-origin: 0 0; transition: rotate 1.6s cubic-bezier(.3, 1.4, .5, 1); }
+    .entry > button { width: 100%; display: flex; justify-content: space-between; align-items: baseline; gap: 14px; text-align: left; padding: 20px 26px; cursor: pointer; color: inherit; font: inherit; background: rgba(13, 27, 36, .7); border: 1px solid rgba(169, 214, 224, .2); border-left: 3px solid var(--magenta); transition: background .3s; }
+    .entry > button:hover { background: rgba(40, 24, 62, .8); }
+    .entry .ttl { font: 700 1.6rem/1.1 var(--f-display); }
+    .entry .meta { font: italic 1rem var(--f-body); color: var(--frost); white-space: nowrap; }
+    .entry .body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .55s ease; background: rgba(13, 27, 36, .5); border-left: 3px solid rgba(224, 75, 189, .4); }
+    .entry.open .body { grid-template-rows: 1fr; }
+    .entry .body > div { overflow: hidden; }
+    .entry .body p { padding: 18px 26px 6px; }
+    .entry .body a, .entry .body em { display: inline-block; margin: 0 26px 18px; font: 700 14px var(--f-display); letter-spacing: .2em; text-transform: uppercase; }
+
+    /* Viewports */
+    .viewport { min-height: 62vh; display: grid; place-items: center; text-align: center; padding: 40px; background: repeating-linear-gradient(120deg, rgba(169, 214, 224, .04) 0 2px, transparent 2px 26px); }
+    .viewport code { font: 600 15px ui-monospace, monospace; color: var(--mag-hi); }
+    .viewport p { max-width: 46ch; margin: 10px auto 0; color: #c3d2d7; }
+
+    /* Status */
+    .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 24px; }
+    .panel { padding: 28px 26px 26px; text-align: center; }
+    .panel.wide { grid-column: 1 / -1; }
+    .panel p.note { font-size: .95rem; color: #b7c8ce; margin-top: 4px; }
+    .seals { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-top: 18px; }
+    .seals button { width: 112px; padding: 14px 6px 10px; cursor: pointer; color: inherit; font: inherit; background: rgba(6, 10, 15, .6); border: 1px solid var(--c); transition: .35s; }
+    .seals button svg { width: 56px; display: block; margin: 0 auto 6px; transition: .5s; }
+    .seals button span { font: 700 14px var(--f-display); letter-spacing: .1em; }
+    .seals button small { display: block; font-size: .75rem; color: #9eb4bc; }
+    .seals button[aria-pressed="true"] { opacity: .5; border-style: dashed; }
+    .seals button[aria-pressed="true"] svg { rotate: 25deg; filter: grayscale(1); }
+    .thermo { display: flex; justify-content: center; margin: 14px 0 6px; }
+    .thermo svg { width: 70px; }
+    .val { font: 900 2.6rem/1 var(--f-display); color: var(--mag-hi); }
+    .ctl { display: flex; gap: 14px; justify-content: center; margin-top: 12px; }
+    .ctl button { width: 44px; height: 44px; cursor: pointer; font: 700 22px var(--f-body); color: var(--bone); background: transparent; border: 1px solid var(--magenta); transition: .25s; }
+    .ctl button:hover { background: var(--magenta); }
+    .dogs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 16px 0 4px; }
+    .dogs i { width: 26px; height: 34px; border-radius: 6px 6px 13px 13px; border: 1.5px solid #5b7480; position: relative; transition: .4s; }
+    .dogs i::before { content: ""; position: absolute; top: 4px; left: 50%; width: 6px; height: 6px; translate: -50% 0; border-radius: 50%; border: 1.5px solid #5b7480; }
+    .dogs i.on { background: linear-gradient(#cfd8dc, #7f929b); border-color: var(--bone); box-shadow: 0 0 12px rgba(169, 214, 224, .6); }
+
+    @media (max-width: 800px) {
+      body { font-size: 18px; }
+      .lamp { width: 48px; } .lamp svg { width: 34px; } .lamp b { font-size: 9px; letter-spacing: .04em; }
+      .circle, .dos { grid-template-columns: 1fr; }
+      .dos { padding: 26px 22px; }
+      .wrap { padding: 140px 20px 110px; }
+      .intro .wrap { padding-top: 60px; }
+      .thread { padding-left: 64px; }
+      .thread::before { left: 26px; }
+      .entry .face { left: -64px; width: 54px; height: 54px; }
+      .entry > button { flex-direction: column; gap: 4px; }
+      .home { bottom: 8px; left: 12px; font-size: 11px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+      .kicker, .hero h1, .tag, .btn { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="wisps" aria-hidden="true"></canvas>
+  <div class="dark close slow" id="dark" aria-hidden="true"></div>
+  <a class="home" href="/">VENGRATH</a>
+  <nav class="rail" id="rail" aria-label="Sekcje kampanii"></nav>
+
+  <main>
+    <section class="deck intro" id="intro" data-page-section="intro">
+      <header class="hero" id="hero">
+        <div class="art" aria-hidden="true"></div><div class="mist" aria-hidden="true"></div>
+        <div class="glow l" aria-hidden="true"></div><div class="glow r" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <p class="kicker">D&amp;D · Archiwum kampanii</p>
+          <h1><span class="l1">Ghoul</span><span class="l2">H<span class="clock" aria-hidden="true"><svg viewBox="-50 -50 100 100"><circle r="44" fill="rgba(6,10,15,.55)" stroke="currentColor" stroke-width="7"/><g id="ticks"></g><line class="hand" x1="0" y1="0" x2="0" y2="-20" stroke="currentColor" stroke-width="6" stroke-linecap="round" transform="rotate(-60)"/><line class="hand m" x1="0" y1="0" x2="0" y2="-31" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle r="5" fill="currentColor"/></svg></span>UR</span></h1>
+          <p class="tag">Martwi nie zawsze pozostają w grobach. Z Rimefall po Kopalnie Emberdeep drużyna podąża śladem nekromancji, opętania i rytuałów.</p>
+          <a class="btn" href="#zlecenie" id="enter">Przyjmij zlecenie</a>
+        </div>
+      </header>
+      <div class="wrap" id="zlecenie">
+        <div class="hook">
+          <p class="eyebrow">01 · Akta kampanii</p>
+          <blockquote>Ślady, które nie powinny prowadzić dalej.</blockquote>
+          <p>Ghoul Hour to mroczne fantasy o śladach nekromancji, nieumarłych i zagrożeniach kryjących się na północnych rubieżach. Wyprawa zaczyna się w Rimefall, gdzie sprawa zaginionych podatków prowadzi bohaterów ku niepokojącym odkryciom.</p>
+          <div class="chips"><span>Postaci: 6</span><span>Nagrania: 6</span><span>Lokacja: RIMEFALL</span><span>Status: ARCHIWUM</span></div>
+        </div>
+        <div class="lore"><p>W kolejnych etapach drużyna mierzy się z drogą do Rimefall, kopalniami Emberdeep, opętaniem i Kręgiem Mumifikacji.</p></div>
+        <p class="eyebrow" style="margin-top:80px">02 · Szlak kampanii</p>
+        <h2>Sześć części</h2><span class="ribbon"></span>
+        <div class="parts" id="parts"></div>
+        <p class="eyebrow" style="margin-top:100px">03 · Wrogowie</p>
+        <h2>Krąg Ossuarium</h2><span class="ribbon"></span>
+        <div class="circle"><svg viewBox="0 0 520 520" id="ring" role="img" aria-label="Krąg Ossuarium: pięciu nekromantów"></svg><article class="frost info" id="info"></article></div>
+      </div>
+    </section>
+
+    <section class="deck" id="postaci" data-page-section="postaci" hidden>
+      <div class="wrap">
+        <p class="eyebrow">Dramatis personae</p>
+        <h2>Postaci</h2><span class="ribbon"></span>
+        <h3 class="sub">Drużyna</h3>
+        <div class="tags" id="party" role="tablist" aria-label="Drużyna"></div>
+        <article class="frost dos" id="dos-party" role="tabpanel"></article>
+        <h3 class="sub">Mieszkańcy Rimefall</h3>
+        <div class="tags" id="folk" role="tablist" aria-label="Mieszkańcy Rimefall"></div>
+        <article class="frost dos" id="dos-folk" role="tabpanel"></article>
+      </div>
+    </section>
+
+    <section class="deck" id="kronika" data-page-section="kronika" hidden>
+      <div class="wrap">
+        <p class="eyebrow">Dziennik wachty</p>
+        <h2>Kronika</h2><span class="ribbon"></span>
+        <div class="thread" id="thread"></div>
+      </div>
+    </section>
+
+    <section class="deck" id="notatki" data-page-section="notatki" hidden>
+      <div class="wrap">
+        <p class="eyebrow">Zapiski</p>
+        <h2>Notatki</h2><span class="ribbon"></span>
+        <div class="frost"><div class="viewport" id="notatki-viewport" data-viewport="notatki"><div><code>#notatki-viewport</code><p>Tu zamontujesz moduł notatek. Sekcja ma już ramę, nagłówek i swoją latarnię w nawigacji.</p></div></div></div>
+      </div>
+    </section>
+
+    <section class="deck" id="mapa" data-page-section="mapa" hidden>
+      <div class="wrap">
+        <p class="eyebrow">Ziemie na północy</p>
+        <h2>Mapa</h2><span class="ribbon"></span>
+        <div class="frost"><div class="viewport" id="mapa-viewport" data-viewport="mapa"><div><code>#mapa-viewport</code><p>Tu zamontujesz mapę regionu z Rimefall, Mistfen, Emberdeep i Stonejaw.</p></div></div></div>
+      </div>
+    </section>
+
+    <section class="deck" id="status" data-page-section="status" hidden>
+      <div class="wrap">
+        <p class="eyebrow">Stan kampanii</p>
+        <h2>Status</h2><span class="ribbon"></span>
+        <div class="stat-grid" id="stats"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      /* ===== TEMPLATE DATA: podmień treść, reszta kodu zostaje ===== */
+      const SECTIONS = [["intro", "Intro"], ["postaci", "Postaci"], ["kronika", "Kronika"], ["notatki", "Notatki"], ["mapa", "Mapa"], ["status", "Status"]];
+      const PARTS = [
+        ["I", "Droga do Rimefall", "Zasadzka nieumarłych na leśnym gościńcu i legowisko nekromanty Iox."],
+        ["II", "Rimefall", "Zmrożona wieś, chłopiec Iuz i księga, która go zmienia."],
+        ["III", "Krąg Ossuarium", "Mistfen, Sundial Terrace, Sinkhole Cave i wieża Redpine Watch."],
+        ["IV", "Kopalnie Emberdeep", "Snot, kryształy z żyły mrozu i martwi górnicy."],
+        ["V", "Ruiny Stonejaw", "Nekropolia gigantów i Grobowa Wiedźma Bathsheba."],
+        ["VI", "Sanktuarium Zimnych Dłoni", "Xaepharion, Prorok Niebytu, i ostateczna konfrontacja."]
+      ];
+      const CIRCLE = [
+        { n: "Iox", ep: "Blady Wiążący", c: "#8fc4ff", d: "Upadły mag dworski, który został grobowym taktykiem. Wskrzesza martwych w idealnie posłuszną, jednorazową armię.", loc: "Część I · Legowisko Iox" },
+        { n: "Threxilitha", ep: "Żałobna Prządka", c: "#b58cff", d: "Dawna kapłanka żniw i rozkładu. Tka kości i jedwab w pająki-golemy i nazywa to sztuką.", loc: "Część III · Sinkhole Cave" },
+        { n: "Snot", ep: "Zarazorzucający", c: "#9be26a", d: "Groteskowy, niezrównoważony bitewny mag. Zaprawia nieumarłych lotnymi miksturami i dla zabawy eksperymentuje na żywych.", loc: "Część IV · Kopalnie Emberdeep" },
+        { n: "Bathsheba", ep: "Grobowa Wiedźma", c: "#ff7fb6", d: "Wieszczka skręcona żalem, która rozmawia z umarłymi częściej niż z żywymi. Podnosi mumifikowane olbrzymy.", loc: "Część V · Ruiny Stonejaw" },
+        { n: "Xaepharion", ep: "Prorok Niebytu", c: "#e9e4d8", d: "Charyzmatyczny i przerażający lisz. Uważa śmierć za plan wniebowstąpienia i siebie za istotę doskonałą.", loc: "Część VI · Sanktuarium Zimnych Dłoni" }
+      ];
+      const PARTY = [
+  {
+    "n": "Lyanna Steelheart",
+    "role": "Fighter · Half-Orc",
+    "player": "Persephone",
+    "classes": [
+      "Fighter"
+    ],
+    "race": "Half-Orc",
+    "status": "Zwycięska",
+    "portrait": "/core/portraits/char-0199.webp"
+  },
+  {
+    "n": "Briala",
+    "role": "Wizard · Halfling",
+    "player": "Maria",
+    "classes": [
+      "Wizard"
+    ],
+    "race": "Halfling",
+    "status": "Zwycięska",
+    "portrait": "/core/portraits/char-0200.webp"
+  },
+  {
+    "n": "Migotka",
+    "role": "Sorcerer · Tiefling",
+    "player": "Martyna",
+    "classes": [
+      "Sorcerer"
+    ],
+    "race": "Tiefling",
+    "status": "Zwycięska",
+    "portrait": "/core/portraits/char-0201.webp"
+  },
+  {
+    "n": "Yen Airon",
+    "role": "Rogue · Elf",
+    "player": "Kuba",
+    "classes": [
+      "Rogue"
+    ],
+    "race": "Elf",
+    "status": "Zwycięska",
+    "portrait": "/core/portraits/char-0202.webp"
+  },
+  {
+    "n": "Vornis",
+    "role": "Ranger · Elf",
+    "player": "Viking",
+    "classes": [
+      "Ranger"
+    ],
+    "race": "Elf",
+    "status": "Zwycięska",
+    "portrait": "/core/portraits/char-0203.webp"
+  },
+  {
+    "n": "Gunnar Ravenfall",
+    "role": "Cleric · Human",
+    "player": "Łukasz",
+    "classes": [
+      "Cleric"
+    ],
+    "race": "Human",
+    "status": "Zwycięska",
+    "portrait": "/core/portraits/char-0204.webp"
+  }
+];
+      const FOLK = [
+        { n: "Will Darkfield", role: "Burmistrz, były poborca", q: "Nikt nie przychodzi do Rimefall, jeśli mu nie płacą. A nikt nie wraca, jeśli nie był gotów na to, co czeka w śniegu.", loc: "Hala Darkfielda", quest: "Zaginiony transport srebra" },
+        { n: "Wraen Thorne", role: "Sklepikarz, półelf", q: "Mróz nie jest w tym roku naturalny.", loc: "Zaopatrzenie Wraena", quest: "Sprzęt do 50 gp i plotki" },
+        { n: "Maela Underbough", role: "Karczmarka, niziołek", q: "Kiedyś biegał dla mnie z zamówieniami. Teraz patrzy za długo i nie mruga, kiedy powinien.", loc: "Gorzkie Palenisko", quest: "Nocleg 5 sp, wskazówki do zadań" },
+        { n: "Letha Morren", role: "Wdowa, matka Iuza", q: "Mój chłopiec wygląda jak mój chłopiec, ale już się nie uśmiecha.", loc: "Dom Lethy Morren", quest: "Chłopiec i księga" },
+        { n: "Darris Feld", role: "Traper bez dwóch palców", q: "Nie szło. Skakało na nogach z kości, jak pająk zszyty ze stu zmarłych.", loc: "Chata Darrisa", quest: "Lokalizacja Sinkhole Cave" },
+        { n: "Branwen Veil", role: "Zwiadowczyni, półorczyca", q: "Coś porusza się koło Redpine. Chude. Wysokie. Nigdy za dnia.", loc: "Dom Branwen", quest: "Luneta i ścieżka na Redpine" },
+        { n: "Stara Tamma", role: "Zielarka i znachorka", q: "Mam jedną stopę w teraz, a drugą w jeszcze-nie.", loc: "Chatka Tammy", quest: "Marshroot z Mistfen" },
+        { n: "Ojciec Renwen Dross", role: "Kapłan słońca", q: "Coś zepsuło ziemię pod kaplicą.", loc: "Zawalona kaplica", quest: "Próba Sundial Terrace" },
+        { n: "Kara Greaves", role: "Dawna górniczka, krasnoludka", q: "Wykopaliśmy żyłę, która krwawiła mrozem, a nie złotem.", loc: "Dom Kary Greaves", quest: "Dziewięć nieśmiertelników" }
+      ];
+      const SESSIONS = [
+  [
+    "Droga do Rimefall",
+    "Sesja 01",
+    "Nagranie sesji kampanii GHOUL HOUR.",
+    "https://www.youtube.com/watch?v=gbKj3xFXKQw"
+  ],
+  [
+    "Droga do Rimefall",
+    "Sesja 02",
+    "Nagranie sesji kampanii GHOUL HOUR.",
+    "https://www.youtube.com/watch?v=PsN2YraqiDw"
+  ],
+  [
+    "Rimefall",
+    "Sesja 03",
+    "Nagranie sesji kampanii GHOUL HOUR.",
+    "https://www.youtube.com/watch?v=ktGtO0CUhls"
+  ],
+  [
+    "Kopalnie Emberdeep",
+    "Sesja 04",
+    "Nagranie sesji kampanii GHOUL HOUR.",
+    "https://www.youtube.com/watch?v=avMcX01TdJM"
+  ],
+  [
+    "Opętany Syn",
+    "Sesja 05",
+    "Nagranie sesji kampanii GHOUL HOUR.",
+    "https://www.youtube.com/watch?v=xbUbxrk9ino"
+  ],
+  [
+    "Krąg Mumifikacji",
+    "Sesja 06",
+    "Nagranie sesji kampanii GHOUL HOUR.",
+    "https://www.youtube.com/watch?v=CEkAJipghZw"
+  ]
+];
+      const FACTS = { lvlMin: 3, lvlMax: 8 };
+      /* ===== koniec danych ===== */
+
+      const $ = (s, r = document) => r.querySelector(s);
+      const el = (t, h, c) => { const e = document.createElement(t); if (h) e.innerHTML = h; if (c) e.className = c; return e; };
+      const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const dead = new Set();
+      const SVGNS = "http://www.w3.org/2000/svg";
+
+      /* Hero clock ticks */
+      for (let i = 0; i < 12; i++) { const l = document.createElementNS(SVGNS, "line"); l.setAttribute("y1", "-36"); l.setAttribute("y2", i % 3 ? "-32" : "-29"); l.setAttribute("stroke", "currentColor"); l.setAttribute("stroke-width", i % 3 ? 2 : 3); l.setAttribute("transform", `rotate(${i * 30})`); $("#ticks").appendChild(l); }
+
+      /* Parts */
+      PARTS.forEach(([no, t, d]) => $("#parts").appendChild(el("article", `<span class="no">${no}</span><h3>${t}</h3><p>${d}</p>`, "frost part")));
+
+      /* Ossuary Circle ring */
+      const ringEl = $("#ring"), infoEl = $("#info");
+      let selSeal = 0;
+      function star(n, r) { let p = ""; for (let i = 0; i < n * 2; i++) { const a = (i * Math.PI) / n - Math.PI / 2, rr = i % 2 ? r * .45 : r; p += `${(Math.cos(a) * rr).toFixed(1)},${(Math.sin(a) * rr).toFixed(1)} `; } return p; }
+      function drawRing() {
+        const pos = CIRCLE.map((_, i) => { const a = (i * 72 - 90) * Math.PI / 180; return [260 + Math.cos(a) * 190, 260 + Math.sin(a) * 190]; });
+        let lines = ""; for (let i = 0; i < 5; i++) { const [x1, y1] = pos[i], [x2, y2] = pos[(i + 2) % 5]; lines += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="rgba(224,75,189,.45)" stroke-width="1.5"/>`; }
+        const seals = CIRCLE.map((c, i) => `<g class="seal ${i === selSeal ? "sel" : ""} ${dead.has(i) ? "dead" : ""}" data-i="${i}" style="--c:${c.c}" transform="translate(${pos[i][0]} ${pos[i][1]})" tabindex="0" role="button" aria-label="${c.n}"><circle class="bg" r="50"/><polygon points="${star(i + 4, 34)}" fill="none" stroke="${c.c}" stroke-width="1.3" opacity=".85"/><text y="8">${c.n[0]}</text><path class="crack" d="M-12 -40 L4 -14 L-8 2 L10 26 L0 44"/><text y="72" style="font-size:15px">${c.n}</text></g>`).join("");
+        ringEl.innerHTML = `<g class="ring-spin"><circle cx="260" cy="260" r="244" fill="none" stroke="rgba(169,214,224,.3)" stroke-dasharray="2 10"/><circle cx="260" cy="260" r="228" fill="none" stroke="rgba(224,75,189,.35)"/></g><circle cx="260" cy="260" r="64" fill="rgba(13,27,36,.8)" stroke="rgba(224,75,189,.6)" stroke-width="2"/><text x="260" y="256" style="font-size:20px;fill:#ff7fe0" text-anchor="middle" font-family="Grenze Gotisch,serif" font-weight="700">KRĄG</text><text x="260" y="278" style="font-size:20px;fill:#ff7fe0" text-anchor="middle" font-family="Grenze Gotisch,serif" font-weight="700">OSSUARIUM</text>${lines}${seals}`;
+        ringEl.querySelectorAll(".seal").forEach(s => { const pick = () => { selSeal = +s.dataset.i; drawRing(); }; s.addEventListener("click", pick); s.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } }); });
+        const c = CIRCLE[selSeal];
+        infoEl.style.setProperty("--c", c.c);
+        infoEl.innerHTML = `<h3 style="font-size:2.1rem">${c.n}</h3><p class="ep">${c.ep}</p><p>${c.d}</p><p class="loc">${c.loc}${dead.has(selSeal) ? " · pokonany" : ""}</p>`;
+      }
+      drawRing();
+
+      /* Postaci */
+      function roster(list, host, dos, scores) {
+        const H = $(host), D = $(dos);
+        function pick(i) {
+          const c = list[i];
+          [...H.children].forEach((b, j) => b.setAttribute("aria-selected", String(i === j)));
+          const portrait = c.portrait
+            ? `<img src="${esc(c.portrait)}" alt="Portret ${esc(c.n)}" style="width:112px;height:112px;flex:0 0 112px;object-fit:cover;border-radius:50%;border:1px solid var(--magenta)">`
+            : "";
+          const left = c.portrait
+            ? `<div style="display:flex;align-items:center;gap:18px"><div>${portrait}</div><div><small>${esc(c.role)}</small><h3 style="font-size:2rem">${esc(c.n)}</h3><p class="q">${esc(c.player)}</p></div></div>`
+            : `<div><small>${esc(c.role)}</small><h3 style="font-size:2rem">${esc(c.n)}</h3><p class="q">${esc(c.q)}</p></div>`;
+          const right = c.portrait
+            ? `<div><div class="row"><small>Gracz</small>${esc(c.player)}</div><div class="row"><small>Rasa</small>${esc(c.race)}</div><div class="row"><small>Klasa</small>${esc((c.classes||[]).join(", "))}</div><div class="row"><small>Status</small>${esc(c.status)}</div></div>`
+            : scores
+              ? `<div class="scores">${["SIŁ", "ZRĘ", "KON", "INT", "MĄD", "CHA"].map((l, k) => `<div><b>${c.s[k]}</b><i>${l}</i></div>`).join("")}</div>`
+              : `<div><div class="row"><small>Miejsce</small>${esc(c.loc)}</div><div class="row"><small>Zadanie</small>${esc(c.quest)}</div></div>`;
+          D.innerHTML = left + right;
+        }
+        list.forEach((c, i) => { const b = el("button", `<div class="mono">${esc(c.n[0])}</div><strong>${esc(c.n)}</strong><span>${esc(c.role)}</span>`, "tagc"); b.setAttribute("role", "tab"); b.setAttribute("aria-selected", "false"); b.addEventListener("click", () => pick(i)); H.appendChild(b); });
+        if (list.length) pick(0);
+      }
+      roster(PARTY, "#party", "#dos-party", false);
+      roster(FOLK, "#folk", "#dos-folk", false);
+
+      /* Kronika: sześć nagrań z archiwum kampanii */
+      SESSIONS.forEach(([t, part, description, url], i) => {
+        const number = String(i + 1).padStart(2, "0");
+        const face = `<div class="face"><div style="display:grid;place-items:center;width:100%;height:100%;border:3px solid #e04bbd;border-radius:50%;background:var(--void);color:#ffc46b;font:900 1.35rem var(--f-display)">${number}</div></div>`;
+        const e = el("article", `${face}<button aria-expanded="false"><span class="ttl">${esc(t)}</span><span class="meta">${esc(part)}</span></button><div class="body"><div><p>${esc(description)}</p><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">Odtwórz nagranie</a></div></div>`, "entry");
+        const btn = $("button", e);
+        btn.addEventListener("click", () => {
+          const open = e.classList.toggle("open");
+          btn.setAttribute("aria-expanded", String(open));
+        });
+        $("#thread").appendChild(e);
+      });
+
+      /* Status */
+      const stats = $("#stats");
+      const panelCircle = el("article", `<h3>Krąg Ossuarium</h3><p class="note">Kliknij pieczęć, gdy nekromanta padnie. Każdy pokonany osłabia Krąg.</p><div class="seals" id="seals"></div><p class="note" id="sealNote" style="margin-top:14px"></p>`, "frost panel wide");
+      stats.appendChild(panelCircle);
+      function drawSeals() {
+        const box = $("#seals", panelCircle); box.innerHTML = "";
+        CIRCLE.forEach((c, i) => {
+          const b = el("button", `<svg viewBox="-40 -40 80 80"><circle r="34" fill="#0b1820" stroke="${c.c}" stroke-width="2.5"/><polygon points="${star(i + 4, 26)}" fill="none" stroke="${c.c}" stroke-width="1.5"/></svg><span>${c.n}</span><small>${c.loc.split("·")[0].trim()}</small>`);
+        b.style.setProperty("--c", c.c); b.setAttribute("aria-pressed", String(dead.has(i)));
+          b.addEventListener("click", () => { dead.has(i) ? dead.delete(i) : dead.add(i); drawSeals(); drawRing(); });
+          box.appendChild(b);
+        });
+        $("#sealNote", panelCircle).textContent = `Pokonani: ${dead.size} z 5`;
+      }
+      drawSeals();
+
+      function counter(title, note, min, max, v, render) {
+        const p = el("article", `<h3>${title}</h3><div class="viz"></div><div class="val"></div><p class="note">${note}</p><div class="ctl"><button aria-label="Zmniejsz: ${title}">−</button><button aria-label="Zwiększ: ${title}">+</button></div>`, "frost panel");
+        const viz = $(".viz", p), val = $(".val", p), [m, pl] = p.querySelectorAll("button");
+        const set = n => { v = Math.max(min, Math.min(max, n)); val.textContent = v; render(viz, v, min, max); };
+        m.onclick = () => set(v - 1); pl.onclick = () => set(v + 1); set(v); stats.appendChild(p);
+      }
+      counter("Strach w Rimefall", "Im wyżej, tym więcej mieszkańców myśli o ucieczce.", 0, 10, 4, (viz, v) => {
+        viz.innerHTML = `<div class="thermo"><svg viewBox="0 0 70 170"><defs><clipPath id="tc"><rect x="22" y="6" width="26" height="124" rx="13"/><circle cx="35" cy="142" r="22"/></clipPath></defs><g clip-path="url(#tc)"><rect width="70" height="170" fill="#0b1820"/><rect x="0" y="${130 - v * 12.4}" width="70" height="170" fill="#e04bbd" style="transition:y .8s"/></g><rect x="22" y="6" width="26" height="124" rx="13" fill="none" stroke="#a9d6e0" stroke-width="2"/><circle cx="35" cy="142" r="22" fill="none" stroke="#a9d6e0" stroke-width="2"/></svg></div>`;
+      });
+      counter("Nieśmiertelniki Emberdeep", "Kara prosi o dziewięć krasnoludzkich nieśmiertelników. 20 gp za sztukę.", 0, 9, 0, (viz, v) => { viz.innerHTML = `<div class="dogs">${Array.from({ length: 9 }, (_, k) => `<i class="${k < v ? "on" : ""}"></i>`).join("")}</div>`; });
+      counter("Poziom drużyny", `Kampania prowadzi od ${FACTS.lvlMin}. do ${FACTS.lvlMax}. poziomu.`, FACTS.lvlMin, FACTS.lvlMax, 3, (viz, v, mn, mx) => { viz.innerHTML = `<div class="dogs">${Array.from({ length: mx - mn + 1 }, (_, k) => `<i class="${k <= v - mn ? "on" : ""}" style="width:30px"></i>`).join("")}</div>`; });
+
+      /* Lantern navigation */
+      const rail = $("#rail"), dark = $("#dark");
+      let current = "intro", busy = false;
+      const LAMP = `<svg viewBox="0 0 40 70" aria-hidden="true"><path class="rib" d="M20 8 q-14 22 -6 54"/><path class="rib" d="M20 8 q12 20 8 46"/><path d="M11 18 L20 6 L29 18Z" fill="#3a2f26" stroke="#5b4a38" stroke-width="1.5"/><rect class="glass" x="10" y="18" width="20" height="32" rx="3"/><path d="M15 20v28M25 20v28" stroke="#3a2f26" stroke-width="1.5"/><rect x="9" y="50" width="22" height="6" rx="2" fill="#3a2f26" stroke="#5b4a38" stroke-width="1.5"/></svg>`;
+      const lamps = SECTIONS.map(([id, name], i) => { const b = el("button", `<span class="sw"><i class="cord"></i>${LAMP}<b>${name}</b></span>`, "lamp"); b.style.setProperty("--i", i); b.dataset.go = id; b.setAttribute("aria-label", name); b.addEventListener("click", () => go(id, b)); rail.appendChild(b); return b; });
+      function apply(id) {
+        document.querySelectorAll(".deck").forEach(d => (d.hidden = d.id !== id));
+        lamps.forEach(b => b.setAttribute("aria-current", String(b.dataset.go === id)));
+        current = id; window.scrollTo(0, 0);
+        try { history.replaceState(null, "", "#" + id); } catch (e) { /* file:// or sandbox */ }
+      }
+      function go(id, b) {
+        if (busy || id === current) return;
+        if (still) return apply(id);
+        busy = true;
+        const r = b.getBoundingClientRect(); dark.style.setProperty("--x", r.left + r.width / 2 + "px"); dark.style.setProperty("--y", r.top + 40 + "px");
+        dark.className = "dark close";
+        setTimeout(() => { apply(id); dark.className = "dark"; }, 850);
+        setTimeout(() => { busy = false; }, 1700);
+      }
+
+      /* Hero parallax and scroll */
+      const hero = $("#hero");
+      hero.addEventListener("pointermove", e => { hero.style.setProperty("--mx", (e.clientX / innerWidth - .5) * 2); hero.style.setProperty("--my", (e.clientY / innerHeight - .5) * 2); });
+      $("#enter").addEventListener("click", e => { e.preventDefault(); $("#zlecenie").scrollIntoView({ behavior: still ? "auto" : "smooth" }); });
+
+      /* Snow and spirit wisps */
+      const cv = $("#wisps"), cx = cv.getContext("2d"); let snow = [], wisps = [];
+      function seed() {
+        cv.width = innerWidth; cv.height = innerHeight;
+        snow = Array.from({ length: 70 }, () => ({ x: Math.random() * cv.width, y: Math.random() * cv.height, r: Math.random() * 1.8 + .4, v: Math.random() * .6 + .2, p: Math.random() * 7 }));
+        wisps = Array.from({ length: 14 }, () => ({ x: Math.random() * cv.width, y: Math.random() * cv.height, r: Math.random() * 30 + 14, v: Math.random() * .35 + .1, p: Math.random() * 7 }));
+      }
+      function tick(t) {
+        cx.clearRect(0, 0, cv.width, cv.height);
+        wisps.forEach(w => {
+          w.y -= w.v; w.x += Math.sin(t / 2600 + w.p) * .35; if (w.y < -60) { w.y = cv.height + 60; w.x = Math.random() * cv.width; }
+          const g = cx.createRadialGradient(w.x, w.y, 0, w.x, w.y, w.r); g.addColorStop(0, "rgba(255,127,224,.22)"); g.addColorStop(1, "rgba(255,127,224,0)");
+          cx.fillStyle = g; cx.beginPath(); cx.arc(w.x, w.y, w.r, 0, 7); cx.fill();
+        });
+        cx.fillStyle = "#dff3f8";
+        snow.forEach(s => { s.y += s.v; s.x += Math.sin(t / 1800 + s.p) * .3 - .1; if (s.y > cv.height + 4) { s.y = -4; s.x = Math.random() * cv.width; } cx.globalAlpha = .55; cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 7); cx.fill(); });
+        requestAnimationFrame(tick);
+      }
+      addEventListener("resize", seed); seed(); if (!still) requestAnimationFrame(tick);
+
+      /* Start: the lantern light opens */
+      const start = location.hash.slice(1);
+      apply(SECTIONS.some(s => s[0] === start) ? start : "intro");
+      dark.style.setProperty("--x", "50%"); dark.style.setProperty("--y", "42%");
+      if (still) dark.remove(); else setTimeout(() => { dark.className = "dark slow"; }, 250);
+    })();
+  </script>
+</body>
+</html>

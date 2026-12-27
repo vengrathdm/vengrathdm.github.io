@@ -33,25 +33,17 @@ jobs:
           from pathlib import Path
 
           allowed_targets = {
-              "rise-of-tiamat/Mapa/data/regions.json": "campaigns/rise-of-tiamat/Mapa/data/regions.json",
-              "campaigns/rise-of-tiamat/Mapa/data/regions.json": "campaigns/rise-of-tiamat/Mapa/data/regions.json",
-              "tor-o-gon/Mapa/data/regions.json": "campaigns/tor-o-gon/Mapa/data/regions.json",
-              "campaigns/tor-o-gon/Mapa/data/regions.json": "campaigns/tor-o-gon/Mapa/data/regions.json",
-              "domain-of-delight/Mapa/data/regions.json": "campaigns/domain-of-delight/Mapa/data/regions.json",
-              "campaigns/domain-of-delight/Mapa/data/regions.json": "campaigns/domain-of-delight/Mapa/data/regions.json",
-              "curse-of-strahd/Mapa/data/regions.json": "campaigns/curse-of-strahd/Mapa/data/regions.json",
-              "campaigns/curse-of-strahd/Mapa/data/regions.json": "campaigns/curse-of-strahd/Mapa/data/regions.json",
-              "bereft/Mapa/data/regions.json": "campaigns/bereft/Mapa/data/regions.json",
-              "campaigns/bereft/Mapa/data/regions.json": "campaigns/bereft/Mapa/data/regions.json",
-              "kyrrahs-adventure/Mapa/data/regions.json": "campaigns/kyrrahs-adventure/Mapa/data/regions.json",
-              "campaigns/kyrrahs-adventure/Mapa/data/regions.json": "campaigns/kyrrahs-adventure/Mapa/data/regions.json",
-              "heroes-of-drakkenheim/Mapa/data/regions.json": "campaigns/heroes-of-drakkenheim/Mapa/data/regions.json",
-              "campaigns/heroes-of-drakkenheim/Mapa/data/regions.json": "campaigns/heroes-of-drakkenheim/Mapa/data/regions.json",
+              "rise-of-tiamat/Mapa/data/regions.json",
+              "tor-o-gon/Mapa/data/regions.json",
+              "domain-of-delight/Mapa/data/regions.json",
+              "curse-of-strahd/Mapa/data/regions.json",
+              "bereft/Mapa/data/regions.json",
+              "kyrrahs-adventure/Mapa/data/regions.json",
+              "heroes-of-drakkenheim/Mapa/data/regions.json",
           }
-          requested_path = os.environ.get("TARGET_PATH", "")
-          if requested_path not in allowed_targets:
+          target_path = os.environ.get("TARGET_PATH", "")
+          if target_path not in allowed_targets:
               raise SystemExit("Target path is not allowed")
-          target_path = allowed_targets[requested_path]
           with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env_file:
               env_file.write(f"TARGET_PATH={target_path}\n")
 
