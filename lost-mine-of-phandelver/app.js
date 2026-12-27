@@ -1,4 +1,4 @@
-const CHARACTER_IDS = ["char-0272", "char-0273", "char-0288"];
+const CHARACTER_IDS = ["char-0118", "char-0119", "char-0120"];
 
 const PANES = ["intro", "postaci", "kronika", "mapa", "status"];
 
