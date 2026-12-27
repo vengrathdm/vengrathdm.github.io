@@ -2,90 +2,127 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#090709">
 <title>Enter Darkon — Sons of Azalin</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Cormorant+SC:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#090709;--paper:#d8c6a0;--muted:#a9987d;--gold:#b99a61;--red:#7f252c;--line:#59452f}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 30%,#29191b 0,#110d10 42%,#080708 78%);color:var(--paper);font-family:'Cormorant Garamond',serif}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E")}
-main{width:min(1080px,94vw);margin:auto;padding:54px 0 70px}.eyebrow{text-align:center;text-transform:uppercase;letter-spacing:.32em;font:11px 'Cormorant SC',serif;color:var(--gold)}h1{text-align:center;font:600 clamp(38px,7vw,68px)/.95 'Cormorant SC',serif;letter-spacing:.045em;margin:12px 0 10px;text-shadow:0 3px 24px #000}h1 span{color:#a63d43}.intro{text-align:center;color:#c0ae90;font-size:19px;font-style:italic;margin:0 auto 34px;max-width:560px}
-.rule{display:flex;align-items:center;gap:14px;max-width:720px;margin:0 auto 22px;color:var(--gold);font:11px 'Cormorant SC',serif;letter-spacing:.2em}.rule:before,.rule:after{content:"";height:1px;background:linear-gradient(90deg,transparent,var(--line));flex:1}.rule:after{transform:scaleX(-1)}
-.roster{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px}.player{position:relative;display:block;padding:0;border:1px solid #55422e;background:#100d0d;cursor:pointer;overflow:hidden;min-width:0;transition:.2s ease;color:inherit;text-align:left}.player:hover{border-color:var(--gold);transform:translateY(-3px)}.player[aria-pressed=true]{border:2px solid #bd9b5b;box-shadow:0 0 0 3px #8b672b33,0 12px 32px #0009}.portrait{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;filter:sepia(.13) brightness(.83);transition:.25s}.player[aria-pressed=true] .portrait,.player:hover .portrait{filter:sepia(.04) brightness(1)}.player:after{content:"";position:absolute;inset:45% 0 42px;background:linear-gradient(transparent,#0b0809e8)}.name{position:absolute;z-index:1;bottom:25px;left:8px;right:8px;text-align:center;font:600 clamp(12px,1.8vw,18px) 'Cormorant SC',serif;letter-spacing:.04em}.select-mark{position:absolute;z-index:2;top:8px;right:8px;width:19px;height:19px;border:1px solid #c3a36b;background:#130d0d;border-radius:50%;display:grid;place-items:center;color:#e3c88e;font-size:12px;opacity:0}.player[aria-pressed=true] .select-mark{opacity:1}
-.panel{max-width:620px;margin:28px auto 0;padding:24px 28px;border:1px solid var(--line);background:linear-gradient(145deg,#191214eF,#0d0a0bf2);box-shadow:0 20px 60px #0008;position:relative}.panel:before{content:"";position:absolute;inset:5px;border:1px solid #6b51301c;pointer-events:none}.selected{text-align:center;font:600 19px 'Cormorant SC',serif;color:#d4b77e;min-height:24px;margin:0 0 16px}.actions{display:flex;justify-content:center}.enter{border:1px solid #a9874c;background:linear-gradient(#6f272b,#43171b);color:#f0dfbb;padding:12px 34px;font:600 15px 'Cormorant SC',serif;letter-spacing:.2em;cursor:pointer;box-shadow:inset 0 1px #ffffff18,0 5px 15px #0008}.enter:disabled{opacity:.45;cursor:not-allowed}.enter:not(:disabled):hover{background:linear-gradient(#873238,#541d22)}.status{min-height:24px;text-align:center;margin:15px 0 0;color:#c8b895;font-size:16px}.status.error{color:#d98b86}.status.ok{color:#b8c99a}.foot{text-align:center;margin:24px 0 0;color:#796b59;font:11px 'Cormorant SC',serif;letter-spacing:.16em}.foot a{color:#a78a58;text-decoration:none}
-@media(max-width:680px){main{padding-top:36px}.roster{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.panel{padding:20px 16px}.name{font-size:15px}}@media(max-width:390px){.roster{grid-template-columns:repeat(2,minmax(0,1fr))}}
+:root{color-scheme:dark;--gold:#c2a36a;--bone:#e0d1b3;--blood:#8a1626;--ease:cubic-bezier(.65,0,.35,1)}
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#090709}
+body{color:var(--bone);font-family:'Cormorant Garamond',serif}
+body:after{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E")}
+.accordion{display:flex;width:100%;height:100svh;min-height:100%;overflow:hidden;background:#090709}
+.character{--shade:rgba(8,6,8,.35);position:relative;display:block;flex:1 1 0;min-width:0;height:100%;padding:0;border:0;border-right:1px solid rgba(194,163,106,.48);background:#100c0d;overflow:hidden;cursor:pointer;color:var(--bone);text-align:left;isolation:isolate;transition:flex 680ms var(--ease),filter 500ms ease;outline:none}
+.character:last-child{border-right:0}
+.character img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%;filter:sepia(.16) saturate(.78) brightness(.74);transform:scale(1.015);transition:transform 900ms var(--ease),filter 700ms ease}
+.character:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(5,3,5,.96) 0%,rgba(5,3,5,.48) 22%,rgba(5,3,5,.12) 58%,rgba(5,3,5,.35) 100%),linear-gradient(90deg,rgba(5,3,5,.24),transparent 40%,rgba(5,3,5,.12));transition:background 600ms ease}
+.character:after{content:"";position:absolute;inset:12px;z-index:2;border:1px solid rgba(194,163,106,.0);transition:border-color 500ms ease;pointer-events:none}
+.character-name{position:absolute;z-index:3;left:50%;bottom:clamp(28px,6vh,70px);transform:translateX(-50%) rotate(-90deg);transform-origin:center;white-space:nowrap;font:600 clamp(17px,2vw,25px)/1 'Cormorant SC',serif;letter-spacing:.13em;text-shadow:0 3px 18px #000;transition:left 650ms var(--ease),bottom 650ms var(--ease),transform 650ms var(--ease),font-size 650ms var(--ease),letter-spacing 650ms var(--ease);pointer-events:none}
+.character-index{position:absolute;z-index:3;top:28px;left:50%;transform:translateX(-50%);font:11px 'Cormorant SC',serif;letter-spacing:.2em;color:rgba(224,209,179,.62);transition:opacity .3s;pointer-events:none}
+.character:hover,.character:focus-visible,.character.is-active{flex:5 1 0}
+.character:hover img,.character:focus-visible img,.character.is-active img{filter:sepia(.03) saturate(.95) brightness(.96);transform:scale(1.045)}
+.character:hover:before,.character:focus-visible:before,.character.is-active:before{background:linear-gradient(0deg,rgba(5,3,5,.92),rgba(5,3,5,.15) 34%,rgba(5,3,5,.02) 70%,rgba(5,3,5,.2))}
+.character:hover:after,.character:focus-visible:after,.character.is-active:after{border-color:rgba(194,163,106,.55)}
+.character:hover .character-name,.character:focus-visible .character-name,.character.is-active .character-name{left:clamp(24px,4vw,64px);bottom:clamp(32px,6vh,70px);transform:translateX(0);font-size:clamp(25px,3.2vw,43px);letter-spacing:.08em}
+.character:hover .character-index,.character:focus-visible .character-index,.character.is-active .character-index{opacity:0}
+.brand{position:fixed;z-index:4;top:clamp(16px,3vh,34px);left:50%;transform:translateX(-50%);text-align:center;pointer-events:none;text-shadow:0 2px 18px #000}
+.brand small{display:block;color:var(--gold);font:10px 'Cormorant SC',serif;letter-spacing:.32em;text-transform:uppercase}
+.brand strong{display:block;margin-top:3px;color:#e3d5ba;font:600 clamp(17px,2vw,24px) 'Cormorant SC',serif;letter-spacing:.12em}
+.brand strong span{color:#a63d43}
+.status{position:fixed;z-index:10;left:50%;bottom:24px;transform:translate(-50%,12px);max-width:min(90vw,620px);padding:10px 18px;border:1px solid rgba(194,163,106,.5);background:rgba(8,6,8,.92);color:#e0d1b3;font:14px 'Cormorant Garamond',serif;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.status.show{opacity:1;transform:translate(-50%,0)}
+.status.error{border-color:#9b4148;color:#e5a5a2}
+.character:focus-visible{outline:2px solid var(--gold);outline-offset:-5px}
+@media(hover:hover) and (pointer:fine){.accordion:hover .character:not(:hover){flex:.72 1 0}.accordion:hover .character:hover{flex:5 1 0}}
+@media(hover:none),(pointer:coarse){
+ .accordion{flex-direction:row}
+ .character{flex:1 1 0}
+ .character.is-active{flex:5 1 0}
+ .character-name{font-size:clamp(12px,2.7vw,17px);bottom:24px}
+ .character.is-active .character-name{left:15px;bottom:28px;font-size:clamp(20px,5vw,30px);transform:none}
+ .character-index{top:12px;font-size:9px}
+ .brand{top:12px}
+ .brand small{font-size:8px}
+ .brand strong{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
-<main>
-  <div class="eyebrow">Kargat Registry · Restricted Access</div>
-  <h1>Sons of <span>Azalin</span></h1>
-  <p class="intro">The throne remembers every name. Choose the one you carry into the dark.</p>
-  <div class="rule">SELECT YOUR CHARACTER</div>
-  <section class="roster" aria-label="Choose a player identity">
-    <button class="player" type="button" data-player="agnieszka" aria-pressed="false"><img class="portrait" src="/sons-of-azalin/res/portraits_wide/Emrys.png" alt="Emrys Kled"><span class="select-mark">✓</span><span class="name">Emrys Kled</span></button>
-    <button class="player" type="button" data-player="daniel" aria-pressed="false"><img class="portrait" src="/sons-of-azalin/res/portraits_wide/Zenthyra.png" alt="Zenthyra Nyxis"><span class="select-mark">✓</span><span class="name">Zenthyra Nyxis</span></button>
-    <button class="player" type="button" data-player="maria" aria-pressed="false"><img class="portrait" src="/sons-of-azalin/res/portraits_wide/Kiara.png" alt="Kiara de la Rose"><span class="select-mark">✓</span><span class="name">Kiara de la Rose</span></button>
-    <button class="player" type="button" data-player="mat" aria-pressed="false"><img class="portrait" src="/sons-of-azalin/res/portraits_wide/Vivienne.png" alt="Vivienne Lupus"><span class="select-mark">✓</span><span class="name">Vivienne Lupus</span></button>
-    <button class="player" type="button" data-player="ola" aria-pressed="false"><img class="portrait" src="/sons-of-azalin/res/portraits_wide/Fauve.png" alt="Fauve Uoswiir"><span class="select-mark">✓</span><span class="name">Fauve Uoswiir</span></button>
-  </section>
-  <section class="panel" aria-label="Enter the game">
-    <p class="selected" id="selected">No identity selected</p>
-    <div class="actions"><button class="enter" id="enter" type="button" disabled>ENTER THE DOMAIN</button></div>
-    <p class="status" id="status" role="status" aria-live="polite">Select your portrait to continue.</p>
-  </section>
-  <p class="foot">DARKON · THE DOMAIN OF AZALIN · <a href="/sons-of-azalin/">RETURN TO THE CHRONICLE</a></p>
+<div class="brand"><small>Kargat Registry · Restricted Access</small><strong>Sons of <span>Azalin</span></strong></div>
+<main class="accordion" aria-label="Choose your character to enter Foundry">
+  <button class="character" type="button" data-player="agnieszka" aria-label="Enter as Emrys Kled"><img src="/sons-of-azalin/res/portraits_wide/Emrys.png" alt=""><span class="character-index">I</span><span class="character-name">Emrys Kled</span></button>
+  <button class="character" type="button" data-player="daniel" aria-label="Enter as Zenthyra Nyxis"><img src="/sons-of-azalin/res/portraits_wide/Zenthyra.png" alt=""><span class="character-index">II</span><span class="character-name">Zenthyra Nyxis</span></button>
+  <button class="character" type="button" data-player="maria" aria-label="Enter as Kiara de la Rose"><img src="/sons-of-azalin/res/portraits_wide/Kiara.png" alt=""><span class="character-index">III</span><span class="character-name">Kiara de la Rose</span></button>
+  <button class="character" type="button" data-player="mat" aria-label="Enter as Vivienne Lupus"><img src="/sons-of-azalin/res/portraits_wide/Vivienne.png" alt=""><span class="character-index">IV</span><span class="character-name">Vivienne Lupus</span></button>
+  <button class="character" type="button" data-player="ola" aria-label="Enter as Fauve Uoswiir"><img src="/sons-of-azalin/res/portraits_wide/Fauve.png" alt=""><span class="character-index">V</span><span class="character-name">Fauve Uoswiir</span></button>
 </main>
+<div class="status" id="status" role="status" aria-live="polite"></div>
 <script>
 (() => {
-  // Test #1: browser-to-Foundry login, with no intermediate helper.
-  // Change this to the public HTTPS address of the Foundry server when one exists.
+  // Direct browser-to-Foundry test. Replace with the public Foundry HTTPS URL when available.
   const FOUNDRY_URL = "http://localhost:3000";
   const players = {
     agnieszka: { name: "Emrys Kled", userId: "WRP6dVMeJv4wuaIm" },
-    daniel:    { name: "Zenthyra Nyxis", userId: "xgVy1jzMfHLQkwfA" },
-    maria:     { name: "Kiara de la Rose", userId: "40Y5EvSNNVzgHJUh" },
-    mat:       { name: "Vivienne Lupus", userId: "s6uzBrhMkB5XembG" },
-    ola:       { name: "Fauve Uoswiir", userId: "dTzeAGRcQ9u87t3G" }
+    daniel: { name: "Zenthyra Nyxis", userId: "xgVy1jzMfHLQkwfA" },
+    maria: { name: "Kiara de la Rose", userId: "40Y5EvSNNVzgHJUh" },
+    mat: { name: "Vivienne Lupus", userId: "s6uzBrhMkB5XembG" },
+    ola: { name: "Fauve Uoswiir", userId: "dTzeAGRcQ9u87t3G" }
   };
-  let selected = null;
-  const cards = [...document.querySelectorAll(".player")];
-  const enter = document.getElementById("enter");
+  const cards = [...document.querySelectorAll(".character")];
   const status = document.getElementById("status");
-  const selectedLabel = document.getElementById("selected");
-  function message(text, kind = "") { status.textContent = text; status.className = "status " + kind; }
-  cards.forEach(card => card.addEventListener("click", () => {
-    selected = players[card.dataset.player];
-    cards.forEach(item => item.setAttribute("aria-pressed", String(item === card)));
-    selectedLabel.textContent = selected.name;
-    enter.disabled = false;
-    message("Identity selected. No access key is required.");
-  }));
-  enter.addEventListener("click", async () => {
-    if (!selected) return;
-    enter.disabled = true;
-    message("Contacting the gates of Avernus…");
+  const touchMode = matchMedia("(hover: none), (pointer: coarse)").matches;
+  let active = null;
+  let busy = false;
+  function showStatus(text, error = false) {
+    status.textContent = text;
+    status.className = "status show" + (error ? " error" : "");
+  }
+  async function login(key) {
+    if (busy) return;
+    const player = players[key];
+    if (!player) return;
+    busy = true;
+    cards.forEach(card => card.disabled = true);
+    showStatus("The gates of Avernus are opening…");
     try {
       const response = await fetch(FOUNDRY_URL.replace(/\/$/, "") + "/join", {
         method: "POST",
         mode: "cors",
         credentials: "include",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "join", userId: selected.userId, password: "" })
+        body: JSON.stringify({ action: "join", userId: player.userId, password: "" })
       });
       if (!response.ok) throw new Error("Foundry returned HTTP " + response.status);
       const result = await response.json();
-      if (!result.redirect) throw new Error(result.message || "Foundry did not return a login redirect.");
-      message("Access granted. Entering the domain…", "ok");
+      if (!result.redirect) throw new Error(result.message || "Foundry did not return a redirect.");
+      showStatus("Access granted. Entering as " + player.name + "…");
       window.location.assign(new URL(result.redirect, FOUNDRY_URL).href);
     } catch (error) {
-      console.error("Foundry direct-login test failed:", error);
-      message("Direct login failed: " + (error.message || "network or browser security restriction") + ". Check the browser console and Foundry CORS response.", "error");
-      enter.disabled = false;
+      console.error("Foundry direct-login failed:", error);
+      showStatus("Login failed: " + (error.message || "browser or network restriction") + ". Check the browser console.", true);
+      busy = false;
+      cards.forEach(card => card.disabled = false);
     }
+  }
+  cards.forEach(card => {
+    card.addEventListener("click", () => {
+      const key = card.dataset.player;
+      if (touchMode && active !== key) {
+        active = key;
+        cards.forEach(item => item.classList.toggle("is-active", item === card));
+        showStatus("Tap the expanded portrait again to enter as " + players[key].name + ".");
+        return;
+      }
+      login(key);
+    });
+    card.addEventListener("focus", () => {
+      active = card.dataset.player;
+      cards.forEach(item => item.classList.toggle("is-active", item === card));
+    });
   });
 })();
 </script>
