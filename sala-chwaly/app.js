@@ -3,7 +3,6 @@ const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s)
 const CONFIG = {
   data: "characters.json",
   core: "/core/",          // holds portraits/, portraits_wide/, chibi/
-  thumbs: true,            // generated into /core/thumbs/
   emptyHistory: "Brak zapisków.",
   achievements: {}         // optional display names: { "pogromca-smokow": "Pogromca Smoków" }
 };
@@ -24,13 +23,6 @@ const CHARACTERS = await fetch(CONFIG.data)
   .catch(e => { document.querySelector("#count").textContent = `Nie udało się otworzyć rejestru (${CONFIG.data}: ${e.message}).`; throw e; });
 
 const art = (dir, c) => (dir === "portraits" && c.portrait) || `${CONFIG.core}${dir}/${c.id}.webp`;
-const thumb = (dir, c) => {
-  if (!CONFIG.thumbs) return art(dir, c);
-  if (dir === "portraits" && c.portrait) {
-    return c.portrait.replace(`${CONFIG.core}portraits/`, `${CONFIG.core}thumbs/portraits/`);
-  }
-  return `${CONFIG.core}thumbs/${dir}/${c.id}.webp`;
-};
 const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => `&#${ch.charCodeAt(0)};`);
 const MISSING = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 150" fill="none" stroke="#d4af37"><path d="M60 25 100 75 60 125 20 75ZM60 45 84 75 60 105 36 75Z"/></svg>');
 addEventListener("error", e => {
@@ -46,7 +38,7 @@ const T = { race: c => [c.race], class: c => c.classes, player: c => [c.player],
 const LABELS = { race: "Rasa", class: "Klasa", player: "Gracz", campaign: "Kampania", module: "Moduł", status: "Status" };
 const F = Object.fromEntries([...Object.keys(T), "name", "id"].map(k => [k, ""]));
 const sky = $("#sky"), world = $("#world"), vision = $("#vision");
-let view = "crowd", list = CHARACTERS, cam = { x: 0, y: 0, s: 1 }, size = [1, 1], current, moved = 0, lastFocus = null, skyRect = sky.getBoundingClientRect(), filterTimer = 0, upgradeTimer = 0, moveRaf = 0, resizeRaf = 0, pendingPointer = null;
+let view = "crowd", list = CHARACTERS, cam = { x: 0, y: 0, s: 1 }, size = [1, 1], current, moved = 0, lastFocus = null, skyRect = sky.getBoundingClientRect(), filterTimer = 0, moveRaf = 0, resizeRaf = 0, pendingPointer = null;
 
 for (const k in T) [...new Set(CHARACTERS.flatMap(T[k]))].sort((a, b) => String(a).localeCompare(b, "pl")).forEach(v => $(`[data-f=${k}]`).add(new Option(v, v)));
 $$("[data-f]").forEach(el => {
@@ -63,7 +55,7 @@ const nodes = new Map(CHARACTERS.map(c => {
   const b = document.createElement("button");
   b.className = "soul";
   b.setAttribute("aria-label", c.name);
-  b.innerHTML = `<img class="fig" loading="lazy" decoding="async" draggable="false" src="${esc(thumb("chibi", c))}" data-alt="${CONFIG.thumbs ? esc(art("chibi", c)) : ""}" alt=""><i></i><span>${esc(c.name)}<small>${esc(c.race + " · " + c.classes.join(", "))}</small></span>`;
+  b.innerHTML = `<img class="fig" loading="lazy" decoding="async" draggable="false" src="${esc(art("chibi", c))}" alt=""><i></i><span>${esc(c.name)}<small>${esc(c.race + " · " + c.classes.join(", "))}</small></span>`;
   b.style.setProperty("--flip", 1);
   b.onclick = e => (moved < 8 || !e.detail) && show(c, b);
   world.append(b);
@@ -79,8 +71,7 @@ function ensureOrbs() {
     img.decoding = "async";
     img.draggable = false;
     img.alt = "";
-    img.src = thumb("portraits", c);
-    if (CONFIG.thumbs) img.dataset.alt = art("portraits", c);
+    img.src = art("portraits", c);
     b.insertBefore(img, b.querySelector("i"));
   });
 }
@@ -153,33 +144,7 @@ function atlas() {
   return [cols * cell, Math.ceil(all.length / cols) * cell || 1];
 }
 
-const apply = () => { world.style.transform = `translate(${cam.x}px,${cam.y}px) scale(${cam.s})`; scheduleUpgrade(); };
-function scheduleUpgrade() {
-  if (!CONFIG.thumbs || (view !== "crowd" && view !== "bonefires")) return;
-  clearTimeout(upgradeTimer);
-  upgradeTimer = setTimeout(upgradeVisibleChibis, 150);
-}
-function upgradeVisibleChibis() {
-  if (!CONFIG.thumbs || (view !== "crowd" && view !== "bonefires")) return;
-  const dpr = Math.min(2, window.devicePixelRatio || 1);
-  if (170 * cam.s * dpr <= 360) return;
-  const pad = 120;
-  world.querySelectorAll(".soul:not(.gone)").forEach(b => {
-    const img = b.querySelector(".fig");
-    const full = img?.dataset.alt;
-    if (!full || img.dataset.hiRes) return;
-    const r = img.getBoundingClientRect();
-    if (r.right < skyRect.left - pad || r.left > skyRect.right + pad || r.bottom < skyRect.top - pad || r.top > skyRect.bottom + pad) return;
-    img.dataset.hiRes = "1";
-    const probe = new Image();
-    probe.decoding = "async";
-    probe.onload = () => {
-      img.src = full;
-      delete img.dataset.alt;
-    };
-    probe.src = full;
-  });
-}
+const apply = () => world.style.transform = `translate(${cam.x}px,${cam.y}px) scale(${cam.s})`;
 function fit() {
   const w = sky.clientWidth, h = sky.clientHeight, [W, H] = size;
   cam.s = Math.min(w / W, h / H, 1.6);
@@ -226,7 +191,7 @@ function deal() {
     const b = document.createElement("button");
     b.className = "card";
     b.style.setProperty("--r", (rnd(i) - .5) * 5 + "deg");
-    b.innerHTML = `<em>${roman(+c.no)}</em><img loading="lazy" decoding="async" src="${esc(thumb("portraits", c))}" data-alt="${esc(art("portraits", c))}" alt=""><strong>${esc(c.name)}</strong><small>${esc(c.race + " · " + c.classes.join(", "))}</small><small>${esc(c.status)}</small>`;
+    b.innerHTML = `<em>${roman(+c.no)}</em><img loading="lazy" decoding="async" src="${esc(art("portraits", c))}" alt=""><strong>${esc(c.name)}</strong><small>${esc(c.race + " · " + c.classes.join(", "))}</small><small>${esc(c.status)}</small>`;
     b.onclick = () => show(c, b);
     b.onpointermove = e => {
       const r = b.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
