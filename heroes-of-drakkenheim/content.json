@@ -11,11 +11,26 @@
       "Każdy zdobyty sekret może stać się przewagą, przekleństwem albo argumentem w konflikcie, którego nie da się rozstrzygnąć samym mieczem."
     ],
     "dossier": [
-      { "label": "Miejsce", "value": "Drakkenheim · Ruiny dawnej stolicy" },
-      { "label": "Zagrożenie", "value": "Skażenie Delerium · Rywalizacja frakcji" },
-      { "label": "Stawka", "value": "Przyszłość miasta i dziedzictwo rodu" },
-      { "label": "Ton", "value": "Gotycka fantasy · Kryształ Delerium" },
-      { "label": "Status", "value": "Ukończona (9 poległych śmiałków)" }
+      {
+        "label": "Miejsce",
+        "value": "Drakkenheim · Ruiny dawnej stolicy"
+      },
+      {
+        "label": "Zagrożenie",
+        "value": "Skażenie Delerium · Rywalizacja frakcji"
+      },
+      {
+        "label": "Stawka",
+        "value": "Przyszłość miasta i dziedzictwo rodu"
+      },
+      {
+        "label": "Ton",
+        "value": "Gotycka fantasy · Kryształ Delerium"
+      },
+      {
+        "label": "Status",
+        "value": "Ukończona (9 poległych śmiałków)"
+      }
     ],
     "partyTitle": "Kronika ruin pod octarynową mgłą",
     "partyDescription": "Zachowany obraz z wypraw drużyny w głąb spowitego skażeniem Wewnętrznego Miasta.",
@@ -66,7 +81,7 @@
     {
       "level": 6,
       "title": "6. Przemiana w monstrum",
-      "intensity": 1.0,
+      "intensity": 1,
       "percent": 100,
       "symptom": "Człowieczeństwo rozpuszcza się w pryzmatycznej mgle, a dawny bohater staje się bezrozumną istotą ruin.",
       "effect": "Nieodwracalna utrata postaci — ostatnia przestroga dla każdego, kto lekceważy zegar skażenia."
@@ -118,103 +133,121 @@
     "title": "Dziewięciu poległych w mgle",
     "description": "Najedź lub wybierz dowolny pas akordeonu, aby otworzyć pełne akta jednego z dziewięciu bohaterów ruin Drakkenheim.",
     "characterIds": [
-      "char-0120",
-      "char-0049",
+      "char-0144",
       "char-0145",
-      "char-0003",
-      "char-0091",
-      "char-0004",
-      "char-0092",
-      "char-0005",
-      "char-0114"
+      "char-0146",
+      "char-0147",
+      "char-0148",
+      "char-0149",
+      "char-0150",
+      "char-0151",
+      "char-0152"
     ],
     "fallbackCharacters": [
       {
-        "id": "char-0120",
+        "id": "char-0144",
         "character": "Maragul",
         "player": "Rezus",
         "race": "Half-Orc",
-        "classes": ["Barbarian"],
+        "classes": [
+          "Barbarian"
+        ],
         "status": "Martwa",
         "portrait": "/core/portraits/char-0144.webp",
         "history": "Brak zapisków."
       },
       {
-        "id": "char-0049",
+        "id": "char-0145",
         "character": "Faeyra",
         "player": "Goku94",
         "race": "Elf",
-        "classes": ["Ranger"],
+        "classes": [
+          "Ranger"
+        ],
         "status": "Martwa",
         "portrait": "/core/portraits/char-0145.webp",
         "history": "Brak zapisków."
       },
       {
-        "id": "char-0145",
+        "id": "char-0146",
         "character": "Eris",
         "player": "vissara",
         "race": "Harengon",
-        "classes": ["Sorcerer"],
+        "classes": [
+          "Sorcerer"
+        ],
         "status": "Martwa",
         "portrait": "/core/portraits/char-0146.webp",
         "history": "Brak zapisków."
       },
       {
-        "id": "char-0003",
+        "id": "char-0147",
         "character": "Gustav",
         "player": "Hansik",
         "race": "Human",
-        "classes": ["Cleric"],
+        "classes": [
+          "Cleric"
+        ],
         "status": "Martwa",
         "portrait": "/core/portraits/char-0147.webp",
         "history": "Brak zapisków."
       },
       {
-        "id": "char-0091",
+        "id": "char-0148",
         "character": "Raric",
         "player": "Hansik",
         "race": "Human",
-        "classes": ["Rogue"],
+        "classes": [
+          "Rogue"
+        ],
         "status": "Martwa",
         "portrait": "/core/portraits/char-0148.webp",
         "history": "Brak zapisków."
       },
       {
-        "id": "char-0004",
+        "id": "char-0149",
         "character": "Tarkin Kirhoff",
         "player": "Hansik",
         "race": "Human",
-        "classes": ["Cleric"],
+        "classes": [
+          "Cleric"
+        ],
         "status": "Martwa",
         "portrait": "/core/portraits/char-0149.webp",
         "history": "Brak zapisków."
       },
       {
-        "id": "char-0092",
+        "id": "char-0150",
         "character": "Memnith",
         "player": "koksuvi",
         "race": "Fairy",
-        "classes": ["Bard"],
+        "classes": [
+          "Bard"
+        ],
         "status": "Martwa",
         "portrait": "/core/portraits/char-0150.webp",
         "history": "Memnith żył w Drakkenheim, po jego zniszczeniu uciekł do Tonsberga. Po ustabilizowaniu swojego życia poprzez oszukiwanie lokalnej szlachty oraz kradzieże wyruszył on spowrotem by odzyskać magiczną lutnię – heirloom jego rodziny. Ma on w Drakkenheim kontakty z  ludźmi z Queen’s Men ze względu na jego działania w Tonsbergu. Skarby i złoto są dla niego priorytetem i kolejnym celem w Drakkenheim. Zmarł na pierwszej sesji, uwięziony w zatkanej studni, oblężony przez zombie Oscara Yorena."
       },
       {
-        "id": "char-0005",
+        "id": "char-0151",
         "character": "Serrell Allemard",
         "player": "koksuvi",
         "race": "Human",
-        "classes": ["Fighter"],
+        "classes": [
+          "Fighter"
+        ],
         "status": "Martwa",
         "portrait": "/core/portraits/char-0151.webp",
         "history": "Serrell, ostatni z rodu Allemard, powrócił do Drakkenheim by odzyskać rodowy miecz, który pozostał w mieście i podobno był bardzo potężny, oraz odzyskać skarby które mogły pozostać w pozostałościach posiadłości jego rodu. Chce użyć tego miecza, by zdobyć zasługi, złoto i odbudować swój ród. Jego ród wymarł gdy w drakkenheim uderzył meteoryt. Miał on znajomości w srebrnym zakonie co dało mu pracę jako najemnik u nich po dotarciu do miasta."
       },
       {
-        "id": "char-0114",
+        "id": "char-0152",
         "character": "Irrhin Medxiros",
         "player": "MustHard",
         "race": "Dragonborn",
-        "classes": ["Paladin"],
+        "classes": [
+          "Paladin"
+        ],
         "status": "Martwa",
         "portrait": "/core/portraits/char-0152.webp",
         "history": "Brak zapisków."
