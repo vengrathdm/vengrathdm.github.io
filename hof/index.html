@@ -1,60 +1,28 @@
-<!doctype html>
-<html lang="pl">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0c0a11"><meta name="description" content="Archiwum Postaci Vengrath — galeria bohaterów, ich historii i osiągnięć.">
-<title>Archiwum Postaci — Vengrath</title>
-<link rel="icon" href="/core/graphics/favicon/favicon.ico">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Uncial+Antiqua&display=swap" rel="stylesheet">
-<script>if(new URLSearchParams(location.search).get("embed")==="1")document.documentElement.dataset.dossierEmbed="true";</script>
-<link rel="stylesheet" href="./styles.css">
-</head>
-<body>
-<header class="hof-hero">
-  <nav class="hof-nav">
-    <a class="hof-brand" href="/" aria-label="Vengrath — strona główna"><img src="/core/graphics/favicon/mg-logo.png" alt=""><span>VENGRATH</span></a>
-    <div class="hof-nav-meta">ARCHIWUM <span>/</span> POSTACIE</div>
-    <a class="hof-nav-link" href="/hof/achievements.html">KATALOG ODZNACZEŃ</a>
-    <a class="hof-nav-link" href="/hof/lab/voronoi/">VORONOI</a>
-  </nav>
-  <div class="hof-hero-copy">
-    <div class="hof-title-group"><h1>ARCHIWUM <span>POSTACI</span></h1><span class="hof-red-motif" aria-hidden="true"></span></div>
-    <section class="hof-stats" aria-label="Statystyki archiwum">
-      <div><span>POSTACIE</span><strong id="stat-heroes">—</strong></div>
-      <div><span>GRACZE</span><strong id="stat-players">—</strong></div>
-      <div><span>KAMPANIE</span><strong id="stat-campaigns">—</strong></div>
-      <div><span>AKTYWNE</span><strong id="stat-active">—</strong></div>
-      <div><span>ZWYCIĘSKIE</span><strong id="stat-victorious">—</strong></div>
-    </section>
-  </div>
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zgromadzenie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Josefin+Sans:ital,wght@0,300;0,400;0,500;1,300;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body data-view="crowd">
+<i class="corner"></i><i class="corner"></i><i class="corner"></i><i class="corner"></i>
+<header>
+ <nav id="views"><button data-view="crowd">Zgromadzenie</button><button data-view="deck">Galeria</button><button data-view="atlas">Atlas</button><button data-view="bonefires">Ogniska</button></nav>
+ <div class="spell">
+  <label>Rasa<select data-f="race"><option value="">Wszystkie</option></select></label>
+  <label>Klasa<select data-f="class"><option value="">Wszystkie</option></select></label>
+  <label>Gracz<select data-f="player"><option value="">Wszyscy</option></select></label>
+  <label>Kampania<select data-f="campaign"><option value="">Wszystkie</option></select></label>
+  <label>Moduł<select data-f="module"><option value="">Wszystkie</option></select></label>
+  <label>Status<select data-f="status"><option value="">Wszystkie</option></select></label>
+  <label>Imię<input data-f="name" placeholder="Szukaj imienia"></label>
+  <label>Numer<input data-f="id" placeholder="0001" size="4"></label>
+  <button id="clear">Wyczyść</button>
+ </div>
+ <p><span id="count" aria-live="polite"></span> <label id="by">Konstelacje według <select id="group"><option value="campaign">kampanii</option><option value="module">modułu</option><option value="status">statusu</option><option value="race">rasy</option><option value="class">pierwszej klasy</option><option value="player">gracza</option></select></label></p>
 </header>
-<main class="hof-main">
-  <section class="hof-archive" aria-label="Archiwum postaci">
-    <aside class="hof-filters" aria-label="Filtry galerii postaci">
-      <label class="hof-search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Szukaj postaci…" aria-label="Szukaj w archiwum"></label>
-      <div class="hof-filter-grid">
-        <label>GRACZ<select id="player-filter"><option value="">Wszyscy gracze</option></select></label>
-        <label>KAMPANIA<select id="campaign-filter"><option value="">Wszystkie kampanie</option></select></label>
-        <label>MODUŁ<select id="module-filter"><option value="">Wszystkie moduły</option></select></label>
-        <label>KLASA<select id="class-filter"><option value="">Wszystkie klasy</option></select></label>
-        <label>RASA<select id="race-filter"><option value="">Wszystkie rasy</option></select></label>
-        <label>ODZNACZENIE<select id="achievement-filter"><option value="">Wszystkie odznaczenia</option></select></label>
-        <label>STATUS<select id="status-filter"><option value="">Wszystkie statusy</option></select></label>
-        <label>SORTOWANIE<select id="sort"><option value="chronology-desc" selected>Chronologia: najnowsze</option><option value="chronology-asc">Chronologia: najstarsze</option><option value="name">Postać: A–Z</option><option value="player">Gracz: A–Z</option><option value="module">Moduł: A–Z</option><option value="campaign">Kampania: A–Z</option><option value="race">Rasa: A–Z</option><option value="class">Klasa: A–Z</option><option value="status">Status</option></select></label>
-      </div>
-      <button id="reset" class="hof-reset" type="button">WYCZYŚĆ FILTRY</button>
-    </aside>
-    <section class="hof-results" aria-label="Galeria postaci">
-      <div class="hof-results-heading"><span id="result-count" aria-live="polite">Wczytywanie archiwum…</span></div>
-      <div id="grid" class="character-gallery character-grid" aria-live="polite"></div>
-      <p id="empty-state" class="message" hidden>Nie znaleziono postaci spełniających wybrane kryteria.</p>
-      <p id="load-error" class="message" hidden>Nie udało się wczytać archiwum. Odśwież stronę lub spróbuj ponownie później.</p>
-    </section>
-  </section>
+<main>
+ <section id="sky"><div id="world"></div><div id="zoom"><button data-z="1.35">+</button><button data-z=".74">−</button><button data-z="0">całe niebo</button></div></section>
+ <section id="deck"></section>
 </main>
-<footer class="hof-footer"><span>VENGRATH × HALL OF FAME</span><span>ARCHIWUM HISTORII I BOHATERÓW</span><a href="/hof/">ARCHIWUM POSTACI ↗</a></footer>
-<dialog id="character-dialog" class="character-dialog dossier-dialog" aria-label="Akta postaci"><div id="dialog-content" class="character-display" hidden></div></dialog>
-<script type="module" src="./app.js"></script>
-
-</body></html>
+<div id="vision" role="dialog" aria-modal="true" hidden></div>
+<script type="module" src="app.js"></script></body></html>
