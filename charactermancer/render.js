@@ -539,8 +539,8 @@ window.render = () => {
   $("#app").innerHTML =
     `<header>\
 <div class="brand">\
-<small>Character Builder · D&amp;D 5e</small>\
-<h1>Character Builder</h1>\
+<small>Charactermancer · D&amp;D 5e</small>\
+<h1>Charactermancer</h1>\
 </div>\
 <div class="header-controls">\
 <button data-save>Save</button>\
