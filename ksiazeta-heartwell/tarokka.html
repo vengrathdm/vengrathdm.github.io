@@ -186,11 +186,51 @@ const HIGH = [["Artifact","Artefakt"],["Beast","Bestia"],["Broken One","Złamany
 
 /* Polish cartomantic meanings based on the Tarokka's established card themes,
    with original upright/reversed readings for general questions. */
-const SUIT_THEMES = {
- swords: ["siła, konflikt, prawo i działanie","Sprawiedliwość i odpłata za krzywdę","Honor, przysięga i szlachetna służba","Wojna, poświęcenie i wytrwałość","Hart ducha wystawiony na próbę przez władzę lub zysk","Bohaterstwo i odwrócenie losu na korzyść słabszego","Furia, brutalność i instynkt walki","Obcość, uprzedzenia i lęk przed nieznanym","Tyrania, nadużycie władzy i rządy strachem","Okrucieństwo, cierpienie i bezlitosna przemoc"],
- coins: ["zasoby, pragnienia, wymiana i dobrobyt","Spryt, hojność i lekkość wobec pieniędzy","Dobroczynność i bogactwo użyte dla wspólnego dobra","Handel, umowy i czarna strefa interesów","Rzadka okazja i ryzykowna transakcja","Wspólny cel, rzemiosło i duma z pracy","Nagła zmiana fortuny lub statusu materialnego","Kradzież, strata i zagrożenie dla tego, co cenione","Korupcja oraz uczciwość w nieuczciwym systemie","Nagromadzone bogactwo i pustka, której nie wypełnia posiadanie"],
- stars: ["wiedza, ambicja, rozum i siły przekraczające zwykłe poznanie","Nowe odkrycie, zmiana i nieprzewidziane konsekwencje","Prawda, proroctwo i wiedza równoważona mądrością","Niepokój umysłu, dezorientacja i fałszywe tropy","Logika, rozwaga i szczegół, którego nie wolno przeoczyć","Potęga natury, jej obfitość i niszczycielski żywioł","Moc magiczna, której niełatwo nadać granice","Kłamstwo, iluzja, spisek i ukryte intencje","Obsesja, śmierć i przekraczanie naturalnych granic","Nadciągające zagrożenie nadprzyrodzone i pycha potęgi"],
- glyphs: ["wiara, zdrowie, duchowość i siła wewnętrzna","Spokój, samodyscyplina i niezależność ducha","Nauczanie, przekazywanie mądrości i odpowiedzialność za słowo","Uzdrowienie, choroba i proces przywracania równowagi","Opieka nad innymi i ciężar odpowiedzialności","Dzika natura, instynkt i niejednoznaczność życia","Przełom, bunt i próba wyznawanych wartości","Obłuda, kłamstwo i rozbieżność między słowem a czynem","Hierarchia, doktryna i planowanie zza kulis","Zdrada, utrata zaufania i osłabienie wiary"]
+const LOW_READINGS = {
+ swords: [
+  ["Ostrze sprawiedliwości i odpłata za krzywdę","Masz możliwość przeciąć niesprawiedliwy układ. Działaj odważnie, lecz upewnij się, że bronisz prawdy, a nie własnej urazy.","Zemsta podszywa się pod sprawiedliwość. Pochopny osąd lub obsesja odwetu mogą skrzywdzić także niewinnych."],
+  ["Przysięga, honor i wierność zasadom","Lojalność i uczciwość budują trwały sojusz. Dotrzymana obietnica okaże się ważniejsza niż chwilowa korzyść.","Sztywność przeradza się w fanatyzm albo dumę. Zastanów się, czy bronisz wartości, czy tylko własnego stanowiska."],
+  ["Służba, poświęcenie i wytrwałość","Wysiłek ma sens, jeśli służy sprawie większej niż ambicja. Wytrwaj przy obranym celu, nie tracąc z oczu ludzi, których chronisz.","Przeciążenie i poświęcenie bez celu. Możesz trwać w konflikcie z przyzwyczajenia, choć jego cena dawno przewyższyła wartość."],
+  ["Siła charakteru wystawiona na próbę przez władzę i zysk","Masz zasoby, by przetrwać próbę. Rozwaga i samokontrola pozwolą wykorzystać przewagę bez zdrady własnych przekonań.","Siła służy interesowi zamiast słusznej sprawie. Uważaj na walkę o wpływy, wypalenie i kompromisy, których nie da się cofnąć."],
+  ["Zwycięstwo słabszego i nagły zwrot losu","Sytuacja pozornie przegrana może odwrócić się na twoją korzyść. Pomysłowość i odwaga sprzymierzeńców przełamią przewagę przeciwnika.","Pyrrusowe zwycięstwo, przecenienie szans lub utrata przewagi przez triumfalizm. Nie każda bitwa jest warta wygrania."],
+  ["Furia, instynkt i wojna bez miary","Potężna energia pozwala przełamać impas. Użyj jej do działania, ale nie pozwól, by gniew wybrał cel za ciebie.","Przemoc wymyka się spod kontroli albo zostaje stłumiona, by później wybuchnąć. Uznaj gniew, zanim zrani innych."],
+  ["Obcość, cień i lęk przed nieznanym","Nowa osoba lub nieznana idea zmieni układ sił. Zachowaj czujność, lecz nie uznawaj odmienności za dowód wrogości.","Uprzedzenia i podejrzliwość zaciemniają osąd. To, co bierzesz za zagrożenie, może być po prostu niepoznane."],
+  ["Władza, rozkaz i ciężar odpowiedzialności","Decyzja przywódcy wpłynie na wielu. Nazwij nadużycie i przeciwstaw się tyranii, nie przejmując jej metod.","Autorytet staje się narzędziem zastraszania. Uważaj na despotę, ale też na własną potrzebę kontrolowania wszystkiego."],
+  ["Okrucieństwo, kara i cierpienie zadawane z premedytacją","Karta ostrzega przed bezlitosną osobą, systemem lub własną skłonnością do krzywdzenia. Chroń granice i nazywaj zło bez upiększeń.","Cykl przemocy może zostać przerwany, ale rany nie znikną same. Konieczna jest konfrontacja, odpowiedzialność i naprawa."]
+ ],
+ coins: [
+  ["Spryt, lekkość i pieniądz jako narzędzie","Zaradność, kontakty lub odwaga pomogą zamienić trudność w okazję. Korzystaj z szans, nie tracąc z oczu ich rzeczywistej wartości.","Beztroska zmienia się w nieodpowiedzialność. Uważaj na długi, puste obietnice i rozdawanie zasobów bez rozeznania."],
+  ["Dobroczynność i obieg dóbr we wspólnocie","Dzielenie się przynosi realną zmianę. Wsparcie lub inwestycja w innych może uzdrowić sytuację większą niż osobisty interes.","Pomoc staje się pokazem albo narzędziem zależności. Sprawdź, komu naprawdę służy wymiana i czy nie odbiera komuś godności."],
+  ["Handel, umowa i uczciwa wymiana","Korzystna współpraca jest możliwa, jeśli warunki są jasne. Negocjuj i szukaj układu, w którym obie strony coś zyskują.","Oszustwo lub nierówny układ. Przemilczane koszty i drobny druk mogą być ważniejsze niż obietnica zysku."],
+  ["Rzadki zasób i pokusa ryzyka","Pojawia się cenna możliwość, lecz wymaga rozeznania. Sprawdź pochodzenie oferty i nie myl rzadkości z prawdziwą wartością.","Pozorna okazja skrywa pułapkę. Chciwość, pośpiech lub nieuczciwy kontrakt mogą kosztować więcej, niż obiecywały."],
+  ["Rzemiosło, wspólny cel i duma z pracy","Zespół o podobnych wartościach potrafi dokonać wiele. Doskonalenie umiejętności i rzetelny podział obowiązków przyniosą trwały efekt.","Rywalizacja wewnątrz grupy, próżność lub praca bez uznania. Uzgodnij role i sprawdź, czy cel nadal jest wspólny."],
+  ["Zmiana fortuny i odwrócenie materialnego losu","Nadchodzi praktyczny lub finansowy przełom. Przygotuj się na zmianę — może oznaczać zysk, stratę, spadek albo szansę odbudowy.","Niedostatek, rozrzutność lub lęk przed utratą. Zabezpiecz podstawy i nie podejmuj decyzji z paniki."],
+  ["Kradzież, ubytek i naruszenie tego, co cenione","Coś może zostać odebrane: majątek, zaufanie lub reputacja. Zadbaj o granice i nie ignoruj sygnałów ostrzegawczych.","Możesz odzyskać to, co utracone, albo ujawnić sprawcę. Zastanów się też, czy nie trzymasz się kurczowo czegoś, co już ci nie służy."],
+  ["Instytucja, korupcja i uczciwość pod presją","W nieuczciwym otoczeniu może pojawić się ktoś, kto zachowa przyzwoitość. Sprawdzaj fakty, dokumenty i motywacje osób u władzy.","Współudział, tuszowanie nadużyć lub rozczarowanie instytucją. Milczenie chroni sprawcę, nie ciebie."],
+  ["Skarbiec, przesyt i bogactwo bez spełnienia","Dobrobyt nie musi oznaczać szczęścia. Zastanów się, co naprawdę ma wartość i czy zasoby służą życiu, czy je zastępują.","Uwolnienie od materialnej obsesji albo bolesne zderzenie z pustką. Naucz się korzystać z tego, co masz, zamiast stale gromadzić."]
+ ],
+ stars: [
+  ["Odkrycie, przemiana i nieprzewidziane skutki","Nowa wiedza lub eksperyment otwiera możliwości. Pozostań ciekaw, lecz pamiętaj, że każda zmiana pociąga za sobą konsekwencje.","Chaos wynikający z pochopnego eksperymentu lub odrzucenia faktów. Wróć do podstaw, zanim zmienisz wszystko naraz."],
+  ["Proroctwo, prawda i wiedza równoważona mądrością","Szukaj odpowiedzi, ale nie przestawaj zadawać pytań. Szczerość, nauka i intuicja mogą wspólnie odsłonić właściwy kierunek.","Wiedza bez mądrości staje się pychą, a przepowiednia pułapką. Uważaj na selektywne fakty i fałszywych proroków."],
+  ["Niepokój umysłu i sprzeczne sygnały","Zamęt wskazuje, że brakuje danych albo zaufania do siebie. Uporządkuj myśli, zanim wybierzesz drogę.","Lęk ustępuje, gdy oddzielisz fakty od wyobrażeń. Nie karm plotek ani katastroficznych scenariuszy."],
+  ["Logika, ochrona i szczegół, który łatwo przeoczyć","Rozsądek ochroni cię przed błędem. Odpowiedź może kryć się w drobnym szczególe, który inni uznali za nieistotny.","Nadmierna analiza blokuje działanie albo racjonalizacja zasłania prawdę. Nie ignoruj intuicji i emocji."],
+  ["Żywioły, cykle natury i przewaga sił pierwotnych","Siły większe od ludzkich planów przynoszą obfitość i próbę. Dostosowanie się do rytmu natury okaże się mądrzejsze niż walka z nim.","Lekceważenie granic lub próba podporządkowania sobie świata. Przywróć równowagę, zanim szkody się utrwalą."],
+  ["Moc nadprzyrodzona i energia bez bezpiecznika","Dysponujesz niezwykłym potencjałem, ale wymaga on dyscypliny. Wielka moc może tworzyć albo niszczyć — zdecydują intencja i kontrola.","Energia wymyka się spod kontroli, a ambicja przerasta przygotowanie. Zatrzymaj działanie, zanim konsekwencje staną się nieodwracalne."],
+  ["Iluzja, sekretne układy i prawda ukryta za pozorem","Nie wszystko jest takie, jak wygląda. Czytaj między wierszami, weryfikuj źródła i miej świadomość, że ktoś może rozgrywać kilka stron naraz.","Mistyfikacja wychodzi na jaw, lecz prawda może być niewygodna. Uznaj własne samooszukiwanie i nie zastępuj jednego kłamstwa drugim."],
+  ["Śmierć, obsesja i przekraczanie naturalnych granic","Coś nieprzepracowanego przykuwa cię do przeszłości. Karta ostrzega przed ceną obsesji i przypomina, że nie każdą stratę da się odwrócić.","Możliwe jest odpuszczenie i zerwanie z destrukcyjnym wzorcem. Nie próbuj wskrzesić tego, co powinno odejść."],
+  ["Pycha, potęga i zagrożenie nadmiernej ambicji","Stajesz wobec siły, która uważa się za nieomylną. Nie lekceważ zagrożenia, ale nie oddawaj mu własnej sprawczości.","Wielkość okazuje się krucha, a pozorny bóg — śmiertelny. Nie pozwól, by upadek przeciwnika obudził w tobie tę samą pychę."]
+ ],
+ glyphs: [
+  ["Cisza, samodyscyplina i wewnętrzna świątynia","Odpowiedź dojrzewa w spokoju. Zaufaj własnemu kręgosłupowi moralnemu i działaj bez potrzeby udowadniania swojej wartości.","Odosobnienie zmienia się w zamknięcie, a dyscyplina w surowość wobec siebie. Poszukaj wsparcia."],
+  ["Nauczanie, przekaz i odpowiedzialność za słowo","Dziel się wiedzą z pokorą. Możesz stać się przewodnikiem albo otrzymać wskazówkę, która rozjaśni sytuację.","Dogmat, moralizowanie lub szerzenie lęku zastępują mądrość. Sprawdź, czy twoje nauki nie stały się narzędziem kontroli."],
+  ["Uzdrowienie, choroba i krucha równowaga życia","Rozpoczyna się proces regeneracji. Pomoc, troska i właściwa diagnoza mogą przynieść ulgę; uzdrowienie wymaga czasu.","Zaniedbana rana, nawrót problemu lub leczenie objawu zamiast przyczyny. Nie odkładaj potrzebnej pomocy."],
+  ["Opieka, odpowiedzialność i ciężar niesiony za innych","Twoja obecność daje komuś bezpieczeństwo. Chroń słabszych, pamiętając, że prawdziwa opieka nie odbiera im głosu ani samodzielności.","Przeciążenie, współuzależnienie albo rola zbawcy. Nie możesz ponosić odpowiedzialności za wszystkie cudze wybory."],
+  ["Dzika natura, instynkt i ambiwalentne oblicze życia","Wróć do tego, co pierwotne i prawdziwe. Natura leczy, ale nie jest łagodna; zaakceptuj jej cykle i własne sprzeczności.","Utrata więzi z instynktem albo usprawiedliwianie okrucieństwa prawem natury. Wolność bez odpowiedzialności staje się destrukcją."],
+  ["Bunt, przełom i próba wiary w zasady","Stary porządek musi ustąpić, jeśli przestał służyć życiu. Zmiana wymaga odwagi i gotowości poniesienia konsekwencji.","Bunt dla samego buntu, chaos lub kurczowe trzymanie się dogmatu. Zdecyduj, co chcesz zbudować po zburzeniu starego."],
+  ["Maska, kłamstwo i rozdźwięk między słowem a czynem","Ktoś może ukrywać prawdziwe intencje — być może także ty. Zdejmij maskę, zanim pozór stanie się więzieniem.","Oszustwo zostaje zdemaskowane albo kończy się życie w sprzeczności z wartościami. Przyznanie się do błędu otwiera drogę do naprawy."],
+  ["Prawo, hierarchia i wiara zamieniona w system","Porządek i konsekwencja pomagają osiągnąć cel. Planuj uważnie, lecz pamiętaj, że reguły powinny służyć ludziom.","Fanatyzm, intryga lub instytucja broniąca własnej władzy. Nie myl posłuszeństwa z moralnością."],
+  ["Zdrada, utrata wiary i pęknięcie zaufania","Zawód może nadejść od kogoś bliskiego albo z własnego odstępstwa od zasad. Przyjrzyj się faktom i sygnałom nielojalności.","Możliwe jest odzyskanie wiary, ujawnienie zdrady lub pojednanie — jeśli pojawi się szczerość i odpowiedzialność. Nie odbudowuj zaufania samymi obietnicami."]
+ ]
 };
 const MASTERS = {
  Warrior:["Siła, odwaga i sprawczość","Masz dość siły, by chronić granice i działać zdecydowanie. Zwycięstwo przyjdzie przez dyscyplinę, nie przez samą brutalność.","Dominacja zastępuje odwagę, a konflikt staje się celem samym w sobie. Powstrzymaj przemoc i sprawdź, czy walczysz o słuszną sprawę."],
@@ -215,20 +255,21 @@ const HIGH_READINGS = {
  Tempter:["Pokusa, kompromis i cena łatwej drogi","Pragnienie może skłonić cię do porzucenia zasad. Rozpoznaj, czego naprawdę chcesz i kto korzysta z twojej słabości.","Odzyskujesz kontrolę nad pokusą albo demaskujesz manipulatora. Uwolnienie wymaga uczciwego uznania własnego udziału w problemie."]
 };
 function cardReading(c) {
-  let suit, rank, title, upright, reversed;
-  if (MASTERS[c.id]) [title,upright,reversed] = MASTERS[c.id];
-  else if (HIGH_READINGS[c.id]) [title,upright,reversed] = HIGH_READINGS[c.id];
-  else {
-    const m = c.id.match(/^(\\d+) - (swords|coins|stars|glyphs)$/);
+  let symbol, upright, reversed, family;
+  if (MASTERS[c.id]) {
+    [symbol,upright,reversed] = MASTERS[c.id];
+    family = "Karta mistrzowska";
+  } else if (HIGH_READINGS[c.id]) {
+    [symbol,upright,reversed] = HIGH_READINGS[c.id];
+    family = "Wysoka Talia";
+  } else {
+    const m = c.id.match(/^(\d+) - (swords|coins|stars|glyphs)$/);
     if (!m) return "<p>Brak opisu tej karty.</p>";
-    suit = m[2]; rank = Number(m[1]);
-    const entry = SUIT_THEMES[suit][rank];
-    title = SUIT_THEMES[suit][0];
-    upright = entry + ". " + (rank <= 3 ? "To dobry moment, by rozwijać tę energię świadomie i z odwagą." : rank <= 6 ? "Sytuacja wymaga rozeznania, równowagi i odpowiedzialnego wyboru." : "Przyjrzyj się konsekwencjom i temu, co wymaga rozliczenia lub przemiany.");
-    reversed = entry + " ujawnia swój cień: " + (rank <= 3 ? "dobra intencja może zostać wypaczona przez naiwność lub nadmiar." : rank <= 6 ? "energia wymyka się spod kontroli albo zostaje zablokowana." : "lęk, pycha lub przywiązanie podtrzymują destrukcyjny wzorzec.");
+    const suit = m[2], rank = Number(m[1]);
+    [symbol,upright,reversed] = LOW_READINGS[suit][rank - 1];
+    family = ({swords:"Miecze",coins:"Monety",stars:"Gwiazdy",glyphs:"Glify"})[suit];
   }
-  const family = c.id.includes("swords") ? "Miecze" : c.id.includes("coins") ? "Monety" : c.id.includes("stars") ? "Gwiazdy" : c.id.includes("glyphs") ? "Glify" : HIGH_READINGS[c.id] ? "Wysoka Talia" : "Karta mistrzowska";
-  return `<p><strong>Symbolika — ${family}:</strong> ${title}.</p><p><strong>W pozycji prostej:</strong> ${upright}</p><p><strong>W pozycji odwróconej:</strong> ${reversed}</p><p><em>Odczyt ogólny. Znaczenie zależy również od pytania, pozycji w rozkładzie i kart sąsiednich.</em></p>`;
+  return `<p><strong>Symbolika — ${family}:</strong> ${symbol}.</p><p><strong>W pozycji prostej:</strong> ${upright}</p><p><strong>W pozycji odwróconej:</strong> ${reversed}</p><p><em>Odczyt ogólny. Znaczenie zależy również od pytania, pozycji w rozkładzie i kart sąsiednich.</em></p>`;
 }
 
 const DECKS = [
