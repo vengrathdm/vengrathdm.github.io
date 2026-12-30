@@ -234,7 +234,33 @@ function makeCard(c, angle, n, master) {
     $("viewerName").textContent = c.label || c.name;
     $("viewerCopyTitle").textContent = c.label || c.name;
     $("viewerCopy").textContent = c.description || "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vitae justo sed neque consequat consequat. Integer at lectus vel erat posuere blandit. Sed euismod, arcu at tincidunt luctus, massa sem fermentum mi, vitae feugiat lorem sapien sed risus.\n\nPraesent commodo, nibh sed posuere tincidunt, neque nisl malesuada erat, vitae facilisis lorem magna sed justo. Donec ac lectus non erat consequat interdum. Curabitur a turpis vel augue dignissim suscipit.\n\nVestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Mauris non massa vitae erat viverra volutpat. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.\n\nAliquam erat volutpat. Proin tincidunt, justo quis blandit convallis, sem lorem dictum velit, vitae sollicitudin nibh nulla a neque.";
-    $("viewer").showModal();
+    const viewer = $("viewer");
+    const stage = $("viewerStage");
+    const copy = document.querySelector(".viewer-copy");
+    const sourceRect = el.getBoundingClientRect();
+    viewer.showModal();
+
+    /* FLIP: animate the card from its table position to its final viewer position.
+       The sidebar enters from beyond the right edge on the same timeline. */
+    const targetRect = relic.getBoundingClientRect();
+    const dx = sourceRect.left + sourceRect.width / 2 - (targetRect.left + targetRect.width / 2);
+    const dy = sourceRect.top + sourceRect.height / 2 - (targetRect.top + targetRect.height / 2);
+    const sx = sourceRect.width / targetRect.width;
+    const sy = sourceRect.height / targetRect.height;
+    const duration = calm.matches ? 0 : 620;
+    const easing = "cubic-bezier(.42,0,.58,1)";
+
+    viewer.getAnimations().forEach((a) => a.cancel());
+    window.viewerMotion = [
+      relic.animate([
+        { transform: `translate(${dx}px,${dy}px) scale(${sx},${sy})` },
+        { transform: "translate(0,0) scale(1,1)" }
+      ], { duration, easing, fill: "both" }),
+      copy.animate([
+        { transform: `translateX(${Math.max(window.innerWidth, copy.getBoundingClientRect().width)}px)` },
+        { transform: "translateX(0)" }
+      ], { duration, easing, fill: "both" })
+    ];
   };
   return el;
 }
@@ -306,8 +332,28 @@ $("viewer").onpointermove = (e) => {
   [["--x", x * 100 + "%"], ["--y", y * 100 + "%"], ["--ry", (x - .5) * 18 + "deg"], ["--rx", (.5 - y) * 14 + "deg"]]
     .forEach(([k, v]) => relic.style.setProperty(k, v));
 };
-$("viewerClose").onclick = () => $("viewer").close();
-$("viewer").onclick = (e) => { if (e.target === $("viewer") || e.target === $("viewerStage")) $("viewer").close(); };
+let viewerClosing = false;
+function closeViewer() {
+  const viewer = $("viewer");
+  if (!viewer.open || viewerClosing) return;
+  viewerClosing = true;
+  const motions = window.viewerMotion || [];
+  if (calm.matches || !motions.length) {
+    viewer.close();
+    viewerClosing = false;
+    return;
+  }
+  motions.forEach((animation) => animation.reverse());
+  Promise.all(motions.map((animation) => animation.finished.catch(() => {}))).then(() => {
+    if (viewer.open) viewer.close();
+    viewerClosing = false;
+    window.viewerMotion = [];
+  });
+}
+$("viewerClose").onclick = closeViewer;
+$("viewer").addEventListener("cancel", (e) => { e.preventDefault(); closeViewer(); });
+$("viewer").onclick = (e) => { if (e.target === $("viewer") || e.target === $("viewerStage")) closeViewer(); };
+$("viewer").addEventListener("close", () => { viewerClosing = false; });
 
 const probe = new Image();
 probe.onload = () => document.documentElement.style.setProperty("--ratio", probe.naturalWidth / probe.naturalHeight);
