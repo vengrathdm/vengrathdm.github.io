@@ -113,7 +113,7 @@ mark{background:var(--gold);color:var(--ink);padding:0 2px}.none{text-align:cent
 
 /* ===== Przepowiednia: okrągłe znaki Tarokki ===== */
 .prophecy-intro{max-width:760px;margin:18px auto 0;padding:0 24px;text-align:center;color:#d9d0bc;font-style:italic}
-.prophecy-grid{position:relative;display:block;width:min(90vw,72vh,780px);aspect-ratio:1;margin:24px auto 70px;padding:0}
+.prophecy-grid{position:relative;display:block;width:min(81vw,64.8vh,702px);aspect-ratio:1;margin:54px auto 70px;padding:0}
 .prophecy-grid:before{content:"";position:absolute;inset:12%;border:1px dashed rgba(211,166,74,.35);border-radius:50%;box-shadow:0 0 0 12px rgba(211,166,74,.025),inset 0 0 45px rgba(211,166,74,.035);pointer-events:none}
 .prophecy-item:nth-child(1){position:absolute;left:50%;top:5%;transform:translate(-50%,-50%)}
 .prophecy-item:nth-child(2){position:absolute;left:82%;top:18%;transform:translate(-50%,-50%)}
@@ -140,7 +140,7 @@ mark{background:var(--gold);color:var(--ink);padding:0 2px}.none{text-align:cent
 #prophecy-viewer h3{margin:22px 0 0;color:var(--gold2);font:700 clamp(25px,4vw,38px)/1.1 var(--disp)}
 .prophecy-close{all:unset;display:inline-block;cursor:pointer;margin-top:14px;padding:7px 20px;background:var(--gold2);color:#332313;font:700 14px var(--sc);letter-spacing:.18em;text-transform:uppercase}
 .prophecy-close:focus-visible{outline:2px solid var(--cream);outline-offset:4px}
-@media(max-width:600px){.prophecy-grid{width:min(96vw,72vh);margin:14px auto 48px}.prophecy-name{font-size:15px}#prophecy-viewer{padding:12px}.prophecy-relic{width:min(78vw,52vh)}}
+@media(max-width:600px){.prophecy-grid{width:min(86.4vw,64.8vh);margin:38px auto 48px}.prophecy-name{font-size:15px}#prophecy-viewer{padding:12px}.prophecy-relic{width:min(78vw,52vh)}}
 /* viewports */
 .vp{min-height:60vh;display:grid;place-items:center;text-align:center}.vp svg{width:110px;stroke:var(--gold);fill:none;stroke-width:1.4}.vp h3{font-size:36px;margin:10px 0;color:var(--gold2)}.vp p{color:var(--mute);max-width:420px;margin:4px auto 14px}.vp code{background:#000;color:var(--gold2);padding:4px 12px;border:1px dashed var(--red);font-size:14px}
 /* status */
@@ -401,7 +401,7 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 /* ===== GRAFIKI ===== HERO osadzona w pliku; HERO_URL = zapasowy hotlink. Portrety: hotlink z Twojej domeny. */
 const HERO="/legends-of-barovia/res/graphics/hero-image.jpg";
 const HERO_URL="/legends-of-barovia/res/graphics/hero-image.jpg";
-const PORT=n=>`/core/portraits/char-000${n}.webp`;
+const PORT=id=>`/core/portraits/${id}.webp`;
 const hi=$('#heroimg');hi.src=HERO;hi.onerror=()=>{hi.onerror=null;hi.src=HERO_URL};
 const compareRange=$('#compareRange'),compareArt=$('#art');
 function setCompare(value){const v=Math.max(0,Math.min(100,Number(value)));compareArt.style.setProperty('--compare',v+'%');compareRange.value=v}
@@ -429,13 +429,13 @@ const rv=()=>$$('.pane.on .rv:not(.in)').forEach(e=>io.observe(e));
 
 /* ===== postaci (core/data/characters.json) ===== */
 const CH=[
- {n:1,name:'Pelagietta',cl:['Ranger'],race:'Halfling',st:'Aktywna',story:'Brak zapisków.'},
- {n:2,name:'Luekher',cl:['Paladin'],race:'Elf',st:'Aktywna',story:'Brak zapisków.'},
- {n:3,name:'Damira',cl:['Bard'],race:'Changeling',st:'Aktywna',story:'Brak zapisków.'},
- {n:4,name:'Pchełka',cl:['Druid'],race:'Human',st:'Aktywna',story:'Brak zapisków.'},
- {n:5,name:'Eliasz',cl:['Sorcerer','Cleric'],race:'Aasimar',st:'Martwa',story:'Zginął w sesji 9, kiedy został z wiedźmami, by się z nimi targować. Drużyna pochowała go w pobliżu Starego Kościogrucha. W sesji 10 jego grób okazał się rozkopany, a nieumarły Eliasz zaatakował przyjaciół i został ponownie pokonany.'}];
+ {id:'char-0274',name:'Pelagietta',cl:['Ranger'],race:'Halfling',st:'Aktywna',story:'Brak zapisków.'},
+ {id:'char-0275',name:'Luekher',cl:['Paladin'],race:'Elf',st:'Aktywna',story:'Brak zapisków.'},
+ {id:'char-0276',name:'Damira',cl:['Bard'],race:'Changeling',st:'Aktywna',story:'Brak zapisków.'},
+ {id:'char-0277',name:'Pchełka',cl:['Druid'],race:'Human',st:'Aktywna',story:'Brak zapisków.'},
+ {id:'char-0278',name:'Eliasz',cl:['Sorcerer','Cleric'],race:'Aasimar',st:'Martwa',story:'Zginął w sesji 9, kiedy został z wiedźmami, by się z nimi targować. Drużyna pochowała go w pobliżu Starego Kościogrucha. W sesji 10 jego grób okazał się rozkopany, a nieumarły Eliasz zaatakował przyjaciół i został ponownie pokonany.'}];
 const BC={Aktywna:'#2f9a68',Martwa:'#8a8aa0'};
-const WIDE_PORT=n=>`/core/portraits_wide/char-000${n}.webp`;
+const WIDE_PORT=id=>`/core/portraits_wide/${id}.webp`;
 const dlg=$('#dlg');
 let dossierIndex=-1;
 const dossierEscape=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -457,7 +457,7 @@ function renderBaroviaDossier(index){
  const roster=CH.map((other,j)=>({other,j})).sort((a,b)=>(a.j===index?-1:b.j===index?1:a.j-b.j));
  const unknown='—';
  dlg.innerHTML=`<div class="barovia-dossier">
-  <article class="barovia-dossier-main" style="--character-portrait:url('${WIDE_PORT(c.n)}');--character-status:${BC[c.st]||'#8a8aa0'}">
+  <article class="barovia-dossier-main" style="--character-portrait:url('${WIDE_PORT(c.id)}');--character-status:${BC[c.st]||'#8a8aa0'}">
    <button class="barovia-dossier-close" type="button" aria-label="Zamknij dossier">×</button>
    <div class="barovia-dossier-identity">
     <div class="barovia-dossier-kicker">Legends of Barovia · Karta bohatera · 0${index+1}</div>
@@ -514,7 +514,7 @@ function renderBaroviaDossier(index){
 }
 function closeBaroviaDossier(){if(dlg.open)dlg.close();}
 CH.forEach((c,i)=>{const dead=c.st==='Martwa',b=document.createElement('button');b.className='ar rv'+(dead?' dead':'');b.style.transitionDelay=i*90+'ms';b.style.setProperty('--bc',BC[c.st]);b.setAttribute('aria-label',c.name);
- b.innerHTML=`<div class="fr"><img src="${PORT(c.n)}" alt="" loading="lazy" onerror="this.remove()"><div class="nm"><h3>${dossierEscape(c.name)}</h3><div class="cl">${c.cl.join(' / ').toUpperCase()} · ${c.race.toUpperCase()}</div></div><div class="em emb"></div></div><div class="bd">${dead?'†':'✦'}</div>`;
+ b.innerHTML=`<div class="fr"><img src="${PORT(c.id)}" alt="" loading="lazy" onerror="this.remove()"><div class="nm"><h3>${dossierEscape(c.name)}</h3><div class="cl">${c.cl.join(' / ').toUpperCase()} · ${c.race.toUpperCase()}</div></div><div class="em emb"></div></div><div class="bd">${dead?'†':'✦'}</div>`;
  b.onclick=()=>renderBaroviaDossier(i);$('#cg').appendChild(b)});
 dlg.addEventListener('click',e=>{if(e.target===dlg)closeBaroviaDossier()});
 dlg.addEventListener('cancel',e=>{e.preventDefault();closeBaroviaDossier()});
