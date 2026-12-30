@@ -95,8 +95,10 @@ dialog::backdrop { background:#0d0805f0; }
 .relic::after { content:""; position:absolute; inset:0; pointer-events:none; mix-blend-mode:soft-light; background:radial-gradient(circle at var(--x,30%) var(--y,20%),#fff,transparent 55%); }
 .viewer-name { max-width:100%; margin:18px 0 0; color:var(--chalk); font:400 clamp(24px,3vw,36px)/1.15 "Voltaire",sans-serif; text-align:center; }
 .viewer-close { margin-top:14px; padding:7px 20px; background:var(--tie); color:var(--chalk); font:400 22px "Voltaire",sans-serif; cursor:pointer; }
-.viewer-copy { min-width:0; height:100%; max-height:100%; overflow-y:auto; overscroll-behavior:contain; padding:clamp(24px,3vw,44px) clamp(20px,2.6vw,38px); color:#332313; text-align:left; font:400 19px/1.55 "Voltaire",sans-serif;
-  background:linear-gradient(112deg,#b99d6d,#e7d6aa 14%,#d7c292 52%,#eadbb5 100%); box-shadow:-12px 0 34px #0008,inset 8px 0 18px #6c4a2526; border-left:1px solid #f1dfb2; scrollbar-width:thin; scrollbar-color:#76502b #c4aa78; }
+.viewer-copy { min-width:0; height:min(86svh,900px); max-height:86svh; align-self:center; overflow-y:auto; overscroll-behavior:contain; padding:clamp(30px,3vw,48px) clamp(24px,2.8vw,40px); color:#332313; text-align:left; font:400 19px/1.55 "Voltaire",sans-serif;
+  background:linear-gradient(112deg,#b99d6d,#e7d6aa 14%,#d7c292 52%,#eadbb5 100%);
+  clip-path:polygon(3% 0,10% 1.2%,16% .2%,23% 1.4%,31% .4%,39% 1.5%,47% .3%,55% 1.2%,63% .2%,71% 1.4%,79% .3%,87% 1.2%,94% .2%,98% 3%,97% 10%,99% 17%,97.5% 25%,99% 33%,97.5% 41%,99% 49%,97.5% 57%,99% 65%,97% 73%,99% 81%,97% 89%,98% 96%,92% 98.5%,84% 97%,76% 99%,68% 97.5%,60% 99%,52% 97.5%,44% 99%,36% 97.5%,28% 99%,20% 97.5%,12% 99%,5% 97%,2% 93%,3% 85%,1% 77%,2.5% 69%,1% 61%,2.5% 53%,1% 45%,2.5% 37%,1% 29%,2.5% 21%,1% 13%);
+  filter:drop-shadow(-12px 0 18px #0009); scrollbar-width:thin; scrollbar-color:#76502b #c4aa78; }
 .viewer-copy h3 { margin:0 0 18px; padding-bottom:12px; border-bottom:2px solid #78532d88; font:400 28px/1.15 "Voltaire",sans-serif; }
 .viewer-copy p { margin:0 0 1em; }
 .viewer-copy::-webkit-scrollbar { width:11px; }
