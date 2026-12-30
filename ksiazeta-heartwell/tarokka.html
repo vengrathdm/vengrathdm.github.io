@@ -4,13 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kolekcja Johna Constantine’a — Książęta Heartwell</title>
-<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Caveat:wght@500;700&family=Courier+Prime&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Voltaire&display=swap" rel="stylesheet">
 <style>
 :root { --chalk:#e8e4d8; --paper:#d8c9a3; --ink:#221b14; --tie:#a3161a; --ratio:.625; }
 * { box-sizing:border-box; }
-body { margin:0; min-height:100vh; padding:18px clamp(8px,3vw,40px) 50px; color:var(--chalk); text-align:center; font:16px "Courier Prime",monospace;
-  background:radial-gradient(ellipse 80% 60% at 30% 10%,#6b4a2a66,transparent),
-    repeating-linear-gradient(92deg,#0000 0 38px,#0004 39px 41px,#ffffff05 42px 90px),#1d140e; }
+body { margin:0; min-height:100vh; padding:18px clamp(8px,3vw,40px) 50px; color:var(--chalk); text-align:center; font:16px "Voltaire",sans-serif;
+  background:linear-gradient(#130b06a8,#130b06b8),url("Tarokka/desk.jpg") center center / cover fixed no-repeat; }
 /* cigarette haze */
 body::after { content:""; position:fixed; inset:-20%; pointer-events:none; z-index:9; opacity:.5;
   background:radial-gradient(ellipse 40% 12% at 30% 60%,#cfc8b81c,transparent),radial-gradient(ellipse 30% 18% at 70% 30%,#cfc8b817,transparent);
@@ -20,11 +19,14 @@ a { color:var(--paper); }
 button { font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; }
 :focus-visible { outline:2px dashed var(--chalk); outline-offset:5px; }
 .top { display:flex; justify-content:space-between; gap:10px; max-width:1000px; margin:auto; }
+.top a { display:inline-block; padding:8px 16px; color:#e7d4a9; text-decoration:none; text-transform:uppercase; letter-spacing:.12em; font:400 16px "Voltaire",sans-serif; border:1px solid #b99a61; background:linear-gradient(135deg,#21150dd9,#080604e8); box-shadow:0 4px 14px #0009,inset 0 0 0 2px #b99a6122; rotate:-1deg; transition:background .2s, color .2s, transform .2s; }
+.top a:hover { color:#fff0c8; background:#604326; transform:translateY(-2px); }
 .test { border:1px dashed var(--paper); padding:3px 12px; }
-h1 { margin:22px 0 10px; font:400 clamp(34px,6.5vw,66px)/1 "Caveat Brush",cursive; rotate:-1.5deg; }
+h1 { margin:22px 0 10px; font:400 clamp(34px,6.5vw,66px)/1 "Voltaire",sans-serif; rotate:-1.5deg; }
 h1::after { content:""; display:block; width:min(60%,420px); height:6px; margin:4px auto 0; background:var(--tie); border-radius:50%; }
-.note { display:inline-block; max-width:44ch; margin:4px 0 0; padding:12px 20px; font:500 22px/1.15 Caveat,cursive; color:var(--ink);
-  background:var(--paper); rotate:1.2deg; box-shadow:0 8px 16px #0008; }
+.note { display:inline-block; position:relative; max-width:44ch; margin:8px 0 0; padding:18px 26px; font:400 21px/1.3 "Voltaire",sans-serif; color:#332313;
+  background:linear-gradient(135deg,#e9d8ad,#cdb783 48%,#e6d3a5); rotate:1.2deg; filter:drop-shadow(0 9px 10px #000b);
+  clip-path:polygon(2% 5%,7% 3%,12% 5%,18% 2%,24% 4%,31% 2%,38% 5%,45% 2%,52% 4%,59% 2%,66% 5%,73% 2%,80% 4%,87% 2%,94% 5%,98% 3%,97% 12%,99% 20%,97% 29%,99% 38%,97% 47%,99% 56%,97% 65%,99% 74%,96% 82%,98% 92%,92% 95%,85% 93%,78% 97%,70% 94%,63% 97%,55% 94%,47% 97%,39% 94%,31% 97%,23% 94%,15% 97%,8% 94%,3% 97%,4% 88%,2% 80%,4% 71%,2% 62%,4% 53%,2% 44%,4% 35%,2% 26%,4% 17%); }
 .count { margin:14px 0 0; color:var(--paper); }
 
 .frame { container-type:inline-size; width:min(100%,860px,max(360px,92vh)); margin:auto; }
@@ -51,13 +53,13 @@ h1::after { content:""; display:block; width:min(60%,420px); height:6px; margin:
 .pile:hover .stack::before { rotate:-13deg; }
 .pile:hover .stack::after { rotate:11deg; }
 .tape { position:relative; z-index:2; display:inline-block; margin-top:8px; padding:2px 10px; white-space:nowrap; rotate:-2deg;
-  font:400 clamp(15px,2.9cqw,25px) "Caveat Brush",cursive; color:var(--ink); background:#e4d6a8e6; }
-.tape small { display:block; font:clamp(11px,1.7cqw,14px) "Courier Prime",monospace; }
+  font:400 clamp(15px,2.9cqw,25px) "Voltaire",sans-serif; color:var(--ink); background:#e4d6a8e6; }
+.tape small { display:block; font:clamp(11px,1.7cqw,14px) "Voltaire",sans-serif; }
 .focus .pile { opacity:0; scale:.7; visibility:hidden; }
 .focus .pile.chosen { left:50%; top:50%; opacity:1; scale:1; visibility:visible; rotate:0deg; }
 .focus.dealt .pile.chosen { opacity:0; visibility:hidden; }
 .chosen .tape { opacity:0; }
-.centre { position:absolute; inset:0; display:grid; place-content:center; font:400 clamp(20px,4.5cqw,40px) "Caveat Brush",cursive; pointer-events:none; }
+.centre { position:absolute; inset:0; display:grid; place-content:center; font:400 clamp(20px,4.5cqw,40px) "Voltaire",sans-serif; pointer-events:none; }
 
 .card { position:absolute; left:50%; top:50%; z-index:1; width:calc(var(--w) * 1cqw);
   margin:calc(var(--w) * -.5cqw / var(--ratio)) 0 0 calc(var(--w) * -.5cqw); perspective:900px; opacity:0;
@@ -72,8 +74,8 @@ h1::after { content:""; display:block; width:min(60%,420px); height:6px; margin:
 .flip img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:6px; backface-visibility:hidden; box-shadow:0 8px 16px #000b; }
 .flip .face { transform:rotateY(180deg); }
 .shown .flip { transform:rotateY(180deg); }
-.caption { min-height:40px; margin:4px 0; font:400 32px "Caveat Brush",cursive; }
-.back { padding:6px 18px; background:var(--tie); font:400 22px "Caveat Brush",cursive; rotate:-1deg; }
+.caption { min-height:40px; margin:4px 0; font:400 32px "Voltaire",sans-serif; }
+.back { padding:6px 18px; background:var(--tie); font:400 22px "Voltaire",sans-serif; rotate:-1deg; }
 [hidden] { display:none; }
 
 dialog { border:0; padding:24px; background:none; text-align:center; cursor:zoom-out; perspective:1000px; overflow:hidden; }
@@ -82,8 +84,8 @@ dialog::backdrop { background:#0d0805f0; }
   transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); box-shadow:0 0 0 1px var(--tie),0 30px 70px #000; }
 .relic img { width:100%; height:100%; object-fit:cover; }
 .relic::after { content:""; position:absolute; inset:0; mix-blend-mode:soft-light; background:radial-gradient(circle at var(--x,30%) var(--y,20%),#fff,transparent 55%); }
-dialog p { font:400 34px "Caveat Brush",cursive; margin:20px 0 0; }
-dialog button { margin-top:12px; padding:6px 18px; background:var(--tie); font:400 22px "Caveat Brush",cursive; }
+dialog p { font:400 34px "Voltaire",sans-serif; margin:20px 0 0; }
+dialog button { margin-top:12px; padding:6px 18px; background:var(--tie); font:400 22px "Voltaire",sans-serif; }
 
 @media (max-width:600px) { .table { --r:39; --w:17; --mw:27; --pw:25; height:110cqw; } .table.high { --r:42; --w:13; } }
 @media (prefers-reduced-motion:reduce) { *, body::after, .dealt .card { transition:none !important; animation:none !important; } }
@@ -145,7 +147,7 @@ function refresh() {
     d.pile.querySelector("small").textContent = `${list.filter(isOpen).length} z ${list.length}`;
   });
   const all = DECKS.flatMap(everyCard);
-  $("count").textContent = `Wyciągnięte na światło: ${all.filter(isOpen).length} z ${all.length}`;
+  $("count").textContent = `Zebrano: ${all.filter(isOpen).length} z ${all.length}`;
 }
 
 function paint(el, delay) {
