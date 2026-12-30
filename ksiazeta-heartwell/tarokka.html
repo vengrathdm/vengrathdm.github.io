@@ -196,7 +196,7 @@ function makeCard(c, angle, n, master) {
   el.style.setProperty("--a", angle + "deg");
   el.style.setProperty("--n", n);
   el.innerHTML = `<span class="flip"><img src="${src("back.jpeg")}" alt=""></span>`;
-  el.onpointerenter = el.onfocus = () => { $("caption").textContent = isOpen(c) ? c.name : c.hidden; };
+  el.onpointerenter = el.onfocus = () => { $("caption").textContent = isOpen(c) ? (c.label || c.name) : c.hidden; };
   el.onclick = () => {
     if (!isOpen(c)) return el.onfocus();
     $("viewerImg").src = face(c);
