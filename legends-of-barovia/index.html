@@ -584,7 +584,7 @@ function renderProphecy(){
    const revealed=button.dataset.revealed==='true';
    const state=revealed?'revealed':'unrevealed';
    const src=PROPHECY_ASSET_ROOT+item.id+'-'+state+'.webp';
-   art.hidden=false;art.src=src;art.onerror=()=>{art.hidden=true;art.onerror=null};
+   art.hidden=false;art.onerror=()=>{art.hidden=true};art.src=src;
    status.textContent=revealed?'Przepowiednia odsłonięta':'Przepowiednia zakryta';
    hint.textContent=revealed?'Kliknij, aby ponownie zasłonić':'Kliknij, aby odsłonić';
    button.setAttribute('aria-pressed',String(revealed));
