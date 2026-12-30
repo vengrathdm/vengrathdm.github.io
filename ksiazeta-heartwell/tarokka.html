@@ -132,9 +132,8 @@ dialog button { margin-top:12px; padding:6px 18px; background:var(--tie); font:4
 </dialog>
 
 <script>
-/* ODKRYTE KARTY — file names without ".webp", e.g.
-   const REVEALED = ["1 - coins", "Warrior", "Raven"]; */
-const REVEALED = [];
+/* Card visibility is configured in Tarokka/revealed.js. */
+const REVEALED = window.TAROKKA_REVEALED || [];
 
 const RANKS = ["Jedynka", "Dwójka", "Trójka", "Czwórka", "Piątka", "Szóstka", "Siódemka", "Ósemka", "Dziewiątka"];
 const suit = (title, of, key, x, y, tilt, file, master, names) => {
@@ -164,7 +163,7 @@ const src = (file) => "Tarokka/" + encodeURIComponent(file);
 const everyCard = (d) => d.master ? [d.master, ...d.cards] : d.cards;
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 const table = $("table");
-const revealAll = true;
+const revealAll = false;
 let ticket = 0, chosen = null;
 const isOpen = (c) => revealAll || REVEALED.includes(c.id);
 const face = (c) => src(isOpen(c) ? c.id + ".webp" : "back.jpeg"); // hidden faces are never loaded
