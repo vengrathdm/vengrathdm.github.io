@@ -59,22 +59,6 @@
     "t": "Zmienić pościel"
    },
    {
-    "d": 10,
-    "m": [
-     1,
-     7
-    ],
-    "t": "Umówić dentystę"
-   },
-   {
-    "d": 10,
-    "m": [
-     1,
-     7
-    ],
-    "t": "Umówić badania"
-   },
-   {
     "d": 12,
     "t": "Umyć lodówkę"
    },
@@ -99,10 +83,6 @@
     "t": "Zmienić pościel"
    },
    {
-    "d": 25,
-    "t": "Fryzjer"
-   },
-   {
     "d": 28,
     "t": "Podsumować miesiąc"
    }
@@ -116,7 +96,8 @@
  "tasks": [
   {
    "t": "Zaplanować pierwszy tydzień roku",
-   "d": "2027-01-01"
+   "d": "2027-01-01",
+   "s": 1
   }
  ],
  "ev": {
@@ -145,16 +126,6 @@
    "m": 10
   }
  ],
- "hab": [
-  {
-   "t": "Ruch",
-   "d": {}
-  },
-  {
-   "t": "Szkic dziennie",
-   "d": {}
-  }
- ],
  "cash": [
   {
    "t": "Wypłata",
@@ -179,6 +150,5 @@
    "r": 0
   }
  ],
- "day": {},
- "rev": ""
+ "day": {}
 }
