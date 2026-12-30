@@ -183,6 +183,54 @@ const suit = (title, of, key, x, y, tilt, file, master, names) => {
 const HIGH = [["Artifact","Artefakt"],["Beast","Bestia"],["Broken One","Złamany"],["Dark Lord","Mroczny Władca"],["Donjon","Donżon"],
   ["Seer","Jasnowidz"],["Ghost","Duch"],["Executioner","Wisielec"],["Horseman","Jeździec"],["Innocent","Niewinny"],
   ["Marionette","Marionetka"],["Mists","Mgły"],["Raven","Kruk"],["Tempter","Kusicielka"]];
+
+/* Polish cartomantic meanings based on the Tarokka's established card themes,
+   with original upright/reversed readings for general questions. */
+const SUIT_THEMES = {
+ swords: ["siła, konflikt, prawo i działanie","Sprawiedliwość i odpłata za krzywdę","Honor, przysięga i szlachetna służba","Wojna, poświęcenie i wytrwałość","Hart ducha wystawiony na próbę przez władzę lub zysk","Bohaterstwo i odwrócenie losu na korzyść słabszego","Furia, brutalność i instynkt walki","Obcość, uprzedzenia i lęk przed nieznanym","Tyrania, nadużycie władzy i rządy strachem","Okrucieństwo, cierpienie i bezlitosna przemoc"],
+ coins: ["zasoby, pragnienia, wymiana i dobrobyt","Spryt, hojność i lekkość wobec pieniędzy","Dobroczynność i bogactwo użyte dla wspólnego dobra","Handel, umowy i czarna strefa interesów","Rzadka okazja i ryzykowna transakcja","Wspólny cel, rzemiosło i duma z pracy","Nagła zmiana fortuny lub statusu materialnego","Kradzież, strata i zagrożenie dla tego, co cenione","Korupcja oraz uczciwość w nieuczciwym systemie","Nagromadzone bogactwo i pustka, której nie wypełnia posiadanie"],
+ stars: ["wiedza, ambicja, rozum i siły przekraczające zwykłe poznanie","Nowe odkrycie, zmiana i nieprzewidziane konsekwencje","Prawda, proroctwo i wiedza równoważona mądrością","Niepokój umysłu, dezorientacja i fałszywe tropy","Logika, rozwaga i szczegół, którego nie wolno przeoczyć","Potęga natury, jej obfitość i niszczycielski żywioł","Moc magiczna, której niełatwo nadać granice","Kłamstwo, iluzja, spisek i ukryte intencje","Obsesja, śmierć i przekraczanie naturalnych granic","Nadciągające zagrożenie nadprzyrodzone i pycha potęgi"],
+ glyphs: ["wiara, zdrowie, duchowość i siła wewnętrzna","Spokój, samodyscyplina i niezależność ducha","Nauczanie, przekazywanie mądrości i odpowiedzialność za słowo","Uzdrowienie, choroba i proces przywracania równowagi","Opieka nad innymi i ciężar odpowiedzialności","Dzika natura, instynkt i niejednoznaczność życia","Przełom, bunt i próba wyznawanych wartości","Obłuda, kłamstwo i rozbieżność między słowem a czynem","Hierarchia, doktryna i planowanie zza kulis","Zdrada, utrata zaufania i osłabienie wiary"]
+};
+const MASTERS = {
+ Warrior:["Siła, odwaga i sprawczość","Masz dość siły, by chronić granice i działać zdecydowanie. Zwycięstwo przyjdzie przez dyscyplinę, nie przez samą brutalność.","Dominacja zastępuje odwagę, a konflikt staje się celem samym w sobie. Powstrzymaj przemoc i sprawdź, czy walczysz o słuszną sprawę."],
+ Rogue:["Ambicja, pieniądz i osobisty zysk","Spryt, przedsiębiorczość i niezależność mogą przynieść powodzenie. Korzystaj z okazji, lecz nie mierz całego życia stanem posiadania.","Chciwość, manipulacja lub lekkomyślność podkopują bezpieczeństwo. Zysk za wszelką cenę może okazać się stratą."],
+ Wizard:["Tajemnica, intelekt i pragnienie poznania","Dociekliwość i wyobraźnia otwierają nowe drogi. Szukaj wiedzy, łącz fakty i pamiętaj, że prawdziwa mądrość zna własne granice.","Pycha poznawcza, obsesja lub sekretomania zaciemniają osąd. Wiedza używana do kontroli staje się narzędziem zniewolenia."],
+ Priest:["Wiara, służba i wyższy porządek wartości","Wierność sumieniu i służba czemuś większemu od własnego interesu przynoszą siłę. Możesz być przewodnikiem albo znaleźć oparcie w tradycji.","Ślepe posłuszeństwo, hipokryzja lub kryzys wiary. Odróżnij własne sumienie od głosu autorytetu, który chce tobą kierować."]
+};
+const HIGH_READINGS = {
+ Artifact:["Przedmiot mocy, który staje się osią wydarzeń","Ważna rzecz musi zostać zdobyta, ochroniona albo zniszczona. Zrozum, dlaczego ma nad tobą tak wielką władzę.","Przywiązanie do rzeczy zaślepia. Narzędzie celu stało się celem samym w sobie; odzyskaj dystans."],
+ Beast:["Pierwotny instynkt, furia i ukryte zagrożenie","Silna namiętność lub gniew wychodzą na powierzchnię. Zagrożenie może kryć się pod pozorem normalności.","Instynkt zostaje stłumiony albo wymyka się spod kontroli. Uznaj własne potrzeby, zanim wybuchną w destrukcyjny sposób."],
+ "Broken One":["Strata, pęknięcie i mozolne odzyskiwanie całości","Porażka lub utrata odsłania głęboką ranę. Daj sobie czas na żałobę; odbudowa zaczyna się od uznania tego, co się stało.","Odzyskujesz siłę albo utkwiłeś w roli ofiary. Przyjmij pomoc, ale nie pozwól, by cierpienie stało się całą twoją tożsamością."],
+ "Dark Lord":["Samotna władza i jednostka o niszczącym wpływie","Potężna osoba lub system kształtuje los wielu. Rozpoznaj źródło kontroli i nie lekceważ dalekosiężnych konsekwencji.","Tyran traci grunt albo jego wpływ utrzymuje się dzięki twojemu lękowi. Nie używaj jego metod, walcząc z nim."],
+ Donjon:["Izolacja, więzienie i ograniczenia umysłu","Coś cię więzi — sytuacja, przekonanie lub strach. Rozpoznaj kraty, które są realne, i te, które sam podtrzymujesz.","Pojawia się szczelina, wyjście lub gotowość do zmiany poglądów. Wolność wymaga opuszczenia pozornego schronienia."],
+ Seer:["Inspiracja, przenikliwość i jasność umysłu","Rozwiązanie zależy od trafnego połączenia faktów. Zaufaj inteligencji i intuicji, ale nie traktuj przeczucia jak nieomylnego wyroku.","Błędna interpretacja lub pycha zaciemniają obraz. Sprawdź założenia i dopuść możliwość, że nie masz pełnych danych."],
+ Ghost:["Przeszłość, która nie zaznała spoczynku","Dawny wróg, sekret lub niedokończona sprawa powraca. To, co pogrzebane, domaga się nazwania i rozliczenia.","Przeszłość traci władzę, jeśli przestaniesz ją karmić. Nie myl jednak wyzwolenia z wyparciem."],
+ Executioner:["Wyrok, kara i granica między winą a sprawiedliwością","Nadchodzi rozliczenie, czasem zasłużone, czasem oparte na fałszywym oskarżeniu. Zbadaj dowody, zanim wydasz sąd.","Niesprawiedliwy wyrok może zostać podważony lub kara odroczona. Uniknięcie konsekwencji nie jest tym samym co niewinność."],
+ Horseman:["Śmierć, nieodwracalna zmiana i kres","Kończy się pewien etap, relacja lub porządek. Przyjmij przemianę; kurczowe trzymanie się przeszłości pogłębi stratę.","Opór przed nieuniknionym albo odsunięcie końca, który i tak nadejdzie. Karta może też oznaczać przeżycie katastrofy i odrodzenie."],
+ Innocent:["Niewinność, kruchość i dobro wystawione na próbę","Ktoś bezbronny lub ufny potrzebuje ochrony. Karta przypomina o wartości łagodności i konieczności czujności.","Naiwność lub zaprzeczanie zagrożeniu narażają na wykorzystanie. Zachowaj serce otwarte, lecz oczy uważne."],
+ Marionette:["Manipulacja, zależność i cudza wola","Ktoś działa jako narzędzie silniejszej osoby. Zbadaj, kto pociąga za sznurki i czy sam nie odgrywasz narzuconej roli.","Zerwanie więzów i odzyskanie sprawczości albo ujawnienie manipulacji. Wolność zaczyna się od rozpoznania własnych wyborów."],
+ Mists:["Nieznane, nieunikniona droga i brak pewności","Nadchodzi wyprawa lub zdarzenie, którego skutków nie da się przewidzieć. Idź naprzód ostrożnie, akceptując niepewność.","Dezorientacja lub ucieczka przed decyzją. Mgła nie zniknie, jeśli będziesz stać w miejscu; wyznacz najbliższy pewny krok."],
+ Raven:["Ukryta wiedza, wiadomość i nieoczekiwana pomoc","Wiedza lub wsparcie nadejdą z nieoczekiwanego źródła. Zwróć uwagę na znaki, zbiegi okoliczności i niedoceniane osoby.","Fałszywy trop lub zniekształcona wiadomość. Weryfikuj przekaz, zanim mu zaufasz."],
+ Tempter:["Pokusa, kompromis i cena łatwej drogi","Pragnienie może skłonić cię do porzucenia zasad. Rozpoznaj, czego naprawdę chcesz i kto korzysta z twojej słabości.","Odzyskujesz kontrolę nad pokusą albo demaskujesz manipulatora. Uwolnienie wymaga uczciwego uznania własnego udziału w problemie."]
+};
+function cardReading(c) {
+  let suit, rank, title, upright, reversed;
+  if (MASTERS[c.id]) [title,upright,reversed] = MASTERS[c.id];
+  else if (HIGH_READINGS[c.id]) [title,upright,reversed] = HIGH_READINGS[c.id];
+  else {
+    const m = c.id.match(/^(\\d+) - (swords|coins|stars|glyphs)$/);
+    if (!m) return "<p>Brak opisu tej karty.</p>";
+    suit = m[2]; rank = Number(m[1]);
+    const entry = SUIT_THEMES[suit][rank];
+    title = SUIT_THEMES[suit][0];
+    upright = entry + ". " + (rank <= 3 ? "To dobry moment, by rozwijać tę energię świadomie i z odwagą." : rank <= 6 ? "Sytuacja wymaga rozeznania, równowagi i odpowiedzialnego wyboru." : "Przyjrzyj się konsekwencjom i temu, co wymaga rozliczenia lub przemiany.");
+    reversed = entry + " ujawnia swój cień: " + (rank <= 3 ? "dobra intencja może zostać wypaczona przez naiwność lub nadmiar." : rank <= 6 ? "energia wymyka się spod kontroli albo zostaje zablokowana." : "lęk, pycha lub przywiązanie podtrzymują destrukcyjny wzorzec.");
+  }
+  const family = c.id.includes("swords") ? "Miecze" : c.id.includes("coins") ? "Monety" : c.id.includes("stars") ? "Gwiazdy" : c.id.includes("glyphs") ? "Glify" : HIGH_READINGS[c.id] ? "Wysoka Talia" : "Karta mistrzowska";
+  return `<p><strong>Symbolika — ${family}:</strong> ${title}.</p><p><strong>W pozycji prostej:</strong> ${upright}</p><p><strong>W pozycji odwróconej:</strong> ${reversed}</p><p><em>Odczyt ogólny. Znaczenie zależy również od pytania, pozycji w rozkładzie i kart sąsiednich.</em></p>`;
+}
+
 const DECKS = [
   suit("Miecze","mieczy","swords",18,19,"-5deg","Warrior","Wojownik","Mściciel,Paladyn,Żołnierz,Najemnik,Myrmidon,Berserker,Zakapturzony,Dyktator,Oprawca"),
   suit("Monety","monet","coins",82,19,"4deg","Rogue","Łotrzyk","Zawadiaka,Filantrop,Handlarz,Kupiec,Cechmistrz,Żebrak,Złodziej,Poborca Podatków,Skąpiec"),
@@ -235,7 +283,7 @@ function makeCard(c, angle, n, master) {
     $("viewerImg").alt = c.name;
     $("viewerName").textContent = c.label || c.name;
     $("viewerCopyTitle").textContent = c.label || c.name;
-    $("viewerCopy").textContent = c.description || "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vitae justo sed neque consequat consequat. Integer at lectus vel erat posuere blandit. Sed euismod, arcu at tincidunt luctus, massa sem fermentum mi, vitae feugiat lorem sapien sed risus.\n\nPraesent commodo, nibh sed posuere tincidunt, neque nisl malesuada erat, vitae facilisis lorem magna sed justo. Donec ac lectus non erat consequat interdum. Curabitur a turpis vel augue dignissim suscipit.\n\nVestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Mauris non massa vitae erat viverra volutpat. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.\n\nAliquam erat volutpat. Proin tincidunt, justo quis blandit convallis, sem lorem dictum velit, vitae sollicitudin nibh nulla a neque.";
+    $("viewerCopy").innerHTML = cardReading(c);
     const viewer = $("viewer");
     const stage = $("viewerStage");
     const copy = document.querySelector(".viewer-copy");
