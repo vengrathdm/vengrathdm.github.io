@@ -111,32 +111,28 @@ dialog::backdrop{background:rgba(3,5,12,.9);backdrop-filter:blur(6px)}dialog[ope
 .sc a.rec{background:var(--red);border-color:var(--red);color:#fff;text-decoration:none}.sc .more:hover,.sc a.rec:hover{filter:brightness(1.3)}.sc .more:focus-visible,.sc a.rec:focus-visible{outline:2px solid var(--cream)}
 mark{background:var(--gold);color:var(--ink);padding:0 2px}.none{text-align:center;color:var(--mute);font-style:italic;padding:50px}
 
-/* ===== Przepowiednia Tarokka: relikty, sojusznik i klejnoty ===== */
-.prophecy-intro{max-width:820px;margin:18px auto 0;padding:0 24px;text-align:center;color:#d9d0bc;font-style:italic}
-.prophecy-key{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:24px auto 0;padding:0 24px;color:var(--mute);font:700 11px var(--sc);letter-spacing:.2em;text-transform:uppercase}
-.prophecy-key span{display:inline-flex;align-items:center;gap:7px}.prophecy-key i{display:inline-block;width:9px;height:9px;border:1px solid var(--gold);transform:rotate(45deg)}
-.prophecy-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;max-width:1240px;margin:34px auto 0;padding:0 24px 90px}
-.prophecy-item{all:unset;display:flex;flex-direction:column;align-items:stretch;min-width:0;cursor:pointer;position:relative;padding:10px;background:linear-gradient(155deg,rgba(22,29,58,.96),rgba(7,9,19,.98));border:1px solid rgba(211,166,74,.55);box-shadow:0 18px 34px rgba(0,0,0,.52);transition:transform .35s,border-color .35s,box-shadow .35s}
-.prophecy-item:hover{transform:translateY(-7px);border-color:var(--gold2);box-shadow:0 24px 42px rgba(0,0,0,.62),0 0 22px rgba(211,166,74,.12)}
-.prophecy-item:focus-visible{outline:3px solid var(--cream);outline-offset:5px}
-.prophecy-frame{position:relative;display:grid;place-items:center;aspect-ratio:4/5;overflow:hidden;border:1px solid rgba(211,166,74,.42);background:radial-gradient(ellipse at 50% 38%,rgba(54,62,99,.9),rgba(10,14,32,.98) 68%);isolation:isolate}
-.prophecy-frame:before{content:"";position:absolute;inset:10px;border:1px dashed rgba(211,166,74,.5);pointer-events:none;z-index:2}
-.prophecy-frame:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 58%,rgba(7,9,19,.72));pointer-events:none;z-index:1}
-.prophecy-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:opacity .35s,transform .6s}
-.prophecy-item:hover .prophecy-art{transform:scale(1.035)}
-.prophecy-placeholder{position:relative;z-index:0;display:grid;place-items:center;width:72%;aspect-ratio:1;border:1px solid rgba(239,203,122,.65);border-radius:50%;color:var(--gold2);font:400 clamp(42px,5vw,68px) var(--disp);text-shadow:0 0 22px rgba(211,166,74,.5);background:radial-gradient(circle,rgba(211,166,74,.12),transparent 68%)}
-.prophecy-placeholder:before,.prophecy-placeholder:after{content:"";position:absolute;inset:-12px;border:1px dashed rgba(211,166,74,.45);border-radius:50%}.prophecy-placeholder:after{inset:12px;border-style:solid;opacity:.5}
-.prophecy-status{position:absolute;z-index:3;left:0;right:0;bottom:15px;text-align:center;color:var(--gold2);font:700 10px var(--sc);letter-spacing:.28em;text-transform:uppercase}
-.prophecy-copy{padding:16px 8px 8px;text-align:center}.prophecy-kind{display:block;color:var(--gold);font:700 10px var(--sc);letter-spacing:.24em;text-transform:uppercase}
-.prophecy-copy h3{margin:7px 0 5px;color:var(--cream);font:700 clamp(20px,2vw,26px)/1.08 var(--disp)}
-.prophecy-copy p{margin:0;color:var(--mute);font:italic 15px/1.35 var(--body)}
-.prophecy-item[data-revealed="true"] .prophecy-frame{background:radial-gradient(ellipse at 50% 38%,rgba(90,63,38,.85),rgba(10,14,32,.98) 70%)}
-.prophecy-item[data-revealed="true"] .prophecy-placeholder{color:#f5dca0;border-color:rgba(245,220,160,.8);background:radial-gradient(circle,rgba(211,166,74,.2),transparent 68%)}
-.prophecy-item[data-revealed="true"] .prophecy-status{color:#f5dca0}
-.prophecy-hint{max-width:760px;margin:0 auto 72px;padding:20px 24px;border-top:1px solid rgba(211,166,74,.35);border-bottom:1px solid rgba(211,166,74,.35);text-align:center;color:var(--mute);font-style:italic}
-@media(max-width:980px){.prophecy-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px}}
-@media(max-width:520px){.prophecy-grid{gap:14px;padding:0 14px 60px}.prophecy-item{padding:6px}.prophecy-copy{padding:12px 4px 6px}.prophecy-copy h3{font-size:19px}.prophecy-copy p{font-size:13px}.prophecy-frame:before{inset:7px}.prophecy-status{font-size:9px;letter-spacing:.16em}}
-
+/* ===== Przepowiednia: okrągłe znaki Tarokki ===== */
+.prophecy-intro{max-width:760px;margin:18px auto 0;padding:0 24px;text-align:center;color:#d9d0bc;font-style:italic}
+.prophecy-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(22px,4vw,54px);max-width:1050px;margin:42px auto 0;padding:0 30px 90px;justify-items:center;align-items:center}
+.prophecy-item{all:unset;display:block;position:relative;width:min(100%,190px);aspect-ratio:1;cursor:zoom-in;border-radius:50%;transition:transform .45s cubic-bezier(.2,.9,.2,1),filter .35s}
+.prophecy-item:hover,.prophecy-item:focus-visible{transform:translateY(-7px) scale(1.055);filter:drop-shadow(0 12px 18px #000b)}
+.prophecy-item:focus-visible{outline:2px solid var(--gold2);outline-offset:8px}
+.prophecy-orb{position:absolute;inset:0;display:block;border-radius:50%;overflow:hidden;border:2px solid var(--gold);background:radial-gradient(circle at 35% 25%,#343b5b,#0a0e20 72%);box-shadow:0 0 0 5px var(--ink),0 0 0 7px rgba(211,166,74,.5),0 18px 34px #000a}
+.prophecy-orb:before{content:"";position:absolute;inset:8px;border:1px dashed rgba(239,203,122,.62);border-radius:50%;z-index:2;pointer-events:none}
+.prophecy-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.prophecy-item:hover .prophecy-art{transform:scale(1.09)}
+.prophecy-name{position:absolute;left:50%;bottom:-15px;z-index:4;transform:translate(-50%,8px);width:max-content;max-width:min(82vw,270px);padding:7px 17px 9px;background:linear-gradient(135deg,#ead9ae,#cdb783 48%,#e7d4a4);color:#332313;font:400 clamp(17px,2vw,23px)/1.15 var(--disp);text-align:center;filter:drop-shadow(0 5px 8px #0009);opacity:0;visibility:hidden;transition:opacity .2s,transform .25s,visibility .2s;pointer-events:none}
+.prophecy-item:hover .prophecy-name,.prophecy-item:focus-visible .prophecy-name{opacity:1;visibility:visible;transform:translate(-50%,0)}
+#prophecy-viewer{width:min(92vw,760px);max-width:none;max-height:92vh;padding:24px;border:0;background:transparent;color:var(--cream);text-align:center;overflow:visible}
+#prophecy-viewer::backdrop{background:rgba(3,5,12,.92);backdrop-filter:blur(7px)}
+.prophecy-relic{position:relative;width:min(68vw,56vh,560px);aspect-ratio:1;margin:auto;border-radius:50%;overflow:hidden;border:2px solid var(--gold);box-shadow:0 0 0 7px rgba(7,9,19,.9),0 0 0 9px rgba(211,166,74,.65),0 30px 70px #000;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.prophecy-relic img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.prophecy-relic:after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;mix-blend-mode:soft-light;background:radial-gradient(circle at var(--x,30%) var(--y,20%),#fff,transparent 55%)}
+#prophecy-viewer h3{margin:22px 0 0;color:var(--gold2);font:700 clamp(25px,4vw,38px)/1.1 var(--disp)}
+.prophecy-close{all:unset;display:inline-block;cursor:pointer;margin-top:14px;padding:7px 20px;background:var(--gold2);color:#332313;font:700 14px var(--sc);letter-spacing:.18em;text-transform:uppercase}
+.prophecy-close:focus-visible{outline:2px solid var(--cream);outline-offset:4px}
+@media(max-width:980px){.prophecy-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:780px}}
+@media(max-width:600px){.prophecy-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 22px;padding:0 24px 70px}.prophecy-item{width:min(100%,150px)}.prophecy-name{font-size:17px}#prophecy-viewer{padding:12px}.prophecy-relic{width:min(78vw,52vh)}}
 /* viewports */
 .vp{min-height:60vh;display:grid;place-items:center;text-align:center}.vp svg{width:110px;stroke:var(--gold);fill:none;stroke-width:1.4}.vp h3{font-size:36px;margin:10px 0;color:var(--gold2)}.vp p{color:var(--mute);max-width:420px;margin:4px auto 14px}.vp code{background:#000;color:var(--gold2);padding:4px 12px;border:1px dashed var(--red);font-size:14px}
 /* status */
@@ -349,10 +345,13 @@ html:has(#dlg[open])::-webkit-scrollbar,body:has(#dlg[open])::-webkit-scrollbar{
   <div class="sh"><div class="k">Tarokka · Los zapisany w kartach</div><h2>Przepowiednia</h2><div class="emb"></div>
     <p>Relikty, sprzymierzeniec i miejsca, których znaczenie wykracza poza zwykły los.</p>
   </div>
-  <p class="prophecy-intro">Osiem wskazań Tarokki prowadzi ku skarbom Barovii, sojuszowi i miejscom naznaczonym przeznaczeniem. Wybierz znak, aby odsłonić jego przepowiednię.</p>
-  <div class="prophecy-key" aria-hidden="true"><span><i></i> Zasłonięte</span><span>✦</span><span><i></i> Odsłonięte</span></div>
-  <div class="prophecy-grid" id="prophecy-grid" aria-live="polite"></div>
-  <p class="prophecy-hint">Nie każda odpowiedź jest darem. Nie każde odkrycie oznacza ocalenie.</p>
+  <p class="prophecy-intro">Osiem znaków przepowiedni. Nazwy ujawniają się dopiero wtedy, gdy spojrzysz na właściwy symbol.</p>
+  <div class="prophecy-grid" id="prophecy-grid" aria-label="Osiem znaków przepowiedni"></div>
+  <dialog id="prophecy-viewer" aria-labelledby="prophecy-viewer-name">
+    <div class="prophecy-relic" id="prophecy-relic"><img id="prophecy-viewer-img" alt=""></div>
+    <h3 id="prophecy-viewer-name"></h3>
+    <button class="prophecy-close" id="prophecy-close" type="button">Zamknij</button>
+  </dialog>
 </section>
 
 <!-- NOTATKI: zachowany istniejący moduł interaktywnej mapy relacji kampanii -->
@@ -549,53 +548,49 @@ SE.forEach(s=>{const b=document.createElement('button');b.dataset.n=s[0];b.style
 $('#q').addEventListener('input',render);render();
 
 
-/* ===== przepowiednia Tarokka: osiem indywidualnych wskazań ===== */
+/* ===== przepowiednia Tarokka: okrągłe znaki i podgląd ===== */
 const PROPHECY_ITEMS=[
- {id:'sunsword',name:'Słoneczny Miecz',kind:'Relikt · broń światła',mark:'☼'},
- {id:'holy-symbol',name:'Święty Symbol Krukowładztwa',kind:'Relikt · święty symbol',mark:'✧'},
- {id:'tome',name:'Tom Strahda',kind:'Relikt · kronika',mark:'❖'},
- {id:'fated-ally',name:'Sprzymierzeniec Przeznaczenia',kind:'Sojusznik',mark:'♜'},
- {id:'destiny-place',name:'Miejsce Przeznaczenia',kind:'Miejsce mocy',mark:'⌖'},
- {id:'woodland-gem',name:'Klejnot Leśnych Fey',kind:'Klejnot Fey · las',mark:'✿'},
- {id:'mountain-gem',name:'Klejnot Górskich Fey',kind:'Klejnot Fey · góry',mark:'△'},
- {id:'river-gem',name:'Klejnot Rzecznych Fey',kind:'Klejnot Fey · rzeka',mark:'≈'}
+ {id:'sunsword',name:'Słoneczny Miecz',mark:'☼'},
+ {id:'holy-symbol',name:'Święty Symbol Krukowładztwa',mark:'✧'},
+ {id:'tome',name:'Tom Strahda',mark:'❖'},
+ {id:'fated-ally',name:'Sprzymierzeniec Przeznaczenia',mark:'♜'},
+ {id:'destiny-place',name:'Miejsce Przeznaczenia',mark:'⌖'},
+ {id:'woodland-gem',name:'Klejnot Leśnych Fey',mark:'✿'},
+ {id:'mountain-gem',name:'Klejnot Górskich Fey',mark:'△'},
+ {id:'river-gem',name:'Klejnot Rzecznych Fey',mark:'≈'}
 ];
 const PROPHECY_ASSET_ROOT='/legends-of-barovia/res/graphics/tarokka/';
 function renderProphecy(){
- const grid=$('#prophecy-grid');
+ const grid=$('#prophecy-grid'),viewer=$('#prophecy-viewer'),viewerImg=$('#prophecy-viewer-img'),viewerName=$('#prophecy-viewer-name'),relic=$('#prophecy-relic');
  if(!grid||grid.dataset.ready==='true')return;
  grid.dataset.ready='true';
- PROPHECY_ITEMS.forEach((item,index)=>{
+ PROPHECY_ITEMS.forEach(item=>{
   const button=document.createElement('button');
-  button.type='button';button.className='prophecy-item rv';button.dataset.item=item.id;button.dataset.revealed='false';
-  button.setAttribute('aria-pressed','false');
-  button.setAttribute('aria-label','Odsłoń przepowiednię: '+item.name);
-  const frame=document.createElement('span');frame.className='prophecy-frame';
-  const placeholder=document.createElement('span');placeholder.className='prophecy-placeholder';placeholder.setAttribute('aria-hidden','true');placeholder.textContent=item.mark;
-  const art=document.createElement('img');art.className='prophecy-art';art.alt='';art.loading='lazy';art.hidden=true;
-  const status=document.createElement('span');status.className='prophecy-status';status.textContent='Przepowiednia zakryta';
-  frame.append(placeholder,art,status);
-  const copy=document.createElement('span');copy.className='prophecy-copy';
-  const kind=document.createElement('span');kind.className='prophecy-kind';kind.textContent=item.kind;
-  const title=document.createElement('span');title.className='prophecy-title';title.textContent=item.name;
-  const hint=document.createElement('span');hint.className='prophecy-hintline';hint.textContent='Kliknij, aby odsłonić';
-  copy.append(kind,title,hint);button.append(frame,copy);
-  function update(){
-   const revealed=button.dataset.revealed==='true';
-   const state=revealed?'revealed':'unrevealed';
-   const src=PROPHECY_ASSET_ROOT+item.id+'-'+state+'.webp';
-   art.hidden=false;art.onerror=()=>{art.hidden=true};art.src=src;
-   status.textContent=revealed?'Przepowiednia odsłonięta':'Przepowiednia zakryta';
-   hint.textContent=revealed?'Kliknij, aby ponownie zasłonić':'Kliknij, aby odsłonić';
-   button.setAttribute('aria-pressed',String(revealed));
-   button.setAttribute('aria-label',(revealed?'Zasłoń':'Odsłoń')+' przepowiednię: '+item.name);
-  }
-  button.addEventListener('click',()=>{button.dataset.revealed=button.dataset.revealed!=='true'?'true':'false';update()});
+  button.type='button';button.className='prophecy-item rv';button.setAttribute('aria-label',item.name);
+  const orb=document.createElement('span');orb.className='prophecy-orb';
+  const art=document.createElement('img');art.className='prophecy-art';art.alt='';art.loading='lazy';
+  art.src=PROPHECY_ASSET_ROOT+item.id+'-unrevealed.webp';
+  art.onerror=()=>{art.onerror=null;art.src=PROPHECY_ASSET_ROOT+item.id+'-revealed.webp';art.onerror=()=>{art.remove()}};
+  orb.append(art);
+  const name=document.createElement('span');name.className='prophecy-name';name.textContent=item.name;
+  button.append(orb,name);
+  button.addEventListener('click',()=>{
+   viewerImg.src=art.src;viewerImg.alt=item.name;viewerName.textContent=item.name;
+   viewer.showModal();
+  });
   grid.append(button);
-  update();
  });
  rv();
 }
+function closeProphecyViewer(){if($('#prophecy-viewer')?.open)$('#prophecy-viewer').close()}
+$('#prophecy-close').addEventListener('click',closeProphecyViewer);
+$('#prophecy-viewer').addEventListener('click',e=>{if(e.target===$('#prophecy-viewer'))closeProphecyViewer()});
+$('#prophecy-viewer').addEventListener('cancel',e=>{e.preventDefault();closeProphecyViewer()});
+(function(){
+ const relic=$('#prophecy-relic'),viewer=$('#prophecy-viewer');
+ viewer.addEventListener('pointermove',e=>{const r=relic.getBoundingClientRect();relic.style.setProperty('--x',((e.clientX-r.left)/r.width*100)+'%');relic.style.setProperty('--y',((e.clientY-r.top)/r.height*100)+'%');relic.style.setProperty('--rx',(((e.clientY-r.top)/r.height)-.5)*-5+'deg');relic.style.setProperty('--ry',(((e.clientX-r.left)/r.width)-.5)*5+'deg')});
+ viewer.addEventListener('pointerleave',()=>{relic.style.setProperty('--rx','0deg');relic.style.setProperty('--ry','0deg')});
+})();
 renderProphecy();
 
 /* ===== status ===== */
