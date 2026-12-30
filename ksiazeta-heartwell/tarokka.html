@@ -35,8 +35,9 @@ h1::after { content:""; display:block; width:min(60%,420px); height:6px; margin:
 .sidebar-left h1::after { content:""; display:block; width:80%; height:5px; margin:9px auto 0; background:var(--tie); border-radius:50%; }
 .sidebar-left .count { margin:20px 0 0; }
 .sidebar-left .note { max-width:34ch; margin:30px 0 0; }
-.frame { container-type:inline-size; width:100%; max-width:none; min-width:0; margin:0; }
-.table { --r:35; --w:11; --mw:19; --pw:17; position:relative; height:92cqw; }
+.sidebar-left .back { align-self:center; margin:22px 0 0; }
+.frame { width:100%; max-width:none; min-width:0; margin:0; }
+.table { container-type:inline-size; width:min(100%, calc((100svh - 170px) / .92)); margin:0 auto; --r:35; --w:11; --mw:19; --pw:17; position:relative; height:92cqw; }
 .table.high { --r:36; --w:9.5; }
 /* chalk circle, diagonals and old stains */
 .chalk { position:absolute; left:50%; top:50%; width:calc(var(--r) * 2cqw); aspect-ratio:1; translate:-50% -50%; border-radius:50%;
@@ -101,8 +102,13 @@ dialog button { margin-top:12px; padding:6px 18px; background:var(--tie); font:4
   .sidebar-left h1 { font-size:clamp(30px,7vw,48px); }
   .sidebar-left .count { margin-top:10px; }
   .sidebar-left .note { max-width:44ch; margin-top:18px; }
+  .sidebar-left .back { margin-top:12px; }
+  .table { width:min(100%, calc((100svh - 250px) / .92)); }
 }
-@media (max-width:600px) { .table { --r:39; --w:17; --mw:27; --pw:25; height:110cqw; } .table.high { --r:42; --w:13; } }
+@media (max-width:600px) {
+  .table { width:min(100%, calc((100svh - 270px) / 1.1)); --r:39; --w:17; --mw:27; --pw:25; height:110cqw; }
+  .table.high { --r:42; --w:13; }
+}
 @media (prefers-reduced-motion:reduce) { *, body::after, .dealt .card { transition:none !important; animation:none !important; } }
 </style>
 </head>
@@ -115,13 +121,13 @@ dialog button { margin-top:12px; padding:6px 18px; background:var(--tie); font:4
     <h1>Kolekcja Johna Constantine’a</h1>
     <p class="count" id="count"></p>
     <p class="note">Jeśli to czytasz, to grzebiesz w moich rzeczach. Patrzeć wolno. Tasować nie. J.C.</p>
+    <button type="button" class="back" id="back" hidden>Odłóż na stół</button>
   </aside>
   <main class="frame"><div class="table" id="table">
   <i class="stain"></i><i class="stain"></i><i class="line"></i><i class="line"></i><div class="chalk" id="chalk"></div><div class="centre" id="centre"></div>
 </div></main>
 </div>
 <p class="caption" id="caption" aria-live="polite"></p>
-<button type="button" class="back" id="back" hidden>Odłóż na stół</button>
 <dialog id="viewer" aria-labelledby="viewerName">
   <div class="relic" id="relic"><img id="viewerImg" alt=""></div>
   <p id="viewerName"></p>
