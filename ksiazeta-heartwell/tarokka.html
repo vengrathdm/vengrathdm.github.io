@@ -78,10 +78,12 @@ h1::after { content:""; display:block; width:min(60%,420px); height:6px; margin:
 
 dialog { border:0; padding:24px; background:none; text-align:center; cursor:zoom-out; perspective:1000px; overflow:hidden; }
 dialog::backdrop { background:#0d0805f0; }
-.photo { display:inline-block; padding:12px 12px 8px; background:#e9e1cc; color:var(--ink); box-shadow:0 30px 60px #000;
-  rotate:-1.5deg; transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); }
-.photo img { display:block; width:min(72vw,42vh); aspect-ratio:var(--ratio); object-fit:cover; }
-.photo p { margin:8px 0 0; font:700 32px Caveat,cursive; }
+.relic { position:relative; margin:auto; width:min(80vw,46vh); aspect-ratio:var(--ratio); border-radius:14px; overflow:hidden;
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); box-shadow:0 0 0 1px var(--tie),0 30px 70px #000; }
+.relic img { width:100%; height:100%; object-fit:cover; }
+.relic::after { content:""; position:absolute; inset:0; mix-blend-mode:soft-light; background:radial-gradient(circle at var(--x,30%) var(--y,20%),#fff,transparent 55%); }
+dialog p { font:400 34px "Caveat Brush",cursive; margin:20px 0 0; }
+dialog button { margin-top:12px; padding:6px 18px; background:var(--tie); font:400 22px "Caveat Brush",cursive; }
 
 @media (max-width:600px) { .table { --r:39; --w:17; --mw:27; --pw:25; height:110cqw; } .table.high { --r:42; --w:13; } }
 @media (prefers-reduced-motion:reduce) { *, body::after, .dealt .card { transition:none !important; animation:none !important; } }
@@ -90,7 +92,6 @@ dialog::backdrop { background:#0d0805f0; }
 <body>
 <div class="top">
   <a href="index.html">Wróć do akt miasta</a>
-  <button type="button" class="test" id="test">Odkryj wszystkie (test)</button><!-- TEMPORARY -->
 </div>
 <h1>Kolekcja Johna Constantine’a</h1>
 <p class="note">Jeśli to czytasz, to grzebiesz w moich rzeczach. Patrzeć wolno. Tasować nie. J.C.</p>
@@ -101,7 +102,9 @@ dialog::backdrop { background:#0d0805f0; }
 <p class="caption" id="caption" aria-live="polite"></p>
 <button type="button" class="back" id="back" hidden>Odłóż na stół</button>
 <dialog id="viewer" aria-labelledby="viewerName">
-  <div class="photo" id="photo"><img id="viewerImg" alt=""><p id="viewerName"></p></div>
+  <div class="relic" id="relic"><img id="viewerImg" alt=""></div>
+  <p id="viewerName"></p>
+  <button type="button">Odłóż kartę</button>
 </dialog>
 
 <script>
@@ -129,7 +132,8 @@ const src = (file) => "Tarokka/" + encodeURIComponent(file);
 const everyCard = (d) => d.master ? [d.master, ...d.cards] : d.cards;
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 const table = $("table");
-let revealAll = false, ticket = 0, chosen = null;
+const revealAll = true;
+let ticket = 0, chosen = null;
 const isOpen = (c) => revealAll || REVEALED.includes(c.id);
 const face = (c) => src(isOpen(c) ? c.id + ".webp" : "back.jpeg"); // hidden faces are never loaded
 
@@ -226,18 +230,16 @@ DECKS.forEach((d) => {
 $("back").onclick = closeDeck;
 addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("viewer").open) closeDeck(); });
 
-/* TEMPORARY test button: delete this block and the button above */
-$("test").onclick = () => {
-  revealAll = !revealAll;
-  $("test").textContent = revealAll ? "Zakryj ponownie (test)" : "Odkryj wszystkie (test)";
-  table.querySelectorAll(".card").forEach((el, i) => paint(el, i * 60));
-  refresh();
-};
 
+
+const relic = $("relic");
 $("viewer").onpointermove = (e) => {
   if (calm.matches) return;
-  $("photo").style.setProperty("--ry", (e.clientX / innerWidth - .5) * 20 + "deg");
-  $("photo").style.setProperty("--rx", (.5 - e.clientY / innerHeight) * 14 + "deg");
+  const r = relic.getBoundingClientRect();
+  const x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+  const y = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+  [["--x", x * 100 + "%"], ["--y", y * 100 + "%"], ["--ry", (x - .5) * 18 + "deg"], ["--rx", (.5 - y) * 14 + "deg"]]
+    .forEach(([k, v]) => relic.style.setProperty(k, v));
 };
 $("viewer").onclick = () => $("viewer").close();
 
