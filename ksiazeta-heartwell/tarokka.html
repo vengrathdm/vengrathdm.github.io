@@ -36,8 +36,8 @@ h1::after { content:""; display:block; width:min(60%,420px); height:6px; margin:
 .sidebar-left .count { margin:20px 0 0; }
 .sidebar-left .note { max-width:34ch; margin:30px 0 0; }
 .sidebar-left .back { align-self:center; margin:22px 0 0; }
-.frame { width:100%; max-width:none; min-width:0; margin:0; }
-.table { container-type:inline-size; width:min(100%, calc((100svh - 30px) / .92)); margin:0 auto; --r:35; --w:11; --mw:19; --pw:17; position:relative; height:92cqw; }
+.frame { width:100%; height:100%; max-width:none; min-width:0; min-height:0; margin:0; container-type:size; display:grid; place-items:center; }
+.table { container-type:inline-size; width:min(100%, calc(100cqh / .92)); max-height:100cqh; margin:0 auto; --r:35; --w:11; --mw:19; --pw:17; position:relative; height:92cqw; }
 .table.high { --r:36; --w:9.5; }
 /* chalk circle, diagonals and old stains */
 .chalk { position:absolute; left:50%; top:50%; width:calc(var(--r) * 2cqw); aspect-ratio:1; translate:-50% -50%; border-radius:50%;
@@ -99,16 +99,16 @@ dialog button { margin-top:12px; padding:6px 18px; background:var(--tie); font:4
   .sidebar { padding-top:0; }
   .top { margin:0 0 8px; }
   .sidebar-left { order:0; }
-  .frame { order:1; }
+  .frame { order:1; height:100%; }
   .sidebar-left h1 { font-size:clamp(26px,5.5vw,42px); }
   .sidebar-left .count { margin-top:5px; }
   .sidebar-left .note { max-width:44ch; margin-top:8px; padding:10px 18px; font-size:17px; }
   .sidebar-left .back { margin-top:8px; }
-  .frame { min-height:0; display:grid; place-items:center; }
-  .table { width:min(100%, calc((100svh - 205px) / 1.1)); }
+  .frame { min-height:0; height:100%; display:grid; place-items:center; }
+  .table { width:min(100cqw, calc(100cqh / 1.1)); }
 }
 @media (max-width:600px) {
-  .table { width:min(100%, calc((100svh - 185px) / 1.1)); --r:39; --w:17; --mw:27; --pw:25; height:110cqw; }
+  .table { width:min(100cqw, calc(100cqh / 1.1)); --r:39; --w:17; --mw:27; --pw:25; height:110cqw; }
   .table.high { --r:42; --w:13; }
 }
 @media (prefers-reduced-motion:reduce) { *, body::after, .dealt .card { transition:none !important; animation:none !important; } }
