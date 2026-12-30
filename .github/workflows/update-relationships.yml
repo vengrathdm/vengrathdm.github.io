@@ -2,7 +2,7 @@ name: Update relationship map data
 
 on:
   repository_dispatch:
-    types: [update_relationships]
+    types: [update_relationships, update_goals]
 
 permissions:
   actions: write
@@ -24,7 +24,9 @@ jobs:
       - name: Validate and write JSON
         env:
           RELATIONSHIPS_B64: ${{ github.event.client_payload.relationships_b64 }}
-          TARGET_PATH: ${{ github.event.client_payload.target_path || 'the-dragons-due/Mapa-Relacji/data/relationships.json' }}
+          GOALS_B64: ${{ github.event.client_payload.goals_b64 }}
+          EVENT_TYPE: ${{ github.event.action }}
+          TARGET_PATH: ${{ github.event.client_payload.target_path || (github.event.action == 'update_goals' && 'goals/dane.json') || 'the-dragons-due/Mapa-Relacji/data/relationships.json' }}
         run: |
           python3 - <<'PY'
           import base64
@@ -35,6 +37,7 @@ jobs:
           allowed_targets = {
               "the-dragons-due/Mapa-Relacji/data/relationships.json",
               "ksiazeta-heartwell/HeartwellRelationshipMap/data/relationships.json",
+              "goals/dane.json",
               "legends-of-barovia/Wątki-w-Barovii/data/relationships.json",
               "arcanum/Notatki/data/relationships.json",
               "swiatynia-pierwotnego-zla/Notatki/data/relationships.json",
@@ -56,9 +59,9 @@ jobs:
           with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env_file:
               env_file.write(f"TARGET_PATH={target_path}\n")
 
-          encoded = os.environ.get("RELATIONSHIPS_B64", "")
+          encoded = os.environ.get("GOALS_B64", "") if os.environ.get("EVENT_TYPE") == "update_goals" else os.environ.get("RELATIONSHIPS_B64", "")
           if not encoded:
-              raise SystemExit("Missing relationship data payload")
+              raise SystemExit("Missing data payload")
           try:
               raw = base64.b64decode(encoded, validate=True)
               parsed = json.loads(raw)
@@ -67,8 +70,11 @@ jobs:
 
           if not isinstance(parsed, dict):
               raise SystemExit("Expected a JSON object")
-          if not isinstance(parsed.get("entities"), list) or not isinstance(parsed.get("relationships"), list):
-              raise SystemExit("JSON must contain entities and relationships arrays")
+          if target_path == "goals/dane.json":
+              if not isinstance(parsed.get("tasks"), list) or not isinstance(parsed.get("cash"), list) or not isinstance(parsed.get("goals"), list):
+                  raise SystemExit("Goals JSON must contain tasks, cash and goals arrays")
+          elif not isinstance(parsed.get("entities"), list) or not isinstance(parsed.get("relationships"), list):
+              raise SystemExit("Relationship JSON must contain entities and relationships arrays")
 
           target = Path(target_path)
           target.parent.mkdir(parents=True, exist_ok=True)
