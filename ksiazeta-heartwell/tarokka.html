@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kolekcja Johna Constantine’a — Książęta Heartwell</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Caveat:wght@500;700&family=Courier+Prime&display=swap" rel="stylesheet">
+<style>
+:root { --chalk:#e8e4d8; --paper:#d8c9a3; --ink:#221b14; --tie:#a3161a; --ratio:.625; }
+* { box-sizing:border-box; }
+body { margin:0; min-height:100vh; padding:18px clamp(8px,3vw,40px) 50px; color:var(--chalk); text-align:center; font:16px "Courier Prime",monospace;
+  background:radial-gradient(ellipse 80% 60% at 30% 10%,#6b4a2a66,transparent),
+    repeating-linear-gradient(92deg,#0000 0 38px,#0004 39px 41px,#ffffff05 42px 90px),#1d140e; }
+/* cigarette haze */
+body::after { content:""; position:fixed; inset:-20%; pointer-events:none; z-index:9; opacity:.5;
+  background:radial-gradient(ellipse 40% 12% at 30% 60%,#cfc8b81c,transparent),radial-gradient(ellipse 30% 18% at 70% 30%,#cfc8b817,transparent);
+  animation:haze 26s ease-in-out infinite alternate; }
+@keyframes haze { to { transform:translate(8%,-7%) scale(1.15) rotate(5deg); } }
+a { color:var(--paper); }
+button { font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; }
+:focus-visible { outline:2px dashed var(--chalk); outline-offset:5px; }
+.top { display:flex; justify-content:space-between; gap:10px; max-width:1000px; margin:auto; }
+.test { border:1px dashed var(--paper); padding:3px 12px; }
+h1 { margin:22px 0 10px; font:400 clamp(34px,6.5vw,66px)/1 "Caveat Brush",cursive; rotate:-1.5deg; }
+h1::after { content:""; display:block; width:min(60%,420px); height:6px; margin:4px auto 0; background:var(--tie); border-radius:50%; }
+.note { display:inline-block; max-width:44ch; margin:4px 0 0; padding:12px 20px; font:500 22px/1.15 Caveat,cursive; color:var(--ink);
+  background:var(--paper); rotate:1.2deg; box-shadow:0 8px 16px #0008; }
+.count { margin:14px 0 0; color:var(--paper); }
+
+.frame { container-type:inline-size; width:min(100%,860px,max(360px,92vh)); margin:auto; }
+.table { --r:35; --w:11; --mw:19; --pw:17; position:relative; height:92cqw; }
+.table.high { --r:36; --w:9.5; }
+/* chalk circle, diagonals and old stains */
+.chalk { position:absolute; left:50%; top:50%; width:calc(var(--r) * 2cqw); aspect-ratio:1; translate:-50% -50%; border-radius:50%;
+  border:2px solid #e8e4d840; transition:rotate 1.4s cubic-bezier(.6,0,.2,1); }
+.chalk::after { content:""; position:absolute; inset:5%; border-radius:50%; border:2px dashed #e8e4d830; }
+.line { position:absolute; left:5%; top:49%; width:90%; height:2px; background:#e8e4d830; rotate:43deg; transition:opacity .5s; }
+.line + .line { rotate:-43deg; }
+.focus .line { opacity:0; }
+.stain { position:absolute; width:14cqw; aspect-ratio:1; border-radius:50%; border:.7cqw solid #7a4a1c45; left:58%; top:4%; }
+.stain + .stain { left:12%; top:56%; width:11cqw; border-color:#7a4a1c30; }
+
+.pile { position:absolute; z-index:3; left:calc(var(--x) * 1%); top:calc(var(--y) * 1%); width:calc(var(--pw) * 1cqw); translate:-50% -50%; rotate:var(--tilt);
+  transition:left .55s, top .55s, opacity .4s, scale .3s, visibility .4s; }
+.stack { display:block; position:relative; aspect-ratio:var(--ratio); }
+.stack::before, .stack::after { content:""; position:absolute; inset:0; border-radius:7px; background:url("Tarokka/back.jpeg") center/cover;
+  box-shadow:0 6px 14px #000a; rotate:-7deg; transition:rotate .3s; }
+.stack::after { rotate:5deg; }
+.stack img { position:relative; z-index:1; width:100%; height:100%; object-fit:cover; border-radius:7px; box-shadow:0 8px 18px #000b; }
+.pile:hover { scale:1.07; }
+.pile:hover .stack::before { rotate:-13deg; }
+.pile:hover .stack::after { rotate:11deg; }
+.tape { position:relative; z-index:2; display:inline-block; margin-top:8px; padding:2px 10px; white-space:nowrap; rotate:-2deg;
+  font:400 clamp(15px,2.9cqw,25px) "Caveat Brush",cursive; color:var(--ink); background:#e4d6a8e6; }
+.tape small { display:block; font:clamp(11px,1.7cqw,14px) "Courier Prime",monospace; }
+.focus .pile { opacity:0; scale:.7; visibility:hidden; }
+.focus .pile.chosen { left:50%; top:50%; opacity:1; scale:1; visibility:visible; rotate:0deg; }
+.focus.dealt .pile.chosen { opacity:0; visibility:hidden; }
+.chosen .tape { opacity:0; }
+.centre { position:absolute; inset:0; display:grid; place-content:center; font:400 clamp(20px,4.5cqw,40px) "Caveat Brush",cursive; pointer-events:none; }
+
+.card { position:absolute; left:50%; top:50%; z-index:1; width:calc(var(--w) * 1cqw);
+  margin:calc(var(--w) * -.5cqw / var(--ratio)) 0 0 calc(var(--w) * -.5cqw); perspective:900px; opacity:0;
+  transform:rotate(calc(var(--a) - 170deg)) translateY(0) rotate(calc(170deg - var(--a))) scale(.6);
+  transition:transform .6s cubic-bezier(.55,0,.2,1) calc(var(--n) * 22ms), opacity .4s calc(.2s + var(--n) * 22ms), scale .25s; }
+.dealt .card { opacity:1; transform:rotate(var(--a)) translateY(calc(var(--r) * -1cqw)) rotate(calc(var(--a) * -1)) scale(1);
+  transition-delay:calc(var(--n) * 45ms), calc(var(--n) * 45ms), 0s; }
+.card.master { --w:var(--mw); z-index:2; transform:scale(.8); }
+.dealt .card.master { transform:scale(1); }
+.card:hover, .card:focus-visible { z-index:5; scale:1.2; }
+.flip { display:block; position:relative; aspect-ratio:var(--ratio); transform-style:preserve-3d; transition:transform .9s cubic-bezier(.3,.7,.2,1); }
+.flip img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:6px; backface-visibility:hidden; box-shadow:0 8px 16px #000b; }
+.flip .face { transform:rotateY(180deg); }
+.shown .flip { transform:rotateY(180deg); }
+.caption { min-height:40px; margin:4px 0; font:400 32px "Caveat Brush",cursive; }
+.back { padding:6px 18px; background:var(--tie); font:400 22px "Caveat Brush",cursive; rotate:-1deg; }
+[hidden] { display:none; }
+
+dialog { border:0; padding:24px; background:none; text-align:center; cursor:zoom-out; perspective:1000px; overflow:hidden; }
+dialog::backdrop { background:#0d0805f0; }
+.photo { display:inline-block; padding:12px 12px 8px; background:#e9e1cc; color:var(--ink); box-shadow:0 30px 60px #000;
+  rotate:-1.5deg; transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); }
+.photo img { display:block; width:min(72vw,42vh); aspect-ratio:var(--ratio); object-fit:cover; }
+.photo p { margin:8px 0 0; font:700 32px Caveat,cursive; }
+
+@media (max-width:600px) { .table { --r:39; --w:17; --mw:27; --pw:25; height:110cqw; } .table.high { --r:42; --w:13; } }
+@media (prefers-reduced-motion:reduce) { *, body::after, .dealt .card { transition:none !important; animation:none !important; } }
+</style>
+</head>
+<body>
+<div class="top">
+  <a href="index.html">Wróć do akt miasta</a>
+  <button type="button" class="test" id="test">Odkryj wszystkie (test)</button><!-- TEMPORARY -->
+</div>
+<h1>Kolekcja Johna Constantine’a</h1>
+<p class="note">Jeśli to czytasz, to grzebiesz w moich rzeczach. Patrzeć wolno. Tasować nie. J.C.</p>
+<p class="count" id="count"></p>
+<main class="frame"><div class="table" id="table">
+  <i class="stain"></i><i class="stain"></i><i class="line"></i><i class="line"></i><div class="chalk" id="chalk"></div><div class="centre" id="centre"></div>
+</div></main>
+<p class="caption" id="caption" aria-live="polite"></p>
+<button type="button" class="back" id="back" hidden>Odłóż na stół</button>
+<dialog id="viewer" aria-labelledby="viewerName">
+  <div class="photo" id="photo"><img id="viewerImg" alt=""><p id="viewerName"></p></div>
+</dialog>
+
+<script>
+/* ODKRYTE KARTY — file names without ".webp", e.g.
+   const REVEALED = ["1 - coins", "Warrior", "Raven"]; */
+const REVEALED = [];
+
+const suit = (title, of, key, x, y, tilt, file, master, names) => ({ title, x, y, tilt,
+  master: { id: file, name: master, hidden: `Mistrz ${of}, zakryty` },
+  cards: names.split(",").map((name, i) => ({ id: `${i + 1} - ${key}`, name, hidden: `${title} ${i + 1}, zakryta` })) });
+/* [file name, card name] */
+const HIGH = [["Artifact","Artefakt"],["Beast","Bestia"],["Broken One","Złamany"],["Dark Lord","Mroczny Władca"],["Donjon","Donżon"],
+  ["Seer","Jasnowidz"],["Ghost","Duch"],["Executioner","Wisielec"],["Horseman","Jeździec"],["Innocent","Niewinny"],
+  ["Marionette","Marionetka"],["Mists","Mgły"],["Raven","Kruk"],["Tempter","Kusicielka"]];
+const DECKS = [
+  suit("Miecze","mieczy","swords",18,19,"-5deg","Warrior","Wojownik","Mściciel,Paladyn,Żołnierz,Najemnik,Myrmidon,Berserker,Zakapturzony,Dyktator,Oprawca"),
+  suit("Monety","monet","coins",82,19,"4deg","Rogue","Łotrzyk","Zawadiaka,Filantrop,Handlarz,Kupiec,Cechmistrz,Żebrak,Złodziej,Poborca Podatków,Skąpiec"),
+  { title: "Wysoka Talia", x: 50, y: 49, tilt: "-2deg", cards: HIGH.map(([id, name]) => ({ id, name, hidden: "Karta zakryta" })) },
+  suit("Gwiazdy","gwiazd","stars",18,79,"3deg","Wizard","Czarodziej","Transmutator,Wróżbita,Zaklinacz,Abjurator,Elementalista,Inwokator,Iluzjonista,Nekromanta,Przywoływacz"),
+  suit("Glify","glifów","glyphs",82,79,"-4deg","Priest","Kapłan","Mnich,Misjonarz,Uzdrowiciel,Pasterz,Druid,Anarchista,Szarlatan,Biskup,Zdrajca")
+];
+
+const $ = (id) => document.getElementById(id);
+const src = (file) => "Tarokka/" + encodeURIComponent(file);
+const everyCard = (d) => d.master ? [d.master, ...d.cards] : d.cards;
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+const table = $("table");
+let revealAll = false, ticket = 0, chosen = null;
+const isOpen = (c) => revealAll || REVEALED.includes(c.id);
+const face = (c) => src(isOpen(c) ? c.id + ".webp" : "back.jpeg"); // hidden faces are never loaded
+
+/* piles on the table, and the counters */
+function refresh() {
+  DECKS.forEach((d) => {
+    const list = everyCard(d);
+    d.pile.querySelector("img").src = d.master ? face(d.master) : src("back.jpeg");
+    d.pile.querySelector("small").textContent = `${list.filter(isOpen).length} z ${list.length}`;
+  });
+  const all = DECKS.flatMap(everyCard);
+  $("count").textContent = `Wyciągnięte na światło: ${all.filter(isOpen).length} z ${all.length}`;
+}
+
+function paint(el, delay) {
+  const c = el.data;
+  if (isOpen(c) && !el.querySelector(".face"))
+    el.firstChild.insertAdjacentHTML("beforeend", `<img class="face" src="${face(c)}" alt="">`);
+  el.setAttribute("aria-label", isOpen(c) ? c.name : c.hidden);
+  setTimeout(() => el.classList.toggle("shown", isOpen(c)), delay);
+}
+
+function makeCard(c, angle, n, master) {
+  const el = document.createElement("button");
+  el.type = "button";
+  el.className = master ? "card master" : "card";
+  el.data = c;
+  el.style.setProperty("--a", angle + "deg");
+  el.style.setProperty("--n", n);
+  el.innerHTML = `<span class="flip"><img src="${src("back.jpeg")}" alt=""></span>`;
+  el.onpointerenter = el.onfocus = () => { $("caption").textContent = isOpen(c) ? c.name : c.hidden; };
+  el.onclick = () => {
+    if (!isOpen(c)) return el.onfocus();
+    $("viewerImg").src = face(c);
+    $("viewerImg").alt = $("viewerName").textContent = c.name;
+    $("viewer").showModal();
+  };
+  return el;
+}
+
+/* the chosen pile slides to the centre, then deals itself round the circle */
+function openDeck(d) {
+  const mine = ++ticket;
+  chosen = d;
+  d.pile.classList.add("chosen");
+  table.classList.add("focus");
+  table.classList.toggle("high", !d.master);
+  $("chalk").style.rotate = "140deg";
+  $("back").hidden = false;
+  $("back").focus({ preventScroll: true });
+  setTimeout(() => {
+    if (mine !== ticket) return;
+    const list = d.cards.map((c, i) => makeCard(c, i * 360 / d.cards.length, i + 1));
+    if (d.master) list.unshift(makeCard(d.master, 0, 0, true));
+    table.append(...list);
+    $("centre").textContent = d.master ? "" : d.title;
+    table.offsetWidth;
+    table.classList.add("dealt");
+    list.forEach((el, i) => paint(el, 700 + i * 70));
+  }, calm.matches ? 0 : 550);
+}
+
+function closeDeck() {
+  if (!chosen) return;
+  const mine = ++ticket, d = chosen;
+  chosen = null;
+  table.classList.remove("dealt");
+  $("chalk").style.rotate = "0deg";
+  $("centre").textContent = $("caption").textContent = "";
+  $("back").hidden = true;
+  setTimeout(() => {
+    d.pile.classList.remove("chosen");
+    if (mine !== ticket) return;
+    table.querySelectorAll(".card").forEach((el) => el.remove());
+    table.classList.remove("focus", "high");
+    setTimeout(() => d.pile.focus({ preventScroll: true }), 450);
+  }, calm.matches ? 0 : 750);
+}
+
+DECKS.forEach((d) => {
+  d.pile = document.createElement("button");
+  d.pile.type = "button";
+  d.pile.className = "pile";
+  d.pile.style.cssText = `--x:${d.x};--y:${d.y};--tilt:${d.tilt}`;
+  d.pile.innerHTML = `<span class="stack"><img alt=""></span><span class="tape">${d.title}<small></small></span>`;
+  d.pile.onclick = () => {
+    if (chosen) return;
+    table.querySelectorAll(".card").forEach((el) => el.remove());
+    openDeck(d);
+  };
+  table.append(d.pile);
+});
+
+$("back").onclick = closeDeck;
+addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("viewer").open) closeDeck(); });
+
+/* TEMPORARY test button: delete this block and the button above */
+$("test").onclick = () => {
+  revealAll = !revealAll;
+  $("test").textContent = revealAll ? "Zakryj ponownie (test)" : "Odkryj wszystkie (test)";
+  table.querySelectorAll(".card").forEach((el, i) => paint(el, i * 60));
+  refresh();
+};
+
+$("viewer").onpointermove = (e) => {
+  if (calm.matches) return;
+  $("photo").style.setProperty("--ry", (e.clientX / innerWidth - .5) * 20 + "deg");
+  $("photo").style.setProperty("--rx", (.5 - e.clientY / innerHeight) * 14 + "deg");
+};
+$("viewer").onclick = () => $("viewer").close();
+
+const probe = new Image();
+probe.onload = () => document.documentElement.style.setProperty("--ratio", probe.naturalWidth / probe.naturalHeight);
+probe.src = src("back.jpeg");
+refresh();
+</script>
+</body>
+</html>
