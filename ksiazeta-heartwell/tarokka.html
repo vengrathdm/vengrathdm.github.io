@@ -18,7 +18,7 @@ body::after { content:""; position:fixed; inset:-20%; pointer-events:none; z-ind
 a { color:var(--paper); }
 button { font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; }
 :focus-visible { outline:2px dashed var(--chalk); outline-offset:5px; }
-.top { display:flex; justify-content:space-between; gap:10px; max-width:1000px; margin:auto; }
+.top { position:fixed; z-index:12; top:10px; left:clamp(8px,3vw,40px); display:flex; justify-content:flex-start; gap:10px; margin:0; }
 .top a { display:inline-block; padding:8px 16px; color:#e7d4a9; text-decoration:none; text-transform:uppercase; letter-spacing:.12em; font:400 16px "Voltaire",sans-serif; border:1px solid #b99a61; background:linear-gradient(135deg,#21150dd9,#080604e8); box-shadow:0 4px 14px #0009,inset 0 0 0 2px #b99a6122; rotate:-1deg; transition:background .2s, color .2s, transform .2s; }
 .top a:hover { color:#fff0c8; background:#604326; transform:translateY(-2px); }
 .test { border:1px dashed var(--paper); padding:3px 12px; }
@@ -97,7 +97,7 @@ dialog button { margin-top:12px; padding:6px 18px; background:var(--tie); font:4
 @media (max-width:900px) {
   .layout { grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr); gap:8px; height:100%; margin:0; }
   .sidebar { padding-top:0; }
-  .top { margin:0 0 8px; }
+  .top { top:8px; left:8px; }
   .sidebar-left { order:0; }
   .frame { order:1; height:100%; }
   .sidebar-left h1 { font-size:clamp(26px,5.5vw,42px); }
@@ -115,9 +115,9 @@ dialog button { margin-top:12px; padding:6px 18px; background:var(--tie); font:4
 </style>
 </head>
 <body>
+<div class="top"><a href="index.html">Wróć do akt miasta</a></div>
 <div class="layout">
   <aside class="sidebar sidebar-left">
-    <div class="top"><a href="index.html">Wróć do akt miasta</a></div>
     <h1>Kolekcja Johna Constantine’a</h1>
     <p class="count" id="count"></p>
     <p class="note">Jeśli to czytasz, to grzebiesz w moich rzeczach. Patrzeć wolno. Tasować nie. J.C.</p>
