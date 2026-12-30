@@ -8,7 +8,7 @@
 <style>
 :root { --chalk:#e8e4d8; --paper:#d8c9a3; --ink:#221b14; --tie:#a3161a; --ratio:.625; }
 * { box-sizing:border-box; }
-body { margin:0; min-height:100vh; padding:18px clamp(8px,3vw,40px) 50px; color:var(--chalk); text-align:center; font:16px "Voltaire",sans-serif;
+body { margin:0; width:100%; height:100svh; min-height:0; overflow:hidden; padding:10px clamp(8px,3vw,40px); color:var(--chalk); text-align:center; font:16px "Voltaire",sans-serif;
   background:linear-gradient(#130b06a8,#130b06b8),url("Tarokka/desk.jpg") center center / cover fixed no-repeat; }
 /* cigarette haze */
 body::after { content:""; position:fixed; inset:-20%; pointer-events:none; z-index:9; opacity:.5;
@@ -29,15 +29,15 @@ h1::after { content:""; display:block; width:min(60%,420px); height:6px; margin:
   clip-path:polygon(2% 5%,7% 3%,12% 5%,18% 2%,24% 4%,31% 2%,38% 5%,45% 2%,52% 4%,59% 2%,66% 5%,73% 2%,80% 4%,87% 2%,94% 5%,98% 3%,97% 12%,99% 20%,97% 29%,99% 38%,97% 47%,99% 56%,97% 65%,99% 74%,96% 82%,98% 92%,92% 95%,85% 93%,78% 97%,70% 94%,63% 97%,55% 94%,47% 97%,39% 94%,31% 97%,23% 94%,15% 97%,8% 94%,3% 97%,4% 88%,2% 80%,4% 71%,2% 62%,4% 53%,2% 44%,4% 35%,2% 26%,4% 17%); }
 .count { margin:14px 0 0; color:var(--paper); }
 
-.layout { display:grid; grid-template-columns:minmax(190px,250px) minmax(0,1fr); align-items:start; gap:clamp(18px,2.4vw,36px); width:100%; max-width:none; margin:24px auto 0; }
-.sidebar { min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding-top:clamp(12px,5vh,58px); }
+.layout { display:grid; grid-template-columns:minmax(190px,250px) minmax(0,1fr); align-items:center; gap:clamp(18px,2.4vw,36px); width:100%; height:100%; min-height:0; max-width:none; margin:0 auto; }
+.sidebar { min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding-top:0; }
 .sidebar-left h1 { margin:0; font:400 clamp(27px,3vw,48px)/1.08 "Voltaire",sans-serif; rotate:-1.5deg; }
 .sidebar-left h1::after { content:""; display:block; width:80%; height:5px; margin:9px auto 0; background:var(--tie); border-radius:50%; }
 .sidebar-left .count { margin:20px 0 0; }
 .sidebar-left .note { max-width:34ch; margin:30px 0 0; }
 .sidebar-left .back { align-self:center; margin:22px 0 0; }
 .frame { width:100%; max-width:none; min-width:0; margin:0; }
-.table { container-type:inline-size; width:min(100%, calc((100svh - 170px) / .92)); margin:0 auto; --r:35; --w:11; --mw:19; --pw:17; position:relative; height:92cqw; }
+.table { container-type:inline-size; width:min(100%, calc((100svh - 30px) / .92)); margin:0 auto; --r:35; --w:11; --mw:19; --pw:17; position:relative; height:92cqw; }
 .table.high { --r:36; --w:9.5; }
 /* chalk circle, diagonals and old stains */
 .chalk { position:absolute; left:50%; top:50%; width:calc(var(--r) * 2cqw); aspect-ratio:1; translate:-50% -50%; border-radius:50%;
@@ -81,7 +81,7 @@ h1::after { content:""; display:block; width:min(60%,420px); height:6px; margin:
 .flip img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:6px; backface-visibility:hidden; box-shadow:0 8px 16px #000b; }
 .flip .face { transform:rotateY(180deg); }
 .shown .flip { transform:rotateY(180deg); }
-.caption { display:table; min-height:40px; max-width:min(94%,760px); margin:10px auto 14px; padding:9px 22px 11px; color:#332313; font:400 clamp(20px,3vw,29px)/1.2 "Voltaire",sans-serif; background:linear-gradient(135deg,#ead9ae,#cdb783 48%,#e7d4a4); filter:drop-shadow(0 5px 8px #0009); clip-path:polygon(2% 5%,8% 2%,15% 5%,23% 2%,31% 5%,39% 2%,47% 5%,55% 2%,63% 5%,71% 2%,79% 5%,87% 2%,95% 5%,98% 2%,97% 17%,99% 29%,97% 42%,99% 55%,97% 68%,99% 81%,96% 95%,88% 92%,80% 97%,72% 93%,64% 97%,56% 93%,48% 97%,40% 93%,32% 97%,24% 93%,16% 97%,8% 93%,3% 97%,4% 82%,2% 68%,4% 54%,2% 40%,4% 26%); }
+.caption { position:fixed; z-index:8; left:50%; bottom:4px; translate:-50% 0; display:table; min-height:40px; max-width:min(94%,760px); margin:10px auto 14px; padding:9px 22px 11px; color:#332313; font:400 clamp(20px,3vw,29px)/1.2 "Voltaire",sans-serif; background:linear-gradient(135deg,#ead9ae,#cdb783 48%,#e7d4a4); filter:drop-shadow(0 5px 8px #0009); clip-path:polygon(2% 5%,8% 2%,15% 5%,23% 2%,31% 5%,39% 2%,47% 5%,55% 2%,63% 5%,71% 2%,79% 5%,87% 2%,95% 5%,98% 2%,97% 17%,99% 29%,97% 42%,99% 55%,97% 68%,99% 81%,96% 95%,88% 92%,80% 97%,72% 93%,64% 97%,56% 93%,48% 97%,40% 93%,32% 97%,24% 93%,16% 97%,8% 93%,3% 97%,4% 82%,2% 68%,4% 54%,2% 40%,4% 26%); }
 .back { padding:6px 18px; background:var(--tie); font:400 22px "Voltaire",sans-serif; rotate:-1deg; }
 [hidden] { display:none; }
 
@@ -95,29 +95,29 @@ dialog p { font:400 34px "Voltaire",sans-serif; margin:20px 0 0; }
 dialog button { margin-top:12px; padding:6px 18px; background:var(--tie); font:400 22px "Voltaire",sans-serif; }
 
 @media (max-width:900px) {
-  .layout { grid-template-columns:minmax(0,1fr); gap:12px; margin-top:18px; }
+  .layout { grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr); gap:8px; height:100%; margin:0; }
   .sidebar { padding-top:0; }
+  .top { margin:0 0 8px; }
   .sidebar-left { order:0; }
   .frame { order:1; }
-  .sidebar-left h1 { font-size:clamp(30px,7vw,48px); }
-  .sidebar-left .count { margin-top:10px; }
-  .sidebar-left .note { max-width:44ch; margin-top:18px; }
-  .sidebar-left .back { margin-top:12px; }
-  .table { width:min(100%, calc((100svh - 250px) / .92)); }
+  .sidebar-left h1 { font-size:clamp(26px,5.5vw,42px); }
+  .sidebar-left .count { margin-top:5px; }
+  .sidebar-left .note { max-width:44ch; margin-top:8px; padding:10px 18px; font-size:17px; }
+  .sidebar-left .back { margin-top:8px; }
+  .frame { min-height:0; display:grid; place-items:center; }
+  .table { width:min(100%, calc((100svh - 205px) / 1.1)); }
 }
 @media (max-width:600px) {
-  .table { width:min(100%, calc((100svh - 270px) / 1.1)); --r:39; --w:17; --mw:27; --pw:25; height:110cqw; }
+  .table { width:min(100%, calc((100svh - 185px) / 1.1)); --r:39; --w:17; --mw:27; --pw:25; height:110cqw; }
   .table.high { --r:42; --w:13; }
 }
 @media (prefers-reduced-motion:reduce) { *, body::after, .dealt .card { transition:none !important; animation:none !important; } }
 </style>
 </head>
 <body>
-<div class="top">
-  <a href="index.html">Wróć do akt miasta</a>
-</div>
 <div class="layout">
   <aside class="sidebar sidebar-left">
+    <div class="top"><a href="index.html">Wróć do akt miasta</a></div>
     <h1>Kolekcja Johna Constantine’a</h1>
     <p class="count" id="count"></p>
     <p class="note">Jeśli to czytasz, to grzebiesz w moich rzeczach. Patrzeć wolno. Tasować nie. J.C.</p>
