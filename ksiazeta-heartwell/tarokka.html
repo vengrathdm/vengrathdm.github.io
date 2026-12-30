@@ -85,14 +85,33 @@ h1::after { content:""; display:block; width:min(60%,420px); height:6px; margin:
 .back { padding:6px 18px; background:var(--tie); font:400 22px "Voltaire",sans-serif; rotate:-1deg; }
 [hidden] { display:none; }
 
-dialog { border:0; padding:24px; background:none; text-align:center; cursor:zoom-out; perspective:1000px; overflow:hidden; }
+dialog { position:fixed; inset:0; width:100vw; max-width:none; height:100svh; max-height:none; margin:0; padding:0; border:0; background:#0d0805f0; color:var(--ink); cursor:zoom-out; overflow:hidden; }
 dialog::backdrop { background:#0d0805f0; }
-.relic { position:relative; margin:auto; width:min(80vw,46vh); aspect-ratio:var(--ratio); border-radius:14px; overflow:hidden;
-  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); box-shadow:0 0 0 1px var(--tie),0 30px 70px #000; }
-.relic img { width:100%; height:100%; object-fit:cover; }
-.relic::after { content:""; position:absolute; inset:0; mix-blend-mode:soft-light; background:radial-gradient(circle at var(--x,30%) var(--y,20%),#fff,transparent 55%); }
-dialog p { font:400 34px "Voltaire",sans-serif; margin:20px 0 0; }
-dialog button { margin-top:12px; padding:6px 18px; background:var(--tie); font:400 22px "Voltaire",sans-serif; }
+.viewer-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(280px,34vw); width:100%; height:100%; min-height:0; }
+.viewer-stage { display:flex; flex-direction:column; align-items:center; justify-content:center; min-width:0; min-height:0; padding:28px; cursor:zoom-out; }
+.relic { position:relative; flex:0 1 auto; margin:0; width:min(100%, calc((100svh - 110px) * var(--ratio))); max-height:calc(100svh - 110px); aspect-ratio:var(--ratio); border-radius:14px; overflow:hidden;
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); box-shadow:0 0 0 1px var(--tie),0 30px 70px #000; cursor:default; }
+.relic img { display:block; width:100%; height:100%; object-fit:contain; }
+.relic::after { content:""; position:absolute; inset:0; pointer-events:none; mix-blend-mode:soft-light; background:radial-gradient(circle at var(--x,30%) var(--y,20%),#fff,transparent 55%); }
+.viewer-name { max-width:100%; margin:18px 0 0; color:var(--chalk); font:400 clamp(24px,3vw,36px)/1.15 "Voltaire",sans-serif; text-align:center; }
+.viewer-close { margin-top:14px; padding:7px 20px; background:var(--tie); color:var(--chalk); font:400 22px "Voltaire",sans-serif; cursor:pointer; }
+.viewer-copy { min-width:0; height:100%; max-height:100%; overflow-y:auto; overscroll-behavior:contain; padding:clamp(24px,3vw,44px) clamp(20px,2.6vw,38px); color:#332313; text-align:left; font:400 19px/1.55 "Voltaire",sans-serif;
+  background:linear-gradient(112deg,#b99d6d,#e7d6aa 14%,#d7c292 52%,#eadbb5 100%); box-shadow:-12px 0 34px #0008,inset 8px 0 18px #6c4a2526; border-left:1px solid #f1dfb2; scrollbar-width:thin; scrollbar-color:#76502b #c4aa78; }
+.viewer-copy h3 { margin:0 0 18px; padding-bottom:12px; border-bottom:2px solid #78532d88; font:400 28px/1.15 "Voltaire",sans-serif; }
+.viewer-copy p { margin:0 0 1em; }
+.viewer-copy::-webkit-scrollbar { width:11px; }
+.viewer-copy::-webkit-scrollbar-track { background:#c4aa78; border-left:1px solid #98774c; }
+.viewer-copy::-webkit-scrollbar-thumb { background:linear-gradient(90deg,#654322,#a47a43,#654322); border:2px solid #c4aa78; border-radius:8px; }
+.viewer-copy::-webkit-scrollbar-thumb:hover { background:#4d3018; }
+@media (max-width:700px) {
+  .viewer-layout { grid-template-columns:minmax(0,1fr) minmax(145px,40vw); }
+  .viewer-stage { padding:14px 8px; }
+  .viewer-copy { padding:20px 14px; font-size:16px; }
+  .viewer-copy h3 { font-size:23px; }
+  .viewer-name { font-size:22px; }
+  .viewer-close { font-size:18px; }
+  .relic { width:min(100%, calc((100svh - 100px) * var(--ratio))); max-height:calc(100svh - 100px); }
+}
 
 @media (max-width:900px) {
   .layout { grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr); gap:8px; height:100%; margin:0; }
@@ -129,9 +148,17 @@ dialog button { margin-top:12px; padding:6px 18px; background:var(--tie); font:4
 </div>
 <p class="caption" id="caption" aria-live="polite"></p>
 <dialog id="viewer" aria-labelledby="viewerName">
-  <div class="relic" id="relic"><img id="viewerImg" alt=""></div>
-  <p id="viewerName"></p>
-  <button type="button">Odłóż kartę</button>
+  <div class="viewer-layout">
+    <section class="viewer-stage" id="viewerStage">
+      <div class="relic" id="relic"><img id="viewerImg" alt=""></div>
+      <h2 class="viewer-name" id="viewerName"></h2>
+      <button class="viewer-close" id="viewerClose" type="button">Odłóż kartę</button>
+    </section>
+    <aside class="viewer-copy" tabindex="0" aria-label="Opis karty">
+      <h3 id="viewerCopyTitle">Opis karty</h3>
+      <div id="viewerCopy"></div>
+    </aside>
+  </div>
 </dialog>
 
 <script src="Tarokka/revealed.js"></script>
@@ -205,6 +232,8 @@ function makeCard(c, angle, n, master) {
     $("viewerImg").src = face(c);
     $("viewerImg").alt = c.name;
     $("viewerName").textContent = c.label || c.name;
+    $("viewerCopyTitle").textContent = c.label || c.name;
+    $("viewerCopy").textContent = c.description || "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vitae justo sed neque consequat consequat. Integer at lectus vel erat posuere blandit. Sed euismod, arcu at tincidunt luctus, massa sem fermentum mi, vitae feugiat lorem sapien sed risus.\n\nPraesent commodo, nibh sed posuere tincidunt, neque nisl malesuada erat, vitae facilisis lorem magna sed justo. Donec ac lectus non erat consequat interdum. Curabitur a turpis vel augue dignissim suscipit.\n\nVestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Mauris non massa vitae erat viverra volutpat. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.\n\nAliquam erat volutpat. Proin tincidunt, justo quis blandit convallis, sem lorem dictum velit, vitae sollicitudin nibh nulla a neque.";
     $("viewer").showModal();
   };
   return el;
@@ -277,7 +306,8 @@ $("viewer").onpointermove = (e) => {
   [["--x", x * 100 + "%"], ["--y", y * 100 + "%"], ["--ry", (x - .5) * 18 + "deg"], ["--rx", (.5 - y) * 14 + "deg"]]
     .forEach(([k, v]) => relic.style.setProperty(k, v));
 };
-$("viewer").onclick = () => $("viewer").close();
+$("viewerClose").onclick = () => $("viewer").close();
+$("viewer").onclick = (e) => { if (e.target === $("viewer") || e.target === $("viewerStage")) $("viewer").close(); };
 
 const probe = new Image();
 probe.onload = () => document.documentElement.style.setProperty("--ratio", probe.naturalWidth / probe.naturalHeight);
