@@ -19,7 +19,7 @@ window.TAROKKA_REVEALED = [
   // "7 - swords",
   // "8 - swords",
   // "9 - swords",
-   "Warrior",
+  // "Warrior",
 
   // MONETY
   // "1 - coins",
@@ -31,7 +31,7 @@ window.TAROKKA_REVEALED = [
   // "7 - coins",
   // "8 - coins",
   // "9 - coins",
-   "Rogue",
+   //"Rogue",
 
   // WYSOKA TALIA
   // "Artifact",
@@ -59,7 +59,7 @@ window.TAROKKA_REVEALED = [
   // "7 - stars",
   // "8 - stars",
   // "9 - stars",
-   "Wizard",
+  // "Wizard",
 
   // GLIFY
   // "1 - glyphs",
@@ -71,5 +71,5 @@ window.TAROKKA_REVEALED = [
   // "7 - glyphs",
   // "8 - glyphs",
   // "9 - glyphs",
-   "Priest",
+  // "Priest",
 ];
