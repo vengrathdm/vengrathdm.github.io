@@ -11,7 +11,7 @@ on:
       - feat/orient-express-vengrath-ui
       - refactor/vengrath-ui-self-contained
     paths:
-      - "vengrath-ui/**"
+      - "design/vengrath-ui/**"
       - ".github/workflows/vengrath-ui-build.yml"
 
 permissions:
@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: vengrath-ui
+        working-directory: design/vengrath-ui
     steps:
       - name: Check out branch
         uses: actions/checkout@v4
@@ -33,7 +33,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: vengrath-ui/package-lock.json
+          cache-dependency-path: design/vengrath-ui/package-lock.json
       - name: Install build dependencies
         run: npm ci
       - name: Generate the self-contained theme distribution

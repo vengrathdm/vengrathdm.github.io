@@ -26,7 +26,7 @@ jobs:
           RELATIONSHIPS_B64: ${{ github.event.client_payload.relationships_b64 }}
           GOALS_B64: ${{ github.event.client_payload.goals_b64 }}
           EVENT_TYPE: ${{ github.event.action }}
-          TARGET_PATH: ${{ github.event.client_payload.target_path || (github.event.action == 'update_goals' && 'goals/dane.json') || 'the-dragons-due/Mapa-Relacji/data/relationships.json' }}
+          TARGET_PATH: ${{ github.event.client_payload.target_path || (github.event.action == 'update_goals' && 'app/goals/dane.json') || 'campaign/the-dragons-due/Mapa-Relacji/data/relationships.json' }}
         run: |
           python3 - <<'PY'
           import base64
@@ -35,23 +35,19 @@ jobs:
           from pathlib import Path
 
           allowed_targets = {
-              "the-dragons-due/Mapa-Relacji/data/relationships.json",
-              "ksiazeta-heartwell/HeartwellRelationshipMap/data/relationships.json",
-              "goals/dane.json",
-              "legends-of-barovia/Wątki-w-Barovii/data/relationships.json",
-              "arcanum/Notatki/data/relationships.json",
-              "swiatynia-pierwotnego-zla/Notatki/data/relationships.json",
-              "odyssey/Notatki/data/relationships.json",
-              "irensberg/Notatki/data/relationships.json",
-              "drakkenheim/Notatki/data/relationships.json",
-              "dungeons-of-drakkenheim/Notatki/data/relationships.json",
-              "blood-red-snow-white/Notatki/data/relationships.json",
-              "rise-of-tiamat/Notatki/data/relationships.json",
-              "tor-o-gon/Notatki/data/relationships.json",
-              "domain-of-delight/Notatki/data/relationships.json",
-              "curse-of-strahd/Notatki/data/relationships.json",
-              "bereft/Notatki/data/relationships.json",
-              "kyrrahs-adventure/Notatki/data/relationships.json",
+              "campaign/the-dragons-due/Mapa-Relacji/data/relationships.json",
+              "campaign/ksiazeta-heartwell/HeartwellRelationshipMap/data/relationships.json",
+              "app/goals/dane.json",
+              "campaign/legends-of-barovia/Wątki-w-Barovii/data/relationships.json",
+              "campaign/arcanum/Notatki/data/relationships.json",
+              "campaign/swiatynia-pierwotnego-zla/Notatki/data/relationships.json",
+              "campaign/odyssey/Notatki/data/relationships.json",
+              "campaign/irensberg/Notatki/data/relationships.json",
+              "campaign/drakkenheim/Notatki/data/relationships.json",
+              "campaign/dungeons-of-drakkenheim/Notatki/data/relationships.json",
+              "campaign/blood-red-snow-white/Notatki/data/relationships.json",
+              "campaign/rise-of-tiamat/Notatki/data/relationships.json",
+              "campaign/curse-of-strahd/Notatki/data/relationships.json",
           }
           target_path = os.environ.get("TARGET_PATH", "")
           if target_path not in allowed_targets:
@@ -70,7 +66,7 @@ jobs:
 
           if not isinstance(parsed, dict):
               raise SystemExit("Expected a JSON object")
-          if target_path == "goals/dane.json":
+          if target_path == "app/goals/dane.json":
               if not isinstance(parsed.get("tasks"), list) or not isinstance(parsed.get("cash"), list) or not isinstance(parsed.get("goals"), list):
                   raise SystemExit("Goals JSON must contain tasks, cash and goals arrays")
           elif not isinstance(parsed.get("entities"), list) or not isinstance(parsed.get("relationships"), list):

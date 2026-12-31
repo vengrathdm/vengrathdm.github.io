@@ -9,7 +9,7 @@ on:
     paths:
       - '**'
       - '!.github/**'
-      - '!desktop-tools/**'
+      - '!app/playlist-transcriber-desktop/**'
       - '!build-reports/**'
       - '!dist/**'
       - '!README.md'
@@ -48,7 +48,7 @@ jobs:
           fi
 
           changed="$(git diff --name-only "$BEFORE_SHA" "$HEAD_SHA")"
-          if grep -qE '^vengrath-ui/' <<< "$changed"; then
+          if grep -qE '^design/vengrath-ui/' <<< "$changed"; then
             echo "vengrath_ui=true" >> "$GITHUB_OUTPUT"
           else
             echo "vengrath_ui=false" >> "$GITHUB_OUTPUT"
@@ -61,7 +61,7 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: |
-            vengrath-ui/package-lock.json
+            design/vengrath-ui/package-lock.json
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
@@ -70,17 +70,17 @@ jobs:
       # Rebuild it only when its source changes; static-site edits reuse that distribution.
       - name: Install Vengrath UI dependencies
         if: steps.changes.outputs.vengrath_ui == 'true'
-        working-directory: vengrath-ui
+        working-directory: design/vengrath-ui
         run: npm ci
 
       - name: Build Vengrath UI from the repository theme sources
         if: steps.changes.outputs.vengrath_ui == 'true'
-        working-directory: vengrath-ui
+        working-directory: design/vengrath-ui
         run: npm run build
 
 
       - name: Assemble public site
-        run: node scripts/build-pages.mjs
+        run: node core/scripts/build-pages.mjs
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
