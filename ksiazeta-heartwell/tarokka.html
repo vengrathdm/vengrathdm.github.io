@@ -99,8 +99,9 @@ dialog::backdrop { background:#0d0805f0; }
   background:linear-gradient(112deg,#b99d6d,#e7d6aa 14%,#d7c292 52%,#eadbb5 100%);
   clip-path:polygon(3% 0,10% 1.2%,16% .2%,23% 1.4%,31% .4%,39% 1.5%,47% .3%,55% 1.2%,63% .2%,71% 1.4%,79% .3%,87% 1.2%,94% .2%,98% 3%,97% 10%,99% 17%,97.5% 25%,99% 33%,97.5% 41%,99% 49%,97.5% 57%,99% 65%,97% 73%,99% 81%,97% 89%,98% 96%,92% 98.5%,84% 97%,76% 99%,68% 97.5%,60% 99%,52% 97.5%,44% 99%,36% 97.5%,28% 99%,20% 97.5%,12% 99%,5% 97%,2% 93%,3% 85%,1% 77%,2.5% 69%,1% 61%,2.5% 53%,1% 45%,2.5% 37%,1% 29%,2.5% 21%,1% 13%);
   filter:drop-shadow(-12px 0 18px #0009); scrollbar-width:thin; scrollbar-color:#76502b #c4aa78; }
-.viewer-copy h3 { margin:0 0 18px; padding-bottom:12px; border-bottom:2px solid #78532d88; font:400 28px/1.15 "Voltaire",sans-serif; }
+.viewer-copy h3 { color:rgb(136, 31, 31); margin:0 0 18px; padding-bottom:12px; border-bottom:2px solid #78532d88; font:400 28px/1.15 "Voltaire",sans-serif; }
 .viewer-copy p { margin:0 0 1em; }
+.viewer-copy .found-location { color:rgb(35, 30, 45); }
 .viewer-copy::-webkit-scrollbar { width:11px; }
 .viewer-copy::-webkit-scrollbar-track { background:#c4aa78; border-left:1px solid #98774c; }
 .viewer-copy::-webkit-scrollbar-thumb { background:linear-gradient(90deg,#654322,#a47a43,#654322); border:2px solid #c4aa78; border-radius:8px; }
@@ -254,6 +255,225 @@ const HIGH_READINGS = {
  Raven:["Ukryta wiedza, wiadomość i nieoczekiwana pomoc","Wiedza lub wsparcie nadejdą z nieoczekiwanego źródła. Zwróć uwagę na znaki, zbiegi okoliczności i niedoceniane osoby.","Fałszywy trop lub zniekształcona wiadomość. Weryfikuj przekaz, zanim mu zaufasz."],
  Tempter:["Pokusa, kompromis i cena łatwej drogi","Pragnienie może skłonić cię do porzucenia zasad. Rozpoznaj, czego naprawdę chcesz i kto korzysta z twojej słabości.","Odzyskujesz kontrolę nad pokusą albo demaskujesz manipulatora. Uwolnienie wymaga uczciwego uznania własnego udziału w problemie."]
 };
+const CARD_FINDS = {
+  "Artifact": [
+    "przy Relikcie o Znaczeniu",
+    "Relikt pozostaje osią przepowiedni, choć jego prawdziwa natura nie została jeszcze ustalona."
+  ],
+  "Beast": [
+    "przy Helenie Corvus",
+    "Jej żarłoczna natura i niepohamowany instynkt ucieleśniają Bestię."
+  ],
+  "Broken One": [
+    "przy Matthiasie Ravencrofcie",
+    "Jego rozdarcie i utrata własnego człowieczeństwa odpowiadają symbolice Złamanego."
+  ],
+  "Dark Lord": [
+    "przy Percivalu Sinclairze",
+    "Jego samotna władza i niszczący wpływ czynią go Mrocznym Władcą."
+  ],
+  "Donjon": [
+    "przy Isadorze Crane",
+    "Jej kontrola nad pacjentami i zamkniętym światem szpitali odzwierciedla uwięzienie Donżonu."
+  ],
+  "Seer": [
+    "przy Sabine Kessler",
+    "Jej przenikliwość i zdolność dostrzegania ukrytych zależności odpowiadają Jasnowidzowi."
+  ],
+  "Ghost": [
+    "przy Johnie Constantine’ie",
+    "Jako badacz spraw okultystycznych wiąże teraźniejszość z sekretami, które nie chcą odejść."
+  ],
+  "Executioner": [
+    "przy Javercie Crane’ie",
+    "Jego rola sędziego i egzekutora prawa łączy kartę z wyrokiem oraz karą."
+  ],
+  "Horseman": [
+    "przy starym dworcu kolejowym poza Heartwell",
+    "Dworzec wyznacza próg podróży w nieznane, z którego nie każdy powraca."
+  ],
+  "Innocent": [
+    "przy pierwszej osobie, której bohaterowie pomogą bezinteresownie",
+    "To ktoś bezbronny lub ufny, kogo dobroć bohaterów może ochronić przed wykorzystaniem."
+  ],
+  "Marionette": [
+    "przy publicznej marionetce Vivienne",
+    "Puppet jest widocznym narzędziem cudzej woli, pozbawionym własnej sprawczości."
+  ],
+  "Mists": [
+    "w pierwszym pojeździe, do którego wejdzie drużyna",
+    "To właśnie w jego wnętrzu bohaterowie odkryją Mgły i przekroczą granicę znanego świata."
+  ],
+  "Raven": [
+    "przy Janie Karskim",
+    "Aptekarz skrywa wiedzę i może przekazywać wiadomości, których znaczenie nie jest od razu oczywiste."
+  ],
+  "Tempter": [
+    "przy Vivienne Duskmere",
+    "Vivienne wykorzystuje pragnienia innych, kusząc ich obietnicą spełnienia."
+  ],
+  "1 - swords": [
+    "w gabinecie Javerta w Żelaznym Sądzie",
+    "To miejsce, w którym osobista potrzeba odpłaty może przybrać formę bezwzględnego wymierzania sprawiedliwości."
+  ],
+  "2 - swords": [
+    "w koszarach Konstabularu",
+    "Przysięga, dyscyplina i służba wyznaczają codzienność tych, którzy mają stać na straży porządku."
+  ],
+  "3 - swords": [
+    "na placu ćwiczeń Arsenału Ashcroftów",
+    "Żołnierska dyscyplina i przygotowanie do walki są tu ważniejsze niż indywidualne ambicje."
+  ],
+  "4 - swords": [
+    "w sali ekspozycyjnej uzbrojenia w posiadłości Ashcroftów",
+    "Broń staje się tu zarówno towarem, jak i symbolem siły, którą można wynająć."
+  ],
+  "5 - swords": [
+    "w koszarach straży Korony",
+    "Myrmidon symbolizuje bezwzględną lojalność wobec dowódcy i gotowość do walki w jego imieniu."
+  ],
+  "6 - swords": [
+    "przy warowni Czerwonych Fartuchów na targowisku",
+    "Berserker odzwierciedla furię i przemoc, które pozwalają tej grupie utrzymywać kontrolę nad ulicami."
+  ],
+  "7 - swords": [
+    "przy ukrytym wejściu do podziemnego schronienia Nienazwanych",
+    "Zakapturzony działa z ukrycia, a jego siła tkwi w anonimowości i nieprzewidywalności."
+  ],
+  "8 - swords": [
+    "w komnacie naczelnika Zakładu Karnego w Heartwell",
+    "Dyktator symbolizuje władzę opartą na rozkazie, kontroli i karaniu nieposłuszeństwa."
+  ],
+  "9 - swords": [
+    "w salach przesłuchań pod Żelaznym Sądem",
+    "Oprawca uosabia cierpienie zadawane z premedytacją w imię wymuszenia posłuszeństwa."
+  ],
+  "1 - coins": [
+    "przy Nicolu Vennie",
+    "Jego spryt i umiejętność wyszukiwania okazji pozwalają mu obracać cudzymi potrzebami w zysk."
+  ],
+  "2 - coins": [
+    "przy Stephanie Salazar",
+    "Jej troska o klientów pokazuje, że zasoby i wpływy można wykorzystywać do realnej pomocy."
+  ],
+  "3 - coins": [
+    "w Palazzo Marchetti",
+    "To miejsce, w którym spotykają się handel, gościnność i wymiana dóbr."
+  ],
+  "4 - coins": [
+    "w kantorze rozliczeniowym rodziny Falcone",
+    "Kupiec symbolizuje handel oparty na kalkulacji, umowach i poszukiwaniu korzystnej wymiany."
+  ],
+  "5 - coins": [
+    "w siedzibie Gildii Aptekarskiej",
+    "Cechmistrz reprezentuje rzemiosło, wspólne standardy i interes ludzi utrzymujących się ze swojej pracy."
+  ],
+  "6 - coins": [
+    "w kwaterach robotniczych przy Suszarni",
+    "Żebrak przypomina o niepewności materialnego losu i o tych, którym brakuje podstawowych zasobów."
+  ],
+  "7 - coins": [
+    "w magazynie Ossuary pod targowiskiem Apetorii",
+    "Złodziej symbolizuje zysk zdobywany poza prawem i przepływ dóbr ukryty przed wzrokiem miasta."
+  ],
+  "8 - coins": [
+    "w biurze długów rodziny Kurogane",
+    "Poborca Podatków przypomina o ciężarze należności i władzy, jaką wierzyciel sprawuje nad dłużnikiem."
+  ],
+  "9 - coins": [
+    "w prywatnym skarbcu posiadłości Reyesów",
+    "Skąpiec gromadzi bogactwo, lecz nie potrafi użyć go ani dzielić się nim bez lęku przed stratą."
+  ],
+  "1 - stars": [
+    "w laboratorium eksperymentalnym Gabinetu Ciszy",
+    "Transmutator symbolizuje eksperymentowanie z granicami materii, pamięci i ludzkiej tożsamości."
+  ],
+  "2 - stars": [
+    "w Czytelni Karskiego",
+    "Wróżbita łączy wiedzę z interpretacją znaków i dostrzeganiem możliwych dróg przyszłości."
+  ],
+  "3 - stars": [
+    "w pracowniach kreowania snów Salonu Aurelii",
+    "Zaklinacz kształtuje cudze doświadczenia za pomocą wyobraźni i subtelnego wpływu."
+  ],
+  "4 - stars": [
+    "w zapieczętowanym archiwum dowodów Konstabularu",
+    "Abjurator chroni wiedzę i zabezpiecza ją przed tymi, którzy chcieliby ją wykorzystać."
+  ],
+  "5 - stars": [
+    "przy kompleksie przemysłowych pieców w Apetorii",
+    "Elementalista czerpie moc z żywiołów, które mogą zarówno tworzyć, jak i niszczyć."
+  ],
+  "6 - stars": [
+    "w Warsztacie Poniżej",
+    "Inwokator przywołuje siły, których źródło i konsekwencje mogą wykraczać poza ludzkie zrozumienie."
+  ],
+  "7 - stars": [
+    "w Pawilonie Nokturnu",
+    "Iluzjonista zaciera granicę między tym, co prawdziwe, a tym, co jedynie wygląda wiarygodnie."
+  ],
+  "8 - stars": [
+    "w komorze ekstrakcji pamięci Gabinetu Ciszy",
+    "Nekromanta przekracza naturalne granice, próbując zachować lub odzyskać to, co powinno odejść."
+  ],
+  "9 - stars": [
+    "w komnacie rytualnej pod miejscem spotkań Fraternitas Cieni",
+    "Przywoływacz otwiera drogę istotom i siłom spoza zwykłego porządku świata."
+  ],
+  "1 - glyphs": [
+    "przy odosobnionym klasztorze w Erozji",
+    "Mnich symbolizuje wycofanie ze świata, samodyscyplinę i poszukiwanie wewnętrznej równowagi."
+  ],
+  "2 - glyphs": [
+    "w głównej sali kazań Kościoła Jasnego",
+    "Misjonarz niesie naukę innym, lecz karta przypomina też o odpowiedzialności za wypowiadane słowa."
+  ],
+  "3 - glyphs": [
+    "na oddziale leczniczym Bezsennych Sal",
+    "Uzdrowiciel wiąże się z troską, diagnozą i powolnym przywracaniem równowagi."
+  ],
+  "4 - glyphs": [
+    "w schronieniu Ocalonych",
+    "Pasterz zapewnia opiekę tym, którzy potrzebują bezpieczeństwa, nie odbierając im własnego głosu."
+  ],
+  "5 - glyphs": [
+    "przy prastarym gaju za murami Heartwell",
+    "Druid reprezentuje więź z naturą, jej cyklami i siłami starszymi od miejskiego porządku."
+  ],
+  "6 - glyphs": [
+    "w podziemnej sali zebrań Nienazwanych",
+    "Anarchista kwestionuje narzucony porządek i gotów jest zburzyć go, gdy staje się narzędziem ucisku."
+  ],
+  "7 - glyphs": [
+    "przy ulicznej lecznicy sprzedającej fałszywe lekarstwa",
+    "Szarlatan wykorzystuje cudzą nadzieję, podsuwając pozorne rozwiązania zamiast prawdziwej pomocy."
+  ],
+  "8 - glyphs": [
+    "w Katedrze św. Bazylego",
+    "Biskup uosabia autorytet religijny, hierarchię i odpowiedzialność za wspólnotę wiernych."
+  ],
+  "9 - glyphs": [
+    "w prywatnym konfesjonale Katedry św. Bazylego",
+    "Zdrajca łamie zaufanie tam, gdzie powierzane są najgłębiej skrywane sekrety."
+  ],
+  "Warrior": [
+    "przy dowódcy Arsenału Ashcroftów",
+    "Wojownik uosabia odwagę, dyscyplinę i siłę podporządkowaną konkretnemu celowi."
+  ],
+  "Rogue": [
+    "przy Rocco Ossuarym",
+    "Łotrzyk wykorzystuje spryt, kontakty i okazje, by zdobyć przewagę oraz osobisty zysk."
+  ],
+  "Wizard": [
+    "przy Mikhailu Bierozovie",
+    "Czarodziej symbolizuje wiedzę i ambicję poznawczą, ale też niebezpieczeństwo przekraczania granic w imię eksperymentu."
+  ],
+  "Priest": [
+    "przy Madame Aurelii Desuenos",
+    "Kapłan wiąże się z przewodnictwem i troską o cudze potrzeby, choć jego autorytet może również budować zależność."
+  ]
+};
+
 function cardReading(c) {
   let symbol, upright, reversed, family;
   if (MASTERS[c.id]) {
@@ -269,7 +489,9 @@ function cardReading(c) {
     [symbol,upright,reversed] = LOW_READINGS[suit][rank - 1];
     family = ({swords:"Miecze",coins:"Monety",stars:"Gwiazdy",glyphs:"Glify"})[suit];
   }
-  return `<p><strong>Symbolika — ${family}:</strong> ${symbol}.</p><p><strong>W pozycji prostej:</strong> ${upright}</p><p><strong>W pozycji odwróconej:</strong> ${reversed}</p><p><em>Odczyt ogólny. Znaczenie zależy również od pytania, pozycji w rozkładzie i kart sąsiednich.</em></p>`;
+  const found = CARD_FINDS[c.id];
+  const foundHtml = found ? `<p><span class="found-location">Karta znaleziona ${esc(found[0])}.</span> ${esc(found[1])}</p>` : "";
+  return `${foundHtml}<p><strong>Symbolika — ${family}:</strong> ${symbol}.</p><p><strong>W pozycji prostej:</strong> ${upright}</p><p><strong>W pozycji odwróconej:</strong> ${reversed}</p><p><em>Odczyt ogólny. Znaczenie zależy również od pytania, pozycji w rozkładzie i kart sąsiednich.</em></p>`;
 }
 
 const DECKS = [
