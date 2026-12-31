@@ -570,8 +570,8 @@ function makeCard(c, angle, n, master) {
     viewer.getAnimations().forEach((a) => a.cancel());
     window.viewerMotion = [
       relic.animate([
-        { transform: `translate(${dx}px,${dy}px) scale(${sx},${sy})` },
-        { transform: "translate(0,0) scale(1,1)" }
+        { translate: `${dx}px ${dy}px`, scale: `${sx} ${sy}` },
+        { translate: "0px 0px", scale: "1 1" }
       ], { duration, easing, fill: "both" }),
       copy.animate([
         { transform: `translateX(${Math.max(window.innerWidth, copy.getBoundingClientRect().width)}px)` },
