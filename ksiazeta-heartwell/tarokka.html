@@ -519,7 +519,8 @@ const face = (c) => src(isOpen(c) ? c.id + ".webp" : "back.jpeg"); // hidden fac
 function refresh() {
   DECKS.forEach((d) => {
     const list = everyCard(d);
-    d.pile.querySelector("img").src = d.master ? face(d.master) : src("back.jpeg");
+    const pileTopCard = d.master || (d.title === "Wysoka Talia" ? d.cards.find((c) => c.id === "Dark Lord") : null);
+    d.pile.querySelector("img").src = pileTopCard && isOpen(pileTopCard) ? face(pileTopCard) : src("back.jpeg");
     d.pile.querySelector("small").textContent = `${list.filter(isOpen).length} z ${list.length}`;
   });
   const all = DECKS.flatMap(everyCard);
