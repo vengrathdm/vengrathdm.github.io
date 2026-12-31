@@ -592,8 +592,11 @@ function openDeck(d) {
   $("back").focus({ preventScroll: true });
   setTimeout(() => {
     if (mine !== ticket) return;
-    const list = d.cards.map((c, i) => makeCard(c, i * 360 / d.cards.length, i + 1));
-    if (d.master) list.unshift(makeCard(d.master, 0, 0, true));
+    const highMaster = d.title === "Wysoka Talia" ? d.cards.find((c) => c.id === "Dark Lord") : null;
+    const master = d.master || highMaster;
+    const cards = highMaster ? d.cards.filter((c) => c !== highMaster) : d.cards;
+    const list = cards.map((c, i) => makeCard(c, i * 360 / cards.length, i + 1));
+    if (master) list.unshift(makeCard(master, 0, 0, true));
     table.append(...list);
     $("centre").textContent = d.master ? "" : d.title;
     table.offsetWidth;
