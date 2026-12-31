@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kolekcja Johna Constantine’a — Książęta Heartwell</title>
 <link href="https://fonts.googleapis.com/css2?family=Voltaire&display=swap" rel="stylesheet">
+<script>
+if (window.self !== window.top || new URLSearchParams(location.search).has("embedded")) {
+  document.documentElement.classList.add("is-embedded");
+}
+</script>
 <style>
 :root { --chalk:#e8e4d8; --paper:#d8c9a3; --ink:#221b14; --tie:#a3161a; --ratio:.625; }
 * { box-sizing:border-box; -webkit-user-select:none; user-select:none; -webkit-user-drag:none; }
@@ -19,6 +24,7 @@ a { color:var(--paper); }
 button { font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; }
 :focus-visible { outline:2px dashed var(--chalk); outline-offset:5px; }
 .top { position:fixed; z-index:12; top:10px; left:clamp(8px,3vw,40px); display:flex; justify-content:flex-start; gap:10px; margin:0; }
+.is-embedded .top { display:none; }
 .top a { display:inline-block; padding:8px 16px; color:#e7d4a9; text-decoration:none; text-transform:uppercase; letter-spacing:.12em; font:400 16px "Voltaire",sans-serif; border:1px solid #b99a61; background:linear-gradient(135deg,#21150dd9,#080604e8); box-shadow:0 4px 14px #0009,inset 0 0 0 2px #b99a6122; rotate:-1deg; transition:background .2s, color .2s, transform .2s; }
 .top a:hover { color:#fff0c8; background:#604326; transform:translateY(-2px); }
 .test { border:1px dashed var(--paper); padding:3px 12px; }

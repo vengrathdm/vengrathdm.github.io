@@ -10,6 +10,7 @@ const pageTitles = {
   "page-sessions": "Zapiski z kampanii",
   "page-map": "Mapa Heartwell",
   "page-relationships": "Mapa Relacji",
+  "page-tarokka": "Tarokka",
 };
 
 function showPageFromHash() {
