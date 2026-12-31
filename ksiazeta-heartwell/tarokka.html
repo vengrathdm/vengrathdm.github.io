@@ -474,6 +474,8 @@ const CARD_FINDS = {
   ]
 };
 
+const esc = (value) => String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
 function cardReading(c) {
   let symbol, upright, reversed, family;
   if (MASTERS[c.id]) {
