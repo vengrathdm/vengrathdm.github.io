@@ -1,0 +1,76 @@
+/* Design tokens — In Lieu of Dementlieu (Heroic Faerûn Sapphire, Gold & Ivory) */
+:root {
+  /* Surfaces */
+  --bg-deep: #09101f;
+  --bg-surface: #111c33;
+  --bg-elevated: #1a2947;
+  --bg-vignette: #060b16;
+
+  /* Ink & Metals */
+  --ivory: #f1e8d6;
+  --ivory-soft: #cfc4ae;
+  --dim: #9aa6bd;
+  --gold: #d6a449;
+  --gold-bright: #f3cf7c;
+  --gold-dim: #8f6b2c;
+  --azure: #3f84c7;
+  --azure-bright: #7ec2ff;
+  --crimson: #a8283b;
+  --crimson-deep: #6b1522;
+  --emerald: #2d7d64;
+
+  /* Sunlit Vellum / Parchment */
+  --parchment-bg: #efe2c6;
+  --parchment-alt: #e4d4b2;
+  --parchment-ink: #241b15;
+  --parchment-muted: #5b4a3c;
+  --parchment-navy: #1d3b66;
+  --parchment-red: #8c2030;
+
+  /* Typography */
+  --font-display: 'Cinzel', 'Cormorant SC', Georgia, serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-mono: 'Courier Prime', monospace;
+
+  /* Motion & Layout */
+  --ease: cubic-bezier(.65, 0, .35, 1);
+  --ease-out: cubic-bezier(.22, .7, .25, 1);
+  --nav-clearance: calc(116px + env(safe-area-inset-bottom, 0px));
+  --rail-width: clamp(68px, 7.6vw, 114px);
+}
+
+/* Shared torn-vellum parchment surface */
+.parchment-slip {
+  position: relative;
+  color: var(--parchment-ink);
+  background-color: var(--parchment-bg);
+  background-image:
+    radial-gradient(ellipse at 50% 42%, rgba(255, 250, 238, .38), rgba(112, 84, 46, .24) 100%),
+    repeating-linear-gradient(115deg, rgba(120, 92, 52, .035) 0 2px, transparent 2px 7px),
+    repeating-linear-gradient(25deg, rgba(60, 42, 22, .025) 0 1px, transparent 1px 5px);
+  box-shadow: 0 22px 48px rgba(3, 8, 20, .75), inset 0 0 24px rgba(145, 108, 56, .22);
+  clip-path: polygon(
+    0% 1.4%, 13% 0%, 31% 1.2%, 52% 0%, 77% 1.4%, 94% 0%, 100% 1.5%,
+    99.3% 50%, 100% 98.5%, 83% 100%, 61% 98.6%, 36% 100%, 14% 98.5%, 0% 100%
+  );
+}
+
+.parchment-slip--alt {
+  background-color: var(--parchment-alt);
+}
+
+/* Shared gold-rimmed crimson wax pin */
+.wax-pin {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #f4cf7c 0%, #c88f32 52%, #593b0e 100%);
+  border: 1px solid rgba(255, 238, 190, .82);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, .78);
+  pointer-events: none;
+  z-index: 3;
+}

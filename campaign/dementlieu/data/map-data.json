@@ -1,0 +1,104 @@
+{
+  "bounds": { "width": 1408, "height": 768 },
+  "regions": [
+    {
+      "name": "Enklawa Port-a-Lucine",
+      "color": "#f3cf7c",
+      "description": "Złociste miasto kanałów, oper i maskarad, które wyłoniło się z mgły na środku Półksiężycowej Zatoki, rzucając wyzwanie prawom Wybrzeża Mieczy.",
+      "coords": [[260, 410], [450, 430], [485, 620], [310, 665], [225, 540]]
+    },
+    {
+      "name": "Szmaragdowy Las Gwiazd",
+      "color": "#2d7d64",
+      "description": "Pradawna puszcza na wschód od wybrzeża, pełna świetlistych polan i kręgów druidów strzegących równowagi Splotu.",
+      "coords": [[350, 820], [560, 860], [580, 1180], [340, 1210], [290, 990]]
+    },
+    {
+      "name": "Góry Złotej Mgły",
+      "color": "#7ec2ff",
+      "description": "Północne pasmo ośnieżonych szczytów, w których ukryto zapomnianą krasnoludzką kuźnię oraz obserwatorium astrolabium.",
+      "coords": [[555, 420], [720, 480], [735, 1080], [575, 1030], [535, 700]]
+    },
+    {
+      "name": "Zatoka Złudzeń",
+      "color": "#3f84c7",
+      "description": "Wody szlaku żeglugowego między Waterdeep a wyspą Enklawy, patrolowane przez iluzoryczne syreny i szafirowe fregaty.",
+      "coords": [[110, 120], [460, 130], [500, 390], [160, 385]]
+    }
+  ],
+  "trail": [
+    [185, 290],
+    [290, 355],
+    [365, 520],
+    [420, 695],
+    [445, 960],
+    [625, 760],
+    [390, 560]
+  ],
+  "locations": [
+    {
+      "name": "Port-a-Lucine · Wyspa Maskarady",
+      "category": "Stolica Enklawy",
+      "tone": "gold",
+      "coords": [365, 525],
+      "description": "Marmurowa metropolia mostów i złotych iglic. Za fasadą dworskiego blasku kryje się Rada Blasku oraz Wielki Pałac Chateaufaux.",
+      "sessions": ["III", "IV", "IX", "X"]
+    },
+    {
+      "name": "Wielka Opera nad Kanałem",
+      "category": "Scena i Intrygi",
+      "tone": "crimson",
+      "coords": [330, 585],
+      "description": "Świątynia muzyki, pod którą drużyna odkryła maszynę rezonansową kradnącą wspomnienia widzów.",
+      "sessions": ["V", "VI"]
+    },
+    {
+      "name": "Przystań Złotego Albatrosa",
+      "category": "Brama z Waterdeep",
+      "tone": "azure",
+      "coords": [185, 290],
+      "description": "Południowy przyczółek na Wybrzeżu Mieczy, z którego bohaterowie wypłynęli w mgłę na spotkanie z nieznaną flotą.",
+      "sessions": ["I", "II", "III"]
+    },
+    {
+      "name": "Most Luster",
+      "category": "Arena Pojedynków",
+      "tone": "gold",
+      "coords": [415, 675],
+      "description": "Kamienny łuk łączący wyspę z lądem, na którym Vesper pokonał mistrza szermierki Rady Blasku.",
+      "sessions": ["VI"]
+    },
+    {
+      "name": "Polana Srebrnego Kręgu",
+      "category": "Sanktuarium Druidów",
+      "tone": "emerald",
+      "coords": [445, 960],
+      "description": "Serce Szmaragdowego Lasu. Tutaj Orion i Kaelen poznali prawdę o kotwicy wysysającej Splot Mystry.",
+      "sessions": ["VII"]
+    },
+    {
+      "name": "Kuźnia Wiecznego Paleniska",
+      "category": "Twierdza Krasnoludów",
+      "tone": "gold",
+      "coords": [625, 760],
+      "description": "Wysokogórska kuźnia w Górach Złotej Mgły, gdzie Torin wykuł Pieczęć Rozdzielenia.",
+      "sessions": ["VIII"]
+    },
+    {
+      "name": "Cieśnina Szklanego Węża",
+      "category": "Morskie Zagrożenie",
+      "tone": "crimson",
+      "coords": [310, 220],
+      "description": "Wzburzony pas wód na zachodzie, strzeżony przez kolosalnego morskiego węża z iluzorycznego kryształu.",
+      "sessions": ["III"]
+    },
+    {
+      "name": "Zwierciadlany Tron",
+      "category": "Finałowa Cytadela",
+      "tone": "crimson",
+      "coords": [395, 495],
+      "description": "Lewitująca szafirowa wieża w sercu wyspy — cel ostatecznego szturmu bohaterów w Akt IV.",
+      "sessions": ["X"]
+    }
+  ]
+}

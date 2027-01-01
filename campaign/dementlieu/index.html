@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#09101f">
+  <title>In Lieu of Dementlieu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/core/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/sections.css">
+  <link rel="stylesheet" href="./css/dossier.css">
+  <link rel="stylesheet" href="./css/arkana.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.170.0/build/three.module.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="motes" aria-hidden="true"></canvas>
+  <button type="button" id="ambienceBtn" aria-pressed="false">AKORD HARFY</button>
+  <div id="chronProgress" aria-hidden="true"></div>
+
+  <main>
+    <!-- I. WSTĘP -->
+    <section class="view on" id="intro">
+      <div class="hero-stage">
+        <div class="hero-backdrop" aria-hidden="true"></div>
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1 class="hero-title">In Lieu of <span>Dementlieu</span></h1>
+            <p class="hero-lead">
+              Gdy złocista mgła zakotwiczyła widmowe Port-a-Lucine u wybrzeży Waterdeep, sześcioro bohaterów Faerûnu ruszyło przez Zatokę Złudzeń, by zerwać maski Rady Blasku i ocalić Splot Mystry przed wieczną maskaradą.
+            </p>
+            <aside class="decree-slip parchment-slip" aria-label="List żelazny Zamaskowanych Lordów">
+              <div class="wax-pin" aria-hidden="true"></div>
+              <p class="decree-slip__quote" tabindex="0">
+                „Na mocy pieczęci Waterdeep powierza się drużynie zbadanie
+                <span class="gilded-cipher">wyspy Port-a-Lucine i jej Zwierciadlanego Tronu</span>.
+                Ktokolwiek odkryje, jak
+                <span class="gilded-cipher">Rada Blasku wysysa Splot z Wybrzeża Mieczy</span>,
+                ten ocali oba światy przed
+                <span class="gilded-cipher">uwięzieniem w wiecznym karnawale</span>.”
+              </p>
+              <span class="decree-slip__seal">Glejt Zamaskowanych Lordów · Wskaż, aby odczytać szyfr</span>
+            </aside>
+          </div>
+          <figure class="hero-emblem">
+            <div class="astrolabe-halo" aria-hidden="true"></div>
+            <img src="./res/graphics/hero-emblem.jpg" alt="Złota maska karnawału nad mosiężnym astrolabium i mieczem słonecznym" width="440" height="580" decoding="async">
+            <figcaption>Pieczęć Maskarady i Splotu · Wybrzeże Mieczy</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- II. BOHATEROWIE -->
+    <section class="view" id="postaci">
+      <div class="postaci-wrap">
+        <h2>Drużyna Bohaterów</h2>
+      </div>
+      <div class="acc" id="acc"></div>
+      <section id="characterDisplay" class="character-display" hidden aria-live="polite"></section>
+    </section>
+
+    <!-- III. KRONIKA -->
+    <section class="view" id="kronika">
+      <div class="chron">
+        <h2>Kronika wyprawy</h2>
+        <div id="chron"></div>
+      </div>
+    </section>
+
+    <!-- IV. MAPA -->
+    <section class="view" id="mapa">
+      <div class="section-head">
+        <h2>Mapa Wybrzeża i Enklawy</h2>
+        <p>Stół kartografa z terytoriami Wybrzeża Mieczy, Zatoką Złudzeń oraz szlakiem drużyny od Waterdeep aż po Zwierciadlany Tron.</p>
+      </div>
+      <div class="cartographer-table">
+        <div class="table-frame">
+          <span class="brass-rivet brass-rivet--tl" aria-hidden="true"></span>
+          <span class="brass-rivet brass-rivet--tr" aria-hidden="true"></span>
+          <span class="brass-rivet brass-rivet--bl" aria-hidden="true"></span>
+          <span class="brass-rivet brass-rivet--br" aria-hidden="true"></span>
+
+          <div id="dementlieuMap" class="campaign-map" aria-label="Interaktywna mapa Wybrzeża i Enklawy Dementlieu"></div>
+
+          <div class="brass-plaques" role="toolbar" aria-label="Warstwy mapy">
+            <button type="button" class="brass-plaque is-active" data-layer="regions" aria-pressed="true">Regiony</button>
+            <button type="button" class="brass-plaque is-active" data-layer="trail" aria-pressed="true">Szlak</button>
+            <button type="button" class="brass-plaque is-active" data-layer="locations" aria-pressed="true">Miejsca</button>
+            <button type="button" id="mapResetView" class="brass-plaque brass-plaque--reset">Cały obszar</button>
+          </div>
+
+          <aside id="mapInspector" class="dispatch-slip parchment-slip" aria-live="polite">
+            <div class="wax-pin" aria-hidden="true"></div>
+            <div class="dispatch-slip__rubric">Zapisek kartografa z Candlekeep</div>
+            <h3 id="mapLocTitle">Port-a-Lucine</h3>
+            <p id="mapLocCategory" class="dispatch-slip__cat">Stolica Enklawy</p>
+            <p id="mapLocDesc" class="dispatch-slip__desc">Wybierz punkt na mapie, aby odczytać notatki wyprawy i przejść do powiązanych sesji.</p>
+            <div id="mapLocSessions" class="dispatch-slip__sessions"></div>
+            <div class="dispatch-legend">
+              <span><i class="leg-mark leg-mark--gold"></i>Szlak i sojusznicy</span>
+              <span><i class="leg-mark leg-mark--azure"></i>Wybrzeże Mieczy</span>
+              <span><i class="leg-mark leg-mark--crimson"></i>Zagrożenia i intrygi</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- V. ARCHIWUM / STATUS -->
+    <section class="view" id="status">
+      <div class="section-head">
+        <h2>Stan kampanii</h2>
+        <p>Królewski rejestr wyprawy w toku, aktywne wątki Faerûnu, stronnictwa Port-a-Lucine oraz losy sześciorga śmiałków.</p>
+      </div>
+      <div class="case-table">
+        <article class="verdict-scroll parchment-slip">
+          <div class="wax-pin" aria-hidden="true"></div>
+          <div class="rubber-stamp" aria-hidden="true">W toku · Akt IV</div>
+          <h3>Finał przed Zwierciadlanym Tronem</h3>
+          <p class="verdict-scroll__lead">
+            Po zdobyciu trzech Kluczy Horyzontu i wykuciu Pieczęci Rozdzielenia w Górach Złotej Mgły drużyna wznieciła Bunt Złotych Masek w Port-a-Lucine. Przed bohaterami ostatni szturm na lewitującą cytadelę Rady Blasku.
+          </p>
+          <p class="verdict-scroll__ledger">Sześcioro bohaterów 9. poziomu · Dziesięć zapisanych sesji · Cztery akty kroniki · Los Waterdeep i Enklawy na szali</p>
+        </article>
+
+        <div class="slips-spread">
+          <section class="intel-slip intel-slip--left parchment-slip">
+            <div class="wax-pin" aria-hidden="true"></div>
+            <h3>Wątki do rozstrzygnięcia</h3>
+            <ul class="ink-list">
+              <li data-tone="crimson"><strong>Prawdziwa tożsamość Księżnej Saidry</strong><span>Dlaczego władczyni Port-a-Lucine przemawia trzema głosami i zna przeszłość rodu Vespera?</span></li>
+              <li data-tone="gold"><strong>Pieczęć Rozdzielenia</strong><span>Czy rytuał Torina i Kaelena zdoła zamknąć wyłom mgły bez utraty niewinnych mieszkańców wyspy?</span></li>
+              <li data-tone="emerald"><strong>Przymierze Szmaragdowego Lasu</strong><span>Druidzi obiecali wsparcie w chwili, gdy na niebie nad zatoką rozbłyśnie Złota Zorza.</span></li>
+              <li><strong>Skradzione wspomnienia z Wielkiej Opery</strong><span>Urna Zapomnianych Imion wciąż czeka w skarbcu pod sceną na bezpieczne otwarcie.</span></li>
+            </ul>
+          </section>
+
+          <section class="intel-slip intel-slip--right parchment-slip parchment-slip--alt">
+            <div class="wax-pin" aria-hidden="true"></div>
+            <h3>Stronnictwa i sojusznicy</h3>
+            <ul class="faction-ink-list">
+              <li data-tone="gold"><strong>Zamaskowani Lordowie Waterdeep</strong><em>Patroni wyprawy</em><p>Zapewniają glejty, okręty i wywiad Harfiarzy u wejścia do Zatoki Złudzeń.</p></li>
+              <li data-tone="crimson"><strong>Rada Blasku</strong><em>Antagoniści</em><p>Arystokratyczna kabała z Port-a-Lucine pragnąca wchłonąć Wybrzeże Mieczy w wieczny bal.</p></li>
+              <li data-tone="emerald"><strong>Krąg Srebrnego Lasu</strong><em>Strażnicy Splotu</em><p>Druidzi i zwiadowcy pilnujący, by zakotwiczenie Enklawy nie rozdarło magii Północy.</p></li>
+              <li><strong>Bunt Złotych Masek</strong><em>Sprzymierzeńcy w mieście</em><p>Rzemieślnicy, bardowie i zbuntowani szermierze Port-a-Lucine walczący u boku drużyny.</p></li>
+            </ul>
+          </section>
+        </div>
+
+        <section class="intel-slip intel-slip--roll parchment-slip">
+          <div class="wax-pin" aria-hidden="true"></div>
+          <h3>Drużyna</h3>
+          <ul id="statusRoster" class="parchment-roster" aria-live="polite"></ul>
+        </section>
+
+        <section class="intel-slip intel-slip--timeline parchment-slip parchment-slip--alt">
+          <div class="wax-pin" aria-hidden="true"></div>
+          <h3>Przebieg czterech aktów</h3>
+          <ol class="ink-timeline">
+            <li><span class="ink-timeline__num">Akt I</span><strong>Złota Mgła nad Waterdeep</strong><small>Sesje I–III · Ukończony</small></li>
+            <li><span class="ink-timeline__num">Akt II</span><strong>Maskarada w Port-a-Lucine</strong><small>Sesje IV–VI · Ukończony</small></li>
+            <li><span class="ink-timeline__num">Akt III</span><strong>Szmaragdowy Las i Kuźnia</strong><small>Sesje VII–VIII · Ukończony</small></li>
+            <li class="is-active"><span class="ink-timeline__num">Akt IV</span><strong>Wielki Finał Karnawału</strong><small>Sesje IX–X · W toku</small></li>
+          </ol>
+        </section>
+      </div>
+    </section>
+
+    <!-- VI. ARKANA (3D SKARBIEC) -->
+    <section class="view" id="arkana">
+      <div class="arkana-eclipse-halo" aria-hidden="true"></div>
+      <canvas id="arkanaCanvas" aria-label="Interaktywny skarbiec 3D artefaktów"></canvas>
+      <div class="arkana-mist" aria-hidden="true"></div>
+      <div class="arkana-mist b" aria-hidden="true"></div>
+
+      <aside class="arkana-sidebar">
+        <h2>Skarbiec Arkanów <span>Dementlieu</span></h2>
+        <div class="arkana-stamp" id="arkanaCount">Odkryte · 0 / 0</div>
+        <p class="arkana-note parchment-slip">
+          <span class="wax-pin" aria-hidden="true"></span>
+          Wybierz unoszącą się kategorię, aby przywołać jej relikty. Kliknij odpieczętowany artefakt, by obracać go w pełnym świetle i przeczytać zapiski z Candlekeep.
+          <span class="arkana-note__seal">— Archiwum Wybrzeża Mieczy</span>
+        </p>
+        <button type="button" class="arkana-back" id="arkanaBackBtn" hidden>Powrót do skarbca</button>
+      </aside>
+
+      <div id="arkanaLabels" aria-hidden="true"></div>
+      <p class="arkana-caption parchment-slip" id="arkanaCaption" aria-live="polite"></p>
+      <p class="arkana-status-msg" id="arkanaStatusMsg">Otwieranie skarbca…</p>
+
+      <section class="arkana-inspector" id="arkanaInspector" hidden aria-label="Inspekcja artefaktu">
+        <button type="button" class="arkana-inspector-close" id="arkanaCloseInspector">Zamknij akta</button>
+        <p class="arkana-inspector-hint">Przeciągnij, aby obrócić · Kółko myszy przybliża</p>
+        <aside class="arkana-viewer-copy parchment-slip" tabindex="0">
+          <span class="arkana-rubber-stamp" id="arkanaViewerStamp">Rzadki</span>
+          <h3 id="arkanaViewerTitle">Artefakt</h3>
+          <p class="arkana-viewer-subtitle" id="arkanaViewerSubtitle"></p>
+          <div id="arkanaViewerBody"></div>
+        </aside>
+      </section>
+    </section>
+  </main>
+
+  <nav id="nav" aria-label="Nawigacja kampanii"></nav>
+  <div id="curtain" aria-hidden="true"></div>
+
+  <script src="/core/vendor/leaflet/leaflet.js"></script>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

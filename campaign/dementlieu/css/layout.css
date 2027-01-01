@@ -1,0 +1,334 @@
+/* Base layout, global chrome, curtain transition, and royal seal navigation */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  scrollbar-width: none;
+}
+
+* {
+  scrollbar-width: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  background: var(--bg-deep);
+  color: var(--ivory);
+  font: 400 1.2rem/1.75 var(--font-serif);
+  padding-top: env(safe-area-inset-top, 0px);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+img {
+  -webkit-user-drag: none;
+}
+
+/* Subtle archival grain overlay */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: .1;
+  mix-blend-mode: overlay;
+  background-image:
+    repeating-radial-gradient(circle at 17% 23%, #fff 0 .5px, transparent .6px 3px),
+    repeating-radial-gradient(circle at 83% 71%, #000 0 .6px, transparent .7px 4px);
+}
+
+/* Ambient golden stardust canvas */
+#motes {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+main {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+}
+
+.view {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 6svh 6vw var(--nav-clearance);
+  visibility: hidden;
+  opacity: 0;
+  overscroll-behavior-y: contain;
+}
+
+.view.on {
+  visibility: visible;
+  opacity: 1;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: .05em;
+  line-height: 1.12;
+}
+
+h2 {
+  font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+  margin-bottom: 1rem;
+  color: var(--ivory);
+}
+
+h2::after {
+  content: "";
+  display: block;
+  width: 8.5rem;
+  height: 1.5px;
+  margin-top: .75rem;
+  background: linear-gradient(90deg, var(--gold) 0%, var(--azure) 58%, transparent 100%);
+}
+
+a {
+  color: var(--gold-bright);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 1.5px dashed var(--gold-bright);
+  outline-offset: 5px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.meta {
+  font-family: var(--font-mono);
+  font-size: .8rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+/* Campaign crest / ambient badge top-right */
+#ambienceBtn {
+  position: fixed;
+  top: calc(1rem + env(safe-area-inset-top, 0px));
+  right: 1.4rem;
+  z-index: 45;
+  padding: .3rem .1rem;
+  font-family: var(--font-mono);
+  font-size: .76rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--dim);
+  border-bottom: 1px solid rgba(214, 164, 73, .45);
+  transition: color .25s ease, border-color .25s ease;
+}
+
+#ambienceBtn:hover,
+#ambienceBtn[aria-pressed="true"] {
+  color: var(--gold-bright);
+  border-color: var(--gold-bright);
+}
+
+body:has(#postaci.is-dossier) #ambienceBtn {
+  display: none;
+}
+
+/* Chronicle scroll progress bar */
+#chronProgress {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  height: 2.5px;
+  z-index: 46;
+  background: linear-gradient(90deg, var(--azure), var(--gold-bright));
+  transform: scaleX(0);
+  transform-origin: left;
+  display: none;
+}
+
+/* Bottom royal medallion navigation */
+#nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+  justify-content: center;
+  gap: clamp(.6rem, 2.6vw, 2rem);
+  padding: 2rem 1rem calc(1.1rem + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(
+    0deg,
+    rgba(6, 11, 22, .97) 0%,
+    rgba(9, 16, 31, .88) 32%,
+    rgba(9, 16, 31, .52) 64%,
+    transparent 100%
+  );
+}
+
+.seal {
+  display: grid;
+  justify-items: center;
+  gap: .45rem;
+  padding: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: .1em;
+  font-size: .88rem;
+  color: var(--dim);
+  transition: color .35s ease;
+}
+
+.seal i {
+  width: 3.45rem;
+  height: 3.45rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-size: 1.25rem;
+  color: #161d2f;
+  background: radial-gradient(circle at 32% 28%, #f7dc94 0%, var(--gold) 48%, #7d571d 100%);
+  border: 1.5px solid rgba(255, 240, 198, .55);
+  box-shadow:
+    inset 0 0 0 4px rgba(13, 25, 48, .28),
+    inset 0 2px 6px rgba(255, 255, 255, .35),
+    0 6px 16px rgba(0, 0, 0, .72);
+  filter: saturate(.45) brightness(.72);
+  transition: transform .45s var(--ease), filter .45s ease, box-shadow .45s ease;
+}
+
+.seal:hover i,
+.seal[aria-current="true"] i {
+  transform: translateY(-.45rem) scale(1.08);
+  filter: none;
+  box-shadow:
+    inset 0 0 0 4px rgba(29, 59, 102, .35),
+    0 0 22px rgba(214, 164, 73, .42),
+    0 8px 18px rgba(0, 0, 0, .82);
+}
+
+.seal[aria-current="true"],
+.seal:hover {
+  color: var(--ivory);
+}
+
+/* Curtain wipe transition bars */
+#curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+}
+
+#curtain b {
+  flex: 1;
+  background: #070d1b;
+  transform: scaleX(0);
+  transform-origin: left;
+  will-change: transform;
+  position: relative;
+}
+
+#curtain b::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 78%, rgba(214, 164, 73, .45));
+}
+
+@media (max-width: 680px) {
+  body {
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  .view {
+    padding: 26px 18px calc(98px + env(safe-area-inset-bottom, 0px));
+  }
+
+  h2 {
+    font-size: clamp(1.9rem, 8.5vw, 2.6rem);
+  }
+
+  #ambienceBtn {
+    top: calc(10px + env(safe-area-inset-top, 0px));
+    right: 14px;
+    font-size: 10px;
+    letter-spacing: .12em;
+  }
+
+  #nav {
+    z-index: 100;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 2px;
+    padding: 8px 6px calc(8px + env(safe-area-inset-bottom, 0px));
+    background: linear-gradient(0deg, rgba(6, 11, 22, .99), rgba(9, 16, 31, .95));
+    border-top: 1px solid rgba(214, 164, 73, .28);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+
+  .seal {
+    min-width: 0;
+    gap: 3px;
+    font-size: 9px;
+    letter-spacing: .03em;
+  }
+
+  .seal i {
+    width: 32px;
+    height: 32px;
+    font-size: 11px;
+  }
+
+  .seal:hover i,
+  .seal[aria-current="true"] i {
+    transform: translateY(-2px) scale(1.05);
+  }
+
+  #curtain {
+    z-index: 110;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
