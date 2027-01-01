@@ -74,6 +74,18 @@
     z-index: 10;
   }
 
+  /* Azalin repeating radial gradient overlay */
+  html::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 50;
+    opacity: .16;
+    mix-blend-mode: overlay;
+    background-image: repeating-radial-gradient(circle at 17% 23%, #fff 0 .5px, transparent .6px 3px), repeating-radial-gradient(circle at 83% 71%, #000 0 .6px, transparent .7px 4px);
+  }
+
   a { color: var(--gold-light); }
 
   button {
