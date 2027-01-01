@@ -113,6 +113,7 @@ Vengrath UI library, draft templates, and exploratory design pages.
 |---|---:|
 | [`design/CollectionDisplay/`](./design/CollectionDisplay/) | 43 |
 | [`design/CollectionDisplayTemplate/`](./design/CollectionDisplayTemplate/) | 27 |
+| [`design/CursedArtifactsOfDarkon/`](./design/CursedArtifactsOfDarkon/) | 43 |
 | [`design/draft-templates/`](./design/draft-templates/) | 3 |
 | [`design/experiment1/`](./design/experiment1/) | 1 |
 | [`design/experiment2/`](./design/experiment2/) | 2 |
