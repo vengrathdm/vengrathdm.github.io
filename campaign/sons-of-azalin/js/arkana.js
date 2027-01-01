@@ -44,13 +44,13 @@ let transitionToken = 0;
 const raycaster = new THREE.Raycaster();
 const pointer = new THREE.Vector2(-10, -10);
 const projVec = new THREE.Vector3();
-const CENTER_POS = new THREE.Vector3(1.0, 0.25, 0.4);
+const CENTER_POS = new THREE.Vector3(1.45, 0.25, 0.4);
 const VAULT_POSITIONS = [
-  new THREE.Vector3(-1.3, 2.05, 0),
-  new THREE.Vector3(3.3, 2.05, 0),
-  new THREE.Vector3(1.0, 0.25, 1.1),
-  new THREE.Vector3(-1.3, -1.55, 0),
-  new THREE.Vector3(3.3, -1.55, 0),
+  new THREE.Vector3(-0.85, 2.05, 0),
+  new THREE.Vector3(3.75, 2.05, 0),
+  new THREE.Vector3(1.45, 0.25, 1.1),
+  new THREE.Vector3(-0.85, -1.55, 0),
+  new THREE.Vector3(3.75, -1.55, 0),
 ];
 
 // Orbit drag state for Inspector mode
@@ -219,7 +219,6 @@ function createLabel(title, sub) {
   const el = document.createElement("div");
   el.className = "arkana-obj-label";
   el.style.opacity = "0";
-  el.style.transition = "opacity .35s ease, border-color .2s, color .2s";
   el.innerHTML = `${esc(title)}${sub ? `<small>${esc(sub)}</small>` : ""}`;
   $("arkanaLabels").append(el);
   requestAnimationFrame(() => {
@@ -231,7 +230,7 @@ function createLabel(title, sub) {
 function getGroupItemPos(idx, count) {
   const angle = (idx / count) * Math.PI * 2 - Math.PI / 2;
   const rx = 2.6, ry = 1.85;
-  return new THREE.Vector3(1.1 + Math.cos(angle) * rx, 0.25 + Math.sin(angle) * ry, Math.sin(angle) * 0.4);
+  return new THREE.Vector3(1.45 + Math.cos(angle) * rx, 0.25 + Math.sin(angle) * ry, Math.sin(angle) * 0.4);
 }
 
 function getInspectHeroPos() {
