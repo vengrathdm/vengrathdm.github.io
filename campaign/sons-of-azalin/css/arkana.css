@@ -1,0 +1,556 @@
+/* #arkana — Cursed Artifacts of Darkon 3D Relic Vault (scoped to #arkana) */
+#arkana {
+  --arkana-parchment-ink: #33251f;
+  --arkana-parchment-red: #7a151b;
+  --arkana-parchment-bg: #e2d4b8;
+  padding: 0;
+  overflow: hidden;
+  background: radial-gradient(120% 90% at 64% 48%, #2a0d14 0%, #1c0a10 30%, #100709 58%, #070406 100%);
+  font: 400 1.15rem/1.6 var(--serif);
+}
+
+#arkana button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+#arkana :focus-visible {
+  outline: 1px dashed var(--brass);
+  outline-offset: 6px;
+}
+
+#arkana [hidden] {
+  display: none !important;
+}
+
+/* Rotating dashed brass eclipse halo */
+#arkana .arkana-eclipse-halo {
+  position: absolute;
+  left: 60%;
+  top: 48%;
+  width: min(74svh, 58vw);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1.5px dashed rgba(199, 154, 68, .38);
+  pointer-events: none;
+  z-index: 1;
+  animation: arkanaHaloSpin 90s linear infinite;
+  transition: opacity .5s ease;
+}
+
+#arkana .arkana-eclipse-halo::after {
+  content: "";
+  position: absolute;
+  inset: 7%;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(190, 40, 48, .5),
+    transparent 16%,
+    rgba(199, 154, 68, .4) 33%,
+    transparent 50%,
+    rgba(123, 152, 173, .32) 68%,
+    transparent 84%,
+    rgba(190, 40, 48, .5)
+  );
+  -webkit-mask: radial-gradient(circle, transparent 62%, #000 63%, #000 65%, transparent 66%);
+  mask: radial-gradient(circle, transparent 62%, #000 63%, #000 65%, transparent 66%);
+  opacity: .65;
+}
+
+#arkana.is-inspecting .arkana-eclipse-halo {
+  opacity: .18;
+}
+
+@keyframes arkanaHaloSpin {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Three.js WebGL stage */
+#arkanaCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 2;
+  cursor: default;
+}
+
+/* Thick black fog overlay — active in non-zoomed view, fades when inspecting a relic */
+#arkana .arkana-thick-fog {
+  position: absolute;
+  inset: -25%;
+  pointer-events: none;
+  z-index: 6;
+  opacity: 1;
+  transition: opacity .65s var(--ease);
+  background:
+    radial-gradient(ellipse 65% 55% at 15% 88%, rgba(0, 0, 0, .86), transparent 68%),
+    radial-gradient(ellipse 60% 50% at 88% 12%, rgba(0, 0, 0, .82), transparent 66%),
+    radial-gradient(ellipse 55% 42% at 76% 86%, rgba(0, 0, 0, .88), transparent 64%),
+    radial-gradient(ellipse 50% 45% at 18% 14%, rgba(0, 0, 0, .78), transparent 65%),
+    radial-gradient(ellipse 46% 24% at 48% 96%, rgba(0, 0, 0, .92), transparent 72%);
+  animation: arkanaFogShift 28s ease-in-out infinite alternate;
+}
+
+#arkana .arkana-thick-fog.b {
+  z-index: 7;
+  opacity: .78;
+  background:
+    radial-gradient(ellipse 42% 30% at 30% 72%, rgba(5, 3, 5, .74), transparent 70%),
+    radial-gradient(ellipse 48% 28% at 72% 28%, rgba(4, 2, 4, .70), transparent 68%),
+    radial-gradient(ellipse 80% 36% at 50% 100%, rgba(0, 0, 0, .92), transparent 75%);
+  animation: arkanaFogShift 42s ease-in-out infinite alternate-reverse;
+}
+
+#arkana.is-inspecting .arkana-thick-fog,
+#arkana.is-inspecting .arkana-thick-fog.b {
+  opacity: 0;
+}
+
+@keyframes arkanaFogShift {
+  from { transform: translate3d(-4%, -2%, 0) scale(1); }
+  to { transform: translate3d(5%, 3%, 0) scale(1.06); }
+}
+
+/* Left vault sidebar */
+#arkana .arkana-sidebar {
+  position: absolute;
+  left: clamp(18px, 3.4vw, 52px);
+  top: 46%;
+  transform: translateY(-50%);
+  z-index: 15;
+  width: min(290px, 34vw);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  transition: opacity .4s ease, transform .4s ease;
+}
+
+#arkana.is-inspecting .arkana-sidebar {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-18px, -50%);
+}
+
+#arkana .arkana-eyebrow {
+  font-family: var(--type);
+  font-size: .74rem;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--blood);
+  margin-bottom: .5em;
+}
+
+#arkana .arkana-sidebar h2 {
+  font-family: var(--sc);
+  font-weight: 700;
+  font-size: clamp(2rem, 3vw, 3.1rem);
+  line-height: 1.02;
+  letter-spacing: .04em;
+  color: var(--bone);
+  margin-bottom: 0;
+  text-shadow: 0 6px 28px rgba(0, 0, 0, .96);
+}
+
+#arkana .arkana-sidebar h2 span {
+  display: block;
+  color: #be2830;
+  text-shadow: 0 6px 36px rgba(143, 26, 33, .65), 0 4px 14px #000;
+}
+
+#arkana .arkana-sidebar h2::after {
+  content: "";
+  display: block;
+  width: 7rem;
+  height: 1px;
+  margin-top: .85rem;
+  background: linear-gradient(90deg, var(--blood), transparent);
+}
+
+#arkana .arkana-stamp {
+  margin-top: 1.1rem;
+  display: inline-block;
+  font-family: var(--type);
+  font-size: .76rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--blood);
+  border: 2px solid var(--blood);
+  padding: .35em .85em;
+  transform: rotate(-2.5deg);
+  opacity: .9;
+}
+
+/* Torn pinned Kargat parchment slip */
+#arkana .arkana-note {
+  position: relative;
+  margin-top: 1.5rem;
+  padding: 20px 22px 16px;
+  transform: rotate(-.7deg);
+  font-style: italic;
+  font-size: .98rem;
+  line-height: 1.58;
+  color: #1b1310;
+  background-color: var(--arkana-parchment-bg);
+  background-image:
+    radial-gradient(ellipse at 50% 50%, rgba(255, 248, 232, .2), rgba(74, 54, 34, .24) 100%),
+    url("../res/graphics/parchment-sheet.png");
+  background-size: auto, 420px 420px;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, .82);
+  clip-path: polygon(0 3%, 7% 0, 18% 2%, 32% 0, 48% 3%, 64% 0, 79% 2%, 93% 0, 100% 3%, 99% 38%, 100% 72%, 99% 98%, 84% 100%, 69% 97%, 52% 100%, 36% 98%, 19% 100%, 4% 97%, 0 100%, 1% 54%);
+}
+
+#arkana .arkana-sheet-pin {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #e04a52 0, #961920 55%, #3d080b 100%);
+  border: 1px solid rgba(228, 190, 115, .7);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, .85);
+}
+
+#arkana .arkana-note__seal {
+  display: block;
+  margin-top: 6px;
+  text-align: right;
+  font-style: normal;
+  font-variant: small-caps;
+  font-size: .82rem;
+  letter-spacing: .08em;
+  color: var(--arkana-parchment-red);
+}
+
+#arkana .arkana-back {
+  margin-top: 1.4rem;
+  padding: .5rem 1.35rem;
+  font-family: var(--type);
+  font-size: .78rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--bone);
+  border: 1px solid var(--brass);
+  background: linear-gradient(180deg, #3a1216, #1c080b);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .72);
+  transition: background .25s, transform .2s;
+}
+
+#arkana .arkana-back:hover {
+  background: var(--blood);
+  transform: translateY(-1px);
+}
+
+/* Brass plaque labels floating over 3D objects */
+#arkanaLabels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 12;
+}
+
+#arkana.is-inspecting #arkanaLabels {
+  display: none;
+}
+
+#arkana .arkana-obj-label {
+  position: absolute;
+  transform: translate(-50%, 0);
+  padding: 4px 12px 5px;
+  white-space: nowrap;
+  border: 1px solid #7d602d;
+  background: linear-gradient(180deg, rgba(39, 32, 23, .92), rgba(16, 12, 9, .95));
+  color: var(--bone);
+  font-family: var(--sc);
+  font-weight: 700;
+  font-size: .95rem;
+  letter-spacing: .08em;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .85);
+  transition: border-color .2s, color .2s;
+}
+
+#arkana .arkana-obj-label small {
+  display: block;
+  font-family: var(--type);
+  font-weight: 400;
+  font-size: .68rem;
+  letter-spacing: .14em;
+  color: var(--brass);
+}
+
+#arkana .arkana-obj-label.is-hovered {
+  border-color: #e4be73;
+  color: #fff2d6;
+}
+
+/* Parchment hover caption (positioned above #nav wax seals) */
+#arkana .arkana-caption {
+  position: absolute;
+  z-index: 20;
+  left: 60%;
+  bottom: calc(122px + env(safe-area-inset-bottom, 0px));
+  translate: -50% 0;
+  display: table;
+  max-width: min(56vw, 640px);
+  padding: 8px 20px 9px;
+  color: var(--arkana-parchment-ink);
+  font-style: italic;
+  font-size: 1rem;
+  line-height: 1.3;
+  background-color: var(--arkana-parchment-bg);
+  background-image:
+    radial-gradient(ellipse at 50% 50%, rgba(255, 248, 232, .2), rgba(74, 54, 34, .24) 100%),
+    url("../res/graphics/parchment-sheet.png");
+  background-size: auto, 420px 420px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, .82);
+  clip-path: polygon(0 4%, 12% 0, 29% 3%, 51% 0, 74% 3%, 91% 0, 100% 4%, 99% 52%, 100% 96%, 82% 100%, 58% 96%, 34% 100%, 13% 96%, 0 100%);
+}
+
+#arkana .arkana-caption:empty {
+  display: none;
+}
+
+/* Full-screen inspection overlay (3D relic stays live on canvas, drag to orbit 360°) */
+#arkana .arkana-inspector {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(460px, 38vw);
+  align-items: center;
+  padding: 32px clamp(16px, 3.2vw, 48px) calc(120px + env(safe-area-inset-bottom, 0px));
+  opacity: 0;
+  transition: opacity .45s var(--ease);
+}
+
+#arkana.is-inspecting .arkana-inspector {
+  opacity: 1;
+}
+
+#arkana .arkana-inspector-hint {
+  position: absolute;
+  left: 32%;
+  bottom: calc(126px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  font-family: var(--type);
+  font-size: .74rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--brass);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+#arkana .arkana-inspector-close {
+  position: absolute;
+  top: calc(1rem + env(safe-area-inset-top, 0px));
+  left: 32%;
+  transform: translateX(-50%);
+  pointer-events: auto;
+  padding: .5rem 1.4rem;
+  font-family: var(--type);
+  font-size: .78rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--bone);
+  border: 1px solid var(--brass);
+  background: linear-gradient(180deg, #3a1216, #1c080b);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .82);
+}
+
+#arkana .arkana-inspector-close:hover {
+  background: var(--blood);
+}
+
+#arkana .arkana-viewer-copy {
+  grid-column: 2;
+  pointer-events: auto;
+  position: relative;
+  max-height: calc(100svh - 168px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(28px, 3vw, 44px) clamp(24px, 2.8vw, 38px);
+  color: var(--arkana-parchment-ink);
+  text-align: left;
+  font: 400 1.06rem/1.6 var(--serif);
+  background-color: var(--arkana-parchment-bg);
+  background-image:
+    radial-gradient(ellipse at 50% 50%, rgba(255, 248, 232, .2), rgba(74, 54, 34, .24) 100%),
+    url("../res/graphics/parchment-sheet.png");
+  background-size: auto, 420px 420px;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, .88);
+  clip-path: polygon(0% 1.2%, 13% 0%, 31% 1.1%, 52% 0%, 77% 1.2%, 94% 0%, 100% 1.3%, 99.4% 50%, 100% 98.7%, 83% 100%, 61% 98.8%, 36% 100%, 14% 98.7%, 0% 100%);
+}
+
+#arkana .arkana-rubber-stamp {
+  display: inline-block;
+  float: right;
+  margin: 0 0 10px 14px;
+  padding: 4px 11px;
+  border: 3px double var(--arkana-parchment-red);
+  color: var(--arkana-parchment-red);
+  font-family: var(--sc);
+  font-size: .92rem;
+  letter-spacing: .06em;
+  transform: rotate(-5deg);
+  opacity: .88;
+}
+
+#arkana .arkana-viewer-copy h3 {
+  font-family: var(--sc);
+  font-weight: 700;
+  font-size: clamp(1.7rem, 2.6vw, 2.3rem);
+  line-height: 1.08;
+  color: var(--arkana-parchment-red);
+  margin: 0 0 6px;
+}
+
+#arkana .arkana-viewer-subtitle {
+  margin: 0 0 16px;
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid rgba(122, 21, 27, .35);
+  color: #665244;
+  font-style: italic;
+  font-size: .96rem;
+}
+
+#arkana .arkana-viewer-copy p {
+  margin: 0 0 1em;
+}
+
+#arkana .arkana-viewer-copy p:first-of-type::first-letter {
+  font-family: var(--sc);
+  float: left;
+  font-size: 3.3rem;
+  line-height: .82;
+  padding: .08em .1em 0 0;
+  color: var(--arkana-parchment-red);
+}
+
+#arkana .arkana-viewer-copy strong {
+  color: var(--arkana-parchment-red);
+  font-family: var(--sc);
+  font-size: .98rem;
+  letter-spacing: .05em;
+}
+
+#arkana .arkana-viewer-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 16px 0;
+}
+
+#arkana .arkana-viewer-tag {
+  padding: 2px 9px;
+  border: 1px solid rgba(122, 21, 27, .45);
+  background: rgba(122, 21, 27, .08);
+  font-family: var(--type);
+  font-size: .72rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--arkana-parchment-red);
+}
+
+#arkana .arkana-viewer-links {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(67, 50, 41, .35);
+}
+
+#arkana .arkana-viewer-links h4 {
+  font-family: var(--sc);
+  font-size: 1.05rem;
+  color: var(--arkana-parchment-red);
+  margin: 0 0 8px;
+}
+
+#arkana .arkana-viewer-links ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#arkana .arkana-viewer-links button,
+#arkana .arkana-viewer-links a {
+  color: var(--arkana-parchment-red);
+  text-decoration: underline;
+  font-size: 1rem;
+  text-align: left;
+}
+
+#arkana .arkana-viewer-links li > span {
+  color: #665244;
+  font-style: italic;
+}
+
+#arkana .arkana-status-msg {
+  position: absolute;
+  left: 60%;
+  top: 48%;
+  transform: translate(-50%, -50%);
+  z-index: 30;
+  font-family: var(--type);
+  font-size: .85rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--brass);
+  pointer-events: none;
+}
+
+@media (max-width: 820px) {
+  #arkana .arkana-sidebar {
+    top: calc(44px + env(safe-area-inset-top, 0px));
+    left: 16px;
+    transform: none;
+    width: calc(100% - 32px);
+  }
+  #arkana.is-inspecting .arkana-sidebar {
+    transform: translate(-18px, 0);
+  }
+  #arkana .arkana-note {
+    display: none;
+  }
+  #arkana .arkana-eclipse-halo {
+    left: 50%;
+    top: 52%;
+    width: 78vw;
+  }
+  #arkana .arkana-caption {
+    left: 50%;
+    max-width: 92vw;
+    bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  }
+  #arkana .arkana-status-msg {
+    left: 50%;
+  }
+  #arkana .arkana-inspector {
+    grid-template-columns: 1fr;
+    align-items: end;
+    padding: 14px 14px calc(86px + env(safe-area-inset-bottom, 0px));
+  }
+  #arkana .arkana-viewer-copy {
+    grid-column: 1;
+    max-height: 40svh;
+  }
+  #arkana .arkana-inspector-close {
+    left: 50%;
+    top: calc(42px + env(safe-area-inset-top, 0px));
+  }
+  #arkana .arkana-inspector-hint {
+    left: 50%;
+    bottom: calc(40svh + 98px + env(safe-area-inset-bottom, 0px));
+  }
+}

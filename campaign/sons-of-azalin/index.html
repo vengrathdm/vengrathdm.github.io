@@ -10,8 +10,16 @@
 
 
 <link rel="stylesheet" href="./css/site.css">
+<link rel="stylesheet" href="./css/arkana.css">
 <link rel="stylesheet" href="./intro.css">
 <link rel="stylesheet" href="/core/vendor/leaflet/leaflet.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.170.0/build/three.module.js"
+  }
+}
+</script>
 
 
 
@@ -154,6 +162,39 @@
     </section>
   </div>
 </section>
+<section class="view" id="arkana">
+  <div class="arkana-eclipse-halo" aria-hidden="true"></div>
+  <canvas id="arkanaCanvas" aria-label="Interactive 3D relics of Darkon"></canvas>
+  <div class="arkana-thick-fog" aria-hidden="true"></div>
+  <div class="arkana-thick-fog b" aria-hidden="true"></div>
+
+  <aside class="arkana-sidebar">
+    <p class="arkana-eyebrow">Kargat · 3D Relic Vault</p>
+    <h2>Cursed Artifacts <span>of Darkon</span></h2>
+    <div class="arkana-stamp" id="arkanaCount">Unbound · 0 / 0</div>
+    <p class="arkana-note">
+      <span class="arkana-sheet-pin" aria-hidden="true"></span>
+      Select a hovering reliquary to summon its artifacts. Click any unsealed relic to drag, turn, and study it in full light.
+      <span class="arkana-note__seal">— Archives of Il Aluk</span>
+    </p>
+    <button type="button" class="arkana-back" id="arkanaBackBtn" hidden>Return to vault</button>
+  </aside>
+
+  <div id="arkanaLabels" aria-hidden="true"></div>
+  <p class="arkana-caption" id="arkanaCaption" aria-live="polite"></p>
+  <p class="arkana-status-msg" id="arkanaStatusMsg">Unsealing vault…</p>
+
+  <section class="arkana-inspector" id="arkanaInspector" hidden aria-label="Artifact inspection">
+    <button type="button" class="arkana-inspector-close" id="arkanaCloseInspector">Close dossier</button>
+    <p class="arkana-inspector-hint">Drag to rotate · Scroll to zoom</p>
+    <aside class="arkana-viewer-copy" tabindex="0">
+      <span class="arkana-rubber-stamp" id="arkanaViewerStamp">Cursed</span>
+      <h3 id="arkanaViewerTitle">Artifact</h3>
+      <p class="arkana-viewer-subtitle" id="arkanaViewerSubtitle"></p>
+      <div id="arkanaViewerBody"></div>
+    </aside>
+  </section>
+</section>
 </main>
 <nav id="nav" aria-label="Nawigacja kampanii"></nav><div id="bars"></div>
 <dialog id="dlg"><button type="button" id="close">ZAMKNIJ ×</button><div id="dc"></div></dialog>
@@ -161,6 +202,7 @@
 <script src="/core/vendor/leaflet/leaflet.js"></script>
 <script src="./js/campaign-data.js"></script>
 <script src="./js/map.js"></script>
+<script type="module" src="./js/arkana.js"></script>
 <script src="./js/site.js"></script>
 </body>
 </html>
