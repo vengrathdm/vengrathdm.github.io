@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101813">
+  <title>Field Scholar — Procedural Three.js Study</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}
+  </script>
+</head>
+<body>
+  <main class="stage">
+    <header class="masthead"><a href="/" class="back">← Vengrath</a><span>CHARACTER STUDY / 01</span><span class="status"><i></i> PROCEDURAL FORM</span></header>
+    <section class="viewer" aria-label="Interactive procedural character model">
+      <div class="viewport" id="viewport"></div>
+      <div class="title-block"><p class="eyebrow">THE FIELD SCHOLAR</p><h1>Velvet &amp;<br>Verdigris</h1><p class="note">A traveling antiquarian, dressed for a long road and a careful secret.</p></div>
+      <div class="controls"><button id="turn" type="button" aria-pressed="false">Rotate figure <span>↻</span></button><button id="reset" type="button">Reset view <span>⌂</span></button></div>
+      <div class="index">FIG. 01 <b>—</b> FULL SILHOUETTE</div>
+    </section>
+    <footer><span>BLONDE / PLAID / BRASS</span><span>Drag to inspect · Scroll to zoom</span><span>CODE-SCULPTED IN THREE.JS</span></footer>
+  </main>
+  <script type="module" src="./model.js"></script>
+</body>
+</html>
