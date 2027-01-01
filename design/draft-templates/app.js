@@ -2,7 +2,7 @@ const STANDALONE_PAGES = [
   {
     id: "irensberg",
     title: "Irensberg",
-    url: "/campaign/irensberg/",
+    url: "/campaign/menaces-of-irensberg/",
     group: "Kampanie ukryte",
     description: "Kampania z własną mapą i siecią powiązań poza głównym widokiem Voronoi.",
     tags: ["Kampania", "Mapa", "Notatki"],

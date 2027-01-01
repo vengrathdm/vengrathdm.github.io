@@ -39,7 +39,6 @@ All campaign sites and adventures.
 | [`campaign/cemetery-of-dragons/`](./campaign/cemetery-of-dragons/) | 6 |
 | [`campaign/curse-of-strahd/`](./campaign/curse-of-strahd/) | 31 |
 | [`campaign/curse-of-strahd-muppet-show/`](./campaign/curse-of-strahd-muppet-show/) | 27 |
-| [`campaign/darkon/`](./campaign/darkon/) | 68 |
 | [`campaign/descent-into-avernus/`](./campaign/descent-into-avernus/) | 6 |
 | [`campaign/dom-malowanych-luster/`](./campaign/dom-malowanych-luster/) | 6 |
 | [`campaign/dragon-of-dampen-depths/`](./campaign/dragon-of-dampen-depths/) | 6 |
@@ -54,7 +53,6 @@ All campaign sites and adventures.
 | [`campaign/hand-of-glory/`](./campaign/hand-of-glory/) | 7 |
 | [`campaign/heroes-of-baldurs-gate/`](./campaign/heroes-of-baldurs-gate/) | 11 |
 | [`campaign/heroes-of-drakkenheim/`](./campaign/heroes-of-drakkenheim/) | 20 |
-| [`campaign/irensberg/`](./campaign/irensberg/) | 21 |
 | [`campaign/ksiazeta-heartwell/`](./campaign/ksiazeta-heartwell/) | 95 |
 | [`campaign/ku-chwale-tyra/`](./campaign/ku-chwale-tyra/) | 6 |
 | [`campaign/legends-of-barovia/`](./campaign/legends-of-barovia/) | 80 |
@@ -62,7 +60,7 @@ All campaign sites and adventures.
 | [`campaign/mayhem-in-earthspur-mines/`](./campaign/mayhem-in-earthspur-mines/) | 6 |
 | [`campaign/menaces-of-gloomforest/`](./campaign/menaces-of-gloomforest/) | 7 |
 | [`campaign/menaces-of-gloomforest-legacy/`](./campaign/menaces-of-gloomforest-legacy/) | 6 |
-| [`campaign/menaces-of-irensberg/`](./campaign/menaces-of-irensberg/) | 8 |
+| [`campaign/menaces-of-irensberg/`](./campaign/menaces-of-irensberg/) | 21 |
 | [`campaign/mythic-odyssey-of-the-dragonlords/`](./campaign/mythic-odyssey-of-the-dragonlords/) | 9 |
 | [`campaign/neverwinter-intrygi-polnocnego-wybrzeza-mieczy/`](./campaign/neverwinter-intrygi-polnocnego-wybrzeza-mieczy/) | 6 |
 | [`campaign/odyssey/`](./campaign/odyssey/) | 90 |
