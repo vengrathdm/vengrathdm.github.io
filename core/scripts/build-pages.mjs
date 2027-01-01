@@ -29,7 +29,7 @@ fs.mkdirSync(outputRoot, { recursive: true });
 
 const excludedRelativePaths = new Set([
   "core/scripts",
-  "app/playlist-transcriber-desktop",
+  "tool/playlist-transcriber-desktop",
 ]);
 
 function shouldCopy(source) {

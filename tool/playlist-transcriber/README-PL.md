@@ -15,7 +15,7 @@ Workflow buduje instalator Windows x64. Instalator umieszcza Pythona i FFmpeg lo
 
 Po instalacji silnik uruchamia się automatycznie po zalogowaniu do Windows. Następnie otwórz stronę:
 
-https://vengrathdm.github.io/app/playlist-transcriber/
+https://vengrathdm.github.io/tool/playlist-transcriber/
 
 W przeglądarce zaakceptuj ewentualny monit o dostęp do urządzeń w sieci lokalnej. Interfejs łączy się wyłącznie z 127.0.0.1:8765.
 

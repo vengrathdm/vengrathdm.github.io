@@ -18,8 +18,7 @@ Source repository: https://github.com/vengrathdm/vengrathdm.github.io
 
 - [campaign/](https://github.com/vengrathdm/vengrathdm.github.io/tree/main/campaign): all campaign pages (active, past, and upcoming/mockup campaigns).
 - [archive/](https://github.com/vengrathdm/vengrathdm.github.io/tree/main/archive): lore wikis and Hall of Fame (`hof`, `heartwellwiki`, `echtra-lore`).
-- [tool/](https://github.com/vengrathdm/vengrathdm.github.io/tree/main/tool): standalone browser utilities (`charactermancer`, `CollectionDisplay`, `lulupdfprep`).
-- [app/](https://github.com/vengrathdm/vengrathdm.github.io/tree/main/app): larger web and desktop apps (`goals`, `playlist-transcriber`, `playlist-transcriber-desktop`).
+- [tool/](https://github.com/vengrathdm/vengrathdm.github.io/tree/main/tool): standalone utilities, web apps, and desktop apps (`charactermancer`, `CollectionDisplay`, `goals`, `lulupdfprep`, `playlist-transcriber`, `playlist-transcriber-desktop`).
 - [design/](https://github.com/vengrathdm/vengrathdm.github.io/tree/main/design): UI library (`vengrath-ui`), draft templates (`draft-templates`), and design experiments (`experiment1`, `experiment2`, `UIUX`).
 - [core/](https://github.com/vengrathdm/vengrathdm.github.io/tree/main/core): shared data, graphics, portraits, chibis, templates, vendor assets, homepage code (`core/home/`), and build/audit scripts (`core/scripts/`).
 - [.github/workflows/](https://github.com/vengrathdm/vengrathdm.github.io/tree/main/.github/workflows): GitHub Actions workflows.
@@ -28,11 +27,11 @@ Source repository: https://github.com/vengrathdm/vengrathdm.github.io
 
 - The repository is the source of truth; the public site is assembled by GitHub Actions.
 - The root `index.html` is the public home page (loading `/core/home/home.css` and `/core/home/home.js`).
-- Public slug directories are organized under `campaign/`, `archive/`, `tool/`, `app/`, and `design/` and publish at `/<category>/<slug>/` when they contain an `index.html`.
+- Public slug directories are organized under `campaign/`, `archive/`, `tool/`, and `design/` and publish at `/<category>/<slug>/` when they contain an `index.html`.
 - `core/data/site-pages.json` is the source of truth for home-page cards. Do not edit generated card markup to change the catalog.
 - Shared character and achievement records live in `core/data/characters.json` and `core/data/achievements.json`.
 - Keep campaign-specific markup, styles, scripts, and assets inside the campaign directory. Put assets in `core/` only when multiple pages genuinely share them.
-- Do not assume every repository file is deployed publicly. Inspect `core/scripts/build-pages.mjs` and `.github/workflows/pages.yml` to determine publication behavior (`core/scripts/` and `app/playlist-transcriber-desktop/` are excluded).
+- Do not assume every repository file is deployed publicly. Inspect `core/scripts/build-pages.mjs` and `.github/workflows/pages.yml` to determine publication behavior (`core/scripts/` and `tool/playlist-transcriber-desktop/` are excluded).
 - For the Heartwell campaign, `campaign/ksiazeta-heartwell/index.html` is the main multi-view page; its views use URL fragments such as `#page-overview`, `#page-factions`, `#page-case`, `#page-sessions`, `#page-map`, and `#page-relationships`.
 
 ## Deployment and automation

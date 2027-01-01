@@ -11,8 +11,7 @@ Pages are organized into top-level category directories whose paths match their 
 ├── index.html                     # Home page shell (served at /)
 ├── campaign/<slug>/               # All campaign pages (active, past, and upcoming)
 ├── archive/<slug>/                # Lore wikis and Hall of Fame
-├── tool/<slug>/                   # Standalone browser utilities
-├── app/<slug>/                    # Larger web and desktop applications
+├── tool/<slug>/                   # Standalone utilities, web apps, and desktop apps
 ├── design/<slug>/                 # UI library, templates, and design experiments
 ├── core/                          # Shared data, assets, templates, homepage, and build scripts
 │   ├── home/                      # Home page stylesheet, entry module, and catalog code
@@ -45,7 +44,7 @@ The main Książęta Heartwell campaign page is `campaign/ksiazeta-heartwell/ind
 
 ## Adding a public page
 
-1. Create a lowercase, kebab-case directory inside the appropriate category (`campaign/`, `archive/`, `tool/`, `app/`, or `design/`).
+1. Create a lowercase, kebab-case directory inside the appropriate category (`campaign/`, `archive/`, `tool/`, or `design/`).
 2. Add an `index.html` for a page that should open at `/<category>/<slug>/`.
 3. Keep the page's unique assets and code within its slug; link to site-wide shared files using `/core/...` URLs.
 4. Add a record to `core/data/site-pages.json` if the page should appear on the home page.
@@ -53,7 +52,7 @@ The main Książęta Heartwell campaign page is `campaign/ksiazeta-heartwell/ind
 
 ## GitHub Pages deployment
 
-The `Publish Vengrath site` workflow runs on pushes to `main` and manual dispatch. It invokes `core/scripts/build-pages.mjs` to assemble a temporary `dist/` artifact and audit local references and the campaign registry. Findings are written to the generated `build-reports/pages-audit.json` file and uploaded as the `pages-audit-report` workflow artifact; findings do not block deployment. `core/scripts/` and `app/playlist-transcriber-desktop/` are excluded from the public artifact. The generated `dist/` and `build-reports/` directories are ignored by Git.
+The `Publish Vengrath site` workflow runs on pushes to `main` and manual dispatch. It invokes `core/scripts/build-pages.mjs` to assemble a temporary `dist/` artifact and audit local references and the campaign registry. Findings are written to the generated `build-reports/pages-audit.json` file and uploaded as the `pages-audit-report` workflow artifact; findings do not block deployment. `core/scripts/` and `tool/playlist-transcriber-desktop/` are excluded from the public artifact. The generated `dist/` and `build-reports/` directories are ignored by Git.
 
 In the repository's GitHub settings, configure **Pages → Build and deployment → Source** as **GitHub Actions**. The build uses Node.js built-ins and does not require installing project packages.
 

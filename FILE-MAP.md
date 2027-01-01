@@ -57,7 +57,7 @@ All campaign sites and adventures.
 | [`campaign/irensberg/`](./campaign/irensberg/) | 21 |
 | [`campaign/ksiazeta-heartwell/`](./campaign/ksiazeta-heartwell/) | 95 |
 | [`campaign/ku-chwale-tyra/`](./campaign/ku-chwale-tyra/) | 6 |
-| [`campaign/legends-of-barovia/`](./campaign/legends-of-barovia/) | 78 |
+| [`campaign/legends-of-barovia/`](./campaign/legends-of-barovia/) | 80 |
 | [`campaign/lost-mine-of-phandelver/`](./campaign/lost-mine-of-phandelver/) | 12 |
 | [`campaign/mayhem-in-earthspur-mines/`](./campaign/mayhem-in-earthspur-mines/) | 6 |
 | [`campaign/menaces-of-gloomforest/`](./campaign/menaces-of-gloomforest/) | 7 |
@@ -95,25 +95,19 @@ Hall of Fame and lore reference wikis.
 | [`archive/heartwellwiki/`](./archive/heartwellwiki/) | 61 |
 | [`archive/hof/`](./archive/hof/) | 6 |
 
-### Tools
+### Tools & applications
 
-Standalone browser utilities.
+Standalone utilities, web applications, and desktop app sources.
 
 | Directory | Files |
 |---|---:|
 | [`tool/charactermancer/`](./tool/charactermancer/) | 16 |
-| [`tool/CollectionDisplay/`](./tool/CollectionDisplay/) | 27 |
+| [`tool/CollectionDisplay/`](./tool/CollectionDisplay/) | 43 |
+| [`tool/CollectionDisplay - Copy/`](./tool/CollectionDisplay - Copy/) | 27 |
+| [`tool/goals/`](./tool/goals/) | 2 |
 | [`tool/lulupdfprep/`](./tool/lulupdfprep/) | 1 |
-
-### Applications
-
-Larger web and desktop applications.
-
-| Directory | Files |
-|---|---:|
-| [`app/goals/`](./app/goals/) | 2 |
-| [`app/playlist-transcriber/`](./app/playlist-transcriber/) | 6 |
-| [`app/playlist-transcriber-desktop/`](./app/playlist-transcriber-desktop/) | 6 |
+| [`tool/playlist-transcriber/`](./tool/playlist-transcriber/) | 6 |
+| [`tool/playlist-transcriber-desktop/`](./tool/playlist-transcriber-desktop/) | 6 |
 
 ### Design, UI library & experiments
 
