@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 714 1000" width="714" height="1000">
+  
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e7ca8e"/>
+      <stop offset="40%" stop-color="#b08d57"/>
+      <stop offset="75%" stop-color="#7c5f34"/>
+      <stop offset="100%" stop-color="#d8b87e"/>
+    </linearGradient>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#221a33"/>
+      <stop offset="48%" stop-color="#141120"/>
+      <stop offset="100%" stop-color="#0c0a11"/>
+    </linearGradient>
+    <linearGradient id="blood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#b85955"/>
+      <stop offset="55%" stop-color="#943a37"/>
+      <stop offset="100%" stop-color="#4e1918"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4a3a96"/>
+      <stop offset="55%" stop-color="#281e5d"/>
+      <stop offset="100%" stop-color="#120d2e"/>
+    </linearGradient>
+    <linearGradient id="verdigris" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#618d7f"/>
+      <stop offset="55%" stop-color="#47695e"/>
+      <stop offset="100%" stop-color="#1e312b"/>
+    </linearGradient>
+    <linearGradient id="parchment" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ebe2d3"/>
+      <stop offset="100%" stop-color="#c9bca4"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="42%" r="48%">
+      <stop offset="0%" stop-color="#d8b87e" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#d8b87e" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#05040a" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+  <g filter="url(#sh)">
+    <path d="M128,96 L357,34 L586,96 L658,176 L658,838 L586,918 L516,954 L198,954 L128,918 L56,838 L56,176 Z"
+      fill="#0c0a11" stroke="url(#gold)" stroke-width="12"/>
+    <path d="M150,122 L357,64 L564,122 L630,192 L630,820 L566,890 L506,922 L208,922 L148,890 L84,820 L84,192 Z"
+      fill="none" stroke="url(#gold)" stroke-width="3"/>
+    <g stroke="url(#gold)" stroke-width="2" stroke-opacity="0.42">
+      <line x1="357" y1="500" x2="357" y2="86"/>
+      <line x1="357" y1="500" x2="560" y2="160"/>
+      <line x1="357" y1="500" x2="620" y2="380"/>
+      <line x1="357" y1="500" x2="620" y2="620"/>
+      <line x1="357" y1="500" x2="560" y2="840"/>
+      <line x1="357" y1="500" x2="357" y2="914"/>
+      <line x1="357" y1="500" x2="154" y2="840"/>
+      <line x1="357" y1="500" x2="94" y2="620"/>
+      <line x1="357" y1="500" x2="94" y2="380"/>
+      <line x1="357" y1="500" x2="154" y2="160"/>
+    </g>
+    <polygon points="357,264 504,500 357,736 210,500" fill="#1b1626" stroke="url(#gold)" stroke-width="6"/>
+    <polygon points="357,310 462,500 357,690 252,500" fill="none" stroke="url(#gold)" stroke-width="2.5"/>
+    <circle cx="357" cy="500" r="66" fill="#0c0a11" stroke="url(#gold)" stroke-width="5"/>
+    <polygon points="357,452 384,500 357,548 330,500" fill="url(#blood)" stroke="url(#gold)" stroke-width="3"/>
+    <circle cx="357" cy="500" r="12" fill="url(#gold)"/>
+  </g>
+</svg>

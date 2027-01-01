@@ -100,8 +100,6 @@ Standalone utilities, web applications, and desktop app sources.
 | Directory | Files |
 |---|---:|
 | [`tool/charactermancer/`](./tool/charactermancer/) | 16 |
-| [`tool/CollectionDisplay/`](./tool/CollectionDisplay/) | 43 |
-| [`tool/CollectionDisplay - Copy/`](./tool/CollectionDisplay - Copy/) | 27 |
 | [`tool/goals/`](./tool/goals/) | 2 |
 | [`tool/lulupdfprep/`](./tool/lulupdfprep/) | 1 |
 | [`tool/playlist-transcriber/`](./tool/playlist-transcriber/) | 6 |
@@ -113,9 +111,12 @@ Vengrath UI library, draft templates, and exploratory design pages.
 
 | Directory | Files |
 |---|---:|
+| [`design/CollectionDisplay/`](./design/CollectionDisplay/) | 43 |
+| [`design/CollectionDisplayTemplate/`](./design/CollectionDisplayTemplate/) | 27 |
 | [`design/draft-templates/`](./design/draft-templates/) | 3 |
 | [`design/experiment1/`](./design/experiment1/) | 1 |
 | [`design/experiment2/`](./design/experiment2/) | 2 |
+| [`design/GothicDeco/`](./design/GothicDeco/) | 115 |
 | [`design/UIUX/`](./design/UIUX/) | 27 |
 | [`design/vengrath-ui/`](./design/vengrath-ui/) | 73 |
 
