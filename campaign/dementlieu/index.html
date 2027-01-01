@@ -72,10 +72,20 @@
 
     <!-- III. KRONIKA -->
     <section class="view" id="kronika">
-      <div class="chron">
+      <div class="section-head">
+        <p class="meta" id="chronKicker">Kronika drużyny · 10 sesji</p>
         <h2>Kronika wyprawy</h2>
-        <div id="chron"></div>
+        <p>Chronologia kampanii, zapiski z Wybrzeża Mieczy i Port-a-Lucine oraz odtajnione wątki.</p>
       </div>
+      <div class="chron-tools">
+        <label class="chron-search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg>
+          <input id="chronSearch" type="search" placeholder="Szukaj w kronice: Waterdeep, Saidra, Opera…" aria-label="Szukaj w kronice">
+        </label>
+        <div class="chron-cnt" id="chronCount"></div>
+      </div>
+      <div class="chron-stitch" id="chronStitch" aria-label="Szybki skok do sesji"></div>
+      <div id="chronActs"></div>
     </section>
 
     <!-- IV. MAPA -->
