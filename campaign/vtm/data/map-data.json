@@ -1,0 +1,87 @@
+{
+  "bounds": { "width": 1600, "height": 900 },
+  "regions": [
+    {
+      "name": "The Loop · Domena Ventrue",
+      "color": "#c81d32",
+      "description": "Finansowe serce Chicago. Wieżowce, banki i ścisła kontrola Camarilli nad policją oraz monitoringiem miejskim.",
+      "coords": [[330, 620], [520, 620], [520, 910], [330, 910]]
+    },
+    {
+      "name": "River North · Strefa Toreadorów",
+      "color": "#f59e0b",
+      "description": "Galerie, nocne kluby i neutralne punkty spotkań. Tutaj znajduje się Succubus Club oraz główny szlak łowiecki śródmieścia.",
+      "coords": [[535, 560], [720, 560], [720, 890], [535, 890]]
+    },
+    {
+      "name": "Pilsen & South Side · Anarchowie",
+      "color": "#38bdf8",
+      "description": "Niespokojny pas industrialny i dzielnice robotnicze, gdzie władza Księcia kończy się na wiaduktach kolejki L.",
+      "coords": [[110, 260], [310, 260], [310, 740], [110, 740]]
+    },
+    {
+      "name": "Hyde Park & Podziemia · Tremere / Nosferatu",
+      "color": "#a855f7",
+      "description": "Kampus uniwersytecki, zamknięte archiwa oraz sieć starych tuneli technicznych rozciągających się pod linią wybrzeża.",
+      "coords": [[140, 780], [320, 780], [320, 1020], [140, 1020]]
+    }
+  ],
+  "trail": [
+    [610, 760],
+    [450, 785],
+    [390, 710],
+    [485, 865],
+    [245, 560],
+    [680, 680]
+  ],
+  "locations": [
+    {
+      "name": "Succubus Club · River North",
+      "category": "Nocny Klub / Neutralny Grunt",
+      "tone": "crimson",
+      "coords": [610, 760],
+      "description": "Słynny klub nocny w centrum, w którym Spokrewnieni wymieniają przysługi pod osłoną głośnej muzyki i tłumu.",
+      "sessions": ["I", "IV"]
+    },
+    {
+      "name": "Art Institute · Główne Elizjum",
+      "category": "Elizjum Camarilli",
+      "tone": "amber",
+      "coords": [485, 865],
+      "description": "Święta strefa pokoju pod strażą Nadii. Zakaz używania Dyscyplin i przemocy — złamanie grozi Krwawym Polowaniem.",
+      "sessions": ["IV"]
+    },
+    {
+      "name": "Wacker Drive · Biuro Sterlinga",
+      "category": "Domena Ventrue",
+      "tone": "crimson",
+      "coords": [450, 785],
+      "description": "Szklany wieżowiec nad rzeką. Miejsce pierwszego tropu finansowego prowadzącego do komórki Drugiej Inkwizycji.",
+      "sessions": ["II"]
+    },
+    {
+      "name": "Stacja Serwisowa State St.",
+      "category": "Tunele CTA / Nosferatu",
+      "tone": "cyan",
+      "coords": [390, 710],
+      "description": "Zamknięty łącznik pod czerwoną linią metra. Miejsce pościgu i przechwycenia zaszyfrowanego dysku.",
+      "sessions": ["III"]
+    },
+    {
+      "name": "Stary Browar nad Rzeką",
+      "category": "Strefa Zagrożenia / Thin-Bloods",
+      "tone": "crimson",
+      "coords": [245, 560],
+      "description": "Zrujnowany kompleks magazynowy na południu, w którym koteria rozbiła nielegalną rozlewnię alchemicznej krwi.",
+      "sessions": ["V"]
+    },
+    {
+      "name": "Lincoln Park · Punkt Obserwacyjny",
+      "category": "Zagrożenie SI",
+      "tone": "violet",
+      "coords": [680, 680],
+      "description": "Nadmorski pas parku, w którym Chloe zarejestrowała nieoznakowaną furgonetkę nasłuchową na częstotliwości 144.8.",
+      "sessions": ["VI"]
+    }
+  ]
+}

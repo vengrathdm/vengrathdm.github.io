@@ -1,0 +1,334 @@
+/* Base layout, global HUD chrome, shutter transition, and floating modern bottom dock */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  scrollbar-width: none;
+}
+
+* {
+  scrollbar-width: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  background: var(--bg-deep);
+  color: var(--text-main);
+  font: 400 1rem/1.68 var(--font-sans);
+  padding-top: env(safe-area-inset-top, 0px);
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  -webkit-user-drag: none;
+}
+
+/* Subtle CCTV / analog-noir micro-grain */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: .07;
+  mix-blend-mode: overlay;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, .14) 0 1px, transparent 1px 3px);
+}
+
+/* Ambient nocturnal rain / bokeh canvas */
+#ambientCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+main {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+}
+
+.view {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 5.5svh 5.5vw var(--nav-clearance);
+  visibility: hidden;
+  opacity: 0;
+  overscroll-behavior-y: contain;
+}
+
+.view.on {
+  visibility: visible;
+  opacity: 1;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -.02em;
+  line-height: 1.08;
+}
+
+h2 {
+  font-size: clamp(2rem, 4.2vw, 3.3rem);
+  margin-bottom: .75rem;
+  color: var(--text-main);
+}
+
+h2::after {
+  content: "";
+  display: block;
+  width: 4.5rem;
+  height: 2px;
+  margin-top: .7rem;
+  background: linear-gradient(90deg, var(--crimson-bright), transparent);
+}
+
+a {
+  color: var(--crimson-bright);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--crimson-bright);
+  outline-offset: 4px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.meta {
+  font-family: var(--font-mono);
+  font-size: .75rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+/* Top-right synth-noir audio toggle */
+#ambienceBtn {
+  position: fixed;
+  top: calc(1rem + env(safe-area-inset-top, 0px));
+  right: 1.4rem;
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: .42rem .85rem;
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+  background: rgba(10, 12, 18, .78);
+  border: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: color .2s ease, border-color .2s ease, background .2s ease;
+}
+
+#ambienceBtn::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-dim);
+  transition: background .2s ease, box-shadow .2s ease;
+}
+
+#ambienceBtn:hover,
+#ambienceBtn[aria-pressed="true"] {
+  color: var(--text-main);
+  border-color: var(--line-crimson);
+}
+
+#ambienceBtn[aria-pressed="true"]::before {
+  background: var(--crimson-bright);
+  box-shadow: 0 0 10px var(--crimson-bright);
+}
+
+body:has(#postaci.is-dossier) #ambienceBtn {
+  display: none;
+}
+
+/* Chronicle scroll progress bar */
+#chronProgress {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  height: 2px;
+  z-index: 46;
+  background: linear-gradient(90deg, var(--crimson), var(--crimson-bright));
+  transform: scaleX(0);
+  transform-origin: left;
+  display: none;
+}
+
+/* Sleek XXI-century floating bottom navigation dock */
+#nav {
+  position: fixed;
+  left: 50%;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  background: rgba(10, 12, 18, .86);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .82);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+.dock-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: .84rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  transition: color .2s ease, background .2s ease;
+  white-space: nowrap;
+}
+
+.dock-item i {
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: .7rem;
+  color: var(--text-dim);
+  opacity: .75;
+  transition: color .2s ease;
+}
+
+.dock-item:hover {
+  color: var(--text-main);
+  background: rgba(255, 255, 255, .05);
+}
+
+.dock-item[aria-current="true"] {
+  color: #fff;
+  background: rgba(200, 29, 50, .18);
+  box-shadow: inset 0 -2px 0 var(--crimson-bright);
+}
+
+.dock-item[aria-current="true"] i {
+  color: var(--crimson-bright);
+  opacity: 1;
+}
+
+/* Horizontal shutter transition bars */
+#curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+}
+
+#curtain b {
+  flex: 1;
+  background: #050609;
+  transform: scaleX(0);
+  transform-origin: left;
+  will-change: transform;
+  position: relative;
+}
+
+#curtain b::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 86%, rgba(255, 46, 76, .55));
+}
+
+@media (max-width: 780px) {
+  .view {
+    padding: 24px 16px calc(86px + env(safe-area-inset-bottom, 0px));
+  }
+
+  #ambienceBtn {
+    top: calc(10px + env(safe-area-inset-top, 0px));
+    right: 12px;
+    padding: .34rem .62rem;
+    font-size: 10px;
+  }
+
+  #nav {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    transform: none;
+    z-index: 100;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 2px;
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+  }
+
+  .dock-item {
+    flex-direction: column;
+    gap: 2px;
+    padding: 7px 2px;
+    font-size: 9px;
+    letter-spacing: .04em;
+  }
+
+  .dock-item i {
+    font-size: 10px;
+  }
+
+  #curtain {
+    z-index: 110;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <linearGradient id="lake" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#07111e"/>
+      <stop offset="100%" stop-color="#03060c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="48%" r="42%">
+      <stop offset="0%" stop-color="#c81d32" stop-opacity=".16"/>
+      <stop offset="100%" stop-color="#06080d" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0v40" fill="none" stroke="#ffffff" stroke-opacity=".045" stroke-width="1"/>
+    </pattern>
+    <pattern id="subgrid" width="160" height="160" patternUnits="userSpaceOnUse">
+      <path d="M160 0H0v160" fill="none" stroke="#38bdf8" stroke-opacity=".09" stroke-width="1.2"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="#0a0d14"/>
+  <path d="M1040,0 L1600,0 L1600,900 L1180,900 C1120,760 1045,670 1030,540 C1015,430 980,340 995,210 C1005,120 1025,60 1040,0 Z" fill="url(#lake)"/>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+  <rect width="1600" height="900" fill="url(#subgrid)"/>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+  <path d="M1040,0 C1025,60 1005,120 995,210 C980,340 1015,430 1030,540 C1045,670 1120,760 1180,900" fill="none" stroke="#38bdf8" stroke-opacity=".48" stroke-width="2.5"/>
+  <path d="M1006,420 L760,425 L680,310 L580,120 L530,0" fill="none" stroke="#122742" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M760,425 L710,560 L540,720 L380,900" fill="none" stroke="#122742" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M1006,420 L760,425 L680,310 L580,120 L530,0" fill="none" stroke="#38bdf8" stroke-opacity=".42" stroke-width="2"/>
+  <path d="M760,425 L710,560 L540,720 L380,900" fill="none" stroke="#38bdf8" stroke-opacity=".42" stroke-width="2"/>
+  <g stroke="#c81d32" stroke-opacity=".28" stroke-width="1.6" fill="none">
+    <path d="M0,425 H995"/><path d="M760,0 V900"/><path d="M860,0 V900"/><path d="M600,0 V900"/><path d="M0,260 H990"/><path d="M0,620 H1060"/>
+  </g>
+  <g stroke="#ff2e4c" stroke-opacity=".55" stroke-width="2" stroke-dasharray="8 8" fill="none">
+    <path d="M790,0 V470 L840,540 V900"/><path d="M180,0 L740,425 L0,520"/>
+  </g>
+  <circle cx="760" cy="425" r="115" fill="none" stroke="#ff2e4c" stroke-opacity=".24" stroke-dasharray="4 6"/>
+  <circle cx="760" cy="425" r="240" fill="none" stroke="#38bdf8" stroke-opacity=".14" stroke-dasharray="6 10"/>
+</svg>
