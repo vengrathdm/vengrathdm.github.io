@@ -23,7 +23,7 @@ window.TAROKKA_REVEALED = [
 
   // MONETY
   // "1 - coins",
-  // "2 - coins",
+  "2 - coins",
   // "3 - coins",
   // "4 - coins",
   // "5 - coins",
